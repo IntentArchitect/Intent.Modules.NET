@@ -195,4 +195,8 @@
     <application id="a996061a-83b6-4171-aa55-6f77d88a36ee" name="Intent.Modules.Eventing.Wolverine" solutionFolder="Eventing Integration" relativePath="Intent.Modules.Eventing.Wolverine/Intent.Modules.Eventing.Wolverine.application.config" />
     <application id="619128f4-2f6d-458d-af6c-65b9e9bb9cfd" name="Intent.Modules.Wolverine.Common" solutionFolder="Application" relativePath="Intent.Modules.Wolverine.Common/Intent.Modules.Wolverine.Common.application.config" />
   </applications>
+  <folders>
+    <folder path="../../../WIP/IBF2" />
+    <folder path="../../Intent" />
+  </folders>
 </solution>
