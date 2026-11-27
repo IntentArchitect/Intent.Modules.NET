@@ -154,14 +154,15 @@ internal sealed class BaseUrls : IClaimReader
 /// definition reads or writes Web Storage (<c>localStorage</c>, <c>sessionStorage</c>, <c>window.</c> either, or any value typed
 /// <c>Storage</c>, such as an injected <c>LOCAL_STORAGE</c> token's), directly or in
 /// the module's own functions it calls, or through what keeps it there: VueUse's <c>useStorage</c>, <c>useLocalStorage</c> and
-/// <c>useSessionStorage</c>, Zustand's <c>persist</c> middleware, or a Pinia store's <c>persist</c> option
-/// (pinia-plugin-persistedstate). It answers only for a store a store library makes; another stack reads its own.
+/// <c>useSessionStorage</c> and <c>useIDBKeyval</c>, Zustand's <c>persist</c> middleware, or a Pinia store's <c>persist</c> option
+/// (pinia-plugin-persistedstate). It answers for a store a store library makes, and for a module whose own variables are the
+/// store's state when its file makes none (<see cref="ModuleState"/>); another stack reads its own.
 /// </summary>
 internal sealed class PersistedStores : IClaimReader
 {
     private const int MaxDepth = 8;
     private static readonly HashSet<string> Storages = ["localStorage", "sessionStorage", "window.localStorage", "window.sessionStorage"];
-    private static readonly HashSet<string> Keepers = ["useStorage", "useLocalStorage", "useSessionStorage", "persist"];
+    private static readonly HashSet<string> Keepers = ["useStorage", "useLocalStorage", "useSessionStorage", "useIDBKeyval", "persist"];
 
     public IReadOnlyCollection<string> Kinds { get; } = ["store.persisted"];
 
@@ -173,10 +174,14 @@ internal sealed class PersistedStores : IClaimReader
             return Class(context, module);
         }
 
-        if (module is not { Kind: "module" } || !UiCode.IsTypeScript(module) || UiCode.FileOf(context.Code, module.At.File) is not { } file
-            || Stores.Of(context.Code, file).FirstOrDefault(x => Stores.Is(x, context.Element.Name)) is not { } store)
+        if (module is not { Kind: "module" } || !UiCode.IsTypeScript(module) || UiCode.FileOf(context.Code, module.At.File) is not { } file)
         {
             return null;
+        }
+
+        if (Stores.Of(context.Code, file).FirstOrDefault(x => Stores.Is(x, context.Element.Name)) is not { } store)
+        {
+            return Stores.Of(context.Code, file).Any() ? null : ModuleState(context, module);
         }
 
         if (store.Call.Name == "defineStore" && store.Call.Arguments.SelectMany(x => x.Members).FirstOrDefault(x => x.Member == "persist" && x.Value.Text != "false") is { } option)
@@ -207,6 +212,52 @@ internal sealed class PersistedStores : IClaimReader
             ? ClaimReading.Compared("false", store.Call.At, false,
                 $"`{context.Element.Name}` persisted: model `true`, code `false`. The store reads and writes neither `localStorage` nor `sessionStorage`, so its state isn't kept across reloads. The model states it in the store's Persisted stereotype. Keep its state in Web Storage, or remove Persisted.")
             : ClaimReading.Absent(store.Call.At, "false");
+    }
+
+    /// <summary>
+    /// A store that is a module of its own state, made with no store library (a Vue composition-API store:
+    /// <c>export const currentUser = useLocalStorage('user', null)</c>): its state is its module-level variables, kept across
+    /// reloads where one is made by what keeps it, in its initializer or in the code's own functions it calls, in any module
+    /// (an app's <c>useUserLocalStorage</c> wrapping <c>useLocalStorage</c>). A module with no variables holds no state to read.
+    /// </summary>
+    private static ClaimReading? ModuleState(ClaimContext context, TypeNode module)
+    {
+        var state = module.Members.Where(x => x.Kind == "field" && x.Value is not null).ToList();
+        if (state.Count == 0)
+        {
+            return null;
+        }
+
+        var seen = new HashSet<FunctionNode>();
+        var queue = new Queue<(CallNode Call, TypeNode From, int Depth)>(state.SelectMany(x => UiCode.CallsIn(x.Value!)).Select(x => (x, module, 0)));
+        while (queue.TryDequeue(out var current))
+        {
+            if (Keeps(context.Code, current.Call))
+            {
+                return ClaimReading.Stated("true", current.Call.At);
+            }
+
+            if (current.Depth >= MaxDepth)
+            {
+                continue;
+            }
+
+            foreach (var (type, member) in UiCode.Reached(context.Code, current.From, current.Call))
+            {
+                if (member.Body is { } body && seen.Add(body))
+                {
+                    foreach (var call in body.Calls)
+                    {
+                        queue.Enqueue((call, type, current.Depth + 1));
+                    }
+                }
+            }
+        }
+
+        return context.Expected == "true"
+            ? ClaimReading.Compared("false", state[0].At, false,
+                $"`{context.Element.Name}` persisted: model `true`, code `false`. The store's state is made by nothing that keeps it in Web Storage or IndexedDB, so it isn't kept across reloads. The model states it in the store's Persisted stereotype. Keep its state in Web Storage, or remove Persisted.")
+            : ClaimReading.Absent(state[0].At, "false");
     }
 
     private static bool Keeps(CodeGraph code, CallNode call) =>

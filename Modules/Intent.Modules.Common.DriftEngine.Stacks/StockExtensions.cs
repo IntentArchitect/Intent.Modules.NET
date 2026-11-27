@@ -22,6 +22,8 @@ using Intent.Modules.Common.DriftEngine.Stacks.MediatR;
 using Intent.Modules.Common.DriftEngine.Stacks.Messaging;
 using Intent.Modules.Common.DriftEngine.Stacks.Mvc;
 using Intent.Modules.Common.DriftEngine.Stacks.MvvmToolkit;
+using Intent.Modules.Common.DriftEngine.Stacks.Nitro;
+using Intent.Modules.Common.DriftEngine.Stacks.Nuxt;
 using Intent.Modules.Common.DriftEngine.Stacks.Protobuf;
 using Intent.Modules.Common.DriftEngine.Stacks.Python;
 using Intent.Modules.Common.DriftEngine.Stacks.React;
@@ -42,8 +44,8 @@ namespace Intent.Modules.Common.DriftEngine.Stacks;
 /// <summary>
 /// The extensions shipped with the engine. A language is one (CSharp, XAML, Java, Python, TypeScript): the engine reads no code itself. What the model
 /// states is technology-neutral (Relational, Http, Constraints, Cqrs); how one framework's code states it is a separate extension
-/// (EfCore, Jpa and SqlAlchemy, AspNetCore, SpringMvc and FastApi, DataAnnotations and BeanValidation, MediatR, Mediator and Wolverine; Blazor,
-/// MVC views, Jinja templates, .NET MAUI, the MVVM Toolkit, Vue and React for the User Interface designer), each reading the same claims with no
+/// (EfCore, Jpa and SqlAlchemy, AspNetCore, SpringMvc, FastApi and Nitro, DataAnnotations and BeanValidation, MediatR, Mediator and Wolverine; Blazor,
+/// MVC views, Jinja templates, .NET MAUI, the MVVM Toolkit, Vue, Nuxt, React and Angular for the User Interface designer), each reading the same claims with no
 /// change to the others. A framework's extension answers only when its framework is in the code; otherwise it leaves the claim to another,
 /// or can't verify.
 /// </summary>
@@ -79,6 +81,7 @@ public static class StockExtensions
         new InteractionsExtension(),
         new SqlAlchemyExtension(),
         new FastApiExtension(),
+        new NitroExtension(),
         new SerializationExtension(),
         new BlazorExtension(),
         new MvcExtension(),
@@ -87,6 +90,7 @@ public static class StockExtensions
         new MauiExtension(),
         new TypeScriptUiExtension(),
         new VueExtension(),
+        new NuxtExtension(),
         new ReactExtension(),
         new AngularExtension(),
         new ProxiesExtension(),

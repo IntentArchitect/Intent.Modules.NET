@@ -1,6 +1,6 @@
 # type.kind
 
-The kind of code type the model means (R41). `type.exists` finds the element's type by name among every kind the language has, narrowed only by the conventions' locations (R43); `type.kind` then checks the kind it found is one the element type's conventions allow. The expected value is that set of kinds (`enum` for an Enum, `class, record` for a Class) and the comparer is `within`. So a class written in eShop's older `Enumeration` style is found, and reported as the wrong kind rather than as missing.
+The kind of code type the model means (R41). `type.exists` finds the element's type by name among every kind the language has, narrowed only by the conventions' locations (R43); `type.kind` then checks the kind it found is one the element type's conventions allow. The expected value is that set of kinds (`enum, typeAlias` for an Enum, as TypeScript and Python write one as a union of literals; `class, record` for a Class) and the comparer is `within`. So a class written in eShop's older `Enumeration` style is found, and reported as the wrong kind rather than as missing.
 
 ## verified
 
@@ -46,7 +46,7 @@ public enum OrderStatus
 ```json expect
 {
   "claims": [
-    { "kind": "type.kind", "element": "order-status", "outcome": "verified", "expected": "enum", "actual": "enum",
+    { "kind": "type.kind", "element": "order-status", "outcome": "verified", "expected": "enum, typeAlias", "actual": "enum",
       "at": "src/Domain/Orders/OrderStatus.cs:3" }
   ]
 }
@@ -76,7 +76,7 @@ public class OrderStatus : Enumeration
 {
   "claims": [
     { "kind": "type.exists", "element": "order-status", "outcome": "verified", "at": "src/Domain/Orders/OrderStatus.cs:3" },
-    { "kind": "type.kind", "element": "order-status", "outcome": "contradicted", "expected": "enum", "actual": "class",
+    { "kind": "type.kind", "element": "order-status", "outcome": "contradicted", "expected": "enum, typeAlias", "actual": "class",
       "at": "src/Domain/Orders/OrderStatus.cs:3" }
   ],
   "findings": [
@@ -229,7 +229,7 @@ public enum OrderStatus { Placed, Shipped }
 ```json expect
 {
   "claims": [
-    { "kind": "type.kind", "element": "order-status", "outcome": "verified", "expected": "enum", "actual": "enum",
+    { "kind": "type.kind", "element": "order-status", "outcome": "verified", "expected": "enum, typeAlias", "actual": "enum",
       "at": "src/main/java/com/shop/domain/OrderStatus.java:3" }
   ]
 }
@@ -258,7 +258,7 @@ public final class OrderStatus {
 ```json expect
 {
   "claims": [
-    { "kind": "type.kind", "element": "order-status", "outcome": "contradicted", "expected": "enum", "actual": "class",
+    { "kind": "type.kind", "element": "order-status", "outcome": "contradicted", "expected": "enum, typeAlias", "actual": "class",
       "at": "src/main/java/com/shop/domain/OrderStatus.java:3" }
   ],
   "findings": [

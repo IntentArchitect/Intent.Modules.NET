@@ -55,6 +55,84 @@ internal static class UiCode
         return name.Contains('.') ? name[..name.LastIndexOf('.')] : name;
     }
 
+    /// <summary>
+    /// Components a framework registers by a tag name rather than an import (Nuxt's <c>&lt;ModalDurationPicker&gt;</c> for
+    /// <c>components/modal/DurationPicker.vue</c>), set on the graph by that framework's code reader.
+    /// </summary>
+    public sealed record RegisteredComponents(IReadOnlyDictionary<string, TypeNode> ByTag)
+    {
+        private readonly HashSet<TypeNode> _registered = [.. ByTag.Values];
+
+        /// <summary>The framework registers the component, so only the tags it registers it under render it.</summary>
+        public bool Holds(TypeNode component) => _registered.Contains(component);
+    }
+
+    /// <summary>The type's file imports a name itself, with an <c>import</c> it writes.</summary>
+    private static bool Imports(CodeGraph code, TypeNode from, string name) =>
+        code.Files.Where(x => from.Files.Contains(x.Path)).SelectMany(x => x.Imports)
+            .Any(x => x.Module != "#imports" && (x.Alias ?? x.Target[(x.Target.LastIndexOf('.') + 1)..]) == name);
+
+    /// <summary>Two routes are one, their parameters' names aside: <c>/{server?}/@{account}</c> and <c>/{s?}/@{a}</c>.</summary>
+    public static bool SameRoute(string a, string b) => RouteShape(a) == RouteShape(b);
+
+    private static string RouteShape(string route) =>
+        string.Join("/", Segments(route).Select(x => Regex.Replace(x, @"\{(\*)?[^}?]*(\?)?\}", m => "{" + m.Groups[1].Value + m.Groups[2].Value + "}").ToLowerInvariant()));
+
+    /// <summary>A framework registers the component under tags of its own (<see cref="RegisteredComponents"/>).</summary>
+    public static bool Registered(CodeGraph code, TypeNode component) => code.Get<RegisteredComponents>()?.Holds(component) == true;
+
+    /// <summary>
+    /// The component a markup tag renders: what its name resolves to in the file when that is a component, else the one a
+    /// framework registers under the tag, else the one component in scope of its name. A tag never renders a type, so an
+    /// interface or alias of the component's name (<c>SearchResult</c>) isn't what it resolves to.
+    /// </summary>
+    public static TypeNode? ComponentOf(CodeGraph code, TypeRefNode tag, TypeNode from)
+    {
+        var registry = code.Get<RegisteredComponents>();
+        if (registry?.ByTag.GetValueOrDefault(tag.Name) is { } registered)
+        {
+            return registered;
+        }
+
+        if (code.TypeFor(tag, from) is { Kind: "component" } resolved && (registry?.Holds(resolved) != true || Imports(code, from, tag.Name)))
+        {
+            return resolved;
+        }
+
+        // A component the framework registers under its own tags isn't rendered by its bare name (Nuxt's <DurationPicker> for
+        // components/modal/DurationPicker.vue renders nothing).
+        return code.TypesNamed(tag.Name).Where(x => x.Kind == "component" && registry?.Holds(x) != true).ToList() is [var only] ? only : null;
+    }
+
+    /// <summary>
+    /// The code's own function a name in a file calls: a member of the file's own type, else the function an import binds the
+    /// name to (an <c>import</c> the file writes, or one its framework makes for it, as Nuxt's auto-imports are).
+    /// </summary>
+    public static (TypeNode Type, MemberNode Member)? FunctionNamed(CodeGraph code, FileNode file, TypeNode owner, string name)
+    {
+        if (owner.Members.FirstOrDefault(x => x.Name == name && x.Kind == "method") is { } own)
+        {
+            return (owner, own);
+        }
+
+        foreach (var import in file.Imports.Where(x => !x.TypeOnly && !x.Wildcard && x.File is not null))
+        {
+            var imported = import.Target[(import.Target.LastIndexOf('.') + 1)..];
+            if ((import.Alias ?? imported) != name)
+            {
+                continue;
+            }
+
+            var module = code.Types.FirstOrDefault(x => x.Kind is "module" or "component" && x.Files.Contains(import.File!));
+            if (module?.Members.FirstOrDefault(x => x.Name == imported && x.Kind == "method") is { } member)
+            {
+                return (module, member);
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>The element's designer folders, outermost first: the elements it sits in.</summary>
     public static IReadOnlyList<string> Folders(IElement element)
     {
@@ -181,7 +259,8 @@ internal static class UiCode
     /// <param name="Props">What a record's <c>props</c> gives, as written.</param>
     /// <param name="At">Where the record is.</param>
     /// <param name="Parent">It has child routes, so what it mounts hosts theirs: a layout's route.</param>
-    public sealed record RouteRecord(string Path, TypeNode? Component, ValueNode? Value, string? Props, Span At, bool Parent = false);
+    /// <param name="Name">The route's name, which a link can name it by (vue-router's <c>{ name: 'status' }</c>).</param>
+    public sealed record RouteRecord(string Path, TypeNode? Component, ValueNode? Value, string? Props, Span At, bool Parent = false, string? Name = null);
 
     /// <summary>
     /// Every route record of objects in the code, read once per router and kept on the graph.
@@ -231,7 +310,8 @@ internal static class UiCode
                 if (mounted)
                 {
                     records.Add(new RouteRecord(full.Length == 0 ? "/" : full, component, value, value.Members.FirstOrDefault(x => x.Member == "props")?.Value.Text, value.At,
-                        value.Members.Any(x => x.Member == "children" && x.Value.Items.Count > 0)));
+                        value.Members.Any(x => x.Member == "children" && x.Value.Items.Count > 0),
+                        value.Members.FirstOrDefault(x => x.Member == "name")?.Value is { } name ? Text(code.StringOf(name)) : null));
                 }
             }
 
@@ -371,18 +451,39 @@ internal static class UiCode
     /// <c>{id?}</c>, a custom regex dropped. vue-router and react-router write a parameter alike.
     /// </summary>
     public static string ModelRoute(string path) =>
-        Regex.Replace(path, @":(\w+)(\([^)]*\))?([?*+])?", m => m.Groups[3].Value == "?" ? $"{{{m.Groups[1].Value}?}}" : $"{{{m.Groups[1].Value}}}");
+        Regex.Replace(path, @":(\w+)(\([^)]*\))?([?*+])?", m =>
+            m.Groups[2].Value.Contains(".*", StringComparison.Ordinal) || m.Groups[3].Value is "*" or "+" ? $"{{*{m.Groups[1].Value}}}"
+            : m.Groups[3].Value == "?" ? $"{{{m.Groups[1].Value}?}}"
+            : $"{{{m.Groups[1].Value}}}");
 
     /// <summary>
-    /// The route's segments as patterns: a parameter (<c>{id}</c>, <c>:id</c>) stands for any one segment, a literal segment
-    /// for itself without case.
+    /// The route's segments as patterns: a parameter (<c>{id}</c>, <c>:id</c>) stands for any one segment, a catch-all
+    /// (<c>{*slug}</c>) for whatever segments are left, a literal segment for itself without case.
     /// </summary>
     public static bool Matches(string path, string route)
     {
         var actual = Segments(path);
         var expected = Segments(route);
-        return actual.Count == expected.Count && actual.Zip(expected, (a, e) => IsParameter(e) || IsParameter(a) || string.Equals(a, e, StringComparison.OrdinalIgnoreCase)
-                                                                              || Http.HttpExtension.TemplateSegmentMatches(e, a)).All(x => x);
+        for (var i = 0; i < expected.Count; i++)
+        {
+            if (expected[i].StartsWith("{*", StringComparison.Ordinal) && i == expected.Count - 1)
+            {
+                return true;
+            }
+
+            if (i >= actual.Count)
+            {
+                return false;
+            }
+
+            var (a, e) = (actual[i], expected[i]);
+            if (!(IsParameter(e) || IsParameter(a) || string.Equals(a, e, StringComparison.OrdinalIgnoreCase) || Http.HttpExtension.TemplateSegmentMatches(e, a)))
+            {
+                return false;
+            }
+        }
+
+        return actual.Count == expected.Count;
     }
 
     public const char Hole = '\u0001';

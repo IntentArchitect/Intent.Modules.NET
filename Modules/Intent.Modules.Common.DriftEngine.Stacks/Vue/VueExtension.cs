@@ -32,7 +32,7 @@ internal sealed class VueRegions : MarkupRegions
 
     protected override IReadOnlyList<Outlet> Outlets(CodeGraph code, TypeNode type) =>
         code.MarkupOf(type)
-            .Where(x => x.Tag is "slot" or "RouterView" or "router-view")
+            .Where(x => x.Tag == "slot" || VueCode.IsRouterView(x))
             .Select(x => new Outlet(
                 x.Attributes.Any(a => a is { Directive: "bind", Argument: "name" }) ? UiCode.Hole.ToString()
                 : x.Attributes.FirstOrDefault(a => a is { Directive: null, Name: "name" })?.Value is { Length: > 0 } name ? name : null,
@@ -48,13 +48,20 @@ internal static class VueCode
 
     /// <summary>
     /// vue-router's route records: an object with a <c>path</c> and a <c>component</c>, wherever the code writes one. Its
-    /// component is the type the name resolves to, or a lazily imported file's.
+    /// component is the type the name resolves to, or a lazily imported file's. A Nuxt app's pages are records too, the ones
+    /// its <c>pages/</c> folder gives (<see cref="Nuxt.NuxtSite"/>).
     /// </summary>
-    public static IReadOnlyList<UiCode.RouteRecord> Records(CodeGraph code) =>
-        UiCode.Records(code, "vue-router", record =>
+    public static IReadOnlyList<UiCode.RouteRecord> Records(CodeGraph code)
+    {
+        var records = UiCode.Records(code, "vue-router", record =>
             record.Members.FirstOrDefault(x => x.Member == "component")?.Value is { } component
                 ? (UiCode.ComponentNamed(code, component.At.File, component.Text), true)
                 : (null, false));
+        return Nuxt.NuxtSite.Of(code) is { Records.Count: > 0 } site ? [.. records, .. site.Records] : records;
+    }
+
+    /// <summary>Where the router renders the page its route matches: vue-router's <c>&lt;RouterView&gt;</c>, Nuxt's <c>&lt;NuxtPage&gt;</c>.</summary>
+    public static bool IsRouterView(MarkupNode node) => node.Tag is "RouterView" or "router-view" or "NuxtPage" or "nuxt-page";
 }
 
 /// <summary>What a Vue component is (a page its route record mounts, a layout hosting a <c>&lt;RouterView&gt;</c>), a page's routes and title, and its security.</summary>
@@ -85,10 +92,16 @@ internal sealed class Components : IClaimReader
 
                 if (records.Count > 0)
                 {
+                    // A routed component whose child routes render in its own router view is their layout as much as a page.
+                    if (context.Expected == "Layout" && records.Any(x => x.Parent) && file is not null && UiCode.Markup(file).FirstOrDefault(VueCode.IsRouterView) is { } hosts)
+                    {
+                        return ClaimReading.Compared("Layout", hosts.At, true);
+                    }
+
                     return ClaimReading.Compared("Page", records[0].At, context.Expected == "Page");
                 }
 
-                if (file is not null && UiCode.Markup(file).FirstOrDefault(x => x.Tag is "RouterView" or "router-view") is { } view)
+                if (file is not null && UiCode.Markup(file).FirstOrDefault(VueCode.IsRouterView) is { } view)
                 {
                     return ClaimReading.Compared("Layout", view.At, context.Expected == "Layout");
                 }
@@ -249,11 +262,17 @@ internal sealed class Members : IClaimReader
         }
     }
 
-    /// <summary>Where the component reads a route's parameter or query value of the name: <c>route.params.id</c>, <c>$route.query.q</c>.</summary>
+    /// <summary>
+    /// Where the component reads a route's parameter or query value of the name: <c>route.params.id</c>, <c>$route.query.q</c>,
+    /// <c>useRoute().params.id</c>, or through a local holding <c>useRoute()</c>. Another object's <c>params</c>
+    /// (<c>draft.params.inReplyToId</c>) is no route's.
+    /// </summary>
     private static Span? Reads(CodeGraph code, TypeNode component, string from, string name)
     {
         var camel = Regex.Escape(UiCode.Camel(name));
-        var pattern = new Regex($@"\b{from}\s*(\.\s*{camel}\b|\[\s*['""]{camel}['""]\s*\])", RegexOptions.IgnoreCase);
+        var holders = component.Members.Where(x => x.Value is { } value && Regex.IsMatch(value.Text, @"^\s*useRoute\s*\(")).Select(x => Regex.Escape(x.Name))
+            .Append(@"\$?route").Append(@"useRoute\s*\(\s*\)").Append(@"this\s*\.\s*\$route").Append(@"(?:[\w$]+\s*\.\s*)?currentRoute(?:\s*\.\s*value)?");
+        var pattern = new Regex($@"(?:^|[^\w$.])(?:{string.Join("|", holders)})\s*\.\s*{from}\s*(\.\s*{camel}\b|\[\s*['""]{camel}['""]\s*\])", RegexOptions.IgnoreCase);
         if (UiCode.FileOf(code, component.At.File) is not { } file)
         {
             return null;
@@ -294,7 +313,7 @@ internal sealed class VueLinks : ScriptLinks
             {
                 yield return (to, attribute.At);
             }
-            else if (attribute is { Directive: "bind", Argument: "to" } && attribute.Value is { } value)
+            else if (attribute is { Directive: "bind", Argument: "to" } && attribute.Value is { } value && (UiCode.Written(value) is not null || Path(value) is not null || RouteName(value) is null))
             {
                 yield return (UiCode.Written(value) ?? Path(value), attribute.At);
             }
@@ -303,6 +322,43 @@ internal sealed class VueLinks : ScriptLinks
         // :to="{ path: '/cart' }"
         static string? Path(string value) => Regex.Match(value, @"path\s*:\s*(['""`][^'""`]*['""`])") is { Success: true } path ? UiCode.Written(path.Groups[1].Value) : null;
     }
+
+    /// <summary>The route a <c>:to</c> names: <c>:to="{ name: 'status', params }"</c>.</summary>
+    protected override IEnumerable<(string Name, Span At)> MarkupRouteNames(IReadOnlyList<MarkupNode> markup) =>
+        markup.SelectMany(x => x.Attributes)
+            .Where(x => x is { Directive: "bind", Argument: "to" } && x.Value is { } value && UiCode.Written(value) is null)
+            .Select(x => (Name: RouteName(x.Value!), x.At))
+            .Where(x => x.Name is not null)
+            .Select(x => (x.Name!, x.At));
+
+    private static string? RouteName(string value) =>
+        Regex.Match(value, @"^\s*\{.*\bname\s*:\s*(['""`][^'""`$]*['""`])", RegexOptions.Singleline) is { Success: true } name ? UiCode.Written(name.Groups[1].Value) : null;
+
+    /// <summary>The routes vue-router (or Nuxt's pages) gives that name: a record's <c>name</c>, or a page's.</summary>
+    protected override IEnumerable<string> NamedRoute(CodeGraph code, string name) =>
+        VueCode.Records(code).Where(x => x.Name == name).Select(x => UiCode.ModelRoute(x.Path));
+
+    /// <summary>
+    /// The functions a template calls by name, in a directive's value or an interpolation: <c>:to="getStatusRoute(status)"</c>,
+    /// <c>@click="openDialog()"</c>, <c>{{ formatDate(at) }}</c>. A method called on something (<c>api.save()</c>) isn't one.
+    /// </summary>
+    protected override IEnumerable<(string Name, Span At)> MarkupCalled(IReadOnlyList<MarkupNode> markup)
+    {
+        foreach (var node in markup.SelectMany(x => x.DescendantsAndSelf()))
+        {
+            var expressions = node.Attributes.Where(x => x.Directive is not null && x.Value is not null).Select(x => (Text: x.Value!, x.At))
+                .Concat(node.Content?.Parts.Select(x => (x.Text, node.At)) ?? []);
+            foreach (var (text, at) in expressions)
+            {
+                foreach (Match call in Called.Matches(text))
+                {
+                    yield return (call.Groups[1].Value, at);
+                }
+            }
+        }
+    }
+
+    private static readonly Regex Called = new(@"(?<![\w$.])([A-Za-z_$][\w$]*)\s*\(");
 
     protected override MarkupAttributeNode? MarkupCall(IReadOnlyList<MarkupNode> markup, string name)
     {
