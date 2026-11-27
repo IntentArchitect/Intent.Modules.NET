@@ -61,11 +61,11 @@
       "designer": "Domain",
       "types": {
         "Class": { "typeKinds": ["class", "record"], "states": ["property", "field", "constructor", "method"], "statics": ["method"] },
-        "Enum": { "typeKinds": ["enum"], "states": ["enumMember"] },
+        "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
         "Domain Event": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
         "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"] },
-        "Repository": { "typeKinds": ["interface", "class"], "states": ["method"] },
-        "Domain Service": { "typeKinds": ["class", "interface"], "states": ["method"] },
+        "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"] },
+        "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"] },
         "Data Contract": { "typeKinds": ["class", "record"], "states": ["property", "field"] }
       }
     }

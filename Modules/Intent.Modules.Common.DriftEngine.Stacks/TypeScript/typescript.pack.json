@@ -36,7 +36,8 @@
         "notStated": "Their code leaves the type out: JavaScript declares none, and TypeScript infers one a declaration leaves out; write it out as a TypeScript annotation to check them."
       },
       "naming": { "method": "{Name|camel}" },
-      "typeKinds": ["class", "interface", "typeAlias", "enum", "component"]
+      "typeKinds": ["class", "interface", "typeAlias", "enum", "component"],
+      "kindOf": { "interface": ["record"] }
     }
   }
 }

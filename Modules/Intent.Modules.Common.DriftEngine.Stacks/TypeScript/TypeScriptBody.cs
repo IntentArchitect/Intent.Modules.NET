@@ -431,9 +431,30 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
             On = on is { Kind: "CallExpression" } ? Call(on) : null,
             Arguments = call.List("arguments").Select(Value).ToList(),
             TypeArguments = TypeArguments(call),
+            Declared = DeclaredAs(call),
             Target = resolved.Targets is [var target] ? target : null,
             Text = call.Canonical,
             At = call.Span
+        };
+    }
+
+    /// <summary>
+    /// The type the code declares a call's result as: the typed variable it initializes (<c>const payload: PushPayload =
+    /// event.data!.json()</c>, also awaited), or a cast of it (<c>... as PushPayload</c>).
+    /// </summary>
+    private TypeRefNode? DeclaredAs(TypeScriptNode call)
+    {
+        var node = call;
+        while (node.Parent is { Kind: "AwaitExpression" or "ParenthesizedExpression" or "NonNullExpression" } wrapper)
+        {
+            node = wrapper;
+        }
+
+        return node.Parent switch
+        {
+            { Kind: "VariableDeclaration" } declaration when ReferenceEquals(declaration["initializer"], node) && declaration["type"] is { } type => TypeScriptReader.TypeRef(type, module.Strict),
+            { Kind: "AsExpression" or "TypeAssertionExpression" } cast when cast["type"] is { } type => TypeScriptReader.TypeRef(type, module.Strict),
+            _ => null
         };
     }
 
@@ -446,7 +467,14 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     /// (<c>handlers[key]()</c>, <c>import('./x')</c>, <c>super()</c>) isn't one.
     /// </summary>
     private (string Name, string? Receiver, TypeRefNode? ReceiverType, IReadOnlyList<CallTarget> Targets)? Resolve(TypeScriptNode call, int depth) =>
-        Resolve(TypeScriptReader.Unwrapped(call["expression"]!), call.List("arguments").Count, call.Start, depth);
+        Resolve(Callee(call["expression"]!), call.List("arguments").Count, call.Start, depth);
+
+    /// <summary>What a call calls, under parentheses and casts: <c>(globalThis.$fetch as any)(url)</c> calls <c>globalThis.$fetch</c>.</summary>
+    private static TypeScriptNode Callee(TypeScriptNode expression)
+    {
+        var callee = TypeScriptReader.Unwrapped(expression);
+        return callee.Kind is "AsExpression" or "TypeAssertionExpression" ? Callee(callee["expression"]!) : callee;
+    }
 
     /// <param name="callee">What is called, or handed on to be called.</param>
     /// <param name="count">How many arguments it is given; null for a function handed on, which may be called with any.</param>

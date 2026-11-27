@@ -287,6 +287,13 @@ public sealed class CallNode
     public IReadOnlyList<TypeRefNode> TypeArguments { get; init; } = [];
 
     /// <summary>
+    /// The type the code declares what the call gives as, where a library's call says nothing of it: the variable it
+    /// initializes (TypeScript's <c>const payload: PushPayload = event.data.json()</c>), or a cast of it
+    /// (<c>event.data.json() as PushPayload</c>). Null where the code declares none.
+    /// </summary>
+    public TypeRefNode? Declared { get; init; }
+
+    /// <summary>
     /// A method reference, not a call made here: Java's <c>orders::place</c>, a C# method group passed as a value. What it is
     /// passed to calls it, so it has no arguments, and it reaches any overload.
     /// </summary>

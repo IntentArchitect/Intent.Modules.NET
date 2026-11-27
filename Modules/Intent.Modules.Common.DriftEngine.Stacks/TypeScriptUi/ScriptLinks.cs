@@ -45,6 +45,18 @@ internal abstract class ScriptLinks : IClaimReader
     /// <summary>A call of the method written in markup that isn't code the units hold (a Vue template's <c>@click="api.save()"</c>).</summary>
     protected virtual MarkupAttributeNode? MarkupCall(IReadOnlyList<MarkupNode> markup, string name) => null;
 
+    /// <summary>
+    /// The names of the functions the markup calls by name, with where each call is (a Vue template's
+    /// <c>:to="getStatusRoute(status)"</c>): what they do is the type's code too.
+    /// </summary>
+    protected virtual IEnumerable<(string Name, Span At)> MarkupCalled(IReadOnlyList<MarkupNode> markup) => [];
+
+    /// <summary>The paths of the routes named <paramref name="name"/> (vue-router's <c>{ name: 'status' }</c>); none where the router names none.</summary>
+    protected virtual IEnumerable<string> NamedRoute(CodeGraph code, string name) => [];
+
+    /// <summary>The route names the markup links to (<c>:to="{ name: 'status' }"</c>), and where each is.</summary>
+    protected virtual IEnumerable<(string Name, Span At)> MarkupRouteNames(IReadOnlyList<MarkupNode> markup) => [];
+
     public ClaimReading? Read(ClaimContext context)
     {
         // A link is an association, from the element at its source end, or an element its source holds and types by the target
@@ -106,12 +118,15 @@ internal abstract class ScriptLinks : IClaimReader
                     : ClaimReading.Absent(start);
             }
             case "intent.navigates":
-                return Navigates(context, code, type, markup, units, target, start);
+                return Navigates(context, code, file, type, markup, units, target, start);
             case "intent.target":
                 return Target(context, code, file, type, markup, units, target);
             default:
                 return Invocation(context, code, file, markup, units, target) is { } call ? ClaimReading.Found(call.Value, call.At)
                     : Request(context, code, units, target) is { } request ? ClaimReading.Found(request.Call, request.At)
+                    // A TypeScript back end's own call (a Nitro route's handler calling a server util, a Perform Invocation) is
+                    // the interaction readers' to find, asked next, before the link is read as missing.
+                    : context.ReadNext() is { From: "found" or "code" or "compared:same" } next ? next
                     : ClaimReading.Absent(start);
         }
     }
@@ -189,8 +204,8 @@ internal abstract class ScriptLinks : IClaimReader
 
     /// <summary>A tag in the markup that renders the component: one resolving to its type, else one of its name.</summary>
     private MarkupNode? Rendered(CodeGraph code, IReadOnlyList<MarkupNode> markup, TypeNode from, TypeNode component) =>
-        markup.FirstOrDefault(x => x.Component is { } named && code.TypeFor(named, from) == component)
-        ?? markup.FirstOrDefault(x => Tagged(x, component.Name));
+        markup.FirstOrDefault(x => x.Component is { } named && UiCode.ComponentOf(code, named, from) == component)
+        ?? (UiCode.Registered(code, component) ? null : markup.FirstOrDefault(x => Tagged(x, component.Name)));
 
     /// <summary>
     /// What a link reaches is the element the model names, not another of its name: a child's tag resolves to the component
@@ -209,7 +224,7 @@ internal abstract class ScriptLinks : IClaimReader
                 return null;
             }
 
-            return tag.Component is { } named && code.TypeFor(named, type) is { } resolved
+            return tag.Component is { } named && UiCode.ComponentOf(code, named, type) is { } resolved
                 ? ClaimReading.Compared(resolved.Name, tag.At, resolved == located)
                 : ClaimReading.CantVerify("unresolved", "The tag doesn't resolve to a component in scope.", tag.At);
         }
@@ -233,7 +248,7 @@ internal abstract class ScriptLinks : IClaimReader
     /// <c>redirect(...)</c>. A computed part of a link stands for a parameter; a link the code computes whole, where none
     /// matches, can't be verified.
     /// </summary>
-    private ClaimReading Navigates(ClaimContext context, CodeGraph code, TypeNode type, IReadOnlyList<MarkupNode> markup, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units, IElement target, Span start)
+    private ClaimReading Navigates(ClaimContext context, CodeGraph code, FileNode file, TypeNode type, IReadOnlyList<MarkupNode> markup, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units, IElement target, Span start)
     {
         // A route is shown without its slashes, so the root route is the empty one.
         var claimed = context.ClaimOn(target, "page.route")?.Expected ?? context.Claim.Bindings?.GetValueOrDefault("Route");
@@ -245,11 +260,30 @@ internal abstract class ScriptLinks : IClaimReader
         var routes = claimed.Split(',', StringSplitOptions.TrimEntries) is var split && split.All(x => x.Length > 0) ? split : [.. split.Where(x => x.Length > 0), ""];
 
         var links = MarkupLinks(code, type, markup).ToList();
-        foreach (var (call, through) in Navigations(code, units))
+
+        // A link by a route's name is to that route itself, so it is compared as one, its parameters' names aside.
+        var named = MarkupRouteNames(markup).SelectMany(x => NamedRoute(code, x.Name).Select(path => (Path: path, x.At))).ToList();
+
+        // A function the markup calls by name is the type's code too (:to="getStatusRoute(status)"), its links made where the
+        // markup calls it.
+        var called = new Dictionary<FunctionNode, (TypeNode Type, MemberNode Member, Span At)>();
+        foreach (var (name, calledAt) in MarkupCalled(markup))
+        {
+            if (UiCode.FunctionNamed(code, file, type, name) is ({ } owner, { Body: { } body } function))
+            {
+                called.TryAdd(body, (owner, function, calledAt));
+            }
+        }
+
+        // A link the markup binds to such a call (:to="getStatusRoute(status)") is read through the function, not computed.
+        var followed = called.Values.Select(x => x.At).ToHashSet();
+        links.RemoveAll(x => x.Path is null && followed.Contains(x.At));
+        var reach = units.Concat(called.Select(x => (x.Value.Type, (MemberNode?)x.Value.Member, x.Key))).ToList();
+        foreach (var (call, through, root) in Navigations(code, reach))
         {
             // A navigation in the code's own helper it calls (languageService.navigateWithUserLanguage(language, AUTH_URLS.logIn)
             // into router.navigate([pathToRedirect])) is read with the helper's parameters bound, at the call that leads there.
-            var at = through.Count > 0 ? through[0].At : call.At;
+            var at = called.TryGetValue(root, out var marked) ? marked.At : through.Count > 0 ? through[0].At : call.At;
             // Each value a conditional or a local stands for is a link of its own: navigate(admin ? ['/admin'] : ['/']).
             var given = call.Arguments[0];
             foreach (var argument in given.Items.Count == 0 && given.Literal is null && given.Given.Count > 0 ? given.Given : [given])
@@ -261,9 +295,23 @@ internal abstract class ScriptLinks : IClaimReader
                     continue;
                 }
 
-                var path = argument.Members.FirstOrDefault(x => x.Member is "path" or "pathname")?.Value ?? argument;
-                links.Add((UiCode.Text(code.StringOf(path, through)), at));
+                var path = argument.Members.FirstOrDefault(x => x.Member is "path" or "pathname")?.Value;
+
+                // A named route (vue-router's { name: 'status', params }) links to the routes of that name.
+                if (path is null && argument.Members.FirstOrDefault(x => x.Member == "name")?.Value is { } nameValue
+                    && UiCode.Text(code.StringOf(nameValue, through)) is { } routeName && !routeName.Contains(UiCode.Hole))
+                {
+                    named.AddRange(NamedRoute(code, routeName).Select(x => (Path: x, At: at)));
+                    continue;
+                }
+
+                links.Add((UiCode.Text(code.StringOf(path ?? argument, through)), at));
             }
+        }
+
+        if (named.FirstOrDefault(x => routes.Any(route => UiCode.SameRoute(x.Path, route))) is { Path: not null } byName)
+        {
+            return ClaimReading.Found(target, byName.At);
         }
 
         Span? computed = null;
@@ -288,19 +336,19 @@ internal abstract class ScriptLinks : IClaimReader
 
     /// <summary>
     /// The navigations the units make, nearest first: their own, then those of the code's own functions they call, each with the
-    /// calls that lead to it, outermost first.
+    /// calls that lead to it, outermost first, and the unit it was reached from.
     /// </summary>
-    private static IEnumerable<(CallNode Call, IReadOnlyList<CallNode> Through)> Navigations(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units)
+    private static IEnumerable<(CallNode Call, IReadOnlyList<CallNode> Through, FunctionNode Root)> Navigations(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units)
     {
         var seen = new HashSet<FunctionNode>();
-        var queue = new Queue<(TypeNode Type, FunctionNode Unit, IReadOnlyList<CallNode> Through)>(units.Where(x => seen.Add(x.Unit)).Select(x => (x.Type, x.Unit, (IReadOnlyList<CallNode>)[])));
+        var queue = new Queue<(TypeNode Type, FunctionNode Unit, IReadOnlyList<CallNode> Through, FunctionNode Root)>(units.Where(x => seen.Add(x.Unit)).Select(x => (x.Type, x.Unit, (IReadOnlyList<CallNode>)[], x.Unit)));
         while (queue.TryDequeue(out var current))
         {
             foreach (var call in current.Unit.Calls)
             {
                 if (IsNavigation(call))
                 {
-                    yield return (call, current.Through);
+                    yield return (call, current.Through, current.Root);
                     continue;
                 }
 
@@ -308,7 +356,7 @@ internal abstract class ScriptLinks : IClaimReader
                 {
                     if (member.Body is { } body && seen.Add(body))
                     {
-                        queue.Enqueue((type, body, [.. current.Through, call]));
+                        queue.Enqueue((type, body, [.. current.Through, call], current.Root));
                     }
                 }
             }
@@ -317,9 +365,14 @@ internal abstract class ScriptLinks : IClaimReader
 
     private static readonly Regex Router = new(@"(?i)(router|history)$");
 
+    /// <summary>
+    /// A router's or history's <c>push</c>, <c>replace</c> or <c>resolve</c> (the route a link goes to, vue-router's
+    /// <c>useRouter().resolve({ name })</c>), react-router's and data routers' <c>navigate</c> and <c>redirect</c>, Nuxt's
+    /// <c>navigateTo</c>, Angular's <c>navigate</c> and <c>navigateByUrl</c>.
+    /// </summary>
     private static bool IsNavigation(CallNode call) => call.Arguments.Count > 0 && (
-        call.Name is "push" or "replace" && call.Receiver is { } receiver && Router.IsMatch(receiver)
-        || call is { Name: "navigate" or "redirect", Receiver: null }
+        call.Name is "push" or "replace" or "resolve" && (call.Receiver is { } receiver && Router.IsMatch(receiver) || call.On is { Name: "useRouter" })
+        || call is { Name: "navigate" or "redirect" or "navigateTo", Receiver: null }
         || call is { Name: "navigate" or "navigateByUrl", Receiver: { } on } && Router.IsMatch(on));
 
     /// <summary>

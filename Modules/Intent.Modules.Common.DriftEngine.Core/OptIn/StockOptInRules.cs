@@ -51,8 +51,16 @@ internal sealed class UnmodelledType : IOptInRule
             .ToDictionary(x => x.Key, x => x.GroupBy(c => c.Claim.Designer).OrderByDescending(c => c.Count()).First().Key, StringComparer.Ordinal);
         foreach (var type in types)
         {
-            // A type whose declaration is a part of another's is that one's code too: a React component's props interface.
-            if (context.IsLocated(type) || byFile[type.At.File].Any(x => x.Type != type && (Encloses(x.At, type.At) || x.At == type.At)))
+            // A type whose declaration is a part of another's is that one's code too: a React component's props interface. A
+            // module spans its whole file, so it encloses nothing: an interface beside a file's functions is a type of its own.
+            if (context.IsLocated(type) || byFile[type.At.File].Any(x => x.Type != type && x.Type.Kind != "module" && (Encloses(x.At, type.At) || x.At == type.At)))
+            {
+                continue;
+            }
+
+            // An alias that declares no members only names other types (Record<string, Draft>, a union of contracts, a
+            // generic utility, a template literal): no element describes it, and the model writes it as the types it names.
+            if (type.Kind == "typeAlias" && type.Members.Count == 0)
             {
                 continue;
             }

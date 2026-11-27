@@ -858,10 +858,11 @@ internal static class MessageCode
     /// <summary>
     /// A method that makes the message from what it receives, by a call given it as a type argument: a deserializer's
     /// (<c>JsonConvert.DeserializeObject&lt;ApplicationPack&gt;(json)</c>, <c>args.Message.Body.ToObjectFromJson&lt;T&gt;()</c>), as a
-    /// queue consumer that the framework hands only the raw message does.
+    /// queue consumer that the framework hands only the raw message does; or one whose result the code declares as the message
+    /// (a service worker's push handler: <c>const payload: PushPayload = event.data!.json()</c>).
     /// </summary>
     public static bool Makes(MemberNode member, Func<TypeRefNode, bool> isMessage) =>
-        member.Kind == "method" && member.Calls.Any(c => c.TypeArguments.Any(isMessage));
+        member.Kind == "method" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared));
 
     private static TypeNode? Declaring(CodeGraph code, MemberNode member) => code.Types.FirstOrDefault(x => x.Members.Contains(member));
 

@@ -1338,9 +1338,14 @@ public sealed partial class DriftEngine
             }
             case "member.static":
             {
+                // A module (TypeScript's or Python's file of functions) has no instances: its functions are its own members, as a
+                // singleton's are, so a Repository or Domain Service drawn from one has operations that aren't static.
                 var member = OwnMember(claim);
-                var value = member.IsStatic ? "true" : "false";
-                Compare(claim, value, member.At, member.IsStatic ? "code" : "absent", value == claim.Expected);
+                var inModule = claim.Source.ParentElement is { } parent && ClaimOn(claim.Designer, parent, "type.exists") is { } owner
+                               && _types.TryGetValue(owner, out var type) && type.Kind == "module";
+                var isStatic = member.IsStatic && !inModule;
+                var value = isStatic ? "true" : "false";
+                Compare(claim, value, member.At, isStatic ? "code" : "absent", value == claim.Expected);
                 break;
             }
             case "operation.returns":
@@ -1709,6 +1714,26 @@ public sealed partial class DriftEngine
             }
         }
 
+        // An element modelled under one whose type is located is the type of its name declared in that type's own file: the
+        // Meta contract each of two Vue components declares in its script is the one in its own component's file.
+        if (candidates.Count > 1 && element.ParentElement is { } parent && ClaimOn(claim.Designer, parent, "type.exists") is { } owner && !_locating.Contains(owner))
+        {
+            _locating.Add(claim);
+            try
+            {
+                Evaluate(owner);
+            }
+            finally
+            {
+                _locating.Remove(claim);
+            }
+
+            if (_types.TryGetValue(owner, out var holder) && candidates.Where(x => x != holder && x.Files.Intersect(holder.Files).Any()).ToList() is [var own])
+            {
+                candidates = [own];
+            }
+        }
+
         switch (candidates.Count)
         {
             case 1:
@@ -1793,7 +1818,7 @@ public sealed partial class DriftEngine
         }
 
         var type = OwnType(claim);
-        if (type.Members.FirstOrDefault(x => x.Kind == "enumMember" && x.Name == claim.Source.Name) is not { } literal)
+        if (EnumMember(type, claim.Source) is not { } literal)
         {
             if (Owner(claim.Source) is { } owner && ClaimOn(claim.Designer, owner, "enum.literals") is { } literals)
             {
@@ -1810,6 +1835,13 @@ public sealed partial class DriftEngine
             return;
         }
 
+        // A literal union's member (TypeScript's 'idle' | 'done', Python's Literal["idle", "done"]) is its value.
+        if (literal.Value is null && type.Kind != "enum")
+        {
+            Compare(claim, literal.Name, literal.At, "code", (Unquoted(claim.Expected) ?? claim.Expected.Trim()) == literal.Name);
+            return;
+        }
+
         // Nothing is read, and it isn't from silence: a whenSet kind never takes a value the code doesn't write.
         if (literal.Value is null)
         {
@@ -1822,17 +1854,29 @@ public sealed partial class DriftEngine
         // without its quotes; a number is compared as one.
         if (literal.Value.Literal is { Kind: "string", Value: { } text })
         {
-            var expected = claim.Expected.Trim();
-            if (expected.Length >= 2 && expected[0] is '"' or '\'' && expected[^1] == expected[0])
-            {
-                expected = expected[1..^1];
-            }
-
-            Compare(claim, text, literal.At, "code", expected == text);
+            Compare(claim, text, literal.At, "code", (Unquoted(claim.Expected) ?? claim.Expected.Trim()) == text);
             return;
         }
 
         Compare(claim, literal.Value.Text, literal.At, "code", Same(claim, literal.Value.Text));
+    }
+
+    /// <summary>
+    /// The enum's member a literal is: the one of its name, else, in a literal union, whose members have no name but their
+    /// value, the one its value is (the model's <c>Empty</c> with value <c>''</c> for the union's <c>''</c>).
+    /// </summary>
+    private static MemberNode? EnumMember(TypeNode type, IElement literal)
+    {
+        var members = type.Members.Where(x => x.Kind == "enumMember").ToList();
+        return members.FirstOrDefault(x => x.Name == literal.Name)
+               ?? (type.Kind != "enum" && Unquoted(literal.Value) is { } value ? members.FirstOrDefault(x => x.Value is null && x.Name == value) : null);
+    }
+
+    /// <summary>A value written in quotes, without them: <c>''</c> is the empty string; null for one not in quotes.</summary>
+    private static string? Unquoted(string? value)
+    {
+        var text = value?.Trim();
+        return text is { Length: >= 2 } && text[0] is '"' or '\'' && text[^1] == text[0] ? text[1..^1] : null;
     }
 
     /// <summary>
@@ -1845,15 +1889,25 @@ public sealed partial class DriftEngine
         var type = OwnType(claim);
         var members = type.Members.Where(x => x.Kind == "enumMember").ToList();
         var model = Ordered(claim.Expected);
-        _located[claim] = members.Where(x => model.Contains(x.Name)).ToList();
-        var actual = string.Join(", ", members.Select(x => x.Name));
+
+        // A literal union's member has no name but its value, so the model names it and gives it that value: the union's ''
+        // is the literal Empty whose value is ''.
+        var literals = claim.Source.ChildElements.Where(x => x.SpecializationType == "Enum-Literal").ToList();
+        string NameOf(MemberNode member) =>
+            member.Value is null && type.Kind != "enum" && !model.Contains(member.Name)
+            && literals.FirstOrDefault(x => Unquoted(x.Value) == member.Name && members.All(m => m.Name != x.Name)) is { } named
+                ? named.Name
+                : member.Name;
+
+        _located[claim] = members.Where(x => model.Contains(NameOf(x))).ToList();
+        var actual = string.Join(", ", members.Select(NameOf));
         Compare(claim, actual.Length > 0 ? actual : "none", type.At, "code", Same(claim, actual));
         if (claim.Outcome != "contradicted")
         {
             return;
         }
 
-        var missing = model.Where(x => members.All(m => m.Name != x)).ToList();
+        var missing = model.Where(x => members.All(m => NameOf(m) != x)).ToList();
         var what = missing.Count > 0
             ? $"the code has no {string.Join(", ", missing.Select(x => $"`{x}`"))}"
             : "the code has them all, in another order";
