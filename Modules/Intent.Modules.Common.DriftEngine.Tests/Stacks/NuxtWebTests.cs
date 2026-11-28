@@ -482,7 +482,7 @@ public class NuxtWebTests
         try
         {
             var graph = new CodeGraph();
-            var language = new TypeScriptExtension().Languages.Single();
+            var language = new TypeScriptExtension().Languages.First();
             language.Read(root, code.Keys.Where(x => language.Reads(x) && !x.StartsWith("nuxt.config", StringComparison.Ordinal)).Order(StringComparer.Ordinal).ToList(), graph, TestContext.Current.CancellationToken);
             return graph;
         }

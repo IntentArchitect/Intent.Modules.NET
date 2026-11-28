@@ -316,3 +316,69 @@ public class BadgeView : Grid
   "noOtherFindings": true
 }
 ```
+
+## vue-macros-define-models
+
+Vue Macros' `defineModels` declares a two-way bound prop for each property of its type, as Vue's own `defineModel` declares one: `modelValue` and `open` are bindable, typed as written, `open` optional. `label` is a plain prop with no `update:label` emit, which a parent can't bind with `v-model`, so the model's `[Bindable]` on it is contradicted.
+
+```json case
+{ "phase": "later", "kinds": ["property.bindable", "member.exists", "member.type"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "Shop", "type": "User Interface Package",
+        "elements": [
+          { "id": "picker", "type": "Component", "name": "ThePicker", "children": [
+            { "id": "picker-value", "type": "Property", "name": "modelValue", "typeRef": { "type": "string" }, "stereotypes": { "[Bindable]": {} } },
+            { "id": "picker-open", "type": "Property", "name": "open", "typeRef": { "type": "bool", "nullable": true }, "stereotypes": { "[Bindable]": {} } },
+            { "id": "picker-label", "type": "Property", "name": "label", "typeRef": { "type": "string" }, "stereotypes": { "[Bindable]": {} } }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```json file tsconfig.json
+{ "compilerOptions": { "strict": true } }
+```
+
+```vue file src/components/ThePicker.vue
+<script setup lang="ts">
+defineProps<{ label: string }>()
+
+const { modelValue, open } = defineModels<{
+  modelValue: string
+  open?: boolean
+}>()
+</script>
+
+<template>
+  <select v-model="modelValue" :aria-expanded="open" :aria-label="label" />
+</template>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "picker-value", "outcome": "verified", "at": "src/components/ThePicker.vue:5" },
+    { "kind": "member.type", "element": "picker-open", "outcome": "verified" },
+    { "kind": "property.bindable", "element": "picker-value", "outcome": "verified", "actual": "true" },
+    { "kind": "property.bindable", "element": "picker-open", "outcome": "verified", "actual": "true" },
+    { "kind": "property.bindable", "element": "picker-label", "outcome": "contradicted", "expected": "true", "actual": "false" }
+  ],
+  "findings": [
+    { "rule": "claim/property.bindable", "severity": "error", "subject": "picker-label" },
+    { "rule": "claim/member.type", "count": 0 }
+  ]
+}
+```

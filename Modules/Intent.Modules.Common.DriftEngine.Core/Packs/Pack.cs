@@ -69,7 +69,12 @@ public sealed class Pack
         (Data["conventions"] as JsonObject ?? [])
             .SelectMany(x => (x.Value?[list] as JsonArray ?? []).OfType<JsonNode>().Select(c => (x.Value!["designer"]?.GetValue<string>() ?? x.Key, c)));
 
-    public JsonNode? Profile(string language) => Data["profiles"]?[language];
+    /// <summary>
+    /// A language's profile. A profile given as another's name is that one's: a language whose code is another's, read by
+    /// another reader (Vue components written in Markdown are TypeScript's), names its types alike.
+    /// </summary>
+    public JsonNode? Profile(string language) =>
+        Data["profiles"]?[language] is JsonValue alias && alias.TryGetValue<string>(out var other) ? Data["profiles"]?[other] : Data["profiles"]?[language];
 
     public static Pack Parse(JsonNode data) => new(data);
 

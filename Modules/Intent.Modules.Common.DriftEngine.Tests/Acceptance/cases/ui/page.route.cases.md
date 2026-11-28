@@ -1175,3 +1175,105 @@ public partial class AppShell : Shell
   "noOtherFindings": true
 }
 ```
+
+## vue-file-based-routes
+
+A Vite app routed by vue-router's file-based routing (`vue-router/vite`): its config sets the routes folder to `src/views`, and the config itself is outside the Drift Scope, read as configuration. Each page is routed by its path in that folder: `index.vue` at `/`, `products/[id].vue` at `/products/:id`. A page can give its own path: `help.vue` with `definePage({ path: '/support' })`, and `legacy.vue` with a `<route>` block's `path`. The model's `/help` is contradicted by the path `definePage` gives.
+
+```json case
+{ "phase": "later", "kinds": ["page.route"], "requirements": ["R2", "R10", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "storefront", "name": "Storefront", "type": "User Interface Package",
+        "elements": [
+          { "id": "views", "type": "Folder", "name": "views", "children": [
+            { "id": "home-page", "type": "Page", "name": "index", "stereotypes": { "Page": { "Route": "/" } } },
+            { "id": "products", "type": "Folder", "name": "products", "children": [
+              { "id": "product-page", "type": "Page", "name": "[id]", "stereotypes": { "Page": { "Route": "/products/{id}" } } }
+            ] },
+            { "id": "help-page", "type": "Page", "name": "help", "stereotypes": { "Page": { "Route": "/help" } } },
+            { "id": "legacy-page", "type": "Page", "name": "legacy", "stereotypes": { "Page": { "Route": "/old-home" } } }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file vite.config.ts
+import Vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+import VueRouter from 'vue-router/vite'
+
+export default defineConfig({
+  plugins: [
+    VueRouter({ routesFolder: 'src/views' }),
+    Vue(),
+  ],
+})
+```
+
+```vue file src/views/index.vue
+<template>
+  <h1>Shop</h1>
+</template>
+```
+
+```vue file src/views/products/[id].vue
+<script setup lang="ts">
+const route = useRoute()
+</script>
+
+<template>
+  <h1>{{ route.params.id }}</h1>
+</template>
+```
+
+```vue file src/views/help.vue
+<script setup lang="ts">
+definePage({
+  path: '/support',
+})
+</script>
+
+<template>
+  <h1>Help</h1>
+</template>
+```
+
+```vue file src/views/legacy.vue
+<template>
+  <h1>Moved</h1>
+</template>
+
+<route lang="yaml">
+path: /old-home
+meta:
+  layout: plain
+</route>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "page.route", "element": "home-page", "outcome": "verified" },
+    { "kind": "page.route", "element": "product-page", "outcome": "verified", "expected": "products/{id}", "actual": "products/{id}" },
+    { "kind": "page.route", "element": "help-page", "outcome": "contradicted", "expected": "help", "actual": "support", "at": "src/views/help.vue:3" },
+    { "kind": "page.route", "element": "legacy-page", "outcome": "verified", "expected": "old-home", "actual": "old-home", "at": "src/views/legacy.vue:6" }
+  ],
+  "findings": [
+    { "rule": "claim/page.route", "severity": "error", "subject": "help-page" },
+    { "rule": "claim/page.route", "subject": "legacy-page", "count": 0 }
+  ]
+}
+```

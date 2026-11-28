@@ -298,7 +298,7 @@ public class StringValueTests
 
     private static CodeGraph ReadCSharp(string source) => Read(new CSharpExtension().Languages.Single(), ("Shop.cs", source));
 
-    private static CodeGraph ReadTypeScript(params (string Path, string Source)[] files) => Read(new TypeScriptExtension().Languages.Single(), files);
+    private static CodeGraph ReadTypeScript(params (string Path, string Source)[] files) => Read(new TypeScriptExtension().Languages.First(), files);
 
     private static CodeGraph Read(Extensions.ILanguage language, params (string Path, string Source)[] files)
     {

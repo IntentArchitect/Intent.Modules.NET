@@ -43,13 +43,18 @@ internal sealed class VueRegions : MarkupRegions
 /// <summary>What the Vue readers share: what a Vue component is, and vue-router's records.</summary>
 internal static class VueCode
 {
-    /// <summary>A Vue single-file component.</summary>
-    public static bool IsVue(TypeNode? type) => type is { Kind: "component" } && type.Files.Any(x => x.EndsWith(".vue", StringComparison.OrdinalIgnoreCase));
+    /// <summary>
+    /// A Vue single-file component: a <c>.vue</c> file's, or a Markdown file's that a Vite project compiles into one (the
+    /// TypeScript reader reads a <c>.md</c> file as a component only then).
+    /// </summary>
+    public static bool IsVue(TypeNode? type) => type is { Kind: "component" }
+                                                && type.Files.Any(x => x.EndsWith(".vue", StringComparison.OrdinalIgnoreCase) || x.EndsWith(".md", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
     /// vue-router's route records: an object with a <c>path</c> and a <c>component</c>, wherever the code writes one. Its
     /// component is the type the name resolves to, or a lazily imported file's. A Nuxt app's pages are records too, the ones
-    /// its <c>pages/</c> folder gives (<see cref="Nuxt.NuxtSite"/>).
+    /// its <c>pages/</c> folder gives (<see cref="Nuxt.NuxtSite"/>), and so are the pages vue-router's file-based routing
+    /// gives a Vite app (<see cref="VueFileRoutes"/>).
     /// </summary>
     public static IReadOnlyList<UiCode.RouteRecord> Records(CodeGraph code)
     {
@@ -57,7 +62,9 @@ internal static class VueCode
             record.Members.FirstOrDefault(x => x.Member == "component")?.Value is { } component
                 ? (UiCode.ComponentNamed(code, component.At.File, component.Text), true)
                 : (null, false));
-        return Nuxt.NuxtSite.Of(code) is { Records.Count: > 0 } site ? [.. records, .. site.Records] : records;
+        var nuxt = Nuxt.NuxtSite.Of(code)?.Records ?? [];
+        var files = VueFileRoutes.Of(code)?.Records ?? [];
+        return nuxt.Count + files.Count == 0 ? records : [.. records, .. nuxt, .. files];
     }
 
     /// <summary>Where the router renders the page its route matches: vue-router's <c>&lt;RouterView&gt;</c>, Nuxt's <c>&lt;NuxtPage&gt;</c>.</summary>
@@ -347,7 +354,7 @@ internal sealed class VueLinks : ScriptLinks
         foreach (var node in markup.SelectMany(x => x.DescendantsAndSelf()))
         {
             var expressions = node.Attributes.Where(x => x.Directive is not null && x.Value is not null).Select(x => (Text: x.Value!, x.At))
-                .Concat(node.Content?.Parts.Select(x => (x.Text, node.At)) ?? []);
+                .Concat(node.Values.Select(x => (x.Text, node.At)));
             foreach (var (text, at) in expressions)
             {
                 foreach (Match call in Called.Matches(text))

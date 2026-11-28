@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+using Intent.Modules.Common.DriftEngine.Stacks.Vite;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Stacks.Nuxt;
 
@@ -54,6 +54,15 @@ internal static class TypeScriptReader
         /// <summary>The Nuxt or Nitro app it is in, whose aliases and auto-imports it sees; null outside one.</summary>
         public NuxtProject? Nuxt { get; set; }
 
+        /// <summary>
+        /// It is a Vue single-file component: a <c>.vue</c> file, or Markdown a Vite project compiles into one
+        /// (<see cref="VueMarkdownLanguage"/>). Its scripts are its code, its template its markup, and it is one component.
+        /// </summary>
+        public bool Vue { get; init; }
+
+        /// <summary>The framework whose auto-imports it sees (a Nuxt app, or a Vite project's <c>unplugin-auto-import</c>); null for none.</summary>
+        public IAutoImports? AutoImporter { get; set; }
+
         /// <summary>Each name its code and template read, where first: what an auto-import can bind.</summary>
         public Dictionary<string, Span> Referenced { get; } = new(StringComparer.Ordinal);
     }
@@ -64,135 +73,297 @@ internal static class TypeScriptReader
     /// <param name="cancellationToken">
     /// Checked file by file and module by module; Node.js parses every file in one call, which runs to its end.
     /// </param>
-    public static void Read(string root, IReadOnlyList<string> files, CodeGraph graph, INodeRunner node, CancellationToken cancellationToken)
+    public static void Read(string root, IReadOnlyList<string> files, CodeGraph graph, INodeRunner node, CancellationToken cancellationToken) =>
+        new Program(root, graph, node).Read(files, markdown: false, cancellationToken);
+
+    /// <summary>
+    /// Reads Markdown files a Vite project compiles into Vue components (<see cref="VueMarkdownLanguage"/>), once the TypeScript
+    /// files are read: each is a component whose <c>&lt;script&gt;</c> blocks are its code and whose Markdown, HTML in it
+    /// included, is its template. Their imports resolve against every module read before them.
+    /// </summary>
+    public static void ReadMarkdown(string root, IReadOnlyList<string> files, CodeGraph graph, INodeRunner node, CancellationToken cancellationToken) =>
+        (graph.Get<Program>() ?? new Program(root, graph, node)).Read(files, markdown: true, cancellationToken);
+
+    /// <summary>
+    /// The Vite projects the files are in: the ones the TypeScript files' read found, else, where no TypeScript file is in
+    /// scope to find them by, the configs at or above <paramref name="files"/>, parsed now and kept on the graph.
+    /// </summary>
+    internal static ViteProjects? ViteProjectsOf(string root, IReadOnlyList<string> files, CodeGraph graph, INodeRunner node)
     {
-        // A Vue component's template is markup, read from the file as written.
-        var templates = new Dictionary<string, IReadOnlyList<MarkupNode>>(StringComparer.Ordinal);
-        var scripts = files.Select(file =>
+        if (ViteProjects.Of(graph) is { } known)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var text = File.ReadAllText(Path.Combine(root, file));
-            if (file.EndsWith(".vue", StringComparison.OrdinalIgnoreCase))
-            {
-                templates[file] = VueTemplate.Read(file, text);
-                var (script, kind, _) = VueFile.Scripts(text);
-                return (file, script, kind);
-            }
+            return known;
+        }
 
-            return (file, text, ScriptKind(file));
-        }).ToList();
+        var configs = ViteProject.Find(root, files);
+        if (configs.Count == 0)
+        {
+            return null;
+        }
 
-        var (parsed, failure) = TypeScriptWorker.Parse(scripts, node);
+        var (parsed, failure) = TypeScriptWorker.Parse(configs.Select(x => (x, File.ReadAllText(Path.Combine(root, x)), ScriptKind(x))).ToList(), node);
         if (failure is not null)
         {
-            foreach (var file in files)
-            {
-                graph.Failures.Add((file, failure));
-            }
-
-            return;
+            return null;
         }
 
-        var syntax = new TypeScriptSyntax();
-        graph.Set(syntax);
-        var configs = new Dictionary<string, object?>(StringComparer.Ordinal);
-        var modules = new Dictionary<string, Module>(StringComparer.Ordinal);
-        syntax.Resolver = (from, specifier) => modules.TryGetValue(from, out var importing) ? Resolve(importing, specifier, modules).File : null;
-        foreach (var file in parsed)
+        var projects = new ViteProjects(parsed.Where(x => x.Root is not null).OrderBy(x => x.Path, StringComparer.Ordinal).Select(ViteProject.Read).ToList());
+        graph.Set(projects);
+        return projects;
+    }
+
+    /// <summary>
+    /// One run's TypeScript: every module read so far, kept on the graph so Markdown components claimed after the TypeScript
+    /// files are read (<see cref="ReadMarkdown"/>) join the same modules, and resolve their imports and auto-imports alike.
+    /// </summary>
+    private sealed class Program
+    {
+        private readonly string _root;
+        private readonly CodeGraph _graph;
+        private readonly INodeRunner _node;
+        private readonly Dictionary<string, object?> _configs = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, Module> _modules = new(StringComparer.Ordinal);
+        private readonly Dictionary<Module, IReadOnlyList<(string Name, bool TypeOnly, Module From)>> _exports = [];
+        private TypeScriptSyntax? _syntax;
+        private NuxtProjects? _nuxt;
+        private ViteProjects? _vite;
+
+        public Program(string root, CodeGraph graph, INodeRunner node)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            if (file.Errors.Count > 0)
-            {
-                graph.Failures.Add((file.Path, string.Join("; ", file.Errors)));
-            }
-
-            if (file.Root is null)
-            {
-                continue;
-            }
-
-            syntax.Trees[file.Path] = file;
-            var config = TsConfig.For(root, file.Path, configs);
-            var module = new Module { File = file, Namespace = ModuleName(file.Path), Strict = config?.Strict, Config = config };
-            modules[file.Path] = module;
-            new Declarations(module, graph).Read();
+            _root = root;
+            _graph = graph;
+            _node = node;
+            graph.Set(this);
         }
 
-        // A Nuxt or Nitro app's aliases and auto-imports are its framework's, stated by no file in scope.
-        var apps = new NuxtProjects(NuxtProject.Find(root, modules.Keys));
-        if (apps.All.Count > 0)
+        public void Read(IReadOnlyList<string> files, bool markdown, CancellationToken cancellationToken)
         {
-            graph.Set(apps);
-            foreach (var module in modules.Values)
+            // A Vue component's template is markup, read from the file as written; a Markdown component's is its Markdown.
+            var templates = new Dictionary<string, IReadOnlyList<MarkupNode>>(StringComparer.Ordinal);
+            var blocks = new Dictionary<string, IReadOnlyList<VueFile.Block>>(StringComparer.Ordinal);
+            var vue = new HashSet<string>(StringComparer.Ordinal);
+            var scripts = files.Select(file =>
             {
-                module.Nuxt = apps.For(module.File.Path);
-                if (module.Nuxt is not null)
+                cancellationToken.ThrowIfCancellationRequested();
+                var text = File.ReadAllText(Path.Combine(_root, file));
+                if (markdown)
                 {
-                    Referenced(module, templates.GetValueOrDefault(module.File.Path));
+                    vue.Add(file);
+                    var (code, template) = MarkdownFile.Parts(text);
+                    templates[file] = VueTemplate.ReadFragment(file, template);
+                    var (script, kind, _) = VueFile.Scripts(code);
+                    return (file, script, kind);
+                }
+
+                if (file.EndsWith(".vue", StringComparison.OrdinalIgnoreCase))
+                {
+                    vue.Add(file);
+                    templates[file] = VueTemplate.Read(file, text);
+                    if (VueFile.CustomBlocks(text) is { Count: > 0 } custom)
+                    {
+                        blocks[file] = custom;
+                    }
+
+                    var (script, kind, _) = VueFile.Scripts(text);
+                    return (file, script, kind);
+                }
+
+                return (file, text, ScriptKind(file));
+            }).ToList();
+
+            // A Vite project's config says what its plugins make of the code, so it is parsed with the code, in scope or not.
+            var viteConfigs = markdown ? [] : ViteProject.Find(_root, files);
+            var inScope = files.ToHashSet(StringComparer.Ordinal);
+            scripts.AddRange(viteConfigs.Where(x => !inScope.Contains(x)).Select(x => (x, File.ReadAllText(Path.Combine(_root, x)), ScriptKind(x))));
+
+            var (parsed, failure) = TypeScriptWorker.Parse(scripts, _node);
+            if (failure is not null)
+            {
+                foreach (var file in files)
+                {
+                    _graph.Failures.Add((file, failure));
+                }
+
+                return;
+            }
+
+            if (_syntax is null)
+            {
+                _graph.Set(_syntax = new TypeScriptSyntax());
+                _syntax.Resolver = (from, specifier) => _modules.TryGetValue(from, out var importing) ? Resolve(importing, specifier, _modules).File : null;
+            }
+
+            if (blocks.Count > 0)
+            {
+                if (_graph.Get<VueBlocks>() is not { } kept)
+                {
+                    _graph.Set(kept = new VueBlocks());
+                }
+
+                foreach (var (file, custom) in blocks)
+                {
+                    kept.ByFile[file] = custom;
                 }
             }
-        }
 
-        // An import names what another module declares, so imports are read once every module's declarations are.
-        var exports = new Dictionary<Module, IReadOnlyList<(string Name, bool TypeOnly, Module From)>>();
-        foreach (var module in modules.Values)
-        {
-            module.Node = new FileNode
+            var configTrees = new List<TypeScriptFile>();
+            var added = new List<Module>();
+            foreach (var file in parsed)
             {
-                Path = module.File.Path,
-                Language = TypeScriptLanguage.LanguageName,
-                Namespaces = [module.Namespace],
-                Imports = [.. Imports(module, modules), .. AutoImports(module, modules, exports)],
-                // A Vue template's markup is read from its file; JSX's with the code, once every module is.
-                Markup = templates.GetValueOrDefault(module.File.Path) ?? module.Markup
-            };
-            graph.Files.Add(module.Node);
-        }
-
-        // An initializer's names can be another module's, so initializers are read again once every module is, before the
-        // bodies, whose values can be the fields they give. JSX is markup read with the code it is written in, so its values
-        // are that code's.
-        var built = new Dictionary<Module, HashSet<TypeScriptNode>>();
-        foreach (var module in modules.Values)
-        {
-            built[module] = [];
-            foreach (var owner in graph.Types.Where(x => x.Files.Contains(module.File.Path)))
-            {
-                foreach (var member in owner.Members)
+                cancellationToken.ThrowIfCancellationRequested();
+                if (viteConfigs.Contains(file.Path) && file.Root is not null)
                 {
-                    if (module.Initializers.TryGetValue(member, out var initializer))
+                    configTrees.Add(file);
+                }
+
+                if (!inScope.Contains(file.Path))
+                {
+                    continue;
+                }
+
+                if (file.Errors.Count > 0)
+                {
+                    _graph.Failures.Add((file.Path, string.Join("; ", file.Errors)));
+                }
+
+                if (file.Root is null)
+                {
+                    continue;
+                }
+
+                _syntax.Trees[file.Path] = file;
+                var config = TsConfig.For(_root, file.Path, _configs);
+                var module = new Module { File = file, Namespace = ModuleName(file.Path), Strict = config?.Strict, Config = config, Vue = vue.Contains(file.Path) };
+                _modules[file.Path] = module;
+                added.Add(module);
+                new Declarations(module, _graph).Read();
+            }
+
+            if (markdown)
+            {
+                // Markdown is claimed by its Vite project, found by the TypeScript files' read or by the claim itself.
+                _vite ??= ViteProjects.Of(_graph);
+                _nuxt ??= NuxtProjects.Of(_graph);
+            }
+            else
+            {
+                // A Nuxt or Nitro app's aliases and auto-imports are its framework's, stated by no file in scope; a Vite project's
+                // auto-imports are its config's.
+                if (NuxtProject.Find(_root, _modules.Keys) is { Count: > 0 } apps)
+                {
+                    _graph.Set(_nuxt = new NuxtProjects(apps));
+                }
+
+                if (configTrees.Count > 0)
+                {
+                    _graph.Set(_vite = new ViteProjects(configTrees.OrderBy(x => x.Path, StringComparer.Ordinal).Select(ViteProject.Read).ToList()));
+                    foreach (var project in _vite.All)
                     {
-                        var body = new TypeScriptBody(module, owner, modules, graph);
-                        member.Value = body.Initializer(initializer);
-                        module.Markup.AddRange(body.Markup(initializer, built[module]));
+                        if (project.AutoImport is { Named.Count: > 0 } autoImport)
+                        {
+                            autoImport.Presets = Presets(project, autoImport);
+                        }
                     }
                 }
             }
-        }
 
-        // What a body's calls reach, and what their arguments are, can depend on any module, so bodies are read last.
-        foreach (var module in modules.Values)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            foreach (var (member, function, owner) in module.Bodies)
+            foreach (var module in added)
             {
-                var body = new TypeScriptBody(module, owner, modules, graph);
-                member.Body = body.Function(function, member.Parameters);
-                module.Markup.AddRange(body.Markup(function, built[module]));
-            }
-
-            if (module is { TopLevel.Count: > 0, Owner: { } top })
-            {
-                var body = new TypeScriptBody(module, top, modules, graph);
-                module.Node.TopLevel = body.TopLevel(module.TopLevel);
-                foreach (var statement in module.TopLevel)
+                module.Nuxt = _nuxt?.For(module.File.Path);
+                module.AutoImporter = module.Nuxt is { } app ? app
+                    : _vite?.For(module.File.Path)?.AutoImport is { } autoImport && autoImport.Includes(module.File.Path) ? autoImport
+                    : null;
+                if (module.AutoImporter is { } importer)
                 {
-                    module.Markup.AddRange(body.Markup(statement, built[module]));
+                    Referenced(module, importer.InTemplates ? templates.GetValueOrDefault(module.File.Path) : null);
                 }
             }
 
-            module.Markup.Sort((a, b) => (a.At.Line, a.At.Column ?? 0).CompareTo((b.At.Line, b.At.Column ?? 0)));
+            // An import names what another module declares, so imports are read once every module's declarations are.
+            foreach (var module in added)
+            {
+                module.Node = new FileNode
+                {
+                    Path = module.File.Path,
+                    Language = TypeScriptLanguage.LanguageName,
+                    Namespaces = [module.Namespace],
+                    Imports = [.. Imports(module, _modules), .. AutoImports(module, _modules, _exports)],
+                    // A Vue template's markup is read from its file; JSX's with the code, once every module is.
+                    Markup = templates.GetValueOrDefault(module.File.Path) ?? module.Markup
+                };
+                _graph.Files.Add(module.Node);
+            }
+
+            // An initializer's names can be another module's, so initializers are read again once every module is, before the
+            // bodies, whose values can be the fields they give. JSX is markup read with the code it is written in, so its values
+            // are that code's.
+            var built = new Dictionary<Module, HashSet<TypeScriptNode>>();
+            foreach (var module in added)
+            {
+                built[module] = [];
+                foreach (var owner in _graph.Types.Where(x => x.Files.Contains(module.File.Path)))
+                {
+                    foreach (var member in owner.Members)
+                    {
+                        if (module.Initializers.TryGetValue(member, out var initializer))
+                        {
+                            var body = new TypeScriptBody(module, owner, _modules, _graph);
+                            member.Value = body.Initializer(initializer);
+                            module.Markup.AddRange(body.Markup(initializer, built[module]));
+                        }
+                    }
+                }
+            }
+
+            // What a body's calls reach, and what their arguments are, can depend on any module, so bodies are read last.
+            foreach (var module in added)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                foreach (var (member, function, owner) in module.Bodies)
+                {
+                    var body = new TypeScriptBody(module, owner, _modules, _graph);
+                    member.Body = body.Function(function, member.Parameters);
+                    module.Markup.AddRange(body.Markup(function, built[module]));
+                }
+
+                if (module is { TopLevel.Count: > 0, Owner: { } top })
+                {
+                    var body = new TypeScriptBody(module, top, _modules, _graph);
+                    module.Node.TopLevel = body.TopLevel(module.TopLevel);
+                    foreach (var statement in module.TopLevel)
+                    {
+                        module.Markup.AddRange(body.Markup(statement, built[module]));
+                    }
+                }
+
+                module.Markup.Sort((a, b) => (a.At.Line, a.At.Column ?? 0).CompareTo((b.At.Line, b.At.Column ?? 0)));
+            }
         }
+
+        /// <summary>
+        /// The files a Vite project's <c>unplugin-auto-import</c> presets name by name, each specifier resolved from the config's
+        /// folder as an import there would be: relative, or through the <c>tsconfig.json</c> paths that cover the config.
+        /// </summary>
+        private Dictionary<string, string> Presets(ViteProject project, ViteAutoImport autoImport)
+        {
+            var config = TsConfig.For(_root, project.Config, _configs);
+            var presets = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var (name, specifier) in autoImport.Named)
+            {
+                if (Resolve(project.Config, config, null, specifier, _modules).File is { } file)
+                {
+                    presets[name] = file;
+                }
+            }
+
+            return presets;
+        }
+    }
+
+    /// <summary>The custom blocks of the in-scope Vue components (vue-router's <c>&lt;route&gt;</c>), by file.</summary>
+    internal sealed class VueBlocks
+    {
+        public Dictionary<string, IReadOnlyList<VueFile.Block>> ByFile { get; } = new(StringComparer.Ordinal);
     }
 
     /// <summary>How TypeScript's parser reads a file: JSX in <c>.tsx</c> and <c>.jsx</c>, and JavaScript as JavaScript, which may also hold JSX.</summary>
@@ -293,13 +464,14 @@ internal static class TypeScriptReader
     }
 
     /// <summary>
-    /// The imports a Nuxt or Nitro app's auto-imports make for a module (<see cref="NuxtProject.AutoImports"/>): each
-    /// name it uses, in its code or its template, that a module its conventions scan exports, and that it neither declares nor
-    /// imports itself, bound as an import of that export, at where it is first used.
+    /// The imports a framework's auto-imports make for a module (<see cref="IAutoImports"/>: a Nuxt or Nitro app's, or a Vite
+    /// project's <c>unplugin-auto-import</c>): each name it uses, in its code or, where the framework says, its template, that a
+    /// module the framework scans exports, and that it neither declares nor imports itself, bound as an import of that export,
+    /// from <c>#imports</c> as unimport (behind both) names it, at where it is first used.
     /// </summary>
     private static IEnumerable<ImportNode> AutoImports(Module module, IReadOnlyDictionary<string, Module> modules, Dictionary<Module, IReadOnlyList<(string Name, bool TypeOnly, Module From)>> exports)
     {
-        if (module.Nuxt is not { } app || module.Referenced.Count == 0)
+        if (module.AutoImporter is not { } app || module.Referenced.Count == 0)
         {
             yield break;
         }
@@ -345,7 +517,7 @@ internal static class TypeScriptReader
             return cached;
         }
 
-        if (!seen.Add(module) || module.File.Path.EndsWith(".vue", StringComparison.OrdinalIgnoreCase))
+        if (!seen.Add(module) || module.Vue)
         {
             return [];
         }
@@ -405,35 +577,62 @@ internal static class TypeScriptReader
             }
         }
 
-        foreach (var markup in template?.SelectMany(x => x.DescendantsAndSelf()) ?? [])
+        // A template's expressions, read as expressions (VueExpressions): the names a v-for or a slot declares are the
+        // template's own, so none of them is a global.
+        var nodes = template?.SelectMany(x => x.DescendantsAndSelf()).ToList() ?? [];
+        var local = new HashSet<string>(StringComparer.Ordinal);
+        var expressions = new List<(string Text, Span At)>();
+        foreach (var markup in nodes)
         {
-            var expressions = markup.Attributes.Where(x => x.Directive is not null && x.Value is not null).Select(x => x.Value!)
-                .Concat(markup.Content?.Parts.Select(x => x.Text) ?? []);
-            foreach (var expression in expressions)
+            foreach (var attribute in markup.Attributes.Where(x => x.Directive is not null && x.Value is not null))
             {
-                foreach (Match name in TemplateName.Matches(expression))
+                if (attribute.Directive == "slot")
                 {
-                    module.Referenced.TryAdd(name.Value, markup.At);
+                    local.UnionWith(VueExpressions.FreeIdentifiers(attribute.Value!));
                 }
+                else if (attribute.Directive == "for")
+                {
+                    var (aliases, source) = VueExpressions.SplitFor(attribute.Value!);
+                    local.UnionWith(aliases);
+                    expressions.Add((source, markup.At));
+                }
+                else
+                {
+                    expressions.Add((attribute.Value!, markup.At));
+                }
+            }
+
+            expressions.AddRange(markup.Values.Select(x => (x.Text, markup.At)));
+        }
+
+        foreach (var (text, at) in expressions)
+        {
+            foreach (var name in VueExpressions.FreeIdentifiers(text).Where(x => !local.Contains(x)))
+            {
+                module.Referenced.TryAdd(name, at);
             }
         }
     }
-
-    private static readonly Regex TemplateName = new(@"(?<![\w$.'""`])[A-Za-z_$][\w$]*");
 
     /// <summary>
     /// The in-scope module an import's specifier names (code-reader.md, The TypeScript reader: resolution is declared): a
     /// relative path, or one <c>tsconfig.json</c>'s <c>paths</c> or <c>baseUrl</c> maps, with or without its extension, or a
     /// folder's <c>index</c>. A package's, or a file out of scope, is none.
     /// </summary>
-    private static (Module? Module, string? File) Resolve(Module from, string specifier, IReadOnlyDictionary<string, Module> modules)
+    private static (Module? Module, string? File) Resolve(Module from, string specifier, IReadOnlyDictionary<string, Module> modules) =>
+        Resolve(from.File.Path, from.Config, from.Nuxt, specifier, modules);
+
+    /// <param name="from">The importing file's path.</param>
+    /// <param name="config">The <c>tsconfig.json</c> that covers it.</param>
+    /// <param name="nuxt">The Nuxt app it is in, whose aliases it sees.</param>
+    private static (Module? Module, string? File) Resolve(string from, TsConfig? config, NuxtProject? nuxt, string specifier, IReadOnlyDictionary<string, Module> modules)
     {
         var bases = new List<string>();
         if (specifier.StartsWith("./", StringComparison.Ordinal) || specifier.StartsWith("../", StringComparison.Ordinal) || specifier is "." or "..")
         {
-            bases.Add(TsConfig.Normalize(TsConfig.Join(TsConfig.Folder(from.File.Path), specifier)));
+            bases.Add(TsConfig.Normalize(TsConfig.Join(TsConfig.Folder(from), specifier)));
         }
-        else if (from.Config is { } config)
+        else if (config is not null)
         {
             foreach (var (pattern, targets) in config.Paths)
             {
@@ -452,7 +651,7 @@ internal static class TypeScriptReader
         }
 
         // A Nuxt app's aliases (~/composables/x, #shared/types), which its generated tsconfig maps and no file in scope states.
-        foreach (var (prefix, folder) in from.Nuxt?.Aliases ?? [])
+        foreach (var (prefix, folder) in nuxt?.Aliases ?? [])
         {
             if (specifier.StartsWith(prefix, StringComparison.Ordinal))
             {
@@ -583,13 +782,13 @@ internal static class TypeScriptReader
     /// <summary>What one module declares: its types, its module members or component, and what it runs.</summary>
     private sealed class Declarations(Module module, CodeGraph graph)
     {
-        private readonly bool _vue = module.File.Path.EndsWith(".vue", StringComparison.OrdinalIgnoreCase);
+        private readonly bool _vue = module.Vue;
 
         public void Read()
         {
             if (_vue)
             {
-                var name = FileName(module.File.Path)[..^4];
+                var name = ModuleName(FileName(module.File.Path));
                 var statements = module.File.Root.List("statements");
                 Add(module.Owner = new TypeNode
                 {
@@ -1518,7 +1717,8 @@ internal static class TypeScriptReader
 
         /// <summary>
         /// Vue's compiler macros in a component's script: <c>defineProps</c> (also inside <c>withDefaults</c>) gives its props,
-        /// as properties; <c>defineEmits</c> its emits, as events; <c>defineModel</c> a two-way prop.
+        /// as properties; <c>defineEmits</c> its emits, as events; <c>defineModel</c> a two-way prop, and Vue Macros'
+        /// <c>defineModels</c> one for each property of its type.
         /// </summary>
         /// <returns>The call is one.</returns>
         private bool Macro(TypeScriptNode call, TypeScriptNode? declaration)
@@ -1602,6 +1802,18 @@ internal static class TypeScriptReader
                     var name = macro.List("arguments").FirstOrDefault() is { Kind: "StringLiteral" } named ? named.Value! : "modelValue";
                     var type = macro.List("typeArguments").FirstOrDefault() is { } t ? TypeRef(t, module.Strict) : null;
                     component.Members.Add(Member(declaration ?? macro, "property", type, [], name: name, access: "public", extra: ["model"]));
+                    return true;
+                }
+                case "defineModels":
+                {
+                    // Vue Macros' defineModels<{ modelValue: string }>(): a two-way prop for each property of its type, as
+                    // defineModel gives one; one marked optional (modelValue?: string) may be given none.
+                    var declared = macro.List("typeArguments").FirstOrDefault() is { } typed && typed.Is("TypeReference")
+                        && module.File.Root.List("statements").FirstOrDefault(x => x.Kind is "InterfaceDeclaration" or "TypeAliasDeclaration" && x["name"]?.Value == typed["typeName"]?.Value) is { } named
+                            ? named.Is("InterfaceDeclaration") ? named.List("members") : named["type"]?.List("members") ?? []
+                            : macro.List("typeArguments").FirstOrDefault()?.List("members") ?? [];
+                    component.Members.AddRange(declared.Where(x => x.Is("PropertySignature")).Select(x =>
+                        Member(x, "property", Typed(x["type"], x), x.List("modifiers"), access: "public", extra: ["model"])));
                     return true;
                 }
                 case "defineExpose" or "defineOptions" or "defineSlots":

@@ -152,7 +152,7 @@ internal static class ReactCode
     /// Angular one (a class its <c>@Component</c> decorator declares).
     /// </summary>
     public static bool IsReact(TypeNode? type) =>
-        type is { Kind: "component" } && UiCode.IsTypeScript(type) && !type.Files.Any(x => x.EndsWith(".vue", StringComparison.OrdinalIgnoreCase))
+        type is { Kind: "component" } && UiCode.IsTypeScript(type) && !Vue.VueCode.IsVue(type)
         && !type.Attributes.Any(x => x.Name == "Component");
 
     /// <summary>A class component: it extends React's <c>Component</c> or <c>PureComponent</c>.</summary>

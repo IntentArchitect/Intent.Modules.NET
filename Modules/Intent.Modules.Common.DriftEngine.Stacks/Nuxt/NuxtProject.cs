@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.Nuxt;
 
@@ -11,7 +12,7 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.Nuxt;
 /// in the code states them: the TypeScript reader takes both from here, as Nuxt's documented defaults and the folders the
 /// config adds under <c>imports.dirs</c>. A Nitro app (a <c>nitro.config</c> file) is one with a server folder only.
 /// </summary>
-public sealed class NuxtProject
+public sealed class NuxtProject : IAutoImports
 {
     private static readonly string[] NuxtConfigs = ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs", "nuxt.config.mts"];
     private static readonly string[] NitroConfigs = ["nitro.config.ts", "nitro.config.js", "nitro.config.mjs", "nitro.config.mts"];
@@ -50,6 +51,9 @@ public sealed class NuxtProject
 
     /// <summary>What <c>imports.imports</c> adds by name: each name and the file it is imported from.</summary>
     public IReadOnlyDictionary<string, string> Presets { get; }
+
+    /// <summary>A Nuxt app's templates see its auto-imports.</summary>
+    public bool InTemplates => true;
 
     /// <summary>The file is the app's: under its root.</summary>
     public bool Holds(string file) => Root.Length == 0 || file.StartsWith(Root + "/", StringComparison.Ordinal);

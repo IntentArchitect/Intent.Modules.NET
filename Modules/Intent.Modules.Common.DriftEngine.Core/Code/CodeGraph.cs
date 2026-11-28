@@ -838,6 +838,13 @@ public sealed class MarkupNode
     /// </summary>
     public LiteralNode? Content { get; init; }
 
+    /// <summary>
+    /// The values written directly inside it, in order, whatever else it holds: Vue's <c>{{ item.name }}</c> beside a
+    /// <c>&lt;button&gt;</c> too, where <see cref="Content"/> is null. Each is its code, with where it is. Empty when it holds
+    /// none, or its language doesn't read them apart from <see cref="Content"/>.
+    /// </summary>
+    public IReadOnlyList<ValueNode> Values { get; init; } = [];
+
     public required Span At { get; init; }
 
     /// <summary>The element as written, the elements inside it included, as markup's canonical text (<see cref="CanonicalText.OfMarkup"/>).</summary>
