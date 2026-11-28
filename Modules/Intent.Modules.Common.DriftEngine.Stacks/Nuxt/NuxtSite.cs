@@ -117,13 +117,13 @@ internal sealed class NuxtSite
         var meta = TypeScriptSyntax.Of(code)?.Trees.GetValueOrDefault(file)?.Root.Descendants()
             .FirstOrDefault(x => x.Is("CallExpression") && x["expression"]?.Value == "definePageMeta")?.List("arguments").FirstOrDefault();
         var routes = Property(meta, "path") is { } path && StringOf(path) is { } written
-            ? Variants(written)
-            : Variants("/" + string.Join("/", segments.Where(x => x != "index").Select(Segment)));
+            ? FileRouteSyntax.Variants(written)
+            : FileRouteSyntax.Variants("/" + string.Join("/", segments.Where(x => x != "index").Select(x => FileRouteSyntax.Segment(x, "(.*)*"))));
         foreach (var alias in Property(meta, "alias") is { } aliases ? (aliases.Is("ArrayLiteralExpression") ? aliases.List("elements") : [aliases]) : [])
         {
             if (StringOf(alias) is { } text)
             {
-                routes.AddRange(Variants(text));
+                routes.AddRange(FileRouteSyntax.Variants(text));
             }
         }
 
@@ -134,59 +134,6 @@ internal sealed class NuxtSite
         var children = relative + "/";
         var parent = files.Any(x => x.EndsWith(".vue", StringComparison.OrdinalIgnoreCase) && x.Contains("/pages/" + children, StringComparison.Ordinal));
         return new NuxtPage(file, component, name, routes.Distinct().ToList(), middleware, parent);
-    }
-
-    /// <summary>A file's segment in vue-router's syntax: <c>[id]</c> is <c>:id</c>, <c>[[id]]</c> <c>:id?</c>, <c>[...slug]</c> <c>:slug(.*)*</c>.</summary>
-    private static string Segment(string segment)
-    {
-        var text = new StringBuilder();
-        for (var i = 0; i < segment.Length;)
-        {
-            if (segment[i] != '[')
-            {
-                text.Append(segment[i++]);
-                continue;
-            }
-
-            var optional = segment.AsSpan(i).StartsWith("[[");
-            var close = segment.IndexOf(optional ? "]]" : "]", i, StringComparison.Ordinal);
-            if (close < 0)
-            {
-                text.Append(segment[i..]);
-                break;
-            }
-
-            var inner = segment[(i + (optional ? 2 : 1))..close];
-            text.Append(inner.StartsWith("...", StringComparison.Ordinal) ? $":{inner[3..]}(.*)*" : optional ? $":{inner}?" : $":{inner}");
-            i = close + (optional ? 2 : 1);
-        }
-
-        return text.ToString();
-    }
-
-    /// <summary>
-    /// A route, and where it has an optional parameter alone in a segment, the routes it stands for without and with it, as
-    /// a model may state either: <c>/:server?/@:account</c> is also <c>/@:account</c> and <c>/:server/@:account</c>.
-    /// </summary>
-    private static List<string> Variants(string route)
-    {
-        var routes = new List<List<string>> { new() };
-        var segments = route.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        foreach (var segment in segments)
-        {
-            var optional = segment.StartsWith(':') && segment.EndsWith('?') && segment.IndexOf(':', 1) < 0;
-            routes = routes.SelectMany(x => optional
-                ? new List<List<string>> { x, new(x) { segment[..^1] } }
-                : [new List<string>(x) { segment }]).ToList();
-        }
-
-        var all = routes.Select(x => "/" + string.Join("/", x)).ToList();
-        if (segments.Any(x => x.StartsWith(':') && x.EndsWith('?')))
-        {
-            all.Insert(0, "/" + string.Join("/", segments));
-        }
-
-        return all;
     }
 
     /// <summary>Nuxt's own name for a page: its segments without brackets, joined with <c>-</c>, a last <c>index</c> dropped.</summary>

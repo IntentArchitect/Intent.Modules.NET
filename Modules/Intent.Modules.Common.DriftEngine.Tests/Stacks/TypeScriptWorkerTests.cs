@@ -57,7 +57,7 @@ public class TypeScriptWorkerTests
             }
 
             var graph = new CodeGraph();
-            new TypeScriptExtension(node).Languages.Single().Read(root, ["a.ts", .. extra.Select(x => x.Path)], graph, TestContext.Current.CancellationToken);
+            new TypeScriptExtension(node).Languages.First().Read(root, ["a.ts", .. extra.Select(x => x.Path)], graph, TestContext.Current.CancellationToken);
             return graph;
         }
         finally

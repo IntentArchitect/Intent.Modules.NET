@@ -757,7 +757,7 @@ public class TypeScriptFactsTests
             }
 
             var graph = new CodeGraph();
-            var language = new TypeScriptExtension(node).Languages.Single();
+            var language = new TypeScriptExtension(node).Languages.First();
             language.Read(root, files.Select(x => x.Path).Where(language.Reads).ToList(), graph, TestContext.Current.CancellationToken);
             return graph;
         }

@@ -1795,3 +1795,98 @@ export default App;
   ]
 }
 ```
+
+## vue-markdown-components
+
+A Vite app's `unplugin-vue-markdown` compiles Markdown into Vue components, and its config says which: vue-router's file-based routing routes `src/pages`' `.md` files (its `extensions` name `.md`), and `unplugin-vue-components` registers `src/components`' (its `extensions` name `md`). So `about.md` is a page at `/about` and `Notice.md` a component, each read as a `.vue` file is: its script with TypeScript, its Markdown's HTML and components as its template. A `<script setup>` shown in a fenced code block is text, not the page's code. A Markdown file elsewhere is documentation, which no reader claims.
+
+```json case
+{ "phase": "later", "kinds": ["component.kind", "page.route", "intent.uses"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "site", "name": "Site", "type": "User Interface Package",
+        "elements": [
+          { "id": "pages", "type": "Folder", "name": "pages", "children": [
+            { "id": "about-page", "type": "Page", "name": "about", "stereotypes": { "Page": { "Route": "/about" } } }
+          ] },
+          { "id": "components", "type": "Folder", "name": "components", "children": [
+            { "id": "notice", "type": "Component", "name": "Notice" }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "about-shows-notice", "type": "Composition", "source": { "element": "about-page" }, "target": { "element": "notice" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "site", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" }, { "Glob": "docs/**", "Scope": "Out", "Reason": "Documentation" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file vite.config.ts
+import Vue from '@vitejs/plugin-vue'
+import Components from 'unplugin-vue-components/vite'
+import Markdown from 'unplugin-vue-markdown/vite'
+import { defineConfig } from 'vite'
+import VueRouter from 'vue-router/vite'
+
+export default defineConfig({
+  plugins: [
+    VueRouter({ extensions: ['.vue', '.md'] }),
+    Vue({ include: [/\.vue$/, /\.md$/] }),
+    Components({ extensions: ['vue', 'md'] }),
+    Markdown({}),
+  ],
+})
+```
+
+```markdown file src/pages/about.md
+---
+title: About
+---
+
+<script setup lang="ts">
+const year = new Date().getFullYear()
+</script>
+
+# About us, since {{ year }}
+
+<Notice />
+
+~~~vue
+<script setup>
+const shown = 'only as text'
+</script>
+~~~
+```
+
+```markdown file src/components/Notice.md
+**Note:** prices include tax.
+```
+
+```markdown file docs/guide.md
+# How the site is built
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "component.kind", "element": "about-page", "outcome": "verified", "actual": "Page" },
+    { "kind": "page.route", "element": "about-page", "outcome": "verified", "expected": "about", "actual": "about" },
+    { "kind": "component.kind", "element": "notice", "outcome": "verified", "actual": "Component" },
+    { "kind": "intent.uses", "element": "about-shows-notice", "outcome": "verified", "at": "src/pages/about.md:11" }
+  ],
+  "findings": [
+    { "rule": "scope/unread", "count": 0 },
+    { "rule": "claim/component.kind", "count": 0 }
+  ]
+}
+```

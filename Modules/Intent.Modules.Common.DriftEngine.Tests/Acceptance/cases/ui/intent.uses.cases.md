@@ -1809,3 +1809,105 @@ export default ProfileContent;
   ]
 }
 ```
+
+## vue-vite-auto-imports
+
+A Vite app's `unplugin-auto-import` makes what `src/composables` and `src/stores` export global, in scripts and, with `vueTemplate: true`, in templates. So the footer uses `dark` by calling `toggleDark()` in its template and the cart page uses `cart` by calling `useCartStore()` in its script, neither importing it. The cart page names `isDark` only in a string, which is no use of it, so its Uses of `dark` is contradicted.
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses"], "requirements": ["R2", "R3", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "storefront", "name": "Storefront", "type": "User Interface Package",
+        "elements": [
+          { "id": "pages", "type": "Folder", "name": "pages", "children": [
+            { "id": "cart-page", "type": "Page", "name": "CartPage" }
+          ] },
+          { "id": "components", "type": "Folder", "name": "components", "children": [
+            { "id": "footer", "type": "Component", "name": "TheFooter" }
+          ] },
+          { "id": "composables", "type": "Folder", "name": "composables", "children": [
+            { "id": "dark", "type": "UI Service", "name": "dark" }
+          ] },
+          { "id": "stores", "type": "Folder", "name": "stores", "children": [
+            { "id": "cart", "type": "Store", "name": "cart" }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "footer-uses-dark", "type": "Uses", "source": { "element": "footer" }, "target": { "element": "dark" } },
+        { "id": "cart-uses-cart", "type": "Uses", "source": { "element": "cart-page" }, "target": { "element": "cart" } },
+        { "id": "cart-uses-dark", "type": "Uses", "source": { "element": "cart-page" }, "target": { "element": "dark" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file vite.config.ts
+import Vue from '@vitejs/plugin-vue'
+import AutoImport from 'unplugin-auto-import/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    Vue(),
+    AutoImport({
+      imports: ['vue', 'pinia'],
+      dirs: ['src/composables', 'src/stores'],
+      vueTemplate: true,
+    }),
+  ],
+})
+```
+
+```typescript file src/composables/dark.ts
+export const isDark = ref(false)
+
+export function toggleDark() {
+  isDark.value = !isDark.value
+}
+```
+
+```typescript file src/stores/cart.ts
+export const useCartStore = defineStore('cart', () => ({ lines: ref<string[]>([]) }))
+```
+
+```vue file src/components/TheFooter.vue
+<template>
+  <button @click="toggleDark()">Theme</button>
+</template>
+```
+
+```vue file src/pages/CartPage.vue
+<script setup lang="ts">
+const cart = useCartStore()
+</script>
+
+<template>
+  <p :title="'isDark'">{{ cart.lines.length }}</p>
+</template>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "footer-uses-dark", "outcome": "verified", "at": "src/components/TheFooter.vue:2" },
+    { "kind": "intent.uses", "element": "cart-uses-cart", "outcome": "verified", "at": "src/pages/CartPage.vue:2" },
+    { "kind": "intent.uses", "element": "cart-uses-dark", "outcome": "contradicted", "expected": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "severity": "error", "subject": "cart-uses-dark" },
+    { "rule": "claim/intent.uses", "subject": "footer-uses-dark", "count": 0 }
+  ]
+}
+```

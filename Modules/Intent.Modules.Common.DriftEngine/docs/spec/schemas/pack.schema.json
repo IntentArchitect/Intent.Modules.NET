@@ -35,7 +35,10 @@
     "kinds": { "$ref": "claim-kinds.schema.json" },
     "vocabulary": { "type": "object", "additionalProperties": { "$ref": "vocabulary.schema.json" } },
     "conventions": { "type": "object", "additionalProperties": { "$ref": "conventions.schema.json" } },
-    "profiles": { "type": "object", "additionalProperties": { "$ref": "language-profile.schema.json" } },
+    "profiles": { "type": "object", "additionalProperties": { "oneOf": [
+      { "$ref": "language-profile.schema.json" },
+      { "type": "string", "description": "Another profile's name in this pack, for a language whose code is that one's (vue-markdown is typescript)." }
+    ] } },
     "note": { "type": "string" }
   },
   "$defs": {

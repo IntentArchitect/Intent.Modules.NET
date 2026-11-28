@@ -41,4 +41,25 @@ internal static class VueFile
     }
 
     private static string Blank(string text) => new(text.Select(x => x is '\n' or '\r' ? x : ' ').ToArray());
+
+    private static readonly Regex Custom = new(@"<(?<tag>route)\b(?<attributes>[^>]*)>(?<content>.*?)</\k<tag>\s*>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// A single-file component's custom block that says something about it: vue-router's <c>&lt;route&gt;</c>, with the
+    /// language its content is written in (<c>lang</c>, JSON5 when none) and the line its content starts on.
+    /// </summary>
+    public sealed record Block(string Tag, string? Lang, string Content, int Line);
+
+    /// <summary>The file's custom blocks vue-router reads (<c>&lt;route&gt;</c>), outside comments.</summary>
+    public static IReadOnlyList<Block> CustomBlocks(string file)
+    {
+        var visible = Comment.Replace(file, x => new string(' ', x.Length));
+        return Custom.Matches(visible)
+            .Select(x => new Block(
+                x.Groups["tag"].Value.ToLowerInvariant(),
+                Lang.Match(x.Groups["attributes"].Value) is { Success: true } lang ? lang.Groups["lang"].Value.ToLowerInvariant() : null,
+                file.Substring(x.Groups["content"].Index, x.Groups["content"].Length),
+                file.AsSpan(0, x.Groups["content"].Index).Count('\n') + 1))
+            .ToList();
+    }
 }

@@ -33,6 +33,12 @@ internal static class VueTemplate
     public static IReadOnlyList<MarkupNode> Read(string path, string text) => new Parser(path, text, VueDialect.Instance).Template();
 
     /// <summary>
+    /// Text that is a Vue template as a whole, not a single-file component: a Markdown component's body, with its code already
+    /// blanked (MarkdownFile), its elements at the top level.
+    /// </summary>
+    public static IReadOnlyList<MarkupNode> ReadFragment(string path, string text) => new Parser(path, text, VueDialect.Instance).Document();
+
+    /// <summary>
     /// A whole file, or a template string, as HTML in another framework's dialect: its elements at the top level, read by the
     /// same rules as a Vue template's, with the dialect's components and directives (an Angular component template).
     /// </summary>
@@ -397,6 +403,7 @@ internal static class VueTemplate
                 : MarkupParts.Content(element.Children.Select(x => x is Interpolation interpolation
                     ? new MarkupParts.Part(true, interpolation.Code, SpanAt(x.Start, x.End))
                     : new MarkupParts.Part(false, text[x.Start..x.End], SpanAt(x.Start, x.End))).ToList()),
+            Values = element.Children.OfType<Interpolation>().Select(x => new ValueNode { Text = x.Code.Trim(), At = SpanAt(x.Start, x.End) }).ToList(),
             At = at,
             TextOf = () => CanonicalText.OfMarkup(text[element.Start..element.End])
         };

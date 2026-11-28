@@ -18,9 +18,12 @@ internal static class UiCode
     public static string? Bound(ClaimContext context, string name) =>
         context.Claim.Bindings?.GetValueOrDefault(name) is { Length: > 0 } value ? value.Trim() : null;
 
-    private static readonly string[] Extensions = [".ts", ".tsx", ".mts", ".cts", ".vue", ".js", ".jsx", ".mjs", ".cjs"];
+    private static readonly string[] Extensions = [".ts", ".tsx", ".mts", ".cts", ".vue", ".js", ".jsx", ".mjs", ".cjs", ".md"];
 
-    /// <summary>A file the TypeScript language reads: TypeScript, JavaScript or a Vue single-file component.</summary>
+    /// <summary>
+    /// A file the TypeScript language reads: TypeScript, JavaScript or a Vue single-file component. A <c>.md</c> file is one
+    /// where it declares code at all: the TypeScript reader reads Markdown only as the Vue components a Vite project compiles.
+    /// </summary>
     public static bool IsTypeScript(string path) => Extensions.Any(x => path.EndsWith(x, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Code a TypeScript or JavaScript file declares.</summary>

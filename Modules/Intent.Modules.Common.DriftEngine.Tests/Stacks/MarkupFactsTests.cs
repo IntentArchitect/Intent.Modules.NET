@@ -58,7 +58,7 @@ public class MarkupFactsTests
             """)
     ]);
 
-    private static readonly CodeGraph Vue = ReadAll(new TypeScriptExtension().Languages.Single(),
+    private static readonly CodeGraph Vue = ReadAll(new TypeScriptExtension().Languages.First(),
     [
         ("src/pages/CatalogPage.vue", """
             <script setup lang="ts">
