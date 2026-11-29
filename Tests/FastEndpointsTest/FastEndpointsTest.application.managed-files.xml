@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="3a41b4eb-4b1f-4028-91a4-9225b2873c35">
-  <file path=".agents/instructions/csharp-guidelines.md" templateId="Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration" />
   <file path=".agents/skills/application-service-implementation/SKILL.md" templateId="Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate" />
   <file path=".agents/skills/domain-entity/SKILL.md" templateId="Intent.Entities.DomainEntitySkill" />
   <file path=".agents/skills/domain-services/SKILL.md" templateId="Intent.DomainServices.DomainServiceSkill" />
@@ -72,6 +71,7 @@
   <file path="FastEndpointsTest.Api/FastEndpoints/ServiceDispatch/ServiceDispatchWithoutImplementation/QueryNoImpl5Endpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
   <file path="FastEndpointsTest.Api/FastEndpoints/ServiceDispatch/ServiceDispatchWithoutImplementation/QueryNoImpl6AsyncEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
   <file path="FastEndpointsTest.Api/FastEndpoints/ServiceDispatch/ServiceDispatchWithoutImplementation/QueryNoImpl7AsyncEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
+  <file path="FastEndpointsTest.Api/FastEndpoints/ServiceDispatch/ServiceDispatchWithoutImplementation/QueryNoReturnTypeEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
   <file path="FastEndpointsTest.Api/FastEndpoints/SimpleProductsService/CreateSimpleProductEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
   <file path="FastEndpointsTest.Api/FastEndpoints/SimpleProductsService/DeleteSimpleProductEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
   <file path="FastEndpointsTest.Api/FastEndpoints/SimpleProductsService/FindSimpleProductByIdEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />

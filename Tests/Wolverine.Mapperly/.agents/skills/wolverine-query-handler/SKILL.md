@@ -2,145 +2,49 @@
 name: wolverine-query-handler
 description: Implements business logic in Wolverine query handler Handle methods. MUST load before creating or editing any query handler e.g. *QueryHandler.cs.
 template-id: Intent.Application.Wolverine.QueryHandlerSkillTemplate
-contentHash: 5A5C68B652AB225A3BFFD9F997B7E122983A6EEFD7158582F6DCB377363CDD0F
+contentHash: AA96DA1C56F5AA3FC692F4E3FDB9A056FD4ABA5EEDE904E28CBBA222EA41E689
 ---
 # Wolverine Query Handler
 
-Implement query handler business logic inside an existing handler file. Keep handlers aligned with the modeled domain and existing query patterns while protecting architectural boundaries.
+Fill in the `Handle` method of an existing query handler. Its signature is generated; only the body is yours.
 
-## Core rules
+## Rules
 
-- Treat the existing handler file as the starting point. Update the `Handle` method rather than rewriting unrelated code.
-- NEVER modify the method signature of the Handle method.
-- ALWAYS if you modify the `Handle` method, ensure that the `IntentManaged` attribute indicates that the body of the method must be in `Mode.Ignore` (e.g. `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]`).
-- Inject only dependencies from the Domain or Application layers.
-- Never introduce direct dependencies on infrastructure packages or infrastructure types in the handler, including Entity Framework, Dapper, concrete DbContexts, SQL clients, or vendor-specific read/query APIs.
-- If data access is required, favor using an existing repository abstraction from the Domain or Application layers, but extend them if required .
-- ALWAYS if the response requires any aggregation (Count/Sum/Average/Min/Max/First/Last/GroupBy), the service MUST NOT compute it in memory. The handler MUST call a Domain/Application abstraction that returns an aggregated result/summary/shaped dataset. If no suitable method exists, the assistant must extend the appropriate repository/read abstraction (contract first, then implementation) and then call it. No temporary in-service aggregation is allowed.
-- Follow the modeled domain language already present in the codebase, including terms for statuses, projections, identities, filters, and business concepts.
-- Search the codebase for similar query handlers, read models, repository methods, projections, pagination patterns, and mapping conventions before inventing a new approach.
-- Add private helper methods inside the handler when they improve readability, mapping clarity, or reuse of branching/query composition logic.
-- Keep the handler focused on orchestrating retrieval, filtering, and mapping. Push reusable rules or interpretation logic into existing domain/application abstractions when nearby code already uses them.
-- Assume there is an ambient unit of work save in place unless nearby code shows otherwise. Explicitly save only when needed by the use case, such as when a surrogate key must be returned before control leaves the handler, or when an existing local convention requires an explicit save.
-- Wolverine handlers are plain classes discovered by naming/parameter convention. NEVER make the handler implement a request/handler interface such as `IRequestHandler` - Wolverine handlers do not use one.
+- Mark `Handle` with `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` when you write its body.
+- Wolverine handlers are plain classes found by naming convention. Never make one implement a handler interface such as `IRequestHandler`.
+- Change only what the task needs. Leave the rest of the file as it is, and keep unrelated refactors out.
+- Start by reading the handler, its query and response, the repository interfaces and the domain types it reads, and work out the intended result from their names and from nearby features.
+- Inject only Domain and Application types. No Entity Framework, Dapper, `DbContext`, SQL client or other infrastructure type belongs in a handler.
+- Let the domain model drive the code: use its statuses, identities and business terms rather than names of your own.
+- Read through repository interfaces. Filter, sort and page in the query the repository runs, never in memory after loading everything.
+- Apply the same business filters and visibility rules as nearby handlers (for example ownership, tenant, status or soft-delete), and load only what the response needs.
+- Never aggregate in memory (Count, Sum, GroupBy and the like). Call a repository method that returns the result.
+- When a repository method is missing: if a designer will use it, for example mapped from a command or query, model it as a repository operation; otherwise add it by hand to the repository interface and the repository. Name it for the domain intent (`ListByCriteriaAsync`, `GetSummaryAsync`), not for storage, and keep storage details such as includes, joins and SQL out of the handler.
+- Look for similar query handlers, repository methods and projections before writing, and follow the nearest one for paging, sorting, mapping and the response shape. Don't invent a new approach where one exists.
+- A query changes no state.
+- Pass the `cancellationToken` to every async call.
+- Private helper methods in the handler are fine when they make filtering or mapping easier to read.
+- Before finishing, review your code against every rule in this skill, the sections below included.
 
-## Workflow
+## Persistence (EF Core)
 
-1. Inspect the existing handler, request, response, repository or read-service abstractions, and related domain/read-model types.
-2. Search for code usages of:
-  - similar query handlers
-  - projection or DTO mapping patterns
-  - pagination, sorting, filtering, and authorization rules
-  - repository or read-service methods serving similar data
-3. Infer the intended read behavior from the request shape, response contract, naming, and nearby feature implementations.
-4. Implement the `Handle` method using existing query patterns first.
-5. If the handler needs missing DAL capabilities, extend the relevant repository or read abstraction in an allowed layer instead of introducing infrastructure access into the handler.
-6. Add focused private helper methods when they make filtering, mapping, or result composition easier to understand.
-7. Ensure cancellation tokens are threaded through async calls where applicable.
-8. Verify the final code preserves layer boundaries and avoids infrastructure leakage.
+- `Include` and `ThenInclude` are Infrastructure-only. Owned children load with their parent, and lazy loading with proxies is enabled, so navigation properties load when accessed. If that would mean many lazy loads, move the loading into a repository method.
 
-## Query-specific guidance
+## Mapping (Mapperly)
 
-Queries usually read and shape data. Prefer patterns like these when supported by the surrounding codebase:
+- Return entity-shaped `*Dto` types through a Mapperly mapper, not `new XxxDto { … }`. Before you use one, find the `[Mapper]` partial class with its mapping method, for example `CustomerToCustomerDto(Customer customer)`; a mapper for a different entity does not count. If there is none, add it, nested mappers (`[UseMapper]`) and list overloads included, as `Mappings/<Aggregate>/<Entity>DtoMapper.cs` in the Application project, and register a new mapper the way the existing ones are, usually `services.AddSingleton<CustomerDtoMapper>()`.
+- Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapper is not a reason, not even for now: add it first.
 
-- retrieve through an existing repository or read abstraction
-- apply business-relevant filters and visibility rules consistently with nearby handlers
-- reuse established paging, sorting, and projection conventions
-- map to the existing response contract with minimal surprise
-- avoid over-fetching or domain mutation in the query flow
-
-## Repository and read abstraction guidance
-
-When a needed read capability is missing:
-
-- Extend the existing repository or read abstraction closest to the business concept.
-- Keep method signatures expressive in domain/application terms rather than storage terms.
-- Prefer names such as `GetDetailsAsync`, `ListByCriteriaAsync`, `SearchActive...Async`, or `GetSummaryAsync` over schema-oriented names.
-- Do not explain or encode infrastructure implementation details in the handler.
-- Do not reference EF includes, Dapper SQL, joins, or storage-specific tuning from the handler.
-
-## EF Related Data Loading guidance
-
-- NEVER use `Include` or `ThenInclude` in the Application Layer, these are only available in the Infrastructure layer.
-- Lazy loading with proxies is enabled. 
-- Entities are configured using the `Owns` apis, so compsitional children will be automatically loaded with their parents.
-- You can rely on navigation properties being automatically loaded when accessed.
-- (CRITICAL) If your implementation will cause a lot of Lazy loading consider other alternatives, like moving the data loading into the repository layer.
-
-## Unit of Work guidance
-
-- SaveChanges rule (STRICT): Do not call UnitOfWork.SaveChangesAsync(...) / SaveChangesAsync(...) in a handler/service method unless the operation returns a payload that requires DB-generated values, such as a generated Id, surrogate key, RowVersion/concurrency token, DB-generated timestamp, or computed column.
-- If the operation returns Unit, void, Task, or IRequest with no result: do not call SaveChangesAsync.
-- If the operation returns an identifier or DTO that needs generated fields: call SaveChangesAsync before returning.
-- If unsure, omit SaveChangesAsync and assume an outer unit-of-work/pipeline commit.
-- When reviewing code, remove SaveChangesAsync unless there is a clear generated-value or immediate-commit requirement.
-
-## Entity Framework repository guidance
-
-- Repository update rule (STRICT): Do not call repository.Update(...) / repo.Update(...) when using EF repositories.
-- EF tracks loaded entities automatically. Modify the entity properties directly and let the Unit of Work persist the tracked changes.
-- Only call Add/Create/Delete operations when inserting or removing entities.
-- When reviewing code, remove unnecessary Update calls for entities loaded from an EF repository.
-
-## Mapperly guidance
-
-- Any read/query method, including query handlers and application services, that returns Application-layer DTOs (`*Dto`) derived from Domain entities **MUST** use Mapperly.
-    - Do not manually construct DTOs (`new XxxDto { ... }`) on read/query paths.
-- **Mapperly gate (absolute):** If you write `new XxxDto`, `.Select(x => new XxxDto...)`,
-    - **Branch A (verify):** locate a `[Mapper]` partial class with the required mapping
-    - **Branch B (create):** if no such mapper exists, that absence is itself the trigger to
-    - **No assumptions allowed** (an existing mapper class for a *different* entity is not verification).
-    - Before writing the handler/service, state explicitly which branch was taken:
-- **Registration assumption (do not block on DI):**
-    - Assume mappers are registered as singletons per the project's existing DI style
-    - Do not delay mapper creation because DI registration isn't currently visible.
-    - Only add registration if you are the one creating a brand-new mapper class; otherwise leave DI alone.
-- Manual DTO construction is allowed only when the DTO is a non-entity-shaped view model/aggregation
-    - This must include an inline code comment explaining why Mapperly is not reasonable.
-    - "Mapping doesn't exist yet" is not a valid exception.
-- If you can't find any existing mappings, create them in the same project as the services under:
-    - `./Mappings/<FeatureOrAggregate>/<Entity>DtoMapper.cs`
-
-**Example:**
+**Example**
 ```csharp
+// Mappings/Customers/CustomerDtoMapper.cs
 [Mapper]
-public partial class OrderDtoMapper
+public partial class CustomerDtoMapper
 {
-    [UseMapper]
-    private readonly OrderLineDtoMapper _orderLineDtoMapper;
-
-    public OrderDtoMapper(OrderLineDtoMapper orderLineDtoMapper)
-    {
-        _orderLineDtoMapper = orderLineDtoMapper;
-    }
-
-    [MapProperty(nameof(Order.Lines), nameof(OrderDto.OrderLines))]
-    [MapPropertyFromSource(nameof(OrderDto.IsActive), Use = nameof(MapIsActive))]
-    public partial OrderDto OrderToOrderDto(Order order);
-
-    public partial List<OrderDto> OrderToOrderDtoList(IEnumerable<Order> orders);
-
-    private bool MapIsActive(Order source) => source.IsActive();
+    public partial CustomerDto CustomerToCustomerDto(Customer customer);
+    public partial List<CustomerDto> CustomerToCustomerDtoList(IEnumerable<Customer> customers);
 }
+
+// In the handler or service, with CustomerDtoMapper injected
+return _mapper.CustomerToCustomerDto(customer);
 ```
-
-## Output expectations
-
-Produce a concrete code update that:
-
-- fills in or corrects the `Handle` method
-- adds private helper methods in the handler if useful
-- extends allowed-layer abstractions when needed for the handler to be correct
-- preserves the existing feature style, mapping conventions, and response shape
-- keeps unrelated refactors out of scope
-
-## Review checklist
-
-Before finishing, check that:
-
-- every injected dependency belongs to the Domain or Application layers
-- the handler imports no infrastructure package namespaces
-- repository or read-service changes, if any, are expressed as abstractions only
-- the implementation follows existing usage patterns for projections, filtering, and pagination
-- business language matches the surrounding model and response contract
-- the code path is cancellation-aware and async-safe where relevant

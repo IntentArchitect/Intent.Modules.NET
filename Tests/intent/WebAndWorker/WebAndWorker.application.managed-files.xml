@@ -2,9 +2,7 @@
 <managedFiles version="1" applicationId="5f842e69-c59b-43e7-b132-33858a9fa3eb">
   <file path=".agents/design.md" templateId="Intent.Blazor.Templates.AI.DefaultDesignMdTemplate" />
   <file path=".agents/instructions/blazor-mudblazor-general.instructions.md" templateId="Intent.Blazor.Components.MudBlazor.BlazorMudBlazorGeneralInstructionsTemplate" />
-  <file path=".agents/instructions/csharp-guidelines.md" templateId="Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration" />
   <file path=".agents/instructions/ui-modeling-blazor.instructions.md" templateId="Intent.Blazor.Templates.AI.UIModellingInstructionsTemplate" />
-  <file path=".agents/instructions/unit-test-guidelines.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/application-service-implementation/SKILL.md" templateId="Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate" />
   <file path=".agents/skills/blazor-app-menu/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorAppMenuSkillTemplate" />
   <file path=".agents/skills/blazor-app-menu/app-header-auth-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
@@ -36,6 +34,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/mudblazor-ux-theme-sync/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate" />
+  <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/updating-styling/SKILL.md" templateId="Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate" />
   <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
   <file path="AspireHost/AspireHost.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
@@ -202,6 +201,7 @@
   <file path="WebAndWorker.Mobile.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
   <file path="WebAndWorker.QuartzWorker/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WebAndWorker.QuartzWorker/Configuration/QuartzConfiguration.cs" templateId="Intent.QuartzScheduler.QuartzConfiguration" />
+  <file path="WebAndWorker.QuartzWorker/Jobs/HandWrittenJob.cs" deviationsHash="010B3C30112AA0DC9367BE668F41343A992430FC7F51EE5E18A07C819947126C" templateId="Intent.QuartzScheduler.ScheduledJob" />
   <file path="WebAndWorker.QuartzWorker/Jobs/TestJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
   <file path="WebAndWorker.QuartzWorker/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.VisualStudio.Projects.ServiceWorker.ServiceWorkerProgram" />
   <file path="WebAndWorker.QuartzWorker/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />

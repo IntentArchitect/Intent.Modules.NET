@@ -28,6 +28,14 @@ Generates ASP.NET Core MVC controllers from Services designer elements, plus the
     `[Http{Verb}]` emission for one verb.
 - **`QUERY` is GET-like everywhere responses are decided** (`Utils` return switch, `CanReturnNotFound`, the XML
   and `ProducesResponseType` switches): a `QUERY` request is safe and idempotent, only with its criteria in the body.
+- **A `GET`/`QUERY` with no return type is annotated 204, not 200 (since 7.2.1).** The runtime already returned
+  `NoContent()` (`Utils.GetReturnStatement`), but the `ProducesResponseType` attribute and the `<response>` XML doc
+  said 200. Both now default to 204 when `ReturnType` is null, exactly as `PUT`/`PATCH` already did, and the doc
+  text reads `Successful request, no content returned.` instead of `Returns the specified .`. A user-set
+  `Success Response Code` still wins, because the default still goes through `_responseMapper`. `DELETE` is
+  intentionally still 200 (it returns `Ok()`), and `POST` stays 201. Rejected: emitting both 200 and 204 for
+  the no-return-type case, which documents a response the action never produces. Needed because the
+  `Intent.Metadata.WebApi` validation requiring a return type on `GET`/`QUERY` was removed, so the case is now modellable.
 - **`BinaryContentFilter` follows the Swashbuckle version for the Microsoft.OpenApi 3.x shape (since 7.2.0).**
   Swashbuckle 11 depends on `Microsoft.OpenApi` 3.x, which types request body content as `IOpenApiMediaType`, so
   the filter's dictionary value type switches when the resolved `Swashbuckle.AspNetCore` major is 11 or later.
@@ -50,6 +58,13 @@ Generates ASP.NET Core MVC controllers from Services designer elements, plus the
 - The exception `switch` inside `OnException` carries the builder metadata `exception-switch`. Other modules
   find it with `FindMethod("OnException").FindStatement(p => p.HasMetadata("exception-switch"))` and append
   cases. Renaming the method or dropping the metadata silently stops those modules contributing cases.
+- **`BinaryContentFilter` emits `operation.RequestBody.Content!.Add(...)`: no `!` on `RequestBody`, but
+  `Content!` is kept.** SonarAnalyzer 10.35's S8969 flags a `!` on an expression the compiler already knows
+  is non-null, which fails apps that treat warnings as errors. `RequestBody` was just assigned a `new`
+  value, so its `!` was removed. `Content!` was kept because `RequestBody` is an interface in OpenApi 2.x,
+  so the compiler may not carry the initialiser's `Content` through. Removing it unproven risks a CS8602
+  warning instead. No test app with this filter has been built against Sonar 10.35 yet. Drop `Content!`
+  only once a build reports it.
 
 ## Module Interactions
 - **Intent.ModularMonolith.Host** — adds a `ValidationException` case to the exception switch via the

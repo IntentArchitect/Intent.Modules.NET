@@ -18,8 +18,12 @@ namespace Intent.Modules.EntityFrameworkCore.Repositories.FactoryExtensions
     {
         public override string Id => "Intent.EntityFrameworkCore.Repositories.AISkillsExtension";
 
+        private const string PersistenceSectionTitle = "Persistence (EF Core)";
+
+        // Runs after Intent.EntityFrameworkCore's AISkillGuidanceForServiceImplementations (Order 0), so its
+        // loading rule leads the shared "Persistence (EF Core)" section.
         [IntentManaged(Mode.Ignore)]
-        public override int Order => 0;
+        public override int Order => 1;
 
         /// <summary>
         /// This is an example override which would extend the
@@ -35,37 +39,51 @@ namespace Intent.Modules.EntityFrameworkCore.Repositories.FactoryExtensions
             // guidance doesn't pollute unrelated skill files (domain-entity, fluent-validation, etc.).
             foreach (var skill in application.FindTemplateInstances<IMarkdownFileBuilderTemplate>(TemplateRoles.AI.Context.SkillsHandler))
             {
-                skill.MarkdownFile.OnBuild(f => AddEFRepoGuidance(application, f));
+                // A query changes no state, so the save and Update rules only go to skills that write.
+                if (skill.Id.Contains("QueryHandler", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                var saveChangesRule = GetSaveChangesRule(application, skill.Id);
+                skill.MarkdownFile.OnBuild(f => AddEFRepoGuidance(f, saveChangesRule));
             }
         }
 
-        private static void AddEFRepoGuidance(IApplication application, IMarkdownFile file)
+        private static string GetSaveChangesRule(IApplication application, string skillId)
         {
-            var automaticallyPersistUnitOfWork =
-                application.GetSettings().GetUnitOfWorkSettings()?.AutomaticallyPersistUnitOfWork() ?? true;
-
-            if (automaticallyPersistUnitOfWork)
+            // The DbContext dispatches domain events inside SaveChangesAsync, before it writes, so a domain event
+            // handler's changes are saved by the save that raised the event whatever the setting says.
+            if (skillId.Contains("DomainEventHandler", StringComparison.Ordinal))
             {
-                file.BeforeSection("Output expectations", "Unit of Work guidance", section =>
-                {
-                    section.WithListItems("""
-                        - SaveChanges rule (STRICT): Do not call UnitOfWork.SaveChangesAsync(...) / SaveChangesAsync(...) in a handler/service method unless the operation returns a payload that requires DB-generated values, such as a generated Id, surrogate key, RowVersion/concurrency token, DB-generated timestamp, or computed column.
-                        - If the operation returns Unit, void, Task, or IRequest with no result: do not call SaveChangesAsync.
-                        - If the operation returns an identifier or DTO that needs generated fields: call SaveChangesAsync before returning.
-                        - If unsure, omit SaveChangesAsync and assume an outer unit-of-work/pipeline commit.
-                        - When reviewing code, remove SaveChangesAsync unless there is a clear generated-value or immediate-commit requirement.
-                        """);
-                });
+                return "Do not call `SaveChangesAsync`: the handler runs inside the save that raised the event, and that save writes your changes too. Remove any such call you find in a handler you review.";
             }
 
-            file.BeforeSection("Output expectations", "Entity Framework repository guidance", section =>
+            var automaticallyPersistUnitOfWork =
+                application.GetSettings().GetUnitOfWorkSettings()?.AutomaticallyPersistUnitOfWork() ?? true;
+            var isService = skillId.Contains("ServiceImplementation", StringComparison.Ordinal);
+            var caller = isService ? "operation" : "handler";
+
+            // With the setting off nothing commits after the handler, and the generated CRUD code saves in the
+            // handler itself, so the rule flips rather than disappearing.
+            if (!automaticallyPersistUnitOfWork)
             {
-                section.WithListItems("""
-                    - Repository update rule (STRICT): Do not call repository.Update(...) / repo.Update(...) when using EF repositories.
-                    - EF tracks loaded entities automatically. Modify the entity properties directly and let the Unit of Work persist the tracked changes.
-                    - Only call Add/Create/Delete operations when inserting or removing entities.
-                    - When reviewing code, remove unnecessary Update calls for entities loaded from an EF repository.
-                    """);
+                return $"Call `SaveChangesAsync` yourself, once, after the {caller}'s last change: automatic unit-of-work saving is off in this application, so nothing else saves. Follow the generated {caller}s, which do the same.";
+            }
+
+            return isService
+                ? "Do not call `SaveChangesAsync`: the unit of work commits after the operation returns. Call it, once and before returning, only when the operation returns a value the database generates, such as a new Id, a row version or a computed column. If unsure, leave it out, and remove any call you find that isn't needed."
+                : "Do not call `SaveChangesAsync`: the pipeline's unit of work commits after the handler. Call it, once and before returning, only when the handler returns a value the database generates, such as a new Id, a row version or a computed column. If unsure, leave it out, and remove any call you find that isn't needed.";
+        }
+
+        private static void AddEFRepoGuidance(IMarkdownFile file, string saveChangesRule)
+        {
+            // Shares "Persistence (EF Core)" with Intent.EntityFrameworkCore's loading rule, which comes first.
+            file.WithSection(PersistenceSectionTitle, section =>
+            {
+                section.WithListItem(saveChangesRule);
+
+                section.WithListItem("Do not call the repository's `Update`. EF tracks the entities it loaded, so changing their properties is enough. Call `Add` or `Remove` only to insert or delete, and remove any `Update` call you find on an entity loaded from a repository.");
             });
         }
     }

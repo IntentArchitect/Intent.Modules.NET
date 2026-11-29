@@ -1,3 +1,7 @@
+### Version 1.2.3
+
+- Improvement: The `domain-services` skill is shorter and keeps the Intent-specific rules. It now lets a domain service use repositories, which the old text listed as an invalid dependency. The unit of work stays off-limits, because the command handler or service operation that calls the domain service commits.
+
 ### Version 1.2.2
 
 - Improvement: Updated output path of some templates to not be nested in an `Services` folder.
