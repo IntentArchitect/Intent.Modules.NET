@@ -26,10 +26,24 @@ interfaces describe. It also adds repository guidance to the AI handler skills t
   off, nothing commits after the handler and the generated CRUD code calls `SaveChangesAsync` in the handler itself
   (`DomainInteractions`' Update and Delete strategies), so since 2026-11-26 those skills are told to call it once after
   the last change, following the generated handlers. Previously the rule was simply left out when off ("the developer
-  owns saving"), which left an agent with no save guidance at all where it most needed some. Domain event handlers are
-  told not to save either way: the DbContext dispatches domain events inside `SaveChangesAsync`, before it writes, so
-  the save that raised the event writes the handler's changes. The `Update` rule is written either way, because
-  tracked entities are saved without it.
+  owns saving"), which left an agent with no save guidance at all where it most needed some. MediatR and Mediator
+  domain event handlers are told not to save either way: the DbContext dispatches domain events inside
+  `SaveChangesAsync`, before it writes, so the save that raised the event writes the handler's changes. The `Update`
+  rule is written either way, because tracked entities are saved without it.
+- **Wolverine domain event handlers are told to save unless a transaction wraps them (4.8.7-pre.1).** Recognised by a
+  template id starting `Intent.Application.Wolverine.`. `DomainEventService` calls `IMessageBus.PublishAsync`, which
+  queues the event for a handler that runs later in its own scope, and Wolverine's `UnitOfWorkMiddleware` is bound to
+  `ICommand` only (`ApplicationHandlerPolicy`), so the unit of work does not wrap the handler. Developer ruling: tell an
+  agent to save only when no unit of work or transaction covers the handler. The one thing that does cover it is
+  `Intent.Eventing.Wolverine`'s Transactional Outbox = `durable`, which generates `UseEntityFrameworkCoreTransactions()`
+  and `opts.Policies.AutoApplyTransactions()`; then the skill says not to save. `HasWolverineDurableOutbox()` (in
+  `Api/ModuleSettingsExtensions.cs`) reads that setting by group and setting id, because this module does not reference
+  `Intent.Eventing.Wolverine`; it is false when that module is not installed. If those two ids change in
+  `Intent.Eventing.Wolverine`, the check silently reads false and the skill tells agents to save. Not measured: that
+  `AutoApplyTransactions()` also commits a domain event handler's changes (it was measured for integration event
+  handlers); the rule rests on how that policy is documented to work. The template-id check stays for deciding the
+  skill kind, which the `application` object cannot tell. Rejected: a Wolverine-specific change in
+  `Intent.Application.Wolverine.DomainEvents`, which cannot reach the section this module owns.
 - **The condensed text is the evaluated text (4.8.7).** The earlier "cite the file path and an excerpt" procedure and
   the restatements around it were removed. The reasoning is recorded in `Intent.Application.MediatR`'s `CONTEXT.md`,
   "Handler skills: trimmed text, no pointer rule".

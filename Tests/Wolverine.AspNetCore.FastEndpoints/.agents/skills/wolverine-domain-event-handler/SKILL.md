@@ -1,89 +1,34 @@
 ---
 name: wolverine-domain-event-handler
-description: Implements or revises Wolverine domain event handlers in Clean Architecture C# solutions. MUST load before creating or editing a domain event handler, for example an integration-event reaction, projection update, notification, audit or cross-aggregate side effect.
+description: Implements business logic in Wolverine domain event handler Handle methods, the follow-up work a domain event triggers. MUST load before creating, editing or revisiting any domain event handler e.g. *DomainEventHandler.cs or *Handler.cs with a Handle method taking a domain event, and after any Software Factory run that generates a new domain event handler stub.
 template-id: Intent.Application.Wolverine.DomainEvents.DomainEventHandlerSkill
-contentHash: A6C3B72A8A2CA8F908326611188362BF304B4F059433EE8E0F611F30853BF6E3
+contentHash: 01D8999ED6B49993E3A896C0F59BFE07B76FD7CAEA18C5C51D4634E982A17D6B
 ---
 # Wolverine Domain Event Handler
 
-Implement domain event handlers in Clean Architecture using Wolverine's convention-based message handling. Favor existing patterns, domain language, and allowed abstractions over convenience shortcuts.
+Fill in the `Handle` method of an existing domain event handler. Its signature is generated; only the body is yours.
 
-## Core rules
+## Rules
 
-- Treat the existing event handler, domain event type, aggregate that raises the event, and nearby feature files as the starting point.
-- Do not change the `Handle` method's signature or the domain event type it accepts - Wolverine discovers handlers by matching the method name and parameter type, not by an interface.
-- Keep Application handlers dependent only on Domain/Application abstractions.
-- Never inject infrastructure types into Application code: no EF `DbContext`, Dapper, SQL clients, broker SDKs, vendor HTTP clients, provider SDKs, or concrete infrastructure services.
-- If the handler needs persistence, messaging, notifications, auditing, scheduling, projection updates, or external calls, use an existing Domain/Application abstraction. If none exists, add or extend a contract in an allowed layer.
-- Search first for similar domain event handlers, `DomainEventService` usage, repositories, application services, idempotency checks, error handling, logging, and result patterns.
-- Keep durable business rules in aggregates, value objects, policies, specifications, or domain/application services when those patterns exist. Keep the event handler focused on orchestration and side effects.
-- Thread `CancellationToken` through async calls.
-- Avoid unrelated refactors.
+- Mark `Handle` with `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` when you write its body.
+- Wolverine handlers are plain classes found by naming convention: a public `Handle` method whose first parameter is the domain event. Never make one implement a handler interface, and never change the method's name or the event parameter.
+- The event has already happened: react to it, and do not move the original command's decision into the handler. `DomainEventService` publishes it with `IMessageBus.PublishAsync`, so several handlers can handle one event; do not assume yours is the only one.
+- Change only what the task needs. Leave the rest of the file as it is, and keep unrelated refactors out.
+- Start by reading the handler, the domain event it handles, the aggregate that raises it, the repository interfaces and the domain types it touches, and work out the intended flow from their names and from nearby handlers.
+- Inject only Domain and Application types. No Entity Framework, Dapper, `DbContext`, SQL client or other infrastructure type belongs in a handler.
+- Let the domain model drive the code: use its aggregates, value objects, statuses and business terms rather than names of your own.
+- Load aggregates through their repository interface and change them through their domain behaviour. Put durable business rules on the entity or a domain service when nearby code does that. Never publish a domain event by hand.
+- Look for similar handlers, repository methods and domain operations before writing, and follow the nearest one for error handling and for stale events or missing data. Don't invent a new result or exception style where one exists.
+- Treat delivery as at-least-once: Wolverine can invoke a handler again after a retry or redelivery. Before adding a durable side effect, follow the nearest handler's de-duplication (natural keys, processed-event checks, `AddIfNotExistsAsync`), never an in-memory one.
+- Never aggregate in memory (Count, Sum, GroupBy and the like). Call a repository method that returns the result.
+- When a repository method is missing: if a designer will use it, for example mapped from a command or query, model it as a repository operation; otherwise add it by hand to the repository interface and the repository. Name it for the domain intent (`FindByIdAsync`, `ExistsBy…Async`), not for storage, and keep storage details such as includes, joins and SQL out of the handler.
+- Publish or send integration messages only through the message bus (usually `IMessageBus`), never a broker client, and add no outbox code yourself.
+- Pass the `cancellationToken` to every async call.
+- Private helper methods in the handler are fine when they make the flow easier to read.
+- Before finishing, review your code against every rule in this skill, the sections below included.
 
-## Event-handler intent
+## Persistence (EF Core)
 
-Assume the common domain event flow:
-
-1. A command handler changes aggregate state.
-2. The aggregate raises a past-tense domain event.
-3. `DomainEventService.Publish` sends the event through Wolverine's `IMessageBus`.
-4. Wolverine matches the event to one or more handler classes by convention (a public `Handle` method whose parameter type is the domain event) and invokes them.
-
-Do not move the original command decision into the event handler. The handler reacts to something that already happened. Multiple handler classes may react to the same event - do not assume yours is the only one.
-
-## Workflow
-
-1. Inspect the existing handler, domain event type, repository interfaces, and related domain types.
-2. Search for code usages of:
-  - similar domain event handlers (`DefaultDomainEventHandler` or explicitly modelled multi-event handlers)
-  - repository interfaces and existing repository methods
-  - domain operations on the target aggregate or entity
-  - result and error patterns used in the solution
-3. Infer the intended business flow from the event shape, naming, surrounding domain model, and nearby feature implementations.
-4. Implement the `Handle` method using existing patterns first.
-5. If the handler needs missing DAL capabilities, extend the relevant repository abstraction in an allowed layer instead of pulling infrastructure into the handler.
-6. Add focused private helper methods when the flow becomes easier to read or test.
-7. Ensure cancellation tokens are threaded through async calls where applicable.
-8. Verify the final code preserves layer boundaries and does not introduce infrastructure leakage.
-
-## Side-effect guidance
-
-- Integration events: use the existing outbox/message-bus abstraction (`IMessageBus` via `DomainEventService`, or a dedicated integration publisher); do not inject broker clients directly.
-- Email/SMS/push/webhooks/HTTP: use an application port such as `IEmailSender`, `INotificationService`, or a domain-specific dispatcher.
-- Projections/read models: use a projection repository or read-model writer abstraction.
-- Cross-aggregate changes: load the target aggregate through a repository and invoke domain behavior.
-- Audit: use the existing audit abstraction and domain language.
-
-## Idempotency and data access
-
-- Check for at-least-once retry assumptions before adding durable side effects - Wolverine handlers can be re-invoked, so treat delivery as at-least-once unless the project's transport/persistence configuration guarantees otherwise.
-- If creating records or messages, look for existing processed-event checks, natural keys, unique constraints, or methods like `AddIfNotExistsAsync` / `EnqueueIfNotExistsAsync`.
-- Do not implement durable de-duplication in memory.
-- If the handler needs aggregation (`Count`, `Sum`, `Average`, `Min`, `Max`, `First`, `Last`, `GroupBy`, existence checks, summaries), do not load full collections and compute in memory. Call or add a Domain/Application abstraction that returns the shaped result directly.
-- Name new repository/service methods around domain intent, such as `HasOpen...Async`, `GetPending...SummaryAsync`, `FindEligible...Async`, `GetForEventHandlingAsync`, or `AddIfNotExistsAsync`.
-
-## Error handling
-
-Follow nearby handlers for stale events or missing data:
-
-- silently return if that is the convention
-- throw the established domain/application exception if that is the convention
-- log and return if that is the convention
-
-Do not invent a new result type for a Wolverine event handler's `Handle` method - Wolverine expects `Task` (or a cascading message return only when the handler is explicitly designed to publish a follow-up message).
-
-## Output expectations
-
-Produce a concrete code update that completes or corrects the domain event handler, preserves the handler signature, extends allowed-layer abstractions only when needed, keeps infrastructure out of Application handlers, follows local patterns, and avoids unrelated changes.
-
-## Review checklist
-
-- Handler reacts to a past-tense event instead of re-deciding the command.
-- Handler is discoverable by Wolverine's convention (method name `Handle`, parameter is the domain event type) - no signature drift.
-- Dependencies are Domain/Application abstractions unless local convention places the handler in Infrastructure.
-- No infrastructure namespaces leak into Application/Domain code.
-- External side effects go through ports, services, repositories, or outbox/message-bus abstractions.
-- Durable side effects are idempotent or match project retry assumptions.
-- Repository additions are contract-first and domain-shaped.
-- Business language matches the surrounding domain model.
-- Async calls pass `CancellationToken`.
+- `Include` and `ThenInclude` are Infrastructure-only. Owned children load with their parent, and lazy loading with proxies is enabled, so navigation properties load when accessed. If that would mean many lazy loads, move the loading into a repository method.
+- Call `SaveChangesAsync` yourself, once, after the handler's last change: Wolverine runs the handler in its own scope, outside any unit of work, so nothing else saves.
+- Do not call the repository's `Update`. EF tracks the entities it loaded, so changing their properties is enough. Call `Add` or `Remove` only to insert or delete, and remove any `Update` call you find on an entity loaded from a repository.

@@ -2,7 +2,7 @@
 name: mediator-query-handler
 description: Implements the whole body of a Mediator query handler from the interactions modelled on the query. MUST load before creating, editing or revisiting any query handler e.g. *QueryHandler.cs, and after any Software Factory run that generates a new query handler stub.
 template-id: Intent.Application.Mediator.QueryHandlerSkill
-contentHash: A3BF255C66539FC1BC86F5492B71B54B3AD35EB0B6B3BAAE6703DCAFBFB0A016
+contentHash: F82CB7D7EB2147CA5EBC9930585293D771572884F7B403440301CD39EE202281
 ---
 # Mediator Query Handler
 
@@ -43,17 +43,12 @@ Field mappings are not modelled. Ignore any minimal mapping or missing-mapping w
 
 ## Mapping (AutoMapper)
 
-- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO declares it in its own `Mapping(Profile)` (`IMapFrom<TEntity>`), anything else in a `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
+- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO has it in its `<Dto>Profile` class under `Mappings/<Aggregate>/`, anything else in another `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
 - Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapping is not a reason: add it.
 
 **Example**
 ```csharp
-// Generated DTO: the mapping is on the DTO, and MapToCustomerDto is generated with it
-public class CustomerDto : IMapFrom<Customer>
-{
-    public void Mapping(Profile profile) => profile.CreateMap<Customer, CustomerDto>();
-}
-
+// Generated DTO: Mappings/Customers/CustomerDtoProfile.cs holds the profile and MapToCustomerDto
 return customer.MapToCustomerDto(_mapper);
 
 // No mapping yet: Mappings/Customers/CustomerSummaryDtoProfile.cs

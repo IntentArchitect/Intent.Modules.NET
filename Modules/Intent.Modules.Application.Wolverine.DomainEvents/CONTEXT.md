@@ -49,7 +49,7 @@ Registered as `PerServiceCall` to align with the unit-of-work pattern used by EF
 
 ### AI agent skill file mirrors MediatR's, adapted for Wolverine dispatch semantics
 
-`Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplatePartial.cs` generates `.agents/skills/wolverine-domain-event-handler/SKILL.md` via a File Template designer element (`Templating Method = Markdown File Builder`, `Role = AI.Context.Skills`), the same recipe used by `Intent.MediatR.DomainEvents.DomainEventHandlerSkillTemplate`.
+`Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplatePartial.cs` generates `.agents/skills/wolverine-domain-event-handler/SKILL.md` via a File Template designer element (`Templating Method = Markdown File Builder`, `Role = AI.Context.Skills.Handler`), the same recipe used by `Intent.MediatR.DomainEvents.DomainEventHandlerSkillTemplate`.
 
 The content was rewritten (not copy-pasted) to reflect Wolverine's actual mechanics rather than MediatR's:
 
@@ -57,6 +57,8 @@ The content was rewritten (not copy-pasted) to reflect Wolverine's actual mechan
 - Dispatch flows through `DomainEventService.Publish` → `IMessageBus.PublishAsync`, not a MediatR pipeline.
 - Multiple handler classes may react to the same event (pub/sub fan-out) — the skill explicitly warns against assuming single-handler ownership.
 - Idempotency guidance calls out Wolverine's at-least-once redelivery assumption explicitly, since Wolverine (unlike in-process MediatR) can durably redeliver messages depending on transport/persistence configuration.
+
+**The role must be `AI.Context.Skills.Handler`, not `AI.Context.Skills`.** The EF Core, EF Core Repositories and AutoMapper/Mapperly extensions find handler skills by that role and add their Persistence sections to them; the AutoMapper and Mapperly extensions skip domain event skills (`DomainEventHandler` in the template id), so there is no Mapping section: a handler returns no DTO. With the plain `AI.Context.Skills` role this skill silently got no Persistence section (fixed in 1.0.1). The EF Core Repositories extension also words the save rule for this skill (call `SaveChangesAsync`, or not when Intent.Eventing.Wolverine's Transactional Outbox is Durable); the skill template itself says nothing about saving. The text is kept as compact as the command and query handler skills, and carries the "Start by reading…" and "Before finishing, review your code against every rule…" lines.
 
 If the MediatR skill template's structure changes (e.g. new sections added upstream), re-derive the Wolverine content from this module's actual dispatch mechanics rather than diffing/copying MediatR's file verbatim — the two transports' handler-discovery and delivery-guarantee models are genuinely different.
 

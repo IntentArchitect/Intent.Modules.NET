@@ -104,7 +104,8 @@ This approach is sometimes used as a **technical trade-off** for the convenience
 
 The module adds rules to the "Persistence (EF Core)" section of the handler and service skills that other modules generate, after the loading rule from `Intent.EntityFrameworkCore`. Only skills for code that writes get them; query handler skills do not.
 
-- **Don't call `SaveChangesAsync`.** Added only when the `Automatically persist unit of work` setting is on. Command handler and service skills say the unit of work commits afterwards and allow the call only to read back a database-generated value such as a new Id. Domain event handler skills say the handler runs inside the unit of work that raised the event.
+- **Don't call `SaveChangesAsync`.** Added when the `Automatically persist unit of work` setting is on. Command handler and service skills say the unit of work commits afterwards and allow the call only to read back a database-generated value such as a new Id. MediatR and Mediator domain event handler skills say the handler runs inside the unit of work that raised the event. With the setting off, the command handler and service skills say to call `SaveChangesAsync` once after the last change instead.
+- **Wolverine domain event handlers.** Wolverine runs the handler in its own scope, outside the save that raised the event. When `Intent.Eventing.Wolverine`'s **Transactional Outbox** setting is `Durable`, Wolverine wraps the handler in a transaction and saves its changes, so the Wolverine domain event handler skill says not to call `SaveChangesAsync`. Otherwise nothing else saves, and the skill says to call it once after the last change.
 - **Don't call the repository's `Update`.** EF tracks the entities it loaded; `Add` and `Remove` are for inserts and deletes only.
 
 ### The `ef-repository` skill

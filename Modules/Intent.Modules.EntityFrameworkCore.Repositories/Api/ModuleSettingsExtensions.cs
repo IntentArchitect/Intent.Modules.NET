@@ -20,6 +20,17 @@ namespace Intent.Modules.EntityFrameworkCore.Repositories.Api
             }
             return new UnitOfWorkSettings(groupSetting);
         }
+
+        /// <summary>
+        /// Whether Intent.Eventing.Wolverine's "Transactional Outbox" setting is "durable". That mode generates
+        /// <c>opts.Policies.AutoApplyTransactions()</c>, which wraps every Wolverine handler that reaches a DbContext
+        /// in a transaction and saves its changes. False when the module is not installed.
+        /// </summary>
+        public static bool HasWolverineDurableOutbox(this IApplicationSettingsProvider settings)
+        {
+            var groupSetting = settings.GetGroup("a37422a7-64ad-446f-905b-75651043fe33");
+            return groupSetting?.GetSetting("2c31038a-8056-4b04-a183-9da3b504cbbe")?.Value == "durable";
+        }
     }
 
     internal class UnitOfWorkSettings : IGroupSettings

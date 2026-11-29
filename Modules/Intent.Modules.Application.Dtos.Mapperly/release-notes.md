@@ -1,3 +1,7 @@
+### Version 1.1.8
+
+- Fixed: Domain event handler skills no longer get the "Mapping (Mapperly)" section. A domain event handler returns no DTO, so the guidance to return entity-shaped DTOs through a mapper did not apply to it.
+
 ### Version 1.1.7
 
 - Improvement: The mapping guidance added to the handler and service skills is condensed into a two-rule "Mapping (Mapperly)" section with one short example. It still says a mapper for another entity does not count, and that a missing mapper is no reason to build a DTO by hand.

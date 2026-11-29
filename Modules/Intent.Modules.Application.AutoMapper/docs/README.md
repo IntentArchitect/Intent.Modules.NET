@@ -48,7 +48,7 @@ public class CustomerDtoProfile : Profile
 
 ## AI skill guidance
 
-The module adds a "Mapping (AutoMapper)" section to the handler and service skills that other modules generate. It tells an agent to return entity-shaped DTOs through AutoMapper rather than `new XxxDto { … }`, to add a missing `Profile` under `Mappings/<Aggregate>/` (profiles are found by assembly scanning), and to build a DTO by hand only when it is not entity-shaped, with a comment saying why.
+The module adds a "Mapping (AutoMapper)" section to the command handler, query handler and service skills that other modules generate. Domain event handler skills do not get it, because a domain event handler returns no DTO. It tells an agent to return entity-shaped DTOs through AutoMapper rather than `new XxxDto { … }`, to find a generated DTO's mapping where the **Profile Location** setting puts it (the DTO's own `Mapping(Profile)` for `profile-in-dto`, which is also used when the setting is unset, the generated `<Dto>Profile` class for `profile-separate`), to add a missing `Profile` under `Mappings/<Aggregate>/` (profiles are found by assembly scanning), and to build a DTO by hand only when it is not entity-shaped, with a comment saying why.
 
 ## Commercial License Options
 

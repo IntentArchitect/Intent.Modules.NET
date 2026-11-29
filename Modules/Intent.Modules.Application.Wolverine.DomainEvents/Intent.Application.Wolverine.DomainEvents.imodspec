@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Application.Wolverine.DomainEvents</id>
-  <version>1.0.1</version>
+  <version>1.0.2-pre.0</version>
   <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
   <summary>Generates a DomainEventService that dispatches domain events through Wolverine's IMessageBus, with optional handler stubs per domain event type.</summary>
   <description>Generates a DomainEventService that dispatches domain events through Wolverine's IMessageBus, with optional handler stubs per domain event type.</description>
@@ -26,7 +26,7 @@
       <location>EventHandlers</location>
     </template>
     <template id="Intent.Application.Wolverine.DomainEvents.DomainEventHandlerSkill" externalReference="9653a0ed-4d68-4974-883c-46c28e4daea0">
-      <role>AI.Context.Skills</role>
+      <role>AI.Context.Skills.Handler</role>
       <location></location>
     </template>
     <template id="Intent.Application.Wolverine.DomainEvents.DomainEventService" externalReference="7fe44235-33ee-41ba-b7ef-7181d9e8aecb">
