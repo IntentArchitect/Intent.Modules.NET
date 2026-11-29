@@ -1,0 +1,229 @@
+
+# ModuleBuilderAiSkills file classifications
+
+161 of the 161 files under `.` are classified: **7 High**, 71 Medium, 83 Low and 0 None. Paths are relative to the repository root, computed on 2026-11-27.
+
+A file shows every classification it belongs to, at the highest importance among them.
+
+## The classifications
+
+| Classification | In the model | Question it answers | High | Medium | Low | None |
+| --- | --- | --- | --- | --- | --- | --- |
+| <span style={{ background: "#6A1B9A", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Agent gate & hooks</span> | <ModelRef application="ModuleBuilderAiSkills" designer="Codebase Structure" type="File Classification" name="Agent gate & hooks" /> | Does this change what AI agents are allowed to edit in this repo? | 7 |  |  |  |
+| <span style={{ background: "#00897B", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>AI guidance</span> | <ModelRef application="ModuleBuilderAiSkills" designer="Codebase Structure" type="File Classification" name="AI guidance" /> | Does this change what AI agents are told to do? | 7 | 58 |  |  |
+| <span style={{ background: "#5D4037", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Build & CI</span> | <ModelRef application="ModuleBuilderAiSkills" designer="Codebase Structure" type="File Classification" name="Build & CI" /> | Does this change how the repo is built, packed, tested or validated on CI? |  | 13 |  |  |
+| <span style={{ background: "#757575", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Docs</span> | <ModelRef application="ModuleBuilderAiSkills" designer="Codebase Structure" type="File Classification" name="Docs" /> | Is this documentation, a plan or a spec only? |  |  | 83 |  |
+
+## Agent gate & hooks
+
+<span style={{ background: "#6A1B9A", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Agent gate & hooks</span> Does this change what AI agents are allowed to edit in this repo? 7 files.
+
+- **High:** The gate (hooks/gate/gate.cs) and its harness wiring decide which files agents may hand-edit and how versions may move; a loosened rule lets an agent silently corrupt Intent metadata or skip a version bump.
+
+<FileTree
+  id="fc-tree"
+  title="Agent gate & hooks: 7 files"
+  entries={[
+    { path: ".claude/hooks/gate/Directory.Build.props", note: "High · also AI guidance" },
+    { path: ".claude/hooks/gate/gate.cs", note: "High · also AI guidance" },
+    { path: ".claude/settings.json", note: "High · also AI guidance" },
+    { path: ".opencode/hooks/gate/Directory.Build.props", note: "High · also AI guidance" },
+    { path: ".opencode/hooks/gate/gate.cs", note: "High · also AI guidance" },
+    { path: ".opencode/opencode.json", note: "High · also AI guidance" },
+    { path: ".opencode/plugins/intent-agent-gate.ts", note: "High · also AI guidance" },
+  ]}
+/>
+
+## AI guidance
+
+<span style={{ background: "#00897B", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>AI guidance</span> Does this change what AI agents are told to do? 65 files.
+
+<FileTree
+  id="fc-tree-2"
+  title="AI guidance: 65 files"
+  entries={[
+    { path: ".claude/hooks/gate/Directory.Build.props", note: "High · also Agent gate & hooks" },
+    { path: ".claude/hooks/gate/gate.cs", note: "High · also Agent gate & hooks" },
+    { path: ".claude/rules/exception-guidelines.instructions.md", note: "Medium" },
+    { path: ".claude/rules/known-build-gotchas.instructions.md", note: "Medium" },
+    { path: ".claude/rules/local-module-cross-reference-links.md", note: "Medium" },
+    { path: ".claude/rules/module-building-workflow.instructions.md", note: "Medium" },
+    { path: ".claude/settings.json", note: "High · also Agent gate & hooks" },
+    { path: ".claude/sf-apps.json", note: "Medium" },
+    { path: ".claude/skills/intent-architect-mcp/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/domain-extensions.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/domain.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/eventing.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/integration-recipe.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/services-extensions.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/services.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/user-interface-extensions.md", note: "Medium" },
+    { path: ".claude/skills/intent-modelers-integration/resources/user-interface.md", note: "Medium" },
+    { path: ".claude/skills/intent-module-orchestrator/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/intent-module-orchestrator/resources/orchestration-cheatsheet.md", note: "Medium" },
+    { path: ".claude/skills/local-module-application-setup/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/mockup-kit/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/mockup-kit/kit/mockup.css", note: "Medium" },
+    { path: ".claude/skills/mockup-kit/kit/mockup.js", note: "Medium" },
+    { path: ".claude/skills/mockup-kit/scripts/serve.mjs", note: "Medium" },
+    { path: ".claude/skills/mockup-kit/scripts/snapshot.mjs", note: "Medium" },
+    { path: ".claude/skills/module-building-strategies/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-context-capture/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-dependency-audit/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-docs-chore/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-nuget-bump/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-nuget-bump/resources/release-notes-format.md", note: "Medium" },
+    { path: ".claude/skills/module-nuget-bump/scripts/Get-NuGetBumpCandidates.ps1", note: "Medium" },
+    { path: ".claude/skills/module-svg-icon/SKILL.md", note: "Medium" },
+    { path: ".claude/skills/module-version-increment/SKILL.md", note: "Medium" },
+    { path: ".opencode/hooks/gate/Directory.Build.props", note: "High · also Agent gate & hooks" },
+    { path: ".opencode/hooks/gate/gate.cs", note: "High · also Agent gate & hooks" },
+    { path: ".opencode/instructions/exception-guidelines.instructions.md", note: "Medium" },
+    { path: ".opencode/instructions/known-build-gotchas.instructions.md", note: "Medium" },
+    { path: ".opencode/instructions/module-building-workflow.instructions.md", note: "Medium" },
+    { path: ".opencode/opencode.json", note: "High · also Agent gate & hooks" },
+    { path: ".opencode/plugins/intent-agent-gate.ts", note: "High · also Agent gate & hooks" },
+    { path: ".opencode/skills/intent-architect-mcp/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/domain-extensions.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/domain.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/eventing.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/integration-recipe.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/services-extensions.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/services.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/user-interface-extensions.md", note: "Medium" },
+    { path: ".opencode/skills/intent-modelers-integration/resources/user-interface.md", note: "Medium" },
+    { path: ".opencode/skills/intent-module-orchestrator/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/intent-module-orchestrator/resources/orchestration-cheatsheet.md", note: "Medium" },
+    { path: ".opencode/skills/mockup-kit/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/mockup-kit/kit/mockup.css", note: "Medium" },
+    { path: ".opencode/skills/mockup-kit/kit/mockup.js", note: "Medium" },
+    { path: ".opencode/skills/mockup-kit/scripts/serve.mjs", note: "Medium" },
+    { path: ".opencode/skills/mockup-kit/scripts/snapshot.mjs", note: "Medium" },
+    { path: ".opencode/skills/module-building-strategies/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/module-context-capture/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/module-dependency-audit/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/module-docs-chore/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/module-svg-icon/SKILL.md", note: "Medium" },
+    { path: ".opencode/skills/module-version-increment/SKILL.md", note: "Medium" },
+  ]}
+/>
+
+## Build & CI
+
+<span style={{ background: "#5D4037", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Build & CI</span> Does this change how the repo is built, packed, tested or validated on CI? 13 files.
+
+<FileTree
+  id="fc-tree-3"
+  title="Build & CI: 13 files"
+  entries={[
+    { path: "Directory.Build.props", note: "Medium" },
+    { path: "PipelineScripts/build-all.ps1", note: "Medium" },
+    { path: "PipelineScripts/dotnet-pack-all.ps1", note: "Medium" },
+    { path: "PipelineScripts/ensure-no-outstanding-sf-changes.ps1", note: "Medium" },
+    { path: "PipelineScripts/pre-build-validations.ps1", note: "Medium" },
+    { path: "PipelineScripts/run-all-tests.ps1", note: "Medium" },
+    { path: "PipelineScripts/run-pre-commit-checks.ps1", note: "Medium" },
+    { path: "PipelineScripts/update-repositories.ps1", note: "Medium" },
+    { path: "apply-template-testing.ps1", note: "Medium" },
+    { path: "azure-pipelines.yml", note: "Medium" },
+    { path: "dotnet-tools.json", note: "Medium" },
+    { path: "masterMergePrep.ps1", note: "Medium" },
+    { path: "run-pre-commit-checks.ps1", note: "Medium" },
+  ]}
+/>
+
+## Docs
+
+<span style={{ background: "#757575", color: "#FFFFFF", padding: "2px 10px", borderRadius: "999px", fontWeight: 600, whiteSpace: "nowrap" }}>Docs</span> Is this documentation, a plan or a spec only? 83 files.
+
+<FileTree
+  id="fc-tree-4"
+  title="Docs: 83 files"
+  entries={[
+    { path: ".plans/2026-10-28-drift-recipe-packs-handover.md", note: "Low" },
+    { path: "README.md", note: "Low" },
+    { path: "docs/external-prs.md", note: "Low" },
+    { path: "docs/nuget-package-bump.md", note: "Low" },
+    { path: "intent/.plans/2026-08-24-update-ai-skill-descriptions-across-six.md", note: "Low" },
+    { path: "intent/.plans/2026-08-31-wolverine-module-foundations.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-01-fix-the-wolverine-durable-outbox-defects.md", note: "Low" },
+    { path: "intent/.plans/2026-09-08-template-severity-classification-rollout.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-08-wolverine-eventing-non-durable-middleware.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-09-bump-intent-packager-reference-to-3-6-1.md", note: "Low" },
+    { path: "intent/.plans/2026-09-11-blazor-auth-token-expiry-fix.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-14-nettopologysuite-multi-host-fix.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-15-blazor-custom-stylesheets-setting.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-15-slnx-preserve-build-types.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-16-usermenu-razor-cs-must-honour-the-applic.md", note: "Low" },
+    { path: "intent/.plans/2026-09-17-dead-using-directives-consolidated.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-17-ship-intent-modulebuilder-ai-dotnet-a-sk.md", note: "Low" },
+    { path: "intent/.plans/2026-09-21-cpm-central-package-floating-versions-enabled.mdx", note: "Low" },
+    { path: "intent/.plans/2026-09-22-accountcontroller-route-prefix-setting.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-06-httpclients-drop-distributed-caching-dependency.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-08-make-the-launchsettings-json-template-no.md", note: "Low" },
+    { path: "intent/.plans/2026-10-09-move-default-value-order-validation.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-13-mediator-dispatch-modules.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-13-vs-projects-brownfield-adoption-fixes.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-13-vs-projects-brownfield-adoption-fixes.mdx.state.json", note: "Low" },
+    { path: "intent/.plans/2026-10-16-asp-net-core-program-cs-keep-the-develop.md", note: "Low" },
+    { path: "intent/.plans/2026-10-19-csproj-comments-stay-with-their-element.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-26-hands-off-worker-adds-no-dependencies.mdx", note: "Low" },
+    { path: "intent/.plans/2026-10-26-interop-crud-module.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-02-http-query-working-sample.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-03-http-query-module-support.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-09-llm-nuget-package-bump-skill.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-13-quartz-4-upgrade.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-13-sonar-s8969-redundant-null-forgiving.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-17-move-subscription-associations-to-eventing.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-18-ocelot-bulk-expose-mockups.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-18-ocelot-gateway-pattern-proof.mdx", note: "Low" },
+    { path: "intent/.plans/2026-11-18-ocelot-gateway-pattern-proof.mdx.state.json", note: "Low" },
+    { path: "intent/.plans/2026-11-23-shrink-blazor-skills-with-evals.mdx", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/approvals.json", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Handlers/GetOrderByIdHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Handlers/GetOrderOrNullHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Handlers/GetOrdersHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Handlers/GetOrdersPagedHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/CardPaymentDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/CouponDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/CustomerDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/OrderDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/OrderLineDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/lenient/Mappings/Orders/PaymentMethodDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Handlers/GetOrderByIdHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Handlers/GetOrderOrNullHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Handlers/GetOrdersHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Handlers/GetOrdersPagedHandler.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/CardPaymentDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/CouponDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/CustomerDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/OrderDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/OrderLineDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/baseline/strict/Mappings/Orders/PaymentMethodDtoMappingExtensions.cs", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/design.mdx", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/regeneration-evidence.md", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/requirements.json", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/requirements.mdx", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/requirements.mdx.state.json", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/spec.yaml", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/tasks.md", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/traceability.json", note: "Low" },
+    { path: "intent/.specs/object-mapper-hardening/verdict.json", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/approvals.json", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/design.mdx", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/GATE-REPORT.md", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/GOLDEN-SAMPLE.md", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/SAMPLE-CHARTER.md", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/probes/DurableAndTransportProbe/DurableAndTransportProbe.csproj", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/probes/DurableAndTransportProbe/Probe.cs", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/golden-sample/probes/DurableAndTransportProbe/TelemetryProbe.cs", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/requirements.json", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/requirements.mdx", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/spec.yaml", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/tasks.md", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/traceability.json", note: "Low" },
+    { path: "intent/.specs/wolverine-eventing-module/verdict.json", note: "Low" },
+  ]}
+/>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="925dce03-0529-4df6-a30b-44aff3b3de80" type="File Classifications" typeId="81b0c54f-8f28-47f0-b0c1-6e8fe1212f50">
+  <name>File Classifications</name>
+  <display>File Classifications</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>1ede8831-836d-451b-a1e7-5f7a25e1b900</parentFolderId>
+  <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="fb6c323e-0c59-4297-972e-0e36b072099f" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>AI guidance</name>
+      <display>AI guidance</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#00897B" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="589c0b86-68b9-44bb-b8de-a6905dfbaffb" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>Consumer migrations</name>
+      <display>Consumer migrations</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#AD1457" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="128304a4-d841-420b-b237-5e1ea5bfedae" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>Designer &amp; settings</name>
+      <display>Designer &amp; settings</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#1565C0" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="0312b0ff-ad24-403f-a7e5-66cbe893f088" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>Docs</name>
+      <display>Docs</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#757575" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="3f172bd1-af81-4395-abbd-34c9e1e33890" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>Generator logic</name>
+      <display>Generator logic</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#C62828" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="7f688489-bb9f-4de5-beaa-67d13ac5786a" type="File Classification" typeId="86490efd-d823-44cf-bb67-283231ae95f3">
+      <name>Module release</name>
+      <display>Module release</display>
+      <parentFolderId>925dce03-0529-4df6-a30b-44aff3b3de80</parentFolderId>
+      <packageId>1ede8831-836d-451b-a1e7-5f7a25e1b900</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1a1b0c10-113c-472f-8f76-9fb4eb6832f3" name="File Classification Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="cf22e22d-a014-444e-8dc9-2b5e8f5462d2" display="Color" value="#EF6C00" />
+            <property name="26749dad-2b9b-4dd0-85ab-7445ebf547df" display="Color (Dark Mode)" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+  </children>
+</class>

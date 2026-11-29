@@ -41,6 +41,27 @@
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Consumer migrations] **/*, !Intent.Modules.Application.AutoMapper/Migrations/OnInstallMigration.cs, !Intent.Modules.Application.Identity/Migrations/OnInstallMigration.cs, !Intent.Modules.AspNetCore.Identity.AccountController/Migrations/OnInstallMigration.cs, !Intent.Modules.AspNetCore.Identity/Migrations/OnInstallMigration.cs, !Intent.Modules.AspNetCore.IdentityService/Migrations/OnInstallMigration.cs, !Intent.Modules.AspNetCore.IntegrationTesting/Migrations/OnInstallMigration.cs, !Intent.Modules.AspNetCore/Migrations/OnInstallMigration.cs, !Intent.Modules.Aws.DynamoDB/Migrations/OnInstallMigration.cs, !Intent.Modules.Azure.TableStorage/Migrations/OnInstallMigration.cs, !Intent.Modules.Blazor.FluentValidation/Migrations/OnInstallMigration.cs, !Intent.Modules.Blazor.Wasm/Migrations/OnInstallMigration.cs, !Intent.Modules.Blazor/Migrations/OnInstallMigration.cs, !Intent.Modules.CosmosDB/Migrations/OnInstallMigration.cs, !Intent.Modules.Dapr.AspNetCore.StateManagement/Migrations/OnInstallMigration.cs, !Intent.Modules.EntityFrameworkCore.DiffAudit/Migrations/OnInstallMigration.cs, !Intent.Modules.EntityFrameworkCore/Migrations/OnInstallMigration.cs, !Intent.Modules.Integration.HttpClients.Stubs/Migrations/OnInstallMigration.cs, !Intent.Modules.ModularMonolith.Module/Migrations/OnInstallMigration.cs, !Intent.Modules.MongoDb/Migrations/OnInstallMigration.cs, !Intent.Modules.Redis.Om.Repositories/Migrations/OnInstallMigration.cs, !Intent.Modules.UnitTesting/Migrations/OnInstallMigration.cs, !Intent.Modules.VisualStudio.Projects/Migrations/OnInstallMigration.cs&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*&#xA;!Intent.Modules.Application.AutoMapper/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Application.Identity/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.AspNetCore.Identity.AccountController/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.AspNetCore.Identity/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.AspNetCore.IdentityService/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.AspNetCore.IntegrationTesting/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.AspNetCore/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Aws.DynamoDB/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Azure.TableStorage/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Blazor.FluentValidation/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Blazor.Wasm/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Blazor/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.CosmosDB/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Dapr.AspNetCore.StateManagement/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.EntityFrameworkCore.DiffAudit/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.EntityFrameworkCore/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Integration.HttpClients.Stubs/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.ModularMonolith.Module/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.MongoDb/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.Redis.Om.Repositories/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.UnitTesting/Migrations/OnInstallMigration.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/OnInstallMigration.cs" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;16262216-3c73-4a65-a4d1-60cd7f0514dd&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
+          </properties>
+        </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
@@ -67,6 +88,27 @@
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Consumer migrations] **/*, !Intent.Modules.Blazor.Wasm/Migrations/OnUninstallMigration.cs&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*&#xA;!Intent.Modules.Blazor.Wasm/Migrations/OnUninstallMigration.cs" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;16262216-3c73-4a65-a4d1-60cd7f0514dd&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
+          </properties>
+        </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
@@ -91,6 +133,27 @@
           <properties>
             <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Consumer migrations] **/*, !Intent.Modules.Application.Dtos.Pagination/Migrations/Migration_04_01_04_Pre_00.cs, !Intent.Modules.Application.Identity/Migrations/Migration_03_06_00_Pre_00.cs, !Intent.Modules.Application.MediatR/Migrations/Migration_04_03_00_Pre_00.cs, !Intent.Modules.AspNetCore.Identity.AccountController/Migrations/Migration_04_01_04_Pre_00.cs, !Intent.Modules.AspNetCore.Identity.AccountController/Migrations/Migration_04_01_06_Pre_00.cs, !Intent.Modules.AspNetCore.Identity/Migrations/Migration_04_02_00_Pre_00.cs, !Intent.Modules.AspNetCore.IdentityService/Migrations/Migration_01_00_02_Pre_00.cs, !Intent.Modules.AspNetCore.IntegrationTesting/Migrations/Migration_02_00_20_Pre_00.cs, !Intent.Modules.AspNetCore.OutputCaching.Redis/Migrations/Migration_01_01_00_Pre_00.cs, !Intent.Modules.Blazor.Components.MudBlazor/Migrations/Migration_01_00_00_Beta_22.cs, !Intent.Modules.Blazor.Components.MudBlazor/Migrations/Migration_02_00_00_Pre_00.cs, !Intent.Modules.Dapr.AspNetCore.Pubsub/Migrations/Migration_03_00_00_Pre_01.cs, !Intent.Modules.Dapr.AspNetCore.Pubsub/Migrations/Migration_03_01_00_Pre_01.cs, !Intent.Modules.EntityFrameworkCore/Migrations/Migration_05_00_28_Pre_02.cs, !Intent.Modules.Eventing.Contracts/Migrations/Migration_06_01_00_Pre_00.cs, !Intent.Modules.MongoDb/Migrations/Migration_02_00_00_Alpha_02.cs, !Intent.Modules.UnitTesting/Migrations/Migration_01_02_01_Pre_00.cs, !Intent.Modules.UnitTesting/Migrations/Migration_01_02_01_Pre_01.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_03_08_10_Pre_02.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_03_09_02_Pre_00.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_00_00_Pre_00.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_00_01_Pre_00.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_00_Pre_03.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_02_Pre_00.cs, !Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_11_Pre_00.cs&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*&#xA;!Intent.Modules.Application.Dtos.Pagination/Migrations/Migration_04_01_04_Pre_00.cs&#xA;!Intent.Modules.Application.Identity/Migrations/Migration_03_06_00_Pre_00.cs&#xA;!Intent.Modules.Application.MediatR/Migrations/Migration_04_03_00_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.Identity.AccountController/Migrations/Migration_04_01_04_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.Identity.AccountController/Migrations/Migration_04_01_06_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.Identity/Migrations/Migration_04_02_00_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.IdentityService/Migrations/Migration_01_00_02_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.IntegrationTesting/Migrations/Migration_02_00_20_Pre_00.cs&#xA;!Intent.Modules.AspNetCore.OutputCaching.Redis/Migrations/Migration_01_01_00_Pre_00.cs&#xA;!Intent.Modules.Blazor.Components.MudBlazor/Migrations/Migration_01_00_00_Beta_22.cs&#xA;!Intent.Modules.Blazor.Components.MudBlazor/Migrations/Migration_02_00_00_Pre_00.cs&#xA;!Intent.Modules.Dapr.AspNetCore.Pubsub/Migrations/Migration_03_00_00_Pre_01.cs&#xA;!Intent.Modules.Dapr.AspNetCore.Pubsub/Migrations/Migration_03_01_00_Pre_01.cs&#xA;!Intent.Modules.EntityFrameworkCore/Migrations/Migration_05_00_28_Pre_02.cs&#xA;!Intent.Modules.Eventing.Contracts/Migrations/Migration_06_01_00_Pre_00.cs&#xA;!Intent.Modules.MongoDb/Migrations/Migration_02_00_00_Alpha_02.cs&#xA;!Intent.Modules.UnitTesting/Migrations/Migration_01_02_01_Pre_00.cs&#xA;!Intent.Modules.UnitTesting/Migrations/Migration_01_02_01_Pre_01.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_03_08_10_Pre_02.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_03_09_02_Pre_00.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_00_00_Pre_00.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_00_01_Pre_00.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_00_Pre_03.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_02_Pre_00.cs&#xA;!Intent.Modules.VisualStudio.Projects/Migrations/Migration_04_01_11_Pre_00.cs" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;16262216-3c73-4a65-a4d1-60cd7f0514dd&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
           </properties>
         </stereotype>
       </stereotypes>
