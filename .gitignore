@@ -428,7 +428,7 @@ opencode.json
 .claude/skills/sdd-fold/
 .claude/skills/sdd-run/
 .claude/skills/sdd-sync/
-
+.claude/skills/mockup-kit/
 
 .opencode/instructions/guidance-precedence.md
 .opencode/instructions/model-is-source-of-truth.md
@@ -459,6 +459,7 @@ opencode.json
 .opencode/skills/sdd-run/
 .opencode/skills/sdd-sync/
 .opencode/skills/stop-hacking/
+.opencode/skills/mockup-kit/
 
 # Playwright MCP logs and agent working notes
 .playwright-mcp/
