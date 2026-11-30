@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.TypeScriptUi;
 
@@ -18,7 +19,55 @@ public sealed class TypeScriptUiExtension : IDriftExtension
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Modules(), new StoreMembers(), new ModuleLinks(), new Requests(), new BaseUrls(), new PersistedStores()];
 
-    public IEnumerable<ICodeReader> Readers { get; } = [new ClassDependencies(), new StoreGetters(), new ProxyHelpers()];
+    public IEnumerable<ICodeReader> Readers { get; } = [new ClassDependencies(), new StoreGetters(), new ProxyHelpers(), new OwnerStatedTypes()];
+}
+
+/// <summary>
+/// The types the User Interface model states through the element whose code uses them (<see cref="CodeGraph.StatedByOwner"/>):
+/// a Vue component's props type (<c>defineProps&lt;PageProps&gt;()</c>, also inside <c>withDefaults</c>), which its Properties
+/// state, and a Pinia store's state type (<c>state: (): AccessState =&gt; ...</c>), which the Store's Properties state, wherever
+/// the type is declared. And a Vue component's <c>update:x</c> emit of its own prop <c>x</c> is <c>v-model</c>'s update of that
+/// prop, which the Property states (<see cref="CodeGraph.Unstatable"/>), so <c>unmodelled.member</c> doesn't ask for an Event
+/// Emitter.
+/// </summary>
+internal sealed class OwnerStatedTypes : ICodeReader
+{
+    public void Read(CodeGraph graph)
+    {
+        graph.Unstatable.Add((elementType, type, member) =>
+            member is { Kind: "event" } && member.Name.StartsWith("update:", StringComparison.Ordinal) && UiCode.IsTypeScript(type)
+            && type.Members.Any(x => x.Kind == "property" && x.Name == member.Name["update:".Length..])
+                ? $"it is v-model's update of the prop `{member.Name["update:".Length..]}`, which its Property states"
+                : null);
+
+        if (TypeScriptSyntax.Of(graph) is not { } syntax)
+        {
+            return;
+        }
+
+        foreach (var (path, tree) in syntax.Trees)
+        {
+            if (tree.Root is null || graph.Types.FirstOrDefault(x => x.Kind is "component" or "module" && x.Files.Contains(path)) is not { } owner)
+            {
+                continue;
+            }
+
+            foreach (var call in tree.Root.Descendants().Where(x => x.Is("CallExpression")))
+            {
+                var (written, why) = call["expression"]?.Value switch
+                {
+                    "defineProps" => (call.List("typeArguments").FirstOrDefault(), "it is the component's props type, which its Properties state"),
+                    "defineStore" => (call.List("arguments").SelectMany(x => x.List("properties"))
+                        .FirstOrDefault(x => x["name"]?.Value == "state")?["initializer"]?["type"], "it is the store's state type, which its Properties state"),
+                    _ => (null, null)
+                };
+                if (written is { Kind: "TypeReference" } && graph.TypeFor(TypeScriptReader.TypeRef(written, null), owner) is { } stated && stated != owner)
+                {
+                    graph.StatedByOwner.TryAdd(stated, why!);
+                }
+            }
+        }
+    }
 }
 
 /// <summary>

@@ -574,6 +574,16 @@
       "phase": 4
     },
     {
+      "kind": "operation.mediaType",
+      "label": "response media type",
+      "area": "services",
+      "valueType": "text",
+      "comparer": "ignoreCase",
+      "stated": "whenSet",
+      "existence": false,
+      "phase": "later"
+    },
+    {
       "kind": "endpoint.exists",
       "label": "endpoint",
       "area": "services",

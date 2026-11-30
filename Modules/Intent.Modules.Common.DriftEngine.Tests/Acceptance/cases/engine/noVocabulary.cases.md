@@ -286,9 +286,9 @@ public class Customer {
 
 ## unread-stereotype-property-services
 
-`GetOrder`'s Http Settings set Return Type Mediatype to `application/json`. Its Verb and Route are claims; no kind states the media type, so the property is reported on the operation. The Services pack still claims everything else on the operation.
+`GetOrder`'s File Transfer stereotype sets its Mime Type Filter to `application/pdf`. Its Http Settings' Verb and Route are claims; no kind states anything of its File Transfer stereotype, so the stereotype is reported on the operation. The Services pack still claims everything else on the operation.
 
-eShopCustom's Services module listed Return Type Mediatype among the model content it couldn't compare, as a model-side Unsupported error.
+eShopCustom's Services module listed Return Type Mediatype among the model content it couldn't compare, as a model-side Unsupported error; `operation.mediaType` now checks that one, so the case uses another property no kind states.
 
 ```json case
 { "phase": 1, "cases": ["engine/noVocabulary"], "traces": ["ESC-SVC-08"], "requirements": ["R6"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
@@ -305,7 +305,7 @@ eShopCustom's Services module listed Return Type Mediatype among the model conte
             "stereotypes": { "Http Service Settings": { "Route": "api/orders" } },
             "children": [
               { "id": "get-order", "type": "Operation", "name": "GetOrderAsync",
-                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "{orderId}", "Return Type Mediatype": "application/json" } },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "{orderId}" }, "File Transfer": { "Mime Type Filter": "application/pdf" } },
                 "children": [
                   { "id": "get-order-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "int" } }
                 ] }
@@ -346,7 +346,7 @@ public static class OrdersApi
 ```json expect
 {
   "findings": [
-    { "rule": "engine/noVocabulary", "severity": "error", "subject": "get-order", "messageContains": "Return Type Mediatype" }
+    { "rule": "engine/noVocabulary", "severity": "error", "subject": "get-order", "messageContains": "`File Transfer` stereotype" }
   ]
 }
 ```

@@ -91,13 +91,14 @@ internal static class NitroRoutes
         var segments = (relative.StartsWith("routes/", StringComparison.Ordinal) ? relative["routes/".Length..] : relative).Split('/').ToList();
         string? verb = null;
         var last = segments[^1];
-        if (last.LastIndexOf('.') is var dot and > 0 && Verbs.Contains(last[(dot + 1)..]))
+        // login.post.ts is POST login; an index file with only a method suffix (.post.ts) is POST its folder, as index.post.ts is.
+        if (last.LastIndexOf('.') is var dot and >= 0 && Verbs.Contains(last[(dot + 1)..]))
         {
             verb = last[(dot + 1)..].ToUpperInvariant();
             segments[^1] = last[..dot];
         }
 
-        var parts = segments.Where(x => x != "index" && !(x.StartsWith('(') && x.EndsWith(')'))).Select(Segment).ToList();
+        var parts = segments.Where(x => x is not ("index" or "") && !(x.StartsWith('(') && x.EndsWith(')'))).Select(Segment).ToList();
         var route = string.Join("/", parts);
         var values = Values(function).ToList();
 
@@ -114,9 +115,13 @@ internal static class NitroRoutes
         return new NitroRoute(file, handler, route, verb, values, export.Span, guarded);
     }
 
-    /// <summary><c>[id]</c> is <c>{id}</c>, <c>[...slug]</c> <c>{*slug}</c>, any other segment as written.</summary>
+    /// <summary>
+    /// <c>[id]</c> is <c>{id}</c>, <c>[...slug]</c> <c>{*slug}</c>, any other segment as written. An unnamed catch-all
+    /// (<c>[...]</c>) is h3's <c>**</c>, whose parameter h3 names <c>_</c> (<c>getRouterParam(event, '_')</c>).
+    /// </summary>
     private static string Segment(string segment) =>
-        segment.StartsWith("[...", StringComparison.Ordinal) && segment.EndsWith(']') ? "{*" + segment[4..^1] + "}"
+        segment == "[...]" ? "{*_}"
+        : segment.StartsWith("[...", StringComparison.Ordinal) && segment.EndsWith(']') ? "{*" + segment[4..^1] + "}"
         : segment.StartsWith('[') && segment.EndsWith(']') ? "{" + segment[1..^1] + "}"
         : segment;
 
@@ -231,7 +236,7 @@ internal sealed class NitroParameters : IMemberRefiner
 internal sealed class NitroClaims : IClaimReader
 {
     public IReadOnlyCollection<string> Kinds { get; } =
-        ["endpoint.exists", "operation.verb", "operation.route", "service.route", "parameter.source", "operation.status", "security", "security.roles", "security.policy"];
+        ["endpoint.exists", "operation.verb", "operation.route", "service.route", "parameter.source", "operation.status", Http.MediaType.Kind, "security", "security.roles", "security.policy"];
 
     public ClaimReading? Read(ClaimContext context)
     {
@@ -283,6 +288,8 @@ internal sealed class NitroClaims : IClaimReader
             }
             case "operation.status":
                 return Status(context, route) is { } status ? ClaimReading.Stated(status.Value, status.At) : ClaimReading.Defaulted("200", route.At, "setResponseStatus");
+            case Http.MediaType.Kind:
+                return MediaType(context, route);
             case "security":
                 return context.Expected == "None" && !route.Guarded
                     ? ClaimReading.Absent(route.At, "None")
@@ -305,10 +312,35 @@ internal sealed class NitroClaims : IClaimReader
             same ? null : $"The service's route `{expected}` isn't a folder of `{route.File}`'s route `/{route.Route}`. The model states it in the service's Http Service Settings Route.");
     }
 
-    /// <summary>The status the handler sets: <c>setResponseStatus(event, 201)</c>.</summary>
+    /// <summary>
+    /// The success status the handler sets: <c>setResponseStatus(event, 201)</c>. A 4xx or 5xx it sets is an error path's
+    /// (<c>setResponseStatus(event, 400); return useResponseError(...)</c>), never the success status.
+    /// </summary>
     private static (string Value, Span At)? Status(ClaimContext context, NitroRoute route) =>
-        route.Handler.Calls.FirstOrDefault(x => x.Name == "setResponseStatus" && x.Arguments.Count > 1 && x.Arguments[1].Literal is { Kind: "number" })
+        route.Handler.Calls.FirstOrDefault(x => x.Name == "setResponseStatus" && x.Arguments.Count > 1 && x.Arguments[1].Literal is { Kind: "number" } status
+                                                && int.TryParse(status.Value, out var code) && code < 400)
             is { } call ? (call.Arguments[1].Literal!.Value!, call.At) : null;
+
+    /// <summary>
+    /// The media type the handler sends: the Content-Type it sets (<c>setHeader(event, 'Content-Type', 'application/json')</c>,
+    /// <c>setResponseHeader</c>), else h3's: a returned object as JSON.
+    /// </summary>
+    private static ClaimReading MediaType(ClaimContext context, NitroRoute route)
+    {
+        foreach (var call in route.Handler.Calls.Where(x => x.Name is "setHeader" or "setResponseHeader" && x.Arguments.Count > 2))
+        {
+            if (!string.Equals(context.Code.StringOf(call.Arguments[1]).Value, "Content-Type", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            return context.Code.StringOf(call.Arguments[2]).Value is { } value
+                ? ClaimReading.Stated(value, call.At)
+                : ClaimReading.CantVerify("unresolved", "the Content-Type the handler sets isn't a value the engine reads", call.At);
+        }
+
+        return ClaimReading.Defaulted("application/json", route.At, "no Content-Type set: h3 sends a returned object as JSON");
+    }
 
     /// <summary>Routes compare without their parameters' names, case aside: <c>{id}</c> is <c>{server}</c>.</summary>
     private static string Shape(string route) =>

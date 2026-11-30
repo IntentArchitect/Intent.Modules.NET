@@ -124,7 +124,8 @@ internal sealed class AspNetCoreClaims : IClaimReader
     public IReadOnlyCollection<string> Kinds { get; } = new HashSet<string>(StringComparer.Ordinal)
     {
         "type.exists", "service.route", "operation.verb", "operation.route", "parameter.source", "parameter.name", "operation.status", "endpoint.exists", "security",
-        "security.roles", "security.policy", "service.versions", "operation.versions", "api.versionScheme", OpenApi.OperationIdKind, OpenApi.IgnoreKind
+        "security.roles", "security.policy", "service.versions", "operation.versions", "api.versionScheme", OpenApi.OperationIdKind, OpenApi.IgnoreKind,
+        Http.MediaType.Kind
     };
 
     /// <summary>The attributes whose <c>Name</c> is the name a parameter is bound by: Web API 2's <c>[FromUri]</c> too.</summary>
@@ -251,6 +252,11 @@ internal sealed class AspNetCoreClaims : IClaimReader
                 if (!IsController(context.Code, owner))
                 {
                     return NotAController(owner);
+                }
+
+                if (context.Kind == Http.MediaType.Kind)
+                {
+                    return Http.MediaType.AspNetCore(context, member, owner);
                 }
 
                 if (context.Kind == "operation.versions")

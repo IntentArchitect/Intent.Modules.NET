@@ -9,7 +9,11 @@ namespace Intent.Modules.Common.DriftEngine.Code;
 /// </summary>
 internal static class TypeComparer
 {
-    public static bool Matches(ITypeReference model, TypeRefNode code, JsonNode profile)
+    /// <param name="declared">
+    /// The name the code's type is declared with, when the code names it otherwise: an import's other name
+    /// (<c>import type { FormSchema as AcmeFormSchema }</c>, or a barrel's <c>export { FormSchema as AcmeFormSchema }</c>).
+    /// </param>
+    public static bool Matches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null)
     {
         if (!model.IsCollection && IsWrittenAs(model, code, profile))
         {
@@ -44,7 +48,7 @@ internal static class TypeComparer
             return false;
         }
 
-        return ItemMatches(model, code, profile);
+        return ItemMatches(model, code, profile, declared);
     }
 
     /// <summary>An association end's multiplicity as the designer writes it: <c>1</c>, <c>0..1</c>, <c>*</c> or <c>1..*</c>.</summary>
@@ -65,7 +69,7 @@ internal static class TypeComparer
     }
 
     /// <summary>The code type, past any collection, is the model's type: a primitive as the profile writes it, an element by name.</summary>
-    private static bool ItemMatches(ITypeReference model, TypeRefNode code, JsonNode profile)
+    private static bool ItemMatches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null)
     {
         if (model.Element is not { } element)
         {
@@ -96,11 +100,15 @@ internal static class TypeComparer
         }
 
         // Type arguments count only when the model states them: Paged<Order> isn't Paged<Product>. An array carries its item's
-        // name, so an array item (T[] in T[][]) is never the element by name.
+        // name, so an array item (T[] in T[][]) is never the element by name. A model's object argument, which a designer
+        // gives every type parameter it isn't told otherwise, is true of any argument, and of one the code leaves to its default
+        // (TypeScript's FormCommonConfig for FormCommonConfig<TValues = FormValues>): less precise, but true.
         var arguments = model.GenericTypeParameters?.ToList() ?? [];
-        return !code.IsArray && Named(element.Name, code) && (arguments.Count == 0 ||
-            arguments.Count == code.Arguments.Count && arguments.Zip(code.Arguments).All(x => Matches(x.First, x.Second, profile)));
+        return !code.IsArray && (Named(element.Name, code) || declared?.Invoke(code) == element.Name) && (arguments.Count == 0 ||
+            code.Arguments.Count <= arguments.Count && arguments.Select((x, i) => IsObject(x) || i < code.Arguments.Count && Matches(x, code.Arguments[i], profile, declared)).All(x => x));
     }
+
+    private static bool IsObject(ITypeReference model) => model.Element is { SpecializationType: "Type-Definition", Name: "object" } && !model.IsCollection;
 
     /// <summary>
     /// The code type is the element's by name: an element named for a library's type with its namespace
