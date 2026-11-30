@@ -66,10 +66,11 @@
     "typeRef": {
       "type": "object",
       "additionalProperties": false,
-      "oneOf": [{ "required": ["type"] }, { "required": ["element"] }],
+      "oneOf": [{ "required": ["type"] }, { "required": ["element"] }, { "required": ["genericParameter"] }],
       "properties": {
         "type": { "type": "string", "description": "An Intent primitive: string, int, long, decimal, bool, datetime, date, guid, binary, …" },
         "element": { "$ref": "#/$defs/id" },
+        "genericParameter": { "type": "string", "minLength": 1, "description": "A generic type parameter of the owning element (its genericTypes), which Intent gives as a 'Generic Type', not an element" },
         "nullable": { "type": "boolean" },
         "collection": { "type": "boolean" },
         "arguments": { "type": "array", "items": { "$ref": "#/$defs/typeRef" } }

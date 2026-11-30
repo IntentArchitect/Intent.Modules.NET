@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.DriftEngine.Stacks.Java;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.SpringMvc;
 
@@ -20,31 +21,46 @@ public sealed class SpringMvcExtension : IDriftExtension
 }
 
 /// <summary>Spring MVC is in the code: its controllers, the classes annotated <c>@RestController</c> or <c>@Controller</c>.</summary>
-internal sealed class SpringMvcCode(IReadOnlyList<TypeNode> controllers)
+internal sealed class SpringMvcCode(IReadOnlyList<TypeNode> controllers, CodeGraph graph)
 {
+    private SpringSecurityRules? _security;
+
     public IReadOnlyList<TypeNode> Controllers { get; } = controllers;
+
+    /// <summary>Spring Security's central URL rules, read the first time a security claim asks.</summary>
+    public SpringSecurityRules Security => _security ??= SpringSecurityRules.Read(graph);
 }
 
 internal sealed class SpringMvcDetector : ICodeReader
 {
     public void Read(CodeGraph graph)
     {
-        // A controller annotation in a file that imports Spring: another library's @Controller isn't Spring's.
-        var files = graph.Files.Where(x => x.Imports.Any(i => i.Target.StartsWith("org.springframework.", StringComparison.Ordinal))).Select(x => x.Path).ToHashSet(StringComparer.Ordinal);
-        var controllers = graph.Types.Where(x => x.Attributes.Any(a => a.Name is "RestController" or "Controller") && x.Files.Any(files.Contains)).ToList();
+        var controllers = Controllers(graph);
         if (controllers.Count > 0)
         {
-            graph.Set(new SpringMvcCode(controllers));
+            graph.Set(new SpringMvcCode(controllers, graph));
         }
+    }
+
+    /// <summary>
+    /// The Spring MVC controllers of the code read so far: a controller annotation in a file that imports Spring, as another
+    /// library's <c>@Controller</c> isn't Spring's. A claiming language asks before the code readers run.
+    /// </summary>
+    public static List<TypeNode> Controllers(CodeGraph graph)
+    {
+        if (graph.Get<SpringMvcCode>() is { } known)
+        {
+            return [.. known.Controllers];
+        }
+
+        var files = graph.Files.Where(x => x.Imports.Any(i => i.Target.StartsWith("org.springframework.", StringComparison.Ordinal))).Select(x => x.Path).ToHashSet(StringComparer.Ordinal);
+        return graph.Types.Where(x => x.Attributes.Any(a => a.Name is "RestController" or "Controller") && x.Files.Any(files.Contains)).ToList();
     }
 }
 
 internal sealed class SpringMvcClaims : IClaimReader
 {
-    private static readonly Dictionary<string, string> Verbs = new()
-    {
-        ["GetMapping"] = "GET", ["PostMapping"] = "POST", ["PutMapping"] = "PUT", ["DeleteMapping"] = "DELETE", ["PatchMapping"] = "PATCH"
-    };
+    private static readonly IReadOnlyDictionary<string, string> Verbs = SpringRoutes.Verbs;
 
     private static readonly Dictionary<string, string> BindingSources = new()
     {
@@ -54,6 +70,16 @@ internal sealed class SpringMvcClaims : IClaimReader
     /// <summary>What Spring injects into a handler, rather than binding from the request.</summary>
     private static readonly HashSet<string> Injected =
         ["HttpServletRequest", "HttpServletResponse", "HttpSession", "Principal", "Authentication", "BindingResult", "Errors", "Model", "Locale", "WebRequest"];
+
+    /// <summary>
+    /// Annotations on a handler's parameter that don't change how Spring resolves it: validation (<c>@Valid</c>,
+    /// <c>@Validated</c>, a constraint) and nullability. A parameter with only these binds as an unannotated one does.
+    /// </summary>
+    private static readonly HashSet<string> Markers =
+    [
+        "Valid", "Validated", "Nullable", "NonNull", "Nonnull", "NotNull", "NotBlank", "NotEmpty", "Size", "Min", "Max", "Pattern", "Email",
+        "Positive", "PositiveOrZero", "Negative", "NegativeOrZero", "DecimalMin", "DecimalMax", "Past", "PastOrPresent", "Future", "FutureOrPresent"
+    ];
 
     /// <summary><c>hasRole('Admin')</c> or <c>hasAnyRole('Admin', 'Support')</c>.</summary>
     private static readonly Regex HasRole = new(@"^has(?:Any)?Role\s*\((?<roles>[^)]*)\)$", RegexOptions.CultureInvariant);
@@ -194,7 +220,7 @@ internal sealed class SpringMvcClaims : IClaimReader
     /// <summary>
     /// A handler's parameter as Spring binds it: by its name, the name its binding annotation gives, or, for the request body,
     /// the <c>@RequestBody</c> one whatever its Java name. Its type; whether it may be null, which a primitive never is, an
-    /// <c>Optional</c> always is, and a bound one is when its annotation says <c>required = false</c> and gives no
+    /// <c>Optional</c> or one marked <c>@Nullable</c> always is, and a bound one is when its annotation says <c>required = false</c> and gives no
     /// <c>defaultValue</c> (an unbound one is as the Java profile reads its type, the engine's rule); and the
     /// <c>defaultValue</c> its annotation gives, the only default Java can state. A method of any other type is left to the
     /// engine's rule.
@@ -235,7 +261,8 @@ internal sealed class SpringMvcClaims : IClaimReader
                     return ClaimReading.Stated("false", parameter.At);
                 }
 
-                if (parameter.Type is { Name: "Optional" })
+                // Spring treats an Optional, or a parameter marked @Nullable, as not required.
+                if (parameter.Type is { Name: "Optional" } || JavaReader.MarkedNullable(parameter.Attributes))
                 {
                     return ClaimReading.Stated("true", parameter.At);
                 }
@@ -461,7 +488,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             return null;
         }
 
-        var code = member.Parameters.Where(x => Binding(x) is not null || x.Attributes.Count == 0 && !Injected.Contains(x.Type?.Name ?? "")).ToList();
+        var code = member.Parameters.Where(Bound).ToList();
         var matched = new HashSet<ParameterNode>();
         var same = true;
         foreach (var parameter in context.Element.ChildElements.Where(x => x.SpecializationType == "Parameter"))
@@ -469,9 +496,9 @@ internal sealed class SpringMvcClaims : IClaimReader
             var body = context.ClaimOn(parameter, "parameter.source")?.Expected is { } source
                 ? source == "From Body"
                 : parameter.TypeReference is { IsCollection: false, Element: IElement { SpecializationType: "DTO" or "Command" } };
-            var bound = body
-                ? code.FirstOrDefault(x => Binding(x) == "RequestBody")
-                : code.FirstOrDefault(x => Binding(x) != "RequestBody" && string.Equals(BoundName(x), parameter.Name, StringComparison.OrdinalIgnoreCase));
+            // A DTO or command may be a form object (@ModelAttribute, or unannotated) rather than the request body.
+            var bound = (body ? code.FirstOrDefault(x => Binding(x) == "RequestBody") : null)
+                        ?? code.FirstOrDefault(x => Binding(x) != "RequestBody" && !matched.Contains(x) && string.Equals(BoundName(x), parameter.Name, StringComparison.OrdinalIgnoreCase));
             // A parameter.type claim compares its parameter's type, so a mismatch is one finding.
             same &= bound is { Type: { } boundType } && matched.Add(bound) && parameter.TypeReference is { Element: not null } model
                     && (context.ClaimOn(parameter, "parameter.type") is not null || context.TypeMatches(model, boundType));
@@ -480,6 +507,17 @@ internal sealed class SpringMvcClaims : IClaimReader
         same &= matched.Count == code.Count;
         return ClaimReading.Compared(string.Join(", ", code.Select(x => $"{x.Name}: {x.Type?.Text ?? "?"}")), member.At, same);
     }
+
+    /// <summary>
+    /// Whether a handler's parameter is one the request binds, as an Operation's Parameter states it: one with a binding
+    /// annotation, a <c>@ModelAttribute</c> form object, or one Spring binds without an annotation (any type it doesn't
+    /// inject), whatever validation or nullability annotations it also has. Another annotation (<c>@AuthenticationPrincipal</c>,
+    /// <c>@SessionAttribute</c>) resolves it from elsewhere.
+    /// </summary>
+    private static bool Bound(ParameterNode parameter) =>
+        Binding(parameter) is not null
+        || parameter.Attributes.Any(x => x.Name == "ModelAttribute")
+        || parameter.Attributes.All(x => Markers.Contains(x.Name)) && !Injected.Contains(parameter.Type?.Name ?? "");
 
     /// <summary>The binding annotation's name, less the package: <c>PathVariable</c>, <c>RequestBody</c>; null when none.</summary>
     private static string? Binding(ParameterNode parameter) => parameter.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name))?.Name;
@@ -498,7 +536,8 @@ internal sealed class SpringMvcClaims : IClaimReader
     /// How Spring secures a handler (<c>security</c>, <c>security.roles</c>, <c>security.policy</c>): its own security
     /// annotations, else its controller's, as a method's override its class's. <c>@PreAuthorize("permitAll()")</c> and
     /// <c>@PermitAll</c> are anonymous (<c>Unsecured</c>); any other <c>@PreAuthorize</c>, <c>@Secured</c>,
-    /// <c>@RolesAllowed</c> or <c>@DenyAll</c> secures it; with none it is <c>None</c>. Roles are <c>hasRole</c>'s and
+    /// <c>@RolesAllowed</c> or <c>@DenyAll</c> secures it; with none, Spring Security's central URL rules decide it
+    /// (<see cref="Central"/>), and with none of those either it is <c>None</c>. Roles are <c>hasRole</c>'s and
     /// <c>hasAnyRole</c>'s, <c>@Secured</c>'s and <c>@RolesAllowed</c>'s, without Spring's <c>ROLE_</c> prefix; another
     /// expression is a house extension's to read. Spring Security names no policies, so a modelled Policy is never stated.
     /// </summary>
@@ -510,25 +549,58 @@ internal sealed class SpringMvcClaims : IClaimReader
             return null;
         }
 
+        return Reading(context.Kind, Decide(owner, member, spring));
+    }
+
+    /// <summary>A security decision as the reading of a <c>security</c>, <c>security.roles</c> or <c>security.policy</c> claim.</summary>
+    internal static ClaimReading Reading(string kind, SpringSecurityDecision decision)
+    {
+        if (decision.Unreadable is not null)
+        {
+            return ClaimReading.CantVerify("unreadable", decision.Unreadable, decision.At);
+        }
+
+        switch (kind)
+        {
+            case "security":
+                return decision.Security == "None" ? ClaimReading.Absent(decision.At, "None") : ClaimReading.Stated(decision.Security!, decision.At);
+            case "security.policy":
+                return ClaimReading.Absent(decision.At);
+        }
+
+        if (decision.RolesUnreadable is not null)
+        {
+            return ClaimReading.CantVerify("unreadable", decision.RolesUnreadable, decision.At);
+        }
+
+        return decision.Roles.Count == 0 ? ClaimReading.Absent(decision.At) : ClaimReading.Stated(string.Join(", ", decision.Roles), decision.At);
+    }
+
+    /// <summary>
+    /// How Spring secures a handler: its own security annotations, else its controller's, else Spring Security's central URL
+    /// rules (<see cref="Central"/>), else nothing (<c>None</c>).
+    /// </summary>
+    internal static SpringSecurityDecision Decide(TypeNode owner, MemberNode member, SpringMvcCode spring)
+    {
         var annotations = new[] { member.Attributes, (IReadOnlyList<AttributeNode>)owner.Attributes }
             .Select(x => x.Where(a => SecurityAnnotations.Contains(a.Name) && (a.Name != "PreAuthorize" || a.Arguments.Count > 0)).ToList())
             .FirstOrDefault(x => x.Count > 0) ?? [];
-        var permitAll = annotations.FirstOrDefault(x => x.Name == "PermitAll" || x.Name == "PreAuthorize" && x.Arguments[0].Trim() == "permitAll()");
-        var secured = annotations.FirstOrDefault(x => x != permitAll);
-        switch (context.Kind)
+        if (annotations.Count == 0)
         {
-            case "security":
-                return permitAll is not null ? ClaimReading.Stated("Unsecured", permitAll.At)
-                    : secured is not null ? ClaimReading.Stated("Secured", secured.At)
-                    : ClaimReading.Absent(member.At, "None");
-            case "security.policy":
-                return ClaimReading.Absent(secured?.At ?? member.At);
+            return spring.Security.Chains.Count > 0 ? Central(owner, member, spring.Security) : new SpringSecurityDecision("None", [], member.At);
         }
 
-        var expression = secured?.Name == "PreAuthorize" ? secured.Arguments[0].Trim() : null;
-        if (secured is null || secured.Name == "DenyAll" || expression == "isAuthenticated()")
+        var permitAll = annotations.FirstOrDefault(x => x.Name == "PermitAll" || x.Name == "PreAuthorize" && x.Arguments[0].Trim() == "permitAll()");
+        if (permitAll is not null)
         {
-            return ClaimReading.Absent(secured?.At ?? member.At);
+            return new SpringSecurityDecision("Unsecured", [], permitAll.At);
+        }
+
+        var secured = annotations[0];
+        var expression = secured.Name == "PreAuthorize" ? secured.Arguments[0].Trim() : null;
+        if (secured.Name == "DenyAll" || expression == "isAuthenticated()")
+        {
+            return new SpringSecurityDecision("Secured", [], secured.At);
         }
 
         IEnumerable<string> roles;
@@ -536,7 +608,7 @@ internal sealed class SpringMvcClaims : IClaimReader
         {
             if (HasRole.Match(expression) is not { Success: true } match)
             {
-                return ClaimReading.CantVerify("unreadable", $"`@PreAuthorize(\"{expression}\")` isn't a role check this extension reads.", secured.At);
+                return new SpringSecurityDecision("Secured", [], secured.At, RolesUnreadable: $"`@PreAuthorize(\"{expression}\")` isn't a role check this extension reads.");
             }
 
             roles = Quoted.Matches(match.Groups["roles"].Value).Select(x => x.Groups["value"].Value);
@@ -546,7 +618,40 @@ internal sealed class SpringMvcClaims : IClaimReader
             roles = secured.Values.SelectMany(x => x.Items.Count > 0 ? x.Items : [x]).Select(x => x.Literal ?? x.Text);
         }
 
-        return ClaimReading.Stated(string.Join(", ", roles.Select(x => x.StartsWith("ROLE_", StringComparison.Ordinal) ? x["ROLE_".Length..] : x)), secured.At);
+        return new SpringSecurityDecision("Secured", roles.Select(x => x.StartsWith("ROLE_", StringComparison.Ordinal) ? x["ROLE_".Length..] : x).ToList(), secured.At);
+    }
+
+    /// <summary>
+    /// How Spring Security's central rules secure a handler with no security annotation of its own or its controller's: the
+    /// rule that first matches each verb and path it is mapped to (<see cref="SpringSecurityRules"/>). <c>permitAll()</c> is
+    /// <c>Unsecured</c>; <c>authenticated()</c>, <c>hasRole</c> and the like are <c>Secured</c>, with their roles. A handler no
+    /// rule covers is <c>None</c>, as with no rules at all; one whose paths different rules decide, or that a rule decides in a
+    /// way the model can't state (<c>denyAll()</c>, <c>access(...)</c>), can't be verified.
+    /// </summary>
+    private static SpringSecurityDecision Central(TypeNode controller, MemberNode member, SpringSecurityRules security) =>
+        Central(SpringRoutes.Of(controller, member).Select(x => (x.Verb, x.Path)).ToList(), member.Name, member.At, security);
+
+    /// <summary>What the central rules decide for every verb and path a handler or a page answers on.</summary>
+    internal static SpringSecurityDecision Central(IReadOnlyList<(string Verb, string Path)> requests, string name, Span at, SpringSecurityRules security)
+    {
+        var decided = requests.Select(x => security.For(x.Verb, x.Path)).ToList();
+        if (decided.Count == 0 || decided.All(x => x is null))
+        {
+            return new SpringSecurityDecision("None", [], at);
+        }
+
+        var rule = decided.FirstOrDefault(x => x is not null)!;
+        if (decided.Any(x => x is null || x.Security is null || x.Security != rule.Security))
+        {
+            var unstated = decided.FirstOrDefault(x => x is not null && x.Security is null);
+            return new SpringSecurityDecision(null, [], (unstated ?? rule).At, unstated is not null
+                ? $"Spring Security's `{unstated.Access}()` rule decides `{name}`, which the Secured and Unsecured stereotypes can't state."
+                : $"Spring Security's rules decide `{name}`'s paths differently, so no one security states them all.");
+        }
+
+        return decided.Any(x => x!.Roles is null)
+            ? new SpringSecurityDecision(rule.Security, [], rule.At, RolesUnreadable: $"Spring Security's rule for `{name}` requires an authority that isn't a role.")
+            : new SpringSecurityDecision(rule.Security, decided.SelectMany(x => x!.Roles!).Distinct().ToList(), rule.At);
     }
 
     /// <summary>

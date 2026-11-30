@@ -24,6 +24,9 @@ internal static class JavaReader
     private static readonly HashSet<string> MaybeNull = Names(Nullable["annotations"]);
     private static readonly HashSet<string> NullableTypes = [..(Nullable["boxed"] as JsonObject ?? []).Select(x => x.Value!.GetValue<string>()), ..Names(Nullable["wrappers"]).Select(x => x.Split('<')[0])];
 
+    /// <summary>Whether annotations mark what they annotate as possibly null (<c>@Nullable</c>, of any library the Java profile names).</summary>
+    internal static bool MarkedNullable(IEnumerable<AttributeNode> annotations) => annotations.Any(x => MaybeNull.Contains(x.Name));
+
     private static readonly Regex Whitespace = new(@"\s+", RegexOptions.CultureInvariant);
     private static readonly Regex Escape = new(@"\\(?:u+(?<hex>[0-9a-fA-F]{4})|(?<octal>[0-3][0-7]{0,2}|[4-7][0-7]?)|(?<line>\r\n|\r|\n)|(?<char>.))", RegexOptions.CultureInvariant);
 
@@ -421,8 +424,24 @@ internal static class JavaReader
         At = SpanOf(import, file)
     };
 
-    private static ValueNode? ValueOf(VariableInitializerContext? initializer, string file) =>
-        initializer is null ? null : new ValueNode { Text = TextOf(initializer), Literal = initializer.expression() is { } expression ? LiteralOf(expression) : null, At = SpanOf(initializer, file) };
+    /// <summary>A field's initializer as written, its literal, and an array initializer's items (<c>{ "/login", "/error" }</c>).</summary>
+    private static ValueNode? ValueOf(VariableInitializerContext? initializer, string file)
+    {
+        if (initializer is null)
+        {
+            return null;
+        }
+
+        var array = initializer.arrayInitializer()
+                    ?? (initializer.expression() is ObjectCreationExpressionContext creation ? creation.creator().arrayCreatorRest()?.arrayInitializer() : null);
+        return new ValueNode
+        {
+            Text = TextOf(initializer),
+            Literal = initializer.expression() is { } expression ? LiteralOf(expression) : null,
+            Items = array?.variableInitializer().Select(x => ValueOf(x, file)).OfType<ValueNode>().ToList() ?? [],
+            At = SpanOf(initializer, file)
+        };
+    }
 
     private static IReadOnlyList<AttributeNode> Annotations(IEnumerable<Mod> modifiers, string file) =>
         modifiers.Select(x => x.Annotation).OfType<AnnotationContext>().Select(x => Annotation(x, file)).ToList();

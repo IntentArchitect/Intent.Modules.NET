@@ -1737,6 +1737,55 @@ A planted drift in the model: the generic class's `Value` is modelled as a `stri
 }
 ```
 
+## java-generic-parameter-with-constraints
+
+A Domain Data Contract with a generic type parameter, whose attribute is typed by it (a Spring app's `PagedResult<T>` with `List<T> data`), with the Domain Constraints pack installed. Intent gives the attribute's type as a `Generic Type`, which isn't an element; the constraints vocabulary asks every attribute's type for its specialization, and that used to fail the whole run. Its type verifies by name, and the constraint vocabulary finds nothing to claim.
+
+```json case
+{ "phase": 4, "kinds": ["member.type"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain", "intent.java", "intent.beanvalidation"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "paged-result", "type": "Data Contract", "name": "PagedResult", "genericTypes": ["T"],
+            "children": [
+              { "id": "paged-result-data", "type": "Attribute", "name": "data", "typeRef": { "genericParameter": "T", "collection": true } },
+              { "id": "paged-result-total", "type": "Attribute", "name": "totalElements", "typeRef": { "type": "long" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/common/PagedResult.java
+package com.shop.common;
+
+import java.util.List;
+
+public record PagedResult<T>(List<T> data, long totalElements) {
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "paged-result-data", "outcome": "verified", "actual": "List<T>", "at": "src/main/java/com/shop/common/PagedResult.java:5" },
+    { "kind": "member.type", "element": "paged-result-total", "outcome": "verified", "actual": "long" }
+  ]
+}
+```
+
 ## type-argument-a-derived-class-binds-differently
 
 A planted drift in the code: the derived field binds `int`. Its inherited `Value` is an `int`, not the `string` its model states: one finding, naming the bound type.

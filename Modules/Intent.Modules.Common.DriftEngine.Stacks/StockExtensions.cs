@@ -33,6 +33,7 @@ using Intent.Modules.Common.DriftEngine.Stacks.Relational;
 using Intent.Modules.Common.DriftEngine.Stacks.Serialization;
 using Intent.Modules.Common.DriftEngine.Stacks.SqlAlchemy;
 using Intent.Modules.Common.DriftEngine.Stacks.SpringMvc;
+using Intent.Modules.Common.DriftEngine.Stacks.Thymeleaf;
 using Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 using Intent.Modules.Common.DriftEngine.Stacks.TypeScriptUi;
 using Intent.Modules.Common.DriftEngine.Stacks.Vue;
@@ -45,7 +46,7 @@ namespace Intent.Modules.Common.DriftEngine.Stacks;
 /// The extensions shipped with the engine. A language is one (CSharp, XAML, Java, Python, TypeScript): the engine reads no code itself. What the model
 /// states is technology-neutral (Relational, Http, Constraints, Cqrs); how one framework's code states it is a separate extension
 /// (EfCore, Jpa and SqlAlchemy, AspNetCore, SpringMvc, FastApi and Nitro, DataAnnotations and BeanValidation, MediatR, Mediator and Wolverine; Blazor,
-/// MVC views, Jinja templates, .NET MAUI, the MVVM Toolkit, Vue, Nuxt, React and Angular for the User Interface designer), each reading the same claims with no
+/// MVC views, Jinja and Thymeleaf templates, .NET MAUI, the MVVM Toolkit, Vue, Nuxt, React and Angular for the User Interface designer), each reading the same claims with no
 /// change to the others. A framework's extension answers only when its framework is in the code; otherwise it leaves the claim to another,
 /// or can't verify.
 /// </summary>
@@ -86,6 +87,7 @@ public static class StockExtensions
         new BlazorExtension(),
         new MvcExtension(),
         new JinjaExtension(),
+        new ThymeleafExtension(),
         new MvvmToolkitExtension(),
         new MauiExtension(),
         new TypeScriptUiExtension(),

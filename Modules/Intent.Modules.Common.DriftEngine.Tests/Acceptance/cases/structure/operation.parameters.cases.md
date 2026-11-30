@@ -757,3 +757,156 @@ public class BasketService(IBasketRepository repository) : Basket.BasketBase
   ]
 }
 ```
+
+## java-spring-form-parameters
+
+A Spring MVC form handler (a Spring app's admin product controller): `@Valid @ModelAttribute("product") CreateProductCmd request` is the form object the action binds, one of the Operation's Parameters though it isn't the request body, and `BindingResult` and `Model` are what Spring injects. `@RequestParam @Nullable OrderStatus status` is optional: Spring doesn't require a parameter marked `@Nullable`.
+
+```json case
+{ "phase": 4, "kinds": ["operation.parameters", "parameter.nullable"], "requirements": ["R2", "R33", "R41"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "BookStore",
+        "elements": [
+          { "id": "create-product-cmd", "type": "Command", "name": "CreateProductCmd",
+            "children": [
+              { "id": "create-product-cmd-code", "type": "DTO-Field", "name": "code", "typeRef": { "type": "string" } }
+            ] },
+          { "id": "order-status", "type": "Enum", "name": "OrderStatus" },
+          { "id": "admin-controller", "type": "Service", "name": "AdminProductWebController",
+            "children": [
+              { "id": "create-product", "type": "Operation", "name": "createProduct", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "admin/products" } },
+                "children": [
+                  { "id": "create-product-request", "type": "Parameter", "name": "request", "typeRef": { "element": "create-product-cmd" } }
+                ] },
+              { "id": "show-orders", "type": "Operation", "name": "showOrders", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "admin/orders" } },
+                "children": [
+                  { "id": "show-orders-status", "type": "Parameter", "name": "status", "typeRef": { "element": "order-status", "nullable": true },
+                    "stereotypes": { "Parameter Settings": { "Source": "From Query" } } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "BookStore", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/bookstore/catalog/CreateProductCmd.java
+package com.bookstore.catalog;
+
+public record CreateProductCmd(String code) {
+}
+```
+
+```java file src/main/java/com/bookstore/orders/OrderStatus.java
+package com.bookstore.orders;
+
+public enum OrderStatus { NEW, DELIVERED }
+```
+
+```java file src/main/java/com/bookstore/web/AdminProductWebController.java
+package com.bookstore.web;
+
+import com.bookstore.catalog.CreateProductCmd;
+import com.bookstore.orders.OrderStatus;
+import jakarta.validation.Valid;
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class AdminProductWebController {
+    @PostMapping("/admin/products")
+    public String createProduct(@Valid @ModelAttribute("product") CreateProductCmd request, BindingResult bindingResult, Model model) {
+        return "redirect:/admin/products";
+    }
+
+    @GetMapping("/admin/orders")
+    public String showOrders(@RequestParam @Nullable OrderStatus status, Model model) {
+        return "admin/orders";
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "create-product", "outcome": "verified", "actual": "request: CreateProductCmd" },
+    { "kind": "operation.parameters", "element": "show-orders", "outcome": "verified", "actual": "status: OrderStatus" },
+    { "kind": "parameter.nullable", "element": "show-orders-status", "outcome": "verified", "expected": "true", "actual": "true" }
+  ]
+}
+```
+
+## java-spring-form-parameters-contradicted
+
+Planted drift: the form object is typed `UpdateProductCmd`, and `status` lost its `@Nullable`. The parameter's type is one finding, and the required `status` against the model's optional one another; the parameter list itself has the same names, so it is left to the type's finding.
+
+```json case
+{ "phase": 4, "base": "java-spring-form-parameters", "kinds": ["operation.parameters", "parameter.nullable", "parameter.type"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```java file src/main/java/com/bookstore/web/AdminProductWebController.java
+package com.bookstore.web;
+
+import com.bookstore.catalog.UpdateProductCmd;
+import com.bookstore.orders.OrderStatus;
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+public class AdminProductWebController {
+    @PostMapping("/admin/products")
+    public String createProduct(@Valid @ModelAttribute("product") UpdateProductCmd request, BindingResult bindingResult, Model model) {
+        return "redirect:/admin/products";
+    }
+
+    @GetMapping("/admin/orders")
+    public String showOrders(@RequestParam OrderStatus status, Model model) {
+        return "admin/orders";
+    }
+}
+```
+
+```java file src/main/java/com/bookstore/catalog/UpdateProductCmd.java
+package com.bookstore.catalog;
+
+public record UpdateProductCmd(String name) {
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "parameter.type", "element": "create-product-request", "outcome": "contradicted", "actual": "UpdateProductCmd" },
+    { "kind": "parameter.nullable", "element": "show-orders-status", "outcome": "contradicted", "expected": "true", "actual": "false" }
+  ],
+  "findings": [
+    { "rule": "claim/parameter.type", "severity": "error", "subject": "create-product-request" },
+    { "rule": "claim/parameter.nullable", "severity": "error", "subject": "show-orders-status" }
+  ]
+}
+```

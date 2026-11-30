@@ -327,6 +327,21 @@ internal sealed class Expression
             "isNullable" => type.IsNullable,
             _ => throw new FormatException($"A type reference has no '{name}'.")
         },
+        // A type that is neither an element nor a package: a generic type parameter a type reference names (`List<T> data`
+        // is typed `T`), which Intent gives as a "Generic Type". It has a name, an id and a specialization, and none of an
+        // element's structure, so what an element would answer from that structure is nothing.
+        ICanBeReferencedType referenced => name switch
+        {
+            "self" or "it" => referenced,
+            "name" => referenced.Name,
+            "id" => referenced.Id,
+            "specialization" => referenced.SpecializationType,
+            "comment" => referenced.Comment,
+            "package" => referenced.Package,
+            "type" => referenced.TypeReference?.Element is null ? null : referenced.TypeReference,
+            "parent" or "folderPath" or "abstract" or "static" or "value" or "genericTypes" => null,
+            _ => throw new FormatException($"A type has no '{name}'.")
+        },
         // A property holding an element gives the element (a Foreign Key's Association is its association end), and one
         // holding several the elements (Secured's Security Roles). An item list gives its rows, each read as a stereotype
         // (Implementation's Owned Files: item.Path).
