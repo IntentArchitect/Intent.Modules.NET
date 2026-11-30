@@ -10,6 +10,14 @@
   <parentFolderId>562e5adb-392f-4a3b-9916-42affe2229b4</parentFolderId>
   <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
   <packageName>MudBlazor.ExampleApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
   <stereotypes />
   <mappings>
     <mapping type="View Binding" typeId="c33f86ad-423a-4a6f-a80c-a3206eafe5cd">
@@ -19,48 +27,5 @@
     </mapping>
   </mappings>
   <metadata />
-  <childElements>
-    <childElement id="efd1336f-6052-4309-b62f-fbb101610cb1" type="Layout Header" typeId="a6c3a89e-5932-4ab6-a406-75444f05beee">
-      <name>Header</name>
-      <display>Header</display>
-      <externalReference>3f20a5fb-d577-4f17-a04e-a77ad3f1e9ce</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>40385617-a034-4086-8398-a20bfb2f4a3a</parentFolderId>
-      <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
-      <packageName>MudBlazor.ExampleApp.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="fd0a5035-a146-4ac3-ab01-e2f110107efa" type="Layout Sider" typeId="c505f35f-7148-46a3-a812-d9f53a174490">
-      <name>Sider</name>
-      <display>Sider</display>
-      <externalReference>1cccec0c-8e1d-489b-a74c-1ec02d2b746e</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>40385617-a034-4086-8398-a20bfb2f4a3a</parentFolderId>
-      <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
-      <packageName>MudBlazor.ExampleApp.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="fb2c8b2b-e73f-4f36-bd79-63b718359dc6" type="Layout Body" typeId="11636699-8bad-4693-8c15-8141bd66d04f">
-      <name>Body</name>
-      <display>Body</display>
-      <externalReference>31ad07d5-873d-4eac-b7a0-50caa709acd2</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>40385617-a034-4086-8398-a20bfb2f4a3a</parentFolderId>
-      <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
-      <packageName>MudBlazor.ExampleApp.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-  </childElements>
+  <childElements />
 </class>

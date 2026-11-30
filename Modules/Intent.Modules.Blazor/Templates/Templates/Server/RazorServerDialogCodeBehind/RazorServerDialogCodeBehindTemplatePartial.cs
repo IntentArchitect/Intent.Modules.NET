@@ -18,12 +18,12 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerDialogCodeBehind
 {
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public partial class RazorServerDialogCodeBehindTemplate : CSharpTemplateBase<ComponentModel>, ICSharpFileBuilderTemplate
+    public partial class RazorServerDialogCodeBehindTemplate : CSharpTemplateBase<DialogModel>, ICSharpFileBuilderTemplate
     {
         public const string TemplateId = "Intent.Blazor.Templates.Server.RazorServerDialogCodeBehindTemplate";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorServerDialogCodeBehindTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public RazorServerDialogCodeBehindTemplate(IOutputTarget outputTarget, DialogModel model) : base(TemplateId, outputTarget, model)
         {
             AddTypeSource(TemplateId);
             AddTypeSource(TemplateRoles.Domain.Enum);

@@ -18,9 +18,36 @@ This applies to all render modes (Interactive Server, Interactive WebAssembly an
 
 ## Default Layout
 
-The first time a modelled `Layout`'s `MainLayout.razor` is generated, this module composes it from that Layout's regions: `<MainLayoutHeader />` and `<MainLayoutSider />` are always referenced, and `<MainLayoutFooter />` is referenced when a Footer is modeled, wrapped in a `ux-app-shell` / `ux-app-content` shell that uses the theme classes this module already ships. The file is written **once off** — it is never regenerated, so you are free to restructure it afterwards.
+The first time a modelled `Layout`'s `MainLayout.razor` is generated, this module composes it from that Layout's regions: `<MainLayoutHeader />` and `<MainLayoutSider />` are always referenced, and `<MainLayoutFooter />` is referenced when a Footer is modeled, wrapped in a `ux-app-shell` / `ux-app-content` shell that uses the theme classes this module already ships. The file is written **once off** — it is never regenerated, so you are free to restructure it afterwards. With the theme toggle enabled, its code-behind (`MainLayout.razor.cs`) is still generated: the `IsDarkMode` property the markup binds to, restoring the saved theme on first render, and `Dispose`, with the class implementing `IDisposable`. `IsDarkMode` is fully managed, so don't edit it.
 
 > 💡 When a component-library module such as [Intent.Modules.Blazor.Components.MudBlazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor-components-mudblazor/intent-blazor-components-mudblazor.html) is installed, this module stands down and the component library composes `MainLayout.razor` with its own components instead.
+
+## Component Operation Bodies
+
+Each Component Operation on a Page, Dialog or Component becomes a method in the screen's code-behind (`.razor.cs`). Its signature always comes from the model. Its body is generated from the operation's actions in the User Interface designer, but only when **all** of it can be:
+
+- every Call Service Operation has a **Map Invocation** mapping and calls a backend operation rather than a Modelers.UI 2.0 Proxy Operation (Intent.Blazor.HttpClients generates the Proxy's client and it is injected into the code-behind; the call to it is yours), and every Invocation is mapped;
+- every route parameter of a page it navigates to has a value: from the Navigation's mapping, or from an operation parameter or a property of the screen with the same name;
+- if the operation has a return type, the value is the result of a service call whose response is that type and isn't mapped elsewhere. An operation that shows a dialog can't return a value, because a cancelled dialog ends it early;
+- every Show Dialog can be generated, which needs [Intent.Modules.Blazor.Components.MudBlazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor-components-mudblazor/intent-blazor-components-mudblazor.html): the dialog is opened through MudBlazor's `IDialogService`. Without it, an operation that shows a dialog is left to you.
+
+A page's query parameters and a dialog's inputs (its Bindable properties) are filled the same way: from the Navigation or Open Dialog mapping where Intent.Modelers.UI.Core is installed and one exists, else from an operation parameter or screen property with the same name. Unlike a route parameter, one with no value is simply left out, because these are often optional. `EditCustomer(customerId)` opening a dialog with a `CustomerId` input passes it, and so does `ViewOrders(customerId)` navigating to a page with a `CustomerId` query parameter.
+
+Otherwise the body is left to you, or your AI agent: the method gets `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` and starts empty, or throws `NotImplementedException` when it returns a value so the application still compiles. Write the body from the operation's description in the model. The method is `async` when the operation calls a service or shows a dialog, so the body can await them.
+
+Handing a body over is one-way. Adding the missing mappings later does not take it back. To have it generated again, remove the `[IntentManaged]` attribute and run the Software Factory.
+
+The code-behind injects the services its generated bodies use. Some are injected even when the body is handed over to you, because the model says the body needs them: an operation that models a navigation gets `NavigationManager`, and one that calls a Proxy Operation gets the Proxy's client. A service the model no longer implies is removed. Intent.Modules.Blazor.Components.MudBlazor's `Snackbar`, which the model doesn't imply, is kept while a method body you own (`Body = Mode.Ignore` or `[IntentIgnoreBody]`) still uses it, so bodies written against 1.x keep compiling after an upgrade.
+
+## Route and Query Parameters
+
+A Page's Route uses plain `{param}` placeholders in the User Interface designer, and its route and query parameters can be of any type, because the designer isn't specific to Blazor. This module adapts them to what Blazor can bind:
+
+- A route parameter typed `guid`, `int`, `long`, `bool`, `datetime`, `decimal`, `double` or `float` gets the matching constraint in `@page`, so `/orders/{id}` is emitted as `/orders/{id:guid}`. A placeholder that already has a constraint is left as written.
+- An enum route or query parameter binds a string, and the modelled property reads and writes the enum through it. For a query parameter `Status`, the code-behind gets `StatusQuery` (bound to `?Status=`) and `Status` (the enum). The URL accepts the name in any case or the number, and unrecognised text reads as null.
+- A query parameter of any other type Blazor can't bind, such as a Contract, is reported as an error on the property. Use a basic type, an enum, or one query parameter per field.
+
+Navigation methods build the query string with `NavigationManager.GetUriWithQueryParameters`, so a null value is left out and an enum is sent by name.
 
 ## Use Custom Stylesheets
 

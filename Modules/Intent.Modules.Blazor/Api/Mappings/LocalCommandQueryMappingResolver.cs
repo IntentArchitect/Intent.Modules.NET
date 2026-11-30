@@ -1,4 +1,4 @@
-﻿using Intent.Exceptions;
+using Intent.Exceptions;
 using Intent.IArchitect.Agent.Persistence.Model.Module;
 using Intent.Metadata.Models;
 using Intent.Modules.Blazor.Settings;
@@ -33,16 +33,20 @@ public class LocalCommandQueryMappingResolver : IMappingTypeResolver
 
     public ICSharpMapping? ResolveMappings(MappingModel mappingModel)
     {
+        // No check on mappingModel.Mapping: at the root of a Map Invocation mapping it is always null, because the
+        // request's fields are mapped and not the request itself. Requiring it skipped every local call, which then fell
+        // through to the proxy-shaped resolver: a bare field value for a single-field request, or an object initializer
+        // the request's parameterised constructor rejects. A request from another application has no local template,
+        // so it still falls through to that resolver below.
         if (!_template.ExecutionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveServer() ||
-            mappingModel.Mapping == null ||
             mappingModel.Model.SpecializationTypeId is not (CommandModelSpecializationTypeId or QueryModelSpecializationTypeId))
         {
             return null;
         }
 
         if ((_template.TryGetTemplate<ICSharpFileBuilderTemplate>(TemplateRoles.Application.Command, mappingModel.Model.Id, out var templateInstance) ||
-             _template.TryGetTemplate<ICSharpFileBuilderTemplate>(TemplateRoles.Application.Query, mappingModel.Model.Id, out templateInstance)) 
-             )
+            _template.TryGetTemplate<ICSharpFileBuilderTemplate>(TemplateRoles.Application.Query, mappingModel.Model.Id, out templateInstance)) 
+        )
         {
             var ctors = templateInstance.CSharpFile.Classes.FirstOrDefault(x => x.RepresentedModel?.Id == mappingModel.Model.Id)?.Constructors;
             if (ctors?.Any(x => x.Parameters.Count > 0) != true)

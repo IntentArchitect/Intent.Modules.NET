@@ -17,12 +17,12 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutHeaderCodeBehind
 {
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public partial class RazorLayoutHeaderCodeBehindTemplate : CSharpTemplateBase<LayoutHeaderModel>, ICSharpFileBuilderTemplate
+    public partial class RazorLayoutHeaderCodeBehindTemplate : CSharpTemplateBase<RegionModel>, ICSharpFileBuilderTemplate
     {
         public const string TemplateId = "Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorLayoutHeaderCodeBehindTemplate(IOutputTarget outputTarget, LayoutHeaderModel model) : base(TemplateId, outputTarget, model)
+        public RazorLayoutHeaderCodeBehindTemplate(IOutputTarget outputTarget, RegionModel model) : base(TemplateId, outputTarget, model)
         {
             CSharpFile = new CSharpFile(this.GetNamespace([.. Model.InternalElement.ParentElement.AsLayoutModel().GetParentFolderNames()]), this.GetRelativeLocation())
                 .AddClass($"{Model.InternalElement.ParentElement.Name}{Model.Name}", @class =>

@@ -201,6 +201,15 @@ function getNavigationDefinitions(securityType) {
     return edges;
 }
 
+// Modelers.UI 2.0 split 1.x's Component into Page, Dialog and Component. The account pages this script
+// creates are Pages and the shared pieces are Components; an application first modelled with 1.x of this
+// module still holds its pages as Components until syncPage converts them.
+function findManaged() {
+    return findElements({ specialization: "Page" })
+        .concat(findElements({ specialization: "Component" }))
+        .filter(function (c) { return c.hasMetadata(META_KEY); });
+}
+
 function findChildFolder(parent, name) {
     const match = parent.getChildren("Folder").find(function (f) { return f.getName() === name; });
     return match ? match : null;
@@ -227,8 +236,7 @@ function addNavigation(source, target) {
 
 function syncNavigations(navigationDefinitions) {
     const byId = {};
-    findElements({ specialization: "Component" })
-        .filter(function (c) { return c.hasMetadata(META_KEY); })
+    findManaged()
         .forEach(function (c) { byId[c.getMetadata(META_KEY)] = c; });
 
     navigationDefinitions.forEach(function (edge) {
@@ -251,9 +259,11 @@ function syncProfileMenu(securityType) {
         console.log("syncProfileMenu: MainLayout not found (found " + layouts.length + " Layout element(s): " + layouts.map(function (l) { return l.getName(); }).join(", ") + ") - skipping profile menu wiring.");
         return;
     }
-    let profileMenu = mainLayout.getChildren("Layout Profile Menu")[0];
+    // Modelers.UI 2.0 has no Layout Profile Menu type: a layout region is a Region, identified by name.
+    // "Profile" is the name Intent.Blazor's LayoutRegions.Profile matches, case-insensitively.
+    let profileMenu = mainLayout.getChildren("Region").find(function (r) { return r.getName().toLowerCase() === "profile"; });
     if (!profileMenu) {
-        profileMenu = mainLayout.addChild("Layout Profile Menu", "Profile");
+        profileMenu = mainLayout.addChild("Region", "Profile");
     }
     const prefix = SECURITY_TYPE_PREFIX[securityType];
     const menuPageIds = [];
@@ -265,8 +275,7 @@ function syncProfileMenu(securityType) {
     }
 
     const byId = {};
-    findElements({ specialization: "Component" })
-        .filter(function (c) { return c.hasMetadata(META_KEY); })
+    findManaged()
         .forEach(function (c) { byId[c.getMetadata(META_KEY)] = c; });
 
     menuPageIds.forEach(function (id) {
@@ -298,7 +307,7 @@ async function runSync(securityType) {
     const targetIds = {};
     allTargets.forEach(function (t) { targetIds[t.id] = true; });
 
-    const managed = findElements({ specialization: "Component" }).filter(function (c) { return c.hasMetadata(META_KEY); });
+    const managed = findManaged();
     const toRemove = managed.filter(function (c) { return !targetIds[c.getMetadata(META_KEY)]; });
 
     let accountFolder = null;
@@ -311,7 +320,7 @@ async function runSync(securityType) {
     }
 
     if (!accountFolder &amp;&amp; allTargets.length &gt; 0) {
-        const homePage = findElements({ specialization: "Component" }).find(function (c) {
+        const homePage = findElements({ specialization: "Page" }).concat(findElements({ specialization: "Component" })).find(function (c) {
             if (!c.hasStereotype(PAGE_STEREOTYPE)) {
                 return false;
             }
@@ -347,9 +356,19 @@ async function runSync(securityType) {
         function syncPage(def, folder, secured) {
             let comp = managed.find(function (c) { return c.getMetadata(META_KEY) === def.id; });
             if (!comp) {
-                comp = folder.addChild("Component", def.name);
+                comp = folder.addChild("Page", def.name);
                 createdIds.push(comp.id);
                 comp.setMetadata(NEWLY_CREATED_META_KEY, "true");
+            } else if (comp.getSpecialization() === "Component") {
+                // Created by 1.x of this module, when a page was a Component carrying the Page stereotype.
+                // Converted in place, so its id (and therefore its generated file), its Route and Title,
+                // and its Navigations are all kept. In 2.0 the Page stereotype only applies to Pages.
+                try {
+                    comp = comp.convertTo("Page");
+                } catch (e) {
+                    console.log("Could not convert " + def.name + " to a Page - use Convert to type on it (non-fatal): " + e);
+                    return;
+                }
             }
             const st = comp.ensureStereotype(PAGE_STEREOTYPE);
             st.setProperty("Route", def.route);
@@ -631,6 +650,15 @@ function getNavigationDefinitions(securityType) {
     return edges;
 }
 
+// Modelers.UI 2.0 split 1.x's Component into Page, Dialog and Component. The account pages this script
+// creates are Pages and the shared pieces are Components; an application first modelled with 1.x of this
+// module still holds its pages as Components until syncPage converts them.
+function findManaged() {
+    return findElements({ specialization: "Page" })
+        .concat(findElements({ specialization: "Component" }))
+        .filter(function (c) { return c.hasMetadata(META_KEY); });
+}
+
 function findChildFolder(parent, name) {
     const match = parent.getChildren("Folder").find(function (f) { return f.getName() === name; });
     return match ? match : null;
@@ -657,8 +685,7 @@ function addNavigation(source, target) {
 
 function syncNavigations(navigationDefinitions) {
     const byId = {};
-    findElements({ specialization: "Component" })
-        .filter(function (c) { return c.hasMetadata(META_KEY); })
+    findManaged()
         .forEach(function (c) { byId[c.getMetadata(META_KEY)] = c; });
 
     navigationDefinitions.forEach(function (edge) {
@@ -681,9 +708,11 @@ function syncProfileMenu(securityType) {
         console.log("syncProfileMenu: MainLayout not found (found " + layouts.length + " Layout element(s): " + layouts.map(function (l) { return l.getName(); }).join(", ") + ") - skipping profile menu wiring.");
         return;
     }
-    let profileMenu = mainLayout.getChildren("Layout Profile Menu")[0];
+    // Modelers.UI 2.0 has no Layout Profile Menu type: a layout region is a Region, identified by name.
+    // "Profile" is the name Intent.Blazor's LayoutRegions.Profile matches, case-insensitively.
+    let profileMenu = mainLayout.getChildren("Region").find(function (r) { return r.getName().toLowerCase() === "profile"; });
     if (!profileMenu) {
-        profileMenu = mainLayout.addChild("Layout Profile Menu", "Profile");
+        profileMenu = mainLayout.addChild("Region", "Profile");
     }
     const prefix = SECURITY_TYPE_PREFIX[securityType];
     const menuPageIds = [];
@@ -695,8 +724,7 @@ function syncProfileMenu(securityType) {
     }
 
     const byId = {};
-    findElements({ specialization: "Component" })
-        .filter(function (c) { return c.hasMetadata(META_KEY); })
+    findManaged()
         .forEach(function (c) { byId[c.getMetadata(META_KEY)] = c; });
 
     menuPageIds.forEach(function (id) {
@@ -728,7 +756,7 @@ async function runSync(securityType) {
     const targetIds = {};
     allTargets.forEach(function (t) { targetIds[t.id] = true; });
 
-    const managed = findElements({ specialization: "Component" }).filter(function (c) { return c.hasMetadata(META_KEY); });
+    const managed = findManaged();
     const toRemove = managed.filter(function (c) { return !targetIds[c.getMetadata(META_KEY)]; });
 
     let accountFolder = null;
@@ -741,7 +769,7 @@ async function runSync(securityType) {
     }
 
     if (!accountFolder &amp;&amp; allTargets.length &gt; 0) {
-        const homePage = findElements({ specialization: "Component" }).find(function (c) {
+        const homePage = findElements({ specialization: "Page" }).concat(findElements({ specialization: "Component" })).find(function (c) {
             if (!c.hasStereotype(PAGE_STEREOTYPE)) {
                 return false;
             }
@@ -777,9 +805,19 @@ async function runSync(securityType) {
         function syncPage(def, folder, secured) {
             let comp = managed.find(function (c) { return c.getMetadata(META_KEY) === def.id; });
             if (!comp) {
-                comp = folder.addChild("Component", def.name);
+                comp = folder.addChild("Page", def.name);
                 createdIds.push(comp.id);
                 comp.setMetadata(NEWLY_CREATED_META_KEY, "true");
+            } else if (comp.getSpecialization() === "Component") {
+                // Created by 1.x of this module, when a page was a Component carrying the Page stereotype.
+                // Converted in place, so its id (and therefore its generated file), its Route and Title,
+                // and its Navigations are all kept. In 2.0 the Page stereotype only applies to Pages.
+                try {
+                    comp = comp.convertTo("Page");
+                } catch (e) {
+                    console.log("Could not convert " + def.name + " to a Page - use Convert to type on it (non-fatal): " + e);
+                    return;
+                }
             }
             const st = comp.ensureStereotype(PAGE_STEREOTYPE);
             st.setProperty("Route", def.route);
@@ -886,19 +924,25 @@ const sharedTargets = definition.shared.filter(function (s) {
 const allTargets = definition.pages.concat(definition.managePages, sharedTargets);
 const targetIds = {};
 allTargets.forEach(function (t) { targetIds[t.id] = true; });
-const managedNow = findElements({ specialization: "Component" }).filter(function (c) { return c.hasMetadata(META_KEY); });
+const managedNow = findManaged();
 const toRemoveNow = managedNow.filter(function (c) { return !targetIds[c.getMetadata(META_KEY)]; });
 const toAddCount = allTargets.filter(function (t) {
     return !managedNow.some(function (c) { return c.getMetadata(META_KEY) === t.id; });
 }).length;
 
+const previousType = element.getMetadata("authentication");
+const changeSummary = `adding ${toAddCount} and removing ${toRemoveNow.length} modelled Account pages/components`;
+
+// Switch without asking. The script cannot tell a person's change from an agent's: the scripting API gives it no
+// caller context. A confirmation dialog therefore also stopped agents: under Intent's own chat the dialog is real
+// and blocks the agent's tool call until someone answers it. So the switch always applies, and every outcome is
+// logged, because an agent sees only the log and the change list. A person undoes an unwanted switch with Ctrl+Z.
 try {
-    await dialogService.confirm(
-    `Switching Authentication to "${securityType}" will modify the modelled Account pages/components by adding ${toAddCount} and removing ${toRemoveNow.length}. Continue?`
-    );
     await runSync(securityType);
-} catch {
-    stereotype.getProperty("Authentication").setValue(element.getMetadata("authentication"));
+    console.log(`Authentication switched from "${previousType}" to "${securityType}", ${changeSummary}.`);
+} catch (e) {
+    stereotype.getProperty("Authentication").setValue(previousType);
+    console.error(`Authentication was NOT switched to "${securityType}": updating the Account pages failed (${(e &amp;&amp; e.message) || e}). It is still "${previousType}"; some Account pages may already have changed.`);
 }</onChangedScript>
   <properties>
     <property id="f01f034a-a2d7-4ef6-b102-050df72ec423">

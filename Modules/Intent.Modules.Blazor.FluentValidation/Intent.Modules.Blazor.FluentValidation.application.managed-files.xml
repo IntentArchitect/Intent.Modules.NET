@@ -8,7 +8,7 @@
   <file path="Migrations/OnInstallMigration.cs" deviationsHash="763ECB8D7F1F1FA9D3AB156C68E0195CCEEEEBC33DB96FCB7BB5E110E93C12CD" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Settings/ModuleSettingsExtensions.cs" deviationsHash="95AB2835E13F632CAA2E426C797ABB59F62D265E38246CAF7B13296304CDABAE" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/ModelDefinitionValidator/ModelDefinitionValidatorTemplatePartial.cs" deviationsHash="5D127A3C090EF415730EAD5C365197860B2B6017DF2E8E5EF3C3C62C3B5D6746" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/ModelDefinitionValidator/ModelDefinitionValidatorTemplatePartial.cs" deviationsHash="0C75FF50E392ADB2350BA4106177B4E75DCE675A83F70235873B8AF986468CEA" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/ModelDefinitionValidator/ModelDefinitionValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="Templates/ValidatorProvider/ValidatorProviderTemplatePartial.cs" deviationsHash="28101E384B8D1400BEDF63E027827F17E4764D52587BFF4B1F5C0FC94263606F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />

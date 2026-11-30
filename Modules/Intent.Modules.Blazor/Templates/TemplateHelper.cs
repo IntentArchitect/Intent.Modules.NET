@@ -1,6 +1,9 @@
 using Intent.Engine;
+using Intent.Modelers.UI.Api;
 using Intent.Modules.Blazor.Settings;
 using Intent.Modules.Common;
+using Intent.Modules.Common.Templates;
+using Intent.Modules.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +14,87 @@ namespace Intent.Modules.Blazor.Templates
 {
     internal class TemplateHelper
     {
-        // This is the base component library marker; component-library modules install it.
-        private const string ComponentLibraryModuleId = "Intent.Modelers.UI.Core";
+        // The component-library modules this module stands down for: when one is installed it owns the Home
+        // page seed and the app's stylesheet, so Intent.Blazor writes neither. Listed by module id because
+        // Intent.Modelers.UI.Core, the old shared marker every library installed, is legacy and no library
+        // depends on it any more. A new component library must be added here.
+        private static readonly string[] ComponentLibraryModuleIds =
+            [
+            "Intent.Blazor.Components.MudBlazor"
+            ];
 
         internal static bool ComponentLibraryInstalled(IApplication application)
         {
-            return application.InstalledModules.Any(x => x.ModuleId == ComponentLibraryModuleId);
+            return application.InstalledModules.Any(x => ComponentLibraryModuleIds.Contains(x.ModuleId));
+        }
+
+        // The Show Dialog code RazorFileExtensions generates calls MudBlazor's dialog API (IDialogService,
+        // DialogParameters, DialogOptions), so it is generated only when MudBlazor itself is installed, not
+        // merely any component library.
+        private const string MudBlazorModuleId = "Intent.Blazor.Components.MudBlazor";
+
+        internal static bool MudBlazorInstalled(ISoftwareFactoryExecutionContext executionContext)
+        {
+            return executionContext.InstalledModules.Any(x => x.ModuleId == MudBlazorModuleId);
+        }
+
+        private const string AuthenticationModuleId = "Intent.Blazor.Authentication";
+
+        /// <summary>
+        /// Whether the generated Routes use <c>AuthorizeRouteView</c> rather than <c>RouteView</c>: a page is
+        /// Secured, or Intent.Blazor.Authentication is installed. The single source of truth for that condition,
+        /// shared by RoutesRazorTemplate and AnonymousAuthenticationStateProviderTemplate.
+        /// </summary>
+        internal static bool RoutesUseAuthorizeRouteView(ISoftwareFactoryExecutionContext executionContext)
+        {
+            return executionContext.InstalledModules.Any(m => m.ModuleId == AuthenticationModuleId) ||
+                   executionContext.MetadataManager.UserInterface(executionContext.GetApplicationConfig().Id)
+                       .Elements
+                       .Any(e => e.HasStereotype("Secured"));
+        }
+
+        /// <summary>
+        /// Whether the WebAssembly host needs the generated anonymous <c>AuthenticationStateProvider</c>.
+        /// </summary>
+        /// <remarks>
+        /// <c>AuthorizeRouteView</c> needs an <c>AuthenticationStateProvider</c>. ASP.NET Core registers one for
+        /// Interactive Server, and Intent.Blazor.Authentication registers its own, but a WebAssembly host has none:
+        /// with WebAssembly or Auto, a Secured page and no Authentication module, every page failed to render
+        /// ("There is no registered service of type AuthenticationStateProvider"). The anonymous provider makes
+        /// Secured pages deny everyone, as they do under Interactive Server.
+        /// </remarks>
+        internal static bool NeedsAnonymousAuthenticationStateProvider(ISoftwareFactoryExecutionContext executionContext)
+        {
+            return !executionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveServer() &&
+                   executionContext.InstalledModules.All(m => m.ModuleId != AuthenticationModuleId) &&
+                   RoutesUseAuthorizeRouteView(executionContext);
+        }
+
+        private const string HttpClientsEnumContractTemplateId = "Intent.Blazor.HttpClients.EnumContract";
+
+        /// <summary>
+        /// Registers the two places an enum used by a screen can come from, in the order they must win. The first
+        /// type source that resolves a type is the one used.
+        /// </summary>
+        /// <remarks>
+        /// With Interactive Server the components are in the server project and call commands and queries
+        /// directly, which take the Domain enum. With WebAssembly or Auto they are in the .Client project and call
+        /// the API through Intent.Blazor.HttpClients, whose requests take the client's contract enum; resolving the
+        /// Domain enum there doesn't compile (CS0266 against the contract) and drags Domain and Application project
+        /// references into the WebAssembly client.
+        /// </remarks>
+        internal static void AddEnumTypeSources(IntentTemplateBase template)
+        {
+            if (template.ExecutionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveServer())
+            {
+                template.AddTypeSource(TemplateRoles.Domain.Enum);
+                template.AddTypeSource(HttpClientsEnumContractTemplateId);
+            }
+            else
+            {
+                template.AddTypeSource(HttpClientsEnumContractTemplateId);
+                template.AddTypeSource(TemplateRoles.Domain.Enum);
+            }
         }
 
         /// <summary>
@@ -41,8 +119,8 @@ namespace Intent.Modules.Blazor.Templates
         /// <inheritdoc cref="ShipsAppCss(IApplication)"/>
         internal static bool ShipsAppCss(ISoftwareFactoryExecutionContext executionContext)
         {
-            return executionContext.InstalledModules.All(x => x.ModuleId != ComponentLibraryModuleId) &&
-                   ShipsAppCssForRenderMode(executionContext.Settings);
+            return !executionContext.InstalledModules.Any(x => ComponentLibraryModuleIds.Contains(x.ModuleId)) &&
+                ShipsAppCssForRenderMode(executionContext.Settings);
         }
 
         private static bool ShipsAppCssForRenderMode(IApplicationSettingsProvider settings)

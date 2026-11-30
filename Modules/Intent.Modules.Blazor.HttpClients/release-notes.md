@@ -1,3 +1,9 @@
+### Version 5.0.0
+
+- Breaking: Requires Intent.Modelers.UI 2.0, and therefore Intent Architect 5.1.0 or later. Installing or updating this module updates the application's User Interface designer to Intent.Modelers.UI 2.0. Generated output is unchanged: proxies modelled with Intent.Modelers.UI.ServiceProxies are found and generated exactly as before.
+- New Feature: Modelers.UI 2.0 Proxies generate a client and interface named after the Proxy, with a method per Proxy Operation. A Proxy Operation that calls an Intent backend operation uses that operation's endpoint; one with HTTP Request calls an API Intent doesn't model, using the Proxy's Base URL. See "Modelers.UI 2.0 Proxies" in the README. The `Urls:{application}` setting of a Proxy that calls an Intent backend defaults to that backend application's address, as for Services-designer proxies.
+- Changed: A backend operation called from a Proxy Operation no longer also gets an implicit, backend-named client for that call. It still gets one when something else calls it directly.
+
 ### Version 4.2.1
 
 - Improvement: Removed the unused registration for the deprecated `IdentityModel.AspNetCore` NuGet package. No generated project referenced it. Client access token management is configured by `Intent.Integration.HttpClients`, which uses `Duende.AccessTokenManagement` on .NET 8+.

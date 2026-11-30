@@ -6,7 +6,9 @@ using Intent.Modelers.UI.Api;
 using Intent.Modules.Blazor.Api;
 using Intent.Modules.Blazor.Settings;
 using Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutCodeBehind;
+using Intent.Modules.Blazor.Templates.Templates.Common.ThemeService;
 using Intent.Modules.Common;
+using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.RazorBuilder;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.VisualStudio;
@@ -42,37 +44,47 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayout
 
                     ComponentBuilderProvider.BuildComponent(Model.InternalElement, file);
 
-                    if (file.ChildNodes.All(x => x is not IHtmlElement))
-                    {
-                        file.AddHtmlElement("div", div =>
-                        {
-                            div.AddAttribute("class", "ux-app-shell");
-
-                            if (Model.Header is not null)
-                            {
-                                div.AddHtmlElement($"{Model.Name}Header");
-                            }
-
-                            if (Model.Sider is not null)
-                            {
-                                div.AddHtmlElement($"{Model.Name}Sider");
-                            }
-
-                            div.AddHtmlElement("main", main =>
-                            {
-                                main.AddAttribute("class", "ux-app-content");
-                                main.WithText("@Body");
-                            });
-
-                            if (Model.Footer is not null)
-                            {
-                                div.AddHtmlElement($"{Model.Name}Footer");
-                            }
-                        });
-                    }
-
                     var block = GetCodeBehind();
                     block.AddCodeBlockMembers(this, Model.InternalElement);
+                    AddThemeToggleMembers(block);
+                })
+                // The plain shell is a fallback, so it runs last: after every OnBuild, a component library
+                // (MudBlazorInstaller, for one) has had its chance to write the layout's markup, and this only
+                // fills in when nothing did. Keying it off the output rather than off "a component library is
+                // installed" matters: with that module check, an app with Intent.Modelers.UI.Core but no library
+                // writing a shell would get a layout with no @Body, and no page would render.
+                .AfterBuild(file =>
+                {
+                    if (file.ChildNodes.Any(x => x is IHtmlElement))
+                    {
+                        return;
+                    }
+
+                    file.AddHtmlElement("div", div =>
+                    {
+                        div.AddAttribute("class", "ux-app-shell");
+
+                        if (LayoutRegions.Of(Model, LayoutRegions.Header) is not null)
+                        {
+                            div.AddHtmlElement($"{Model.Name}Header");
+                        }
+
+                        if (LayoutRegions.Of(Model, LayoutRegions.Sider) is not null)
+                        {
+                            div.AddHtmlElement($"{Model.Name}Sider");
+                        }
+
+                        div.AddHtmlElement("main", main =>
+                        {
+                            main.AddAttribute("class", "ux-app-content");
+                            main.WithText("@Body");
+                        });
+
+                        if (LayoutRegions.Of(Model, LayoutRegions.Footer) is not null)
+                        {
+                            div.AddHtmlElement($"{Model.Name}Footer");
+                        }
+                    });
                 });
         }
 
@@ -91,6 +103,112 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayout
                 relativeLocation: config.LocationInProject,
                 overwriteBehaviour: Intent.Templates.OverwriteBehaviour.OverwriteDisabled)
                 .WithAIContext(GetIntentionContext());
+        }
+
+        /// <summary>
+        /// The code-behind backing a theme toggle: the ThemeService and IJSRuntime injections, the cascading
+        /// HttpContext, the IsDarkMode property the layout's markup binds to, and the first-render wiring that
+        /// restores the saved theme.
+        /// <para>
+        /// This used to be emitted by MudBlazor's LayoutComponentBuilder, alongside the MudThemeProvider tag.
+        /// When view-tree rendering was removed the markup became the developer's (it is preserved, and already
+        /// contains the tag), but the code-behind is still generated — so it had to move here or MainLayout.razor
+        /// would bind @IsDarkMode to a member nothing produced. It belongs here rather than in a component
+        /// library: ThemeService, the EnableThemeToggle setting and every type below are this module's own, with
+        /// nothing MudBlazor-specific about them.
+        /// </para>
+        /// <para>
+        /// HttpContext needs no package reference — the Web SDK's framework reference provides it. The old
+        /// builder added Microsoft.AspNetCore.Http.Abstractions 2.3.x, which was redundant on a modern target.
+        /// </para>
+        /// </summary>
+        private void AddThemeToggleMembers(IBuildsCSharpMembers code)
+        {
+            // ThemeServiceTemplate.CanRunTemplate() is false when the toggle is off, so GetTypeName would fail
+            // to resolve a template instance that was never registered. Gate before touching it.
+            if (!ExecutionContext.GetSettings().GetBlazor().EnableThemeToggle())
+            {
+                return;
+            }
+
+            code.AddProperty(code.File.Template.GetTypeName(ThemeServiceTemplate.TemplateId), "_themeService", prop =>
+            {
+                prop.WithInitialValue("default!");
+                prop.AddAttribute(code.File.Template.UseType("Microsoft.AspNetCore.Components.Inject"));
+                prop.Public();
+            });
+
+            code.AddProperty(code.File.Template.UseType("Microsoft.JSInterop.IJSRuntime"), "JS", prop =>
+            {
+                prop.WithInitialValue("default!");
+                prop.AddAttribute(code.File.Template.UseType("Microsoft.AspNetCore.Components.Inject"));
+                prop.Public();
+            });
+
+            // The cookie read (via the cascading HttpContext) only exists where the layout is in the server project,
+            // i.e. Interactive Server. With WebAssembly or Auto the layout lives in the .Client project, which has
+            // no Microsoft.AspNetCore.Http (Blazor WebAssembly SDK), so emitting HttpContext there doesn't compile;
+            // the layout reads the theme from ThemeService alone.
+            var layoutIsOnServer = ExecutionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveServer();
+            if (layoutIsOnServer)
+            {
+                code.AddProperty(code.File.Template.UseType("Microsoft.AspNetCore.Http.HttpContext?"), "HttpContext", prop =>
+                {
+                    prop.AddAttribute(code.File.Template.UseType("Microsoft.AspNetCore.Components.CascadingParameter"));
+                    prop.Public();
+                });
+            }
+
+            // Fully managed, unlike the rest of the Merge-mode code-behind: an existing layout's IsDarkMode keeps its old
+            // body otherwise. A 1.x client layout's read the HttpContext that is no longer emitted there, so the
+            // upgraded app didn't compile (upgrade-path finding F32).
+            code.AddProperty("bool", "IsDarkMode", prop =>
+            {
+                prop.AddAttribute(CSharpIntentManagedAttribute.Fully());
+                prop.WithoutSetter();
+                prop.Getter.WithExpressionImplementation(layoutIsOnServer
+                    ? "HttpContext is not null ? !(HttpContext.Request.Cookies.TryGetValue(\"theme\", out var theme) && theme == \"light\") : _themeService.IsDark"
+                    : "_themeService.IsDark");
+                prop.Private().ReadOnly();
+            });
+
+            code.AddMethod(code.File.Template.UseType("System.Threading.Tasks.Task"), "OnAfterRenderAsync", method =>
+            {
+                method.Override().Async().Protected();
+                method.AddParameter("bool", "firstRender");
+
+                method.AddIfStatement("firstRender && RendererInfo.IsInteractive", @if =>
+                {
+                    @if.AddStatement("_themeService.OnChange += StateHasChanged;");
+                    @if.AddAssignmentStatement("var saved",
+                        new CSharpStatement(@"await JS.InvokeAsync<string>(""themeStorage.get"");"));
+                    @if.AddIfStatement(@"saved == ""dark""", innerIf =>
+                    {
+                        innerIf.AddInvocationStatement("_themeService.SetDark", inv => inv.AddArgument("true"));
+                    });
+                    @if.AddElseIfStatement("saved == \"light\"", elseIf =>
+                    {
+                        elseIf.AddInvocationStatement("_themeService.SetDark", inv => inv.AddArgument("false"));
+                    });
+                    @if.AddIfStatement("!string.IsNullOrEmpty(saved)", stateIf =>
+                    {
+                        stateIf.AddInvocationStatement("StateHasChanged");
+                    });
+                });
+            });
+
+            code.AddMethod("void", "Dispose", method =>
+            {
+                method.AddStatement("_themeService.OnChange -= StateHasChanged;");
+            });
+
+            // Without the interface Blazor never calls Dispose, and the layout's OnChange subscription outlives it. It
+            // goes on the code-behind, not the markup: the markup is written once and then the developer's, so an
+            // existing layout would never get an @implements (upgrade-path finding F30).
+            if (code is ICSharpClass @class)
+            {
+                @class.ImplementsInterface(code.File.Template.UseType("System.IDisposable"));
+            }
         }
 
         private string GetIntentionContext()
@@ -119,10 +237,11 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayout
                 .Where(a => a.IsNavigationTargetEndModel()))
             {
                 var navTarget = associationEnd.AsNavigationTargetEndModel();
-                // the target should always be a components
-                var targetComponent = navTarget?.Association?.SourceEnd?.InternalElement?.ParentElement?.AsComponentModel();
+                // A menu entry always leads to a Page — in 2.0 that is the element type, so AsPageModel() answers
+                // null for anything else and the separate HasPage() check is no longer needed.
+                var targetComponent = navTarget?.Association?.SourceEnd?.InternalElement?.ParentElement?.AsPageModel();
 
-                if (targetComponent is null || !targetComponent.HasPage())
+                if (targetComponent is null)
                 {
                     continue;
                 }

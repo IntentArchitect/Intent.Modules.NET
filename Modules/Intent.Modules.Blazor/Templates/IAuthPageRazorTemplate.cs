@@ -9,7 +9,12 @@ namespace Intent.Modules.Blazor.Templates;
 /// </summary>
 public interface IAuthPageRazorTemplate
 {
-    ComponentModel Model { get; }
+    /// <remarks>
+    /// <see cref="IUIElementModel"/>, not a concrete screen type: the Client and Server Razor bases that
+    /// implement this serve plain Components and Dialogs as well as Pages, so the shared type is the marker
+    /// interface all three implement. Callers wanting page specifics should test for <c>PageModel</c>.
+    /// </remarks>
+    IUIElementModel Model { get; }
 
     string? DefaultContentOverride { get; set; }
 }

@@ -29,10 +29,7 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.JsonResponse
 
         protected override IEnumerable<IServiceProxyModel> GetServiceContractModels(IMetadataManager metadataManager, string applicationId)
         {
-            return metadataManager.GetServiceProxyModels(
-                applicationId,
-                ExecutionContext,
-                metadataManager.UserInterface);
+            return metadataManager.GetAllServiceProxyModels(applicationId, ExecutionContext);
         }
     }
 }

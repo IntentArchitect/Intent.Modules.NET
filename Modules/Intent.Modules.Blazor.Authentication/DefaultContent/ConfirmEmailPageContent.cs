@@ -20,7 +20,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class ConfirmEmailPageContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             var authServiceInterfaceTemplate = template.ExecutionContext.FindTemplateInstance(AuthServiceInterfaceTemplate.TemplateId);
             var authServiceInterfaceBuilder = authServiceInterfaceTemplate as ICSharpFileBuilderTemplate;

@@ -35,7 +35,7 @@ public static partial class SecuredHelper
     [GeneratedRegex(@"^[ \t]*@attribute[ \t]*\[\s*(?:global::)?(?:[A-Za-z_]\w*\s*\.\s*)*Authorize(?:Attribute)?\s*(?:\([^)]*\))?\s*\][^\r\n]*(?:\r\n|\n|\r)?", RegexOptions.Multiline)]
     private static partial Regex AuthorizeAttributeDirectiveRegex();
 
-    internal static string AuthorizationAttribute(this Intent.Blazor.Api.ComponentModelStereotypeExtensions.Secured model, ICSharpTemplate template)
+    internal static string AuthorizationAttribute(this Intent.Modelers.UI.Api.UIStereotypeExtensions.Secured model, ICSharpTemplate template)
     {
         var authText = GetSecuredText(model.Policy(), model.Roles());
 

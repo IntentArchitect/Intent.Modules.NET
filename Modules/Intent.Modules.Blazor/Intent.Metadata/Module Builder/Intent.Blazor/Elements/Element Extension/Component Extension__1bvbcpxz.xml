@@ -3,7 +3,6 @@
   <name>Component Extension</name>
   <display>Component Extension: Component</display>
   <isAbstract>false</isAbstract>
-  <sort-children>by-type-then-manually</sort-children>
   <genericTypes />
   <typeReference id="a302ac55-0a31-45d7-8c72-8990c05ad9d1">
     <typeId>b1c481e1-e91e-4c29-9817-00ab9cad4b6b</typeId>
@@ -47,55 +46,5 @@
     </stereotype>
   </stereotypes>
   <metadata />
-  <childElements>
-    <childElement id="d6aeef37-0f37-4589-8f36-aecfcd2ed357" type="Element Event Settings" typeId="3c628ab0-2407-4fb0-8507-ddde986cff2e">
-      <name>NewElementEventSettings</name>
-      <display>[events]</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>4d7a8813-e8fd-474c-9271-09640cd508c5</parentFolderId>
-      <packageId>3ac5ff1e-5fc9-46a2-95e5-2d9ca579e484</packageId>
-      <packageName>Intent.Blazor</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements>
-        <childElement id="3da1cf9e-5884-42e2-9ee2-8405694073bb" type="Element Event Handler" typeId="0ef412e3-d15a-45d3-bcd3-f646165f2eb6">
-          <name>On Name Changed</name>
-          <display>On Name Changed: Inline Script</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="271c2032-f4b7-44c5-a18e-850c3f9baa27">
-            <typeId>043eee26-1591-42ac-9f2c-fc911b070eb1</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.ModuleBuilder</typePackageName>
-            <typePackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>d6aeef37-0f37-4589-8f36-aecfcd2ed357</parentFolderId>
-          <packageId>3ac5ff1e-5fc9-46a2-95e5-2d9ca579e484</packageId>
-          <packageName>Intent.Blazor</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="56bc0465-c1fe-4bca-9493-2a3ce88a4047" name="Script Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="73a4088f-626e-4d31-b0b2-113167f015b2" display="Script" value="const pageId = &quot;ea4adc09-8978-4ede-ba5f-265debb2b60c&quot;;&#xD;&#xA;const routeId = &quot;9dff9df1-a993-4bf6-9aa7-c16811142228&quot;;&#xD;&#xA;&#xD;&#xA;const folders = element.getParents(&quot;Folder&quot;);&#xD;&#xA;const stereotype = element.getStereotype(pageId)&#xD;&#xA;stereotype?.getProperty(routeId).setValue(&quot;/&quot; + folders.slice(1).map(x =&gt; toKebabCase(x.getName()) + &quot;/&quot;) + toKebabCase(element.getName()))" isActive="true" />
-                <property name="7df9c3b9-91a0-4cb7-bc3a-15d72f160054" display="Dependencies" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
-  </childElements>
+  <childElements />
 </class>

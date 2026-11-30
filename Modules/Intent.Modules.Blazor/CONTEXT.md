@@ -1,5 +1,117 @@
 # CONTEXT — Intent.Modules.Blazor
 
+## Decision: Blazor's parameter-binding limits are handled here, not in the designer (2026-11-27)
+
+The User Interface designer is framework-agnostic: a Page's Route uses plain `{param}` placeholders, and a route or query parameter may be any type, including an enum (normal in Vue, React or Angular). Blazor can't bind all of that, and BlazorV3Test showed what happens: `/products/{id}` with a `Guid Id` threw *"Unable to cast 'System.String' to 'System.Guid'"*, and a `[SupplyParameterFromQuery] OrderStatus?` threw on every load of the page, query string or not. So `Api/BlazorParameterBinding` adapts the model to Blazor; a designer rule forbidding enum query parameters was rejected because it would restrict every other stack.
+
+- **Route constraints** come from the route parameter property's type (Intent Common Types name → `guid`, `int`, `long`, `bool`, `datetime`, `decimal`, `double`, `float`). A placeholder that already has a constraint is left alone, so models written with `{id:guid}` are unaffected. Both `@page` paths use `GetBlazorRoute`: the initial file and the refresh of an existing file's `@page` line.
+- **Enum parameters bind a string** (`StatusQuery`, bound with `Name = "Status"` so the URL is unchanged; `StatusRouteValue` for a route parameter, with the placeholder renamed to match, since placeholder names never appear in URLs). The modelled property is a get/set over it, so code keeps the modelled name and type. Rejected: binding `int?` (unreadable URLs) and parsing in a generated `OnParametersSet` (collides with the lifecycle method the AI writes, and goes stale when code sets the property).
+- **Other query types Blazor can't bind** (a Contract or DTO) are an `ElementException` on the property. Note that `[SupplyParameterFromQuery]` only binds arrays for multi-valued parameters, and this module emits collections as `List<T>`; a collection query parameter is not yet handled.
+- **The typed enum property is `[IntentManaged(Mode.Fully)]`**, unlike the rest of the Merge-mode code-behind. Without it, regenerating an existing page kept the old `OrderStatus? Status { get; set; }` auto-property beside the new `StatusQuery`: it compiled, but `Status` never got a value and the filter silently did nothing. Found on the first upgrade run in BlazorV3Test; a fresh file never shows it.
+- **Verified in BlazorV3Test (Interactive Server, 2026-11-27):**
+  - `/orders` loads, with and without a query string;
+  - `?Status=Pending` selects Pending, and `?Status=nonsense` falls back to all statuses;
+  - `/products/{guid}` and `/orders/{guid}` open;
+  - Place Order lands on the order's details page;
+  - Back goes to a clean `/orders`, and the customer's Orders button goes to `orders?CustomerId=…`, which confirms `GetUriWithQueryParameters` accepts the relative path.
+- **Which enum a screen's property resolves to depends on where the screen runs** (2026-11-27). The Page, Dialog and Component code-behinds take the enum through `TemplateHelper.AddEnumTypeSources`: Domain enum first for Interactive Server (commands and queries take it), the HttpClients contract enum first for WebAssembly and Auto, where the screens live in `.Client` and call the API through HttpClients. Registering the Domain enum first everywhere broke every WebAssembly app with an enum query parameter (CS0266, plus Domain and Application project references pulled into the client) — found by the E2E matrix, E03.
+- **Navigation** builds query strings with `NavigationManager.GetUriWithQueryParameters`, which omits nulls; an enum is passed as `((object?)value)?.ToString()` because `GetUriWithQueryParameters` doesn't accept enums either, and boxing first is right whether or not the value is nullable.
+
+## Decision: an operation's body is generated whole or handed over, never partly (2026-11-27)
+
+`RazorFileExtensions.AddCodeBlockMembers` builds each Component Operation's body from its actions, and each action from its mapping. Before this, an action that couldn't be generated was dropped and the rest emitted. That gave bodies that did part of what the model said (an unmapped Call Service simply vanished) or didn't compile (no `return` for a return type; `NavigateTo($"orders/{id}")` with no `id` in scope). Neither could be fixed in place: the Blazor AI instructions tell the AI not to change the internals of generated methods that call services or navigate, and the developer's fix would be merged against regenerated statements.
+
+So the body is now generated only when every action can be, and the returned value is known. Otherwise `HandOverBody` empties it and marks it `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]`. It starts empty, or throwing `NotImplementedException` for a non-void operation so the app still compiles. The signature stays managed, so it is made `async` up front for anything that calls a service or shows a dialog: a hand-written body can't change it. The operation's comment is the specification the AI writes from.
+
+The rules are deliberately strict:
+- **Returned value:** only the result of a Call Service whose response type matches the return type (element and collection-ness) and has no Map Response. A ScopedExecutor call (a traditional service) can't supply it, because its result stays inside the lambda. Show Dialog can't appear in a value-returning body, because a cancelled dialog ends it with a bare `return;`.
+- **Route parameters:** from the Navigation Mapping, else an operation parameter or screen property with the same name, ignoring case. `orderId` for `{id}` was rejected: a wrong guess compiles and navigates to the wrong place.
+- **Query parameters and dialog inputs:** filled from the Navigation or Open Dialog mapping, else by the same exact-name match. Unlike a route parameter, one with no value is left out rather than handing the body over: these are usually optional, and `ViewOrders` passing `CustomerId` but not `Status` is normal. Both mappings still live in Intent.Modelers.UI.Core, so without it name matching is the only source. Moving them into Modelers.UI was rejected for now; it would mean another set of mappable trees moved, for what matching by name already covers.
+- **Call to a Proxy Operation:** hands over, but still injects the Proxy's client (2026-11-27, E2E finding F26), so the AI isn't left to write an injection the next run would reclaim. The client is resolved with `TryGetTemplate` by Intent.Blazor.HttpClients' role `Blazor.HttpClient.ServiceContract` and the Proxy's id, so this module takes no reference to HttpClients, and without it installed nothing is injected.
+- **Unmapped Invocation:** hands over rather than failing the run with an ElementException as before, because one AI-modelled screen shouldn't block generation of every other screen.
+- **Show Dialog without MudBlazor:** hands over (2026-11-27). The Show Dialog statements are MudBlazor's API (`IDialogService`, `DialogParameters`, `DialogOptions`), and before this every app without MudBlazor got them and failed to build (found by the E2E matrix's no-library apps). The gate is `TemplateHelper.MudBlazorInstalled`, MudBlazor by id, deliberately not `ComponentLibraryInstalled`: a future library on that list would not provide MudBlazor's dialog API either. The `TODO` to move this into MudBlazor as an injectable strategy still stands; when that happens, a library without a strategy should keep handing over.
+
+Rejected: an empty body without `Body = Mode.Ignore`. The code-behind is `Mode.Merge`, which would keep hand-written statements, but a value-returning body wouldn't compile until written. Adding the mappings later would also merge generated statements into the hand-written ones, so an action would run twice. The hand-over is therefore one-way until the attribute is removed, and the README says so.
+
+MudBlazor's `SnackbarInstaller` no longer wraps value-returning operations in its try/catch. A swallowed exception leaves nothing to return (CS0161), and the caller using the value is the one that can handle failure.
+
+**An injection the model implies is made from the model; one it doesn't is only kept for legacy code (2026-11-28, upgrade-path finding F29, developer decision).** Injected properties used to follow the generated statements, and the Merge-mode code-behind drops one an earlier run generated once nothing asks for it. Hand-over and MudBlazor's unwrapped operations mean 3.0 generates fewer of the statements 1.x did, so an upgraded screen's hand-written bodies lost `NavigationManager` and `Snackbar`, and every upgraded app stopped compiling. Two rules now apply:
+- **Model-implied:** a modelled Navigation injects `NavigationManager` before the route is resolved, so a handed-over body still has it, as a handed-over Proxy call still gets its client (F26). 1.x effectively did the same, because it always emitted the navigation statement, broken or not. An unmapped Call Service still hands over without injecting its client; 1.x didn't inject one either, so no upgrade depends on it.
+- **Legacy-compatibility layer:** `RazorFileExtensions.ProtectedBodiesReference(block, memberName)` reads the code-behind's existing file and reports whether a `Body = Mode.Ignore` / `[IntentIgnoreBody]` body names the member. MudBlazor's `SnackbarInstaller` uses it for `Snackbar`, which the model doesn't imply: 3.0 injects it only for the try/catch it generates, and an AI or developer writing a body adds it themselves (Merge keeps a member Intent never generated). The layer only stops an earlier run's injection from being deleted under code that uses it, and stops emitting it once that code no longer names it. It is a text match on the name, so a same-named local keeps it too, which is harmless.
+
+Rejected: the file scan for `NavigationManager` too (the model already says the body navigates); options for the legacy layer such as a template-version check on 1.0-generated files, a migration-set setting reinstating 1.x's Snackbar on every awaited operation, re-adding every `[Inject]` found in the file, and documentation alone (every upgrade broke until files were restored by hand).
+
+## Decision: markup is authored, not rendered from a view tree; the layout's plain shell is a last-resort fallback (2026-11-26)
+
+Modelers.UI 2.0 moved the Component View tree and Display Component into Intent.Modelers.UI.Core, which is legacy and which this module does not reference. So the Razor component templates no longer pass `Model.View` to `ComponentBuilderProvider.BuildComponent`, and the default Display Component builder is gone. A screen's `.razor` is seeded once (`@page`, `<PageTitle>`, `@attribute [Authorize]`, or a placeholder) and then owned by the developer or AI, from the intention context `DefineRazorConfig` attaches.
+
+The **layout** is the exception: it still needs a working shell on first creation. `RazorLayoutTemplate` writes a plain `ux-app-shell` div holding the Header, Sider and Footer region tags and `@Body`, but **only in an `AfterBuild`, and only when no HTML element exists by then**. Because a Razor file runs `Configure`, then every `OnBuild`, then every `AfterBuild`, a component library that writes its own shell in an `OnBuild` (MudBlazor does, in `MudBlazorInstaller.UpdateLayoutRazorFiles`) always wins, and the fallback steps aside.
+
+Do not gate that fallback on `TemplateHelper.ComponentLibraryInstalled`. That check is right for `app.css` and the Home seed, where the worst case is something cosmetic missing. Here it would leave any app where a listed library is installed but writes no shell (a library added to the list before it writes one, or an `OnBuild` that bails out) with a MainLayout that has no `@Body`, and no page would render.
+
+## Decision: component libraries are recognised by module id (2026-11-26)
+
+`TemplateHelper.ComponentLibraryInstalled` decides whether this module stands down from the Home page seed and from shipping `app.css` (and its `<link>`). It used to test for `Intent.Modelers.UI.Core`, on the basis that every component library installed it. That stopped being true when Intent.Blazor.Components.MudBlazor 3.0 dropped its UI.Core dependency — UI.Core is legacy, holding only the view-tree concepts nothing generates from any more — so the check now lists the component-library module ids it knows (`ComponentLibraryModuleIds`, today only MudBlazor).
+
+The trade-off is deliberate: this module has to know every library by name, so **a new component library must be added to that list**, or Intent.Blazor will also seed Home and ship `app.css` beside it. Rejected: a marker the library sets for itself (an application setting or metadata key). It keeps this module ignorant of library names, but it is one more cross-module contract to keep in step, for a list with one entry.
+
+Existing applications that still have UI.Core installed keep it — a module's dependency going away never uninstalls anything — but it no longer affects this check.
+
+The theme toggle's code-behind (`RazorLayoutTemplate.AddThemeToggleMembers`) lives here for the same reason: `ThemeServiceTemplate` and `EnableThemeToggle` are this module's. It used to be emitted by MudBlazor's Layout builder. Type lookups for it must go through `code.File.Template`, the code-behind's own template, not the layout template — the first version used the layout's, compiled cleanly, and generated a code-behind with no `using` directives.
+
+Its cascading `HttpContext` and cookie read are emitted only for Interactive Server (2026-11-27). With WebAssembly or Auto the layout is generated into the `.Client` project, whose Blazor WebAssembly SDK has no `Microsoft.AspNetCore.Http`, and every such app failed to build (found by the E2E matrix, E03). The gate is the render-mode setting, the module's existing signal for which project holds the components, not the target project's SDK.
+
+`IsDarkMode` is `[IntentManaged(Mode.Fully)]` (2026-11-28, upgrade-path finding F32), for the same reason as the enum query property above: under the file's `Mode.Merge` an existing member keeps its body. An upgraded 1.x Standalone + MudBlazor layout kept `IsDarkMode => HttpContext is not null ? … : _themeService.IsDark` while the `HttpContext` property it reads was removed, and didn't compile. The code-behind class implements `IDisposable` (F30): `Dispose` unsubscribes from `ThemeService.OnChange`, but without the interface Blazor never calls it. The interface goes on the code-behind rather than as `@implements` in the markup, because the markup is written once and an existing layout would never get it.
+
+For the same reason `ThemeServiceTemplate` registers `ThemeService` in the client `Program` for every render mode except Interactive Server, and in the server startup always, because the server prerenders the layout (2026-11-27). It used to test `IsInteractiveWebAssembly()` only, so under Auto the layout injected a service the WebAssembly host never registered, and every page failed to render once the runtime had downloaded (E2E matrix, E05). The `Tests/Blazor.InteractiveAuto*` apps had the gap too; they are only generated, never run. Anything the layout or a component injects needs a registration in both hosts under Auto.
+
+## Decision: a WebAssembly host without Blazor.Authentication gets an anonymous `AuthenticationStateProvider` (2026-11-27)
+
+`RoutesRazorTemplate` emits `AuthorizeRouteView` when any UI element is `Secured` or Intent.Blazor.Authentication is installed (`TemplateHelper.RoutesUseAuthorizeRouteView`, the single source of that condition). `AuthorizeRouteView` needs an `AuthenticationStateProvider`. ASP.NET Core registers one for Interactive Server, and the Authentication module registers its own, but a WebAssembly host has none, so a Secured page with no Authentication module made **every** page fail under WebAssembly and Auto (E2E matrix, E06).
+
+`AnonymousAuthenticationStateProviderTemplate` (role `Blazor.Client.AnonymousAuthenticationStateProvider`) covers exactly that case (`TemplateHelper.NeedsAnonymousAuthenticationStateProvider`). It registers itself in the client `Program`, as `ThemeServiceTemplate` does. Rejected: emitting `RouteView` in the client when no Authentication module is installed. That compiles, but a Secured page would render for everyone under WebAssembly while Interactive Server denies it. Its gate excludes the Authentication module, so it never competes with that module's providers.
+
+An existing application only gets the template's Template Output when Intent.Blazor is installed or updated. Re-running the Software Factory after an in-place module rebuild fails with a missing output target until the module is reinstalled.
+
+## Invariant: the install seeds must be written in current element types — nothing migrates them (2026-11-26)
+
+`resources/ui.installation.config` (here) and `resources/user-interface.installation.config` (MudBlazor) are packaged into the module's `content/` and applied by Intent Architect's `MetadataInstaller` when the module is installed. They create the starting UI package: MainLayout with Header, Sider and Body regions, a routed Home page, and a Navigation between them.
+
+A version migration only runs when a module is **upgraded**, so it never touches a package the seed creates on a fresh install. Both seeds stayed on 1.x types after Modelers.UI 2.0 shipped: the three regions as `Layout Header/Sider/Body`, Home as a `Component` carrying the Page stereotype, and an empty `View Binding` on MainLayout. A new app therefore got orphaned regions, no routed Home, and Header and Sider templates that never matched. They now use `Region` and `Page`, with the same ids and names Modelers.UI's `Migration_02_00_00_Pre_00` produces, and the View Binding is gone: it had no mapped ends, and View Binding is UI.Core's, so it would be orphaned on an install without UI.Core.
+
+When Modelers.UI's element types change again, rewrite both seeds in the same change. The two files are identical apart from this one's byte-order mark; keep them that way. Their authoring copy is the `Intent.Modules.Blazor.Components.MudBlazor.Metadata` application's User Interface designer. That application is still on Modelers.UI 1.x, so re-exporting a seed from it before it is upgraded would put the 1.x types back.
+
+## Invariant: a 1.x `IsComponentModel()` check on a *parent* silently stopped meaning "is a screen" (2026-11-24)
+
+Under Modelers.UI 1.x every screen was a Component, so `parentElement.IsComponentModel()` was the idiom for
+"is this nested inside a screen?". 2.0 splits screens into **Page, Dialog and Component**, and all three carry
+an "Add Contract" option — so the old check now answers `false` for anything under a Page or a Dialog.
+
+This does not fail to compile. In `ModelDefinitionTemplateRegistration.GetModels` it meant a Contract nested in
+a Page would start getting a standalone file *as well as* being emitted as a nested class in that page's
+code-behind — duplicate output, from a check that still looked right. Every such check must now test all three
+(`IsPageModel() || IsDialogModel() || IsComponentModel()`).
+
+**`GetComponentModels()` is the same trap at collection level, and it is the more dangerous one.** It still
+compiles and still returns results — just no longer any Pages or Dialogs. `RazorComponentStyleTemplateRegistration`
+filtered only on `!HasRenderOnServer()`, so nothing failed; it simply stopped emitting a `.razor.css` for every
+page and dialog, and the Software Factory then stages the developer's existing scoped CSS **for deletion**.
+ProductApp's `managed-files.xml` lists `Home.razor.css`, and Home is a Page — that file was the proof. The
+registration now spans `GetPageModels()`, `GetDialogModels()` and `GetComponentModels()`, bound through
+`Custom Type` → `IUIElementModel` so one template still serves all three and its template id is unchanged.
+
+**When a registration's filter does NOT mention HasPage/HasDialog, check it anyway** — those are exactly the
+ones that convert silently, because there is no stereotype test left to fail.
+
+**Expect this pattern wherever a module reasoned about "a Component" as a stand-in for "a screen."**
+`Intent.Blazor.FluentValidation`'s `ValidationModelResolverHelper` has four of these deciding a validator's
+namespace, with the same silent failure mode — a validator landing in the wrong folder.
+
+Related: Modelers.UI 2.0's `ContractModel` (the renamed Model Definition) holds **properties only**. The
+constructor and operation loops in `ModelDefinitionTemplatePartial` were deleted rather than re-sourced from
+`InternalElement.ChildElements`: those children are exactly what the designer's own upgrade notes tell users to
+delete, so generating from them would keep emitting code the model no longer considers valid.
+
 ## Multiple hosts in one application (multi-host)
 
 An Intent application may contain more than one ASP.NET Core host project (e.g. an `Api` and a `Mobile.Api`, or a dedicated Blazor host alongside plain API hosts). Host-scoped templates — `App.Program`, `AppRazorTemplate`, `ServerImportsRazorTemplate`, `ThemeServiceTemplate`, etc. — have one instance per host project, and any factory extension or template that resolves them must loop (`FindTemplateInstances`) or scope by `OutputTarget` rather than use the singular, application-wide lookup. See `Intent.Modules.AspNetCore/CONTEXT.md` for the general pattern; this module's factory extensions (`BlazorAspNetCoreStartupInstaller`, `ThemeServiceTemplatePartial`) were fixed to follow it (2026-08-12).
@@ -32,7 +144,7 @@ The reason it matters beyond a blank first paint: **a prerendered page executes 
 
 ## Invariant: a `<link>` in `App.razor` must be gated on the same condition as the file it links (2026-08-31)
 
-`AppRazorTemplate` emitted `<link href="app.css">` unconditionally, but `app.css` only ships from the `NoSamplePages` / `WasmNoSamplePages` content groups, each gated on `!ComponentLibraryInstalled` **and** a specific render mode. Any application with a component library installed — which is most of them, since `Intent.Modelers.UI.Core` is the marker — and any Interactive Auto application, which neither group covers, 404'd on `app.css` on every page load. The link had been that way long enough that the 404 read as normal.
+`AppRazorTemplate` emitted `<link href="app.css">` unconditionally, but `app.css` only ships from the `NoSamplePages` / `WasmNoSamplePages` content groups, each gated on `!ComponentLibraryInstalled` **and** a specific render mode. Any application with a component library installed — then detected as `Intent.Modelers.UI.Core` being installed, now by module id (see the decision above) — and any Interactive Auto application, which neither group covers, 404'd on `app.css` on every page load. The link had been that way long enough that the 404 read as normal.
 
 `TemplateHelper.ShipsAppCss` is now the single source of truth for that condition, consulted by `AppRazorTemplate`; the two content-group registrations carry a comment pointing at it. **If a content group's own condition changes, change the helper in the same edit** — the two drifting apart is the whole defect.
 

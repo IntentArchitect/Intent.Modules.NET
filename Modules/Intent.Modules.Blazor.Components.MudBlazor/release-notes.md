@@ -1,3 +1,14 @@
+### Version 3.0.0
+
+#### Breaking change
+
+Requires Intent.Modelers.UI 2.0.0 and Intent.Blazor 3.0.0. Screens are no longer built from a Component View tree: each screen's markup is created once and then belongs to you or your AI agent, guided by this module's skills. **Upgrading an existing application removes code-behind members the 2.x view-tree builders generated**, such as form references, busy flags and grid data loaders, so it stops compiling until you restore them. Follow "Upgrading to 3.0" in the README before you upgrade.
+
+- Removed: The Component View renderers, and with them the Appearance, Behaviours, Icon and Interaction stereotypes and the Data Grid, Spacer and UserMenu components. This module no longer depends on Intent.Modelers.UI.Core, so new applications no longer get it; applications that already have it keep it.
+- Changed: A new application's `MainLayout` still gets the MudBlazor theme, popover, dialog and snackbar providers and the `MudLayout` shell, now written by this module directly rather than by the removed Layout renderer. An existing `MainLayout.razor` is never rewritten.
+- Changed: A Component Operation that returns a value is no longer wrapped in the try/catch that shows errors in a snackbar. Swallowing the exception left it nothing to return, so the method did not compile; whoever uses the returned value now handles the failure. The `ISnackbar` injection is kept while a method you wrote (`Body = Mode.Ignore`) still uses it, so an upgraded 1.x screen's hand-written bodies still compile.
+- Changed: The User Interface elements this module creates on install (the main layout's Header, Sider and Body regions and the Home page) are created as Modelers.UI 2.0 Regions and a Page.
+
 ### Version 2.1.1
 
 - Improvement: Reduced the size of the AI skills and their samples to improve token usage — the skill text is about half its previous size. The entity page and dialog skills also read less of your project before they start: they no longer open `design.md`, `ux-base.css` and `ux-components.css`, taking token names from `ux-tokens.css` and finding utility classes by searching your stylesheets instead. The theme-sync skill still reads `design.md` in full, since it is what it applies.

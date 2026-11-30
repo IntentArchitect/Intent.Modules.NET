@@ -15,7 +15,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class AccountHeroContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             return """
                 <div class="account-hero ux-fade-in @(Variant == "danger" ? "account-hero-danger" : null)">

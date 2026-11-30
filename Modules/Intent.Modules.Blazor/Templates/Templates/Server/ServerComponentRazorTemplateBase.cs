@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Intent.Engine;
 using Intent.Modelers.UI.Api;
-using Intent.Modelers.UI.Core.Api;
 using Intent.Modules.Blazor.Api;
 using Intent.Modules.Blazor.Templates;
 using Intent.Modules.Blazor.Templates.Templates.Client;
@@ -28,7 +27,11 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
     /// <see cref="TransformText"/> merging, the auth-mode output file name suffix, and the AI
     /// intention-context builder.
     /// </summary>
-    public abstract partial class ServerComponentRazorTemplateBase : RazorComponentTemplateBase<ComponentModel>, IAuthPageRazorTemplate
+    /// <remarks>
+    /// Typed to <see cref="IUIElementModel"/> for the same reason as the Client base: Page, Dialog and Component
+    /// are three separate element types in Modelers.UI 2.0 and that marker interface is all they share.
+    /// </remarks>
+    public abstract partial class ServerComponentRazorTemplateBase : RazorComponentTemplateBase<IUIElementModel>, IAuthPageRazorTemplate
     {
         public const string SecuredStereotypeId = "012f5173-6419-4006-a9a8-ab5c20b8a42e";
 
@@ -40,7 +43,15 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
         // reconciled against the existing file's usings when merge-regenerating in TransformText().
         private readonly HashSet<string> _requiredUsings = new(StringComparer.Ordinal);
 
-        protected ServerComponentRazorTemplateBase(string templateId, IOutputTarget outputTarget, ComponentModel model) : base(templateId, outputTarget, model)
+        /// <summary>
+        /// The screen's Component Operations, read off the element because <see cref="IUIElementModel"/> declares
+        /// no members and Page, Dialog and Component share no interface that exposes them.
+        /// </summary>
+        private IEnumerable<ComponentOperationModel> ModelOperations => Model.InternalElement.ChildElements
+            .GetElementsOfType(ComponentOperationModel.SpecializationTypeId)
+            .Select(x => new ComponentOperationModel(x));
+
+        protected ServerComponentRazorTemplateBase(string templateId, IOutputTarget outputTarget, IUIElementModel model) : base(templateId, outputTarget, model)
         {
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
             AddTypeSource(ModelDefinitionTemplate.TemplateId);
@@ -52,19 +63,19 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
             BuiltRazorFile = IRazorFile.Create(this, GetOutputFileName(model))
                 .Configure(file =>
                 {
-                    if (Model.HasPage())
+                    // Only a Page has a route and a title — in 2.0 that is the element type, not a stereotype.
+                    if (Model is PageModel pageModel)
                     {
-                        var route = Model.GetPage().Route();
-                        file.AddPageDirective(route.StartsWith('/') ? route : "/" + route);
-                        if (!string.IsNullOrWhiteSpace(Model.GetPage().Title()))
+                        file.AddPageDirective(BlazorParameterBinding.GetBlazorRoute(pageModel));
+                        if (!string.IsNullOrWhiteSpace(pageModel.GetPage().Title()))
                         {
-                            file.AddHtmlElement("PageTitle", x => x.WithText(Model.GetPage().Title()));
+                            file.AddHtmlElement("PageTitle", x => x.WithText(pageModel.GetPage().Title()));
                         }
                     }
 
-                    if (Model.HasSecured())
+                    if (Api.UIElementStereotypes.HasSecured(Model))
                     {
-                        foreach (var secure in Model.GetSecureds())
+                        foreach (var secure in Api.UIElementStereotypes.GetSecureds(Model))
                         {
                             file.AddAttributeDirective(secure.AuthorizationAttribute(this));
                         }
@@ -73,20 +84,16 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
                     var block = GetCodeBehind();
                     block.AddCodeBlockMembers(this, Model.InternalElement);
 
-                    file.AfterBuild(_ =>
-                    {
-                        if (Model.View is not null)
-                        {
-                            ComponentBuilderProvider.BuildComponent(Model.View.InternalElement, file);
-                        }
-                    });
+                    // No markup is generated from the model — see the note on the Client base. The Component
+                    // View tree moved to Intent.Modelers.UI.Core in 2.0, which this module may not reference
+                    // (D6), and markup is authored from the intention context instead.
 
 
-                    if (Model.HasPage())
+                    if (Model is PageModel routedPage)
                     {
                         foreach (var declaration in block.Declarations)
                         {
-                            if (declaration is CSharpProperty property && new RouteManager(Model.GetPage().Route()).HasParameterExpression(property.Name)
+                            if (declaration is CSharpProperty property && new RouteManager(routedPage.GetPage().Route()).HasParameterExpression(property.Name)
                                 && property.Attributes.All(x => x.Name != "Parameter" && !x.Name.EndsWith(".Parameter")))
                             {
                                 property.AddAttribute(block.Template.UseType("Microsoft.AspNetCore.Components.Parameter"));
@@ -115,9 +122,9 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
         /// page, so pages sharing the same modelled route across auth modes still generate to distinct
         /// files. The <c>@page</c> route itself is unaffected.
         /// </summary>
-        public static string GetOutputFileName(ComponentModel model)
+        public static string GetOutputFileName(IUIElementModel model)
         {
-            var baseName = model.Name.ToSanitized();
+            var baseName = model.InternalElement.Name.ToSanitized();
             if (!model.InternalElement.Metadata.TryGetValue(AuthPageIdMetadataKey, out var pageId))
             {
                 return baseName;
@@ -203,17 +210,15 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
 
         private string BuildPageDirective()
         {
-            if (!Model.HasPage()) return string.Empty;
-            var route = Model.GetPage().Route();
-            var fullRoute = route.StartsWith('/') ? route : "/" + route;
-            return $"@page \"{fullRoute}\"\n";
+            if (Model is not PageModel pageModel) return string.Empty;
+            return $"@page \"{BlazorParameterBinding.GetBlazorRoute(pageModel)}\"\n";
         }
 
         private string BuildAttributeDirectives()
         {
-            if (!Model.HasSecured()) return string.Empty;
+            if (!Api.UIElementStereotypes.HasSecured(Model)) return string.Empty;
             var sb = new System.Text.StringBuilder();
-            foreach (var secure in Model.GetSecureds())
+            foreach (var secure in Api.UIElementStereotypes.GetSecureds(Model))
             {
                 _requiredUsings.Add("Microsoft.AspNetCore.Authorization");
                 sb.Append("@attribute ").Append(secure.AuthorizationAttribute(this)).Append('\n');
@@ -223,8 +228,8 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
 
         private string BuildPageTitle()
         {
-            if (!Model.HasPage()) return string.Empty;
-            var title = Model.GetPage().Title();
+            if (Model is not PageModel pageModel) return string.Empty;
+            var title = pageModel.GetPage().Title();
             return string.IsNullOrWhiteSpace(title) ? string.Empty : $"<PageTitle>{title}</PageTitle>";
         }
 
@@ -311,7 +316,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
 
         private void AddShowDialogContext(StringBuilder intention)
         {
-            foreach (var operation in Model.Operations.Where(o => o.InternalElement.AssociatedElements.Any(e => e.IsShowDialogTargetEndModel())))
+            foreach (var operation in ModelOperations.Where(o => o.InternalElement.AssociatedElements.Any(e => e.IsShowDialogTargetEndModel())))
             {
                 foreach (var association in operation.InternalElement.AssociatedElements.Where(e => e.IsShowDialogTargetEndModel()))
                 {
@@ -323,7 +328,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
             foreach (var association in Model.InternalElement.AssociatedElements.Where(e => e.IsShowDialogTargetEndModel()))
             {
                 var dialogTargetEnd = association.AsShowDialogTargetEndModel();
-                intention.AppendLine($"- {Model.Name} opens a dialog to show the {dialogTargetEnd.TypeReference.Element.Name} component");
+                intention.AppendLine($"- {Model.InternalElement.Name} opens a dialog to show the {dialogTargetEnd.TypeReference.Element.Name} component");
             }
         }
 
@@ -332,7 +337,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
             foreach (var serviceCall in Model.InternalElement.AssociatedElements.Where(o => o.IsCallServiceOperationActionEndModel()))
             {
                 var serviceCallEnd = serviceCall.AsCallServiceOperationActionEndModel();
-                intention.AppendLine($"- The {Model.Name} page calls the {serviceCallEnd.TypeReference.Element.Name} service");
+                intention.AppendLine($"- The {Model.InternalElement.Name} page calls the {serviceCallEnd.TypeReference.Element.Name} service");
             }
         }
 
@@ -341,7 +346,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
             foreach (var association in Model.InternalElement.AssociatedElements.Where(e => e.IsCompositionTargetEndModel()))
             {
                 var compositionTargetEnd = association.AsCompositionTargetEndModel();
-                intention.AppendLine($"- {Model.Name} is composed of the {compositionTargetEnd.TypeReference.Element.Name} component.");
+                intention.AppendLine($"- {Model.InternalElement.Name} is composed of the {compositionTargetEnd.TypeReference.Element.Name} component.");
             }
         }
 

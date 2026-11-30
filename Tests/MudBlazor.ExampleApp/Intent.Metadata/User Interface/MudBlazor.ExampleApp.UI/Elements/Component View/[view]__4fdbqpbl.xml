@@ -4,7 +4,7 @@
   <display>[view]: void</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>0</order>
+  <order>3</order>
   <genericTypes />
   <typeReference id="2b527ff9-80de-4ba0-afb1-806d09797a79">
     <isNavigable>true</isNavigable>
@@ -262,7 +262,7 @@
                       <definitionPackageName>Intent.Blazor.Components.MudBlazor</definitionPackageName>
                       <definitionPackageId>47e5f8d0-3892-4408-b6f9-88bf8591af2d</definitionPackageId>
                       <properties>
-                        <property name="eecbc26c-443b-4d97-a706-a4e21fc13552" display="Icon Only" value="false" isActive="false" />
+                        <property name="eecbc26c-443b-4d97-a706-a4e21fc13552" display="Icon Only" value="false" isActive="true" />
                         <property name="de8a25d2-a144-4806-b5ad-e6c195abfa43" display="Variant" value="93828c49-ea2f-46d2-b661-df6fc2c4a0e2" isActive="true" />
                         <property name="d527d5a7-fd00-4486-a204-5c6fc93099a5" display="Color" isActive="true" />
                         <property name="9243cf9b-c6de-47d4-a914-382ab7ddf920" display="Class" isActive="true" />

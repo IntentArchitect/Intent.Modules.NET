@@ -1,8 +1,10 @@
 using System.Linq;
 using Intent.Engine;
 using Intent.Modules.Blazor.Api;
+using Intent.Modules.Blazor.Settings;
 using Intent.Modules.Blazor.Templates.Templates.Client.ClientImportsRazor;
 using Intent.Modules.Blazor.Templates.Templates.Client.Program;
+using Intent.Modules.Blazor.Templates.Templates.Client.RazorLayout;
 using Intent.Modules.Blazor.Templates.Templates.Client.RoutesRazor;
 using Intent.Modules.Blazor.Templates.Templates.Server.AppRazor;
 using Intent.Modules.Blazor.Templates.Templates.Server.ServerImportsRazor;
@@ -40,6 +42,7 @@ namespace Intent.Modules.Blazor.Components.MudBlazor.FactoryExtensions
             UpdateClientGlobalImports(application);
             UpdateRoutesRazorFile(application);
             UpdateAppRazorFile(application);
+            UpdateLayoutRazorFiles(application);
         }
 
         private void RegisterInServerStartup(IApplication application)
@@ -169,6 +172,68 @@ namespace Intent.Modules.Blazor.Components.MudBlazor.FactoryExtensions
             }
         }
 
+        /// <summary>
+        /// Writes the MudBlazor shell into each Layout's markup: the four providers Mud components need
+        /// (theme, popovers, dialogs, snackbars) and a MudLayout holding the Header, Sider and Footer
+        /// regions around a MudMainContent that renders @Body.
+        /// <para>
+        /// This used to come from the Layout component builder, which went with the rest of the view-tree
+        /// renderers. Without it a new app's MainLayout has no providers, so MudSelect, MudMenu,
+        /// MudDatePicker, dialogs and snackbars fail at runtime. Intent.Blazor's layout template writes a
+        /// plain shell only in AfterBuild and only when nothing else has, so this OnBuild takes precedence.
+        /// </para>
+        /// <para>
+        /// The layout file is OverwriteDisabled, so this only shapes a newly created layout; an existing
+        /// MainLayout.razor is never touched. The theme toggle's code-behind (IsDarkMode and its wiring) is
+        /// Intent.Blazor's — see RazorLayoutTemplate.AddThemeToggleMembers — so only the binding is here.
+        /// </para>
+        /// </summary>
+        private void UpdateLayoutRazorFiles(IApplication application)
+        {
+            var enableThemeToggle = application.GetSettings().GetBlazor().EnableThemeToggle();
+
+            foreach (var layoutTemplate in application.FindTemplateInstances<RazorLayoutTemplate>(RazorLayoutTemplate.TemplateId))
+            {
+                var layout = layoutTemplate.Model;
+
+                layoutTemplate.RazorFile.OnBuild(file =>
+                {
+                    // Always rendered so Mud components are themed even with the toggle off; the toggle only
+                    // decides whether dark mode is bound to the code-behind or fixed.
+                    file.AddHtmlElement("MudThemeProvider", themeProvider =>
+                        themeProvider.AddAttribute("IsDarkMode", enableThemeToggle ? "@IsDarkMode" : "true"));
+                    file.AddHtmlElement("MudPopoverProvider", _ => { });
+                    file.AddHtmlElement("MudDialogProvider", _ => { });
+                    file.AddHtmlElement("MudSnackbarProvider", _ => { });
+                    file.AddChildNode(new EmptyLine(file));
+
+                    file.AddHtmlElement("MudLayout", mudLayout =>
+                    {
+                        if (LayoutRegions.Of(layout, LayoutRegions.Header) is not null)
+                        {
+                            mudLayout.AddHtmlElement($"{layout.Name}Header");
+                        }
+
+                        if (LayoutRegions.Of(layout, LayoutRegions.Sider) is not null)
+                        {
+                            mudLayout.AddHtmlElement($"{layout.Name}Sider");
+                        }
+
+                        mudLayout.AddHtmlElement("MudMainContent", content =>
+                        {
+                            content.AddAttribute("Class", "mt-16 pa-4");
+                            content.WithText("@Body");
+                        });
+
+                        if (LayoutRegions.Of(layout, LayoutRegions.Footer) is not null)
+                        {
+                            mudLayout.AddHtmlElement($"{layout.Name}Footer");
+                        }
+                    });
+                });
+            }
+        }
+
         private void UpdateRoutesRazorFile(IApplication application)
         {
             // Host-scoped - see RegisterInClientProgram for why this loops instead of a singular lookup.
@@ -184,15 +249,15 @@ namespace Intent.Modules.Blazor.Components.MudBlazor.FactoryExtensions
             {
                 routesTemplate.RazorFile.OnBuild(file =>
                 {
-                    //var routerNode = file.ChildNodes.SingleOrDefault(x => x is HtmlElement html && html.Name == "Router");
-                    //file.ChildNodes.Remove(routerNode);
-                    //file.AddHtmlElement("Blazorise.ThemeProvider", themeProvider =>
-                    //{
-                    //    themeProvider.AddAttribute("Theme", "@theme");
-                    //    themeProvider.AddChildNode(routerNode);
-                    //    themeProvider.AddHtmlElement("MessageProvider");
-                    //    themeProvider.AddHtmlElement("PageProgressProvider");
-                    //});
+                //var routerNode = file.ChildNodes.SingleOrDefault(x => x is HtmlElement html && html.Name == "Router");
+                //file.ChildNodes.Remove(routerNode);
+                //file.AddHtmlElement("Blazorise.ThemeProvider", themeProvider =>
+                //{
+                //    themeProvider.AddAttribute("Theme", "@theme");
+                //    themeProvider.AddChildNode(routerNode);
+                //    themeProvider.AddHtmlElement("MessageProvider");
+                //    themeProvider.AddHtmlElement("PageProgressProvider");
+                //});
                 });
             }
         }

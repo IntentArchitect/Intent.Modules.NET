@@ -1,3 +1,13 @@
+### Version 3.0.0
+
+- Breaking: Requires Intent.Modelers.UI 2.0 and Intent.Blazor 3.0.
+- Improvement: The account pages the Security stereotype models are now `Page` elements, and the Profile region it adds to `MainLayout` is a `Region` named "Profile". Account pages modelled by an earlier version are converted by the Intent.Modelers.UI 2.0 upgrade, keeping their ids, routes and titles, so their generated files are unchanged.
+- Improvement: Changing the Security stereotype's Authentication type no longer asks for confirmation. The switch applies straight away and the Account pages are added and removed; use Undo to reverse an unwanted switch. The confirmation used to stop AI agents: in Intent Architect's own chat it waited for someone to answer it, and through an external MCP client (`.mcp.json`) there was no one to answer it, so the switch was silently undone.
+- Fixed: With Interactive Auto and any authentication type, the generated `CurrentUserService` implemented `ISetUserContext`, but that interface was only generated for Interactive Server, so the application did not compile. The circuit-aware `CurrentUserService` is now generated only for Interactive Server, the one render mode that dispatches commands and queries in-process; Auto, like WebAssembly, keeps the default HttpContext-based one.
+- Fixed: With Single Sign-On (OpenID Connect), the account pages' `_Imports.razor` was not generated, so the login page had no `[ExcludeFromInteractiveRouting]`. Under Interactive Auto and WebAssembly, opening it (including the redirect from a secured page) showed "Not found"; under Interactive Server it rendered interactively, with no `HttpContext` to sign in with. OIDC now gets the same `_Imports.razor` as JWT.
+- Fixed: The server project no longer gets a `Microsoft.AspNetCore.Http.Abstractions` 2.3.x package reference for `ServerAuthorizationMessageHandler`. The ASP.NET Core framework already provides it, and NuGet reported the reference as redundant (`NU1510`). An existing application keeps the reference until you remove it.
+- Improvement: Changing the Authentication type now logs what happened: switched (with how many Account pages and components were added and removed), or failed.
+
 ### Version 2.1.0
 
 - Improvement: Updated NuGet package versions:

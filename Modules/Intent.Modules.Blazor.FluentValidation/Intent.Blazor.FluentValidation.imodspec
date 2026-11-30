@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Blazor.FluentValidation</id>
-  <version>1.5.1</version>
+  <version>2.0.0-pre.0</version>
   <supportedClientVersions>[5.1.0-a,6.0.0-a)</supportedClientVersions>
   <summary>Support for validating Blazor modles with the FluentValidation library.</summary>
   <description>Support for validating Blazor modles with the FluentValidation library.</description>
@@ -43,7 +43,7 @@
     <dependency id="Intent.Common" version="3.11.6" />
     <dependency id="Intent.Common.CSharp" version="3.10.9" />
     <dependency id="Intent.Common.Types" version="3.4.0" />
-    <dependency id="Intent.Modelers.UI" version="1.1.5" />
+    <dependency id="Intent.Modelers.UI" version="2.0.0-pre.0" />
     <dependency id="Intent.OutputManager.RoslynWeaver" version="4.9.10" />
   </dependencies>
   <files>
@@ -54,9 +54,9 @@
   <moduleSettingsExtensions>
     <groupExtension id="5140a582-5aeb-4dcd-9eff-fbc82670a0be" groupId="489a67db-31b2-4d51-96d7-52637c3795be" externalReference="5140a582-5aeb-4dcd-9eff-fbc82670a0be">
       <settings>
-        <setting id="ab557f4a-cd5b-4ae1-bbc2-ba0522503956" title="Create Model Definition Validators" type="switch">
+        <setting id="ab557f4a-cd5b-4ae1-bbc2-ba0522503956" title="Create Contract Validators" type="switch">
           <isRequired>false</isRequired>
-          <hint>Create Fluent Validators for your Model Defintions.</hint>
+          <hint>Create FluentValidation validators for your Contracts.</hint>
           <defaultValue>true</defaultValue>
         </setting>
       </settings>

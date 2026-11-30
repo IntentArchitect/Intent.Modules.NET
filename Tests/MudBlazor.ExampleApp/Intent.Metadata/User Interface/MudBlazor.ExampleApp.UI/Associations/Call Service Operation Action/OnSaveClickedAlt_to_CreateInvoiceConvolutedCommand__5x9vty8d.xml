@@ -21,7 +21,7 @@
   <targetEnd id="fb2b9055-9406-44b9-b617-f95d5cb288a3" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
     <name>CreateInvoiceConvolutedCommand</name>
     <display>[call] InvoiceService.CreateInvoiceConvolutedCommand(command: CreateInvoiceConvolutedCommand): void</display>
-    <order>0</order>
+    <order>1</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

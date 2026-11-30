@@ -1,3 +1,8 @@
+### Version 2.0.0
+
+- Breaking: Requires Intent.Modelers.UI 2.0. Validators are now generated for `Contract` elements, which replace 1.x's Model Definitions; a Model Definition upgrades to a Contract in place, so existing validators keep their names, locations and content.
+- Changed: The Blazor setting "Create Model Definition Validators" is renamed "Create Contract Validators", with its hint to match. It is the same setting, so an application's saved value is kept.
+
 ### Version 1.5.1
 
 - Fixed: Validators for DTOs with nested DTO properties no longer generate a redundant null-forgiving operator (`!`) on `GetValidator<T>()` that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

@@ -19,7 +19,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutSider
     /// A Razor template.
     /// </summary>
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public class RazorLayoutSiderTemplate : RazorTemplateBase<LayoutSiderModel>, IRazorFileTemplate
+    public class RazorLayoutSiderTemplate : RazorTemplateBase<RegionModel>, IRazorFileTemplate
     {
         /// <inheritdoc cref="IntentTemplateBase.Id"/>
         [IntentManaged(Mode.Fully)]
@@ -29,7 +29,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutSider
         /// Creates a new instance of <see cref="RazorLayoutSiderTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorLayoutSiderTemplate(IOutputTarget outputTarget, LayoutSiderModel model) : base(TemplateId, outputTarget, model)
+        public RazorLayoutSiderTemplate(IOutputTarget outputTarget, RegionModel model) : base(TemplateId, outputTarget, model)
         {
             RazorFile = IRazorFile.Create(this, $"{Model.InternalElement.ParentElement.Name}{Model.Name}")
                 .Configure(file =>

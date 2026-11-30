@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Blazor</id>
-  <version>2.1.1</version>
+  <version>3.0.0-pre.0</version>
   <supportedClientVersions>[5.1.0-a, 6.0.0-a)</supportedClientVersions>
   <summary>Automates the bootstrapping and core patterns of a Blazor web application.</summary>
   <description>Automates the bootstrapping and core patterns of a Blazor web application.</description>
@@ -58,6 +58,14 @@
     <template id="Intent.Blazor.Templates.AI.UIModellingInstructionsTemplate" externalReference="0e2eddf5-8296-42b8-9291-0b6beabb393f">
       <role>AI.Context.Instructions</role>
       <location></location>
+    </template>
+    <template id="Intent.Blazor.Templates.Client.AnonymousAuthenticationStateProviderTemplate" externalReference="1386caf3-a4ee-411f-a269-1048e67154be">
+      <config>
+        <add key="ClassName" description="Class name formula override (e.g. '${Model.Name}')" />
+        <add key="Namespace" description="Class namespace formula override (e.g. '${Project.Name}'" />
+      </config>
+      <role>Blazor.Client.AnonymousAuthenticationStateProvider</role>
+      <location>Common</location>
     </template>
     <template id="Intent.Blazor.Templates.Client.ClientImportsRazorTemplate" externalReference="4a938a9b-e670-43dd-8e6d-f03f0c48d812">
       <config>
@@ -395,7 +403,7 @@
     <dependency id="Intent.Common" version="3.11.6" />
     <dependency id="Intent.Common.CSharp" version="3.10.11" />
     <dependency id="Intent.Common.Types" version="4.1.1" />
-    <dependency id="Intent.Modelers.UI" version="1.1.5" />
+    <dependency id="Intent.Modelers.UI" version="2.0.0-pre.0" />
     <dependency id="Intent.OutputManager.RoslynWeaver" version="4.9.11" />
   </dependencies>
   <interoperability>
@@ -406,7 +414,7 @@
     </detect>
     <detect id="Intent.Modelers.UI.Core">
       <install>
-        <package id="Intent.Modelers.UI.Core" version="1.0.4" />
+        <package id="Intent.Modelers.UI.Core" version="2.0.0-pre.0" />
       </install>
     </detect>
     <detect id="Intent.Application.MediatR">

@@ -22,12 +22,12 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.FluentValidation.Templates.ModelDefinitionValidator
 {
     [IntentManaged(Mode.Merge, Signature = Mode.Ignore)]
-    public partial class ModelDefinitionValidatorTemplate : CSharpTemplateBase<ModelDefinitionModel>, IFluentValidationTemplate
+    public partial class ModelDefinitionValidatorTemplate : CSharpTemplateBase<ContractModel>, IFluentValidationTemplate
     {
         public const string TemplateId = "Intent.Blazor.FluentValidation.ModelDefinitionValidator";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public ModelDefinitionValidatorTemplate(IOutputTarget outputTarget, ModelDefinitionModel model) : base(TemplateId, outputTarget, model)
+        public ModelDefinitionValidatorTemplate(IOutputTarget outputTarget, ContractModel model) : base(TemplateId, outputTarget, model)
         {
             CSharpFile = new CSharpFile(this.GetNamespace(ValidationModelResolverHelper.GetAdditionalFolders(model)), ValidationModelResolverHelper.GetFolderPath(this, model));
             this.ConfigureForValidation(

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Intent.Blazor.Authentication.Api;
 using Intent.Engine;
+using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Blazor.Api;
 using Intent.Modules.Blazor.Authentication.Api;
@@ -21,6 +22,7 @@ using Intent.Modules.Common.Plugins;
 using Intent.Modules.Common.Templates;
 using Intent.Plugins.FactoryExtensions;
 using Intent.RoslynWeaver.Attributes;
+using Intent.Templates;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
 [assembly: IntentTemplate("Intent.ModuleBuilder.Templates.FactoryExtension", Version = "1.0")]
@@ -48,7 +50,7 @@ namespace Intent.Modules.Blazor.Authentication.FactoryExtensions
         // so every mode-specific id for the same page still maps to the same content builder below.
         // This mapping only needs to change if/when that in-content branching is split into separate
         // content builders per mode.
-        private static readonly Dictionary<string, (Func<RazorComponentTemplateBase<ComponentModel>, string> BuildRazorContent, Action<IBuildsCSharpMembers> BuildCodeBehind, Func<RazorComponentTemplateBase<ComponentModel>, string?>? BuildStyleContent)> PageContentByPageId = new()
+        private static readonly Dictionary<string, (Func<RazorComponentTemplateBase<IUIElementModel>, string> BuildRazorContent, Action<IBuildsCSharpMembers> BuildCodeBehind, Func<RazorComponentTemplateBase<IUIElementModel>, string?>? BuildStyleContent)> PageContentByPageId = new()
         {
             ["identity-login"] = (LoginPageContent.BuildRazorContent, LoginPageContent.BuildCodeBehind, LoginPageContent.BuildStyleContent),
             ["jwt-login"] = (LoginPageContent.BuildRazorContent, LoginPageContent.BuildCodeBehind, LoginPageContent.BuildStyleContent),
@@ -116,13 +118,18 @@ namespace Intent.Modules.Blazor.Authentication.FactoryExtensions
 
         protected override void OnAfterTemplateRegistrations(IApplication application)
         {
+            // Intent.Blazor 3.0's Razor templates for Pages, Dialogs and Components all derive from
+            // RazorComponentTemplateBase<IUIElementModel>. Asking for any narrower model type (as 2.x's
+            // <ComponentModel> did) matches nothing and fails silently: no account page gets its content.
             var pageTemplates = ComponentTemplateIds.AllClientRazorTemplateIds
                 .Concat(ComponentTemplateIds.AllServerRazorTemplateIds)
-                .SelectMany(application.FindTemplateInstances<RazorComponentTemplateBase<ComponentModel>>)
+                .SelectMany(application.FindTemplateInstances<RazorComponentTemplateBase<IUIElementModel>>)
                 .ToList();
+            // The code-behind templates have no common model-typed base (CSharpTemplateBase<PageModel>,
+            // <DialogModel>, <ComponentModel>), so they are matched to their Razor file by element id.
             var codeBehindTemplates = ComponentTemplateIds.AllClientCodeBehindTemplateIds
                 .Concat(ComponentTemplateIds.AllServerCodeBehindTemplateIds)
-                .SelectMany(application.FindTemplateInstances<CSharpTemplateBase<ComponentModel>>)
+                .SelectMany(application.FindTemplateInstances<ICSharpFileBuilderTemplate>)
                 .ToList();
             var styleTemplates = application.FindTemplateInstances<RazorComponentStyleTemplate>(RazorComponentStyleTemplate.TemplateId).ToList();
 
@@ -156,9 +163,9 @@ namespace Intent.Modules.Blazor.Authentication.FactoryExtensions
 
 
                 var codeBehindTemplate = codeBehindTemplates.FirstOrDefault(
-                    x => x.Model.InternalElement.Id == pageTemplate.Model.InternalElement.Id);
+                    x => x is ITemplateWithModel { Model: IMetadataModel model } && model.Id == pageTemplate.Model.Id);
 
-                ((ICSharpFileBuilderTemplate?)codeBehindTemplate)?.CSharpFile.AfterBuild(file => content.BuildCodeBehind(file.Classes.Single()), ExtensionPriority);
+                codeBehindTemplate?.CSharpFile.AfterBuild(file => content.BuildCodeBehind(file.Classes.Single()), ExtensionPriority);
 
                 if (content.BuildStyleContent is null)
                 {

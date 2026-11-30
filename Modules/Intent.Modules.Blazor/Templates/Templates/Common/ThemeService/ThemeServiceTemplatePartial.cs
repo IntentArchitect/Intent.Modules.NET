@@ -65,9 +65,12 @@ namespace Intent.Modules.Blazor.Templates.Templates.Common.ThemeService
 
         public override void BeforeTemplateExecution()
         {
-            var isWasm = ExecutionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveWebAssembly();
+            // With WebAssembly and Auto the layout that injects ThemeService runs in the .Client project too, so
+            // the client Program must register it. Under Auto it used to be registered on the server only, and
+            // every page failed to render once the WebAssembly runtime took over.
+            var layoutRunsOnClient = !ExecutionContext.GetSettings().GetBlazor().RenderMode().IsInteractiveServer();
 
-            if (isWasm)
+            if (layoutRunsOnClient)
             {
                 RegisterInClientProgram();
             }

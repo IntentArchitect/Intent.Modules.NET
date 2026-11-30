@@ -29,9 +29,7 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.PagedResult
 
         protected override IEnumerable<IServiceContractModel> GetServiceContractModels(IMetadataManager metadataManager, string applicationId)
         {
-            return metadataManager.GetServiceContractModels(
-                applicationId,
-                metadataManager.UserInterface);
+            return metadataManager.GetAllServiceContractModels(applicationId, ExecutionContext);
         }
     }
 }

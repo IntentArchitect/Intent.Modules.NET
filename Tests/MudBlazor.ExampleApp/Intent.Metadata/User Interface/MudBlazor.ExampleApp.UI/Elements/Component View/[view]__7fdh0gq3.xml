@@ -4,7 +4,7 @@
   <display>[view]: void</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>0</order>
+  <order>1</order>
   <genericTypes />
   <typeReference id="9050f34b-fd3d-42bb-bd9b-b9d9b3e030a9">
     <isNavigable>true</isNavigable>

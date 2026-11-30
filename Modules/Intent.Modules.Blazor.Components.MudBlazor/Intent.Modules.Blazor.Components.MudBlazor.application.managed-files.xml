@@ -1,26 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="9a7240ce-a75e-4913-8630-d06afa4e7cae">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/ButtonModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/DataGridColumnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DataGridModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DataGridModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/DataGridToolbarModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/IconModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ImageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/MenuItemModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/NavigationMenuModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/SpacerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/TextInputModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/UserMenuModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="FactoryExtensions/HomePageDefaultHtmlExtension.cs" deviationsHash="980196297B0E2C21E6ACCE44B2B9F51A0430D7CF0B05D8074B999A0FF2F56260" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/MudBlazorComponentInstaller.cs" deviationsHash="9389FFBAFB68A0ACB45BFF30A34484118FE5A9A581C886107186B77F0B9A9CA5" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/MudBlazorInstaller.cs" deviationsHash="3B1BADF1FD3CDEB854409F21F99150E54E1769AE02FFECC2FC6E83B04563CB2F" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/MudBlazorComponentInstaller.cs" deviationsHash="CEF830F08DAF6D68BC0B6417A21A322BB794570F297CBC50FD5A44CA8273D9BC" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/MudBlazorInstaller.cs" deviationsHash="13E67CDB794B463C6595332B1C56080E9994818E93BD287BA212BD50EC7E21F7" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/SnackbarInstaller.cs" deviationsHash="6FABD176DDE702E55AAC3C0A55BB2DDAD782D2DEFAC4B140508D05EA2F6DC671" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/WireupCssExtension.cs" deviationsHash="B21B2E0E32FC3CB17F85345EEDA16F9D86B70AE24B2C7069D16BDD1D9DA5892A" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Blazor.Components.MudBlazor.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Blazor.Components.MudBlazor.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_01_00_00_Beta_22.cs" deviationsHash="5B37448FBEE0A974EE016ECE49DCF2C33022C3631F7626DFACC8B63D184C0FAC" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
   <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="A7475C6E4E9E9E9702F8499F4D7EE588C1BF3FAD77324D37D97A679A9862B379" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Templates/BlazorMudBlazorGeneralInstructions/BlazorMudBlazorGeneralInstructionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
@@ -64,8 +51,6 @@
   <file path="content/Theme/readme.txt" templateId="Intent.ModuleBuilder.Templates.StaticContentOutputReadme" />
   <file path="content/ThemeStylesheets/readme.txt" templateId="Intent.ModuleBuilder.Templates.StaticContentOutputReadme" />
   <file path="content/ThemeToggle/readme.txt" templateId="Intent.ModuleBuilder.Templates.StaticContentOutputReadme" />
-  <file path="modelers/MudBlazor Core Components.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="modelers/MudBlazor Data Grid Component.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
   <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
 </managedFiles>

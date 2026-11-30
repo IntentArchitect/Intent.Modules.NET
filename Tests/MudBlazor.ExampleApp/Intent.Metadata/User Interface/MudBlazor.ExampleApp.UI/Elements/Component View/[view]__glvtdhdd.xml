@@ -4,7 +4,7 @@
   <display>[view]: void</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>0</order>
+  <order>6</order>
   <genericTypes />
   <typeReference id="254a0305-c51e-41bd-88e9-32d07ca3b7c9">
     <isNavigable>true</isNavigable>
@@ -21,7 +21,7 @@
   <stereotypes />
   <metadata />
   <childElements>
-    <childElement id="de901ade-e17a-46ce-9c4e-2705c55cff54" type="Dialog" typeId="1260ae89-b0cc-4ae0-b21c-7e26d45f16a5">
+    <childElement id="de901ade-e17a-46ce-9c4e-2705c55cff54" type="Dialog Container" typeId="1260ae89-b0cc-4ae0-b21c-7e26d45f16a5">
       <name>Dialog</name>
       <display>Dialog</display>
       <isAbstract>false</isAbstract>

@@ -21,7 +21,7 @@
   <targetEnd id="b7afed6c-3ddf-4645-b50d-cb44799b00a0" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
     <name>UpdateInvoiceCommand</name>
     <display>[call] InvoiceService.UpdateInvoiceCommand(id: guid, command: UpdateInvoiceCommand): void</display>
-    <order>0</order>
+    <order>1</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

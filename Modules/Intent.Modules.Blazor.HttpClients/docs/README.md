@@ -28,6 +28,22 @@ This Intent Architect module generates HttpClients for Blazor applications.
 
 When you run the Software Factory, it will now generate the service proxies as well as supporting contracts and related types.
 
+## Modelers.UI 2.0 Proxies
+
+A **Proxy** modelled in the User Interface designer generates an interface (`I{Proxy}`) and a client (`{Proxy}HttpClient`), registered in `AddHttpClients`, with one method per Proxy Operation, named after it. A Proxy's operations are all one of two kinds; a Proxy that mixes them is an error, because its client has one base address.
+
+**Calling an Intent backend.** A Proxy Operation with a Call Service Operation to a backend operation that has HTTP Settings uses that operation's endpoint: its verb, route, parameters and return type. The base address comes from the backend application, as for any other proxy. A Proxy Operation that calls nothing with HTTP Settings is left out.
+
+**Calling an API that isn't modelled in Intent.** A Proxy Operation with **HTTP Request** sends that Verb to that Route, relative to the Proxy's **Base URL**, which becomes the default for the `Urls:{ProxyName}` setting. Its parameters are sent as follows:
+
+- a parameter named in the Route (`{id}`) goes in the route;
+- any other scalar goes in the query string;
+- a Contract or DTO is the request body. Only POST, PUT and PATCH have one, and only one such parameter is allowed.
+
+Contracts used by an external API's Proxy Operations come from Intent.Blazor, which generates them, so it must be installed, and the Contract must not be declared inside a Page, Dialog or Component.
+
+A backend operation called from a Proxy Operation doesn't also get an implicit, backend-named client for that call. A Component Operation that calls a Proxy Operation doesn't generate the call: its body is left for you or your AI agent to write against the Proxy's client.
+
 ## Registering the HttpClients with the Blazor app's dependency injection
 
 In the Blazor project's `Client/Program.cs` file, add the following line just before the `await builder.Build().RunAsync()` line:

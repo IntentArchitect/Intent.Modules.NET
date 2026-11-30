@@ -32,6 +32,8 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.ServiceContract
                 enumContractTemplateId: EnumContractTemplate.TemplateId,
                 pagedResultTemplateId: PagedResultTemplate.TemplateId)
         {
+            // A Modelers.UI 2.0 Proxy over an external API uses Contracts, which Intent.Blazor generates.
+            AddTypeSource(ModelersUiProxyHelpers.BlazorContractRole);
         }
     }
 }

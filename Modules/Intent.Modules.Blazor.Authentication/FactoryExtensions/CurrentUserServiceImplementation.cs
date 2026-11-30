@@ -35,7 +35,12 @@ namespace Intent.Modules.Blazor.Authentication.FactoryExtensions
 
         private void AdjustCurrentUserService(IApplication application)
         {
-            if (application.GetSettings().GetBlazor().RenderMode().IsInteractiveWebAssembly())
+            // Only Interactive Server dispatches commands and queries in-process from a circuit (ScopedExecutor), where
+            // there is no HttpContext and the user must come from the AuthenticationStateProvider. With WebAssembly
+            // and Auto the components call the API over HTTP, so the default HttpContext-based CurrentUserService is
+            // right. This must match SetUserContextInterfaceTemplate.CanRunTemplate: under Auto the class used to
+            // implement ISetUserContext while the interface wasn't generated, and the app didn't compile.
+            if (!application.GetSettings().GetBlazor().RenderMode().IsInteractiveServer())
             {
                 return;
             }

@@ -31,7 +31,9 @@ namespace Intent.Modules.Blazor.Authentication.Templates.Templates.Server.Server
                 .AddUsing("System.Linq")
                 .AddClass($"ServerAuthorizationMessageHandler", @class =>
                 {
-                    AddNugetDependency(NugetPackages.MicrosoftAspNetCoreHttpAbstractions(outputTarget));
+                    // No NuGet reference for IHttpContextAccessor/HttpContext: this template is roled into the ASP.NET
+                    // Core host (Startup), whose Web SDK framework reference already provides them. Adding
+                    // Microsoft.AspNetCore.Http.Abstractions 2.3.x there made NuGet warn NU1510 (redundant reference).
                     @class.WithBaseType("DelegatingHandler");
 
                     @class.AddConstructor(ctor =>

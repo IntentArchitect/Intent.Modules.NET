@@ -38,6 +38,44 @@ if (onDisk is null || Normalize(onDisk) == Normalize(templateOutput))
 
 The hook is not modelled on the `HomePageDefaultHtmlExtension` Factory Extension element (it carries no stereotypes and no child elements), so deleting the method was sufficient — the Software Factory does not regenerate an empty override.
 
+## Decision: no view-tree renderers; the layout shell comes from `MudBlazorInstaller` (2026-11-26)
+
+3.0.0 deleted `ComponentRenderer/` — all 21 `IRazorComponentBuilder` implementations that turned a Component View tree into Mud markup. Modelers.UI 2.0 moved the view tree into Intent.Modelers.UI.Core, which is legacy and which neither `Intent.Blazor` nor this module references, so nothing walks a view tree any more: a screen's markup is authored by the developer or AI from the intention context and preserved on regeneration. The builders were dead code, and the only build errors left in this module were inside them. The rejected alternative was porting them to Modelers.UI 2.0 just to restore the build.
+
+**What deleting the Layout builder lost, and where it went.** That builder did two unrelated jobs:
+
+- **Code-behind** — ThemeService/IJSRuntime injection, the cascading HttpContext, `IsDarkMode`, `OnAfterRenderAsync`, `Dispose`. Nothing about it is MudBlazor's: `ThemeServiceTemplate` and the `EnableThemeToggle` setting both belong to `Intent.Blazor`. It moved there (`RazorLayoutTemplate.AddThemeToggleMembers`). The `Microsoft.AspNetCore.Http.Abstractions` 2.3.x package the builder added was redundant on a Web SDK project and was not carried over.
+- **Markup** — the four providers (`MudThemeProvider`, `MudPopoverProvider`, `MudDialogProvider`, `MudSnackbarProvider`) and the `MudLayout`/`MudMainContent` wrapper. Without them a new app's MainLayout fails at runtime: no popover host for MudSelect, MudMenu, MudAutocomplete or MudDatePicker, and nowhere for dialogs or snackbars to render. `MudBlazorInstaller.UpdateLayoutRazorFiles` now writes this in an `OnBuild` on each Layout's razor file — the same hook it already used for `App.razor` and `Routes.razor`. Rejected: restoring just the Layout builder (keeps the builder pipeline alive for one element), seeding MainLayout as a fixed string (cannot reflect which regions the model has), and putting the providers in `App.razor` (statically rendered, so not an interactive context).
+
+**How the shell and Blazor's own fallback avoid fighting.** `RazorLayoutTemplate` writes a plain `ux-app-shell` div only in an `AfterBuild`, and only when no HTML element exists by then. A Razor file runs `Configure`, then every `OnBuild`, then every `AfterBuild`, so this module's `OnBuild` always gets there first. The gate is deliberately the output, not `TemplateHelper.ComponentLibraryInstalled`: keying it on "a library is installed" would leave an app whose library writes no shell with a MainLayout that has no `@Body`, so no page would render.
+
+**MainLayout is `OverwriteDisabled`.** All of the above only shapes a newly created layout; an existing `MainLayout.razor` is never rewritten. To see what a new app gets, set an existing app's `MainLayout.razor` aside, run the Software Factory without applying, read the staged file, and put the original back.
+
+## Decision: no dependency on Intent.Modelers.UI.Core (2026-11-26)
+
+UI.Core is legacy: it holds only the view-tree concepts (Component Views, their controls, and the mappings that bind them) that nothing generates from since the renderers above were deleted. This module therefore no longer depends on it, so a new MudBlazor application does not get it. What tied it to UI.Core was all view-tree machinery, and all of it was removed:
+
+- the "MudBlazor Core Components" and "MudBlazor Data Grid Component" designer extensions — the Spacer, UserMenu, Data Grid, Data Grid Toolbar and Data Grid Column control types, the Data Grid's mappables, and the Button, Date Picker and On Click extensions of the bindable controls;
+- the Appearance, Behaviours, Icon and Interaction stereotypes, which targeted UI.Core's controls (and the Data Grid), with their generated accessors;
+- `Interceptors/MudBlazorLayoutInterceptor.cs` and `Interceptors/AuthorizedInterceptor.cs`, which nothing registered;
+- the 1.0.0-beta.22 version migration, which only added the Appearance stereotype to Data Grids.
+
+The dependency is only gone once UI.Core is also **uninstalled from this module's own Module Builder application**: the Software Factory derives `.imodspec` dependencies from what that application has installed, so deleting the `<dependency>` by hand is put back on the next run.
+
+`Intent.Blazor` used "UI.Core is installed" to recognise a component library; it now lists module ids instead (see its CONTEXT.md). Existing applications keep UI.Core and any of the removed stereotypes or controls in their models, as data with no definition.
+
+## Known limitation: upgrading an existing application drops generated code-behind members (2026-11-26)
+
+In 2.x the view-tree builders wrote both halves of a control: the markup, and the code-behind members it used — `MudForm _form` (Form), the `_form.Validate()` guard and an `async Task` signature on the submit handler plus a `_…Processing` busy flag (Button), `LoadDataGridData` (server-paged Table), `SearchText = value` (search box), `[CascadingParameter] IMudDialogInstance Dialog` (Dialog), the two-argument `SearchFunc` method (Autocomplete). In 3.0 the markup is preserved but the code-behind is still generated, under `Mode.Merge`, which **removes members and statements the Software Factory previously generated** and no longer produces. So the first 3.0 run deletes them and the application stops compiling.
+
+It cannot be fixed by a migration: what was generated is recorded only in the application's `.intent/previous_output`, which is not source-controlled and is never touched by modules, and nothing in the model marks which members came from a builder. (The same files upgrade cleanly on a fresh clone, where that record is missing.) The supported path is manual and is in the README's "Upgrading to 3.0": apply, restore the affected code-behinds from source control, and run again — restored code is then treated as hand-written. Handlers whose restored signature differs from the generated one need `Signature = Mode.Ignore` added to their `[IntentManaged]` attribute. Keep `Body = Mode.Ignore` when it is there (a hand-written body, usually because the 1.x generated one didn't compile): replacing the attribute with `[IntentManaged(Mode.Merge, Signature = Mode.Ignore)]` re-merges the body, and the next run adds the generated body to the user's (upgrade-path finding F35, seen on an autocomplete's `SearchFunc` method).
+
+Verified on `Tests/MudBlazor.ExampleApp` (2.1.1 → 3.0.0-pre.0): 12 code-behinds affected, every change one of the members above.
+
+Going forward this is not a problem: the dialog and page skills tell AI to write the form reference, the saving flag and the dialog instance itself, and code Intent never generated is kept by `Mode.Merge`.
+
+**`Snackbar` is the exception that is handled (2026-11-28, upgrade-path finding F29, developer decision).** `ISnackbar` is template-owned only where generated code uses it: the try/catch `SnackbarInstaller` wraps around a void operation. A body Intent doesn't write (handed over, value-returning or protected) gets it only if whoever writes it adds the injection, which Merge then keeps. For legacy code, unlike the members above, an injection can be kept without knowing its history, because whether it *is used* can be read from the file on disk: `SnackbarInstaller` keeps `ISnackbar` (and with it `using MudBlazor`) while Intent.Blazor's `ProtectedBodiesReference` finds `Snackbar` in a `Body = Mode.Ignore` / `[IntentIgnoreBody]` method of the existing code-behind. Without it, 3.0's unwrapped value-returning operations removed it from a 1.x screen whose hand-written bodies still report through it (13 build errors on every upgraded MudBlazor app). Rejected: injecting `ISnackbar` into every code-behind with an awaited operation as 1.x did (Intent's error-handling opinion on code it doesn't write), a migration-set setting doing so on upgraded apps only (unused injections), and a manual restore only. The view-tree members above stay a manual step: the bodies that use them are in markup, which the code-behind template can't see.
+
 ## Invariant: a change to any skill's text must be re-benchmarked before it ships (2026-11-24)
 
 The agent skills this module emits are benchmarked by the eval suite in `evals/`, which runs each case twice — once against the frozen baseline (`old_skill`, materialised from the git ref pinned in `evals/baseline/manifest.json`) and once against the working tree (`new_skill`) — then compares the two. `evals/README.md` holds the procedure; `evals/results/` holds the committed reports.

@@ -17,7 +17,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.DialogCodeBehind
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class DialogCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<ComponentModel>
+    public class DialogCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<DialogModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -29,21 +29,21 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.DialogCodeBehind
         public override string TemplateId => DialogCodeBehindTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ComponentModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, DialogModel model)
         {
             return new DialogCodeBehindTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ComponentModel> GetModels(IApplication application)
+        public override IEnumerable<DialogModel> GetModels(IApplication application)
         {
             if (!application.Settings.GetBlazor().UseCodeBehindFilesForComponents())
             {
                 return [];
             }
 
-            return _metadataManager.UserInterface(application).GetComponentModels()
-                .Where(model => !model.HasRenderOnServer() && model.HasDialog());
+            return _metadataManager.UserInterface(application).GetDialogModels()
+                .Where(model => !model.HasRenderOnServer());
         }
     }
 }

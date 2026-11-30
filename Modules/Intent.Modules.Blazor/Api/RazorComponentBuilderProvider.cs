@@ -31,8 +31,10 @@ public class RazorComponentBuilderProvider : IRazorComponentBuilderProvider
 
     public RazorComponentBuilderProvider(IRazorComponentTemplate template)
     {
+        // No builder is registered by default. Display Component, whose builder used to be registered here,
+        // lives in Intent.Modelers.UI.Core, which this module may not reference (D6). Component libraries
+        // register their own builders via Register(); nothing walks a view tree to invoke them any more.
         ComponentTemplate = template;
-        _componentRenderers.Add(DisplayComponentModel.SpecializationTypeId, new DisplayCommonComponentBuilder(this, template));
     }
 
     public void Register(string elementSpecializationId, IRazorComponentBuilder componentBuilder)
@@ -74,75 +76,6 @@ public class RazorComponentBuilderProvider : IRazorComponentBuilderProvider
         }
 
         return builtComponent;
-    }
-}
-
-public class DisplayCommonComponentBuilder : IRazorComponentBuilder
-{
-    private readonly IRazorComponentBuilderProvider _componentResolver;
-    private readonly IRazorComponentTemplate _componentTemplate;
-    private readonly BindingManager _bindingManager;
-
-    public DisplayCommonComponentBuilder(IRazorComponentBuilderProvider componentResolver, IRazorComponentTemplate template)
-    {
-        _componentResolver = componentResolver;
-        _componentTemplate = template;
-        _bindingManager = template.BindingManager;
-    }
-
-    public IEnumerable<IRazorFileNode> BuildComponent(IElement component, IRazorFileNode parentNode)
-    {
-        var model = new DisplayComponentModel(component).TypeReference.Element.AsComponentModel();
-
-        var htmlElement = new HtmlElement(_componentTemplate.GetTypeName((IElement)component.TypeReference.Element), _componentTemplate.RazorFile);
-        foreach (var property in model.Properties.Where(x => x.HasBindable()))
-        {
-            var bindingProperty = _bindingManager.GetElementBindingWithParent(property, component.ParentId, parentNode);
-            var prefix = ShouldIncludeAtSign(property, component.ParentId) ? "@" : string.Empty;
-            var propertyBindingExpression = prefix + bindingProperty;
-            htmlElement.AddAttributeIfNotEmpty(property.Name, propertyBindingExpression);
-        }
-        foreach (var property in model.EventEmitters.Where(x => x.HasBindable()))
-        {
-            var binding = _bindingManager.GetElementBinding(property, parentNode);
-            if (binding is CSharpInvocationStatement invocation && invocation.Statements.Any(x => x.Text == "value"))
-            {
-                htmlElement.AddAttributeIfNotEmpty(property.Name, binding?.ToLambda("value"));
-            }
-            else
-            {
-                htmlElement.AddAttributeIfNotEmpty(property.Name, binding?.ToLambda());
-            }
-        }
-        parentNode.AddChildNode(htmlElement);
-        return [htmlElement];
-    }
-
-    private bool ShouldIncludeAtSign(PropertyModel property, string? parentId = null )
-    {
-        if (!IsBindingExpression(property, parentId))
-        {
-            return false;
-        }
-        
-        // Rules: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/?view=aspnetcore-9.0#component-parameters
-        // If the component parameter is of type string, then the attribute value is instead treated as a C# string literal.
-        // If you want to specify a C# expression instead, then use the @ prefix.
-        if (property.TypeReference.HasStringType() && !property.TypeReference.IsCollection)
-        {
-            return true;
-        }
-
-        return false;
-    }
-
-    private bool IsBindingExpression(PropertyModel property, string? parentId = null)
-    {
-        // I'm wondering if we can have some metadata returned through the GetElementBinding call
-        // so that we don't need to make a separate call like this.
-        var mappedEnd = _bindingManager.GetMappedEndForWithParent(property, parentId);
-        var expression = mappedEnd?.MappingExpression?.Trim();
-        return expression is not null && expression.StartsWith('{') && expression.EndsWith('}');
     }
 }
 

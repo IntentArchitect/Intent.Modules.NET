@@ -50,7 +50,7 @@ public static class SecurityHelperExtensions
         return package.GetSecurity().Authentication();
     }
 
-    public static AuthenticationOptions GetAuthenticationType(this RazorComponentTemplateBase<ComponentModel> template)
+    public static AuthenticationOptions GetAuthenticationType(this RazorComponentTemplateBase<IUIElementModel> template)
     {
         var model = template.Model;
 
@@ -97,18 +97,15 @@ public static class SecurityHelperExtensions
     /// <inheritdoc cref="GetLoginRoute(IIntentTemplate)"/>
     public static string GetLoginRoute(this IMetadataManager metadataManager, string applicationId)
     {
+        // Modelers.UI 2.0: the seeded login page is a Page element (1.x made it a Component carrying the
+        // Page stereotype). GetPage() is still null-checked, as the stereotype is applied on creation.
         var loginPage = metadataManager.UserInterface(applicationId)
-            .GetComponentModels()
-            .FirstOrDefault(component =>
-                component.InternalElement.Metadata.TryGetValue(AuthPageIdMetadataKey, out var pageId) &&
+            .GetPageModels()
+            .FirstOrDefault(page =>
+                page.InternalElement.Metadata.TryGetValue(AuthPageIdMetadataKey, out var pageId) &&
                 LoginPageIds.Contains(pageId));
 
-        if (loginPage is null || !loginPage.HasPage())
-        {
-            return DefaultLoginRoute;
-        }
-
-        var route = loginPage.GetPage().Route();
+        var route = loginPage?.GetPage()?.Route();
 
         if (string.IsNullOrWhiteSpace(route))
         {

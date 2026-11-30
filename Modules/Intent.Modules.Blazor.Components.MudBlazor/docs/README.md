@@ -18,6 +18,31 @@ In this [webinar](https://intentarchitect.com/#/redirect/?category=resources&sub
 
 We also have a technology sample available, which you can download and try out from our GitHub repository [here](https://github.com/IntentArchitect/Intent.Samples.MudBlazor.git).
 
+## Upgrading to 3.0
+
+Version 3.0 no longer builds screens from a Component View tree. Each screen's `.razor` markup is created once and then belongs to you (or your AI agent, guided by this module's skills), and is preserved on every later run. The code-behind (`.razor.cs`) is still generated from the model.
+
+In 2.x, the view-tree builders also wrote code-behind members the markup relies on, such as:
+
+- `private MudForm _form;`, and the `_form.Validate()` check at the start of a form's submit handler
+- busy flags such as `_onSaveClickedProcessing`, set and cleared around a button's handler
+- `LoadDataGridData`, for a server-paged grid's `ServerData`
+- `SearchText = value;` in a search box's handler
+- `[CascadingParameter] public IMudDialogInstance Dialog { get; set; }` on a dialog
+- `async Task` signatures on submit handlers, and the two-argument method behind an autocomplete's `SearchFunc`
+
+3.0 no longer generates these, so **the first Software Factory run after upgrading removes them** while the markup that uses them stays, and the application stops compiling. (Injected services are not affected: `NavigationManager` is injected wherever an operation models a navigation, and `Snackbar` is kept while a method body you own, marked `Body = Mode.Ignore`, still uses it.) To keep them:
+
+1. Commit your application, then update the modules.
+2. Run the Software Factory and apply its changes.
+3. Restore the affected `.razor.cs` files from source control (for example, `git restore <files>`). Restore only files whose changes are removals like those above; keep any other changes.
+4. Run the Software Factory again. Code you restored after a run is treated as yours and is kept from now on.
+5. If that run changes a method's signature back (for example a submit handler from `async Task` to `void`, or an autocomplete's `SearchFunc` method back to one argument), add `Signature = Mode.Ignore` to the method's `[IntentManaged]` attribute and run again. Keep `Body = Mode.Ignore` if the attribute has it, for example `[IntentManaged(Mode.Fully, Body = Mode.Ignore, Signature = Mode.Ignore)]`: without it the body is merged again, and the next run adds the generated body to yours. If the method has no attribute, add `[IntentManaged(Mode.Merge, Signature = Mode.Ignore)]`. The run should then report no changes.
+
+Whether step 2 removes this code depends on the machine: the Software Factory knows what it generated from the application's local `.intent` folder, which is not source-controlled. On a fresh clone the members are kept, but the signature changes still happen.
+
+The Appearance, Behaviours, Icon and Interaction stereotypes and the Data Grid, Spacer and UserMenu components have been removed with the view tree, and this module no longer installs Intent.Modelers.UI.Core. Applications that already have it keep it.
+
 ## The Home Page
 
 This module seeds the modelled `Home` page with a MudBlazor-styled landing page — a hero section and a three-tile bento grid — together with its scoped `Home.razor.css`.
@@ -25,7 +50,6 @@ This module seeds the modelled `Home` page with a MudBlazor-styled landing page 
 This is a **once-off seed, not managed output**. Both files are written only when they do not already exist, so from the first generation onwards the Home page is yours:
 
 - Your edits to `Home.razor` are preserved on every later run. Only the `@page` route and `<PageTitle>` refresh from the page's `Page` stereotype in the User Interface designer.
-- Markup you design for the Home page in the User Interface designer generates normally.
 - To get the default back, delete `Home.razor` (or `Home.razor.css`) and re-run the Software Factory.
 
 Applications with no component library installed get the plain-HTML equivalent from `Intent.Blazor` instead; this module's version takes over whenever it is installed.

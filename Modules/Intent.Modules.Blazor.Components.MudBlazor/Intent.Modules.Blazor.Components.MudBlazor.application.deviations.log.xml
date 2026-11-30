@@ -14,19 +14,19 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#ea521efb-a5fa-4076-adac-154b24c0c10a</correlationId>
       <path>FactoryExtensions/MudBlazorComponentInstaller.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-14T05:28:00.286212Z</updatedAt>
-      <deviationsHash>9389FFBAFB68A0ACB45BFF30A34484118FE5A9A581C886107186B77F0B9A9CA5</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-26T13:59:40.5098739Z</updatedAt>
+      <deviationsHash>CEF830F08DAF6D68BC0B6417A21A322BB794570F297CBC50FD5A44CA8273D9BC</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#dd277b16-0158-4a95-ac69-c6ffaa4c9612</correlationId>
       <path>FactoryExtensions/MudBlazorInstaller.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-14T05:28:00.2862384Z</updatedAt>
-      <deviationsHash>3B1BADF1FD3CDEB854409F21F99150E54E1769AE02FFECC2FC6E83B04563CB2F</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-26T13:57:26.59733Z</updatedAt>
+      <deviationsHash>13E67CDB794B463C6595332B1C56080E9994818E93BD287BA212BD50EC7E21F7</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#b2ba5f61-72f5-4ef2-972e-cfb5566b8054</correlationId>
@@ -46,15 +46,6 @@
       <updatedAt>2026-09-14T05:28:00.2863827Z</updatedAt>
       <deviationsHash>B21B2E0E32FC3CB17F85345EEDA16F9D86B70AE24B2C7069D16BDD1D9DA5892A</deviationsHash>
       <fileHash>F7052CAA8FD0E35223D1A8B7C5BA4D46E3D9B067C5BD1A7631E23FFBE4FCCB2A</fileHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#4a4193aa-4d38-4aaa-86e9-fe2a9a5cec7e</correlationId>
-      <path>Migrations/Migration_01_00_00_Beta_22.cs</path>
-      <count>3</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-14T05:28:00.2864025Z</updatedAt>
-      <deviationsHash>5B37448FBEE0A974EE016ECE49DCF2C33022C3631F7626DFACC8B63D184C0FAC</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#d8454619-677f-4e14-bcce-b02d8c14397e</correlationId>

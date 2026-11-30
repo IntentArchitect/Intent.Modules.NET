@@ -15,7 +15,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutFooterCodeBehind
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class RazorLayoutFooterCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<LayoutFooterModel>
+    public class RazorLayoutFooterCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<RegionModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -27,17 +27,15 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutFooterCode
         public override string TemplateId => RazorLayoutFooterCodeBehindTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, LayoutFooterModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, RegionModel model)
         {
             return new RazorLayoutFooterCodeBehindTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<LayoutFooterModel> GetModels(IApplication application)
+        public override IEnumerable<RegionModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application)
-                .GetElementsOfType(LayoutFooterModel.SpecializationTypeId)
-                .Select(e => e.AsLayoutFooterModel());
+            return Api.LayoutRegions.Named(_metadataManager.UserInterface(application), Api.LayoutRegions.Footer);
         }
     }
 }

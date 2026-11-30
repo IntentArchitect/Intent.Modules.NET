@@ -56,35 +56,47 @@ public static class ComponentTemplateIds
     /// The id of the Razor template that generates <paramref name="model"/>'s <c>.razor</c> file,
     /// honoring its Render-On-Server/Page/Dialog stereotypes.
     /// </summary>
-    public static string GetRazorTemplateId(this ComponentModel model)
+    public static string GetRazorTemplateId(this IUIElementModel model)
     {
-        if (model.HasRenderOnServer())
+        if (UIElementStereotypes.HasRenderOnServer(model))
         {
-            if (model.HasPage()) return RazorServerPageTemplate.TemplateId;
-            if (model.HasDialog()) return RazorServerDialogTemplate.TemplateId;
-            return RazorServerComponentTemplate.TemplateId;
+            return model switch
+            {
+                PageModel => RazorServerPageTemplate.TemplateId,
+                DialogModel => RazorServerDialogTemplate.TemplateId,
+                _ => RazorServerComponentTemplate.TemplateId
+            };
         }
 
-        if (model.HasPage()) return PageTemplate.TemplateId;
-        if (model.HasDialog()) return DialogTemplate.TemplateId;
-        return RazorComponentTemplate.TemplateId;
+        return model switch
+        {
+            PageModel => PageTemplate.TemplateId,
+            DialogModel => DialogTemplate.TemplateId,
+            _ => RazorComponentTemplate.TemplateId
+        };
     }
 
     /// <summary>
     /// The id of the C# template that generates <paramref name="model"/>'s <c>.razor.cs</c> code-behind
     /// file, honoring its Render-On-Server/Page/Dialog stereotypes.
     /// </summary>
-    public static string GetCodeBehindTemplateId(this ComponentModel model)
+    public static string GetCodeBehindTemplateId(this IUIElementModel model)
     {
-        if (model.HasRenderOnServer())
+        if (UIElementStereotypes.HasRenderOnServer(model))
         {
-            if (model.HasPage()) return RazorServerPageCodeBehindTemplate.TemplateId;
-            if (model.HasDialog()) return RazorServerDialogCodeBehindTemplate.TemplateId;
-            return RazorServerComponentCodeBehindTemplate.TemplateId;
+            return model switch
+            {
+                PageModel => RazorServerPageCodeBehindTemplate.TemplateId,
+                DialogModel => RazorServerDialogCodeBehindTemplate.TemplateId,
+                _ => RazorServerComponentCodeBehindTemplate.TemplateId
+            };
         }
 
-        if (model.HasPage()) return PageCodeBehindTemplate.TemplateId;
-        if (model.HasDialog()) return DialogCodeBehindTemplate.TemplateId;
-        return RazorComponentCodeBehindTemplate.TemplateId;
+        return model switch
+        {
+            PageModel => PageCodeBehindTemplate.TemplateId,
+            DialogModel => DialogCodeBehindTemplate.TemplateId,
+            _ => RazorComponentCodeBehindTemplate.TemplateId
+        };
     }
 }

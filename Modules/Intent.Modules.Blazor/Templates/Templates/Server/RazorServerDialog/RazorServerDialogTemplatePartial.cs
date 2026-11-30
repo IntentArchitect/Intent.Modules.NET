@@ -32,7 +32,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerDialog
         /// Creates a new instance of <see cref="RazorServerDialogTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorServerDialogTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public RazorServerDialogTemplate(IOutputTarget outputTarget, DialogModel model) : base(TemplateId, outputTarget, model)
         {
         }
 

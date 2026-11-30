@@ -17,12 +17,12 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.ModelDefinition
 {
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public partial class ModelDefinitionTemplate : CSharpTemplateBase<ModelDefinitionModel>, ICSharpFileBuilderTemplate
+    public partial class ModelDefinitionTemplate : CSharpTemplateBase<ContractModel>, ICSharpFileBuilderTemplate
     {
         public const string TemplateId = "Intent.Blazor.Templates.Client.ModelDefinitionTemplate";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public ModelDefinitionTemplate(IOutputTarget outputTarget, ModelDefinitionModel model) : base(TemplateId, outputTarget, model)
+        public ModelDefinitionTemplate(IOutputTarget outputTarget, ContractModel model) : base(TemplateId, outputTarget, model)
         {
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
             AddTypeSource(TemplateId);
@@ -36,14 +36,9 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.ModelDefinition
                         @class.AddGenericParameter(genericType);
                     }
 
-                    foreach (var constructorModel in Model.Constructors)
-                    {
-                        @class.AddConstructor(ctor =>
-                        {
-                            ctor.AddParameters(constructorModel.Parameters);
-                        });
-                    }
-
+                    // Modelers.UI 2.0's Contract holds properties only — the Model Definition's constructors and
+                    // operations are no longer modellable, so the loops that emitted them are gone. A 1.x model that
+                    // still carries them generates neither; the designer's upgrade notes say to delete them.
                     foreach (var propertyModel in Model.Properties)
                     {
                         @class.AddProperty(propertyModel, prop =>
@@ -59,14 +54,6 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.ModelDefinition
                                     prop.WithInitialValue("new()");
                                 }
                             }
-                        });
-                    }
-
-                    foreach (var operationModel in Model.Operations)
-                    {
-                        @class.AddMethod(operationModel, method =>
-                        {
-                            method.AddParameters(operationModel.Parameters);
                         });
                     }
                 });

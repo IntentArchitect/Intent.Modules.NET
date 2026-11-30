@@ -52,7 +52,11 @@ namespace Intent.Modules.Blazor.Components.MudBlazor.FactoryExtensions
                 {
                     var block = component.GetCodeBehind();
 
-                    var methods = block.Declarations.OfType<CSharpClassMethod>().Where(m => m.HasMetadata("model") && m.GetMetadata<ComponentOperationModel>("model") is not null);
+                    // An operation that returns a value is left unwrapped: swallowing the exception would leave it
+                    // nothing to return (CS0161), and the caller using the value is the one that can handle failure.
+                    var methods = block.Declarations.OfType<CSharpClassMethod>().Where(m => m.HasMetadata("model") &&
+                        m.GetMetadata<ComponentOperationModel>("model") is { } operation &&
+                        operation.TypeReference?.Element == null);
                     foreach (var method in methods)
                     {
                         if (method.Statements.Any(x => x.ToString().Contains("await ")))
@@ -74,6 +78,14 @@ namespace Intent.Modules.Blazor.Components.MudBlazor.FactoryExtensions
                                 catchBlock.AddStatement($"Snackbar.Add(e.Message, {block.Template.UseType("MudBlazor.Severity")}.Error);");
                             });
                         }
+                    }
+
+                    // A hand-written body may still report errors through the Snackbar an earlier run injected for a
+                    // generated try/catch that no longer exists (value-returning operations aren't wrapped since 3.0):
+                    // keep it, with its using, or that body stops compiling (upgrade-path finding F29).
+                    if (block.ProtectedBodiesReference("Snackbar"))
+                    {
+                        InjectServiceProperty(block, "MudBlazor.ISnackbar", "Snackbar");
                     }
 
                 }, 10);

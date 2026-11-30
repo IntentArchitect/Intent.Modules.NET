@@ -32,15 +32,11 @@
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8a34e1a2-e62f-422a-b393-6cfcfe186871</correlationId>
       <path>Templates/ModelDefinitionValidator/ModelDefinitionValidatorTemplatePartial.cs</path>
-      <count>1</count>
-      <updatedByAccountName>gareth.baars@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Gareth Baars</updatedByDisplayName>
-      <updatedAt>2024-09-11T16:37:03.6801429Z</updatedAt>
-      <approvedByAccountName>joel.turner@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>Joel Turner</approvedByDisplayName>
-      <approvedAt>2024-11-14T16:11:20.7832029Z</approvedAt>
-      <deviationsHash>5D127A3C090EF415730EAD5C365197860B2B6017DF2E8E5EF3C3C62C3B5D6746</deviationsHash>
-      <fileHash>FCBA61AA936B021209CC681A3C0E34D9A9BD50BBC149E827D83E3837D70E6AC6</fileHash>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-26T11:29:17.703617Z</updatedAt>
+      <deviationsHash>0C75FF50E392ADB2350BA4106177B4E75DCE675A83F70235873B8AF986468CEA</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#7d2c16b2-e20a-4fe0-9279-dfcd522d7ed5</correlationId>
