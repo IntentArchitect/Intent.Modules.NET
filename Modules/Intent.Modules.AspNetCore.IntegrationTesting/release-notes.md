@@ -1,3 +1,8 @@
+### Version 2.1.2
+
+- Fixed: The generated `CosmosContainerFixture` could not reach the Cosmos DB emulator, and every Cosmos integration test failed with "The SSL connection could not be established". `Testcontainers.CosmosDb` 4.16.0 starts the `vnext-preview` emulator by default, which serves plain HTTP and does not support every query the generated repositories issue. The fixture now names the full emulator image (`mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest`) explicitly, keeps the client on the emulator's endpoint, and disposes the container after the tests.
+- Fixed: The module now declares its dependency on `Intent.Metadata.RDBMS`, which it reads to choose the database fixture. Installing it into an application without that module failed when the Software Factory ran.
+
 ### Version 2.1.1
 
 - Improvement: Removed the unused registration for the deprecated `IdentityModel.AspNetCore` NuGet package. No generated project referenced it.
