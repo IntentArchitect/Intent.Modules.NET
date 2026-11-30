@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="938df5ae-5976-4e87-bc7f-6b94e268b08a" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>ValidationComponent</name>
+  <display>ValidationComponent</display>
+  <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-manually</sort-children>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>80a5a1ab-ebd2-4623-b888-5859be25dd78</parentFolderId>
+  <packageId>50b0a76b-e381-4607-b612-0f38dd4ba6b3</packageId>
+  <packageName>FluentValidationTest.Blazor.UI</packageName>
+  <traits>
+    <trait id="b407aace-ad14-484e-ac93-4762a3d182d8" name="[Component]" />
+    <trait id="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/validation-component" isActive="true" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" isActive="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <mappings>
+    <mapping type="View Binding" typeId="c33f86ad-423a-4a6f-a80c-a3206eafe5cd">
+      <source applicationId="808c2adc-22e6-445e-82d2-5394f2bb3067" designerId="f492faed-0665-4513-9853-5a230721786f" elementId="938df5ae-5976-4e87-bc7f-6b94e268b08a" location="[FluentValidationTest.Blazor].[User Interface].[ValidationComponent]" />
+      <target applicationId="808c2adc-22e6-445e-82d2-5394f2bb3067" designerId="f492faed-0665-4513-9853-5a230721786f" elementId="0282ecb0-0c75-4ee1-b661-012ae70075c5" location="[FluentValidationTest.Blazor].[User Interface].[[view]]" />
+      <mappedEnds />
+    </mapping>
+  </mappings>
+  <metadata />
+  <childElements>
+    <childElement id="f895b621-73fe-4b70-a8a4-4235f1758336" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Model</name>
+      <display>Model: RecursiveNodeDto</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <typeReference id="87a2cf6b-f3f7-48b8-8c13-8b75c1900c74">
+        <typeId>f1cc6114-7ac4-4a80-9689-fd83953863ec</typeId>
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <typePackageName>FluentValidationTest.Services</typePackageName>
+        <typePackageId>e1abeceb-9b9b-4095-85d4-f3eb571670f6</typePackageId>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>938df5ae-5976-4e87-bc7f-6b94e268b08a</parentFolderId>
+      <packageId>50b0a76b-e381-4607-b612-0f38dd4ba6b3</packageId>
+      <packageName>FluentValidationTest.Blazor.UI</packageName>
+      <stereotypes />
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="8e61d53d-54a4-4d2a-885a-a96b6830dc59" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>OnInitializedAsync</name>
+      <display>OnInitializedAsync(): void</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <typeReference id="5ff82316-d3ae-4251-86e2-cd22fd18c788">
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>938df5ae-5976-4e87-bc7f-6b94e268b08a</parentFolderId>
+      <packageId>50b0a76b-e381-4607-b612-0f38dd4ba6b3</packageId>
+      <packageName>FluentValidationTest.Blazor.UI</packageName>
+      <stereotypes />
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="6c285159-8c85-4a29-a04a-69ec3adc79ee" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>Operation</name>
+      <display>Operation(): void</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <typeReference id="16749d4a-d562-4f50-9a08-b067ece5a902">
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>938df5ae-5976-4e87-bc7f-6b94e268b08a</parentFolderId>
+      <packageId>50b0a76b-e381-4607-b612-0f38dd4ba6b3</packageId>
+      <packageName>FluentValidationTest.Blazor.UI</packageName>
+      <stereotypes />
+      <metadata />
+      <childElements />
+    </childElement>
+  </childElements>
+</class>
