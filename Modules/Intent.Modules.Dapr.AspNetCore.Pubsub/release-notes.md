@@ -1,4 +1,8 @@
-﻿### Version 3.1.1
+﻿### Version 3.1.2
+
+- Fixed: Requires `Intent.Dapr.AspNetCore` 2.1.0 or later. The old minimum (2.0.2) let a fresh install pull in a version built for the retired Visual Studio designer, and the Software Factory then failed with "Cannot create RootFolderModel".
+
+### Version 3.1.1
 
 - Fixed: Minimum client version.
 
