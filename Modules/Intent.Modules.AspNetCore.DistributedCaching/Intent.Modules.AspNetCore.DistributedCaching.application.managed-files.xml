@@ -5,7 +5,7 @@
   <file path="Intent.Modules.AspNetCore.DistributedCaching.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplatePartial.cs" deviationsHash="757233FD7F1C60FF1A21A19B1116C3AE7C207E30217E2C1C4FF37D10CF39D8AC" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplatePartial.cs" deviationsHash="442573A7681081452B81ED55F655A95BC324931548D81777DDFBED4921655A73" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
