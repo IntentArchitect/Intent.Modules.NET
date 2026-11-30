@@ -30,7 +30,7 @@ interfaces describe. It also adds repository guidance to the AI handler skills t
   domain event handlers are told not to save either way: the DbContext dispatches domain events inside
   `SaveChangesAsync`, before it writes, so the save that raised the event writes the handler's changes. The `Update`
   rule is written either way, because tracked entities are saved without it.
-- **Wolverine domain event handlers are told to save unless a transaction wraps them (4.8.7-pre.1).** Recognised by a
+- **Wolverine domain event handlers are told to save unless a transaction wraps them (4.8.8).** Recognised by a
   template id starting `Intent.Application.Wolverine.`. `DomainEventService` calls `IMessageBus.PublishAsync`, which
   queues the event for a handler that runs later in its own scope, and Wolverine's `UnitOfWorkMiddleware` is bound to
   `ICommand` only (`ApplicationHandlerPolicy`), so the unit of work does not wrap the handler. Developer ruling: tell an

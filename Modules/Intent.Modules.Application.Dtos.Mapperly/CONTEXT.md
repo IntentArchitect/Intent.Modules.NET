@@ -16,7 +16,7 @@ mapping section to the AI handler skills that other modules generate.
   the way the existing mappers are. It also says to build a DTO by hand only when it is not entity-shaped, with a comment
   saying why. The long example and the "cite file path and excerpt" procedure were removed. The reasoning is recorded in
   `Intent.Application.MediatR`'s `CONTEXT.md`, "Handler skills: trimmed text, no pointer rule".
-- **Domain event handler skills are skipped (1.1.7-pre.1).** `AISkillsExtension` leaves out any skill whose template id
+- **Domain event handler skills are skipped (1.1.8).** `AISkillsExtension` leaves out any skill whose template id
   contains `DomainEventHandler`. A domain event handler returns no DTO, so "return entity-shaped `*Dto` types through a
   mapper" was guidance for something it never does, and an agent could add a mapper for no reason. Recognised by
   template id, like the other skill-kind checks (see `Intent.EntityFrameworkCore.Repositories`). Rejected: skipping by

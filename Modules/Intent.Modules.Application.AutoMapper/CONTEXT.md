@@ -11,7 +11,7 @@ adds a mapping section to the AI handler skills that other modules generate.
   `AI.Context.Skills.Handler` skill with `WithSection`. Order 2 puts it after the "Persistence (EF Core)" section that
   `Intent.EntityFrameworkCore` (Order 0) and `Intent.EntityFrameworkCore.Repositories` (Order 1) write, which reads
   as load, change, then map. `Intent.Application.Dtos.Mapperly` uses the same order and the same section shape.
-- **Domain event handler skills are skipped (5.4.1-pre.1).** The extension leaves out any skill whose template id
+- **Domain event handler skills are skipped (5.4.2).** The extension leaves out any skill whose template id
   contains `DomainEventHandler`. A domain event handler returns no DTO, so "return entity-shaped `*Dto` types through
   AutoMapper" was guidance for something it never does. Recognised by template id, like the other skill-kind checks
   (see `Intent.EntityFrameworkCore.Repositories`). Rejected: skipping by role, since domain event skills share the

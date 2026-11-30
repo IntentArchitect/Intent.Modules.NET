@@ -9,7 +9,7 @@ Generates the MediatR domain event plumbing (notification wrapper, `DomainEventS
 
 ## Invariants & Constraints
 - Keep the role `AI.Context.Skills.Handler`. If it reverts, nothing fails: the skill just stops receiving the stack sections.
-- The skill is produced only by the Markdown File Builder template. The old static `resources/AISkills/mediatr-domain-event-handler/SKILL.md` was an unreferenced leftover from before that and was deleted (5.4.2-pre.1); do not reintroduce a static copy.
+- The skill is produced only by the Markdown File Builder template. The old static `resources/AISkills/mediatr-domain-event-handler/SKILL.md` was an unreferenced leftover from before that and was deleted (5.4.3); do not reintroduce a static copy.
 
 ## Module Interactions
 - **`Intent.EntityFrameworkCore`, `Intent.EntityFrameworkCore.Repositories`** — append their Persistence sections to this skill by role. `Intent.Application.AutoMapper` and `Intent.Application.Dtos.Mapperly` find it by the same role but skip it (`DomainEventHandler` in the template id).
