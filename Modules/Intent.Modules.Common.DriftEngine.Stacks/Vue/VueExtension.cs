@@ -69,6 +69,65 @@ internal static class VueCode
 
     /// <summary>Where the router renders the page its route matches: vue-router's <c>&lt;RouterView&gt;</c>, Nuxt's <c>&lt;NuxtPage&gt;</c>.</summary>
     public static bool IsRouterView(MarkupNode node) => node.Tag is "RouterView" or "router-view" or "NuxtPage" or "nuxt-page";
+
+    /// <summary>
+    /// The router view a component's own markup holds, else one a component it renders holds, through up to four levels: a
+    /// layout split into parts renders the router view in one of them (a layout's <c>&lt;LayoutContent&gt;</c>, whose
+    /// <c>content.vue</c> holds it). Null when its tree holds none.
+    /// </summary>
+    public static MarkupNode? HostedRouterView(CodeGraph code, TypeNode component) => Hosted(code, component, 0, []);
+
+    private static MarkupNode? Hosted(CodeGraph code, TypeNode component, int depth, HashSet<TypeNode> seen)
+    {
+        if (depth > 4 || !seen.Add(component))
+        {
+            return null;
+        }
+
+        var markup = code.MarkupOf(component).SelectMany(x => x.DescendantsAndSelf()).ToList();
+        if (markup.FirstOrDefault(IsRouterView) is { } own)
+        {
+            return own;
+        }
+
+        foreach (var tag in markup.Where(x => x.Component is not null))
+        {
+            if (UiCode.ComponentOf(code, tag.Component!, component) is { } child && child != component && IsVue(child) && Hosted(code, child, depth + 1, seen) is not null)
+            {
+                return tag;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Where another Vue component renders this one: the first tag of another component's markup that resolves to it.</summary>
+    public static MarkupNode? RenderedBy(CodeGraph code, TypeNode component)
+    {
+        if (code.Get<Renderings>() is not { } renderings)
+        {
+            renderings = new Renderings();
+            foreach (var type in code.Types.Where(IsVue))
+            {
+                foreach (var tag in code.MarkupOf(type).SelectMany(x => x.DescendantsAndSelf()).Where(x => x.Component is not null))
+                {
+                    if (UiCode.ComponentOf(code, tag.Component!, type) is { } rendered && rendered != type)
+                    {
+                        renderings.ByComponent.TryAdd(rendered, tag);
+                    }
+                }
+            }
+
+            code.Set(renderings);
+        }
+
+        return renderings.ByComponent.GetValueOrDefault(component);
+    }
+
+    private sealed class Renderings
+    {
+        public Dictionary<TypeNode, MarkupNode> ByComponent { get; } = [];
+    }
 }
 
 /// <summary>What a Vue component is (a page its route record mounts, a layout hosting a <c>&lt;RouterView&gt;</c>), a page's routes and title, and its security.</summary>
@@ -100,9 +159,11 @@ internal sealed class Components : IClaimReader
                 if (records.Count > 0)
                 {
                     // A routed component whose child routes render in its own router view is their layout as much as a page.
-                    if (context.Expected == "Layout" && records.Any(x => x.Parent) && file is not null && UiCode.Markup(file).FirstOrDefault(VueCode.IsRouterView) is { } hosts)
+                    // Its router view may be in a part it renders, or in a component of a package out of scope (an app's layout
+                    // wrapping a shared one): a record with child routes says it renders them, as vue-router needs.
+                    if (context.Expected == "Layout" && records.FirstOrDefault(x => x.Parent) is { } parent)
                     {
-                        return ClaimReading.Compared("Layout", hosts.At, true);
+                        return ClaimReading.Compared("Layout", VueCode.HostedRouterView(code, type)?.At ?? parent.At, true);
                     }
 
                     return ClaimReading.Compared("Page", records[0].At, context.Expected == "Page");
@@ -110,7 +171,21 @@ internal sealed class Components : IClaimReader
 
                 if (file is not null && UiCode.Markup(file).FirstOrDefault(VueCode.IsRouterView) is { } view)
                 {
+                    // A part another component renders, holding the router view for it (a layout's content.vue), is a component
+                    // of that layout: less precise than a Layout, but true.
+                    if (context.Expected == "Component" && VueCode.RenderedBy(code, type) is { } part)
+                    {
+                        return ClaimReading.Compared("Component", part.At, true);
+                    }
+
                     return ClaimReading.Compared("Layout", view.At, context.Expected == "Layout");
+                }
+
+                // A layout whose router view is in a part it renders (<LayoutContent>, whose content.vue holds it) hosts it all the
+                // same; one the model calls a Component is less precise, but true.
+                if (context.Expected == "Layout" && VueCode.HostedRouterView(code, type) is { } hosted)
+                {
+                    return ClaimReading.Compared("Layout", hosted.At, true);
                 }
 
                 return ClaimReading.Absent(type.At, "Component");
@@ -271,7 +346,8 @@ internal sealed class Members : IClaimReader
 
     /// <summary>
     /// Where the component reads a route's parameter or query value of the name: <c>route.params.id</c>, <c>$route.query.q</c>,
-    /// <c>useRoute().params.id</c>, or through a local holding <c>useRoute()</c>. Another object's <c>params</c>
+    /// <c>useRoute().params.id</c>, or through a local holding <c>useRoute()</c>, optional chaining or not (<c>route.params?.id</c>).
+    /// Another object's <c>params</c>
     /// (<c>draft.params.inReplyToId</c>) is no route's.
     /// </summary>
     private static Span? Reads(CodeGraph code, TypeNode component, string from, string name)
@@ -279,7 +355,8 @@ internal sealed class Members : IClaimReader
         var camel = Regex.Escape(UiCode.Camel(name));
         var holders = component.Members.Where(x => x.Value is { } value && Regex.IsMatch(value.Text, @"^\s*useRoute\s*\(")).Select(x => Regex.Escape(x.Name))
             .Append(@"\$?route").Append(@"useRoute\s*\(\s*\)").Append(@"this\s*\.\s*\$route").Append(@"(?:[\w$]+\s*\.\s*)?currentRoute(?:\s*\.\s*value)?");
-        var pattern = new Regex($@"(?:^|[^\w$.])(?:{string.Join("|", holders)})\s*\.\s*{from}\s*(\.\s*{camel}\b|\[\s*['""]{camel}['""]\s*\])", RegexOptions.IgnoreCase);
+        // Optional chaining reads the same value: route.params?.id, route?.params.id.
+        var pattern = new Regex($@"(?:^|[^\w$.])(?:{string.Join("|", holders)})\s*\??\.\s*{from}\s*(\??\.\s*{camel}\b|(?:\?\.)?\[\s*['""]{camel}['""]\s*\])", RegexOptions.IgnoreCase);
         if (UiCode.FileOf(code, component.At.File) is not { } file)
         {
             return null;

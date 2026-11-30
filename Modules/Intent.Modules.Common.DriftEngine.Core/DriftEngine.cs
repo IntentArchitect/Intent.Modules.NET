@@ -1303,7 +1303,7 @@ public sealed partial class DriftEngine
                 var bound = TypeParameters.Bound(_graph, owner, member, ProfileOf(member)["types"]?["object"]?[0]?.GetValue<string>() ?? "object");
                 // A collection class of the code's own is the collection its bases make it (CreditsCollection : List<Credit>).
                 var collection = model.IsCollection && owner is not null ? CollectionBase(member.Type, owner) : null;                Compare(claim, (bound?.Bound ?? member.Type).Text, member.At, "code",
-                    TypeMatches(model, member.Type) || bound is { } typed && (TypeMatches(model, typed.Bound) || TypeMatches(model, typed.Erased))
+                    TypeMatches(model, member.Type, owner) || bound is { } typed && (TypeMatches(model, typed.Bound) || TypeMatches(model, typed.Erased))
                     || collection is not null && TypeMatches(model, collection));
                 break;
             }
@@ -1495,7 +1495,7 @@ public sealed partial class DriftEngine
                     var untyped = false;
                     foreach (var (parameter, modelled) in stated.Zip(model))
                     {
-                        if (parameter.Name.TrimStart('@') != modelled.Name.TrimStart('@') || modelled.TypeReference is not { Element: not null } modelType
+                        if (!parameter.Unnamed && parameter.Name.TrimStart('@') != modelled.Name.TrimStart('@') || modelled.TypeReference is not { Element: not null } modelType
                             || parameter.Type is null && !MayLeaveTypesOut(parameter.At.File))
                         {
                             return default;
@@ -1622,9 +1622,12 @@ public sealed partial class DriftEngine
         // (eShop10's User Interface folder HybridApp.Components.Layout) is each of its segments.
         var folders = Folders(element).SelectMany(x => x.Split('.', StringSplitOptions.RemoveEmptyEntries)).ToList();
 
+        // A module's namespace is its file's path (TypeScript's src/views/table/basic for basic.vue), so a type a file declares
+        // for itself is placed by a folder named as its file: the RowType of table/basic.vue under table/basic, beside the
+        // RowType of table/edit.vue under table/edit.
         int Score(TypeNode type) => type.Files
             .Select(f => TrailingMatch(Path.GetDirectoryName(f)?.Split('/', '\\') ?? [], folders))
-            .Append(TrailingMatch(type.Namespace.Split('.'), folders))
+            .Append(TrailingMatch(type.Namespace.Split('.', '/'), folders))
             .Max();
 
         // An element its conventions say may be a class or an interface (a Service, a Repository) with no type of its name
@@ -1978,8 +1981,11 @@ public sealed partial class DriftEngine
 
         var name = claim.Source.Name.TrimStart('@');
         var named = Naming.InCode(ProfileOf(member), name, ["parameter"]);
+        // A destructured parameter has no name of its own: it is the one the model names at its position.
+        var position = Owner(claim.Source) is IElement owner ? Parameters(owner).ToList().IndexOf((IElement)claim.Source) : -1;
         ParameterNode? Named(MemberNode declared) =>
-            declared.Parameters.FirstOrDefault(x => x.Name.TrimStart('@') == name) ?? declared.Parameters.FirstOrDefault(x => x.Name == named);
+            declared.Parameters.FirstOrDefault(x => x.Name.TrimStart('@') == name) ?? declared.Parameters.FirstOrDefault(x => x.Name == named)
+            ?? (position >= 0 && position < declared.Parameters.Count && declared.Parameters[position].Unnamed ? declared.Parameters[position] : null);
         // A class may rename the parameters its interface declares, as operation.parameters allows.
         if ((Named(member) ?? Counterparts(member).Select(Named).FirstOrDefault(x => x is not null)) is not { } parameter)
         {
@@ -2524,6 +2530,13 @@ public sealed partial class DriftEngine
     }
 
     internal bool TypeMatches(ITypeReference model, TypeRefNode code) => TypeComparer.Matches(model, code, ProfileOf(code));
+
+    /// <summary>
+    /// The code type is the model's, a type <paramref name="from"/> names by an import's other name being the type it imports
+    /// (<c>import type { FormSchema as AcmeFormSchema }</c>, or through a barrel's <c>export { FormSchema as AcmeFormSchema }</c>).
+    /// </summary>
+    internal bool TypeMatches(ITypeReference model, TypeRefNode code, TypeNode? from) =>
+        TypeComparer.Matches(model, code, ProfileOf(code), from is null ? null : x => _graph.TypeFor(x, from) is { } declared && declared.Name != x.Name ? declared.Name : null);
 
     /// <summary>
     /// The collection a type of the code's own is through its bases, its own or an in-scope base's: <c>CreditsCollection :

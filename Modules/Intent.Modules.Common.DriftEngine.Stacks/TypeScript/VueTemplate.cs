@@ -23,9 +23,10 @@ internal static class VueTemplate
     private static readonly HashSet<string> Native = new($"{HtmlTags},{SvgTags},{MathTags}".Split(','), StringComparer.Ordinal);
     private static readonly HashSet<string> Void = new(VoidTags.Split(','), StringComparer.Ordinal);
 
-    // Elements whose content is text, not markup; in textarea and title, Vue still reads {{ }}.
-    private static readonly HashSet<string> RawText = new(["script", "style", "textarea", "title"], StringComparer.OrdinalIgnoreCase);
-    private static readonly HashSet<string> Interpolated = new(["textarea", "title"], StringComparer.OrdinalIgnoreCase);
+    // Elements whose content is text, not markup; in textarea and title, Vue still reads {{ }}. Tags are case-sensitive in a
+    // template: <Title> is a component, whose content is markup.
+    private static readonly HashSet<string> RawText = new(["script", "style", "textarea", "title"], StringComparer.Ordinal);
+    private static readonly HashSet<string> Interpolated = new(["textarea", "title"], StringComparer.Ordinal);
 
     /// <param name="path">The file, for each node's place.</param>
     /// <param name="text">The file as written.</param>

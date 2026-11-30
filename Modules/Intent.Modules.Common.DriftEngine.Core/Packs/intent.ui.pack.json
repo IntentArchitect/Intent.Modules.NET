@@ -145,7 +145,7 @@
         "Page": { "typeKinds": ["component", "class"], "states": ["property", "method"], "uniqueNames": true },
         "Dialog": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true },
         "Component": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true },
-        "Layout": { "typeKinds": ["component", "class"], "states": ["property", "method"], "uniqueNames": true },
+        "Layout": { "typeKinds": ["component", "class"], "states": ["method"], "uniqueNames": true },
         "Store": { "typeKinds": ["module", "class", "object"], "states": ["property"] },
         "View Model": { "typeKinds": ["class", "record", "object", "module"], "states": ["property"] },
         "UI Service": { "typeKinds": ["module", "class", "object", "interface"], "states": [] },

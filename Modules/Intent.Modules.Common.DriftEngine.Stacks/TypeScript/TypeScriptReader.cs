@@ -54,6 +54,9 @@ internal static class TypeScriptReader
         /// <summary>The Nuxt or Nitro app it is in, whose aliases and auto-imports it sees; null outside one.</summary>
         public NuxtProject? Nuxt { get; set; }
 
+        /// <summary>The workspace packages its imports of a package's name resolve into; null with none in scope.</summary>
+        public WorkspacePackages? Packages { get; set; }
+
         /// <summary>
         /// It is a Vue single-file component: a <c>.vue</c> file, or Markdown a Vite project compiles into one
         /// (<see cref="VueMarkdownLanguage"/>). Its scripts are its code, its template its markup, and it is one component.
@@ -127,6 +130,8 @@ internal static class TypeScriptReader
         private TypeScriptSyntax? _syntax;
         private NuxtProjects? _nuxt;
         private ViteProjects? _vite;
+        private WorkspacePackages? _packages;
+        private bool _packagesFound;
 
         public Program(string root, CodeGraph graph, INodeRunner node)
         {
@@ -267,9 +272,21 @@ internal static class TypeScriptReader
                 }
             }
 
+            if (!_packagesFound)
+            {
+                _packagesFound = true;
+                _packages = WorkspacePackages.Find(_root, _modules.Keys);
+            }
+
             foreach (var module in added)
             {
+                module.Packages = _packages;
                 module.Nuxt = _nuxt?.For(module.File.Path);
+                new Declarations(module, _graph).Adapter(_modules);
+                if (IsBarrel(module))
+                {
+                    _graph.NothingToState[module.File.Path] = "it only re-exports what other files declare, which the model describes where it is declared";
+                }
                 module.AutoImporter = module.Nuxt is { } app ? app
                     : _vite?.For(module.File.Path)?.AutoImport is { } autoImport && autoImport.Includes(module.File.Path) ? autoImport
                     : null;
@@ -393,7 +410,9 @@ internal static class TypeScriptReader
     /// Each binding an import makes, as an import node: <c>import { A, B as C } from './m'</c> is two, <c>A</c> and <c>B</c>
     /// (as <c>C</c>), each <c>Target</c>ing the name in module <c>./m</c>'s namespace when it is in scope, else in the module
     /// as written. A default import names what the module's default export is; a namespace import (<c>* as m</c>) names the
-    /// module, as a wildcard. A side-effect import (<c>import './styles.css'</c>) names the module.
+    /// module, as a wildcard. A side-effect import (<c>import './styles.css'</c>) names the module. A name a module re-exports
+    /// (a barrel's <c>export { A } from './a'</c>, <c>export * from './a'</c>, <c>export { default as A } from './a.vue'</c>, or an
+    /// import it exports again) names what the module declaring it declares, under the name it is declared with.
     /// </summary>
     private static IReadOnlyList<ImportNode> Imports(Module module, IReadOnlyDictionary<string, Module> modules)
     {
@@ -420,11 +439,24 @@ internal static class TypeScriptReader
             var ns = from?.Namespace ?? specifier;
             var clause = statement["importClause"];
             var typeOnly = clause?.Flags.Contains("isTypeOnly") == true;
-            ImportNode Import(string target, string? alias, bool wildcard, bool onlyTypes) => new()
+            ImportNode Import(string target, string? alias, bool wildcard, bool onlyTypes, string? file = null) => new()
             {
-                Target = target, Alias = alias, Wildcard = wildcard, Module = specifier, File = path, TypeOnly = onlyTypes,
+                Target = target, Alias = alias, Wildcard = wildcard, Module = specifier, File = file ?? path, TypeOnly = onlyTypes,
                 Text = statement.Canonical, At = statement.Span
             };
+
+            // What the module exports as a name, followed through its re-exports to the module that declares it.
+            ImportNode Named(string exported, string local, bool onlyTypes)
+            {
+                if (from is not null && Declaring(from, exported, modules, 0) is { } declared && (declared.Module != from || declared.Name != exported))
+                {
+                    var name = declared.Name == "default" ? declared.Module.Default ?? "default" : declared.Name;
+                    return Import($"{declared.Module.Namespace}.{name}", local == name ? null : local, false, onlyTypes, declared.Module.File.Path);
+                }
+
+                var own = exported == "default" ? from?.Default ?? "default" : exported;
+                return Import($"{ns}.{own}", exported == "default" || own != local ? local : null, false, onlyTypes);
+            }
 
             if (clause is null)
             {
@@ -434,7 +466,7 @@ internal static class TypeScriptReader
 
             if (clause["name"]?.Value is { } local)
             {
-                Bind(Import($"{ns}.{from?.Default ?? "default"}", local, false, typeOnly));
+                Bind(Named("default", local, typeOnly));
             }
 
             switch (clause["namedBindings"])
@@ -447,7 +479,7 @@ internal static class TypeScriptReader
                     {
                         var name = element["name"]!.Value!;
                         var imported = element["propertyName"]?.Value ?? name;
-                        Bind(Import($"{ns}.{imported}", imported == name ? null : name, false, typeOnly || element.Flags.Contains("isTypeOnly")));
+                        Bind(Named(imported, name, typeOnly || element.Flags.Contains("isTypeOnly")));
                     }
 
                     break;
@@ -461,6 +493,116 @@ internal static class TypeScriptReader
             imports.Add(import);
             module.Bindings[import.Alias ?? import.Target[(import.Target.LastIndexOf('.') + 1)..]] = import;
         }
+    }
+
+    /// <summary>
+    /// The module that declares what <paramref name="module"/> exports as <paramref name="name"/>, and the name it declares it
+    /// under, through its re-exports: <c>export { A } from './a'</c>, <c>export { B as A } from './b'</c>, <c>export * from './a'</c>
+    /// (never its default), <c>export { default as A } from './a.vue'</c>, and <c>import { A } from './a'; export { A }</c>. The
+    /// module itself when it declares the name; null when the name leaves the scope or isn't exported.
+    /// </summary>
+    private static (Module Module, string Name)? Declaring(Module module, string name, IReadOnlyDictionary<string, Module> modules, int depth)
+    {
+        if (depth > 16)
+        {
+            return null;
+        }
+
+        if (module.Vue)
+        {
+            return name == "default" ? (module, name) : null;
+        }
+
+        foreach (var statement in module.File.Root.List("statements"))
+        {
+            switch (statement.Kind)
+            {
+                case "ExportDeclaration":
+                {
+                    var specifier = statement["moduleSpecifier"]?.Value;
+                    var from = specifier is null ? null : Resolve(module, specifier, modules).Module;
+                    if (statement["exportClause"] is null)
+                    {
+                        if (from is not null && name != "default" && Declaring(from, name, modules, depth + 1) is { } all)
+                        {
+                            return all;
+                        }
+
+                        break;
+                    }
+
+                    if (statement["exportClause"] is not { Kind: "NamedExports" } named)
+                    {
+                        break;
+                    }
+
+                    foreach (var element in named.List("elements").Where(x => x["name"]?.Value == name))
+                    {
+                        var local = element["propertyName"]?.Value ?? name;
+                        if (specifier is not null)
+                        {
+                            return from is null ? null : Declaring(from, local, modules, depth + 1) ?? (from, local);
+                        }
+
+                        // export { A }: what the module imports as A, else its own A.
+                        return ImportedFrom(module, local, modules) is { } origin ? Declaring(origin.Module, origin.Name, modules, depth + 1) ?? origin : (module, local);
+                    }
+
+                    break;
+                }
+                case "ExportAssignment" when name == "default":
+                    return (module, name);
+                default:
+                    if (statement.Has("ExportKeyword") && (name == "default" ? statement.Has("DefaultKeyword") : Declared(statement).Contains(name)))
+                    {
+                        return (module, name);
+                    }
+
+                    break;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// A barrel: a module that declares and runs nothing, only importing and exporting what other modules declare
+    /// (<c>export * from './access'</c>, <c>export { default as A } from './a.vue'</c>, an import exported again). A module that
+    /// re-exports a package's API as its own is an adapter (<see cref="Declarations.Adapter"/>), which has a type, so it isn't one.
+    /// </summary>
+    private static bool IsBarrel(Module module) =>
+        module is { Owner: null, Vue: false, Types.Count: 0 }
+        && module.File.Root.List("statements") is { Count: > 0 } statements
+        && statements.Any(x => x.Is("ExportDeclaration"))
+        && statements.All(x => x.Kind is "ImportDeclaration" or "ExportDeclaration" or "EmptyStatement");
+
+    /// <summary>The names a declaration statement declares: a variable statement's variables, else its own name.</summary>
+    private static IEnumerable<string> Declared(TypeScriptNode statement) =>
+        statement.Is("VariableStatement")
+            ? statement["declarationList"]?.List("declarations").Select(x => x["name"]).Where(x => x is { Kind: "Identifier" }).Select(x => x!.Value!) ?? []
+            : statement["name"]?.Value is { } name ? [name] : [];
+
+    /// <summary>The in-scope module, and the name in it, that a module's import declaration binds a local name to.</summary>
+    private static (Module Module, string Name)? ImportedFrom(Module module, string local, IReadOnlyDictionary<string, Module> modules)
+    {
+        foreach (var statement in module.File.Root.List("statements").Where(x => x.Is("ImportDeclaration")))
+        {
+            if (statement["moduleSpecifier"]?.Value is not { } specifier || statement["importClause"] is not { } clause)
+            {
+                continue;
+            }
+
+            var imported = clause["name"]?.Value == local ? "default"
+                : clause["namedBindings"] is { Kind: "NamedImports" } named && named.List("elements").FirstOrDefault(x => x["name"]?.Value == local) is { } element
+                    ? element["propertyName"]?.Value ?? local
+                    : null;
+            if (imported is not null)
+            {
+                return Resolve(module, specifier, modules).Module is { } from ? (from, imported) : null;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>
@@ -620,12 +762,13 @@ internal static class TypeScriptReader
     /// folder's <c>index</c>. A package's, or a file out of scope, is none.
     /// </summary>
     private static (Module? Module, string? File) Resolve(Module from, string specifier, IReadOnlyDictionary<string, Module> modules) =>
-        Resolve(from.File.Path, from.Config, from.Nuxt, specifier, modules);
+        Resolve(from.File.Path, from.Config, from.Nuxt, specifier, modules, from.Packages);
 
     /// <param name="from">The importing file's path.</param>
     /// <param name="config">The <c>tsconfig.json</c> that covers it.</param>
     /// <param name="nuxt">The Nuxt app it is in, whose aliases it sees.</param>
-    private static (Module? Module, string? File) Resolve(string from, TsConfig? config, NuxtProject? nuxt, string specifier, IReadOnlyDictionary<string, Module> modules)
+    /// <param name="packages">The workspace's packages, which a package's name resolves into when no <c>tsconfig.json</c> path maps it.</param>
+    private static (Module? Module, string? File) Resolve(string from, TsConfig? config, NuxtProject? nuxt, string specifier, IReadOnlyDictionary<string, Module> modules, WorkspacePackages? packages = null)
     {
         var bases = new List<string>();
         if (specifier.StartsWith("./", StringComparison.Ordinal) || specifier.StartsWith("../", StringComparison.Ordinal) || specifier is "." or "..")
@@ -657,6 +800,12 @@ internal static class TypeScriptReader
             {
                 bases.Add(NuxtProject.Join(folder, specifier[prefix.Length..]));
             }
+        }
+
+        // A workspace package's name (@acme/stores), as its package.json exports it.
+        if (packages is not null && !specifier.StartsWith('.'))
+        {
+            bases.AddRange(packages.Targets(specifier));
         }
 
         foreach (var path in bases.SelectMany(Candidates))
@@ -804,6 +953,20 @@ internal static class TypeScriptReader
             foreach (var statement in module.File.Root.List("statements"))
             {
                 Statement(statement, module.Namespace);
+            }
+        }
+
+        /// <summary>
+        /// The module type of a module that declares nothing itself but re-exports a package's API as its own
+        /// (<c>export { DialogPlugin as dialog } from 'tdesign-vue-next'</c>): an adapter, which a model describes as the module it is.
+        /// A barrel, which re-exports only code in scope, stays no type: what it re-exports is described where it is declared.
+        /// </summary>
+        public void Adapter(IReadOnlyDictionary<string, Module> modules)
+        {
+            if (module.Owner is null && module.File.Root.List("statements").Any(x => x.Is("ExportDeclaration") && x["exportClause"] is { Kind: "NamedExports" } && x["moduleSpecifier"]?.Value is { } specifier
+                    && Resolve(module, specifier, modules).Module is null))
+            {
+                Owner();
             }
         }
 
@@ -1716,6 +1879,55 @@ internal static class TypeScriptReader
         }
 
         /// <summary>
+        /// The type a runtime prop declaration gives: a constructor is the type its values are (<c>Number</c> is <c>number</c>,
+        /// <c>Array</c> <c>unknown[]</c>, a class itself), <c>Array as PropType&lt;Item[]&gt;</c> the type it is given, and several
+        /// constructors (<c>[String, Number]</c>) their union.
+        /// </summary>
+        private TypeRefNode? RuntimeType(TypeScriptNode type)
+        {
+            type = Unwrapped(type);
+            if (type.Kind is "AsExpression" or "TypeAssertionExpression" && type["type"] is { } asserted)
+            {
+                return asserted is { Kind: "TypeReference" } reference && reference["typeName"]?.Canonical is "PropType" or "Vue.PropType" && reference.List("typeArguments") is [var given]
+                    ? TypeRef(given, module.Strict)
+                    : TypeRef(asserted, module.Strict);
+            }
+
+            if (type.Is("ArrayLiteralExpression"))
+            {
+                var members = type.List("elements").Select(RuntimeType).OfType<TypeRefNode>().ToList();
+                return members.Count switch
+                {
+                    0 => null,
+                    1 => members[0],
+                    _ => new TypeRefNode
+                    {
+                        Text = string.Join(" | ", members.Select(x => x.Text)), Name = string.Join(" | ", members.Select(x => x.Text)),
+                        QualifiedName = string.Join(" | ", members.Select(x => x.Text)), Union = members, Nullable = "false", Language = TypeScriptLanguage.LanguageName
+                    }
+                };
+            }
+
+            if (!type.Is("Identifier") || type.Value is not { } constructor)
+            {
+                return null;
+            }
+
+            var name = constructor switch
+            {
+                "String" => "string", "Number" => "number", "Boolean" => "boolean", "Object" => "object", "Symbol" => "symbol", "BigInt" => "bigint",
+                "Array" => null, _ => constructor
+            };
+            if (name is null)
+            {
+                var item = new TypeRefNode { Text = "unknown", Name = "unknown", QualifiedName = "unknown", Language = TypeScriptLanguage.LanguageName };
+                return new TypeRefNode { Text = "unknown[]", Name = "unknown", QualifiedName = "unknown", Arguments = [item], IsArray = true, Language = TypeScriptLanguage.LanguageName };
+            }
+
+            return new TypeRefNode { Text = name, Name = name, QualifiedName = name, Language = TypeScriptLanguage.LanguageName };
+        }
+
+        /// <summary>
         /// Vue's compiler macros in a component's script: <c>defineProps</c> (also inside <c>withDefaults</c>) gives its props,
         /// as properties; <c>defineEmits</c> its emits, as events; <c>defineModel</c> a two-way prop, and Vue Macros'
         /// <c>defineModels</c> one for each property of its type.
@@ -1760,8 +1972,7 @@ internal static class TypeScriptReader
                             var options = prop["initializer"]!;
                             var type = options.Is("ObjectLiteralExpression") ? options.List("properties").FirstOrDefault(x => x["name"]?.Value == "type")?["initializer"] : options;
                             var value = options.Is("ObjectLiteralExpression") ? options.List("properties").FirstOrDefault(x => x["name"]?.Value == "default")?["initializer"] : null;
-                            props.Add(Member(prop, "property", type is { Kind: "Identifier" } ? new TypeRefNode { Text = type.Value!, Name = type.Value!, QualifiedName = type.Value!, Language = TypeScriptLanguage.LanguageName } : null,
-                                [], value: value, access: "public"));
+                            props.Add(Member(prop, "property", type is null ? null : RuntimeType(type), [], value: value, access: "public"));
                         }
                     }
 
@@ -1898,7 +2109,7 @@ internal static class TypeScriptReader
             declaration.List("modifiers").Where(x => x.Is("Decorator")).Select(Decorator).ToList();
     }
 
-    /// <summary>A parameter: its name (a destructuring pattern's as written), type, default and decorators.</summary>
+    /// <summary>A parameter: its name (a destructuring pattern's as written, and unnamed), type, default and decorators.</summary>
     internal static ParameterNode Parameter(TypeScriptNode parameter, bool? strict)
     {
         var type = parameter["type"] is { } written ? TypeRef(written, strict) : null;
@@ -1915,6 +2126,7 @@ internal static class TypeScriptReader
             Attributes = parameter.List("modifiers").Where(x => x.Is("Decorator")).Select(Decorator).ToList(),
             Default = parameter["initializer"]?.Canonical,
             IsOptional = parameter["questionToken"] is not null || parameter["dotDotDotToken"] is not null,
+            Unnamed = parameter["name"]?.Kind is "ObjectBindingPattern" or "ArrayBindingPattern",
             At = parameter.Span,
             TextOf = () => parameter.Canonical
         };

@@ -7,7 +7,9 @@ namespace Intent.Modules.Common.DriftEngine.OptIn;
 
 /// <summary>
 /// <c>unmodelled.file</c>: an in-scope file in which no claim located anything (rules.md, Opt-in rules). A file whose every
-/// type a scope row excludes by name is out of scope with them.
+/// type a scope row excludes by name is out of scope with them. A file a reader knows holds nothing to state (a barrel,
+/// <see cref="CodeGraph.NothingToState"/>), or only types the model states through their owners
+/// (<see cref="CodeGraph.StatedByOwner"/>), isn't reported.
 /// </summary>
 internal sealed class UnmodelledFile : IOptInRule
 {
@@ -17,10 +19,14 @@ internal sealed class UnmodelledFile : IOptInRule
     {
         var excluded = context.Engine.FilesOfExcludedTypes();
         return context.Code.Files
-            .Where(x => context.Scope.Checks(x.Path) && !excluded.Contains(x.Path) && !context.IsLocated(x.Path))
+            .Where(x => context.Scope.Checks(x.Path) && !excluded.Contains(x.Path) && !context.IsLocated(x.Path) && !context.Code.NothingToState.ContainsKey(x.Path)
+                        && !OnlyStatedByOwners(context.Code, x.Path))
             .Select(x => new UnmodelledCode(null, new Span(x.Path, 1), x.Path,
                 $"Nothing in the model describes the code in `{x.Path}`. Model what it holds, or add an exception with a reason to the Root Folder's Drift Check."));
     }
+
+    private static bool OnlyStatedByOwners(CodeGraph code, string path) =>
+        code.Types.Where(x => x.Files.Contains(path)).ToList() is { Count: > 0 } types && types.All(x => code.StatedByOwner.ContainsKey(x));
 }
 
 /// <summary>
@@ -53,7 +59,7 @@ internal sealed class UnmodelledType : IOptInRule
         {
             // A type whose declaration is a part of another's is that one's code too: a React component's props interface. A
             // module spans its whole file, so it encloses nothing: an interface beside a file's functions is a type of its own.
-            if (context.IsLocated(type) || byFile[type.At.File].Any(x => x.Type != type && x.Type.Kind != "module" && (Encloses(x.At, type.At) || x.At == type.At)))
+            if (context.IsLocated(type) || context.Code.StatedByOwner.ContainsKey(type) || byFile[type.At.File].Any(x => x.Type != type && x.Type.Kind != "module" && (Encloses(x.At, type.At) || x.At == type.At)))
             {
                 continue;
             }

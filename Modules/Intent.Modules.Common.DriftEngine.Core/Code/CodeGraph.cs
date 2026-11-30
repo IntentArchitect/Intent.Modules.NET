@@ -613,6 +613,12 @@ public sealed record ParameterNode
     /// <summary>A call may leave it out without a default: TypeScript's <c>id?: string</c>.</summary>
     public bool IsOptional { get; init; }
 
+    /// <summary>
+    /// It has no name of its own: a destructuring pattern (TypeScript's <c>{ file, onError }: UploadFileParams</c>), whose
+    /// <see cref="Name"/> is the pattern as written. Any name the model gives the parameter at its position is its name.
+    /// </summary>
+    public bool Unnamed { get; init; }
+
     public required Span At { get; init; }
 
     private string? _text;
@@ -1022,6 +1028,21 @@ public sealed class CodeGraph
     /// enough to draw is the modeller's call, as a lookup's is (user, 2026-11-25). A link the model draws is checked.
     /// </summary>
     public Dictionary<MemberNode, string> StatedByLink { get; } = [];
+
+    /// <summary>
+    /// The types a framework's reader knows the model states through the element whose code uses them, each with why: a Vue
+    /// component's props type (<c>defineProps&lt;PageProps&gt;()</c>) is the component's Properties, a Pinia store's state
+    /// type its Properties. The <c>unmodelled.type</c> rule never asks for one, nor <c>unmodelled.file</c> for a file holding
+    /// only these.
+    /// </summary>
+    public Dictionary<TypeNode, string> StatedByOwner { get; } = [];
+
+    /// <summary>
+    /// The files a language's reader knows hold nothing a designer states, each with why: a barrel that only re-exports what
+    /// other files in scope declare (<c>export * from './access'</c>), which the model describes where it is declared. The
+    /// <c>unmodelled.file</c> rule never asks for one.
+    /// </summary>
+    public Dictionary<string, string> NothingToState { get; } = new(StringComparer.Ordinal);
 
     /// <summary>
     /// The parameters a framework's reader knows the framework supplies, never a caller: ASP.NET Core's <c>[FromServices]</c>
