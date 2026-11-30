@@ -1,3 +1,7 @@
+### Version 1.2.1
+
+- Improvement: Updated referenced SDK libraries. Now requires Intent Architect 4.5.18 or later.
+
 ### Version 1.2.0
 
 - Improvement: Updated module dependencies.
