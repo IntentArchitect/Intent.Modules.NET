@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using Intent.Engine;
 using Intent.Metadata.ApiGateway.Api;
 using Intent.Modules.ApiGateway.Ocelot.Templates.OcelotJson;
-using Intent.Modules.Common.Templates;
+using Intent.Templates;
 using NSubstitute;
 using Shouldly;
 using Xunit;
@@ -13,17 +14,28 @@ namespace Intent.Modules.ApiGateway.Ocelot.Tests
 {
     /// <summary>
     /// How <see cref="OcelotJsonTemplate"/> reads the ocelot.json on disk. The template cannot find a real file without a
-    /// Software Factory run, so the content the base class would have read is placed in its private cache by reflection.
+    /// Software Factory run, so the execution context's file system serves the content at the template's output path.
     /// </summary>
     public class OcelotJsonTemplateExistingFileTests
     {
         private static OcelotJsonTemplate CreateTemplate(string? existingContent)
         {
+            var location = Path.Combine(Path.GetTempPath(), "OcelotJsonTemplateExistingFileTests");
+            var filePath = Path.GetFullPath(Path.Combine(location, "ocelot.json"));
+
+            var fileSystem = Substitute.For<IFileSystem>();
+            fileSystem.Exists(filePath).Returns(existingContent is not null);
+            fileSystem.ReadAllText(filePath).Returns(existingContent ?? string.Empty);
             var target = Substitute.For<IOutputTarget>();
+            target.ExecutionContext.FileSystem.Returns(fileSystem);
+
+            var fileMetadata = Substitute.For<IFileMetadata>();
+            fileMetadata.GetFullLocationPath().Returns(location);
+            fileMetadata.FileName.Returns("ocelot");
+            fileMetadata.FileExtension.Returns("json");
+
             var template = new OcelotJsonTemplate(target, new List<ApiGatewayRouteModel>());
-            typeof(IntentTemplateBase)
-                .GetField("_tryGetExistingFileContentCache", BindingFlags.NonPublic | BindingFlags.Instance)!
-                .SetValue(template, new Lazy<(bool, string)>(() => (existingContent is not null, existingContent ?? string.Empty)));
+            template.ConfigureFileMetadata(fileMetadata);
             return template;
         }
 
