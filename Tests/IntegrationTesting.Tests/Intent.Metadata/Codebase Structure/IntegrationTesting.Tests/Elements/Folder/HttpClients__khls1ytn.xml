@@ -93,7 +93,6 @@
                   <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
                   <properties>
                     <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*" isActive="true" />
-                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" isActive="true" />
                     <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;babff0d8-b265-4dcc-aea9-4c33aba116ee&quot;]" isActive="true" />
                   </properties>
                 </item>
@@ -140,7 +139,6 @@
                   <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
                   <properties>
                     <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*" isActive="true" />
-                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" isActive="true" />
                     <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;babff0d8-b265-4dcc-aea9-4c33aba116ee&quot;]" isActive="true" />
                   </properties>
                 </item>
@@ -187,7 +185,6 @@
                   <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
                   <properties>
                     <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*" isActive="true" />
-                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" isActive="true" />
                     <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;babff0d8-b265-4dcc-aea9-4c33aba116ee&quot;]" isActive="true" />
                   </properties>
                 </item>
