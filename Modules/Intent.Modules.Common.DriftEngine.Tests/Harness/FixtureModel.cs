@@ -59,7 +59,9 @@ internal sealed class FixtureModel
         // Type references point at elements anywhere in the model, so they resolve once every element exists.
         foreach (var (reference, data) in fixture._typeRefs.ToList())
         {
-            var target = data.Text("element") is { } id ? fixture._elements.GetValueOrDefault(id) : fixture.TypeDefinition(data.Text("type")!);
+            ICanBeReferencedType? target = data.Text("element") is { } id ? fixture._elements.GetValueOrDefault(id)
+                : data.Text("genericParameter") is { } parameter ? GenericParameter(parameter)
+                : fixture.TypeDefinition(data.Text("type")!);
             reference.Element.Returns(target);
         }
 
@@ -191,6 +193,21 @@ internal sealed class FixtureModel
         var type = Substitute.For<IGenericType>();
         type.Name.Returns(name);
         return type;
+    }
+
+    /// <summary>
+    /// A generic type parameter a type reference names (<c>{ "genericParameter": "T" }</c>): as Intent gives it, a referenced
+    /// type that isn't an element, its specialization <c>Generic Type</c>.
+    /// </summary>
+    private static ICanBeReferencedType GenericParameter(string name)
+    {
+        var parameter = Substitute.For<ICanBeReferencedType>();
+        parameter.Id.Returns($"generic-type:{name}");
+        parameter.Name.Returns(name);
+        parameter.SpecializationType.Returns("Generic Type");
+        parameter.SpecializationTypeId.Returns("Generic Type");
+        parameter.Stereotypes.Returns([]);
+        return parameter;
     }
 
     private ITypeReference TypeReference(JsonNode data)

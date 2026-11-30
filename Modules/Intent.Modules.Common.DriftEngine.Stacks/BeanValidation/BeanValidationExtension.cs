@@ -1,3 +1,4 @@
+using System.Globalization;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Stacks.Constraints;
@@ -22,7 +23,7 @@ public sealed class BeanValidationExtension : IDriftExtension
 /// <summary>
 /// Reads the constraint kinds from a Java field's Bean Validation annotations: <c>@NotNull</c>, <c>@NotBlank</c> or
 /// <c>@NotEmpty</c> for Required; <c>@Size(min, max)</c> (and Hibernate's <c>@Length</c> for a string) for a length or a
-/// count; <c>@Pattern(regexp, message)</c>; <c>@Email</c> and Hibernate's <c>@URL</c>; <c>@Min</c>, <c>@Max</c>,
+/// count, with <c>@NotEmpty</c> (and, for a string, <c>@NotBlank</c>) a minimum of 1 where <c>@Size</c> asks for less; <c>@Pattern(regexp, message)</c>; <c>@Email</c> and Hibernate's <c>@URL</c>; <c>@Min</c>, <c>@Max</c>,
 /// <c>@DecimalMin</c> and <c>@DecimalMax</c> (with <c>inclusive</c>), <c>@Positive</c>, <c>@PositiveOrZero</c>,
 /// <c>@Negative</c>, <c>@NegativeOrZero</c> and Hibernate's <c>@Range</c> for a numeric limit. An annotation counts only when
 /// its file imports it from a Bean Validation package, so JetBrains' or Lombok's <c>@NotNull</c> isn't read as one; a file
@@ -77,9 +78,20 @@ internal sealed class BeanValidationClaims : IClaimReader
                 var minimum = context.Kind is Constraint.MinLength or Constraint.MinItems;
                 var size = Standards("Size") ?? (context.Kind is Constraint.MinLength or Constraint.MaxLength ? Find("Length", Hibernate) : null);
                 // @Size's min defaults to 0 and its max to Integer.MAX_VALUE: no maximum.
-                return size is null
+                var limit = size is null
                     ? ClaimReading.Absent(member.At, minimum ? "0" : null)
                     : Constraint.Limit(context, size, Named(size, minimum ? "min" : "max"), owner, minimum ? "0" : null);
+                // @NotEmpty rejects an empty string or collection, and @NotBlank an empty or blank string: at least one
+                // character or item, unless @Size asks for more.
+                var nonEmpty = context.Kind switch
+                {
+                    Constraint.MinLength => Standards("NotEmpty", "NotBlank"),
+                    Constraint.MinItems => Standards("NotEmpty"),
+                    _ => null
+                };
+                return nonEmpty is not null && (limit.From == "absent" || limit.From == "code" && decimal.TryParse(limit.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var stated) && stated < 1)
+                    ? ClaimReading.Stated("1", nonEmpty.At)
+                    : limit;
             }
             case Constraint.Pattern:
             {

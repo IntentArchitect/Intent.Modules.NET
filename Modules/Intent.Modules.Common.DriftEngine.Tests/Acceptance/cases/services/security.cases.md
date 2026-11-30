@@ -1063,3 +1063,227 @@ app.Run();
   ]
 }
 ```
+
+## java-central-security-rules
+
+Over Spring MVC, a Spring Boot app (a Spring modular monolith's `WebSecurityConfig`) secures its endpoints centrally: `http.authorizeHttpRequests(r -> r.requestMatchers(publicPaths).permitAll().requestMatchers("/admin/**").hasRole("ADMIN").requestMatchers(HttpMethod.GET, "/products").permitAll()...anyRequest().authenticated())`, where `publicPaths` is a local `String[]`. Spring Security decides a request by the first rule that matches its verb and path, so a handler with no security annotation of its own is `Unsecured` (`/registration`, `GET /products`), `Secured` with role `ADMIN` (`/admin/products/{page}`), or `Secured` by the last rule (`/orders`). An annotation on the handler still decides it: `@PreAuthorize("hasRole('ADMIN')")` on `POST /products` overrides the rules.
+
+```json case
+{ "phase": 4, "kinds": ["security", "security.roles"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "BookStore",
+        "elements": [
+          { "id": "registration", "type": "Service", "name": "RegistrationController", "stereotypes": { "Unsecured": {} },
+            "children": [
+              { "id": "show-registration", "type": "Operation", "name": "showRegistration", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "registration" } } }
+            ] },
+          { "id": "products", "type": "Service", "name": "ProductController",
+            "children": [
+              { "id": "list-products", "type": "Operation", "name": "listProducts", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "products" }, "Unsecured": {} } },
+              { "id": "create-product", "type": "Operation", "name": "createProduct", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "products" }, "Secured": { "Roles": "ADMIN" } } }
+            ] },
+          { "id": "admin", "type": "Service", "name": "AdminProductController", "stereotypes": { "Secured": { "Roles": "ADMIN" } },
+            "children": [
+              { "id": "admin-products", "type": "Operation", "name": "showProducts", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "products/{page}" } },
+                "children": [
+                  { "id": "admin-products-page", "type": "Parameter", "name": "page", "typeRef": { "type": "int" } }
+                ] }
+            ] },
+          { "id": "orders", "type": "Service", "name": "OrderController", "stereotypes": { "Secured": {} },
+            "children": [
+              { "id": "show-orders", "type": "Operation", "name": "showOrders", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "orders" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "BookStore", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/bookstore/config/WebSecurityConfig.java
+package com.bookstore.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+class WebSecurityConfig {
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        String[] publicPaths = {
+            "/error",
+            "/webjars/**",
+            "/login",
+            "/registration"
+        };
+        http.securityMatcher("/**");
+
+        http.authorizeHttpRequests(r -> r.requestMatchers(publicPaths)
+                .permitAll()
+                .requestMatchers("/admin/**")
+                .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/products")
+                .permitAll()
+                .anyRequest()
+                .authenticated());
+
+        return http.build();
+    }
+}
+```
+
+```java file src/main/java/com/bookstore/web/RegistrationController.java
+package com.bookstore.web;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+class RegistrationController {
+    @GetMapping("/registration")
+    String showRegistration() {
+        return "registration";
+    }
+}
+```
+
+```java file src/main/java/com/bookstore/web/ProductController.java
+package com.bookstore.web;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+class ProductController {
+    @GetMapping("/products")
+    String listProducts() {
+        return "products";
+    }
+
+    @PostMapping("/products")
+    @PreAuthorize("hasRole('ADMIN')")
+    String createProduct() {
+        return "redirect:/products";
+    }
+}
+```
+
+```java file src/main/java/com/bookstore/web/AdminProductController.java
+package com.bookstore.web;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/admin")
+class AdminProductController {
+    @GetMapping("/products/{page}")
+    String showProducts(@PathVariable int page) {
+        return "admin/products";
+    }
+}
+```
+
+```java file src/main/java/com/bookstore/web/OrderController.java
+package com.bookstore.web;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+class OrderController {
+    @GetMapping("/orders")
+    String showOrders() {
+        return "orders";
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security", "element": "show-registration", "outcome": "verified", "expected": "Unsecured", "actual": "Unsecured", "at": "src/main/java/com/bookstore/config/WebSecurityConfig.java:21" },
+    { "kind": "security", "element": "list-products", "outcome": "verified", "expected": "Unsecured", "actual": "Unsecured" },
+    { "kind": "security", "element": "create-product", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/main/java/com/bookstore/web/ProductController.java:16" },
+    { "kind": "security", "element": "admin-products", "outcome": "verified", "expected": "Secured", "actual": "Secured" },
+    { "kind": "security.roles", "element": "admin-products", "outcome": "verified", "expected": "ADMIN", "actual": "ADMIN" },
+    { "kind": "security", "element": "show-orders", "outcome": "verified", "expected": "Secured", "actual": "Secured" }
+  ]
+}
+```
+
+## java-central-security-rules-contradicted
+
+A planted drift: `/registration` drops out of the public paths, so the last rule, `anyRequest().authenticated()`, decides it, and the model says it is open to anyone. One finding.
+
+```json case
+{ "phase": 4, "base": "java-central-security-rules", "kinds": ["security"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```java file src/main/java/com/bookstore/config/WebSecurityConfig.java
+package com.bookstore.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+class WebSecurityConfig {
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        String[] publicPaths = {
+            "/error",
+            "/webjars/**",
+            "/login"
+        };
+        http.securityMatcher("/**");
+
+        http.authorizeHttpRequests(r -> r.requestMatchers(publicPaths)
+                .permitAll()
+                .requestMatchers("/admin/**")
+                .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/products")
+                .permitAll()
+                .anyRequest()
+                .authenticated());
+
+        return http.build();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security", "element": "show-registration", "outcome": "contradicted", "expected": "Unsecured", "actual": "Secured" },
+    { "kind": "security", "element": "list-products", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/security", "severity": "error", "subject": "show-registration" }
+  ]
+}
+```

@@ -268,8 +268,56 @@ internal sealed class JavaBody(BlockContext body, TypeNode owner, string file, C
             Function = Unwrapped(expression) is ExpressionLambdaContext lambda ? Lambda(lambda.lambdaExpression()) : null,
             Creations = types.Select(x => _createdBy.TryGetValue(x, out var creation) ? Creation(creation) : null).OfType<CreationNode>().ToList(),
             Call = Inner(Unwrapped(expression)) is { } call ? Call(call) : null,
+            Items = Unwrapped(expression) is ObjectCreationExpressionContext creation && creation.creator().arrayCreatorRest()?.arrayInitializer() is { } array
+                ? Items(array, before)
+                : [],
+            GivenOf = Unwrapped(expression) is PrimaryExpressionContext primary && primary.primary().identifier() is { } name ? () => Given(name.GetText(), before) : null,
             At = JavaReader.SpanOf(expression, file)
         };
+    }
+
+    /// <summary>An array initializer's items, in order: <c>"a"</c> and <c>"b"</c> for <c>{ "a", "b" }</c> or <c>new String[] { "a", "b" }</c>.</summary>
+    private IReadOnlyList<ValueNode> Items(ArrayInitializerContext array, int before) =>
+        array.variableInitializer().Select(x => Initializer(x, before)).ToList();
+
+    /// <summary>What a variable is initialized with: an expression, or an array initializer (<c>String[] paths = { "/a", "/b" };</c>).</summary>
+    private ValueNode Initializer(VariableInitializerContext initializer, int before) =>
+        initializer.expression() is { } expression
+            ? Value(expression, expression.Start.StartIndex)
+            : new ValueNode { Text = JavaReader.TextOf(initializer), Items = Items(initializer.arrayInitializer(), before), At = JavaReader.SpanOf(initializer, file) };
+
+    /// <summary>
+    /// What a local is given before a use (<see cref="ValueNode.Given"/>): its initializer and each plain assignment to it after
+    /// its declaration; nothing for a name that isn't a local of the body.
+    /// </summary>
+    private IReadOnlyList<ValueNode> Given(string name, int before)
+    {
+        var local = Descendants<LocalVariableDeclarationContext>(body)
+            .Where(x => x.Start.StartIndex < before)
+            .SelectMany(x => x.VAR() is not null
+                ? [(Name: x.identifier().GetText(), Expression: (ExpressionContext?)x.expression(), Initializer: (VariableInitializerContext?)null, Start: x.Start.StartIndex)]
+                : x.variableDeclarators().variableDeclarator().Select(v => (Name: v.variableDeclaratorId().identifier().GetText(), Expression: (ExpressionContext?)null, Initializer: v.variableInitializer(), Start: x.Start.StartIndex)))
+            .LastOrDefault(x => x.Name == name);
+        if (local.Name is null)
+        {
+            return [];
+        }
+
+        var given = new List<ValueNode>();
+        if (local.Expression is { } expression)
+        {
+            given.Add(Value(expression, expression.Start.StartIndex));
+        }
+        else if (local.Initializer is { } initializer)
+        {
+            given.Add(Initializer(initializer, initializer.Start.StartIndex));
+        }
+
+        given.AddRange(Descendants<BinaryOperatorExpressionContext>(body)
+            .Where(x => x.bop?.Text == "=" && x.expression(0) is PrimaryExpressionContext { } left && left.primary().identifier()?.GetText() == name
+                        && x.Start.StartIndex > local.Start && x.Start.StartIndex < before)
+            .Select(x => Value(x.expression(1), x.expression(1).Start.StartIndex)));
+        return given;
     }
 
     private static ExpressionContext Unwrapped(ExpressionContext expression) =>
