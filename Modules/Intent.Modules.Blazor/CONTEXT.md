@@ -246,3 +246,9 @@ Two things worth keeping in mind when this shape recurs:
 
 - **The timestamp on the installed DLL is the quickest discriminator.** Compare it against the `.imod` the build just wrote. A stale DLL means the install found nothing newer, which is a repository-address problem, not a template problem — and no amount of re-installing or renumbering fixes it.
 - **A module version bump makes the failure loud.** Re-installing the _same_ version silently reuses the cache, so it looks like success. Asking for a version the cache does not hold turns a silent no-op into a visible update, which is how this was finally confirmed.
+
+## Decision: the README owns the Blazor upgrade path; the designer's notes stay generic (2026-11-30)
+
+Intent.Modelers.UI's "Upgrading from 1.x" tells framework modules' users to "follow their own upgrade notes", so the README's "Upgrading to 3.0" section is the single place for the Blazor-specific consequences: the UI.Core precondition, which modules move together, region files chosen by name (`LayoutRegions`), and the code-behind changes. It points at MudBlazor's "Upgrading to 3.0" for the restore steps rather than repeating them, so those stay in one place.
+
+Intent.Modelers.UI is named in plain text, without a link. Its `.imodspec` has no `<projectUrl>`, and the page its release notes link to (`modules-common/intent-modelers-ui`) returned 404 under both `modules-common` and `modules-dotnet` on 2026-11-30. Add the link once the page is published.
