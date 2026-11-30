@@ -8,7 +8,7 @@ using Microsoft.JSInterop;
 
 namespace BlazorNoMudBlazor.Api.Components.Layout
 {
-    public partial class MainLayout
+    public partial class MainLayout : IDisposable
     {
         private bool _drawerOpen = true;
         [Inject]
@@ -17,6 +17,7 @@ namespace BlazorNoMudBlazor.Api.Components.Layout
         public IJSRuntime JS { get; set; } = default!;
         [CascadingParameter]
         public HttpContext? HttpContext { get; set; }
+        [IntentManaged(Mode.Fully)]
         private bool IsDarkMode => HttpContext is not null ? !(HttpContext.Request.Cookies.TryGetValue("theme", out var theme) && theme == "light") : _themeService.IsDark;
 
         public void DrawerToggle()

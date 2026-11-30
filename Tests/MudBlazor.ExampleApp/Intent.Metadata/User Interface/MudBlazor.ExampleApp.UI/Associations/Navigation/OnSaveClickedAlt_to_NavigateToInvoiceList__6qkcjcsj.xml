@@ -21,7 +21,7 @@
   <targetEnd id="37485861-4e01-4ef1-8f91-c49a6eda706b" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
     <name>NavigateToInvoiceList</name>
     <display>[navigate] InvoiceList</display>
-    <order>0</order>
+    <order>1</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

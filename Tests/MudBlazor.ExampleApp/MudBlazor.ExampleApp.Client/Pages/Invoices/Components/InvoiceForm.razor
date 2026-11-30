@@ -49,7 +49,7 @@
                              xl="3">
                         <MudAutocomplete @bind-Value="Model.CustomerName"
                                          Label="StateAuto"
-                                         SearchFunc="(value, token) => OnStateAutoAsync(value, token)" />
+                                         SearchFunc="@(async (value, token) => await OnStateAutoAsync(value))" />
 
                     </MudItem>
                     <MudItem xs="12"

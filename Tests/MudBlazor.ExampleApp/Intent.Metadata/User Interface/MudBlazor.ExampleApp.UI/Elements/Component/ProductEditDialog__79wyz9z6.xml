@@ -270,7 +270,7 @@
       <name>OnSaveClicked</name>
       <display>OnSaveClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="b5b97b48-f2e4-4dcb-9109-c285e6750d22">
         <isNavigable>true</isNavigable>
@@ -357,7 +357,7 @@
       <name>OnCancelClicked</name>
       <display>OnCancelClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="962bd74c-7baa-4611-baa3-5113b03a9537">
         <isNavigable>true</isNavigable>
@@ -444,7 +444,7 @@
       <name>OnDeleteClick</name>
       <display>OnDeleteClick(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="101953c3-87e2-45e7-b2d0-05f8e612f0ec">
         <isNavigable>true</isNavigable>
@@ -531,7 +531,7 @@
       <name>CallDummyOperation</name>
       <display>CallDummyOperation(OddlyNamedParameter: guid, DummyName: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="2aeff0a3-18ac-4887-8acc-6be7c9ae1239">
         <isNavigable>true</isNavigable>

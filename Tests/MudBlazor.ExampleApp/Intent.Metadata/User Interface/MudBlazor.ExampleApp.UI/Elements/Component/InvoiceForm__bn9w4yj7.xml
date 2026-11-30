@@ -963,7 +963,7 @@
       <name>OnSaveClicked</name>
       <display>OnSaveClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="cd0d6cce-1125-49d1-a3c0-3ed727a6afc4">
         <isNavigable>true</isNavigable>
@@ -1037,7 +1037,7 @@
       <name>OnCancelClicked</name>
       <display>OnCancelClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="fd19e655-545c-422d-9bbf-0ace3c30cb13">
         <isNavigable>true</isNavigable>
@@ -1111,7 +1111,7 @@
       <name>AddLineClicked</name>
       <display>AddLineClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="f90fedc9-1738-45e0-aaaf-6524f4f2bdb9">
         <isNavigable>true</isNavigable>
@@ -1210,7 +1210,7 @@
       <name>OnDeleteLineClick</name>
       <display>OnDeleteLineClick(orderLine: InvoiceLineModel): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="76bab4b4-29c5-4410-8476-c0cb27ac83c5">
         <isNavigable>true</isNavigable>
@@ -1365,7 +1365,7 @@
       <name>OnStateAutoAsync</name>
       <display>OnStateAutoAsync(value: string): string[*]</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="4e670af0-2b54-4970-b233-bff64dce33fb">
         <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>

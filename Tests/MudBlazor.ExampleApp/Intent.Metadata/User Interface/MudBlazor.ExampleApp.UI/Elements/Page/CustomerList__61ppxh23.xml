@@ -501,7 +501,7 @@
       <name>FetchDataGridData</name>
       <display>FetchDataGridData(pageNo: int, pageSize: int, sorting: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="cb7d9531-c876-442b-a3f3-398073220789">
         <isNavigable>true</isNavigable>
@@ -599,7 +599,7 @@
       <name>AddCustomerClick</name>
       <display>AddCustomerClick(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="8838989a-32c1-46cb-8b23-2b3078ab131a">
         <isNavigable>true</isNavigable>
@@ -674,7 +674,7 @@
       <name>DataGridRowClick</name>
       <display>DataGridRowClick(rowId: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="32cc8d7d-e5c9-49cc-b3bd-26d24580d0ab">
         <isNavigable>true</isNavigable>
@@ -773,7 +773,7 @@
       <name>OnDeleteClick</name>
       <display>OnDeleteClick(rowId: guid): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="56d5d0cb-fbe9-4b26-b9f2-84a1b0e1eb95">
         <isNavigable>true</isNavigable>
@@ -872,7 +872,7 @@
       <name>OnSearch</name>
       <display>OnSearch(value: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="35608185-5921-463c-86b8-758d0fb3050b">
         <isNavigable>true</isNavigable>

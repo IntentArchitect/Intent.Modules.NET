@@ -8,7 +8,7 @@ using Microsoft.JSInterop;
 
 namespace Blazor.InteractiveServer.AspNetCoreIdentity.Components.Layout
 {
-    public partial class MainLayout
+    public partial class MainLayout : IDisposable
     {
         [Inject]
         public ThemeService _themeService { get; set; } = default!;
@@ -16,6 +16,7 @@ namespace Blazor.InteractiveServer.AspNetCoreIdentity.Components.Layout
         public IJSRuntime JS { get; set; } = default!;
         [CascadingParameter]
         public HttpContext? HttpContext { get; set; }
+        [IntentManaged(Mode.Fully)]
         private bool IsDarkMode => HttpContext is not null ? !(HttpContext.Request.Cookies.TryGetValue("theme", out var theme) && theme == "light") : _themeService.IsDark;
 
         public void Dispose()

@@ -27,13 +27,40 @@
       <deviationsHash>D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#9202df0d-7aaf-4232-8273-9ae6319dd021</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.4615702Z</updatedAt>
+      <deviationsHash>F94FD7785F652C0FE4A128CC7BE40841B497C2E1D900D871D7ECBB6B0D0229C2</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#4162f680-1af2-4d82-b760-6989f2246679</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.4616291Z</updatedAt>
+      <deviationsHash>0D1736A5ADD24A240D0E9C71C42FFB322D4EB5682FAD3BF07CB9ADF549808288</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Blazor.Templates.Client.DialogCodeBehindTemplate#4255cff1-e16b-4c21-b4f4-8646011c7339</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/ConfirmationDialog.razor.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.4614283Z</updatedAt>
+      <deviationsHash>253CFAD8D7EB36CEB65DAC9D1856F32B809C88B0197A47814421193F87C11F4F</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.Blazor.Templates.Client.DialogCodeBehindTemplate#f7169b90-27de-4c6b-b47d-94c4f4f1733d</correlationId>
       <path>MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerAddDialog.razor.cs</path>
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5605825Z</updatedAt>
-      <deviationsHash>A9B7F933F92DC52667DD6778E50D08622EA0E218479A3D921E6C725D78A3474A</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4614501Z</updatedAt>
+      <deviationsHash>971DBA7D20DDA5A1B7246BB2664E5FFEB8948FDEB2E11302F921D8787AAAF335</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.DialogCodeBehindTemplate#0e8e843e-4544-4839-8a71-2d3dd21dc1d9</correlationId>
@@ -41,35 +68,62 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5606001Z</updatedAt>
-      <deviationsHash>9ADB425624ECC9B4B4531C90AD49B5F3EFE7987564B3A1C74C54F365ABA5CED5</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4614774Z</updatedAt>
+      <deviationsHash>FF7B19F3F11339FEA8794ACD2DA72E7D83BC09A69D94D7353BAB8689DAE7B212</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#0dc39b57-b081-4dc6-a294-7e0628233b03</correlationId>
       <path>MudBlazor.ExampleApp.Client/Components/Pages/Customers/CustomerList.razor.cs</path>
-      <count>3</count>
+      <count>4</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5606504Z</updatedAt>
-      <deviationsHash>73527428CDFA1D27C197CBEBD6FD3A5264D92E8A6D207FE29CED5433F8D46E52</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4615296Z</updatedAt>
+      <deviationsHash>EAABFC4D00EA638FC1D13CD83D54EEEEBFC0986834D491E28E48EF8C7F908911</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#a80d7708-e051-4927-b32e-c239affc1689</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceList.razor.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.461563Z</updatedAt>
+      <deviationsHash>D4BE3508649A7F1687AFC1DBD5D966275DDFB75883425F6CC39989A0A29F8991</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#4d478d1c-f939-4fe0-a5b3-2e64163e99bb</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Components/Pages/Invoices/PagedInvoiceTable.razor.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.4615968Z</updatedAt>
+      <deviationsHash>87647D7420AFF70F0B062DEA33D8831E5AFE59107A3AF9D114516353BAA1A1DE</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#88648126-3b19-4608-8c41-6c230a2b2ecd</correlationId>
       <path>MudBlazor.ExampleApp.Client/Components/Pages/Products/ProductList.razor.cs</path>
-      <count>2</count>
+      <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5607465Z</updatedAt>
-      <deviationsHash>EA45CC23B30EF522C4AC707178C47E1E815936CC81BD633786A978D5E9DCF6D2</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4616212Z</updatedAt>
+      <deviationsHash>77F6ECE4A836AE1CE5D03686EB6A1A2C6DFC21B4204683A131F57DDDB568B047</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate#40385617-a034-4086-8398-a20bfb2f4a3a</correlationId>
+      <path>MudBlazor.ExampleApp.Client/Layout/MainLayout.razor.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:20:49.4613465Z</updatedAt>
+      <deviationsHash>9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate#03d22c9a-2ea7-4c62-a54b-addae3c7f0b5</correlationId>
       <path>MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceForm.razor.cs</path>
-      <count>5</count>
+      <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5598316Z</updatedAt>
-      <deviationsHash>1BCE8EEDEDE502173DEFD875E28980202EB2F5E160D9A3B86534E4492A65AB7E</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4612304Z</updatedAt>
+      <deviationsHash>A258A65E057D9464369CAD730E78CB61E92D468B623A1243F952ACC1A7B9F49A</deviationsHash>
       <fileHash>A15EC9F9573F070A99A53B494A744C7E49E820D61474457B000648DD5934A133</fileHash>
     </file>
     <file>
@@ -78,8 +132,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5603288Z</updatedAt>
-      <deviationsHash>1E840FD982204D30C7092B44175822FD405F9626337B9A79EB2C7B0F0234838A</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4612941Z</updatedAt>
+      <deviationsHash>A004AD6DD63BBCDC4983887F0DAC226EF9430ACB43BA461D4CF2A60D2CE1B214</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate#80e3e769-da1c-40b1-9fd9-e9183240fd6f</correlationId>
@@ -87,8 +141,8 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:49:02.5603646Z</updatedAt>
-      <deviationsHash>99D5CF0C7339EFB370F476688B814D858F3BE145B9EA2B3647B6F7AA47454C6E</deviationsHash>
+      <updatedAt>2026-11-30T15:20:49.4613215Z</updatedAt>
+      <deviationsHash>C1AF956EFE50B39E612B17605AE62E484178D79FA707A7CDF9F3D24AFFCA2ED1</deviationsHash>
     </file>
   </files>
 </deviationsLog>

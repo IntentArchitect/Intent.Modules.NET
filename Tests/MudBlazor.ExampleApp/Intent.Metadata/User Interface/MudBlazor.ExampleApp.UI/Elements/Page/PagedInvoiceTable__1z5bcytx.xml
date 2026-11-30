@@ -411,7 +411,7 @@
       <name>OnPageChanged</name>
       <display>OnPageChanged(pageNo: int): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="c9f9867f-1996-4d45-924a-16d6ee34274b">
         <isNavigable>true</isNavigable>

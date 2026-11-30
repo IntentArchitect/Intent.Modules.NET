@@ -1,4 +1,5 @@
 using Blazor.InteractiveAuto.AspNetCoreIdentity.Client.Common;
+using Blazor.InteractiveAuto.AspNetCoreIdentity.Client.Components.Services;
 using Intent.RoslynWeaver.Attributes;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -25,6 +26,8 @@ namespace Blazor.InteractiveAuto.AspNetCoreIdentity.Client
 
             builder.Services.AddApiAuthorization();
             builder.Services.AddMudServices();
+
+            builder.Services.AddSingleton<ThemeService>();
 
             var host = builder.Build();
             await host.RunAsync();

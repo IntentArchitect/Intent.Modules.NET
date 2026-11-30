@@ -40,6 +40,7 @@
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/IdentityRevalidatingAuthenticationStateProvider.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRevalidatingAuthenticationStateProviderTemplate" />
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/Pages/LoginOidc.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/Pages/LoginOidc.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
+  <file path="Blazor.InteractiveServer.Oidc/Components/Account/Pages/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderPagesFolderFilesStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/Shared/AccountLayout.razor" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutTemplate" />
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/Shared/AccountLayout.razor.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutCodeBehindTemplate" />
   <file path="Blazor.InteractiveServer.Oidc/Components/Account/Shared/RedirectToLogin.razor" templateId="Intent.Blazor.Authentication.Templates.Client.RedirectToLoginTemplate" />

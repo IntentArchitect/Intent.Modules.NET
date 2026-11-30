@@ -21,7 +21,7 @@
   <targetEnd id="b7afed6c-3ddf-4645-b50d-cb44799b00a0" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
     <name>UpdateInvoiceCommand</name>
     <display>[call] InvoiceService.UpdateInvoiceCommand(id: guid, command: UpdateInvoiceCommand): void</display>
-    <order>1</order>
+    <order>0</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>
@@ -50,7 +50,7 @@
             <sources>
               <source identifier="OnSaveClicked.UpdateInvoiceCommand" mappingType="Invocation Mapping" mappingTypeId="ab447316-1252-49bc-a695-f34cb00a3cdc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7328cce5-de2b-4f34-88c5-47680a158590" name="OnSaveClicked" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="b7afed6c-3ddf-4645-b50d-cb44799b00a0" name="UpdateInvoiceCommand" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
                 </path>
@@ -66,7 +66,7 @@
             <sources>
               <source identifier="InvoiceId" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="61a58d22-b17a-42a4-accb-5f25cd4ce999" name="InvoiceId" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
               </source>
@@ -82,7 +82,7 @@
             <sources>
               <source identifier="Model.Id" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="baf2af82-1dc6-4138-a65b-c343aa4e7b81" name="Id" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -99,7 +99,7 @@
             <sources>
               <source identifier="Model.InvoiceNo" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="42d74e05-3a36-4f2d-b871-d43801f522d1" name="InvoiceNo" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -116,7 +116,7 @@
             <sources>
               <source identifier="Model.InvoiceDate" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="05ea29f1-8013-48c6-a2db-1df1eeeffee5" name="InvoiceDate" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -133,7 +133,7 @@
             <sources>
               <source identifier="Model.DueDate" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="b7a98483-e1c7-4e56-a876-d36297e84801" name="DueDate" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -150,7 +150,7 @@
             <sources>
               <source identifier="Model.Reference" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="f99e0c9b-0638-4bc9-8f0a-2c27ec1c8f50" name="Reference" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -167,7 +167,7 @@
             <sources>
               <source identifier="Model.CustomerId" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="f015cff2-24f0-4261-9815-5449eff25c9b" name="CustomerId" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -184,7 +184,7 @@
             <sources>
               <source identifier="Model.OrderLines" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                 </path>
@@ -202,7 +202,7 @@
             <sources>
               <source identifier="Model.OrderLines.Id" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="56251be9-78f3-4fec-ad89-f24cc85ace73" name="Id" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
@@ -221,7 +221,7 @@
             <sources>
               <source identifier="Model.OrderLines.ProductId" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="91046ed1-c61d-4875-ab7b-5cd72c3687a2" name="ProductId" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
@@ -240,7 +240,7 @@
             <sources>
               <source identifier="Model.OrderLines.Units" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="669996b0-5eca-4372-ba7a-02a1f2e00994" name="Units" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
@@ -259,7 +259,7 @@
             <sources>
               <source identifier="Model.OrderLines.UnitPrice" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="0b2a8b5a-be8c-41a1-880d-cf2d67cffadb" name="UnitPrice" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
@@ -278,7 +278,7 @@
             <sources>
               <source identifier="Model.OrderLines.Discount" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="93098c5f-5c93-48f9-afa4-130e0c8a8289" name="InvoiceEdit" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="1bea4930-027c-4679-8f26-1d2d80c53da6" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="7ada006b-2886-4204-85de-c846a4656253" name="OrderLines" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="9728d199-ef20-458c-85a7-5a5dc7d7c302" name="Discount" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />

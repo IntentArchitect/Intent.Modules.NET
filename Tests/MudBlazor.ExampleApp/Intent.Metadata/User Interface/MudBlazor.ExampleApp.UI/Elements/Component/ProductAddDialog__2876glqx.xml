@@ -222,7 +222,7 @@
       <name>OnSaveClicked</name>
       <display>OnSaveClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="6906b931-72fe-42cd-baf2-1518eeb24252">
         <isNavigable>true</isNavigable>
@@ -309,7 +309,7 @@
       <name>OnCancelClicked</name>
       <display>OnCancelClicked(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="ab7d6e34-3da5-4d26-a39f-9df3598b4d22">
         <isNavigable>true</isNavigable>

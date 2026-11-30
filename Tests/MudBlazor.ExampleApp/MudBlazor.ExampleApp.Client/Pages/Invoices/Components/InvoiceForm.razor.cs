@@ -98,7 +98,8 @@ namespace MudBlazor.ExampleApp.Client.Pages.Invoices.Components
         {
         }
 
-        private async Task<IEnumerable<string>> OnStateAutoAsync(string value, CancellationToken cancellationToken = default)
+        [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
+        private async Task<List<string>> OnStateAutoAsync(string value)
         {
             if (string.IsNullOrEmpty(value))
                 return _states.ToList();
@@ -106,6 +107,7 @@ namespace MudBlazor.ExampleApp.Client.Pages.Invoices.Components
             return _states.Where(x => x.Contains(value, StringComparison.InvariantCultureIgnoreCase)).ToList();
         }
 
+        [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
         private bool IsSaveDisabled()
         {
             return false;

@@ -209,7 +209,7 @@
       <name>Cancel</name>
       <display>Cancel(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="8d8d339c-a9a9-4a8e-af3b-5522541b6253">
         <isNavigable>true</isNavigable>
@@ -317,7 +317,7 @@
       <name>Submit</name>
       <display>Submit(): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="e1497ecf-b926-431c-94b8-e5ed7b05ef25">
         <isNavigable>true</isNavigable>

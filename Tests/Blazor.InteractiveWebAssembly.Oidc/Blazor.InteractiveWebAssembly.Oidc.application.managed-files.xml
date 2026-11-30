@@ -61,7 +61,7 @@
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Layout/AppUserMenu.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.UserMenuDefaultClientStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Layout/AppUserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.UserMenuDefaultClientStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Layout/MainLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
+  <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Layout/MainLayout.razor.cs" deviationsHash="9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Program.cs" templateId="Intent.Blazor.Templates.Client.ProgramTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc.Client/_Imports.razor" templateId="Intent.Blazor.Templates.Client.ClientImportsRazorTemplate" />
@@ -82,6 +82,7 @@
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/IdentityRedirectManager.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRedirectManagerTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/Pages/LoginOidc.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/Pages/LoginOidc.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
+  <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/Pages/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderPagesFolderFilesStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/PersistingServerAuthenticationStateProvider.cs" templateId="Intent.Blazor.Authentication.Templates.Server.PersistingServerAuthenticationStateProviderTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/Shared/AccountLayout.razor" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutTemplate" />
   <file path="Blazor.InteractiveWebAssembly.Oidc/Components/Account/Shared/AccountLayout.razor.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutCodeBehindTemplate" />

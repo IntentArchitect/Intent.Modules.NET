@@ -2,6 +2,15 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate#7140b994-5c73-4f6e-9a05-34dd6e18ff0e</correlationId>
+      <path>Blazor.InteractiveWebAssembly.Jwt.Client/Layout/MainLayout.razor.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-30T15:06:02.9269673Z</updatedAt>
+      <deviationsHash>9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.AspNetCore.Program#59fc7772-5aeb-4e9d-b2b2-eb36cd821edf</correlationId>
       <path>Blazor.InteractiveWebAssembly.Jwt/Program.cs</path>
       <count>1</count>

@@ -170,6 +170,7 @@
   <file path="MudBlazor.ExampleApp.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
   <file path="MudBlazor.ExampleApp.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
   <file path="MudBlazor.ExampleApp.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="MudBlazor.ExampleApp.Client/Common/AnonymousAuthenticationStateProvider.cs" templateId="Intent.Blazor.Templates.Client.AnonymousAuthenticationStateProviderTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Common/Validation/IValidatorProvider.cs" templateId="Intent.Blazor.FluentValidation.ValidatorProviderInterface" />
   <file path="MudBlazor.ExampleApp.Client/Common/Validation/ValidatorProvider.cs" templateId="Intent.Blazor.FluentValidation.ValidatorProvider" />
   <file path="MudBlazor.ExampleApp.Client/Common/Validation/ValidatorProviderExtensions.cs" templateId="Intent.Blazor.Components.MudBlazor.FluentValidationProviderExtensions" />
@@ -185,9 +186,9 @@
   <file path="MudBlazor.ExampleApp.Client/Components/Layout/UserMenu.razor.cs" templateId="Intent.Blazor.Templates.Common.UserMenuCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Layout/UserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor.cs" deviationsHash="F94FD7785F652C0FE4A128CC7BE40841B497C2E1D900D871D7ECBB6B0D0229C2" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor.cs" deviationsHash="0D1736A5ADD24A240D0E9C71C42FFB322D4EB5682FAD3BF07CB9ADF549808288" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/BindingPagesTest/BindingPageHost.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/BindingPagesTest/BindingPageHost.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/ContainerTests/BugCrash.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
@@ -199,13 +200,13 @@
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/ContainerTests/NonGridLayout.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/ContainerTests/NonGridLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/ConfirmationDialog.razor" templateId="Intent.Blazor.Templates.Client.DialogTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/ConfirmationDialog.razor.cs" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/ConfirmationDialog.razor.cs" deviationsHash="253CFAD8D7EB36CEB65DAC9D1856F32B809C88B0197A47814421193F87C11F4F" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerAddDialog.razor" templateId="Intent.Blazor.Templates.Client.DialogTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerAddDialog.razor.cs" deviationsHash="A9B7F933F92DC52667DD6778E50D08622EA0E218479A3D921E6C725D78A3474A" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerAddDialog.razor.cs" deviationsHash="971DBA7D20DDA5A1B7246BB2664E5FFEB8948FDEB2E11302F921D8787AAAF335" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerEditDialog.razor" templateId="Intent.Blazor.Templates.Client.DialogTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerEditDialog.razor.cs" deviationsHash="9ADB425624ECC9B4B4531C90AD49B5F3EFE7987564B3A1C74C54F365ABA5CED5" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/Components/CustomerEditDialog.razor.cs" deviationsHash="FF7B19F3F11339FEA8794ACD2DA72E7D83BC09A69D94D7353BAB8689DAE7B212" templateId="Intent.Blazor.Templates.Client.DialogCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/CustomerList.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/CustomerList.razor.cs" deviationsHash="73527428CDFA1D27C197CBEBD6FD3A5264D92E8A6D207FE29CED5433F8D46E52" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Customers/CustomerList.razor.cs" deviationsHash="EAABFC4D00EA638FC1D13CD83D54EEEEBFC0986834D491E28E48EF8C7F908911" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" />
@@ -214,13 +215,13 @@
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceEdit.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceEdit.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceList.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceList.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/InvoiceList.razor.cs" deviationsHash="D4BE3508649A7F1687AFC1DBD5D966275DDFB75883425F6CC39989A0A29F8991" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/PagedInvoiceTable.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/PagedInvoiceTable.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Invoices/PagedInvoiceTable.razor.cs" deviationsHash="87647D7420AFF70F0B062DEA33D8831E5AFE59107A3AF9D114516353BAA1A1DE" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Products/MyProduct.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Products/MyProduct.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Products/ProductList.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Products/ProductList.razor.cs" deviationsHash="EA45CC23B30EF522C4AC707178C47E1E815936CC81BD633786A978D5E9DCF6D2" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Products/ProductList.razor.cs" deviationsHash="77F6ECE4A836AE1CE5D03686EB6A1A2C6DFC21B4204683A131F57DDDB568B047" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Services/ThemeService.cs" templateId="Intent.Blazor.Templates.Common.ThemeServiceTemplate" />
   <file path="MudBlazor.ExampleApp.Client/DependencyInjection.cs" templateId="Intent.Blazor.Templates.Client.DependencyInjection" />
   <file path="MudBlazor.ExampleApp.Client/HttpClients/Common/HttpClientRequestException.cs" templateId="Intent.Blazor.HttpClients.HttpClientRequestException" />
@@ -274,7 +275,7 @@
   <file path="MudBlazor.ExampleApp.Client/HttpClients/Implementations/InvoiceServiceHttpClient.cs" templateId="Intent.Blazor.HttpClients.HttpClient" />
   <file path="MudBlazor.ExampleApp.Client/HttpClients/Implementations/ProductsServiceHttpClient.cs" templateId="Intent.Blazor.HttpClients.HttpClient" />
   <file path="MudBlazor.ExampleApp.Client/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Layout/MainLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Layout/MainLayout.razor.cs" deviationsHash="9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/ModelDefinitionTest/ModelDefinitionInComponent.razor" templateId="Intent.Blazor.Templates.Client.RazorComponentTemplate" />
   <file path="MudBlazor.ExampleApp.Client/ModelDefinitionTest/ModelDefinitionInComponent.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/ModelDefinitionTest/ModelInComponentValidator.cs" templateId="Intent.Blazor.FluentValidation.ModelDefinitionValidator" />
@@ -290,15 +291,15 @@
   <file path="MudBlazor.ExampleApp.Client/Pages/BindingPagesTest/TestModel.cs" templateId="Intent.Blazor.Templates.Client.ModelDefinitionTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Pages/BindingPagesTest/TestModelValidator.cs" templateId="Intent.Blazor.FluentValidation.ModelDefinitionValidator" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceForm.razor" templateId="Intent.Blazor.Templates.Client.RazorComponentTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceForm.razor.cs" deviationsHash="1BCE8EEDEDE502173DEFD875E28980202EB2F5E160D9A3B86534E4492A65AB7E" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceForm.razor.cs" deviationsHash="A258A65E057D9464369CAD730E78CB61E92D468B623A1243F952ACC1A7B9F49A" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceLineModel.cs" templateId="Intent.Blazor.Templates.Client.ModelDefinitionTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceLineModelValidator.cs" templateId="Intent.Blazor.FluentValidation.ModelDefinitionValidator" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceModel.cs" templateId="Intent.Blazor.Templates.Client.ModelDefinitionTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Invoices/Components/InvoiceModelValidator.cs" templateId="Intent.Blazor.FluentValidation.ModelDefinitionValidator" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductAddDialog.razor" templateId="Intent.Blazor.Templates.Client.RazorComponentTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductAddDialog.razor.cs" deviationsHash="1E840FD982204D30C7092B44175822FD405F9626337B9A79EB2C7B0F0234838A" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductAddDialog.razor.cs" deviationsHash="A004AD6DD63BBCDC4983887F0DAC226EF9430ACB43BA461D4CF2A60D2CE1B214" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductEditDialog.razor" templateId="Intent.Blazor.Templates.Client.RazorComponentTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductEditDialog.razor.cs" deviationsHash="99D5CF0C7339EFB370F476688B814D858F3BE145B9EA2B3647B6F7AA47454C6E" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Pages/Products/Components/ProductEditDialog.razor.cs" deviationsHash="C1AF956EFE50B39E612B17605AE62E484178D79FA707A7CDF9F3D24AFFCA2ED1" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Program.cs" templateId="Intent.Blazor.Templates.Client.ProgramTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
   <file path="MudBlazor.ExampleApp.Client/_Imports.razor" templateId="Intent.Blazor.Templates.Client.ClientImportsRazorTemplate" />

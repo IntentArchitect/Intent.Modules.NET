@@ -389,7 +389,7 @@
       <name>OnRowClicked</name>
       <display>OnRowClicked(invoiceId: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="9a416098-2231-44af-8d01-c769cb49f0c0">
         <isNavigable>true</isNavigable>
@@ -439,7 +439,7 @@
       <name>FetchDataGridData</name>
       <display>FetchDataGridData(pageNo: int, pageSize: int, sorting: string): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="05b890c8-beac-4a5e-b259-11168980fe57">
         <isNavigable>true</isNavigable>
