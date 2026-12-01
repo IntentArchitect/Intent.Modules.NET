@@ -32,6 +32,7 @@ namespace Intent.Modules.AspNetCore.Mvc.Templates.MvcViewStub
                 defaultNullableFormatter: CSharpNullableFormatter.Create(OutputTarget.GetProject()));
 
             AddTypeSource(TemplateRoles.Domain.Enum);
+            AddTypeSource(TemplateRoles.Domain.DataContract);
             AddTypeSource(TemplateRoles.Application.Command);
             AddTypeSource(TemplateRoles.Application.Query);
             AddTypeSource(TemplateRoles.Application.Contracts.Dto);

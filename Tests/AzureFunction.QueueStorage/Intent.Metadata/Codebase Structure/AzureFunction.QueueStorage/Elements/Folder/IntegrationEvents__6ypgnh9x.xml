@@ -59,5 +59,21 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="007189a6-d61d-4eb6-95b8-835c1c9422f8" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventDataContract</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventDataContract</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cc7fac64-a7b9-4d82-8a15-0a22d69abeac</parentFolderId>
+      <packageId>670877d6-2f28-424c-b633-d40518e12ede</packageId>
+      <packageName>AzureFunction.QueueStorage</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
   </childElements>
 </class>

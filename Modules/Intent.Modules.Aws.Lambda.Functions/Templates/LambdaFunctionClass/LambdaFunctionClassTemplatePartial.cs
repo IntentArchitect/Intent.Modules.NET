@@ -41,6 +41,7 @@ public partial class LambdaFunctionClassTemplate : CSharpTemplateBase<ILambdaFun
         AddTypeSource(TemplateRoles.Application.Command);
         AddTypeSource(TemplateRoles.Application.Query);
         AddTypeSource(TemplateRoles.Application.Contracts.Enum);
+        AddTypeSource(TemplateRoles.Domain.DataContract, "List<{0}>");
 
         FulfillsRole("Aws.Lambda.Function");
         

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Intent.Metadata.Models;
 using Intent.Modelers.Eventing.Api;
 using Intent.Modelers.Services.EventInteractions;
 using Intent.Modules.Common.Templates;
@@ -8,6 +9,7 @@ using Intent.Modules.Eventing.Contracts.Templates.CompositeMessageBus;
 using Intent.Modules.Eventing.Contracts.Templates.CompositeMessageBusConfiguration;
 using Intent.Modules.Eventing.Contracts.Templates.EventBusInterface;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationCommand;
+using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDataContract;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDto;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventEnum;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventHandler;
@@ -54,6 +56,16 @@ namespace Intent.Modules.Eventing.Contracts.Templates
         public static string GetIntegrationCommandName(this IIntentTemplate template, IntegrationCommandModel model)
         {
             return template.GetTypeName(IntegrationCommandTemplate.TemplateId, model);
+        }
+
+        public static string GetIntegrationEventDataContractName<T>(this IIntentTemplate<T> template) where T : IElement
+        {
+            return template.GetTypeName(IntegrationEventDataContractTemplate.TemplateId, template.Model);
+        }
+
+        public static string GetIntegrationEventDataContractName(this IIntentTemplate template, IElement model)
+        {
+            return template.GetTypeName(IntegrationEventDataContractTemplate.TemplateId, model);
         }
 
         public static string GetIntegrationEventDtoName<T>(this IIntentTemplate<T> template) where T : EventingDTOModel

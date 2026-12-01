@@ -29,6 +29,7 @@ namespace Intent.Modules.Application.Wolverine.Templates.CommandHandler
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
             AddTypeSource(CommandModelsTemplate.TemplateId);
             AddTypeSource("Domain.Enum");
+            AddTypeSource("Domain.DataContract");
             AddTypeSource("Application.Contract.Dto");
             AddTypeSource("Application.Contract.Enum");
             AddTypeSource("Application.Contracts.Client.Dto");

@@ -11,6 +11,7 @@
   <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplatePartial.cs" deviationsHash="4A52BF5C347BDF939B5C4DD3DCE1A2815A86AFDFCBE6A186ECB1152B150EED92" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/Endpoint/EndpointTemplatePartial.cs" deviationsHash="AC5E156393B75A0091DED0B0733A09500C8A194D9B9C0AC2A5D167D01137957A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/Endpoint/EndpointTemplatePartial.cs" deviationsHash="5387BD7F81E4A19D84D61A2378B9BDEE10B83FB530213D894CC73484ABCD90FC" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/Endpoint/EndpointTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />

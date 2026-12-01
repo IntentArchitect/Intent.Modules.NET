@@ -1,3 +1,7 @@
+### Version 5.1.7
+
+- Fixed: A Service Operation parameter or return type set to a Domain `Data Contract` (allowed since `Intent.Modelers.Services` 4.0.17) generated only the bare type name in the service interface, without a `using`, so it didn't compile.
+
 ### Version 5.1.6
 
 - Improvement: Added default Template Classification and Priorities.

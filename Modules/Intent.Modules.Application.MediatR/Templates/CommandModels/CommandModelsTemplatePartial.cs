@@ -41,6 +41,8 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandModels
             AddTypeSource(TemplateRoles.Domain.Enum);
             AddTypeSource(TemplateRoles.Application.Contracts.Enum);
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
+            // After the List formatter, so a Data Contract collection prints as List<T> like the handler's return type
+            AddTypeSource(TemplateRoles.Domain.DataContract);
             AddTypeSource(TemplateRoles.Application.Contracts.Dto);
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
