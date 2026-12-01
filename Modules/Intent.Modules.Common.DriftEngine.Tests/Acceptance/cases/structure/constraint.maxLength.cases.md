@@ -368,3 +368,157 @@ public class Product {
   ]
 }
 ```
+
+## ef-column-length
+
+`Customer` validates nothing itself, as an application that validates its commands rather than its entities writes it, and its EF Core configuration gives `Email`'s column a length of 256: the database enforces that on every save, so it states the maximum length (user decision, 2026-12-01). `CountryCode`'s pattern has nothing in the entity's own code to state it, so it isn't checked, and the Software Factory log's one `engine/notChecked` note lists it.
+
+```json case
+{ "phase": 4, "kinds": ["constraint.maxLength", "constraint.pattern"], "cases": ["engine/notChecked"], "requirements": ["R2", "R5"], "packs": ["intent.core", "intent.domain", "intent.efcore", "intent.dataannotations"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "customer-email", "type": "Attribute", "name": "Email", "typeRef": { "type": "string", "nullable": true }, "stereotypes": { "Text Limits": { "Max Length": 256 } } },
+              { "id": "customer-country-code", "type": "Attribute", "name": "CountryCode", "typeRef": { "type": "string" }, "stereotypes": { "Regular Expression": { "Pattern": "^[A-Z]{2}$" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Shop.Domain/Customer.cs
+namespace Shop.Domain;
+
+public class Customer
+{
+    public Guid Id { get; set; }
+
+    public string? Email { get; set; }
+
+    public string CountryCode { get; set; } = "";
+}
+```
+
+```csharp file src/Shop.Infrastructure/CustomerConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure;
+
+public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
+{
+    public void Configure(EntityTypeBuilder<Customer> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.Property(x => x.Email)
+            .HasMaxLength(256);
+
+        builder.Property(x => x.CountryCode)
+            .IsRequired()
+            .HasMaxLength(2);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "constraint.maxLength", "element": "customer-email", "outcome": "verified", "expected": "256", "actual": "256", "at": "src/Shop.Infrastructure/CustomerConfiguration.cs:14" },
+    { "kind": "constraint.pattern", "element": "customer-country-code", "outcome": "cantVerify", "reason": "notChecked" }
+  ],
+  "findings": [
+    { "rule": "engine/notChecked", "severity": "info", "count": 1, "messageContains": "Not checked: 1 Regular Expression pattern (Domain 1)." },
+    { "rule": "claim/constraint.pattern", "count": 0 }
+  ]
+}
+```
+
+## ef-column-length-contradicted
+
+The configuration now gives `Email`'s column a length of 200, which the model's 256 contradicts.
+
+```json case
+{ "phase": 4, "base": "ef-column-length", "kinds": ["constraint.maxLength"], "requirements": ["R1", "R3"], "packs": ["intent.core", "intent.domain", "intent.efcore", "intent.dataannotations"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Infrastructure/CustomerConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure;
+
+public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
+{
+    public void Configure(EntityTypeBuilder<Customer> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.Property(x => x.Email)
+            .HasMaxLength(200);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "constraint.maxLength", "element": "customer-email", "outcome": "contradicted", "expected": "256", "actual": "200", "at": "src/Shop.Infrastructure/CustomerConfiguration.cs:14" }
+  ],
+  "findings": [
+    { "rule": "claim/constraint.maxLength", "severity": "error", "subject": "customer-email", "messageContains": "model `256`, code `200`" }
+  ]
+}
+```
+
+## fluentvalidation-entity-validator
+
+`Customer` has a FluentValidation validator of its own, which states its constraints: `Email`'s maximum length and pattern hold there, read before EF Core's column length. A command's validator would not count: it isn't the entity's code.
+
+```json case
+{ "phase": 4, "base": "ef-column-length", "kinds": ["constraint.maxLength", "constraint.pattern"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore", "intent.dataannotations", "intent.fluentvalidation"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Domain/CustomerValidator.cs
+using FluentValidation;
+
+namespace Shop.Domain;
+
+public class CustomerValidator : AbstractValidator<Customer>
+{
+    public CustomerValidator()
+    {
+        RuleFor(c => c.Email).MaximumLength(256);
+        RuleFor(c => c.CountryCode).Matches("^[A-Z]{2}$");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "constraint.maxLength", "element": "customer-email", "outcome": "verified", "expected": "256", "actual": "256", "at": "src/Shop.Domain/CustomerValidator.cs:9" },
+    { "kind": "constraint.pattern", "element": "customer-country-code", "outcome": "verified", "expected": "^[A-Z]{2}$", "actual": "^[A-Z]{2}$", "at": "src/Shop.Domain/CustomerValidator.cs:10" }
+  ],
+  "findings": [
+    { "rule": "engine/notChecked", "count": 0 }
+  ]
+}
+```

@@ -32,7 +32,7 @@ internal sealed class EfCoreReader : ICodeReader
         var model = new EfCoreModel();
         foreach (var (file, tree) in csharp.Trees)
         {
-            Read(tree.GetRoot(), file, model, csharp);
+            Read(tree.GetRoot(), file, model, csharp, graph);
         }
 
         // EF Core is in the code when it configures an entity or declares a DbContext; otherwise it reads nothing, so its
@@ -69,14 +69,14 @@ internal sealed class EfCoreReader : ICodeReader
         }
     }
 
-    private static void Read(SyntaxNode root, string file, EfCoreModel model, CSharpSyntax csharp)
+    private static void Read(SyntaxNode root, string file, EfCoreModel model, CSharpSyntax csharp, CodeGraph graph)
     {
         foreach (var invocation in root.DescendantNodes().OfType<InvocationExpressionSyntax>())
         {
             if (invocation.Expression is MemberAccessExpressionSyntax { Name: GenericNameSyntax { Identifier.Text: "Entity", TypeArgumentList.Arguments: [var entityType] } }
                 && invocation.ArgumentList.Arguments is [{ Expression: SimpleLambdaExpressionSyntax lambda }])
             {
-                Configure(model, Name(entityType), lambda.Parameter.Identifier.Text, lambda.Body, file, csharp);
+                Configure(model, Name(entityType), lambda.Parameter.Identifier.Text, lambda.Body, file, csharp, graph);
             }
             else if (invocation.Expression is MemberAccessExpressionSyntax { Name: GenericNameSyntax { Identifier.Text: "Entity", TypeArgumentList.Arguments: [var chainedType] } }
                      && invocation.ArgumentList.Arguments.Count == 0 && invocation.Parent is MemberAccessExpressionSyntax)
@@ -104,12 +104,21 @@ internal sealed class EfCoreReader : ICodeReader
                 && method.ParameterList.Parameters is [{ Type: GenericNameSyntax { Identifier.Text: "EntityTypeBuilder", TypeArgumentList.Arguments: [var entityType] } } parameter]
                 && ((SyntaxNode?)method.Body ?? method.ExpressionBody) is { } body)
             {
-                Configure(model, Name(entityType), parameter.Identifier.Text, body, file, csharp);
+                Configure(model, Name(entityType), parameter.Identifier.Text, body, file, csharp, graph);
                 if (method.FirstAncestorOrSelf<TypeDeclarationSyntax>() is { } configuration)
                 {
                     model.Configurations[configuration.Identifier.Text] = Name(entityType);
                     model.Entities[Name(entityType)].ConfigurationClasses.Add((configuration.Identifier.Text, SpanOf(configuration, file)));
                 }
+            }
+            else if (method.ParameterList.Parameters.FirstOrDefault(x => x.Type is GenericNameSyntax { Identifier.Text: "OwnedNavigationBuilder", TypeArgumentList.Arguments.Count: 2 }) is { Type: GenericNameSyntax owned } builder
+                     && ((SyntaxNode?)method.Body ?? method.ExpressionBody) is { } ownedBody)
+            {
+                // An owned type's configuration in a method of its own, handed to OwnsOne or OwnsMany as a method group:
+                // ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder) configures OrderItem, which Order owns.
+                var ownedType = Name(owned.TypeArgumentList.Arguments[1]);
+                Configure(model, ownedType, builder.Identifier.Text, ownedBody, file, csharp, graph);
+                model.Entities[ownedType].Owners.Add(Name(owned.TypeArgumentList.Arguments[0]));
             }
         }
 
@@ -269,7 +278,7 @@ internal sealed class EfCoreReader : ICodeReader
         context.MappedAt.TryAdd(name, SpanOf(at, file));
     }
 
-    private static void Configure(EfCoreModel model, string entity, string builder, SyntaxNode body, string file, CSharpSyntax csharp)
+    private static void Configure(EfCoreModel model, string entity, string builder, SyntaxNode body, string file, CSharpSyntax csharp, CodeGraph graph)
     {
         var config = Config(model, entity, body, file);
         // An expression-bodied lambda's body is the chain itself: Entity<UserActivity>(x => x.HasKey(...)).
@@ -279,8 +288,59 @@ internal sealed class EfCoreReader : ICodeReader
             if (calls.Count > 0 && calls[0].Receiver == builder)
             {
                 Add(config, calls);
+                Owned(model, entity, First(chain), file, csharp, graph);
             }
         }
+    }
+
+    /// <summary>
+    /// An owned type configured inline, its builder a lambda given to <c>OwnsOne</c> or <c>OwnsMany</c>:
+    /// <c>builder.OwnsMany(o =&gt; o.Items, i =&gt; i.Property(x =&gt; x.UnitPrice).HasPrecision(18, 2))</c> configures the type
+    /// the navigation holds, as named by the call's type argument (<c>OwnsOne&lt;Address&gt;(...)</c>) or else the owner's
+    /// member of that name. A builder given as a method group is read where the method is declared (<see cref="Read(SyntaxNode, string, EfCoreModel, CSharpSyntax, CodeGraph)"/>).
+    /// </summary>
+    private static void Owned(EfCoreModel model, string owner, InvocationExpressionSyntax owns, string file, CSharpSyntax csharp, CodeGraph graph)
+    {
+        if (owns.Expression is not MemberAccessExpressionSyntax { Name.Identifier.Text: "OwnsOne" or "OwnsMany" } access
+            || owns.ArgumentList.Arguments.LastOrDefault()?.Expression is not LambdaExpressionSyntax lambda
+            || Parameter(lambda) is not { } parameter
+            || owns.ArgumentList.Arguments.FirstOrDefault()?.Expression is not LambdaExpressionSyntax navigation
+            || Selected(navigation).FirstOrDefault() is not { } name)
+        {
+            return;
+        }
+
+        var owned = access.Name is GenericNameSyntax { TypeArgumentList.Arguments: [var typed] } ? Name(typed) : HeldBy(graph, owner, name);
+        if (owned is not null)
+        {
+            Configure(model, owned, parameter, lambda.Body, file, csharp, graph);
+            model.Entities[owned].Owners.Add(owner);
+        }
+
+        static string? Parameter(LambdaExpressionSyntax lambda) => lambda switch
+        {
+            SimpleLambdaExpressionSyntax simple => simple.Parameter.Identifier.Text,
+            ParenthesizedLambdaExpressionSyntax { ParameterList.Parameters: [var only] } => only.Identifier.Text,
+            _ => null
+        };
+    }
+
+    /// <summary>The type an entity's navigation holds, by the member's declared type: <c>ICollection&lt;OrderItem&gt;</c> holds <c>OrderItem</c>.</summary>
+    private static string? HeldBy(CodeGraph graph, string owner, string navigation) =>
+        graph.TypesNamed(owner).SelectMany(graph.MembersOf).FirstOrDefault(x => x.Name == navigation && x.Kind is "property" or "field")?.Type is { } type
+            ? type is { IsArray: false, Arguments: [var item] } ? item.Name : type.Name
+            : null;
+
+    /// <summary>A chain's first call: <c>OwnsOne(...)</c> in <c>builder.OwnsOne(...).Navigation(...).IsRequired()</c>.</summary>
+    private static InvocationExpressionSyntax First(InvocationExpressionSyntax chain)
+    {
+        var first = chain;
+        while (first.Expression is MemberAccessExpressionSyntax { Expression: InvocationExpressionSyntax inner })
+        {
+            first = inner;
+        }
+
+        return first;
     }
 
     private static EntityConfig Config(EfCoreModel model, string entity, SyntaxNode at, string file)

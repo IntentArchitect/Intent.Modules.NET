@@ -180,7 +180,7 @@ public sealed partial class DriftEngine
         else
         {
             findings.AddRange(ScopeFindings());
-            findings.AddRange(_claims.Where(x => x.Outcome != "verified" && x.Reason is not "blocked" && !NotStated(x)).Select(Report));
+            findings.AddRange(_claims.Where(x => x.Outcome != "verified" && x.Reason is not ("blocked" or "notChecked") && !NotStated(x)).Select(Report));
             // One note per language and per what its code leaves unstated, a type or a nullability, since each says why and
             // how to state it.
             findings.AddRange(_claims.Where(NotStated)
@@ -188,6 +188,11 @@ public sealed partial class DriftEngine
                 .OrderBy(x => x.Key.Language, StringComparer.Ordinal)
                 .ThenBy(x => x.Key.Untyped)
                 .Select(x => NotStatedFinding(x.ToList(), x.Key.Untyped)));
+            // One note per reason a reader gave for leaving claims unchecked (ClaimReading.NotChecked).
+            findings.AddRange(_claims.Where(x => x.Reason == "notChecked")
+                .GroupBy(x => x.Reading?.Detail ?? "", StringComparer.Ordinal)
+                .OrderBy(x => x.Key, StringComparer.Ordinal)
+                .Select(x => NotCheckedFinding(x.ToList(), x.Key)));
 
             Timed("rules", () => findings.AddRange(Rules()));
             Timed("optin", () => findings.AddRange(OptIn(findings)));
@@ -298,6 +303,19 @@ public sealed partial class DriftEngine
         return new Finding("engine/notStated", ScopeArea, "Code", "info",
             $"Not checked: {claims.Count} {what} ({string.Join(", ", designers)}). {why} Files: {string.Join(", ", folders)}.",
             new Anchor(Text: untyped ? "types" : "nullability"));
+    }
+
+    /// <summary>
+    /// The claims a reader left unchecked for one reason (<see cref="ClaimReading.NotChecked"/>): how many of each label, by
+    /// designer, then the reason. Info, so it goes to the Software Factory log and never to the drift report.
+    /// </summary>
+    private static Finding NotCheckedFinding(IReadOnlyList<Claim> claims, string why)
+    {
+        var labels = claims.GroupBy(x => x.Definition.Label).OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => $"{x.Count()} {x.Key}");
+        var designers = claims.GroupBy(x => x.Designer).OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => $"{x.Key} {x.Count()}");
+        return new Finding("engine/notChecked", ScopeArea, "ModelCode", "info",
+            $"Not checked: {string.Join(", ", labels)} ({string.Join(", ", designers)}). {why}",
+            new Anchor(Text: why));
     }
 
     /// <summary>Rows that need attention, and the coverage listing (R15, R23, R24).</summary>

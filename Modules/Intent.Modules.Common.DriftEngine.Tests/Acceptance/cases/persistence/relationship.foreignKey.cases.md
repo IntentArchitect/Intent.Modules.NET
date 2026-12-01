@@ -195,6 +195,171 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 }
 ```
 
+## composition-owns-many
+
+A composite association is configured either way, and its foreign key is read from either. With `OwnsMany`, the part's builder states the key from its side: `WithOwner().HasForeignKey(...)`, here in a method handed over as a method group, as Intent's EF Core module writes it. The key's name isn't EF Core's convention, so only the builder states it.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.foreignKey"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-item", "type": "Class", "name": "OrderItem",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-item-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-item-placed-order-id", "type": "Attribute", "name": "PlacedOrderId", "typeRef": { "type": "guid" },
+                "stereotypes": { "Foreign Key": { "Association": { "ref": "order-items" } } } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-items", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-item", "name": "OrderItems", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual ICollection<OrderItem> OrderItems { get; set; } = [];
+}
+```
+
+```csharp file src/Domain/OrderItem.cs
+namespace Ordering.Domain;
+
+public class OrderItem
+{
+    public Guid Id { get; set; }
+
+    public Guid PlacedOrderId { get; set; }
+
+    public Guid SourceOrderId { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.OwnsMany(x => x.OrderItems, ConfigureOrderItems);
+    }
+
+    public static void ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder)
+    {
+        builder.WithOwner().HasForeignKey(x => x.PlacedOrderId);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "order-items", "outcome": "verified", "expected": "PlacedOrderId", "actual": "PlacedOrderId",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:16" }
+  ]
+}
+```
+
+## composition-owns-many-contradicted
+
+The part's builder is a lambda given to `OwnsMany`, and it names `SourceOrderId` as the key where the model marks `PlacedOrderId`.
+
+```json case
+{ "phase": 4, "base": "composition-owns-many", "kinds": ["relationship.foreignKey"], "requirements": ["R1", "R14"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.OwnsMany(x => x.OrderItems, item => item.WithOwner().HasForeignKey(x => x.SourceOrderId));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "order-items", "outcome": "contradicted", "expected": "PlacedOrderId", "actual": "SourceOrderId" }
+  ],
+  "findings": [
+    { "rule": "claim/relationship.foreignKey", "severity": "error", "subject": "order-items", "messageContains": "code `SourceOrderId`" }
+  ]
+}
+```
+
+## composition-has-many
+
+The same composition configured with `HasMany` from the owner, the part mapped as an entity of its own: the key is read from the chain's `HasForeignKey`, as with `OwnsMany`.
+
+```json case
+{ "phase": 4, "base": "composition-owns-many", "kinds": ["relationship.foreignKey"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasMany(x => x.OrderItems).WithOne().HasForeignKey(x => x.PlacedOrderId).IsRequired();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "order-items", "outcome": "verified", "expected": "PlacedOrderId", "actual": "PlacedOrderId",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:11" }
+  ]
+}
+```
+
 ## contradicted-not-stated
 
 The model marks `PurchaserId` as the foreign key, but the configuration has no `HasForeignKey`, and EF Core's convention looks for `BuyerId`, which `Order` doesn't have: it would add a shadow `BuyerId`, not use `PurchaserId`. The code doesn't state the modelled key, so it is contradicted, with the code side "not stated" (decision 4).

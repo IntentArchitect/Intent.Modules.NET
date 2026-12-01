@@ -25,7 +25,7 @@
   "$defs": {
     "location": { "type": "string", "pattern": "^[^:]+:[0-9]+$", "description": "path:line, the path relative to the output folder" },
     "outcome": { "enum": ["verified", "contradicted", "cantVerify"] },
-    "reason": { "enum": ["notFound", "ambiguous", "unreadable", "outOfScope", "blocked", "noRule", "unresolved", "readerFailed", "ruleFailed"] },
+    "reason": { "enum": ["notFound", "ambiguous", "unreadable", "outOfScope", "blocked", "noRule", "unresolved", "notChecked", "readerFailed", "ruleFailed"] },
     "claim": {
       "type": "object",
       "required": ["kind", "element"],

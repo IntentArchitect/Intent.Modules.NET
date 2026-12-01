@@ -228,4 +228,12 @@ public sealed class ClaimReading
     /// <summary>The value can't be read: <paramref name="reason"/> as claims-and-findings.md names it (<c>unresolved</c>, <c>ambiguous</c>, ...).</summary>
     public static ClaimReading CantVerify(string reason, string detail, Span? at = null, IReadOnlyList<Span>? candidates = null) =>
         new("cantVerify", null, at, reason, detail, candidates);
+
+    /// <summary>
+    /// The code has no place of its own to state it, so it isn't checked: a Domain attribute's constraint on an entity whose
+    /// own code validates nothing, which the application enforces on the commands that set it. It is can't verify,
+    /// <c>notChecked</c>, with no finding of its own: one <c>engine/notChecked</c> info note per <paramref name="why"/> lists
+    /// them in the Software Factory log, so nothing is skipped silently and the drift report holds only drift.
+    /// </summary>
+    public static ClaimReading NotChecked(string why) => new("cantVerify", null, null, "notChecked", why);
 }

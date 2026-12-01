@@ -99,12 +99,12 @@ public class Customer
 }
 ```
 
-## no-rule-without-data-annotations
+## not-checked-without-own-validation
 
-No member of `Customer` carries a DataAnnotations validation attribute, so the type validates some other way: can't verify, `noRule`.
+No member of `Customer` carries a DataAnnotations validation attribute and no validator validates `Customer` itself, so the entity's own code states nothing about its constraints: the application enforces them some other way, such as on the commands that set them, which the model doesn't tie to the attribute. Each is can't verify, `notChecked`, with no finding of its own, and one `engine/notChecked` info note lists them (user decision, 2026-12-01).
 
 ```json case
-{ "phase": 4, "base": "verified", "kinds": ["constraint.email", "constraint.url"], "requirements": ["R5"], "packs": ["intent.core", "intent.domain", "intent.dataannotations"], "language": "csharp" }
+{ "phase": 4, "base": "verified", "kinds": ["constraint.email", "constraint.url"], "cases": ["engine/notChecked"], "requirements": ["R5"], "packs": ["intent.core", "intent.domain", "intent.dataannotations"], "language": "csharp" }
 ```
 
 ```csharp file src/Shop.Domain/Customer.cs
@@ -123,8 +123,13 @@ public class Customer
 ```json expect
 {
   "claims": [
-    { "kind": "constraint.email", "element": "customer-email", "outcome": "cantVerify", "reason": "noRule" },
-    { "kind": "constraint.url", "element": "customer-website", "outcome": "cantVerify", "reason": "noRule" }
+    { "kind": "constraint.email", "element": "customer-email", "outcome": "cantVerify", "reason": "notChecked" },
+    { "kind": "constraint.url", "element": "customer-website", "outcome": "cantVerify", "reason": "notChecked" }
+  ],
+  "findings": [
+    { "rule": "engine/notChecked", "severity": "info", "count": 1, "messageContains": "Not checked: 1 Base64 constraint, 1 Email constraint, 1 Url constraint (Domain 3). Their entity's own code doesn't state them" },
+    { "rule": "claim/constraint.email", "count": 0 },
+    { "rule": "claim/constraint.url", "count": 0 }
   ]
 }
 ```

@@ -237,7 +237,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
 
         var receiverType = receiver is null ? Unknown : TypesOf(receiver, before, depth);
         var typed = receiverType is { Known: true, Types: [var only] } ? only : null;
-        var written = receiver is null ? null : Normalise(receiver);
+        var written = receiver is null ? null : Normalise(Unsuppressed(receiver));
         return (name, written, typed, graph.Targets(name, written, typed, arguments, owner));
     }
 
@@ -448,6 +448,9 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
         {
             case ParenthesizedExpressionSyntax parenthesized:
                 return TypesOf(parenthesized.Expression, before, depth);
+            // customer.Addresses! is customer.Addresses: the ! only quiets a nullable warning.
+            case PostfixUnaryExpressionSyntax suppressed when suppressed.IsKind(SyntaxKind.SuppressNullableWarningExpression):
+                return TypesOf(suppressed.Operand, before, depth);
             case ObjectCreationExpressionSyntax creation:
                 return ([Created(creation)], true);
             case CastExpressionSyntax cast:
@@ -938,4 +941,14 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     private TypeRefNode OwnerRef() => new() { Text = owner.Name, Name = owner.Name, QualifiedName = owner.Namespace.Length == 0 ? owner.Name : $"{owner.Namespace}.{owner.Name}" };
 
     private static string Normalise(SyntaxNode node) => Whitespace.Replace(node.ToString(), " ").Trim();
+
+    /// <summary>
+    /// An expression without its <c>!</c>s, which only quiet the compiler's nullable warnings: what a call is made on is the
+    /// same member whether the code writes <c>customer.Addresses!</c> or <c>customer.Addresses</c>.
+    /// </summary>
+    private static ExpressionSyntax Unsuppressed(ExpressionSyntax expression)
+    {
+        var suppressed = expression.DescendantNodesAndSelf().OfType<PostfixUnaryExpressionSyntax>().Where(x => x.IsKind(SyntaxKind.SuppressNullableWarningExpression)).ToList();
+        return suppressed.Count == 0 ? expression : expression.ReplaceNodes(suppressed, (_, rewritten) => ((PostfixUnaryExpressionSyntax)rewritten).Operand);
+    }
 }

@@ -92,6 +92,368 @@ public class BuyerConfiguration : IEntityTypeConfiguration<Buyer>
 }
 ```
 
+## verified-composition-owns-many
+
+A composite association is configured either way: `HasMany` with the part's own configuration (above), or `OwnsMany`, here with the part's builder a method handed over as a method group, as Intent's EF Core module writes it. An owned type has exactly one owner, so `OwnsMany` states the `Order` end is `1`, as the model does.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.multiplicity"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-item", "type": "Class", "name": "OrderItem",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-item-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "discount", "type": "Class", "name": "Discount",
+            "children": [
+              { "id": "discount-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-items", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-item", "name": "OrderItems", "multiplicity": "*", "navigable": true } },
+        { "id": "order-item-discounts", "type": "Association",
+          "source": { "element": "order-item", "name": "OrderItem", "multiplicity": "1", "navigable": false },
+          "target": { "element": "discount", "name": "Discounts", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual ICollection<OrderItem> OrderItems { get; set; } = [];
+}
+```
+
+```csharp file src/Domain/OrderItem.cs
+namespace Ordering.Domain;
+
+public class OrderItem
+{
+    public Guid Id { get; set; }
+
+    public Guid OrderId { get; set; }
+
+    public virtual ICollection<Discount> Discounts { get; set; } = [];
+}
+```
+
+```csharp file src/Domain/Discount.cs
+namespace Ordering.Domain;
+
+public class Discount
+{
+    public Guid Id { get; set; }
+
+    public Guid OrderItemId { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsMany(x => x.OrderItems, ConfigureOrderItems);
+    }
+
+    public static void ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder)
+    {
+        builder.WithOwner().HasForeignKey(x => x.OrderId);
+
+        builder.HasKey(x => x.Id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.multiplicity", "element": "order-items", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:13" }
+  ]
+}
+```
+
+## verified-composition-owns-one
+
+`Payment` is owned by `Order`, its builder a lambda given to `OwnsOne`, as hand-written code often writes it: the `Order` end is `1`.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.multiplicity"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "payment", "type": "Class", "name": "Payment",
+            "children": [
+              { "id": "payment-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-payment", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "payment", "name": "Payment", "multiplicity": "0..1", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual Payment? Payment { get; set; }
+}
+```
+
+```csharp file src/Domain/Payment.cs
+namespace Ordering.Domain;
+
+public class Payment
+{
+    public Guid Id { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsOne(x => x.Payment, payment =>
+        {
+            payment.WithOwner().HasForeignKey(x => x.Id);
+        });
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.multiplicity", "element": "order-payment", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:13" }
+  ]
+}
+```
+
+## verified-composition-owned-within-owned
+
+An owned type owns a part of its own: `OrderItem`'s builder (a method group) gives `Discounts` to `OwnsMany`, whose builder is a lambda. The owned builder is `OrderItem`'s configuration, so both ends are read: each `1`.
+
+```json case
+{ "phase": 4, "base": "verified-composition-owns-many", "kinds": ["relationship.multiplicity"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsMany(x => x.OrderItems, ConfigureOrderItems);
+    }
+
+    public static void ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder)
+    {
+        builder.WithOwner().HasForeignKey(x => x.OrderId);
+
+        builder.OwnsMany(x => x.Discounts, discount => discount.WithOwner().HasForeignKey(x => x.OrderItemId));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.multiplicity", "element": "order-items", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:13" },
+    { "kind": "relationship.multiplicity", "element": "order-item-discounts", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:20" }
+  ]
+}
+```
+
+## verified-composition-owned-within-has
+
+The two ways mix, as when nested owned types don't work for a provider: `Order`'s items are configured with `HasMany` and their own configuration, which gives `Discounts` to `OwnsMany`. Each composite end reads as `1`.
+
+```json case
+{ "phase": 4, "base": "verified-composition-owns-many", "kinds": ["relationship.multiplicity"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.HasMany(x => x.OrderItems).WithOne().HasForeignKey(x => x.OrderId).IsRequired();
+    }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderItemConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure.Persistence;
+
+public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
+{
+    public void Configure(EntityTypeBuilder<OrderItem> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsMany(x => x.Discounts, ConfigureDiscounts);
+    }
+
+    public static void ConfigureDiscounts(OwnedNavigationBuilder<OrderItem, Discount> builder)
+    {
+        builder.WithOwner().HasForeignKey(x => x.OrderItemId);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.multiplicity", "element": "order-items", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:13" },
+    { "kind": "relationship.multiplicity", "element": "order-item-discounts", "outcome": "verified", "expected": "1", "actual": "1",
+      "at": "src/Infrastructure/Persistence/OrderItemConfiguration.cs:13" }
+  ]
+}
+```
+
+## contradicted-owned-optional-owner
+
+The model makes the `Order` end `0..1`, so an item may have no order, but `OwnsMany` gives every item exactly one owner.
+
+```json case
+{ "phase": 4, "base": "verified-composition-owns-many", "kinds": ["relationship.multiplicity"], "requirements": ["R1", "R3"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-item", "type": "Class", "name": "OrderItem",
+            "children": [
+              { "id": "order-item-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-items", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "0..1", "navigable": false },
+          "target": { "element": "order-item", "name": "OrderItems", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.multiplicity", "element": "order-items", "outcome": "contradicted", "expected": "0..1", "actual": "1" }
+  ],
+  "findings": [
+    { "rule": "claim/relationship.multiplicity", "severity": "error", "subject": "order-items" }
+  ]
+}
+```
+
 ## contradicted-optional-owner
 
 The configuration makes the relationship optional, `IsRequired(false)`: a payment method may have no buyer. The model's `Buyer` end is `1`, so the claim is contradicted, and the finding shows both values (R14).

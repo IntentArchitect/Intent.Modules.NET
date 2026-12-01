@@ -329,3 +329,150 @@ public class Order {
   ]
 }
 ```
+
+## ef-composition-owns-many
+
+Over EF Core, the join column is the column of the property the relationship's `HasForeignKey` names. A composite association is configured either way: here with `OwnsMany`, the lines' builder a method handed over as a method group, whose `WithOwner().HasForeignKey(...)` names the key and whose `HasColumnName` names its column.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.joinColumn"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-line", "type": "Class", "name": "OrderLine",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-line-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-lines", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-line", "name": "Lines", "multiplicity": "*", "navigable": true,
+            "stereotypes": { "Foreign Key": { "Column Name": "order_id" } } } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual ICollection<OrderLine> Lines { get; set; } = [];
+}
+```
+
+```csharp file src/Domain/OrderLine.cs
+namespace Shop.Domain;
+
+public class OrderLine
+{
+    public Guid Id { get; set; }
+
+    public Guid OrderId { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.OwnsMany(x => x.Lines, ConfigureLines);
+    }
+
+    public static void ConfigureLines(OwnedNavigationBuilder<Order, OrderLine> builder)
+    {
+        builder.WithOwner().HasForeignKey(x => x.OrderId);
+
+        builder.Property(x => x.OrderId)
+            .HasColumnName("order_id");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.joinColumn", "element": "order-lines", "outcome": "verified", "expected": "order_id", "actual": "order_id",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:19" }
+  ]
+}
+```
+
+## ef-composition-has-many
+
+The same composition configured with `HasMany` from the owner, and the lines mapped as an entity of their own whose configuration names the key's column.
+
+```json case
+{ "phase": 4, "base": "ef-composition-owns-many", "kinds": ["relationship.joinColumn"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasMany(x => x.Lines).WithOne().HasForeignKey(x => x.OrderId).IsRequired();
+    }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderLineConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class OrderLineConfiguration : IEntityTypeConfiguration<OrderLine>
+{
+    public void Configure(EntityTypeBuilder<OrderLine> builder)
+    {
+        builder.Property(x => x.OrderId)
+            .HasColumnName("order_id");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.joinColumn", "element": "order-lines", "outcome": "verified", "expected": "order_id", "actual": "order_id",
+      "at": "src/Infrastructure/Persistence/OrderLineConfiguration.cs:12" }
+  ]
+}
+```

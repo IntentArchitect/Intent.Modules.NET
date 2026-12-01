@@ -32,7 +32,7 @@ internal sealed partial class EfCoreClaims : IClaimReader
         "entity.persisted", "table.name", "table.schema", "key", "index.columns", "index.unique", "index.filter", "index.name", "relationship.foreignKey", "relationship.multiplicity", "table.kind", "column.name", "column.type",
         "column.textType", "column.maxLength", "column.precision", "column.scale", "column.default", "column.defaultSql", "key.generated", "member.nullable", "member.exists",
         "column.mapped", "column.owned", "column.enumStorage", "column.version", "column.backingField", "column.hilo", "relationship.onDelete",
-        "relationship.reference", "relationship.navigable", "relationship.joinColumn"
+        "relationship.reference", "relationship.navigable", "relationship.joinColumn", "constraint.maxLength"
     };
 
     /// <summary>
@@ -120,6 +120,8 @@ internal sealed partial class EfCoreClaims : IClaimReader
                 return Navigable(context, model);
             case "relationship.joinColumn":
                 return JoinColumn(context, model);
+            case "constraint.maxLength":
+                return MaxLengthConstraint(context, model);
             default:
             {
                 // A member the code lacks is configured, if at all, by the attribute's name, and has no annotations.
@@ -170,6 +172,31 @@ internal sealed partial class EfCoreClaims : IClaimReader
                     : Value(value, at ?? where);
             }
         }
+    }
+
+    /// <summary>
+    /// A Domain attribute's maximum length constraint (<c>intent.constraints</c>), as its entity's own code states it: the
+    /// column's length the configuration gives, <c>HasMaxLength(256)</c> or a sized text type (<c>HasColumnType("nvarchar(256)")</c>),
+    /// which the database enforces on every save (user decision, 2026-12-01). Only a stated length answers: a configuration
+    /// silent on it leaves the claim to another reader, and with none, to not checked. A collection's Text Limits limit each
+    /// item, which a column's length doesn't state. It reads a constraint the model states, never <c>unmodelled.value</c>'s
+    /// probe of one it leaves unset: a column's length the model doesn't state is the column's (<c>column.maxLength</c>), reported once.
+    /// </summary>
+    private static ClaimReading? MaxLengthConstraint(ClaimContext context, EfCoreModel model)
+    {
+        if (context.ClaimOn(context.Element, context.Kind) is null
+            || context.Member is not { } member || context.Element.TypeReference?.IsCollection == true
+            || context.Owner(context.Element) is not { } element || context.TypeOf(element) is not { } owner
+            || EntityOf(context, model, owner) is not { } entity)
+        {
+            return null;
+        }
+
+        var arguments = new Arguments(context);
+        var (value, at) = Column("column.maxLength", entity.Properties.GetValueOrDefault(member.Name) ?? [], member, arguments);
+        return value is not null && at is { } stated ? ClaimReading.Stated(value, stated)
+            : arguments.Unread is { } unread ? arguments.Unreadable(unread)
+            : null;
     }
 
     /// <summary>
@@ -633,17 +660,23 @@ internal sealed partial class EfCoreClaims : IClaimReader
         // principal's HasMany or HasOne by its navigation back, its WithOne naming the dependent's when it names one. Another
         // relationship's inverse may share a name (several principals' bids), so the far end's name alone never decides.
         var principal = key.Principal is null ? null : context.TypeOf(key.Principal);
+        var dependentConfig = EntityOf(context, model, dependent);
+        var principalConfig = principal is null ? null : EntityOf(context, model, principal);
         static bool Starts(FluentCall first, string? navigation, string? toward) =>
             first.Name is "HasOne" or "HasMany"
             && (navigation is not null ? first.Selected is [var named] && named == navigation : first.Selected.Count == 0 && first.TypeArguments.Any(x => x.Name == toward));
-        bool FromDependent(IReadOnlyList<FluentCall> chain) => Starts(chain[0], key.DependentNavigation, principal?.Name);
+        // A composite relationship is the same whether the code configures it with HasMany and the part's own configuration or
+        // with OwnsMany: an owned type's WithOwner() chain is its relationship to the principal that owns it, as the dependent's
+        // HasOne is (WithOwner().HasForeignKey(x => x.OrderId)), naming the dependent's navigation back if it has one.
+        bool OwnedBy(FluentCall first) =>
+            first.Name == "WithOwner" && principal is not null && dependentConfig!.Owners.Contains(principal.Name)
+            && (first.Selected.Count == 0 || first.Selected is [var named] && named == key.DependentNavigation);
+        bool FromDependent(IReadOnlyList<FluentCall> chain) => Starts(chain[0], key.DependentNavigation, principal?.Name) || OwnedBy(chain[0]);
         bool FromPrincipal(IReadOnlyList<FluentCall> chain)
         {
             var with = chain.FirstOrDefault(c => c.Name is "WithOne" or "WithMany");
             return Starts(chain[0], key.PrincipalNavigation, dependent.Name) && (with is null || with.Selected.Count == 0 || with.Selected[0] == key.DependentNavigation);
         }
-        var dependentConfig = EntityOf(context, model, dependent);
-        var principalConfig = principal is null ? null : EntityOf(context, model, principal);
         var chains = (dependentConfig?.Chains.Where(FromDependent) ?? []).Concat(principalConfig?.Chains.Where(FromPrincipal) ?? []).Distinct().ToList();
         var stated = chains.Select(chain => chain.LastOrDefault(c => c.Name == "HasForeignKey")).OfType<FluentCall>().ToList();
         if (stated.Count > 1)

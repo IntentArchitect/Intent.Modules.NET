@@ -642,3 +642,137 @@ public sealed class CloseAccountUseCase
   ]
 }
 ```
+
+## ef-owned-item-removed-null-forgiving
+
+`DeleteAddressCommand` deletes an `Address` by removing it from its `Customer`'s addresses, which EF Core deletes as an owned item. The code writes `customer.Addresses!.Remove(address)`: the `!` only quiets a nullable warning, so the removal is made on the `Addresses` property, a collection of `Address`.
+
+```json case
+{ "phase": 4, "kinds": ["intent.deletes"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "address", "type": "Class", "name": "Address",
+            "children": [
+              { "id": "address-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "address-line1", "type": "Attribute", "name": "Line1", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "customer-addresses", "type": "Association",
+          "source": { "element": "customer", "name": "Customer", "multiplicity": "1", "navigable": false },
+          "target": { "element": "address", "name": "Addresses", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Ordering.Application",
+        "elements": [
+          { "id": "delete-address", "type": "Command", "name": "DeleteAddressCommand",
+            "children": [
+              { "id": "delete-address-customer-id", "type": "DTO-Field", "name": "CustomerId", "typeRef": { "type": "guid" } },
+              { "id": "delete-address-address-id", "type": "DTO-Field", "name": "AddressId", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "delete-address-deletes-address", "type": "Delete Entity Action",
+          "source": { "element": "delete-address" }, "target": { "element": "address" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/Customer.cs
+namespace Ordering.Domain;
+
+public class Customer
+{
+    public Guid Id { get; set; }
+
+    public virtual ICollection<Address>? Addresses { get; set; } = [];
+}
+```
+
+```csharp file src/Ordering.Domain/Address.cs
+namespace Ordering.Domain;
+
+public class Address
+{
+    public Guid Id { get; set; }
+
+    public string Line1 { get; set; } = "";
+}
+```
+
+```csharp file src/Ordering.Domain/IEFRepository.cs
+namespace Ordering.Domain;
+
+public interface IEFRepository<TDomain, TPersistence>
+{
+    void Add(TDomain entity);
+
+    void Remove(TDomain entity);
+}
+```
+
+```csharp file src/Ordering.Domain/ICustomerRepository.cs
+namespace Ordering.Domain;
+
+public interface ICustomerRepository : IEFRepository<Customer, Customer>
+{
+    Task<Customer?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default);
+}
+```
+
+```csharp file src/Ordering.Application/Customers/DeleteAddressCommand.cs
+namespace Ordering.Application.Customers;
+
+public record DeleteAddressCommand(Guid CustomerId, Guid AddressId) : IRequest;
+```
+
+```csharp file src/Ordering.Application/Customers/DeleteAddressCommandHandler.cs
+using Ordering.Domain;
+
+namespace Ordering.Application.Customers;
+
+public class DeleteAddressCommandHandler(ICustomerRepository customerRepository) : IRequestHandler<DeleteAddressCommand>
+{
+    public async Task Handle(DeleteAddressCommand request, CancellationToken cancellationToken)
+    {
+        var customer = await customerRepository.FindByIdAsync(request.CustomerId, cancellationToken);
+        var address = customer?.Addresses?.SingleOrDefault(a => a.Id == request.AddressId);
+        if (customer is null || address is null)
+        {
+            throw new InvalidOperationException($"Address '{request.AddressId}' was not found.");
+        }
+
+        customer.Addresses!.Remove(address);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.deletes", "element": "delete-address-deletes-address", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Ordering.Application/Customers/DeleteAddressCommandHandler.cs:16" }
+  ]
+}
+```

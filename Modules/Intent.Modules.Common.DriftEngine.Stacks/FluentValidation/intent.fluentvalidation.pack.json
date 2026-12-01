@@ -1,0 +1,50 @@
+{
+  "id": "intent.fluentvalidation",
+  "version": "1.0.0",
+  "description": "A Services field's validation, from the Validations stereotype Intent.Application.FluentValidation puts on DTO fields: Not Empty, lengths, bounds, Equal and Not Equal, a regular expression with its message and timeout, Email Address, a predicate, Must and Custom validation, and its cascade mode. Each is stated only when the model sets it, and read from the FluentValidation validator of the field's own type.",
+  "requires": [{ "id": "intent.services", "version": "^1.0.0" }],
+  "designers": ["Services"],
+  "kinds": [
+    { "kind": "validation.notEmpty", "label": "Not Empty validation", "valueType": "bool", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.minLength", "label": "minimum length validation", "valueType": "number", "comparer": "number", "stated": "whenSet" },
+    { "kind": "validation.maxLength", "label": "maximum length validation", "valueType": "number", "comparer": "number", "stated": "whenSet" },
+    { "kind": "validation.min", "label": "minimum validation", "valueType": "number", "comparer": "number", "stated": "whenSet" },
+    { "kind": "validation.max", "label": "maximum validation", "valueType": "number", "comparer": "number", "stated": "whenSet" },
+    { "kind": "validation.equal", "label": "Equal validation", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet" },
+    { "kind": "validation.notEqual", "label": "Not Equal validation", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet" },
+    { "kind": "validation.pattern", "label": "Regular Expression validation", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.patternMessage", "label": "Regular Expression message", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.patternTimeout", "label": "Regular Expression timeout (seconds)", "valueType": "number", "comparer": "number", "stated": "whenSet" },
+    { "kind": "validation.email", "label": "Email Address validation", "valueType": "bool", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.predicate", "label": "Predicate validation", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet" },
+    { "kind": "validation.predicateMessage", "label": "Predicate message", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.must", "label": "Must validation", "valueType": "bool", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.mustMessage", "label": "Must message", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.custom", "label": "Custom validation", "valueType": "bool", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "validation.cascade", "label": "Cascade Mode", "valueType": "text", "comparer": "exact", "stated": "whenSet" }
+  ],
+  "vocabulary": {
+    "Services": {
+      "designer": "Services",
+      "entries": [
+        { "kind": "validation.notEmpty", "for": { "element": "DTO-Field", "where": "stereotype('Validations')['Not Empty'] == 'true'" }, "value": "'true'", "dependsOn": "member.exists", "source": "the field's Validations Not Empty" },
+        { "kind": "validation.minLength", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations')['Min Length']", "dependsOn": "member.exists", "source": "the field's Validations Min Length" },
+        { "kind": "validation.maxLength", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations')['Max Length']", "dependsOn": "member.exists", "source": "the field's Validations Max Length" },
+        { "kind": "validation.min", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations').Min", "dependsOn": "member.exists", "source": "the field's Validations Min" },
+        { "kind": "validation.max", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations').Max", "dependsOn": "member.exists", "source": "the field's Validations Max" },
+        { "kind": "validation.equal", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations').Equal", "dependsOn": "member.exists", "source": "the field's Validations Equal" },
+        { "kind": "validation.notEqual", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations')['Not Equal']", "dependsOn": "member.exists", "source": "the field's Validations Not Equal" },
+        { "kind": "validation.pattern", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations')['Regular Expression']", "dependsOn": "member.exists", "source": "the field's Validations Regular Expression" },
+        { "kind": "validation.patternMessage", "for": { "element": "DTO-Field", "where": "exists(stereotype('Validations')['Regular Expression'])" }, "value": "stereotype('Validations')['Regular Expression Message']", "dependsOn": "member.exists", "waitsOn": ["validation.pattern"], "source": "the field's Validations Regular Expression Message" },
+        { "kind": "validation.patternTimeout", "for": { "element": "DTO-Field", "where": "exists(stereotype('Validations')['Regular Expression'])" }, "value": "stereotype('Validations')['Regular Expression Timeout']", "dependsOn": "member.exists", "waitsOn": ["validation.pattern"], "source": "the field's Validations Regular Expression Timeout" },
+        { "kind": "validation.email", "for": { "element": "DTO-Field", "where": "stereotype('Validations')['Email Address'] == 'true'" }, "value": "'true'", "dependsOn": "member.exists", "source": "the field's Validations Email Address" },
+        { "kind": "validation.predicate", "for": { "element": "DTO-Field", "where": "hasStereotype('Validations')" }, "value": "stereotype('Validations').Predicate", "dependsOn": "member.exists", "source": "the field's Validations Predicate" },
+        { "kind": "validation.predicateMessage", "for": { "element": "DTO-Field", "where": "exists(stereotype('Validations').Predicate)" }, "value": "stereotype('Validations')['Predicate Message']", "dependsOn": "member.exists", "waitsOn": ["validation.predicate"], "source": "the field's Validations Predicate Message" },
+        { "kind": "validation.must", "for": { "element": "DTO-Field", "where": "stereotype('Validations').Must == 'true' || stereotype('Validations')['Has Custom Validation'] == 'true'" }, "value": "'true'", "dependsOn": "member.exists", "source": "the field's Validations Must, or Has Custom Validation" },
+        { "kind": "validation.mustMessage", "for": { "element": "DTO-Field", "where": "stereotype('Validations').Must == 'true' || stereotype('Validations')['Has Custom Validation'] == 'true'" }, "value": "stereotype('Validations')['Must Message']", "dependsOn": "member.exists", "waitsOn": ["validation.must"], "source": "the field's Validations Must Message" },
+        { "kind": "validation.custom", "for": { "element": "DTO-Field", "where": "stereotype('Validations').Custom == 'true'" }, "value": "'true'", "dependsOn": "member.exists", "source": "the field's Validations Custom" },
+        { "kind": "validation.cascade", "for": { "element": "DTO-Field", "where": "exists(stereotype('Validations').CascadeMode) && stereotype('Validations').CascadeMode != 'Continue'" }, "value": "stereotype('Validations').CascadeMode", "dependsOn": "member.exists", "source": "the field's Validations Cascade Mode" }
+      ]
+    }
+  }
+}

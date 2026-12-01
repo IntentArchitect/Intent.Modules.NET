@@ -665,3 +665,391 @@ public class UpdateOrderStatusCommandHandler(IOrderRepository orderRepository, I
   ]
 }
 ```
+
+## ef-change-through-owned-part
+
+`FailPaymentCommand` updates `Order` by failing its `Payment`, a part the order owns through a composite association. The handler loads the order and calls the payment's own `Fail`, made through the order: an aggregate is changed as a whole, so changing its part changes it.
+
+```json case
+{ "phase": 4, "kinds": ["intent.updates"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "payment", "type": "Class", "name": "Payment",
+            "children": [
+              { "id": "payment-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "payment-status", "type": "Attribute", "name": "Status", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-payment", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "payment", "name": "Payment", "multiplicity": "0..1", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Ordering.Application",
+        "elements": [
+          { "id": "fail-payment", "type": "Command", "name": "FailPaymentCommand",
+            "children": [
+              { "id": "fail-payment-order-id", "type": "DTO-Field", "name": "OrderId", "typeRef": { "type": "guid" } },
+              { "id": "fail-payment-notes", "type": "DTO-Field", "name": "Notes", "typeRef": { "type": "string", "nullable": true } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "fail-payment-updates-order", "type": "Update Entity Action",
+          "source": { "element": "fail-payment" }, "target": { "element": "order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual Payment? Payment { get; set; }
+}
+```
+
+```csharp file src/Ordering.Domain/Payment.cs
+namespace Ordering.Domain;
+
+public class Payment
+{
+    public Guid Id { get; set; }
+
+    public string Status { get; set; } = "Pending";
+
+    public string? Notes { get; set; }
+
+    public void Fail(string? notes)
+    {
+        Status = "Failed";
+        Notes = notes;
+    }
+}
+```
+
+```csharp file src/Ordering.Domain/IEFRepository.cs
+namespace Ordering.Domain;
+
+public interface IEFRepository<TDomain, TPersistence>
+{
+    void Add(TDomain entity);
+
+    void Remove(TDomain entity);
+}
+```
+
+```csharp file src/Ordering.Domain/IOrderRepository.cs
+namespace Ordering.Domain;
+
+public interface IOrderRepository : IEFRepository<Order, Order>
+{
+    Task<Order?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default);
+}
+```
+
+```csharp file src/Ordering.Application/Payments/FailPaymentCommand.cs
+namespace Ordering.Application.Payments;
+
+public record FailPaymentCommand(Guid OrderId, string? Notes) : IRequest;
+```
+
+```csharp file src/Ordering.Application/Payments/FailPaymentCommandHandler.cs
+using Ordering.Domain;
+
+namespace Ordering.Application.Payments;
+
+public class FailPaymentCommandHandler(IOrderRepository orderRepository) : IRequestHandler<FailPaymentCommand>
+{
+    public async Task Handle(FailPaymentCommand request, CancellationToken cancellationToken)
+    {
+        var order = await orderRepository.FindByIdAsync(request.OrderId, cancellationToken);
+        if (order is null || order.Payment is null || order.Payment.Status != "Pending")
+        {
+            throw new InvalidOperationException($"Order '{request.OrderId}' has no pending payment.");
+        }
+
+        order.Payment.Fail(request.Notes);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.updates", "element": "fail-payment-updates-order", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Ordering.Application/Payments/FailPaymentCommandHandler.cs:15" }
+  ]
+}
+```
+
+## ef-change-through-referenced-entity
+
+The order's `Buyer` is another aggregate's root, which the order only refers to: their association's owning end is many orders, so it isn't composite. Renaming the buyer through the order changes the buyer, not the order, so the order is loaded but never changed.
+
+```json case
+{ "phase": 4, "base": "ef-change-through-owned-part", "kinds": ["intent.updates"], "requirements": ["R8"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "buyer", "type": "Class", "name": "Buyer",
+            "children": [
+              { "id": "buyer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "buyer-name", "type": "Attribute", "name": "Name", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-buyer", "type": "Association",
+          "source": { "element": "order", "name": "Orders", "multiplicity": "*", "navigable": false },
+          "target": { "element": "buyer", "name": "Buyer", "multiplicity": "1", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Ordering.Application",
+        "elements": [
+          { "id": "fail-payment", "type": "Command", "name": "FailPaymentCommand",
+            "children": [
+              { "id": "fail-payment-order-id", "type": "DTO-Field", "name": "OrderId", "typeRef": { "type": "guid" } },
+              { "id": "fail-payment-notes", "type": "DTO-Field", "name": "Notes", "typeRef": { "type": "string", "nullable": true } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "fail-payment-updates-order", "type": "Update Entity Action",
+          "source": { "element": "fail-payment" }, "target": { "element": "order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual Buyer Buyer { get; set; } = null!;
+}
+```
+
+```csharp file src/Ordering.Domain/Payment.cs
+namespace Ordering.Domain;
+
+public class Buyer
+{
+    public Guid Id { get; set; }
+
+    public string Name { get; set; } = "";
+
+    public void Rename(string? name)
+    {
+        Name = name ?? "";
+    }
+}
+```
+
+```csharp file src/Ordering.Application/Payments/FailPaymentCommandHandler.cs
+using Ordering.Domain;
+
+namespace Ordering.Application.Payments;
+
+public class FailPaymentCommandHandler(IOrderRepository orderRepository) : IRequestHandler<FailPaymentCommand>
+{
+    public async Task Handle(FailPaymentCommand request, CancellationToken cancellationToken)
+    {
+        var order = await orderRepository.FindByIdAsync(request.OrderId, cancellationToken);
+        if (order is null)
+        {
+            throw new InvalidOperationException($"Order '{request.OrderId}' was not found.");
+        }
+
+        order.Buyer.Rename(request.Notes);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.updates", "element": "fail-payment-updates-order", "outcome": "contradicted", "expected": "present", "actual": "absent" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.updates", "severity": "error", "subject": "fail-payment-updates-order", "messageContains": "`Order` is loaded but never changed" }
+  ]
+}
+```
+
+## ef-owned-part-loaded-with-owner
+
+`UpdatePreferencesCommand` updates a customer's `Preferences`, a part the customer owns through a composite association. Nothing loads the preferences on their own: they are loaded with their customer, from its repository, and the handler sets their properties through it.
+
+```json case
+{ "phase": 4, "kinds": ["intent.updates"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "preferences", "type": "Class", "name": "Preferences",
+            "children": [
+              { "id": "preferences-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "preferences-special-offers", "type": "Attribute", "name": "SpecialOffers", "typeRef": { "type": "bool" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "customer-preferences", "type": "Association",
+          "source": { "element": "customer", "name": "Customer", "multiplicity": "1", "navigable": false },
+          "target": { "element": "preferences", "name": "Preferences", "multiplicity": "1", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Ordering.Application",
+        "elements": [
+          { "id": "update-preferences", "type": "Command", "name": "UpdatePreferencesCommand",
+            "children": [
+              { "id": "update-preferences-customer-id", "type": "DTO-Field", "name": "CustomerId", "typeRef": { "type": "guid" } },
+              { "id": "update-preferences-special-offers", "type": "DTO-Field", "name": "SpecialOffers", "typeRef": { "type": "bool" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "update-preferences-updates-preferences", "type": "Update Entity Action",
+          "source": { "element": "update-preferences" }, "target": { "element": "preferences" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/Customer.cs
+namespace Ordering.Domain;
+
+public class Customer
+{
+    public Guid Id { get; set; }
+
+    public virtual Preferences Preferences { get; set; } = null!;
+}
+```
+
+```csharp file src/Ordering.Domain/Preferences.cs
+namespace Ordering.Domain;
+
+public class Preferences
+{
+    public Guid Id { get; set; }
+
+    public bool SpecialOffers { get; set; }
+}
+```
+
+```csharp file src/Ordering.Domain/IEFRepository.cs
+namespace Ordering.Domain;
+
+public interface IEFRepository<TDomain, TPersistence>
+{
+    void Add(TDomain entity);
+
+    void Remove(TDomain entity);
+}
+```
+
+```csharp file src/Ordering.Domain/ICustomerRepository.cs
+namespace Ordering.Domain;
+
+public interface ICustomerRepository : IEFRepository<Customer, Customer>
+{
+    Task<Customer?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default);
+}
+```
+
+```csharp file src/Ordering.Application/Customers/UpdatePreferencesCommand.cs
+namespace Ordering.Application.Customers;
+
+public record UpdatePreferencesCommand(Guid CustomerId, bool SpecialOffers) : IRequest;
+```
+
+```csharp file src/Ordering.Application/Customers/UpdatePreferencesCommandHandler.cs
+using Ordering.Domain;
+
+namespace Ordering.Application.Customers;
+
+public class UpdatePreferencesCommandHandler(ICustomerRepository customerRepository) : IRequestHandler<UpdatePreferencesCommand>
+{
+    public async Task Handle(UpdatePreferencesCommand request, CancellationToken cancellationToken)
+    {
+        var customer = await customerRepository.FindByIdAsync(request.CustomerId, cancellationToken);
+        if (customer is null)
+        {
+            throw new InvalidOperationException($"Customer '{request.CustomerId}' was not found.");
+        }
+
+        customer.Preferences.SpecialOffers = request.SpecialOffers;
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.updates", "element": "update-preferences-updates-preferences", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Ordering.Application/Customers/UpdatePreferencesCommandHandler.cs:15" }
+  ]
+}
+```

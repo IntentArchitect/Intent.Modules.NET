@@ -101,12 +101,12 @@ public class Customer
 }
 ```
 
-## no-rule-without-data-annotations
+## not-checked-without-own-validation
 
-`Customer` carries no DataAnnotations validation at all, so it validates some other way (FluentValidation, a domain method) and its silence states nothing: can't verify, `noRule`, not contradicted.
+`Customer` carries no DataAnnotations validation at all and has no validator of its own, so it is validated some other way (a command's validator, a domain method) and its silence states nothing: can't verify, `notChecked`, not contradicted, listed in one `engine/notChecked` info note rather than a finding each (user decision, 2026-12-01).
 
 ```json case
-{ "phase": 4, "base": "verified", "kinds": ["constraint.required"], "requirements": ["R5"], "packs": ["intent.core", "intent.domain", "intent.dataannotations"], "language": "csharp" }
+{ "phase": 4, "base": "verified", "kinds": ["constraint.required"], "cases": ["engine/notChecked"], "requirements": ["R5"], "packs": ["intent.core", "intent.domain", "intent.dataannotations"], "language": "csharp" }
 ```
 
 ```csharp file src/Shop.Domain/Customer.cs
@@ -125,8 +125,12 @@ public class Customer
 ```json expect
 {
   "claims": [
-    { "kind": "constraint.required", "element": "customer-name", "outcome": "cantVerify", "reason": "noRule" },
-    { "kind": "constraint.required", "element": "customer-referrer", "outcome": "cantVerify", "reason": "noRule" }
+    { "kind": "constraint.required", "element": "customer-name", "outcome": "cantVerify", "reason": "notChecked" },
+    { "kind": "constraint.required", "element": "customer-referrer", "outcome": "cantVerify", "reason": "notChecked" }
+  ],
+  "findings": [
+    { "rule": "engine/notChecked", "severity": "info", "count": 1 },
+    { "rule": "claim/constraint.required", "count": 0 }
   ]
 }
 ```
