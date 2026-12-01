@@ -42,16 +42,9 @@ namespace Intent.Modules.Common.Drift.EngineMigration
         };
 
         /// <summary>
-        /// Integration Event Subscription and Integration Command Subscription, association types the Services module defines
-        /// on the Services designer's Eventing packages. Without the module, a package holding one fails to load.
+        /// The Services module's <c>Guardrails Eventing Extension</c> designer settings, installed up to 1.1.0. 1.1.1 dropped them,
+        /// but an application still on an earlier version has the reference.
         /// </summary>
-        public static readonly IReadOnlyList<string> SubscriptionAssociationTypeIds = new[]
-        {
-            "75e953ed-9a87-47d5-9d45-cdca4232be54",
-            "9073c828-0127-448e-be24-f2ebfc4d3238",
-        };
-
-        /// <summary>The Services module's <c>Guardrails Eventing Extension</c> designer settings.</summary>
         public const string EventingExtensionDesignerSettingsId = "2c15e6e8-7fb3-4b80-b038-46772482baf5";
 
         public const string CodebaseStructureDesignerId = "0701433c-36c0-4569-b1f4-9204986b587d";

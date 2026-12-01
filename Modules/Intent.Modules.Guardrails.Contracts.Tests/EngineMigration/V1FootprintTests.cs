@@ -98,38 +98,22 @@ namespace Intent.Modules.Guardrails.Contracts.Tests.EngineMigration
             }
         }
 
+        /// <summary>
+        /// The Services module installed these settings up to 1.1.0. 1.1.1 dropped them when Intent.Modelers.Eventing 6.1.0 took
+        /// over the subscription associations, but an application still on an earlier version has a reference the move removes.
+        /// So the id is checked against the last source that installed them: the parent of the <c>origin/master</c> commit that
+        /// removed them.
+        /// </summary>
         [Fact]
-        public void The_subscription_association_types_are_the_Services_modules()
-        {
-            V1Footprint.SubscriptionAssociationTypeIds.ShouldBe(new[]
-            {
-                Intent.Services.Guardrails.Contracts.Api.IntegrationEventSubscriptionModel.SpecializationTypeId,
-                Intent.Services.Guardrails.Contracts.Api.IntegrationCommandSubscriptionModel.SpecializationTypeId,
-            });
-
-            foreach (var (model, id) in new[] { ("IntegrationEventSubscriptionModel", V1Footprint.SubscriptionAssociationTypeIds[0]), ("IntegrationCommandSubscriptionModel", V1Footprint.SubscriptionAssociationTypeIds[1]) })
-            {
-                var master = Git("show", $"origin/master:Modules/Intent.Modules.Services.Guardrails.Contracts/Api/{model}.cs");
-                if (master == null)
-                {
-                    return;
-                }
-
-                Regex.Match(master, "SpecializationTypeId = \"([^\"]+)\"").Groups[1].Value.ShouldBe(id, model);
-            }
-        }
-
-        [Fact]
-        public void The_eventing_designer_settings_are_the_Services_modules()
+        public void The_eventing_designer_settings_are_the_ones_the_Services_module_installed_before_1_1_1()
         {
             const string install = "modelers/Guardrails Eventing Extension.designer.settings";
-            var spec = Path.Combine(ModulesFolder(), "Intent.Modules.Services.Guardrails.Contracts", "Intent.Services.Guardrails.Contracts.imodspec");
-            ExternalReference(File.ReadAllText(spec), install).ShouldBe(V1Footprint.EventingExtensionDesignerSettingsId);
-
-            var master = Git("show", "origin/master:Modules/Intent.Modules.Services.Guardrails.Contracts/Intent.Services.Guardrails.Contracts.imodspec");
-            if (master != null)
+            const string path = "Modules/Intent.Modules.Services.Guardrails.Contracts/Intent.Services.Guardrails.Contracts.imodspec";
+            var removal = Git("log", "-1", "--format=%H", "-S", install, "origin/master", "--", path)?.Trim();
+            var spec = removal == null ? null : Git("show", $"{removal}^:{path}");
+            if (spec != null)
             {
-                ExternalReference(master, install).ShouldBe(V1Footprint.EventingExtensionDesignerSettingsId);
+                ExternalReference(spec, install).ShouldBe(V1Footprint.EventingExtensionDesignerSettingsId);
             }
         }
 
