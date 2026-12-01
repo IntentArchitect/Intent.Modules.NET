@@ -298,3 +298,125 @@ public class CatalogService(HttpClient httpClient)
   ]
 }
 ```
+
+## call-through-another-types-property
+
+From eShop's MAUI client: a View Model calls the order proxy through the app's environment service, `_appEnvironmentService.OrderService.GetOrderAsync(1)`. The property is typed `IOrderService`, which the environment service's file imports and the View Model's doesn't, so the call's receiver is the type that file names: the interface the located `OrderService` proxy implements.
+
+```json case
+{ "phase": "later", "kinds": ["intent.target", "intent.invokes"], "requirements": ["R2", "R37"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "clientapp", "name": "ClientApp", "type": "User Interface Package",
+        "elements": [
+          { "id": "order-service", "type": "Proxy", "name": "OrderService", "children": [
+            { "id": "get-order", "type": "Proxy Operation", "name": "GetOrderAsync", "typeRef": { "type": "string" }, "children": [
+              { "id": "get-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "int" } }
+            ] }
+          ] },
+          { "id": "order-detail", "type": "View Model", "name": "OrderDetailViewModel" }
+        ]
+      }],
+      "associations": [
+        { "id": "detail-calls-get-order", "type": "Call Service Operation Action", "source": { "element": "order-detail" }, "target": { "element": "get-order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/ClientApp/Services/Order/IOrderService.cs
+namespace eShop.ClientApp.Services.Order;
+
+public interface IOrderService
+{
+    Task<string> GetOrderAsync(int orderId);
+}
+```
+
+```csharp file src/ClientApp/Services/Order/OrderService.cs
+namespace eShop.ClientApp.Services.Order;
+
+public class OrderService(HttpClient httpClient) : IOrderService
+{
+    public Task<string> GetOrderAsync(int orderId) => httpClient.GetStringAsync($"api/orders/{orderId}");
+}
+```
+
+```csharp file src/ClientApp/Services/AppEnvironment/AppEnvironmentService.cs
+using eShop.ClientApp.Services.Order;
+
+namespace eShop.ClientApp.Services.AppEnvironment;
+
+public interface IAppEnvironmentService
+{
+    IOrderService OrderService { get; }
+}
+```
+
+```csharp file src/ClientApp/ViewModels/OrderDetailViewModel.cs
+using eShop.ClientApp.Services.AppEnvironment;
+
+namespace eShop.ClientApp.ViewModels;
+
+public class OrderDetailViewModel(IAppEnvironmentService appEnvironmentService)
+{
+    private readonly IAppEnvironmentService _appEnvironmentService = appEnvironmentService;
+
+    public async Task LoadAsync()
+    {
+        var order = await _appEnvironmentService.OrderService.GetOrderAsync(1);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "detail-calls-get-order", "outcome": "verified", "at": "src/ClientApp/ViewModels/OrderDetailViewModel.cs:11" },
+    { "kind": "intent.target", "element": "detail-calls-get-order", "outcome": "verified", "at": "src/ClientApp/ViewModels/OrderDetailViewModel.cs:11" }
+  ]
+}
+```
+
+## call-through-another-types-property-not-the-proxys
+
+A planted drift: `OrderService` no longer implements `IOrderService`, which another class does. The View Model's call goes to that one: one finding, the target.
+
+```json case
+{ "phase": "later", "base": "call-through-another-types-property", "kinds": ["intent.target"], "requirements": ["R3", "R37"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```csharp file src/ClientApp/Services/Order/OrderService.cs
+namespace eShop.ClientApp.Services.Order;
+
+public class OrderService(HttpClient httpClient)
+{
+    public Task<string> GetOrderAsync(int orderId) => httpClient.GetStringAsync($"api/orders/{orderId}");
+}
+
+public class OrderMockService : IOrderService
+{
+    public Task<string> GetOrderAsync(int orderId) => Task.FromResult("");
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.target", "element": "detail-calls-get-order", "outcome": "contradicted", "actual": "eShop.ClientApp.Services.Order.IOrderService" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.target", "severity": "error", "subject": "detail-calls-get-order" }
+  ]
+}
+```

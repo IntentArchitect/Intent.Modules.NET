@@ -906,8 +906,34 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     };
 
     /// <summary>A field or property of a type, or one it inherits (a positional record's parameters are its properties).</summary>
+    /// <summary>
+    /// A field's or property's type, qualified as the type declaring it names it when that is another type's: in
+    /// <c>_appEnvironment.OrderService</c>, <c>IOrderService</c> is the type <c>IAppEnvironmentService</c>'s file can name,
+    /// which the caller's file may not import.
+    /// </summary>
     private (List<TypeRefNode> Types, bool Known) FieldOf(TypeNode type, string name) =>
-        graph.MembersOf(type).FirstOrDefault(x => x.Name == name && x.Kind is "field" or "property") is { Type: { } declared } ? ([declared], true) : Unknown;
+        graph.MembersOf(type).FirstOrDefault(x => x.Name == name && x.Kind is "field" or "property") is { Type: { } declared }
+            ? ([type == owner || graph.TypeFor(declared, type) is not { } resolved || declared.QualifiedName.Contains('.') ? declared : Qualified(declared, resolved)], true)
+            : Unknown;
+
+    private static TypeRefNode Qualified(TypeRefNode reference, TypeNode type) => new()
+    {
+        Text = reference.Text,
+        Name = reference.Name,
+        QualifiedName = type.Namespace.Length == 0 ? type.Name : $"{type.Namespace}.{type.Name}",
+        Arguments = reference.Arguments,
+        IsArray = reference.IsArray,
+        NullableMarked = reference.NullableMarked,
+        Nullable = reference.Nullable,
+        IsPredefinedValueType = reference.IsPredefinedValueType,
+        Union = reference.Union,
+        Literal = reference.Literal,
+        IsAnonymous = reference.IsAnonymous,
+        Members = reference.Members,
+        Parameters = reference.Parameters,
+        IsFunction = reference.IsFunction,
+        Language = reference.Language
+    };
 
     private TypeRefNode OwnerRef() => new() { Text = owner.Name, Name = owner.Name, QualifiedName = owner.Namespace.Length == 0 ? owner.Name : $"{owner.Namespace}.{owner.Name}" };
 

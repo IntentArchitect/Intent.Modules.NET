@@ -1187,6 +1187,129 @@ public class CatalogTreeViewModel
 }
 ```
 
+## registered-as-a-library-interface
+
+From eShop's MAUI client: `IdentityService` takes an `IBrowser`, a library's interface it names through an alias using, and the composition root registers `MauiAuthenticationBrowser` as that interface (`AddTransient<IBrowser, MauiAuthenticationBrowser>()`). The dependency is the browser the model's Uses names: a library interface stands for the code's own type only where the container is told to give that type as it.
+
+```json case
+{ "phase": 6, "kinds": ["intent.uses"], "requirements": ["R2", "R8"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "clientapp", "name": "ClientApp", "type": "User Interface Package",
+        "elements": [
+          { "id": "identity", "type": "UI Service", "name": "IdentityService" },
+          { "id": "browser", "type": "UI Service", "name": "MauiAuthenticationBrowser" }
+        ]
+      }],
+      "associations": [
+        { "id": "identity-uses-browser", "type": "Uses", "source": { "element": "identity" }, "target": { "element": "browser" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/ClientApp/Services/Identity/IdentityService.cs
+using IBrowser = IdentityModel.OidcClient.Browser.IBrowser;
+
+namespace eShop.ClientApp.Services.Identity;
+
+public class IdentityService(IBrowser browser)
+{
+    private readonly IBrowser _browser = browser;
+}
+```
+
+```csharp file src/ClientApp/Views/MauiAuthenticationBrowser.cs
+using IdentityModel.OidcClient.Browser;
+
+namespace eShop.ClientApp.Views;
+
+public class MauiAuthenticationBrowser : IBrowser
+{
+}
+```
+
+```csharp file src/ClientApp/Views/SystemBrowser.cs
+using IdentityModel.OidcClient.Browser;
+
+namespace eShop.ClientApp.Views;
+
+public class SystemBrowser : IBrowser
+{
+}
+```
+
+```csharp file src/ClientApp/MauiProgram.cs
+using eShop.ClientApp.Services.Identity;
+using eShop.ClientApp.Views;
+using IBrowser = IdentityModel.OidcClient.Browser.IBrowser;
+
+namespace eShop.ClientApp;
+
+public static class MauiProgram
+{
+    public static void RegisterServices(IServiceCollection services)
+    {
+        services.AddSingleton<IdentityService>();
+        services.AddTransient<IBrowser, MauiAuthenticationBrowser>();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "identity-uses-browser", "outcome": "verified" }
+  ]
+}
+```
+
+## registered-as-a-library-interface-another-implementation
+
+A planted drift: the composition root registers `SystemBrowser` as the `IBrowser` instead. `MauiAuthenticationBrowser` implements the interface too, but a library interface stands for it only where the container gives it: one finding.
+
+```json case
+{ "phase": 6, "base": "registered-as-a-library-interface", "kinds": ["intent.uses"], "requirements": ["R3", "R8"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```csharp file src/ClientApp/MauiProgram.cs
+using eShop.ClientApp.Services.Identity;
+using eShop.ClientApp.Views;
+using IBrowser = IdentityModel.OidcClient.Browser.IBrowser;
+
+namespace eShop.ClientApp;
+
+public static class MauiProgram
+{
+    public static void RegisterServices(IServiceCollection services)
+    {
+        services.AddSingleton<IdentityService>();
+        services.AddTransient<IBrowser, SystemBrowser>();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "identity-uses-browser", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "severity": "error", "subject": "identity-uses-browser" }
+  ]
+}
+```
+
 ## mvc-composition
 
 ASP.NET Core MVC views, read by the MVC reader (`intent.mvc`). A view composes what it renders: a partial (`<partial name="_Nav" />`, `Html.PartialAsync("_Promotions")`), found as MVC finds it, in the view's folder and then `Shared`, and a view component (`<vc:cart-summary />`, the `CartSummary` class). The layout places its pages through its body's Region, which `_ViewStart.cshtml` makes every view's layout. A view's Uses of a service is what it injects (`@inject`).

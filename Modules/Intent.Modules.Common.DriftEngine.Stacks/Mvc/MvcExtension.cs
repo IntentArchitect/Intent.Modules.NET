@@ -390,7 +390,7 @@ internal sealed class ViewLinks : IClaimReader
         }
 
         return Dependencies.Find(context.Code, view.Type, used) is { } dependency
-            ? ClaimReading.Found(dependency.Node, dependency.At)
+            ? ClaimReading.Found(dependency.Node, dependency.At).Through(dependency.Others)
             : ClaimReading.Compared("none", view.Type.At, false,
                 $"`{owner.Name}` uses `{target.Name}`: in the model, not in the code. `{view.Path}` injects no `{used.Name}` or interface of it. The model states it in its Uses. Inject it with `@inject`, or remove the Uses.");
     }

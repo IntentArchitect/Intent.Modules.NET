@@ -402,7 +402,7 @@ internal sealed class ViewLinks : IClaimReader
 
         if (Dependencies.Find(site.Graph, type, used) is { } dependency)
         {
-            return ClaimReading.Found(dependency.Node, dependency.At);
+            return ClaimReading.Found(dependency.Node, dependency.At).Through(dependency.Others);
         }
 
         var bound = contexts.Count == 0 ? "is never set" : $"is {string.Join(", ", contexts.Select(x => $"`{x.Name}`"))}";

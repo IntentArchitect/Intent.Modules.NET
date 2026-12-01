@@ -6,7 +6,7 @@ A finding's subject is the file, at line 1.
 
 ## off-by-default
 
-`Order` and `OrderSummary` are modelled, and their files are located by their `type.exists` claims. `OrderingDomainException.cs` and `Extensions.cs` hold nothing the model describes. No `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
+`Order` and `OrderSummary` are modelled, and their files are located by their `type.exists` claims. `OrderingDomainException.cs` and `IdentityService.cs` hold nothing the model describes. No `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
 
 ```json case
 { "phase": 1, "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -71,15 +71,12 @@ namespace Ordering.API.Application.Queries;
 public record OrderSummary(int OrderNumber);
 ```
 
-```csharp file src/Ordering.API/Extensions/Extensions.cs
-namespace Ordering.API.Extensions;
+```csharp file src/Ordering.API/Services/IdentityService.cs
+namespace Ordering.API.Services;
 
-internal static class Extensions
+public class IdentityService(IHttpContextAccessor context)
 {
-    public static void AddApplicationServices(this IHostApplicationBuilder builder)
-    {
-        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining(typeof(Program)));
-    }
+    public string? GetUserIdentity() => context.HttpContext?.User.FindFirst("sub")?.Value;
 }
 ```
 
@@ -143,7 +140,7 @@ The same model and code, with the rule on. The two files no claim located anythi
   ],
   "findings": [
     { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Domain/Exceptions/OrderingDomainException.cs:1", "messageContains": "OrderingDomainException.cs" },
-    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Extensions/Extensions.cs:1", "messageContains": "Extensions.cs" },
+    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Services/IdentityService.cs:1", "messageContains": "IdentityService.cs" },
     { "rule": "optin/unmodelled.file", "subject": "src/Domain/OrderAggregate/Order.cs:1", "count": 0 },
     { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Application/Queries/OrderSummary.cs:1", "count": 0 }
   ]
@@ -221,7 +218,7 @@ public sealed class CurrencyExchange
 
 ## narrowed-by-glob
 
-The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to strict ownership so far. `OrderingDomainException.cs` is under it and is reported; `Extensions.cs` isn't.
+The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to strict ownership so far. `OrderingDomainException.cs` is under it and is reported; `IdentityService.cs` isn't.
 
 ```json case
 { "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -267,14 +264,14 @@ The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to s
 {
   "findings": [
     { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Domain/Exceptions/OrderingDomainException.cs:1", "messageContains": "OrderingDomainException.cs" },
-    { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Extensions/Extensions.cs:1", "count": 0, "note": "Outside the row's Glob" }
+    { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Services/IdentityService.cs:1", "count": 0, "note": "Outside the row's Glob" }
   ]
 }
 ```
 
 ## excepted-by-glob
 
-An `Exceptions` row's `Match` can be a file glob. The team keeps domain exceptions out of the model, and says why; those files aren't reported, and `Extensions.cs` still is. The exception matched, so it isn't stale.
+An `Exceptions` row's `Match` can be a file glob. The team keeps domain exceptions out of the model, and says why; those files aren't reported, and `IdentityService.cs` still is. The exception matched, so it isn't stale.
 
 ```json case
 { "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -323,7 +320,7 @@ An `Exceptions` row's `Match` can be a file glob. The team keeps domain exceptio
 {
   "findings": [
     { "rule": "optin/unmodelled.file", "subject": "src/Domain/Exceptions/OrderingDomainException.cs:1", "count": 0, "note": "Excepted" },
-    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Extensions/Extensions.cs:1", "messageContains": "Extensions.cs" },
+    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Services/IdentityService.cs:1", "messageContains": "IdentityService.cs" },
     { "rule": "optin/staleException", "count": 0 }
   ]
 }
@@ -380,7 +377,7 @@ The exception's glob names a folder the code no longer has, so it matches nothin
 {
   "findings": [
     { "rule": "optin/staleException", "severity": "warning", "messageContains": "src/Ordering.API/Infrastructure/**" },
-    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Extensions/Extensions.cs:1", "messageContains": "Extensions.cs" }
+    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Services/IdentityService.cs:1", "messageContains": "IdentityService.cs" }
   ]
 }
 ```

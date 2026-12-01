@@ -60,13 +60,13 @@
     "Domain": {
       "designer": "Domain",
       "types": {
-        "Class": { "typeKinds": ["class", "record"], "states": ["property", "field", "constructor", "method"], "statics": ["method"] },
+        "Class": { "typeKinds": ["class", "record"], "states": ["property", "field", "constructor", "method"], "statics": ["method"], "typeParameters": true },
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
-        "Domain Event": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"] },
-        "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"] },
-        "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"] },
-        "Data Contract": { "typeKinds": ["class", "record"], "states": ["property", "field"] }
+        "Domain Event": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": false },
+        "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"], "typeParameters": false },
+        "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
+        "Data Contract": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true }
       }
     }
   }

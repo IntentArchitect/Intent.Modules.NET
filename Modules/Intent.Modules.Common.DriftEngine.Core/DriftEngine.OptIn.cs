@@ -141,6 +141,13 @@ public sealed partial class DriftEngine
     internal IReadOnlySet<string>? Statics(string designer, IElement element) =>
         (Convention(designer, element)?["statics"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
 
+    /// <summary>
+    /// Whether the element type can declare type parameters (its conventions' <c>typeParameters</c>), as its designer's Allow
+    /// Generic Types says: a DTO can, a View Model can't, so a member typed by its class's own type parameter can't be stated
+    /// on one. Null when no convention says, so it may.
+    /// </summary>
+    internal bool? DeclaresTypeParameters(string designer, IElement element) => Convention(designer, element)?["typeParameters"]?.GetValue<bool>();
+
     /// <summary>Whether the designer names each of the element type's members uniquely, so only one of a type's overloads can be stated.</summary>
     internal bool UniqueNames(string designer, IElement element) => Convention(designer, element)?["uniqueNames"]?.GetValue<bool>() == true;
 
