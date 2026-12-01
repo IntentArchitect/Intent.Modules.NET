@@ -411,7 +411,9 @@ public class NuxtWebTests
     [InlineData("app/composables/command.ts", "['', 'Actions', 'Navigation']", "['Actions', 'Navigation']", "claim/enum.literals")]
     public void A_planted_break_is_one_finding_of_its_kind(string file, string from, string to, string rule)
     {
-        var code = new Dictionary<string, string>(Code);
+        // The planted text is written with \n; the sources are raw strings, so they carry whatever line endings git checked
+        // this file out with.
+        var code = Code.ToDictionary(x => x.Key, x => x.Value.ReplaceLineEndings("\n"));
         code[file].IndexOf(from, StringComparison.Ordinal).ShouldBeGreaterThanOrEqualTo(0);
         code[file] = code[file].Replace(from, to);
 
