@@ -10,8 +10,13 @@
   <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
   <packageName>BlazorServerTests.UI</packageName>
   <traits>
-    <trait id="b407aace-ad14-484e-ac93-4762a3d182d8" name="[Component]" />
-    <trait id="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page" />
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
   </traits>
   <stereotypes>
     <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
@@ -21,6 +26,15 @@
       <properties>
         <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/customer-search" isActive="true" />
         <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" isActive="true" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" value="Admin, Customer" isActive="true" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>
@@ -87,6 +101,9 @@
       <parentFolderId>c470a7eb-507b-49d2-bb5e-c4dd47017fd3</parentFolderId>
       <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
       <packageName>BlazorServerTests.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
       <stereotypes />
       <metadata />
       <childElements />
@@ -95,7 +112,7 @@
       <name>LoadCustomers</name>
       <display>LoadCustomers(pageNo: int, pageSize: int, orderBy: string?, searchTerm: string?, isActive: bool?): void</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-manually</sort-children>
+      <sort-children>manually</sort-children>
       <genericTypes />
       <typeReference id="af2ae13d-9b17-4879-8795-18375d64e54a">
         <isNavigable>true</isNavigable>
@@ -109,6 +126,9 @@
       <parentFolderId>c470a7eb-507b-49d2-bb5e-c4dd47017fd3</parentFolderId>
       <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
       <packageName>BlazorServerTests.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
       <stereotypes />
       <metadata />
       <childElements>
@@ -251,6 +271,9 @@
       <parentFolderId>c470a7eb-507b-49d2-bb5e-c4dd47017fd3</parentFolderId>
       <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
       <packageName>BlazorServerTests.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
       <stereotypes />
       <metadata />
       <childElements />

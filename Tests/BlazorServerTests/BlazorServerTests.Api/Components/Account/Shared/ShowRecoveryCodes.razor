@@ -1,3 +1,6 @@
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
 <StatusMessage Message="@StatusMessage" />
 <MudText Typo="Typo.h5" Class="mb-3">Recovery codes</MudText>
 <MudAlert Severity="Severity.Warning" Class="mb-3">

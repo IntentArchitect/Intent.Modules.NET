@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ae215662-5934-4ae9-ac87-3a7b4291a824" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Header</name>
+  <display>Header</display>
+  <externalReference>a7c89270-9de3-40c7-942e-483aea25806f</externalReference>
+  <isAbstract>false</isAbstract>
+  <order>0</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
+  <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
+  <packageName>BlazorServerTests.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

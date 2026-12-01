@@ -1,10 +1,12 @@
 @page "/Account/RegisterConfirmation"
+@using Microsoft.AspNetCore.Authorization
 @using System.Text
 @using Microsoft.AspNetCore.Identity
 @using Microsoft.AspNetCore.WebUtilities
 @inject UserManager<IdentityUser> UserManager
 @inject IEmailSender<IdentityUser> EmailSender
 @inject IdentityRedirectManager RedirectManager
+@attribute [AllowAnonymous]
 
 <PageTitle>Register Confirmation</PageTitle>
 

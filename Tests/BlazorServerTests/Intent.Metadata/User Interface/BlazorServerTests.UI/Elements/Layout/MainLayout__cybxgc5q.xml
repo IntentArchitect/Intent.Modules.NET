@@ -10,6 +10,14 @@
   <parentFolderId>03068839-a17a-42e7-848c-3796112f5e0c</parentFolderId>
   <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
   <packageName>BlazorServerTests.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
   <stereotypes />
   <mappings>
     <mapping type="View Binding" typeId="c33f86ad-423a-4a6f-a80c-a3206eafe5cd">
@@ -19,61 +27,5 @@
     </mapping>
   </mappings>
   <metadata />
-  <childElements>
-    <childElement id="ae215662-5934-4ae9-ac87-3a7b4291a824" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
-      <name>Header</name>
-      <display>Header</display>
-      <externalReference>a7c89270-9de3-40c7-942e-483aea25806f</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
-      <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
-      <packageName>BlazorServerTests.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="c1d1d178-9b5e-46f6-b585-b371ee7e5ff8" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
-      <name>Sider</name>
-      <display>Sider</display>
-      <externalReference>3abb8e62-1ef0-41ff-8a0a-fb4333322e31</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
-      <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
-      <packageName>BlazorServerTests.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="2f4b20ab-1975-44e1-bec3-06832c388476" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
-      <name>Body</name>
-      <display>Body</display>
-      <externalReference>3d941ba4-404d-4233-9465-816e87cb5b25</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
-      <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
-      <packageName>BlazorServerTests.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="57e26017-fe23-40cb-894f-c5e8b2ed8983" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
-      <name>Profile</name>
-      <display>Profile</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
-      <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
-      <packageName>BlazorServerTests.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-  </childElements>
+  <childElements />
 </class>

@@ -50,7 +50,7 @@
             <sources>
               <source identifier="LoadCustomers.GetCustomersQuery" mappingType="Invocation Mapping" mappingTypeId="ab447316-1252-49bc-a695-f34cb00a3cdc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="7c79f356-954c-42f9-8912-f041acd92347" name="GetCustomersQuery" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
                 </path>
@@ -66,7 +66,7 @@
             <sources>
               <source identifier="LoadCustomers.pageNo" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="953308f9-e2e3-4aa9-bf52-4d2c57254a9d" name="pageNo" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
@@ -82,7 +82,7 @@
             <sources>
               <source identifier="LoadCustomers.pageSize" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="8d287aca-c89e-4730-a382-8403f00dae5f" name="pageSize" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
@@ -98,7 +98,7 @@
             <sources>
               <source identifier="LoadCustomers.orderBy" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="dc9e8136-4d44-4140-9760-10573685b707" name="orderBy" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
@@ -114,7 +114,7 @@
             <sources>
               <source identifier="LoadCustomers.searchTerm" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="bf8a58b4-73d2-4cf1-a9d5-dd8e22cb9539" name="searchTerm" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
@@ -130,7 +130,7 @@
             <sources>
               <source identifier="LoadCustomers.isActive" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="b453af77-a9c9-4368-beb7-7a12e1f17c0f" name="isActive" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
@@ -146,16 +146,16 @@
           <mappedEnd>
             <expression>{LoadCustomers.GetCustomersQuery.response}</expression>
             <path>
-              <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+              <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
               <target id="9bcaf0b6-94b7-4406-9b48-719a14ec2146" name="Model" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
             </path>
             <sources>
               <source identifier="LoadCustomers.GetCustomersQuery.response" mappingType="Data Mapping" mappingTypeId="9cccf6be-31be-4ac0-a026-ed0c4f5578bf">
                 <path>
-                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" name="CustomerSearch" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="7cd3592a-92bf-4653-b65b-45f611bcdeea" name="LoadCustomers" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="7c79f356-954c-42f9-8912-f041acd92347" name="GetCustomersQuery" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
-                  <target id="2f68b1a4-a523-4987-b3da-f35e6e8e146b" name="response" type="static-mappable" specialization="response" specializationId="2f68b1a4-a523-4987-b3da-f35e6e8e146b">
+                  <target id="616f2c2d-8bb0-4bfc-8833-30fa38c1f667" name="response" type="static-mappable" specialization="response" specializationId="616f2c2d-8bb0-4bfc-8833-30fa38c1f667">
                     <typeReference>
                       <typeId>9204e067-bdc8-45e7-8970-8a833fdc5253</typeId>
                       <isNavigable>true</isNavigable>

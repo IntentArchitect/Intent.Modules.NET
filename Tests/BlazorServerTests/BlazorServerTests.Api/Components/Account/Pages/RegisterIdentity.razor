@@ -1,6 +1,8 @@
 @page "/Account/Register"
+@using Microsoft.AspNetCore.Authorization
 @using BlazorServerTests.Api.Common
 @inject IAuthService AuthService
+@attribute [AllowAnonymous]
 
 <PageTitle>Register</PageTitle>
 

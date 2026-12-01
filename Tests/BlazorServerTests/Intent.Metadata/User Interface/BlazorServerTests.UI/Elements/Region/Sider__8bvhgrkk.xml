@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c1d1d178-9b5e-46f6-b585-b371ee7e5ff8" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Sider</name>
+  <display>Sider</display>
+  <externalReference>3abb8e62-1ef0-41ff-8a0a-fb4333322e31</externalReference>
+  <isAbstract>false</isAbstract>
+  <order>1</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
+  <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
+  <packageName>BlazorServerTests.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

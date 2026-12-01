@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<class id="da75d369-42ed-440d-bbf3-6c41a9782b12" type="Model Definition" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+<class id="da75d369-42ed-440d-bbf3-6c41a9782b12" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
   <name>CreateCustomerModel</name>
   <display>CreateCustomerModel</display>
   <isAbstract>false</isAbstract>
   <sort-children>by-type-then-manually</sort-children>
-  <order>5</order>
+  <order>4</order>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>652d23ee-b1ac-4feb-9a0e-cf502087631c</parentFolderId>
