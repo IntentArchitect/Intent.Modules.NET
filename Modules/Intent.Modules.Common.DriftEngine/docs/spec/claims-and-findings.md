@@ -188,8 +188,9 @@ Messages name the element and the claim's label, never an id. Code goes in backt
 | Finding                                                                          | Severity               |
 | -------------------------------------------------------------------------------- | ---------------------- |
 | Contradicted claim                                                               | Error                  |
-| Can't-verify claim, every reason except the next row                             | Error                  |
+| Can't-verify claim, every reason except the next two rows                        | Error                  |
 | `engine/notStated`: nullability claims whose code is outside a nullable context, and type claims whose code leaves the type out, listed once per language and per which; no finding per claim | Info |
+| `engine/notChecked`: claims a reader says the code has no place of its own to state (`notChecked`), such as a Domain constraint its entity's own code doesn't validate, listed once per reason with their counts by label and designer; no finding per claim | Info |
 | `engine/noVocabulary`, and a designer with no vocabulary                         | Error                  |
 | `engine/readerFailed` (the file)                                                 | Error                  |
 | `scope/missing` (no Drift Scope anywhere)                                        | Error                  |

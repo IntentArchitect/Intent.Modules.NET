@@ -851,6 +851,23 @@
     { "kind": "constraint.maxValue", "label": "maximum value constraint", "area": "structure", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
     { "kind": "constraint.minExclusive", "label": "minimum value exclusive", "area": "structure", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
     { "kind": "constraint.maxExclusive", "label": "maximum value exclusive", "area": "structure", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.notEmpty", "label": "Not Empty validation", "area": "services", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.minLength", "label": "minimum length validation", "area": "services", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.maxLength", "label": "maximum length validation", "area": "services", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.min", "label": "minimum validation", "area": "services", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.max", "label": "maximum validation", "area": "services", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.equal", "label": "Equal validation", "area": "services", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.notEqual", "label": "Not Equal validation", "area": "services", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.pattern", "label": "Regular Expression validation", "area": "services", "valueType": "text", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.patternMessage", "label": "Regular Expression message", "area": "services", "valueType": "text", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.patternTimeout", "label": "Regular Expression timeout (seconds)", "area": "services", "valueType": "number", "comparer": "number", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.email", "label": "Email Address validation", "area": "services", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.predicate", "label": "Predicate validation", "area": "services", "valueType": "text", "comparer": "intent.fluentvalidation/expression", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.predicateMessage", "label": "Predicate message", "area": "services", "valueType": "text", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.must", "label": "Must validation", "area": "services", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.mustMessage", "label": "Must message", "area": "services", "valueType": "text", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.custom", "label": "Custom validation", "area": "services", "valueType": "bool", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
+    { "kind": "validation.cascade", "label": "Cascade Mode", "area": "services", "valueType": "text", "comparer": "exact", "stated": "whenSet", "existence": false, "phase": 4 },
     {
       "kind": "component.kind",
       "label": "component kind",
@@ -1069,6 +1086,7 @@
     "ruleFailed",
     "unresolved",
     "notStated",
+    "notChecked",
     "ambiguous",
     "unreadable",
     "notFound",
@@ -1099,6 +1117,7 @@
     "intent.typescript",
     "intent.grpc",
     "intent.dataannotations",
-    "intent.beanvalidation"
+    "intent.beanvalidation",
+    "intent.fluentvalidation"
   ]
 }

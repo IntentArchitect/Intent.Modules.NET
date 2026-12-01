@@ -98,6 +98,12 @@ public sealed class EntityConfig
     /// entity name when two namespaces each have one, so a reader keeps those whose file reaches the entity's namespace.
     /// </summary>
     public List<(string Name, Span At)> ConfigurationClasses { get; } = [];
+
+    /// <summary>
+    /// For an owned type, the types that own it, by name: each one's <c>OwnsOne</c> or <c>OwnsMany</c> configures it in a
+    /// builder whose <c>WithOwner()</c> chain is that relationship's from the owned side (<c>WithOwner().HasForeignKey(x =&gt; x.OrderId)</c>).
+    /// </summary>
+    public HashSet<string> Owners { get; } = new(StringComparer.Ordinal);
 }
 
 /// <summary>

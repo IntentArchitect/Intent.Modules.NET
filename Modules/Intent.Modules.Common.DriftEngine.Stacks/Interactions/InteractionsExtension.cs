@@ -197,12 +197,19 @@ internal sealed class InvocationReader : IClaimReader
 /// save of it, or a load of it then a change, by a method of its own or by setting its properties; a save alone isn't one). Data access names the entity by a type argument
 /// (<c>Find&lt;Order&gt;()</c>, <c>Set&lt;Order&gt;()</c>), by what it is made on (a <c>DbSet&lt;Order&gt;</c>, a repository
 /// whose bases name <c>Order</c>, an <c>OrderRepository</c>), or by what it is given (an <c>Order</c>).
+/// An aggregate is loaded and changed as a whole, its parts being what it owns through a composite association (the Domain
+/// designer's association whose owning end is of multiplicity 1): a change made through the entity to a part changes it
+/// (<c>order.Payment.Fail()</c>, <c>order.OrderItems.Remove(item)</c>), and a part is loaded with its owner
+/// (<c>customer.Preferences.SpecialOffers = true</c> after the customer's load updates its <c>Preferences</c>).
 /// </summary>
 internal sealed class EntityActionReader : IClaimReader
 {
     private static readonly string[] DeleteVerbs = ["delete", "remove"];
     private static readonly string[] CreateVerbs = ["add", "insert", "create", "persist"];
     private static readonly string[] UpdateVerbs = ["update", "save", "upsert", "attach", "merge", "modify", "patch", "replace", "set"];
+
+    /// <summary>What a call on a collection of parts does to change it: adds to it, removes from it or clears it.</summary>
+    private static readonly string[] CollectionChanges = ["add", "insert", "remove", "delete", "clear"];
 
     private static readonly IReadOnlyDictionary<string, (string Verb, string Link)> Actions = new Dictionary<string, (string, string)>
     {
@@ -232,9 +239,11 @@ internal sealed class EntityActionReader : IClaimReader
 
         var located = Reach.Located<TypeNode>(context, entity, "type.exists");
         var repositories = Repositories(context, entity);
+        var parts = Aggregate(entity, towardsParts: true).Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
+        var owners = Aggregate(entity, towardsParts: false).Select(x => (x.Name, Repositories: Repositories(context, x))).ToList();
         // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus.
         var operation = target.SpecializationType == "Operation" ? target.Name : null;
-        Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null;
+        Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
         foreach (var (type, member) in reached)
         {
             // By name: a DbSet<Order> read from a caller resolves Order in the caller's namespace, which may hold a query's own
@@ -251,14 +260,14 @@ internal sealed class EntityActionReader : IClaimReader
                 }
 
                 var words = Reach.Words(call.Name);
-                var touch = Touches(context.Code, call, type, IsEntity, entity.Name);
+                var touch = Accessing(context.Code, call, type, IsEntity, entity.Name, repositories);
 
-                // The entity's repository as the model has it, or an interface the code gives it (IAccountRepository), accesses
-                // the entity whatever its methods are given: _accountRepository.Delete(account.AccountId).
-                if (touch == Touch.None && repositories.Count > 0 && call.ReceiverType is { } held && context.Code.TypeFor(held, type) is { } repository
-                    && repositories.Any(x => x == repository || context.Code.Bases(x).Contains(repository)))
+                // A part is loaded with its owner: any access of the owner's but a delete or a create of it.
+                if (loadedWithOwner is null && !words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x))
+                    && owners.Any(owner => Accessing(context.Code, call, type,
+                        reference => reference.Name == owner.Name || context.Code.TypeFor(reference, type)?.Name == owner.Name, owner.Name, owner.Repositories) == Touch.Accessed))
                 {
-                    touch = Touch.Accessed;
+                    loadedWithOwner = call.At;
                 }
 
                 // Only data access names the entity by what it is made on; a call that is only given one, such as a
@@ -282,7 +291,7 @@ internal sealed class EntityActionReader : IClaimReader
                         queried ??= call.At;
                     }
                 }
-                else if (words.FirstOrDefault() is not ("get" or "is" or "has" or "to" or "equals" or "find")
+                else if (!Reads(words)
                          && (call.ReceiverType is { } receiver ? IsEntity(receiver) : call.Receiver is not null && OwnMethod(context.Code, located, call)))
                 {
                     // A method of the entity itself changes it: order.Cancel(). Made on what the code doesn't type, a load's
@@ -290,15 +299,24 @@ internal sealed class EntityActionReader : IClaimReader
                     // it is the entity's when it can only be one of the entity's own methods.
                     changed ??= call.At;
                 }
+                else if (ThroughPart(context.Code, located, parts, call.Receiver, call.ReceiverType is null ? null : [call.ReceiverType]) is { } part
+                         && (part.Collection ? words.Any(CollectionChanges.Contains) : !Reads(words)))
+                {
+                    // A change made through the entity to a part it owns changes the aggregate: order.Payment.Fail(), or
+                    // order.OrderItems.Remove(item) on the collection of its items.
+                    changed ??= call.At;
+                }
             }
 
             // Setting the entity's properties changes it, with nothing else to call: EF Core writes a tracked entity's
             // changes back when the unit of work commits (order.Status = command.Status). Set on what the code doesn't type, a
-            // load's result or a loop's item, it is the entity's when the entity has a property or field of the name.
+            // load's result or a loop's item, it is the entity's when the entity has a property or field of the name. Set on
+            // a part reached through the entity (order.Payment.Status = ...), it changes the aggregate.
             foreach (var assignment in member.Body?.Assignments ?? [])
             {
                 if (assignment.Receiver is { } receiver
-                    && (receiver.Types.Any(IsEntity) || !receiver.IsKnown && OwnMember(context.Code, located, assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..])))
+                    && (receiver.Types.Any(IsEntity) || !receiver.IsKnown && OwnMember(context.Code, located, assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..])
+                        || ThroughPart(context.Code, located, parts, receiver.Text, receiver.IsKnown ? receiver.Types : null) is { Collection: false }))
                 {
                     changed ??= assignment.At;
                 }
@@ -315,8 +333,8 @@ internal sealed class EntityActionReader : IClaimReader
         }
 
         // A load, then a change, writes it back. A save alone changes nothing: the one a handler reaches may be another
-        // context's (an integration event log's), and a unit of work commits whatever is tracked.
-        updated ??= queried is not null ? changed : null;
+        // context's (an integration event log's), and a unit of work commits whatever is tracked. A part's load is its owner's.
+        updated ??= queried is not null || loadedWithOwner is not null ? changed : null;
         var at = operation is not null ? called : context.Kind switch
         {
             "intent.creates" => created,
@@ -333,7 +351,9 @@ internal sealed class EntityActionReader : IClaimReader
         {
             "intent.creates" => $"no `new {entity.Name}(...)`, and no add or insert of one, is made",
             "intent.deletes" => $"no delete or remove of `{entity.Name}` is made",
-            "intent.updates" => queried is null ? $"`{entity.Name}` is neither updated nor saved, nor loaded and then changed" : $"`{entity.Name}` is loaded but never changed",
+            "intent.updates" when queried is not null => $"`{entity.Name}` is loaded but never changed",
+            "intent.updates" when loadedWithOwner is not null => $"`{entity.Name}` is loaded with its {string.Join(" or ", owners.Select(x => $"`{x.Name}`"))} but never changed",
+            "intent.updates" => $"`{entity.Name}` is neither updated nor saved, nor loaded and then changed",
             _ => $"`{entity.Name}` is never read"
         };
         return ClaimReading.Compared("absent", reached[0].Member.At, false,
@@ -345,6 +365,75 @@ internal sealed class EntityActionReader : IClaimReader
         None,
         Given,
         Accessed
+    }
+
+    /// <summary>A call's name read as a read of what it is made on: <c>GetTotal()</c>, <c>IsPaid()</c>, <c>ToDto()</c>.</summary>
+    private static bool Reads(IReadOnlyList<string> words) => words.FirstOrDefault() is "get" or "is" or "has" or "to" or "equals" or "find";
+
+    /// <summary>
+    /// How the call names the entity (<see cref="Touches"/>), its modelled repository included: the entity's repository as the
+    /// model has it, or an interface the code gives it (IAccountRepository), accesses the entity whatever its methods are
+    /// given: <c>_accountRepository.Delete(account.AccountId)</c>.
+    /// </summary>
+    private static Touch Accessing(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity, IReadOnlyList<TypeNode> repositories)
+    {
+        var touch = Touches(code, call, from, isEntity, entity);
+        if (touch == Touch.None && repositories.Count > 0 && call.ReceiverType is { } held && code.TypeFor(held, from) is { } repository
+            && repositories.Any(x => x == repository || code.Bases(x).Contains(repository)))
+        {
+            return Touch.Accessed;
+        }
+
+        return touch;
+    }
+
+    /// <summary>
+    /// The entity's aggregate, by the Domain designer's composite associations, whose owning end (the source) is of
+    /// multiplicity 1: towards its parts, what it owns and they own in turn (Order's OrderItems and Payment); otherwise its
+    /// owners, what owns it and them in turn (Preferences' Customer).
+    /// </summary>
+    private static IReadOnlyList<IElement> Aggregate(IElement entity, bool towardsParts)
+    {
+        var found = new List<IElement>();
+        var seen = new HashSet<string>(StringComparer.Ordinal) { entity.Id };
+        var queue = new Queue<IElement>([entity]);
+        while (queue.TryDequeue(out var current))
+        {
+            foreach (var end in current.AssociatedElements ?? [])
+            {
+                // From the owner, its parts are at the association's target end; from a part, its owner at the source end.
+                if (end.Association is { SpecializationType: "Association", SourceEnd.TypeReference: { IsNullable: false, IsCollection: false } } association
+                    && (ReferenceEquals(association.TargetEnd, end) || association.TargetEnd?.Id == end.Id && association.SourceEnd?.Id != end.Id) == towardsParts
+                    && end.TypeReference?.Element is IElement other && seen.Add(other.Id))
+                {
+                    found.Add(other);
+                    queue.Enqueue(other);
+                }
+            }
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    /// The part of the entity a receiver reaches through it, and whether it is the collection of them: <c>order.Payment</c> is
+    /// the order's <c>Payment</c>, <c>order.OrderItems</c> the collection of its <c>OrderItem</c>s. The receiver's first member
+    /// after what it starts at is one of the entity's, holding a part; what the code types the receiver as, when it does,
+    /// must be that part or a collection of it.
+    /// </summary>
+    private static (string Part, bool Collection)? ThroughPart(CodeGraph code, TypeNode? entity, IReadOnlySet<string> parts, string? receiver, IReadOnlyList<TypeRefNode>? typed)
+    {
+        if (entity is null || parts.Count == 0 || receiver?.Split('.') is not { Length: 2 } path
+            || new[] { entity }.Concat(code.Bases(entity)).SelectMany(x => x.Members).FirstOrDefault(x => x.Kind is "property" or "field" && x.Name == path[1].TrimEnd('?')) is not { Type: { } held })
+        {
+            return null;
+        }
+
+        var collection = held.IsArray || held.Arguments.Count == 1;
+        var item = held is { IsArray: false, Arguments: [var one] } ? one : held;
+        return parts.Contains(item.Name) && (typed is null || typed.Any(x => x.Name == item.Name || x.Arguments.Any(a => a.Name == item.Name)))
+            ? (item.Name, collection)
+            : null;
     }
 
     /// <summary>

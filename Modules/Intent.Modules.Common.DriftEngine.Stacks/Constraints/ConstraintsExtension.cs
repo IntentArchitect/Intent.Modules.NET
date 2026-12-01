@@ -9,15 +9,37 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.Constraints;
 /// <summary>
 /// What a model says about a Domain attribute's validation, whatever framework enforces it: the Domain Constraints stereotypes
 /// (Intent.Metadata.Domain.Constraints) Required, Text Limits, Collection Limits, Regular Expression, Email, Url, Base64 and
-/// Numeric Limits. It reads no code; a validation framework's extension (<c>intent.dataannotations</c> for .NET's
-/// System.ComponentModel.DataAnnotations, <c>intent.beanvalidation</c> for Java's Bean Validation) reads these claims from its
-/// own code, as <c>intent.rdbms</c>'s are read by EF Core's or JPA's.
+/// Numeric Limits. A validation framework's extension reads these claims from the entity's own code
+/// (<c>intent.dataannotations</c> for .NET's System.ComponentModel.DataAnnotations, <c>intent.beanvalidation</c> for Java's Bean
+/// Validation, <c>intent.fluentvalidation</c> for a validator of the entity itself, and <c>intent.efcore</c> for a column's
+/// length), as <c>intent.rdbms</c>'s are read by EF Core's or JPA's. Where none answers, its own reader leaves the constraint
+/// not checked (<see cref="UncheckedConstraints"/>).
 /// </summary>
 public sealed class ConstraintsExtension : IDriftExtension
 {
     public string Id => "intent.constraints";
 
     public IEnumerable<Pack> Packs { get; } = [StockExtensions.LoadPack("intent.constraints")];
+
+    public IEnumerable<IClaimReader> ClaimReaders { get; } = [new UncheckedConstraints()];
+}
+
+/// <summary>
+/// The last reader of the constraint kinds: this extension comes before every framework's that reads them, and a later
+/// extension's reader comes first. It answers only when none of those did, so the entity's own code states nothing about the
+/// constraint: no validation attributes, no validator of the entity, no column length. An application that validates its
+/// commands rather than its entities enforces the constraint there, and the model doesn't tie a command's field to the
+/// attribute, so the constraint isn't checked, and one info note lists those (user decision, 2026-12-01), rather than a
+/// can't-verify error per constraint.
+/// </summary>
+internal sealed class UncheckedConstraints : IClaimReader
+{
+    private const string Why = "Their entity's own code doesn't state them: it has no validation attributes, no validator of the entity itself and, for a maximum length, no column length. " +
+                               "The application may enforce them elsewhere, such as on the commands that set them, which the model doesn't tie to the attribute.";
+
+    public IReadOnlyCollection<string> Kinds => Constraint.Kinds;
+
+    public ClaimReading? Read(ClaimContext context) => context.ReadNext() ?? (context.Member is null ? null : ClaimReading.NotChecked(Why));
 }
 
 /// <summary>The constraint kinds, and what their readers share: reading a limit as a number, and the readings that can't be read.</summary>

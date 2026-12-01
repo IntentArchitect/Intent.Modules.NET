@@ -150,6 +150,154 @@ The attribute has no Decimal Constraints, and the code says `HasPrecision(18, 2)
 }
 ```
 
+## owned-types
+
+`OrderItem` and `Payment` are owned by `Order`, so their configuration is the owned type's builder, not an `EntityTypeBuilder` of their own. `OrderItem`'s is a method handed to `OwnsMany` as a method group (`ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder)`), `Payment`'s a lambda given to `OwnsOne`. Each states its precision with `HasColumnType("decimal(16, 2)")`.
+
+```json case
+{ "phase": 4, "kinds": ["column.precision"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-item", "type": "Class", "name": "OrderItem",
+            "children": [
+              { "id": "order-item-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-item-unit-price", "type": "Attribute", "name": "UnitPrice", "typeRef": { "type": "decimal" },
+                "stereotypes": { "Decimal Constraints": { "Precision": 16, "Scale": 2 } } }
+            ] },
+          { "id": "payment", "type": "Class", "name": "Payment",
+            "children": [
+              { "id": "payment-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "payment-amount", "type": "Attribute", "name": "Amount", "typeRef": { "type": "decimal" },
+                "stereotypes": { "Decimal Constraints": { "Precision": 16, "Scale": 2 } } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-items", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-item", "name": "OrderItems", "multiplicity": "*", "navigable": true } },
+        { "id": "order-payment", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "payment", "name": "Payment", "multiplicity": "0..1", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public virtual ICollection<OrderItem>? OrderItems { get; set; } = [];
+
+    public virtual Payment? Payment { get; set; }
+}
+```
+
+```csharp file src/Domain/OrderItem.cs
+namespace Shop.Domain;
+
+public class OrderItem
+{
+    public Guid Id { get; set; }
+
+    public decimal UnitPrice { get; set; }
+}
+```
+
+```csharp file src/Domain/Payment.cs
+namespace Shop.Domain;
+
+public class Payment
+{
+    public Guid Id { get; set; }
+
+    public decimal Amount { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/ShopDbContext.cs
+using Microsoft.EntityFrameworkCore;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+{
+    public DbSet<Order> Orders { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ShopDbContext).Assembly);
+    }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsMany(x => x.OrderItems, ConfigureOrderItems);
+
+        builder.OwnsOne(x => x.Payment, payment =>
+        {
+            payment.WithOwner().HasForeignKey(x => x.Id);
+            payment.Property(x => x.Amount)
+                .IsRequired()
+                .HasColumnType("decimal(16, 2)");
+        });
+    }
+
+    public static void ConfigureOrderItems(OwnedNavigationBuilder<Order, OrderItem> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.Property(x => x.UnitPrice)
+            .IsRequired()
+            .HasColumnType("decimal(16, 2)");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "column.precision", "element": "order-item-unit-price", "outcome": "verified", "expected": "16", "actual": "16",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:30" },
+    { "kind": "column.precision", "element": "payment-amount", "outcome": "verified", "expected": "16", "actual": "16",
+      "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:20" }
+  ]
+}
+```
+
 ## java-verified
 
 Over JPA, the Java spike's prices carry `@Column(precision = …, scale = …)` (JAV-DOM-17).

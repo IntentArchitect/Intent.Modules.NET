@@ -76,7 +76,8 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
         // A house extension comes last, as a module's is registered after the stock ones, so its readers are asked first.
         var ui = input.StockPacks.Contains("intent.ui") ? ["intent.blazor", "intent.mvc", "intent.mvvmtoolkit", "intent.maui", "intent.typescript.ui", "intent.vue", "intent.react", "intent.angular", "intent.signalr"]
             : input.StockPacks.Any(x => x is "intent.vue" or "intent.react" or "intent.angular") ? new[] { "intent.typescript.ui" } : [];
-        var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any() || x.Id is "intent.serialization" or "intent.proxies")
+        // The Constraints vocabulary's own reader only leaves a constraint no framework's reader answered for not checked.
+        var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any() || x.Id is "intent.serialization" or "intent.proxies" or "intent.constraints")
             .Concat(ui.Select(StockExtensions.Find).OfType<IDriftExtension>())
             .Concat(input.StockPacks.Select(StockExtensions.Find).OfType<IDriftExtension>())
             .Concat(input.StockPacks.Any(Frameworks.Contains) ? [StockExtensions.Find("intent.messaging")!, StockExtensions.Find("intent.interactions")!] : [])
