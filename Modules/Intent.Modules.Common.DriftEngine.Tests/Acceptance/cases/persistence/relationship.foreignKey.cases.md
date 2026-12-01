@@ -327,6 +327,153 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 }
 ```
 
+## composition-owns-one-shared-key
+
+An owned part with a key of its own that is also its foreign key, the owner's key shared: `Loyalty.Id`. `OwnsOne` hands its builder to a method as a method group, and the builder states the key from the part's side, `WithOwner().HasForeignKey(x => x.Id)`. The name isn't EF Core's convention for the key (`CustomerId`), so only the builder states it.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.foreignKey"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Sales.Domain",
+        "elements": [
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "loyalty", "type": "Class", "name": "Loyalty",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "loyalty-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" },
+                "stereotypes": { "Primary Key": {}, "Foreign Key": { "Association": { "ref": "customer-loyalty" } } } },
+              { "id": "loyalty-points", "type": "Attribute", "name": "Points", "typeRef": { "type": "int" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "customer-loyalty", "type": "Association",
+          "source": { "element": "customer", "name": "Customer", "multiplicity": "1", "navigable": false },
+          "target": { "element": "loyalty", "name": "Loyalty", "multiplicity": "0..1", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Sales", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Customer.cs
+namespace Sales.Domain;
+
+public class Customer
+{
+    public Guid Id { get; set; }
+
+    public virtual Loyalty? Loyalty { get; set; }
+}
+```
+
+```csharp file src/Domain/Loyalty.cs
+namespace Sales.Domain;
+
+public class Loyalty
+{
+    public Guid Id { get; set; }
+
+    public int Points { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/CustomerConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Sales.Domain;
+
+namespace Sales.Infrastructure.Persistence;
+
+public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
+{
+    public void Configure(EntityTypeBuilder<Customer> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsOne(x => x.Loyalty, ConfigureLoyalty);
+    }
+
+    public static void ConfigureLoyalty(OwnedNavigationBuilder<Customer, Loyalty> builder)
+    {
+        builder.WithOwner()
+            .HasForeignKey(x => x.Id);
+
+        builder.HasKey(x => x.Id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "customer-loyalty", "outcome": "verified", "expected": "Id", "actual": "Id" }
+  ],
+  "findings": [
+    { "rule": "claim/relationship.foreignKey", "count": 0 }
+  ]
+}
+```
+
+## composition-owns-one-shared-key-contradicted
+
+The part's builder names `Points` as the key where the model marks `Id`.
+
+```json case
+{ "phase": 4, "base": "composition-owns-one-shared-key", "kinds": ["relationship.foreignKey"], "requirements": ["R1", "R14"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/Persistence/CustomerConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Sales.Domain;
+
+namespace Sales.Infrastructure.Persistence;
+
+public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
+{
+    public void Configure(EntityTypeBuilder<Customer> builder)
+    {
+        builder.HasKey(x => x.Id);
+
+        builder.OwnsOne(x => x.Loyalty, ConfigureLoyalty);
+    }
+
+    public static void ConfigureLoyalty(OwnedNavigationBuilder<Customer, Loyalty> builder)
+    {
+        builder.WithOwner()
+            .HasForeignKey(x => x.Points);
+
+        builder.HasKey(x => x.Id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "customer-loyalty", "outcome": "contradicted", "expected": "Id", "actual": "Points" }
+  ],
+  "findings": [
+    { "rule": "claim/relationship.foreignKey", "severity": "error", "subject": "customer-loyalty", "messageContains": "code `Points`" }
+  ]
+}
+```
+
 ## composition-has-many
 
 The same composition configured with `HasMany` from the owner, the part mapped as an entity of its own: the key is read from the chain's `HasForeignKey`, as with `OwnsMany`.

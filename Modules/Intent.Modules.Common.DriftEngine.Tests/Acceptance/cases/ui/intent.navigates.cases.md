@@ -1569,3 +1569,179 @@ export class Search {
   ]
 }
 ```
+
+## angular-two-way-navigation
+
+A two-way Navigation, its source end navigable too, states both ways: the customer list navigates to the add page, and the add page back to the list. Each way is claimed on its own end and read from the page at the other end, so the way back is checked as the way there is, and credits the method making it: with `optin/unmodelled.member` on, `cancel` isn't reported, while `save`, which the model doesn't state, is. A one-way Navigation claims nothing on its source end.
+
+```json case
+{ "phase": 6, "kinds": ["intent.navigates"], "cases": ["optin/unmodelled.member"], "requirements": ["R2", "R38", "R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "app", "name": "App", "type": "User Interface Package",
+        "elements": [
+          { "id": "shell", "type": "Layout", "name": "App" },
+          { "id": "home", "type": "Page", "name": "Home", "stereotypes": { "Page": { "Route": "/" } } },
+          { "id": "customer-list", "type": "Page", "name": "CustomerList", "stereotypes": { "Page": { "Route": "/customer/list" } } },
+          { "id": "customer-add", "type": "Page", "name": "CustomerAdd", "stereotypes": { "Page": { "Route": "/customer/add" } } }
+        ]
+      }],
+      "associations": [
+        { "id": "list-add", "type": "Navigation", "source": { "id": "list-add-back", "element": "customer-list", "navigable": true }, "target": { "element": "customer-add" } },
+        { "id": "home-list", "type": "Navigation", "source": { "id": "home-list-back", "element": "home" }, "target": { "element": "customer-list" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```typescript file src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { App } from './app/app';
+import { routes } from './app/app.routes';
+
+bootstrapApplication(App, { providers: [provideRouter(routes)] });
+```
+
+```typescript file src/app/app.ts
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({ selector: 'app-root', imports: [RouterOutlet], template: `<router-outlet />` })
+export class App {}
+```
+
+```typescript file src/app/app.routes.ts
+import { Routes } from '@angular/router';
+import { CustomerAdd, CustomerList, Home } from './pages';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'customer/list', component: CustomerList },
+  { path: 'customer/add', component: CustomerAdd },
+];
+```
+
+```typescript file src/app/pages.ts
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({ selector: 'app-customer-list', template: `<h1>Customers</h1>` })
+export class CustomerList {
+  private readonly router = inject(Router);
+
+  addCustomer(): void {
+    void this.router.navigate(['/customer', 'add']);
+  }
+}
+
+@Component({ selector: 'app-customer-add', template: `<h1>Add customer</h1>` })
+export class CustomerAdd {
+  private readonly router = inject(Router);
+
+  cancel(): void {
+    void this.router.navigate(['/customer', 'list']);
+  }
+
+  save(): void {
+    console.log('saved');
+  }
+}
+
+@Component({ selector: 'app-home', template: `<h1>Home</h1>` })
+export class Home {
+  private readonly router = inject(Router);
+
+  openCustomers(): void {
+    void this.router.navigate(['/customer', 'list']);
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.navigates", "element": "list-add", "outcome": "verified", "at": "src/app/pages.ts:9" },
+    { "kind": "intent.navigates", "element": "list-add-back", "outcome": "verified", "at": "src/app/pages.ts:18" },
+    { "kind": "intent.navigates", "element": "home-list", "outcome": "verified", "at": "src/app/pages.ts:31" },
+    { "kind": "intent.navigates", "element": "home-list-back", "absent": true }
+  ],
+  "findings": [
+    { "rule": "claim/intent.navigates", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/pages.ts:8", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/pages.ts:17", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/pages.ts:30", "count": 0 },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/app/pages.ts:21", "messageContains": "`CustomerAdd.save`" }
+  ]
+}
+```
+
+## angular-two-way-navigation-contradicted
+
+The add page's way back goes to `/customer/lists`, which no page has: the way back is contradicted, as a broken way there is, and `cancel` is no longer credited.
+
+```json case
+{ "phase": 6, "base": "angular-two-way-navigation", "kinds": ["intent.navigates"], "cases": ["optin/unmodelled.member"], "requirements": ["R1", "R38", "R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```typescript file src/app/pages.ts
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({ selector: 'app-customer-list', template: `<h1>Customers</h1>` })
+export class CustomerList {
+  private readonly router = inject(Router);
+
+  addCustomer(): void {
+    void this.router.navigate(['/customer', 'add']);
+  }
+}
+
+@Component({ selector: 'app-customer-add', template: `<h1>Add customer</h1>` })
+export class CustomerAdd {
+  private readonly router = inject(Router);
+
+  cancel(): void {
+    void this.router.navigate(['/customer', 'lists']);
+  }
+
+  save(): void {
+    console.log('saved');
+  }
+}
+
+@Component({ selector: 'app-home', template: `<h1>Home</h1>` })
+export class Home {
+  private readonly router = inject(Router);
+
+  openCustomers(): void {
+    void this.router.navigate(['/customer', 'list']);
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.navigates", "element": "list-add", "outcome": "verified", "at": "src/app/pages.ts:9" },
+    { "kind": "intent.navigates", "element": "list-add-back", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.navigates", "severity": "error", "subject": "list-add-back", "messageContains": "two-way Navigation's way back" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/app/pages.ts:17", "messageContains": "`CustomerAdd.cancel`" }
+  ]
+}
+```

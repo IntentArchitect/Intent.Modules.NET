@@ -28,6 +28,14 @@ internal static class TypeComparer
             return true;
         }
 
+        // A model that names one of the profile's collection forms itself, with its argument (a Type-Definition IQueryable given
+        // Brand), states that type as the code writes it, not a collection of its item: IQueryable<Brand> is IQueryable<Brand>.
+        if (!model.IsCollection && model.GenericTypeParameters?.Any() == true && CollectionItem(code, profile) is not null && !code.IsArray
+            && ItemMatches(model, code, profile, declared))
+        {
+            return true;
+        }
+
         if (model.IsCollection)
         {
             if (CollectionItem(code, profile) is not { } item)

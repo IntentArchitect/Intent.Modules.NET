@@ -59,6 +59,16 @@ internal sealed class FixtureModel
         // Type references point at elements anywhere in the model, so they resolve once every element exists.
         foreach (var (reference, data) in fixture._typeRefs.ToList())
         {
+            // A type Intent can't load throws as its loader does: an operation's return type that is a generic type the
+            // operation declares itself.
+            if (data["unloadable"]?.GetValue<bool>() == true)
+            {
+                var owner = Substitute.For<ICanBeReferencedType>();
+                var missing = new ElementException(owner, $"Failed to find type-reference element with Id: generic-type:{data.Text("genericParameter") ?? data.Text("type")}");
+                reference.Element.Returns(_ => throw missing);
+                continue;
+            }
+
             ICanBeReferencedType? target = data.Text("element") is { } id ? fixture._elements.GetValueOrDefault(id)
                 : data.Text("genericParameter") is { } parameter ? GenericParameter(parameter)
                 : fixture.TypeDefinition(data.Text("type")!);
@@ -107,8 +117,8 @@ internal sealed class FixtureModel
         association.SpecializationType.Returns(data.Text("type"));
         association.SourceEnd.Returns(source);
         association.TargetEnd.Returns(target);
-        // Intent gives a target end its association's id.
-        End(source, $"{id}:source", data["source"]!, data["target"]!, association, target, false);
+        // Intent gives a target end its association's id; a source end has its own.
+        End(source, data["source"]!.Text("id") ?? $"{id}:source", data["source"]!, data["target"]!, association, target, false);
         End(target, id, data["target"]!, data["source"]!, association, source, true);
         _targetEnds[id] = target;
     }

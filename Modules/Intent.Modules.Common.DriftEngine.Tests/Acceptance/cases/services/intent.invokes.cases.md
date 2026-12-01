@@ -2052,3 +2052,137 @@ export default ReloadButton;
   ]
 }
 ```
+
+## angular-call-and-dialog-from-several-methods
+
+A link says the component makes the call, not which of its methods does, so every method making it is the link's. The customer page calls `titlesService.getTitles()` in `loadTitles` and in `save`, and opens `ConfirmDialog` in `save` and in `cancel`: one Call Service Operation Action and one Show Dialog state all four, and with `optin/unmodelled.member` on, none of those methods is reported. `reset`, which makes neither, is.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes", "intent.opens"], "cases": ["optin/unmodelled.member"], "requirements": ["R2", "R38", "R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "app", "name": "App", "type": "User Interface Package",
+        "elements": [
+          { "id": "shell", "type": "Layout", "name": "App" },
+          { "id": "customer-add", "type": "Page", "name": "CustomerAdd", "stereotypes": { "Page": { "Route": "/customer/add" } } },
+          { "id": "confirm-dialog", "type": "Dialog", "name": "ConfirmDialog" },
+          { "id": "titles-service", "type": "Proxy", "name": "TitlesService", "children": [
+            { "id": "get-titles", "type": "Proxy Operation", "name": "GetTitles" }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "customer-add-calls-get-titles", "type": "Call Service Operation Action", "source": { "element": "customer-add" }, "target": { "element": "get-titles" } },
+        { "id": "customer-add-opens-confirm", "type": "Show Dialog", "source": { "element": "customer-add" }, "target": { "element": "confirm-dialog" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```typescript file src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { App } from './app/app';
+import { routes } from './app/app.routes';
+
+bootstrapApplication(App, { providers: [provideRouter(routes)] });
+```
+
+```typescript file src/app/app.ts
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({ selector: 'app-root', imports: [RouterOutlet], template: `<router-outlet />` })
+export class App {}
+```
+
+```typescript file src/app/app.routes.ts
+import { Routes } from '@angular/router';
+import { CustomerAdd } from './customer-add';
+
+export const routes: Routes = [
+  { path: 'customer/add', component: CustomerAdd },
+];
+```
+
+```typescript file src/app/titles.service.ts
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class TitlesService {
+  private readonly http = inject(HttpClient);
+
+  getTitles() {
+    return this.http.get<string[]>('/api/titles');
+  }
+}
+```
+
+```typescript file src/app/confirm-dialog.ts
+import { Component } from '@angular/core';
+
+@Component({ selector: 'app-confirm-dialog', template: `<p>Sure?</p>` })
+export class ConfirmDialog {}
+```
+
+```typescript file src/app/customer-add.ts
+import { Component, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from './confirm-dialog';
+import { TitlesService } from './titles.service';
+
+@Component({ selector: 'app-customer-add', template: `<h1>Add customer</h1>` })
+export class CustomerAdd {
+  private readonly titlesService = inject(TitlesService);
+  private readonly dialog = inject(MatDialog);
+  titles: string[] = [];
+
+  loadTitles(): void {
+    this.titlesService.getTitles().subscribe((x) => (this.titles = x));
+  }
+
+  save(): void {
+    this.titlesService.getTitles().subscribe();
+    this.dialog.open(ConfirmDialog);
+  }
+
+  cancel(): void {
+    this.dialog.open(ConfirmDialog, { data: { leaving: true } });
+  }
+
+  reset(): void {
+    this.titles = [];
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "customer-add-calls-get-titles", "outcome": "verified", "at": "src/app/customer-add.ts:13" },
+    { "kind": "intent.opens", "element": "customer-add-opens-confirm", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.invokes", "count": 0 },
+    { "rule": "claim/intent.opens", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/customer-add.ts:12", "count": 0, "note": "loadTitles calls getTitles" },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/customer-add.ts:16", "count": 0, "note": "save calls getTitles and opens the dialog" },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/customer-add.ts:21", "count": 0, "note": "cancel opens the dialog" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/app/customer-add.ts:25", "messageContains": "`CustomerAdd.reset`" }
+  ]
+}
+```

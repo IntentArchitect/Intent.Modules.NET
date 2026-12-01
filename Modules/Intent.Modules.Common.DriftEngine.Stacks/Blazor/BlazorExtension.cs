@@ -305,14 +305,15 @@ internal sealed class Links : IClaimReader
             "intent.uses" => markup.FirstOrDefault(x => x.Component?.Name == target.Name) is { } tag
                 ? ClaimReading.Found(tag, tag.At)
                 : ClaimReading.Absent(type.At),
-            "intent.opens" => calls.FirstOrDefault(x => x.Name is "Show" or "ShowAsync" or "Open" or "OpenAsync" && x.TypeArguments.Any(a => a.Name == target.Name)) is { } call
-                ? ClaimReading.Found(call, call.At)
+            // Every place the dialog is opened, and every call of an operation, is the link's: two methods making it are both stated by it.
+            "intent.opens" => calls.Where(x => x.Name is "Show" or "ShowAsync" or "Open" or "OpenAsync" && x.TypeArguments.Any(a => a.Name == target.Name)).ToList() is [var call, .. var others]
+                ? ClaimReading.Found(call, call.At).Through(others.Select(x => x.At))
                 : ClaimReading.Absent(type.At),
             "intent.navigates" => Navigates(context, target, markup, calls, type),
             // A Call Service Operation Action: the component's code calls the proxy operation, itself or through the code's own
             // types it calls (CartPage's BasketState calls BasketService), or its markup posts a plain form to the operation.
             "intent.invokes" => Invocation(context, target, methods.Select(x => (type, x))) is { } invoked
-                ? ClaimReading.Found(invoked.Call, invoked.Call.At)
+                ? ClaimReading.Found(invoked.Call, invoked.Call.At).Through(invoked.Also)
                 : FormPost(context, component, target, type) ?? ClaimReading.Absent(type.At),
             _ when context.Element is IAssociationEnd { Association.SpecializationType: "Call Service Operation Action" } =>
                 Invocation(context, target, methods.Select(x => (type, x))) is { } call
@@ -372,13 +373,16 @@ internal sealed class Links : IClaimReader
     /// The call of a proxy operation the component's methods make, or the code's own methods they reach (what they call, and
     /// the constructors of what they create), nearest first: of the operation's name, made on its proxy's type, an interface
     /// it implements, or, when nothing locates the proxy, a type of its name. <c>OnLocated</c> is whether the type the call is
-    /// made on is the proxy the model's element is located as, or one it implements.
+    /// made on is the proxy the model's element is located as, or one it implements. <c>Also</c> is where the code makes the
+    /// same call elsewhere, which the link states too.
     /// </summary>
-    private static (CallNode Call, TypeNode? Declared, bool OnLocated)? Invocation(ClaimContext context, IElement operation, IEnumerable<(TypeNode Type, MemberNode Member)> units)
+    private static (CallNode Call, TypeNode? Declared, bool OnLocated, IReadOnlyList<Span> Also)? Invocation(ClaimContext context, IElement operation, IEnumerable<(TypeNode Type, MemberNode Member)> units)
     {
         var proxy = operation.ParentElement?.Name;
         var located = operation.ParentElement is { } element ? Reach.Located<TypeNode>(context, element, "type.exists") : null;
         bool IsProxy(TypeNode type) => located is not null ? type == located || context.Code.Bases(located).Contains(type) : type.Name == proxy || type.Name == $"I{proxy}";
+        (CallNode Call, TypeNode? Declared, bool OnLocated)? first = null;
+        var also = new List<Span>();
         var seen = new HashSet<MemberNode>();
         var queue = new Queue<(TypeNode Type, MemberNode Member)>(units.Where(x => seen.Add(x.Member)));
         while (queue.TryDequeue(out var current))
@@ -391,7 +395,16 @@ internal sealed class Links : IClaimReader
                     if (declared is not null ? IsProxy(declared) || declared.Name == proxy || declared.Name == $"I{proxy}"
                         : call.ReceiverType?.Name == proxy || call.ReceiverType?.Name == $"I{proxy}")
                     {
-                        return (call, declared, declared is null ? located is null : IsProxy(declared));
+                        if (first is null)
+                        {
+                            first = (call, declared, declared is null ? located is null : IsProxy(declared));
+                        }
+                        else if (call.At != first.Value.Call.At)
+                        {
+                            also.Add(call.At);
+                        }
+
+                        continue;
                     }
                 }
 
@@ -417,7 +430,7 @@ internal sealed class Links : IClaimReader
             }
         }
 
-        return null;
+        return first is { } found ? (found.Call, found.Declared, found.OnLocated, also) : null;
     }
 
     private static string Qualified(TypeNode type) => type.Namespace.Length > 0 ? $"{type.Namespace}.{type.Name}" : type.Name;
@@ -562,6 +575,7 @@ internal sealed class Links : IClaimReader
             .Concat(calls.Where(x => x.Name == "NavigateTo" && x.Arguments.Count > 0).Select(x => ((LiteralNode?)context.Code.StringOf(x.Arguments[0]), x.At)))
             .ToList();
         Span? unreadable = null;
+        var found = new List<Span>();
         foreach (var (literal, at) in places)
         {
             if (Uri(literal) is not { } uri)
@@ -571,10 +585,16 @@ internal sealed class Links : IClaimReader
             }
 
             var path = uri.Split('?', '#')[0].Trim('/');
-            if (patterns.Any(x => x.IsMatch(path)))
+            if (patterns.Any(x => x.IsMatch(path)) && !found.Contains(at))
             {
-                return ClaimReading.Found(target, at);
+                found.Add(at);
             }
+        }
+
+        // Every link to the page is the Navigation's: two methods navigating there are both stated by it.
+        if (found.Count > 0)
+        {
+            return ClaimReading.Found(target, found[0]).Through(found.Skip(1));
         }
 
         return unreadable is { } computed

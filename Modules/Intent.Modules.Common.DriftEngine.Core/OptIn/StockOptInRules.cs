@@ -246,8 +246,10 @@ internal sealed class UnmodelledInteraction : IOptInRule
     {
         var types = context.Code.Types.Where(x => context.Scope.Checks(x.At.File)).ToList();
         // What the model's links located: the places their claims read.
+        // A link read at several places (every call of an operation a component makes) locates each.
         var linked = context.Claims.Where(x => x.Kind.StartsWith("intent.", StringComparison.Ordinal) && x.Reading?.At is { File.Length: > 0 })
-            .Select(x => x.Reading!.At!)
+            .SelectMany(x => x.Reading!.Through.Prepend(x.Reading!.At!))
+            .Where(x => x.File.Length > 0)
             .ToLookup(x => x.File, StringComparer.Ordinal);
         var reported = new HashSet<object>(ReferenceEqualityComparer.Instance);
         foreach (var (designer, convention) in context.Engine.CodeConventions("interactions"))

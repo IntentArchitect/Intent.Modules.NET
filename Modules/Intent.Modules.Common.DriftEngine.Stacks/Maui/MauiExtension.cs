@@ -431,7 +431,8 @@ internal sealed class ViewLinks : IClaimReader
         var navigations = holders.SelectMany(site.NavigationsFrom).ToList();
         if (navigations.FirstOrDefault(x => x.Target == page) is { } hit)
         {
-            return ClaimReading.Found(hit, hit.At);
+            // Every navigation to the page is the Navigation's: two commands going there are both stated by it.
+            return ClaimReading.Found(hit, hit.At).Through(navigations.Where(x => x.Target == page && x.At != hit.At).Select(x => x.At).Distinct());
         }
 
         if (navigations.FirstOrDefault(x => x is { Route: null, Pushed: false }) is { } computed)

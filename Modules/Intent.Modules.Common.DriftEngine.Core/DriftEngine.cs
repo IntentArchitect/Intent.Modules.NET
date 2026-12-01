@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using Intent.Exceptions;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
@@ -695,24 +696,31 @@ public sealed partial class DriftEngine
                         : NavigableEnds(elements, association);
                     foreach (var element in selected)
                     {
-                        if (applies is not null && Expression.Evaluate(applies, element) is not true
-                            || where is not null && Expression.Evaluate(where, element) is not true
-                            || when is not null && Expression.Evaluate(when, element) is not true)
+                        try
                         {
-                            continue;
-                        }
-
-                        // An entry with each makes a claim per item of its list, as item, told apart by its discriminator: one
-                        // registration per message a handler subscribes to.
-                        var items = entry["each"]?.GetValue<string>() is { } each
-                            ? (Expression.Evaluate(each, element) as System.Collections.IEnumerable)?.Cast<object?>().ToList() ?? []
-                            : new List<object?> { null };
-                        foreach (var item in items)
-                        {
-                            if (Build(designer, pack, entry, element, item) is { } claim)
+                            if (applies is not null && Expression.Evaluate(applies, element) is not true
+                                || where is not null && Expression.Evaluate(where, element) is not true
+                                || when is not null && Expression.Evaluate(when, element) is not true)
                             {
-                                Add(claim, replace: false);
+                                continue;
                             }
+
+                            // An entry with each makes a claim per item of its list, as item, told apart by its discriminator:
+                            // one registration per message a handler subscribes to.
+                            var items = entry["each"]?.GetValue<string>() is { } each
+                                ? (Expression.Evaluate(each, element) as System.Collections.IEnumerable)?.Cast<object?>().ToList() ?? []
+                                : new List<object?> { null };
+                            foreach (var item in items)
+                            {
+                                if (Build(designer, pack, entry, element, item) is { } claim)
+                                {
+                                    Add(claim, replace: false);
+                                }
+                            }
+                        }
+                        catch (ElementException e)
+                        {
+                            Add(Unloadable(designer, pack, entry, kind, element, e), replace: false);
                         }
                     }
                 }
@@ -869,6 +877,34 @@ public sealed partial class DriftEngine
             Area = pack.Data["vocabulary"]?[designer]?["area"]?.GetValue<string>() ?? designer
         };
     }
+
+    /// <summary>
+    /// A claim the model can't give its value for, because Intent can't load what the element is typed with (an
+    /// <see cref="ElementException"/> reading it, such as "Failed to find type-reference element"): not checked, and listed in
+    /// the Software Factory log with Intent's error, so one element Intent can't load leaves the rest of the run checked.
+    /// </summary>
+    private Claim Unloadable(string designer, Pack pack, JsonNode entry, string kind, IElement element, ElementException error)
+    {
+        var claim = new Claim
+        {
+            Kind = kind,
+            Designer = designer,
+            Element = element.Id,
+            Path = PathOf(element),
+            Expected = "",
+            Stated = _kinds[kind].Stated,
+            Origin = pack.Id,
+            Source = element,
+            Definition = _kinds[kind],
+            SourceText = entry["source"]?.GetValue<string>() ?? kind,
+            Area = pack.Data["vocabulary"]?[designer]?["area"]?.GetValue<string>() ?? designer
+        };
+        Cant(claim, "notChecked", Unloaded(claim, error));
+        return claim;
+    }
+
+    private Reading Unloaded(Claim claim, ElementException error) =>
+        new() { Detail = $"Intent Architect can't load the model for `{Display(claim)}`, so it isn't compared: {error.Message}" };
 
     /// <summary>
     /// A claim's bindings with the placeholders extending entries add (vocabulary.md, Extending another pack's entry): each
@@ -1075,7 +1111,24 @@ public sealed partial class DriftEngine
 
     // ---- Outcomes (block 3) ----
 
+    /// <summary>
+    /// The claim's outcome. Where the engine's own reading of the model throws an <see cref="ElementException"/> (Intent can't
+    /// load a type the element is given), only this claim is left unchecked, as <see cref="Unloadable"/> says; the claims
+    /// waiting on it are blocked, and the run carries on. An extension's reader that throws is that extension's failure.
+    /// </summary>
     private void Evaluate(Claim claim)
+    {
+        try
+        {
+            Decide(claim);
+        }
+        catch (ElementException e)
+        {
+            Cant(claim, "notChecked", Unloaded(claim, e));
+        }
+    }
+
+    private void Decide(Claim claim)
     {
         if (claim.Reading is not null || claim.Reason is not null)
         {
@@ -1547,25 +1600,42 @@ public sealed partial class DriftEngine
                     }
                 }
 
-                var same = false;
-                var named = false;
-                foreach (var match in Declarations().SelectMany(x => new[] { Stated(x), x.Parameters }).Select(Matches).Where(x => x.Same))
+                // The declaration that matches is the reading, its parameters and its place: a class renaming its interface's
+                // parameters verifies at the declaration whose names the model has, never shown as the one that differs.
+                (MemberNode Member, IReadOnlyList<ParameterNode> Parameters, bool Typed)? Matching()
                 {
-                    same = !match.Untyped;
-                    named = true;
-                    if (same)
+                    (MemberNode, IReadOnlyList<ParameterNode>, bool)? untyped = null;
+                    foreach (var declaration in Declarations())
                     {
-                        break;
+                        foreach (var parameters in new[] { Stated(declaration), declaration.Parameters })
+                        {
+                            var match = Matches(parameters);
+                            if (!match.Same)
+                            {
+                                continue;
+                            }
+
+                            if (!match.Untyped)
+                            {
+                                return (declaration, parameters, true);
+                            }
+
+                            untyped ??= (declaration, parameters, false);
+                        }
                     }
+
+                    return untyped;
                 }
 
-                if (named && !same)
+                var matching = Matching();
+                if (matching is { Typed: false } named)
                 {
-                    Untyped(claim, member.At, $"`{member.Name}`'s parameters");
+                    Untyped(claim, named.Member.At, $"`{member.Name}`'s parameters");
                     break;
                 }
 
-                Compare(claim, string.Join(", ", code.Select(x => $"{x.Name}: {x.Type?.Text ?? "?"}")), member.At, "code", same);
+                var (declared, read) = matching is { } found ? (found.Member, found.Parameters) : (member, code);
+                Compare(claim, string.Join(", ", read.Select(x => $"{x.Name}: {x.Type?.Text ?? "?"}")), declared.At, "code", matching is not null);
                 break;
             }
             default:

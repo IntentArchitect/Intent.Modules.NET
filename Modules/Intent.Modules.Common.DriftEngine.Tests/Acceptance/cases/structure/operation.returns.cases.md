@@ -291,6 +291,126 @@ public interface IOrderRepository
 }
 ```
 
+## generic-operation-returns-its-type-parameter
+
+A repository's projection method declares a type parameter of its own and returns it: `Task<TProjection?> FindProjectionAsync<TProjection>(int id)`. The Operation declares `TProjection` as a generic type and returns it, nullable. The code's `TProjection?` is that type parameter, unwrapped from its `Task`.
+
+```json case
+{ "phase": 1, "kinds": ["operation.returns", "operation.parameters"], "requirements": ["R2", "R41", "R42"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" } }
+            ] },
+          { "id": "order-repository", "type": "Repository", "name": "OrderRepository", "typeRef": { "element": "order" },
+            "children": [
+              { "id": "order-repository-find-projection", "type": "Operation", "name": "FindProjectionAsync", "genericTypes": ["TProjection"],
+                "typeRef": { "genericParameter": "TProjection", "nullable": true },
+                "children": [
+                  { "id": "order-repository-find-projection-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public class Order
+{
+    public int Id { get; private set; }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public interface IOrderRepository
+{
+    Task<TProjection?> FindProjectionAsync<TProjection>(int id);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "order-repository-find-projection", "outcome": "verified", "expected": "TProjection?", "at": "src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs:5" },
+    { "kind": "operation.parameters", "element": "order-repository-find-projection", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 }
+  ]
+}
+```
+
+## generic-operation-returns-its-type-parameter-unloadable
+
+The same model as Intent Architect loads it for the Software Factory today: an Operation's own return type that is a generic type the Operation declares can't be resolved, and reading it throws ("Failed to find type-reference element"). Only what needs that type goes unchecked, listed in the log with Intent's error; the method is still found and its parameters checked, and the rest of the run carries on.
+
+```json case
+{ "phase": 1, "base": "generic-operation-returns-its-type-parameter", "kinds": ["operation.returns", "operation.nullable", "operation.parameters", "member.exists"], "cases": ["engine/notChecked"], "requirements": ["R2", "R5"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" } }
+            ] },
+          { "id": "order-repository", "type": "Repository", "name": "OrderRepository", "typeRef": { "element": "order" },
+            "children": [
+              { "id": "order-repository-find-projection", "type": "Operation", "name": "FindProjectionAsync", "genericTypes": ["TProjection"],
+                "typeRef": { "genericParameter": "TProjection", "nullable": true, "unloadable": true },
+                "children": [
+                  { "id": "order-repository-find-projection-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "order-repository-find-projection", "outcome": "verified" },
+    { "kind": "operation.parameters", "element": "order-repository-find-projection", "outcome": "verified" },
+    { "kind": "operation.returns", "element": "order-repository-find-projection", "outcome": "cantVerify", "reason": "notChecked" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 },
+    { "rule": "engine/notChecked", "severity": "info", "messageContains": "Failed to find type-reference element" }
+  ]
+}
+```
+
 ## async-returns-a-value
 
 `UpdateAsync` now returns `Task<Order>`, which unwraps to `Order`, while the model's operation returns nothing: contradicted.

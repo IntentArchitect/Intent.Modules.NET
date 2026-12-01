@@ -355,6 +355,259 @@ public interface IOrderRepository
 }
 ```
 
+## generic-type-definition-arguments
+
+A repository's `FindAsync` takes a query shaper, `Func<IQueryable<Order>, IQueryable<Order>>`, which the model types with the Type-Definitions `Func` and `IQueryable` given their arguments. `IQueryable<T>` is one of C#'s collection forms, but the model names `IQueryable` itself, not a collection of `Order`, so the code's `IQueryable<Order>` is that type as written. The model's type reads with its arguments.
+
+```json case
+{ "phase": 1, "kinds": ["operation.parameters"], "traces": ["ESC-DOM-73"], "requirements": ["R2", "R41", "R42"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" } }
+            ] },
+          { "id": "order-repository", "type": "Repository", "name": "OrderRepository", "typeRef": { "element": "order" },
+            "children": [
+              { "id": "order-repository-find", "type": "Operation", "name": "FindAsync", "typeRef": { "element": "order", "nullable": true },
+                "children": [
+                  { "id": "order-repository-find-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } },
+                  { "id": "order-repository-find-query-options", "type": "Parameter", "name": "queryOptions",
+                    "typeRef": { "type": "Func", "arguments": [
+                      { "type": "IQueryable", "arguments": [ { "element": "order" } ] },
+                      { "type": "IQueryable", "arguments": [ { "element": "order" } ] }
+                    ] } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public class Order
+{
+    public int Id { get; private set; }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public interface IOrderRepository
+{
+    Task<Order?> FindAsync(int id, Func<IQueryable<Order>, IQueryable<Order>> queryOptions, CancellationToken cancellationToken = default);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "order-repository-find", "outcome": "verified", "expected": "id: int, queryOptions: Func<IQueryable<Order>, IQueryable<Order>>", "at": "src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs:5" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.parameters", "count": 0 }
+  ]
+}
+```
+
+## generic-type-definition-arguments-contradicted
+
+The shaper returns `IEnumerable<Order>`, where the model says `IQueryable<Order>`: contradicted, the finding showing the model's type with its arguments.
+
+```json case
+{ "phase": 1, "base": "generic-type-definition-arguments", "kinds": ["operation.parameters"], "traces": ["ESC-DOM-73"], "requirements": ["R1", "R11", "R42"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public interface IOrderRepository
+{
+    Task<Order?> FindAsync(int id, Func<IQueryable<Order>, IEnumerable<Order>> queryOptions, CancellationToken cancellationToken = default);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "order-repository-find", "outcome": "contradicted", "at": "src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs:5" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.parameters", "severity": "error", "subject": "order-repository-find", "messageContains": "Func<IQueryable<Order>, IQueryable<Order>>" }
+  ]
+}
+```
+
+## repository-class-renames-parameters
+
+The class implementing the repository's interface renames its parameter, as C# allows: `IOrderRepository.GetAsync(int orderId)` is implemented by `OrderRepository.GetAsync(int id)`. The diagram can hold one name, and both are true of the code, so the signature is verified at whichever declaration has the model's names, and the reading is that declaration's: here the interface's `orderId`.
+
+```json case
+{ "phase": 1, "kinds": ["operation.parameters"], "traces": ["ESC-DOM-73"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" } }
+            ] },
+          { "id": "order-repository", "type": "Repository", "name": "OrderRepository", "typeRef": { "element": "order" },
+            "children": [
+              { "id": "order-repository-get", "type": "Operation", "name": "GetAsync", "typeRef": { "element": "order" },
+                "children": [
+                  { "id": "order-repository-get-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public class Order
+{
+    public int Id { get; private set; }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public interface IOrderRepository
+{
+    Task<Order> GetAsync(int orderId);
+}
+```
+
+```csharp file src/Ordering.Infrastructure/Repositories/OrderRepository.cs
+using eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+namespace eShop.Ordering.Infrastructure.Repositories;
+
+public class OrderRepository : IOrderRepository
+{
+    public Task<Order> GetAsync(int id) => Task.FromResult(new Order());
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "order-repository-get", "outcome": "verified", "actual": "orderId: int", "at": "src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs:5" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.parameters", "count": 0 }
+  ]
+}
+```
+
+## repository-class-renames-parameters-model-has-class-names
+
+The same code, with the model naming the parameter as the class does (`id`): verified at the class's declaration, and read as `id: int`, never as the interface's `orderId`, which the model doesn't have.
+
+```json case
+{ "phase": 1, "kinds": ["operation.parameters"], "traces": ["ESC-DOM-73"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" } }
+            ] },
+          { "id": "order-repository", "type": "Repository", "name": "OrderRepository", "typeRef": { "element": "order" },
+            "children": [
+              { "id": "order-repository-get", "type": "Operation", "name": "GetAsync", "typeRef": { "element": "order" },
+                "children": [
+                  { "id": "order-repository-get-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public class Order
+{
+    public int Id { get; private set; }
+}
+```
+
+```csharp file src/Ordering.Domain/AggregatesModel/OrderAggregate/IOrderRepository.cs
+namespace eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public interface IOrderRepository
+{
+    Task<Order> GetAsync(int orderId);
+}
+```
+
+```csharp file src/Ordering.Infrastructure/Repositories/OrderRepository.cs
+using eShop.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+namespace eShop.Ordering.Infrastructure.Repositories;
+
+public class OrderRepository : IOrderRepository
+{
+    public Task<Order> GetAsync(int id) => Task.FromResult(new Order());
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "order-repository-get", "outcome": "verified", "actual": "id: int", "at": "src/Ordering.Infrastructure/Repositories/OrderRepository.cs:7" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.parameters", "count": 0 }
+  ]
+}
+```
+
 ## services-endpoint
 
 ClientA models each controller as a Service named as the class is, with one Operation per action; its house pack says a Service is the class of its name. The action `GetPrice(string expDate, string product)` has the modelled Parameters. A controller takes its dependencies through its constructor, so the action's parameters are all bound from the request. A minimal API handler's injected parameters (`[AsParameters]` holders, services, a `CancellationToken`) would be compared too: nothing in the language profile or conventions leaves them out.
