@@ -501,10 +501,10 @@ public class BasketService(IBasketRepository repository) : Basket.BasketBase
 
 ## grpc-stock
 
-eShop's Basket API serves a gRPC service, which ASP.NET Core secures as it does any endpoint, and the stock gRPC stack (`intent.grpc`) reads it with no house pack: the Services designer's Secured and Unsecured on an Operation no HTTP setting exposes, else its Service's, else `None`. `GetBasket` is `[AllowAnonymous]`; `UpdateBasket` rejects a caller that isn't authenticated through its class's `ThrowNotAuthenticated()`, which throws an `RpcException` with `StatusCode.Unauthenticated`, and `DeleteBasket` throws it itself. `OrderingService` has none of that, but its `MapGrpcService<OrderingService>()` is chained with `RequireAuthorization("Ordering")`, which secures every rpc with that policy. A Service that is no gRPC service and no HTTP setting exposes (`PricingService`, called in process) states nothing: its claim is blocked, with no finding.
+eShop's Basket API serves a gRPC service, which ASP.NET Core secures as it does any endpoint, and the stock gRPC stack (`intent.grpc`) reads it with no house pack: the Services designer's Secured and Unsecured on an Operation no HTTP setting exposes, else its Service's, else `None`. `GetBasket` is `[AllowAnonymous]`; `UpdateBasket` rejects a caller that isn't authenticated through its class's `ThrowNotAuthenticated()`, which throws an `RpcException` with `StatusCode.Unauthenticated`, and `DeleteBasket` throws it itself. `OrderingService` has none of that, but its `MapGrpcService<OrderingService>()` is chained with `RequireAuthorization("Ordering")`, which secures every rpc with that policy. A Service that is no gRPC service and no HTTP setting exposes (`PricingService`, called in process) states nothing: its claim is blocked, with no finding, though the app serves HTTP endpoints too (`MapGet("/hc", ...)`), so ASP.NET Core's reader is active and, as in a real run, asked first: it answers only for an operation an HTTP setting exposes.
 
 ```json case
-{ "phase": 4, "kinds": ["security", "security.policy"], "requirements": ["R2", "R28"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.grpc"], "language": "csharp" }
+{ "phase": 4, "kinds": ["security", "security.policy"], "requirements": ["R2", "R28"], "packs": ["intent.core", "intent.services", "intent.grpc", "intent.aspnetcore"], "language": "csharp" }
 ```
 
 ```json model
@@ -604,6 +604,7 @@ var app = builder.Build();
 
 app.MapGrpcService<BasketService>();
 app.MapGrpcService<OrderingService>().RequireAuthorization("Ordering");
+app.MapGet("/hc", () => "ok");
 
 app.Run();
 ```
@@ -616,6 +617,7 @@ app.Run();
     { "kind": "security", "element": "delete-basket", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/Basket.API/Grpc/BasketService.cs:26" },
     { "kind": "security", "element": "get-orders", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/Basket.API/Program.cs:7" },
     { "kind": "security.policy", "element": "get-orders", "outcome": "verified", "expected": "Ordering", "actual": "Ordering" },
+    { "kind": "member.exists", "element": "price", "outcome": "verified", "at": "src/Basket.API/Services/PricingService.cs:5" },
     { "kind": "security", "element": "price", "outcome": "cantVerify", "reason": "blocked" }
   ],
   "findings": [
@@ -629,7 +631,7 @@ app.Run();
 A planted drift: `UpdateBasket` stops rejecting a caller that isn't authenticated, so nothing secures it while the model says it is Secured. One finding.
 
 ```json case
-{ "phase": 4, "base": "grpc-stock", "kinds": ["security"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.grpc"], "language": "csharp" }
+{ "phase": 4, "base": "grpc-stock", "kinds": ["security"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.services", "intent.grpc", "intent.aspnetcore"], "language": "csharp" }
 ```
 
 ```csharp file src/Basket.API/Grpc/BasketService.cs

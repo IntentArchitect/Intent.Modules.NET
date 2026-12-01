@@ -73,7 +73,7 @@ internal sealed class GrpcSecurityReader : IClaimReader
     {
         if (context.Element.SpecializationType != "Operation" || context.Element.ParentElement is not { SpecializationType: "Service" } service
             || context.Model.HasStereotype(context.Element, "Http Settings") || context.Model.HasStereotype(service, "Http Service Settings")
-            || context.Member is not { Kind: "method" } method || (context.Type ?? context.TypeOf(service)) is not { } type)
+            || (context.Type ?? context.TypeOf(service)) is not { } type)
         {
             return null;
         }
@@ -81,6 +81,11 @@ internal sealed class GrpcSecurityReader : IClaimReader
         if (!GrpcServiceReader.GeneratedBases(context.Code, type).Any())
         {
             return ClaimReading.CantVerify("blocked", $"`{type.Name}` is no gRPC service, and no HTTP setting exposes `{context.Element.Name}`, so nothing secures it.");
+        }
+
+        if ((context.Member ?? context.MemberOf(context.Element)) is not { Kind: "method" } method)
+        {
+            return null;
         }
 
         var code = context.Code;
