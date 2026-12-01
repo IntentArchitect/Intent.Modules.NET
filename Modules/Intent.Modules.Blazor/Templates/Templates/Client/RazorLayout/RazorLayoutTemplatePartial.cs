@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Intent.Engine;
@@ -247,36 +248,55 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayout
                 }
 
                 var pageRoute = targetComponent.GetPage().Route();
-                var isSecured = targetComponent.HasSecured();
-                var roles = targetComponent.HasSecured() ? targetComponent.GetSecured().Roles()?.Split(',') : [];
-                var policies = targetComponent.HasSecured() ? targetComponent.GetSecured().Policy()?.Split(',') : [];
-
-                intention.AppendLine($"- a navigation link to the {targetComponent.Name} with route '{pageRoute}'");
-
-                if (isSecured)
-                {
-                    intention.Append(" and requires authorization");
-                }
-
-                if (roles is not null && roles?.Length != 0)
-                {
-                    intention.Append($" with required role(s): {string.Join(',', roles)}");
-
-                    if (policies is not null && policies?.Length != 0)
-                    {
-                        intention.Append(" and ");
-                    }
-                }
-
-                if (policies is not null && policies?.Length != 0)
-                {
-                    intention.Append($" with required policies(s): {string.Join(',', policies)}");
-                }
-
-                intention.Append(string.IsNullOrWhiteSpace(navTarget.Comment)
+                var line = new StringBuilder($"- a navigation link to the {targetComponent.Name} with route '{pageRoute}'");
+                line.Append(DescribeSecurity(targetComponent.InternalElement.GetSecurity()));
+                line.Append(string.IsNullOrWhiteSpace(navTarget.Comment)
                     ? " (no placement comment - defaults to Sider)"
                     : $" (placement comment: \"{navTarget.Comment}\")");
+                intention.AppendLine(line.ToString());
             }
+        }
+
+        /// <summary>
+        /// Describes a target page's effective security for the AI: every requirement (all of them must be met),
+        /// or that the page is public. Nothing is said when the model states nothing.
+        /// </summary>
+        private static string DescribeSecurity(UISecurity security)
+        {
+            if (security.IsUnsecured)
+            {
+                return " that is public (anonymous access is allowed)";
+            }
+
+            if (!security.IsSecured)
+            {
+                return string.Empty;
+            }
+
+            var requirements = security.Requirements.Select(requirement =>
+            {
+                if (requirement.IsAuthenticatedOnly)
+                {
+                    return "a signed-in user";
+                }
+
+                var parts = new List<string>();
+                if (requirement.Roles.Count > 0)
+                {
+                    parts.Add($"role(s): {string.Join(" or ", requirement.Roles)}");
+                }
+
+                if (requirement.Policy is not null)
+                {
+                    parts.Add($"policy: {requirement.Policy}");
+                }
+
+                return string.Join(" and ", parts);
+            }).ToList();
+
+            return requirements.Count == 1
+                ? $" that requires authorization ({requirements[0]})"
+                : $" that requires authorization, and every one of these must be met: {string.Join("; ", requirements)}";
         }
 
         /// <inheritdoc />

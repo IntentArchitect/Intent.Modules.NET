@@ -42,15 +42,21 @@ namespace Intent.Modules.Blazor.Templates
 
         /// <summary>
         /// Whether the generated Routes use <c>AuthorizeRouteView</c> rather than <c>RouteView</c>: a page is
-        /// Secured, or Intent.Blazor.Authentication is installed. The single source of truth for that condition,
-        /// shared by RoutesRazorTemplate and AnonymousAuthenticationStateProviderTemplate.
+        /// effectively Secured, or Intent.Blazor.Authentication is installed. The single source of truth for that
+        /// condition, shared by RoutesRazorTemplate and AnonymousAuthenticationStateProviderTemplate.
         /// </summary>
+        /// <remarks>
+        /// "Effectively" because a Secured folder or package secures everything in it, so the stereotype is not
+        /// looked for on the element alone. Only the Layout, Page, Dialog and Component elements are asked: other
+        /// elements (operations, properties) take no part in routing.
+        /// </remarks>
         internal static bool RoutesUseAuthorizeRouteView(ISoftwareFactoryExecutionContext executionContext)
         {
             return executionContext.InstalledModules.Any(m => m.ModuleId == AuthenticationModuleId) ||
                    executionContext.MetadataManager.UserInterface(executionContext.GetApplicationConfig().Id)
                        .Elements
-                       .Any(e => e.HasStereotype("Secured"));
+                       .Where(e => e.IsLayoutModel() || e.IsPageModel() || e.IsDialogModel() || e.IsComponentModel())
+                       .Any(e => e.GetSecurity().IsSecured);
         }
 
         /// <summary>

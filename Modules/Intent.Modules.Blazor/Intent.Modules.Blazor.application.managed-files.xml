@@ -70,7 +70,7 @@
   <file path="Templates/Templates/Client/RazorComponentStyle/RazorComponentStyleTemplate.cs" deviationsHash="25035ED4CC4F1C3FDD1A994CDCA440B50AAF605C49241EA2CC9F38FE547F256D" templateId="Intent.ModuleBuilder.Templates.FileTemplateStringInterpolation" />
   <file path="Templates/Templates/Client/RazorComponentStyle/RazorComponentStyleTemplatePartial.cs" deviationsHash="523994F2184A8715D747703638D105E5380611EC72FF573499238C2B8CAB6B06" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/Templates/Client/RazorComponentStyle/RazorComponentStyleTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/Templates/Client/RazorLayout/RazorLayoutTemplatePartial.cs" deviationsHash="4F47648AD4E7FE0E2908ED0C77B06351216E66C929ED21DBC23AC18259C193B7" templateId="Intent.ModuleBuilder.CSharp.Templates.RazorTemplatePartial" />
+  <file path="Templates/Templates/Client/RazorLayout/RazorLayoutTemplatePartial.cs" deviationsHash="1526E2ABDE70A18D2E5ED7AB88B3F10305D5562A6061BA37D1DD023F4B3BD91E" templateId="Intent.ModuleBuilder.CSharp.Templates.RazorTemplatePartial" />
   <file path="Templates/Templates/Client/RazorLayout/RazorLayoutTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/Templates/Client/RazorLayoutCodeBehind/RazorLayoutCodeBehindTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/Templates/Client/RazorLayoutCodeBehind/RazorLayoutCodeBehindTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />

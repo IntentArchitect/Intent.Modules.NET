@@ -82,7 +82,23 @@ Each bundled AI skill (e.g. `blazor-dialog-adding-entity`) ships a `SKILL.md` an
 
 ## Securing Pages and UI Elements
 
-Apply the `Secured` stereotype to a **Page**, **Dialog** or **Component** so that only users with the required `policy` or `roles` can open or see it. Its `.razor` file gets an `@attribute [Authorize]` directive carrying them, kept in step with the stereotype on every run: removing the stereotype removes the directive. A link to a Secured page in the layout's menu is described to the AI as needing authorization, with its roles and policies.
+Apply the `Secured` stereotype to a **Page**, **Dialog** or **Component**, to a **folder** of the User Interface package, or to the package itself, so that only users with the required `policy` or `roles` can open or see it. Apply `Unsecured` where something must stay open to everyone, such as a login page in a Secured package. An element's effective security is read outwards from the element through its folders to the package, as Intent.Modelers.UI defines it (see its "Securing elements" documentation):
+
+- Every `Secured` found on the way is a requirement, and **all** of them must be met. Within one `Secured`, any one of its roles is enough, and its policy must be met as well when it has one.
+- The first `Unsecured` found stops the walk, so nothing further out applies.
+- `Secured` and `Unsecured` on the same element, folder or package is an error.
+
+Each screen's `.razor` file gets the directives for its effective security, kept in step with the model on every run:
+
+| Effective security | Directive |
+| --- | --- |
+| Secured | One `@attribute [Authorize(...)]` per requirement, carrying its `Policy` and `Roles` (several roles are a single comma-separated list). ASP.NET Core requires every `[Authorize]` attribute to be met |
+| Unsecured | `@attribute [AllowAnonymous]` |
+| Neither anywhere | Nothing |
+
+Changing the model removes a directive that no longer applies, including a hand-written `@attribute [Authorize]` or `@attribute [AllowAnonymous]` line on its own line. A directive that shares its line with other attributes, such as `[Authorize, StreamRendering]`, is left alone. A link to a Secured page in the layout's menu is described to the AI as needing authorization, with every requirement, and a link to an Unsecured page as public.
+
+Blazor enforces `[Authorize]` when it routes, so it protects **Pages**. On a Layout, Dialog or Component it is harmless but does not stop anything from rendering. A Secured folder or package secures every Page inside it without a stereotype on each page.
 
 To secure part of a screen, such as a button, use `<AuthorizeView>` in its markup. Since 3.0 the markup is yours rather than modelled, and the controls that could carry `Secured` in 2.x (Button, Link, Table and the rest) no longer exist.
 
@@ -206,7 +222,7 @@ Intent.Modelers.UI converts the model when it updates. Pages and dialogs keep th
 
 ### Expect these changes in the generated code
 
-- **Markup is yours.** A screen's `.razor` markup is no longer rendered from a Component View. Existing `.razor` files are kept, apart from their `@page`, `<PageTitle>` and `@attribute [Authorize]` lines, which still follow the model. New screens get a starting file to write the markup in.
+- **Markup is yours.** A screen's `.razor` markup is no longer rendered from a Component View. Existing `.razor` files are kept, apart from their `@page`, `<PageTitle>`, `@attribute [Authorize]` and `@attribute [AllowAnonymous]` lines, which still follow the model. New screens get a starting file to write the markup in.
 - **Code the 2.x component library generated from the view tree is removed.** Form references and their `Validate()` checks, busy flags, grid data loaders, the dialog instance parameter and `async` handler signatures are no longer generated. The first Software Factory run removes them while the markup that uses them stays, so the application stops compiling. To keep them, follow "Upgrading to 3.0" in the [Intent.Modules.Blazor.Components.MudBlazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor-components-mudblazor/intent-blazor-components-mudblazor.html) documentation.
 - **Some operation bodies are handed over to you.** A Component Operation's body is now generated only when all of it can be (see [Component Operation Bodies](#component-operation-bodies)). Otherwise it gets `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` and starts empty, or throws `NotImplementedException` when it returns a value. Look for these after the first run and write their bodies from the model. Bodies you already own are kept, and so are the `NavigationManager` and `Snackbar` they use.
 - **Some members are rewritten.** An enum route or query parameter's property is replaced by a string-bound `...Query` property and an enum property that reads it (see [Route and Query Parameters](#route-and-query-parameters)). With the theme toggle enabled, the layout's `IsDarkMode` is rewritten and its code-behind now implements `IDisposable`. A typed route parameter gets its constraint in `@page`.

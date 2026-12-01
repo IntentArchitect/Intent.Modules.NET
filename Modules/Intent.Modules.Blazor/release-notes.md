@@ -4,6 +4,10 @@
 
 Requires Intent.Modelers.UI 2.0.0, in which a screen is a real element type (Page, Dialog or Component) rather than a Component carrying a Page or Dialog stereotype. Existing models are converted when that module updates.
 
+- Added: Support for the `Unsecured` stereotype, and for `Secured` and `Unsecured` on folders and the package (generates `@attribute [AllowAnonymous]` / `[Authorize]`).
+- Changed: The layout navigation AI context now describes all of a page's security requirements.
+- Fixed: Routes now use `AuthorizeRouteView` when a folder or package is `Secured`.
+- Fixed: A Page or Dialog that maps a service call's response to a property no longer generates code that does not compile.
 - Changed: Model Definition is renamed Contract and holds **properties only**. A Contract's constructors and operations are no longer generated, because 2.0 cannot model them — a 1.x Model Definition that still carries them emits neither, and the designer's upgrade notes say to delete them. The template id and role are unchanged, so existing generated files keep their identity.
 - Fixed: A Contract nested in a Page or a Dialog no longer gets a standalone file of its own in addition to being emitted as a nested class in that screen's code-behind. Under 1.x every screen was a Component and one check excluded them all; 2.0 splits screens into Page, Dialog and Component, and all three are now excluded.
 - Changed: Screen markup is no longer rendered from a Component View tree. Each `.razor` file is created once and then belongs to you (or your AI agent), and is preserved when the Software Factory runs again. Code-behinds are still generated from the model: properties, injected services, Component Operations and the service calls they make.

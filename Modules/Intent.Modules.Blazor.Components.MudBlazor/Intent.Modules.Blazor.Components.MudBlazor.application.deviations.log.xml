@@ -32,10 +32,10 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#b2ba5f61-72f5-4ef2-972e-cfb5566b8054</correlationId>
       <path>FactoryExtensions/SnackbarInstaller.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-14T05:28:00.2862558Z</updatedAt>
-      <deviationsHash>6FABD176DDE702E55AAC3C0A55BB2DDAD782D2DEFAC4B140508D05EA2F6DC671</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-01T13:04:19.0696323Z</updatedAt>
+      <deviationsHash>76EEF8D96D613FC147931770F32D7F9D06E75B2C7694B055056741F7FF2E3B12</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#cdfa2128-cc5d-4fba-a736-f60d7c446179</correlationId>

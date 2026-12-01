@@ -735,6 +735,16 @@ public static class RazorFileExtensions
     }
 
 
+    // The "response" static element of the Call Service Response Mapping. Modelers.UI 2.0 defines the mapping per
+    // screen type, so a Component, a Page and a Dialog each have their own element for the same thing. Testing for the
+    // Component's alone left a Page or Dialog with a mapped response generating `Model = GetXQuery.response`.
+    private static readonly HashSet<string> CallServiceResponseStaticElementIds =
+    [
+        "2f68b1a4-a523-4987-b3da-f35e6e8e146b", // Component
+        "616f2c2d-8bb0-4bfc-8833-30fa38c1f667", // Page
+        "bb0d8f94-05a0-4192-a882-4487c3a3a743"  // Dialog
+    ];
+
     private static IEnumerable<CSharpStatement> GetCallServiceOperation(CallServiceOperationActionTargetEndModel serviceCall
         , CSharpClassMappingManager mappingManager
         , string serviceName
@@ -743,8 +753,7 @@ public static class RazorFileExtensions
         var result = new List<CSharpStatement>();
         if (serviceCall.GetMapResponseMapping() != null)
         {
-            var responseStaticElementId = "2f68b1a4-a523-4987-b3da-f35e6e8e146b";
-            if (serviceCall.GetMapResponseMapping().MappedEnds.Count == 1 && serviceCall.GetMapResponseMapping().MappedEnds.Single().SourceElement.Id == responseStaticElementId)
+            if (serviceCall.GetMapResponseMapping().MappedEnds.Count == 1 && CallServiceResponseStaticElementIds.Contains(serviceCall.GetMapResponseMapping().MappedEnds.Single().SourceElement.Id))
             {
                 result.Add(new CSharpAssignmentStatement(
                     lhs: mappingManager.GenerateTargetStatementForMapping(serviceCall.GetMapResponseMapping(), serviceCall.GetMapResponseMapping().MappedEnds.Single()),
@@ -754,7 +763,10 @@ public static class RazorFileExtensions
             {
                 var variableName = serviceCall.TypeReference.Element.TypeReference.IsCollection ? serviceCall.TypeReference.Element.TypeReference.Element.Name.Pluralize().ToLocalVariableName() : serviceCall.TypeReference.Element.TypeReference.Element.Name.ToLocalVariableName();
                 result.Add(new CSharpAssignmentStatement($"var {variableName}", new CSharpAwaitExpression(new CSharpAccessMemberStatement($"{serviceName}", invocation))));
-                mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), variableName);
+                foreach (var responseStaticElementId in CallServiceResponseStaticElementIds)
+                {
+                    mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), variableName);
+                }
                 var response = mappingManager.GenerateUpdateStatements(serviceCall.GetMapResponseMapping());
                 foreach (var statement in response)
                 {

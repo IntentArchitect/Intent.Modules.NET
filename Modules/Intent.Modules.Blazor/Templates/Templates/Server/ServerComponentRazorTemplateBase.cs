@@ -33,8 +33,6 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
     /// </remarks>
     public abstract partial class ServerComponentRazorTemplateBase : RazorComponentTemplateBase<IUIElementModel>, IAuthPageRazorTemplate
     {
-        public const string SecuredStereotypeId = "012f5173-6419-4006-a9a8-ab5c20b8a42e";
-
         // Element metadata key stamped by the "Security Type" stereotype's page-tagging script onto
         // the modelled Login/Register/etc. Component/Page elements it creates (e.g. "jwt-login").
         private const string AuthPageIdMetadataKey = "blazor-auth-page-id";
@@ -73,12 +71,9 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
                         }
                     }
 
-                    if (Api.UIElementStereotypes.HasSecured(Model))
+                    foreach (var attribute in Model.InternalElement.GetSecurity().AuthorizationAttributes(this))
                     {
-                        foreach (var secure in Api.UIElementStereotypes.GetSecureds(Model))
-                        {
-                            file.AddAttributeDirective(secure.AuthorizationAttribute(this));
-                        }
+                        file.AddAttributeDirective(attribute);
                     }
 
                     var block = GetCodeBehind();
@@ -180,8 +175,8 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
             var attributeDirectives = BuildAttributeDirectives();
             var pageTitle = BuildPageTitle();
 
-            // Nothing to emit (a Component or Dialog without a Secured stereotype): leave the file as-is,
-            // except for any "@attribute [Authorize]" left over from when the element was Secured.
+            // Nothing to emit (a Component or Dialog whose effective security is unspecified): leave the file as-is,
+            // except for any "@attribute [Authorize]" / "[AllowAnonymous]" left over from when the model said otherwise.
             if (string.IsNullOrEmpty(pageDirective) && string.IsNullOrEmpty(pageTitle) && string.IsNullOrEmpty(attributeDirectives))
                 return SecuredHelper.RemoveAuthorizeAttributeDirectives(baseContent);
 
@@ -216,12 +211,11 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server
 
         private string BuildAttributeDirectives()
         {
-            if (!Api.UIElementStereotypes.HasSecured(Model)) return string.Empty;
             var sb = new System.Text.StringBuilder();
-            foreach (var secure in Api.UIElementStereotypes.GetSecureds(Model))
+            foreach (var attribute in Model.InternalElement.GetSecurity().AuthorizationAttributes(this))
             {
                 _requiredUsings.Add("Microsoft.AspNetCore.Authorization");
-                sb.Append("@attribute ").Append(secure.AuthorizationAttribute(this)).Append('\n');
+                sb.Append("@attribute ").Append(attribute).Append('\n');
             }
             return sb.ToString();
         }

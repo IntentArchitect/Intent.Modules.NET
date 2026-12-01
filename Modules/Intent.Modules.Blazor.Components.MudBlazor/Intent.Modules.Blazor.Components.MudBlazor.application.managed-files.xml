@@ -4,7 +4,7 @@
   <file path="FactoryExtensions/HomePageDefaultHtmlExtension.cs" deviationsHash="980196297B0E2C21E6ACCE44B2B9F51A0430D7CF0B05D8074B999A0FF2F56260" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/MudBlazorComponentInstaller.cs" deviationsHash="CEF830F08DAF6D68BC0B6417A21A322BB794570F297CBC50FD5A44CA8273D9BC" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/MudBlazorInstaller.cs" deviationsHash="13E67CDB794B463C6595332B1C56080E9994818E93BD287BA212BD50EC7E21F7" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SnackbarInstaller.cs" deviationsHash="6FABD176DDE702E55AAC3C0A55BB2DDAD782D2DEFAC4B140508D05EA2F6DC671" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/SnackbarInstaller.cs" deviationsHash="76EEF8D96D613FC147931770F32D7F9D06E75B2C7694B055056741F7FF2E3B12" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/WireupCssExtension.cs" deviationsHash="B21B2E0E32FC3CB17F85345EEDA16F9D86B70AE24B2C7069D16BDD1D9DA5892A" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Blazor.Components.MudBlazor.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Blazor.Components.MudBlazor.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
