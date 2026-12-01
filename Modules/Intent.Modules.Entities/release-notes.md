@@ -1,3 +1,7 @@
+### Version 5.3.7
+
+- Fixed: Entity interfaces, and the explicit interface implementations that forward to the entity, now name operation parameters the same way the entity class does. Previously they used the parameter name exactly as modelled. A parameter modelled as `Department` was `department` on the class but `Department` on the interface. A parameter named after a C# keyword (e.g. `object`) generated a forwarding call that did not compile. Parameters modelled in camelCase generate the same code as before.
+
 ### Version 5.3.6
 
 - Fixed: `UpdateHelper` no longer generates a redundant null-forgiving operator (`!`) that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

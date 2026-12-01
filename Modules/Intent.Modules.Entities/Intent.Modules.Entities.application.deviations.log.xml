@@ -60,14 +60,11 @@
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#6e12f99e-c152-4809-98ab-7f9f6c0957e7</correlationId>
       <path>Templates/DomainEntityInterface/DomainEntityInterfaceTemplatePartial.cs</path>
-      <count>4</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2024-08-19T09:27:13.6262676Z</updatedAt>
-      <approvedByAccountName>joel.turner@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>Joel Turner</approvedByDisplayName>
-      <approvedAt>2024-08-20T12:19:26.8093055Z</approvedAt>
-      <deviationsHash>40811D0907435134A459A2F0F63E003D1205A51BF1EB6F4616E854D3DBB72FCC</deviationsHash>
+      <count>5</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-01T17:12:34.2255916Z</updatedAt>
+      <deviationsHash>FE0E9FD535A99FBAD26688ADEE67A410DCD9FB0621CEC2978D56D1ECD2BA71D6</deviationsHash>
       <fileHash>CD6B582DDA18CF12116872BC8829BCCB02504DF9CE343E24498EB3C08AE4F358</fileHash>
     </file>
     <file>

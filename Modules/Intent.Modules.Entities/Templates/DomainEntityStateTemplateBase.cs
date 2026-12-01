@@ -191,11 +191,13 @@ public abstract class DomainEntityStateTemplateBase : CSharpTemplateBase<ClassMo
                 method.WithoutAccessModifier();
                 foreach (var parameter in operation.Parameters)
                 {
-                    method.AddParameter(InterfaceTemplate.GetOperationTypeName(parameter), parameter.Name,
+                    method.AddParameter(InterfaceTemplate.GetOperationTypeName(parameter), parameter.Name.ToParameterName(),
                         parm => parm.WithDefaultValue(parameter.Value));
                 }
 
-                var join = string.Join(", ", operation.Parameters.Select(x => $"{CastArgumentIfNecessary(x.TypeReference, x.Name)}"));
+                // The forwarded call is a hand-built string, so it must use the same name as the declaration above:
+                // ToParameterName also escapes keywords (e.g. "object" -> "@object").
+                var join = string.Join(", ", operation.Parameters.Select(x => $"{CastArgumentIfNecessary(x.TypeReference, x.Name.ToParameterName())}"));
 
                 method.AddStatement(
                     $"{(operation.ReturnType != null ? "return " : string.Empty)}{operation.Name}({join});");

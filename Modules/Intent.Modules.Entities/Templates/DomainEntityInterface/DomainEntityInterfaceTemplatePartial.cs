@@ -133,7 +133,9 @@ namespace Intent.Modules.Entities.Templates.DomainEntityInterface
                         {
                             foreach (var parameter in operation.Parameters)
                             {
-                                method.AddParameter(GetOperationTypeName(parameter), parameter.Name, parm => parm.WithDefaultValue(parameter.Value));
+                                // Same name as the entity class declares (its AddParameter(type, model) overload uses ToParameterName),
+                                // so the interface and the class agree whatever casing the parameter was modelled with.
+                                method.AddParameter(GetOperationTypeName(parameter), parameter.Name.ToParameterName(), parm => parm.WithDefaultValue(parameter.Value));
                             }
 
                             if (operation.IsAsync())
