@@ -251,8 +251,9 @@ internal sealed class AspNetCoreClaims : IClaimReader
 
                 if (!IsController(context.Code, owner))
                 {
-                    // A gRPC service's method is an endpoint too, which the gRPC stack reads.
-                    return Protobuf.GrpcServiceReader.GeneratedBases(context.Code, owner).Any() ? null : NotAController(owner);
+                    // An operation no HTTP setting exposes isn't an HTTP endpoint of this reader's: a gRPC service's rpc, which the
+                    // gRPC stack reads, or a service called in process, which states nothing.
+                    return Protobuf.GrpcServiceReader.GeneratedBases(context.Code, owner).Any() || !ExposedOverHttp(context) ? null : NotAController(owner);
                 }
 
                 if (context.Kind == Http.MediaType.Kind)
@@ -307,6 +308,11 @@ internal sealed class AspNetCoreClaims : IClaimReader
             var several => ClaimReading.CantVerify("ambiguous", $"{several.Count} controllers are named `{name}`.", several[0].At, several.Select(x => x.At).ToList())
         };
     }
+
+    /// <summary>The claim's Operation, or its Service, has an HTTP setting: Http Settings, or Http Service Settings.</summary>
+    private static bool ExposedOverHttp(ClaimContext context) =>
+        context.Model.HasStereotype(context.Element, "Http Settings")
+        || context.Element.ParentElement is { } service && context.Model.HasStereotype(service, "Http Service Settings");
 
     private static ClaimReading NotAController(TypeNode type) =>
         ClaimReading.CantVerify("unresolved", $"`{type.Name}` is neither a controller nor a Minimal API router, so the code doesn't say how it serves its endpoints.", type.At);
