@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="d751d77e-dd44-4a5f-9925-eb358b35c46f">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/GuardrailsOutputLogPruner.cs" deviationsHash="8AE2CF50C6D8CFA5FFC3517291FED2ABE58F8530998C19B15FB7F9861ED4A721" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/GuardrailsOutputLogPruner.cs" deviationsHash="6BC84B9FCF014CEF30FBE1F97D002F23A9EEFE6C54E3E1868C57A22CEEEC67FF" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Common.Drift.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Common.Drift.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="5684D5A1381F621527F013E742362C524E387FB297A5AFC0B2243BA9FBEE5252" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
