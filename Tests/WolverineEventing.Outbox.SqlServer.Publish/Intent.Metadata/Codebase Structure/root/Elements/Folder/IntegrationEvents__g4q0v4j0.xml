@@ -59,5 +59,21 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="1eeadc29-cf28-432f-a895-5f0c877f27de" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventDataContract</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventDataContract</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>1d44c4cc-ee61-4445-b44a-3eae5a426eaf</parentFolderId>
+      <packageId>5946f23f-0573-4a01-b5ee-3948ec02ca6b</packageId>
+      <packageName>root</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
   </childElements>
 </class>

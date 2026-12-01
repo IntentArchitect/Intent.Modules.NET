@@ -34,6 +34,7 @@ namespace Intent.Modules.Application.Mediator.Templates.QueryModels
 
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
             AddTypeSource("Domain.Enum");
+            AddTypeSource("Domain.DataContract");
             AddTypeSource("Application.Contract.Dto");
             AddTypeSource("Application.Contract.Enum");
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);

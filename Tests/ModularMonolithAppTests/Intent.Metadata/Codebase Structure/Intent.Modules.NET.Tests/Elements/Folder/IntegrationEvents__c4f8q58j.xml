@@ -100,5 +100,21 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="6bb9886c-dad7-4987-9eba-5ec0def78c7f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventDataContract</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventDataContract</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>70403aa1-f059-4f4e-ab5f-aa78d618ed12</parentFolderId>
+      <packageId>35f90acd-253f-4eba-8251-a11921d97b47</packageId>
+      <packageName>Intent.Modules.NET.Tests</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
   </childElements>
 </class>

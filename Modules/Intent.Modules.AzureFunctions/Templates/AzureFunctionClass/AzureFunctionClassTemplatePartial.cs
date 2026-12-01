@@ -51,6 +51,7 @@ namespace Intent.Modules.AzureFunctions.Templates.AzureFunctionClass
             AddTypeSource(TemplateRoles.Application.Command);
             AddTypeSource(TemplateRoles.Application.Query);
             AddTypeSource(TemplateRoles.Application.Contracts.Enum);
+            AddTypeSource(TemplateRoles.Domain.DataContract, "List<{0}>");
 
             CSharpFile = new CSharpFile(this.GetNamespace(), GetRelativeLocation())
                 .AddUsing("System")

@@ -40,6 +40,7 @@ namespace Intent.Modules.Application.Mediator.Templates.CommandHandler
             template.AddNugetDependency(NugetPackages.MediatorAbstractions(template.OutputTarget));
             template.AddTypeSource(CommandModelsTemplate.TemplateId);
             template.AddTypeSource("Domain.Enum");
+            template.AddTypeSource("Domain.DataContract");
             template.AddTypeSource("Application.Contract.Dto");
             template.AddTypeSource("Application.Contract.Enum");
             template.AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);

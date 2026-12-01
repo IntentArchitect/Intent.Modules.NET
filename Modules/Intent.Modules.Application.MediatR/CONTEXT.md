@@ -227,6 +227,13 @@ Shared by the handler-skill family: this module, `Intent.Application.Mediator`,
 
 ## Gotchas / footguns
 
+- **Type-source order decides collection types in `CommandModels` / `QueryModels`** (found 2026-12-01). A type
+  source keeps the collection formatter that was the default when it was added, so sources added before
+  `SetDefaultCollectionFormatter(List)` print collections as `IEnumerable<T>`, while the handler template prints
+  `List<T>`. A Query returning a collection from such a source declares `IRequest<IEnumerable<T>>` against a handler
+  for `List<T>`, and doesn't compile. `Domain.DataContract` (4.7.8) is therefore added after the formatter. The
+  `Domain.Enum` and `Contracts.Enum` sources still sit before it, so a Query returning a collection of enums likely
+  has the same mismatch; that predates the Data Contract work and was left alone.
 - **Priority-4 tie** between `ValidationBehaviour` and `MessageBusPublishBehaviour` — see above.
 - **String-based stripping of `MessageBusPublishBehaviour`** by NSB/MassTransit interop — a class
   rename silently breaks two other modules with no compile error.

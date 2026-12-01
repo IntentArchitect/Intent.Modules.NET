@@ -32,6 +32,7 @@ public partial class ServiceContractTemplate : CSharpTemplateBase<ServiceModel, 
         AddTypeSource(TemplateRoles.Application.Contracts.Enum);
         AddTypeSource(DtoModelTemplate.TemplateId).WithCollectionFormatter(CSharpCollectionFormatter.CreateList());
         AddTypeSource(TemplateRoles.Domain.Enum);
+        AddTypeSource(TemplateRoles.Domain.DataContract).WithCollectionFormatter(CSharpCollectionFormatter.CreateList());
         AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
         AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
 

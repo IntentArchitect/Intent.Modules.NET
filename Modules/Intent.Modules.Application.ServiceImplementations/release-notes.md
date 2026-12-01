@@ -1,3 +1,7 @@
+### Version 4.7.8
+
+- Fixed: A Service Operation parameter or return type set to a Domain `Data Contract` (allowed since `Intent.Modelers.Services` 4.0.17) generated only the bare type name in the service implementation, without a `using`, so it didn't compile.
+
 ### Version 4.7.7
 
 - Improvement: The `application-service-implementation` skill is shorter: repeated sections are gone and each rule is stated once. It keeps the rules on scope (change only what the task needs), domain language, following similar services, checking existence and permission before changing state, and applying the same filters and visibility rules in reads. It also still tells the agent to read the service, its interface, DTOs and the domain types it touches before writing, and to review its code against every rule before finishing. Its description names the files it covers (`*Service.cs` under `Implementation`).

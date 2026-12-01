@@ -1,3 +1,7 @@
+### Version 6.2.0
+
+- New Feature: Integration events, integration commands and Eventing DTOs can have properties typed with a Domain `Data Contract`. The publishing application uses its own Domain type. A subscribing application generates its own copy of the Data Contract (a class with public properties, under `IntegrationEvents`) together with any enums it uses, the same way it already copies the enums a message uses. A Data Contract with a Value Object attribute can't be copied; the Software Factory reports an error on the message property and suggests an Eventing DTO instead.
+
 ### Version 6.1.3
 
 - Fixed: Create Entity Actions in Integration/Domain Event Handlers now project a mapped child collection (e.g. sourced from a preceding Query call's result) via `Select(...).ToList()` instead of emitting a raw assignment that failed to compile.

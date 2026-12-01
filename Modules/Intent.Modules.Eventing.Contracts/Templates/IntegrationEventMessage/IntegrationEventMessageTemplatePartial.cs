@@ -12,6 +12,7 @@ using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.TypeResolution;
 using Intent.Modules.Common.Types.Api;
 using Intent.Modules.Constants;
+using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDataContract;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDto;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventEnum;
 using Intent.RoslynWeaver.Attributes;
@@ -34,6 +35,8 @@ namespace Intent.Modules.Eventing.Contracts.Templates.IntegrationEventMessage
             AddTypeSource(TemplateId);
             AddTypeSource(IntegrationEventEnumTemplate.TemplateId);
             AddTypeSource(TemplateRoles.Domain.Enum);
+            AddTypeSource(IntegrationEventDataContractTemplate.TemplateId);
+            AddTypeSource(TemplateRoles.Domain.DataContract);
             AddTypeSource(TemplateRoles.Application.Contracts.Enum);
             AddTypeSource(IntegrationEventDtoTemplate.TemplateId);
 

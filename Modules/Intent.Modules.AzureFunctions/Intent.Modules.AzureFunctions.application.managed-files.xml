@@ -15,7 +15,7 @@
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
   <file path="Templates/AzureFunctionClass/AzureFunctionClassDecorator.cs" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" />
-  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplatePartial.cs" deviationsHash="1E542114FAA5352E5411681AAA969DE83A791D0A62A6D1CB05E3D6D8143DFE59" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplatePartial.cs" deviationsHash="3A7F2E30007A82C4FB102BBD2962E12313D0C0F29ECA8D8CD434D25627DD2A79" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
   <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />

@@ -9,7 +9,7 @@
   <file path="Templates/MvcController/MvcControllerTemplatePartial.cs" deviationsHash="1995B93C99A115784E2C5F552BDBE9E684828D2FF3417A2A9BF0F1360550BED6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/MvcController/MvcControllerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/MvcViewStub/MvcViewStubTemplate.cs" templateId="Intent.ModuleBuilder.Templates.FileTemplateStringInterpolation" />
-  <file path="Templates/MvcViewStub/MvcViewStubTemplatePartial.cs" deviationsHash="54E527100CBF177B7C4F08D2913D1239246ADFA097C15D6A7F6EA0DDD04AC6F7" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
+  <file path="Templates/MvcViewStub/MvcViewStubTemplatePartial.cs" deviationsHash="74EB2816A98F1F0857BC5287788A19CF2E6DF63E33E8033805F1BA32BB91C45A" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/MvcViewStub/MvcViewStubTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="modelers/Services Extension.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />

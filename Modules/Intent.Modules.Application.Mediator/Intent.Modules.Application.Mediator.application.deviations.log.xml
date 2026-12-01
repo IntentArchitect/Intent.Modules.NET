@@ -14,10 +14,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#061aa6b4-bd6b-4445-8c54-aba775068e78</correlationId>
       <path>Templates/CommandHandler/CommandHandlerTemplatePartial.cs</path>
       <count>3</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-29T13:37:20.9015577Z</updatedAt>
-      <deviationsHash>8DB4D8A0443688F72B2E81FEF5EE63A81E0DE2EBD607C7F7C02354276FC37B51</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-28T05:07:28.9838955Z</updatedAt>
+      <deviationsHash>8228EAF5744DD92D54557DA7168A6ADD341E6ACCF1CF9C4F6797E53D716F0508</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#e630961b-80c9-4a44-8722-80581e03688b</correlationId>
@@ -95,10 +95,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#4e3aeed6-7a02-4d9e-9c5c-e962dee46609</correlationId>
       <path>Templates/QueryHandler/QueryHandlerTemplatePartial.cs</path>
       <count>3</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-29T13:37:20.9017365Z</updatedAt>
-      <deviationsHash>4437542F62E4E92193B2A189E043C93EBFB9CBA28DC9E456513C728E645961A2</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-28T05:07:28.9842457Z</updatedAt>
+      <deviationsHash>6AD8F4A9FEFDBA587E7BE61C95B4BA7248F941F7FFABF2A0D2BED9D96C162EF8</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#09721aa0-8290-436a-bba1-a12cdfeffd85</correlationId>

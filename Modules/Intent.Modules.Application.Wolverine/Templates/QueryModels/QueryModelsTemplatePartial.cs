@@ -31,6 +31,7 @@ namespace Intent.Modules.Application.Wolverine.Templates.QueryModels
         {
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
             AddTypeSource("Domain.Enum");
+            AddTypeSource("Domain.DataContract");
             AddTypeSource("Application.Contract.Dto");
             AddTypeSource("Application.Contract.Enum");
             AddTypeSource("Application.Contracts.Client.Dto");
