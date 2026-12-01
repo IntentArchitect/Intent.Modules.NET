@@ -59,8 +59,11 @@ internal sealed class Expression
     /// <summary>A type reference written with Intent's type names: <c>guid?</c>, <c>OrderItem[]</c>.</summary>
     public static string TypeText(ITypeReference type)
     {
+        // With the arguments the model gives it: Func<IQueryable<Brand>, IQueryable<Brand>>, never a bare Func.
         var name = type.Element?.Name ?? "";
-        return $"{name}{(type.IsCollection ? "[]" : "")}{(type.IsNullable ? "?" : "")}";
+        var arguments = type.GenericTypeParameters?.ToList() ?? [];
+        var generic = arguments.Count > 0 && !name.Contains('<') ? $"<{string.Join(", ", arguments.Select(TypeText))}>" : "";
+        return $"{name}{generic}{(type.IsCollection ? "[]" : "")}{(type.IsNullable ? "?" : "")}";
     }
 
     private object? Coalesce()

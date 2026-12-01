@@ -73,7 +73,8 @@
         "genericParameter": { "type": "string", "minLength": 1, "description": "A generic type parameter of the owning element (its genericTypes), which Intent gives as a 'Generic Type', not an element" },
         "nullable": { "type": "boolean" },
         "collection": { "type": "boolean" },
-        "arguments": { "type": "array", "items": { "$ref": "#/$defs/typeRef" } }
+        "arguments": { "type": "array", "items": { "$ref": "#/$defs/typeRef" } },
+        "unloadable": { "type": "boolean", "description": "Intent can't load the type and throws reading it, as its loader does for an operation's return type that is a generic type the operation declares itself" }
       }
     },
     "elementRef": {
@@ -127,6 +128,7 @@
       "required": ["element"],
       "additionalProperties": false,
       "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "A source end's own id, for a claim on it (a two-way Navigation's way back). A target end's id is its association's" },
         "element": { "$ref": "#/$defs/id", "description": "The element at this end; or an association's id, meaning that association's target end, which Intent lets interactions start from" },
         "name": { "type": "string" },
         "multiplicity": { "enum": ["1", "0..1", "*", "1..*"] },

@@ -742,9 +742,10 @@ internal sealed class AngularDialogs : IClaimReader
 
         var opened = AngularRoutes.Site(context.Code).Opened.GetValueOrDefault(dialog) ?? [];
         var own = UiCode.MemberUnits(located.Type).Select(x => x.Unit).ToList();
-        if (opened.FirstOrDefault(x => own.Any(u => u.Calls.Contains(x)) || located.Type.Files.Contains(x.At.File) && located.Type.Kind != "component") is { } call)
+        // Every place the source opens it is the Show Dialog's: two methods opening it are both stated by it.
+        if (opened.Where(x => own.Any(u => u.Calls.Contains(x)) || located.Type.Files.Contains(x.At.File) && located.Type.Kind != "component").ToList() is [var call, .. var others])
         {
-            return ClaimReading.Found(call, call.At);
+            return ClaimReading.Found(call, call.At).Through(others.Select(x => x.At).Where(x => x != call.At).Distinct());
         }
 
         return null;

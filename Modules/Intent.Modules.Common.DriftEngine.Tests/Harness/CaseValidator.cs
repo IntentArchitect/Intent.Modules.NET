@@ -284,6 +284,12 @@ internal static class CaseValidator
                     Add(association);
                     var from = $"association '{association.Text("id")}'";
                     Stereotypes(association, from);
+                    // A source end named with an id of its own, for a claim on it (a two-way Navigation's way back).
+                    if (association["source"]?["id"] is not null)
+                    {
+                        Add(association["source"]!);
+                    }
+
                     foreach (var end in new[] { "source", "target" })
                     {
                         if (association[end].Text("element") is { } target)

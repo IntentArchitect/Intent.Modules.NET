@@ -101,33 +101,39 @@ internal abstract class ScriptLinks : IClaimReader
                             : ClaimReading.Absent(start);
                 }
 
-                if (used.Kind == "component" && Rendered(code, markup, type, used) is { } tag)
-                {
-                    return ClaimReading.Found(tag, tag.At);
-                }
-
-                // A Composition renders its child; a Uses (whose vocabulary binds what is Used) can also import it for its value.
-                if (used.Kind == "component" && !(UsesByImport && context.Kind == "intent.uses" && UiCode.Bound(context, "Used") is not null))
-                {
-                    return ClaimReading.Absent(start);
-                }
-
-                return file.Imports.FirstOrDefault(x => !x.TypeOnly && x.File is { } imported && used.Files.Contains(imported) && x.File != file.Path) is { } import
-                    ? ClaimReading.Found(import, import.At)
-                    : Held(code, units, used) is { } held ? ClaimReading.Found(held.Value, held.At)
-                    : ClaimReading.Absent(start);
+                return Used(used);
             }
             case "intent.navigates":
                 return Navigates(context, code, file, type, markup, units, target, start);
             case "intent.target":
                 return Target(context, code, file, type, markup, units, target);
             default:
-                return Invocation(context, code, file, markup, units, target) is { } call ? ClaimReading.Found(call.Value, call.At)
+                // Every call of the operation the code makes is the link's: two methods calling it are both stated by it.
+                return Invocation(context, code, file, markup, units, target) is { } call ? ClaimReading.Found(call.Value, call.At).Through(call.Also)
                     : Request(context, code, units, target) is { } request ? ClaimReading.Found(request.Call, request.At)
                     // A TypeScript back end's own call (a Nitro route's handler calling a server util, a Perform Invocation) is
                     // the interaction readers' to find, asked next, before the link is read as missing.
                     : context.ReadNext() is { From: "found" or "code" or "compared:same" } next ? next
                     : ClaimReading.Absent(start);
+        }
+
+        ClaimReading Used(TypeNode used)
+        {
+            if (used.Kind == "component" && Rendered(code, markup, type, used) is { } tag)
+            {
+                return ClaimReading.Found(tag, tag.At);
+            }
+
+            // A Composition renders its child; a Uses (whose vocabulary binds what is Used) can also import it for its value.
+            if (used.Kind == "component" && !(UsesByImport && context.Kind == "intent.uses" && UiCode.Bound(context, "Used") is not null))
+            {
+                return ClaimReading.Absent(start);
+            }
+
+            return file.Imports.FirstOrDefault(x => !x.TypeOnly && x.File is { } imported && used.Files.Contains(imported) && x.File != file.Path) is { } import
+                ? ClaimReading.Found(import, import.At)
+                : Held(code, units, used) is { } held ? ClaimReading.Found(held.Value, held.At)
+                : ClaimReading.Absent(start);
         }
     }
 
@@ -309,11 +315,8 @@ internal abstract class ScriptLinks : IClaimReader
             }
         }
 
-        if (named.FirstOrDefault(x => routes.Any(route => UiCode.SameRoute(x.Path, route))) is { Path: not null } byName)
-        {
-            return ClaimReading.Found(target, byName.At);
-        }
-
+        // Every link to the page is the Navigation's, by name first: two methods navigating there are both stated by it.
+        var found = named.Where(x => x.Path is not null && routes.Any(route => UiCode.SameRoute(x.Path, route))).Select(x => x.At).ToList();
         Span? computed = null;
         foreach (var (written, at) in links)
         {
@@ -327,8 +330,13 @@ internal abstract class ScriptLinks : IClaimReader
 
             if (routes.Any(route => UiCode.Matches(path, route)))
             {
-                return ClaimReading.Found(target, at);
+                found.Add(at);
             }
+        }
+
+        if (found.Count > 0)
+        {
+            return ClaimReading.Found(target, found[0]).Through(found.Skip(1).Distinct().Where(x => x != found[0]));
         }
 
         return computed is { } unreadable ? ClaimReading.CantVerify("unreadable", "A link's path is computed.", unreadable) : ClaimReading.Absent(start);
@@ -376,11 +384,12 @@ internal abstract class ScriptLinks : IClaimReader
         || call is { Name: "navigate" or "navigateByUrl", Receiver: { } on } && Router.IsMatch(on));
 
     /// <summary>
-    /// The call of the target operation the code makes, nearest first: in its own code, then in the code's own functions it
+    /// The calls of the target operation the code makes, nearest first: in its own code, then in the code's own functions it
     /// calls, on the operation's located method or one of its name on the proxy's located type; or a call of it written in
-    /// markup, with the proxy's file imported.
+    /// markup, with the proxy's file imported. The first is the reading; the others (<c>Also</c>) are the link's too, so every
+    /// method making the call is located by it.
     /// </summary>
-    private (object Value, Span At)? Invocation(ClaimContext context, CodeGraph code, FileNode file, IReadOnlyList<MarkupNode> markup,
+    private (object Value, Span At, IReadOnlyList<Span> Also)? Invocation(ClaimContext context, CodeGraph code, FileNode file, IReadOnlyList<MarkupNode> markup,
         IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units, IElement operation)
     {
         var method = context.MemberOf(operation);
@@ -390,6 +399,7 @@ internal abstract class ScriptLinks : IClaimReader
             ? reached == method
             : call.Name == name && (proxy is null ? call.Receiver is not null : call.Target?.Type == proxy || call.Receiver == proxy.Name || call.ReceiverType?.Name == proxy.Name);
 
+        var found = new List<CallNode>();
         var seen = new HashSet<FunctionNode>();
         var queue = new Queue<(TypeNode Type, FunctionNode Unit)>(units.Select(x => (x.Type, x.Unit)).Where(x => seen.Add(x.Unit)));
         while (queue.TryDequeue(out var current))
@@ -398,7 +408,8 @@ internal abstract class ScriptLinks : IClaimReader
             {
                 if (IsOperation(call))
                 {
-                    return (call, call.At);
+                    found.Add(call);
+                    continue;
                 }
 
                 foreach (var (type, member) in UiCode.Reached(code, current.Type, call))
@@ -411,9 +422,14 @@ internal abstract class ScriptLinks : IClaimReader
             }
         }
 
+        if (found.Count > 0)
+        {
+            return (found[0], found[0].At, found.Skip(1).Select(x => x.At).ToList());
+        }
+
         if (proxy is not null && file.Imports.Any(x => !x.TypeOnly && x.File is { } imported && proxy.Files.Contains(imported)) && MarkupCall(markup, name) is { } attribute)
         {
-            return (attribute, attribute.At);
+            return (attribute, attribute.At, []);
         }
 
         return null;
