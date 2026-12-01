@@ -12,11 +12,13 @@ namespace Intent.Modules.Common.Drift.EngineMigration
     /// <summary>
     /// The model side of the move, on the packages this application owns (<c>GetPackages</c> also gives packages other
     /// applications own, such as shared Eventing packages, which may still be on v1). In order: the converted rows, the
-    /// subscription links, the Guardrails stereotypes, then the Guardrails modules, which is what an uninstall does: their
-    /// module entries, installed packages, designer settings reference and Template Outputs. A migration can't call Intent's
-    /// uninstall, and the platform's <c>RemoveTemplateOutputs</c> cleans only a designer's first package and throws on a designer
-    /// without outputs. The links go before the modules: without the Services module's association types the Eventing packages
-    /// holding them fail to load. Nothing is saved here; <see cref="DriftEngineMigration"/> saves it all at once.
+    /// Guardrails stereotypes, then the Guardrails modules, which is what an uninstall does: their module entries, installed
+    /// packages, designer settings reference and Template Outputs. A migration can't call Intent's uninstall, and the
+    /// platform's <c>RemoveTemplateOutputs</c> cleans only a designer's first package and throws on a designer without outputs.
+    /// The Integration Event and Integration Command Subscription links stay: Intent.Modelers.Eventing 6.1.0, which this module
+    /// depends on, defines their association types under the ids the Services module used, so the Eventing packages holding
+    /// them still load once the Guardrails modules are gone. Nothing is saved here; <see cref="DriftEngineMigration"/> saves it
+    /// all at once.
     /// </summary>
     internal static class GuardrailsModelCleanup
     {
@@ -27,23 +29,6 @@ namespace Intent.Modules.Common.Drift.EngineMigration
         {
             var designers = application.GetDesigners().ToList();
             var wroteCheck = WriteRows(application, designers.FirstOrDefault(x => x.Id == V1Footprint.CodebaseStructureDesignerId), rows, log);
-
-            foreach (var designer in designers)
-            {
-                foreach (var package in Owned(application, designer))
-                {
-                    var links = AllAssociations(package).Where(x => V1Footprint.SubscriptionAssociationTypeIds.Contains(x.AssociationTypeId)).ToList();
-                    foreach (var link in links)
-                    {
-                        RemoveAssociation(package, link);
-                    }
-
-                    if (links.Count > 0)
-                    {
-                        log.Add($"Deleted {Count(links.Count, "subscription link")} from {designer.Name} package {package.Name}.");
-                    }
-                }
-            }
 
             foreach (var designer in designers)
             {
