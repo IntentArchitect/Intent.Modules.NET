@@ -69,6 +69,126 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 }
 ```
 
+## global-using-of-a-project-scoped-out
+
+From eShop's Ordering: the configuration names its entity only through its project's `GlobalUsings.cs` (`global using Shop.Domain;`), and the Drift Scope leaves every `.csproj` out (they are mirrored in the Codebase Structure designer). Which project a C# file is in is read from disk as MSBuild finds it, whatever the scope says, so the global using reaches the configuration and the table verifies. The project file is never checked or reported.
+
+```json case
+{ "phase": 4, "kinds": ["table.name"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": { "Name": "orders" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [
+          { "Glob": "src/**", "Scope": "In" },
+          { "Glob": "**/*.csproj", "Scope": "Out", "Reason": "Project files, mirrored in the Codebase Structure designer" }
+        ] } } }]
+    }
+  }
+}
+```
+
+```xml file src/Domain/Shop.Domain.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+}
+```
+
+```xml file src/Infrastructure/Shop.Infrastructure.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Shop.Domain.csproj" />
+  </ItemGroup>
+</Project>
+```
+
+```csharp file src/Infrastructure/GlobalUsings.cs
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Shop.Domain;
+```
+
+```csharp file src/Infrastructure/EntityConfigurations/OrderEntityTypeConfiguration.cs
+namespace Shop.Infrastructure.EntityConfigurations;
+
+class OrderEntityTypeConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> orderConfiguration)
+    {
+        orderConfiguration.ToTable("orders");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "table.name", "element": "order", "outcome": "verified", "expected": "orders", "actual": "orders",
+      "at": "src/Infrastructure/EntityConfigurations/OrderEntityTypeConfiguration.cs:7" }
+  ]
+}
+```
+
+## global-using-of-a-project-scoped-out-contradicted
+
+A planted drift: the configuration names another table. One finding, as with the project in scope.
+
+```json case
+{ "phase": 4, "base": "global-using-of-a-project-scoped-out", "kinds": ["table.name"], "requirements": ["R3"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```csharp file src/Infrastructure/EntityConfigurations/OrderEntityTypeConfiguration.cs
+namespace Shop.Infrastructure.EntityConfigurations;
+
+class OrderEntityTypeConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> orderConfiguration)
+    {
+        orderConfiguration.ToTable("order");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "table.name", "element": "order", "outcome": "contradicted", "expected": "orders", "actual": "order" }
+  ],
+  "findings": [
+    { "rule": "claim/table.name", "severity": "error", "subject": "order" }
+  ]
+}
+```
+
 ## verified-by-table-attribute
 
 No configuration names `Order`'s table; the class's `[Table("Orders")]` does, as EF6 and EF Core both read it. A client's EF6 entities state every table this way.

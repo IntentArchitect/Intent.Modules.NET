@@ -138,7 +138,8 @@ internal sealed class UnmodelledType : IOptInRule
 /// (<see cref="CodeGraph.Unstatable"/>, a Proxy's method that sends no request), nor one a link states
 /// (<see cref="CodeGraph.StatedByLink"/>, a Blazor component's injected service). Where the element type's convention says
 /// its members are named uniquely (<c>uniqueNames</c>), only one of a type's overloads is asked for, and none when one is
-/// located.
+/// located; where it says the element type declares no type parameters (<c>typeParameters</c>), no member typed by its
+/// class's own is.
 /// </summary>
 internal sealed class UnmodelledMember : IOptInRule
 {
@@ -173,9 +174,13 @@ internal sealed class UnmodelledMember : IOptInRule
             // located, else the first.
             var uniqueNames = engine.UniqueNames(claim.Designer, element);
             var named = new HashSet<string>(type.Members.Where(x => x.Kind == "method" && context.IsLocated(x)).Select(x => x.Name), StringComparer.Ordinal);
+            // A member typed by the class's own type parameter (ValidatableObject<T>'s T Value) can't be stated on an element
+            // type that declares none, as a View Model can't.
+            var ownParameters = engine.DeclaresTypeParameters(claim.Designer, element) == false ? type.TypeParameters : [];
             foreach (var member in type.Members)
             {
                 if (!states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
+                    ownParameters.Count > 0 && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => Mentions(x, ownParameters)) ||
                     member is { Kind: "constructor", IsPrimary: true } && type.Kind == "record" || member.Kind == "method" && located.Contains(member.Name) ||
                     context.IsLocated(member) || context.Code.Unmodellable.ContainsKey(member) ||
                     uniqueNames && member.Kind == "method" && !named.Add(member.Name) ||
@@ -214,6 +219,10 @@ internal sealed class UnmodelledMember : IOptInRule
             }
         }
     }
+
+    /// <summary>The type is one of the names, or is written of one: <c>T</c> and <c>IReadOnlyList&lt;T&gt;</c> mention <c>T</c>.</summary>
+    private static bool Mentions(TypeRefNode? type, IReadOnlyList<string> names) =>
+        type is not null && (names.Contains(type.Name) || type.Arguments.Concat(type.Union).Any(x => Mentions(x, names)));
 
     internal static IEnumerable<string> FindPaths(JsonNode? find) => find switch
     {

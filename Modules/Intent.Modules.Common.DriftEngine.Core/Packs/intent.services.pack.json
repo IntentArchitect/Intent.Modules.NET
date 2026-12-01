@@ -78,17 +78,17 @@
     "Services": {
       "designer": "Services",
       "types": {
-        "DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Command": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Query": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"] },
-        "Service Proxy": { "typeKinds": ["class", "interface", "module"], "states": ["method"] },
+        "DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true },
+        "Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Query": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
+        "Service Proxy": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
-        "Message": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Integration Command": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Eventing DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"] },
-        "Integration Event Handler": { "typeKinds": ["class", "module"], "states": ["method"] },
-        "Domain Event Handler": { "typeKinds": ["class", "module"], "states": ["method"] }
+        "Message": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Integration Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Eventing DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true },
+        "Integration Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false },
+        "Domain Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false }
       }
     }
   }

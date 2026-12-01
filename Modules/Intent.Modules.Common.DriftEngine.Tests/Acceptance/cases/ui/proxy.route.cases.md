@@ -494,6 +494,59 @@ public record OrderSummary(int OrderNumber);
 }
 ```
 
+## csharp-path-a-helper-computes
+
+From eShop's MAUI client: `OrderService` builds each URI with the app's own `UriHelper.CombineUri(base, path)` and appends only the API version: `$"{UriHelper.CombineUri(...)}?api-version=1.0"`. The path is all computed (a helper whose result the engine doesn't evaluate), so the route can't be verified; it isn't the empty route, which no backend route matches.
+
+```json case
+{ "phase": "later", "base": "csharp-request-wrapper", "kinds": ["proxy.route"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```csharp file src/ClientApp/Helpers/UriHelper.cs
+namespace eShop.ClientApp.Helpers;
+
+public static class UriHelper
+{
+    public static string CombineUri(params string[] uriParts)
+    {
+        var uri = string.Empty;
+        foreach (var part in uriParts)
+        {
+            uri = $"{uri.TrimEnd('/')}/{part.TrimStart('/')}";
+        }
+
+        return uri;
+    }
+}
+```
+
+```csharp file src/ClientApp/Services/Order/OrderService.cs
+using eShop.ClientApp.Helpers;
+using eShop.ClientApp.Services.RequestProvider;
+
+namespace eShop.ClientApp.Services.Order;
+
+public class OrderService(IRequestProvider requestProvider, ISettingsService settings)
+{
+    public Task<List<OrderSummary>> GetOrdersAsync() =>
+        requestProvider.GetAsync<List<OrderSummary>>($"{UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, "api/orders")}?api-version=1.0");
+
+    public Task<bool> CancelOrderAsync(int orderId) =>
+        requestProvider.PostAsync<object, bool>($"{settings.GatewayOrdersEndpointBase}api/orders/cancel?api-version=1.0", new { orderId });
+}
+
+public record OrderSummary(int OrderNumber);
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "cantVerify", "reason": "unreadable" },
+    { "kind": "proxy.route", "element": "cancel-order-calls-backend", "outcome": "verified" }
+  ]
+}
+```
+
 ## eshop-http-route-contradicted
 
 The proxy asks for `items/by/{id}`, a path the backend Operation doesn't serve.

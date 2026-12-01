@@ -9,7 +9,8 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.Protobuf;
 /// gRPC's conventions over the Protobuf language: a DTO with the Proto Message stereotype is the <c>.proto</c> message of
 /// its name, even where a C# type has the same name, as a service's own model of a basket item often does; and a Service
 /// whose class derives from the base protoc generates for a <c>.proto</c> <c>service</c> implements that service, so its
-/// Operations are the service's rpcs (<c>grpc.service.rpcs</c>).
+/// Operations are the service's rpcs (<c>grpc.service.rpcs</c>), each secured as ASP.NET Core secures its method
+/// (<c>security</c>, <see cref="GrpcSecurityReader"/>).
 /// </summary>
 public sealed class GrpcExtension : IDriftExtension
 {
@@ -17,12 +18,18 @@ public sealed class GrpcExtension : IDriftExtension
 
     public IEnumerable<KindDefinition> Kinds => [new(GrpcService.Kind, "proto service rpcs")];
 
-    public IEnumerable<IClaimSource> ClaimSources => [new GrpcServiceSource()];
+    public IEnumerable<IClaimSource> ClaimSources => [new GrpcServiceSource(), new GrpcSecuritySource()];
 
-    public IEnumerable<IClaimReader> ClaimReaders => [new ProtoMessageReader(), new GrpcServiceReader()];
+    public IEnumerable<IClaimReader> ClaimReaders => [new ProtoMessageReader(), new GrpcServiceReader(), new GrpcSecurityReader()];
 
-    // The Proto Message stereotype's presence says which code a DTO's existence claim reads.
-    public IEnumerable<ModelFeature> Reads => [new("Services", Stereotype: "Proto Message", Property: "")];
+    // The Proto Message stereotype's presence says which code a DTO's existence claim reads; Secured and Unsecured say a
+    // gRPC service's operation's security.
+    public IEnumerable<ModelFeature> Reads =>
+    [
+        new("Services", Stereotype: "Proto Message", Property: ""),
+        new("Services", Stereotype: "Secured"),
+        new("Services", Stereotype: "Unsecured")
+    ];
 }
 
 internal sealed class ProtoMessageReader : IClaimReader
@@ -180,10 +187,10 @@ internal sealed class GrpcServiceReader : IClaimReader
     /// <param name="Qualifier">The namespace written before it, through an alias: <c>Shop.Grpc</c> for <c>Shop.Grpc.Basket.BasketBase</c>.</param>
     /// <param name="Written">The base as written.</param>
     /// <param name="From">The type whose declaration names it: the class, or an in-scope class it derives from.</param>
-    private sealed record GeneratedBase(string Service, string Qualifier, string Written, TypeNode From);
+    internal sealed record GeneratedBase(string Service, string Qualifier, string Written, TypeNode From);
 
     /// <summary>The generated gRPC bases (<c>X.XBase</c>) the class derives from, itself or through the code's own classes.</summary>
-    private static IEnumerable<GeneratedBase> GeneratedBases(CodeGraph code, TypeNode type)
+    internal static IEnumerable<GeneratedBase> GeneratedBases(CodeGraph code, TypeNode type)
     {
         foreach (var current in new[] { type }.Concat(code.Bases(type)))
         {

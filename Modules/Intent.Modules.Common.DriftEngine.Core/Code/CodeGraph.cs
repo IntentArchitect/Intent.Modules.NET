@@ -1032,8 +1032,8 @@ public sealed class CodeGraph
     /// <summary>
     /// The types a framework's reader knows the model states through the element whose code uses them, each with why: a Vue
     /// component's props type (<c>defineProps&lt;PageProps&gt;()</c>) is the component's Properties, a Pinia store's state
-    /// type its Properties. The <c>unmodelled.type</c> rule never asks for one, nor <c>unmodelled.file</c> for a file holding
-    /// only these.
+    /// type its Properties, and a C# static class of extension methods is what the code calling them does. The
+    /// <c>unmodelled.type</c> rule never asks for one, nor <c>unmodelled.file</c> for a file holding only these.
     /// </summary>
     public Dictionary<TypeNode, string> StatedByOwner { get; } = [];
 

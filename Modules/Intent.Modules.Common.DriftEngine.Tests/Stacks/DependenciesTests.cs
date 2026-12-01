@@ -73,7 +73,52 @@ public class DependenciesTests
             public class OtherNamespace(Shop.App.Legacy.BasketState basket)
             {
             }
+
+            public class TwoBrands(BrandViewModel first)
+            {
+                public BrandViewModel First { get; } = first;
+
+                public IReadOnlyList<BrandViewModel> Others { get; } = [];
+            }
+            """),
+        ("src/App/Identity/IdentityClient.cs", """
+            using IBrowser = Vendor.Oidc.Browser.IBrowser;
+
+            namespace Shop.App.Identity;
+
+            public class IdentityClient(IBrowser browser) { }
+
+            public class AuthBrowser : Vendor.Oidc.Browser.IBrowser { }
+
+            public class OtherBrowser : Vendor.Oidc.Browser.IBrowser { }
+            """),
+        ("src/App/Composition.cs", """
+            using Shop.App.Identity;
+            using Vendor.Oidc.Browser;
+
+            namespace Shop.App;
+
+            public static class Composition
+            {
+                public static void Register(IServiceCollection services) => services.AddTransient<IBrowser, AuthBrowser>();
+            }
             """));
+
+    [Fact]
+    public void Every_other_member_typed_by_the_used_type_is_the_same_dependency()
+    {
+        var found = Dependencies.Find(Graph, Type("TwoBrands"), Type("BrandViewModel"))!;
+
+        Assert.Equal(2, found.Others.Count);
+        Assert.Contains(found.Others, x => x.Line == Type("TwoBrands").Members.Single(m => m.Name == "Others").At.Line);
+    }
+
+    [Fact]
+    public void A_library_interface_the_container_gives_the_used_type_as_is_a_dependency_and_not_for_another()
+    {
+        Assert.Equal("browser", Assert.IsType<ParameterNode>(Dependencies.Find(Graph, Type("IdentityClient"), Type("AuthBrowser"))?.Node).Name);
+        Assert.Null(Dependencies.Find(Graph, Type("IdentityClient"), Type("OtherBrowser")));
+    }
 
     [Fact]
     public void A_field_of_an_interface_the_used_type_implements_is_a_dependency()

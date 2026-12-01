@@ -300,7 +300,7 @@ internal sealed class Links : IClaimReader
             "intent.uses" when used is { Kind: not "component" } || BlazorExtension.Binds(context, "Used") => Injected(context, type, target, used) is { } injected
                 ? ClaimReading.Found(injected, injected.At)
                 : used is not null && Dependencies.Find(context.Code, type, used) is { } dependency
-                    ? ClaimReading.Found(dependency.Node, dependency.At)
+                    ? ClaimReading.Found(dependency.Node, dependency.At).Through(dependency.Others)
                     : ClaimReading.Absent(type.At),
             "intent.uses" => markup.FirstOrDefault(x => x.Component?.Name == target.Name) is { } tag
                 ? ClaimReading.Found(tag, tag.At)
@@ -346,7 +346,7 @@ internal sealed class Links : IClaimReader
             }
 
             return Dependencies.Find(context.Code, type, used) is { } dependency
-                ? ClaimReading.Found(dependency.Node, dependency.At)
+                ? ClaimReading.Found(dependency.Node, dependency.At).Through(dependency.Others)
                 : ClaimReading.Compared("none", type.At, false,
                     $"`{source.Name}` uses `{target.Name}`: in the model, not in the code. No field, property or constructor parameter of `{type.Name}` is a `{used.Name}` or an interface of it, and it creates none. The model states it in its Uses. Give `{type.Name}` the dependency, or remove the Uses.");
         }

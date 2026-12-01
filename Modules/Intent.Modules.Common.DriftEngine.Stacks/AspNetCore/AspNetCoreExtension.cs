@@ -251,7 +251,8 @@ internal sealed class AspNetCoreClaims : IClaimReader
 
                 if (!IsController(context.Code, owner))
                 {
-                    return NotAController(owner);
+                    // A gRPC service's method is an endpoint too, which the gRPC stack reads.
+                    return Protobuf.GrpcServiceReader.GeneratedBases(context.Code, owner).Any() ? null : NotAController(owner);
                 }
 
                 if (context.Kind == Http.MediaType.Kind)

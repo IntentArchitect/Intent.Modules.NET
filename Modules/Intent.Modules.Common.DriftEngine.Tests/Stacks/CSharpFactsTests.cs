@@ -791,7 +791,75 @@ public class CSharpFactsTests
         graph.TypeFor(deposit.Members.Single(x => x.Name == "Exchange").Type!, deposit).ShouldBeSameAs(graph.Types.Single(x => x.Name == "IExchange"));
     }
 
+    [Fact]
+    public void A_files_project_is_found_on_disk_when_the_files_read_leave_it_out()
+    {
+        var graph = ReadSome(["src/Infrastructure/OrderConfiguration.cs", "src/Infrastructure/GlobalUsings.cs", "src/Domain/Order.cs"],
+            ("src/Domain/Shop.Domain.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\"></Project>"),
+            ("src/Domain/Order.cs", "namespace Shop.Domain;\n\npublic class Order { }\n"),
+            ("src/Infrastructure/Shop.Infrastructure.csproj",
+                "<Project Sdk=\"Microsoft.NET.Sdk\"><ItemGroup><ProjectReference Include=\"..\\Domain\\Shop.Domain.csproj\" /></ItemGroup></Project>"),
+            ("src/Infrastructure/GlobalUsings.cs", "global using Shop.Domain;\n"),
+            ("src/Infrastructure/OrderConfiguration.cs", "namespace Shop.Infrastructure;\n\npublic class OrderConfiguration\n{\n    public Order? Order { get; set; }\n}\n"));
+
+        graph.Files.Single(x => x.Path == "src/Infrastructure/OrderConfiguration.cs").Project.ShouldBe("src/Infrastructure/Shop.Infrastructure.csproj");
+        graph.ProjectReferences["src/Infrastructure/Shop.Infrastructure.csproj"].ShouldBe(["src/Domain/Shop.Domain.csproj"]);
+        var configuration = graph.Types.Single(x => x.Name == "OrderConfiguration");
+        graph.TypeFor(configuration.Members.Single().Type!, configuration).ShouldBeSameAs(graph.Types.Single(x => x.Name == "Order"));
+    }
+
+    [Fact]
+    public void A_static_class_of_only_extension_methods_is_stated_by_the_code_calling_them()
+    {
+        var graph = Read("""
+            namespace Shop;
+
+            public static class BasketExtensions
+            {
+                public static int Total(this IEnumerable<int> items) => Sum(items);
+
+                private static int Sum(IEnumerable<int> items) => items.Sum();
+            }
+
+            public static class Trace
+            {
+                public static void Log(object logger) { }
+            }
+
+            public static class Mixed
+            {
+                public static int Count(this IEnumerable<int> items) => items.Count();
+
+                public static readonly int Max = 10;
+            }
+            """);
+
+        graph.StatedByOwner.Keys.Select(x => x.Name).ShouldBe(["BasketExtensions"]);
+    }
+
     private static CodeGraph Read(string source) => ReadAll(("Shop.cs", source));
+
+    /// <summary>Every file written, only <paramref name="read"/> given to the language, as a Drift Scope leaving the rest out would.</summary>
+    private static CodeGraph ReadSome(IReadOnlyList<string> read, params (string Path, string Source)[] files)
+    {
+        var root = Directory.CreateTempSubdirectory("driftengine-csharp-").FullName;
+        try
+        {
+            foreach (var (path, source) in files)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(root, path))!);
+                File.WriteAllText(Path.Combine(root, path), source);
+            }
+
+            var graph = new CodeGraph();
+            new CSharpExtension().Languages.Single().Read(root, read, graph, TestContext.Current.CancellationToken);
+            return graph;
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
 
     private static CodeGraph ReadAll(params (string Path, string Source)[] files)
     {

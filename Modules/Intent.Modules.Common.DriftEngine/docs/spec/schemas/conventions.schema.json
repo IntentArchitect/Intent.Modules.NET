@@ -84,6 +84,10 @@
           "type": "boolean",
           "description": "unmodelled.member: the designer gives each of the element type's members a name of its own, so of a type's methods of one name (overloads) only one can be stated: none is asked for when one is located, else only the first. The last pack whose convention for the element type says wins; absent: false"
         },
+        "typeParameters": {
+          "type": "boolean",
+          "description": "unmodelled.member: whether the element type can declare type parameters, as its designer's Allow Generic Types says (a DTO can, a View Model can't); false: a member typed by its class's own type parameter (ValidatableObject<T>'s T Value), as its type, a type argument or a parameter's type, isn't asked for. The last pack whose convention for the element type says wins; absent: it may"
+        },
         "note": { "type": "string" }
       }
     },

@@ -4,6 +4,9 @@ using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Stacks.Http;
 using Intent.Modules.Common.DriftEngine.Stacks.Messaging;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.Proxies;
 
@@ -50,10 +53,15 @@ internal sealed class ProxyRequests : IClaimReader
         ["SendAsync"] = ""
     };
 
-    public IReadOnlyCollection<string> Kinds { get; } = ["proxy.request", "proxy.verb", "proxy.route", "proxy.header", "proxy.version", "proxy.rpc", "proxy.grpcService"];
+    public IReadOnlyCollection<string> Kinds { get; } = ["proxy.request", "proxy.verb", "proxy.route", "proxy.header", "proxy.version", "proxy.rpc", "proxy.grpcService", "proxy.baseUrl"];
 
     public ClaimReading? Read(ClaimContext context)
     {
+        if (context.Kind == "proxy.baseUrl")
+        {
+            return BaseUrl(context);
+        }
+
         // The User Interface designer (2.0) claims on a Proxy Operation's Call Service Operation Action, whose target end is the
         // claim's element: the proxy operation is the link's source. A house pack may claim on the operation itself.
         var element = context.Element is IAssociationEnd end ? context.Owner(end) : context.Element;
@@ -283,7 +291,8 @@ internal sealed class ProxyRequests : IClaimReader
     /// A URI's path as a route, shown with each value the code computes as <c>{value}</c>, and its segments, each value a hole:
     /// without a scheme and host, a query string, or a leading value before any text, which is a base address the
     /// application's settings give (<c>{GatewayOrdersEndpointBase}api/orders</c>). Empty segments are dropped, as the model
-    /// can't state one (<c>api/catalog//items</c>). Null when the code computes it whole.
+    /// can't state one (<c>api/catalog//items</c>). Null when the code computes it whole, or all of its path, with only a query
+    /// string after the values (<c>$"{UriHelper.CombineUri(...)}?{ApiVersion}"</c>), which isn't an empty route.
     /// </summary>
     internal static (string Shown, IReadOnlyList<string> Segments)? Route(LiteralNode? uri)
     {
@@ -300,6 +309,12 @@ internal sealed class ProxyRequests : IClaimReader
 
         var path = string.Concat(parts.SkipWhile(x => x.StartsWith(HoleStart) && parts.Count > 1));
         path = Regex.Replace(path, @"^[a-zA-Z][a-zA-Z0-9+.-]*://[^/]*", "").Split('?', '#')[0];
+
+        // Only a query or fragment after the values: the path is all computed ($"{UriHelper.CombineUri(...)}?{ApiVersion}").
+        if (path.Trim('/').Length == 0 && parts[0].StartsWith(HoleStart) && parts.Count > 1)
+        {
+            return null;
+        }
         var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries).ToList();
         var shown = Regex.Replace(string.Join("/", segments), $@"{HoleStart}(\d+){HoleEnd}", m => $"{{{((LiteralNode)uri!).Parts![int.Parse(m.Groups[1].Value)].Text}}}");
         return (shown, segments);
@@ -332,6 +347,94 @@ internal sealed class ProxyRequests : IClaimReader
         { Kind: "interpolated", Parts: { } parts } => string.Concat(parts.Select(x => x.Literal is { Kind: "string", Value: { } text } ? text : $"{{{x.Text}}}")),
         _ => null
     };
+
+    /// <summary>
+    /// A C# proxy's base URL: the address its client's registration gives (<c>services.AddHttpClient&lt;WebhooksClient&gt;(o =&gt;
+    /// o.BaseAddress = new("http://webhooks-api"))</c>, or a <c>ConfigureHttpClient</c> chained on it), for a typed client that
+    /// is the proxy's class or an interface of it, or the generated gRPC client the class is given
+    /// (<c>AddGrpcClient&lt;Basket.BasketClient&gt;(o =&gt; o.Address = new("http://basket-api"))</c>). An address the code
+    /// computes (from configuration) can't be verified; a registration that sets none states none. With no registration of
+    /// the proxy's client it answers nothing, as the client may be made another way.
+    /// </summary>
+    private static ClaimReading? BaseUrl(ClaimContext context)
+    {
+        var code = context.Code;
+        if ((context.Type ?? context.TypeOf(context.Element) ?? ClassNamed(code, context.Element.Name)) is not { } proxy
+            || !proxy.Files.Any(x => x.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)))
+        {
+            return null;
+        }
+
+        // The generated gRPC clients the class is given, by the names their files give them.
+        var clients = code.MembersOf(proxy).Where(x => x.Kind is "field" or "property").Select(x => (x.Type, x.At.File))
+            .Concat(code.MembersOf(proxy).Where(x => x.Kind == "constructor").SelectMany(x => x.Parameters).Select(x => (x.Type, x.At.File)))
+            .Where(x => x.Type is not null && code.TypeFor(x.Type, proxy) is null)
+            .Select(x => Qualified(code, x.Type!, x.File))
+            .ToList();
+        var accepted = code.Bases(proxy).Prepend(proxy).ToHashSet();
+        var all = code.Types.SelectMany(t => t.Members.SelectMany(m => m.Calls).Select(c => (Call: c, From: (TypeNode?)t)))
+            .Concat(code.Files.Select(x => x.TopLevel).OfType<FunctionNode>().SelectMany(x => x.Calls).Select(c => (Call: c, From: (TypeNode?)null)))
+            .ToList();
+        foreach (var (call, from) in all)
+        {
+            if (call.Name is not ("AddHttpClient" or "AddGrpcClient") || call.TypeArguments.Count == 0)
+            {
+                continue;
+            }
+
+            var registered = call.TypeArguments.Any(x => (from is not null ? code.TypeFor(x, from) : code.TypesNamed(x.Name).FirstOrDefault()) is { } type && accepted.Contains(type))
+                             || call.Name == "AddGrpcClient" && clients.Any(x => SameName(x, Qualified(code, call.TypeArguments[^1], call.At.File)));
+            if (!registered)
+            {
+                continue;
+            }
+
+            // The options lambda's own, then a ConfigureHttpClient chained on the registration.
+            var assignments = call.Arguments.Select(x => x.Function).OfType<FunctionNode>()
+                .Concat(all.Select(x => x.Call).Where(x => x.Name == "ConfigureHttpClient" && x.On == call).SelectMany(x => x.Arguments).Select(x => x.Function).OfType<FunctionNode>())
+                .SelectMany(x => x.Assignments)
+                .Where(x => x.Target.Split('.')[^1] is "BaseAddress" or "Address")
+                .ToList();
+            if (assignments.FirstOrDefault() is not { } assigned)
+            {
+                return ClaimReading.Absent(call.At);
+            }
+
+            return Address(code, assigned.Value) is { } address
+                ? ClaimReading.Stated(address, assigned.At)
+                : ClaimReading.CantVerify("unreadable", $"The address `{assigned.Value.Text}` the registration gives is computed.", assigned.At);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The text of an address: a <c>BaseAddress</c> and an <c>Address</c> are <c>Uri</c>s, so a target-typed <c>new("...")</c>
+    /// makes one from its first argument, as <c>new Uri("...")</c> does.
+    /// </summary>
+    private static string? Address(CodeGraph code, ValueNode value)
+    {
+        if (code.StringOf(value) is { Kind: "string", Value: { } address })
+        {
+            return address;
+        }
+
+        return SyntaxFactory.ParseExpression(value.Text) is ImplicitObjectCreationExpressionSyntax { ArgumentList.Arguments: [{ Expression: LiteralExpressionSyntax literal }, ..] }
+               && literal.IsKind(SyntaxKind.StringLiteralExpression)
+            ? literal.Token.ValueText
+            : null;
+    }
+
+    /// <summary>A type as a file names it, through an alias using: <c>Basket.BasketClient</c> is <c>eShop.Basket.API.Grpc.Basket.BasketClient</c>.</summary>
+    private static string Qualified(CodeGraph code, TypeRefNode type, string file)
+    {
+        var first = type.QualifiedName.Split('.')[0];
+        return code.Files.FirstOrDefault(x => x.Path == file)?.Imports.FirstOrDefault(x => x.Alias == first) is { } alias
+            ? alias.Target + type.QualifiedName[first.Length..]
+            : type.QualifiedName;
+    }
+
+    private static bool SameName(string a, string b) => a == b || a.EndsWith("." + b, StringComparison.Ordinal) || b.EndsWith("." + a, StringComparison.Ordinal);
 
     /// <summary>The API version an <c>AddHttpClient&lt;Proxy&gt;(...)</c> registration adds with <c>AddApiVersion</c>.</summary>
     private static (string Version, Span At)? Registered(CodeGraph code, string proxy)

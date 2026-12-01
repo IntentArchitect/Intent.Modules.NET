@@ -38,7 +38,7 @@ internal static class CSharpReader
         var syntax = new CSharpSyntax(graph);
         graph.Set(syntax);
         var projects = new Dictionary<string, Project>(StringComparer.Ordinal);
-        foreach (var project in files.Where(x => x.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase)))
+        foreach (var project in files.Where(x => x.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase)).Concat(ProjectsOnDisk(root, files)))
         {
             bool? nullable = null;
             string? rootNamespace = null;
@@ -58,6 +58,7 @@ internal static class CSharpReader
         }
 
         var parts = new Dictionary<string, TypeNode>(StringComparer.Ordinal);
+        var extensionParts = new Dictionary<TypeNode, int?>();
         var referenceTypesNullable = new List<(TypeRefNode Ref, bool Context)>();
         var bodies = new List<(MemberNode Member, SyntaxNode Body, TypeNode Owner, string File)>();
         var topLevel = new List<(FileNode Node, IReadOnlyList<SyntaxNode> Statements, string File)>();
@@ -218,12 +219,29 @@ internal static class CSharpReader
                         referenceTypesNullable.Add((typeRef, nullableContext));
                     }
                 }
+
+                if (!component)
+                {
+                    extensionParts[type] = extensionParts.TryGetValue(type, out var sofar)
+                        ? Combine(sofar, ExtensionMethods(declaration))
+                        : ExtensionMethods(declaration);
+                }
             }
 
             graph.Timed("declarations", declarations);
         }
 
         BindNestedUsings(graph, syntax);
+
+        // A static class that only adds extension methods to other types is no type a designer describes: what its methods do
+        // is stated where the code calling them is described (a handler mapping with ToOrderItemsDTO()).
+        foreach (var (type, methods) in extensionParts)
+        {
+            if (type.IsStatic && methods > 0)
+            {
+                graph.StatedByOwner[type] = "it only adds extension methods to other types, which the model states where the code calling them is described";
+            }
+        }
 
         // What a body's calls are made on, and what their arguments are, can depend on any type, so bodies are read last, and
         // so are initializers, whose names can be another type's constants.
@@ -661,6 +679,78 @@ internal static class CSharpReader
     /// it may add imports the graph doesn't hold: true when it won't parse.
     /// </summary>
     private sealed record Project(string Path, bool? Nullable, string? RootNamespace, bool AddsImports);
+
+    /// <summary>
+    /// How many extension methods a part of a static class declares when they are all its non-private members (private
+    /// helpers aside); null when it declares anything else a caller sees, or isn't a static class's part.
+    /// </summary>
+    private static int? ExtensionMethods(BaseTypeDeclarationSyntax declaration)
+    {
+        if (declaration is not ClassDeclarationSyntax type || !type.Modifiers.Any(SyntaxKind.StaticKeyword))
+        {
+            return null;
+        }
+
+        var count = 0;
+        foreach (var member in type.Members.Where(x => x is not BaseTypeDeclarationSyntax && !IsPrivate(x.Modifiers)))
+        {
+            if (member is not MethodDeclarationSyntax method || method.ParameterList.Parameters.FirstOrDefault()?.Modifiers.Any(SyntaxKind.ThisKeyword) != true)
+            {
+                return null;
+            }
+
+            count++;
+        }
+
+        return count;
+
+        static bool IsPrivate(SyntaxTokenList modifiers) =>
+            !modifiers.Any(x => x.IsKind(SyntaxKind.PublicKeyword) || x.IsKind(SyntaxKind.InternalKeyword) || x.IsKind(SyntaxKind.ProtectedKeyword));
+    }
+
+    private static int? Combine(int? a, int? b) => a is null || b is null ? null : a + b;
+
+    /// <summary>
+    /// The project files governing the C# files, as MSBuild finds them (the first <c>.csproj</c> in a file's folder or the
+    /// nearest above it, up to the output folder), that the files given don't hold: a Drift Scope that leaves project files out
+    /// (they are mirrored in the Codebase Structure designer) doesn't change what a file's names mean, and its project's
+    /// global usings, root namespace, nullable context and references decide that. A project read this way is never checked
+    /// or reported: only the files given are.
+    /// </summary>
+    private static IEnumerable<string> ProjectsOnDisk(string root, IReadOnlyList<string> files)
+    {
+        var given = new HashSet<string>(files.Where(x => x.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase)), StringComparer.OrdinalIgnoreCase);
+        var nearest = new Dictionary<string, string?>(StringComparer.Ordinal);
+        var found = new List<string>();
+        foreach (var folder in files.Where(IsSource).Select(x => Path.GetDirectoryName(x)?.Replace('\\', '/') ?? "").Distinct(StringComparer.Ordinal))
+        {
+            if (ProjectIn(root, folder, nearest) is { } project && given.Add(project))
+            {
+                found.Add(project);
+            }
+        }
+
+        return found;
+
+        static bool IsSource(string path) =>
+            path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".razor", StringComparison.OrdinalIgnoreCase) || RazorFile.IsCshtml(path);
+    }
+
+    /// <summary>The project file in the folder or the nearest above it, relative to the output folder; each folder looked in once.</summary>
+    private static string? ProjectIn(string root, string folder, Dictionary<string, string?> nearest)
+    {
+        if (nearest.TryGetValue(folder, out var known))
+        {
+            return known;
+        }
+
+        var full = Path.Combine(root, folder);
+        var project = Directory.Exists(full) && Directory.EnumerateFiles(full, "*.csproj").Order(StringComparer.Ordinal).FirstOrDefault() is { } file
+            ? (folder.Length == 0 ? "" : folder + "/") + Path.GetFileName(file)
+            : folder.Length == 0 ? null : ProjectIn(root, Path.GetDirectoryName(folder)?.Replace('\\', '/') ?? "", nearest);
+        nearest[folder] = project;
+        return project;
+    }
 
     /// <summary>The nearest project file in the file's folder or above governs it.</summary>
     private static Project? Governing(string file, IReadOnlyDictionary<string, Project> projects)

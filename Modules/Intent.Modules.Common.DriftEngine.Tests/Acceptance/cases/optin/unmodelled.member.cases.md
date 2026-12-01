@@ -1564,6 +1564,143 @@ public class ChatState
 }
 ```
 
+## view-model-members-a-uses-states
+
+From a .NET MAUI app's view models (eShop's ClientApp). A View Model's Property can't be typed by another View Model (the designer's Property takes a DTO, Contract, Enum or Type-Definition), so `LoginViewModel` states its two `ValidatableObject<string>` fields with one Uses of `ValidatableObject`: both `UserName` and `Password` are that dependency, not only the first one the Uses reading finds. A View Model declares no type parameters either (its designer's Allow Generic Types is off), so `ValidatableObject<T>`'s `Value` and `Errors`, typed by `T`, can't be stated. Its `IsValid` is modelled; `LoginViewModel.Title` is a property nothing states, and is reported.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "kinds": ["type.exists", "member.exists", "intent.uses"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "ClientApp", "type": "User Interface Package",
+        "elements": [
+          { "id": "login", "type": "View Model", "name": "LoginViewModel", "children": [
+            { "id": "login-mock", "type": "Property", "name": "IsMock", "typeRef": { "type": "bool" } }
+          ] },
+          { "id": "validatable", "type": "View Model", "name": "ValidatableObject", "children": [
+            { "id": "validatable-valid", "type": "Property", "name": "IsValid", "typeRef": { "type": "bool" } }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "login-uses-validatable", "type": "Uses", "source": { "element": "login" }, "target": { "element": "validatable" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```csharp file src/ClientApp/Validations/ValidatableObject.cs
+namespace eShop.ClientApp.Validations;
+
+public class ValidatableObject<T>
+{
+    public T Value { get; set; } = default!;
+
+    public List<T> Errors { get; } = [];
+
+    public bool IsValid { get; set; }
+}
+```
+
+```csharp file src/ClientApp/ViewModels/LoginViewModel.cs
+using eShop.ClientApp.Validations;
+
+namespace eShop.ClientApp.ViewModels;
+
+public class LoginViewModel
+{
+    public ValidatableObject<string> UserName { get; } = new();
+
+    public ValidatableObject<string> Password { get; } = new();
+
+    public bool IsMock { get; set; }
+
+    public string Title { get; set; } = "";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "login-uses-validatable", "outcome": "verified", "at": "src/ClientApp/ViewModels/LoginViewModel.cs:7" },
+    { "kind": "member.exists", "element": "validatable-valid", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/ClientApp/ViewModels/LoginViewModel.cs:13", "messageContains": "LoginViewModel.Title" },
+    { "rule": "optin/unmodelled.member", "subject": "src/ClientApp/ViewModels/LoginViewModel.cs:9", "count": 0, "note": "Password: the Uses states it as it does UserName" },
+    { "rule": "optin/unmodelled.member", "subject": "src/ClientApp/Validations/ValidatableObject.cs:5", "count": 0, "note": "Value: typed by T, which a View Model can't declare" },
+    { "rule": "optin/unmodelled.member", "subject": "src/ClientApp/Validations/ValidatableObject.cs:7", "count": 0, "note": "Errors: a list of T" }
+  ]
+}
+```
+
+## dto-members-typed-by-its-type-parameter
+
+A DTO can declare type parameters (the Services designer's DTO allows generic types), so a member typed by its own `T` is one the model can state, and an unmodelled one is still reported: `PagedResult<T>`'s `Items` is.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "kinds": ["type.exists", "member.exists"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Catalog.Services",
+        "elements": [
+          { "id": "paged", "type": "DTO", "name": "PagedResult", "children": [
+            { "id": "paged-count", "type": "DTO-Field", "name": "Count", "typeRef": { "type": "int" } }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```csharp file src/Catalog.API/Model/PagedResult.cs
+namespace eShop.Catalog.API.Model;
+
+public class PagedResult<T>
+{
+    public int Count { get; set; }
+
+    public List<T> Items { get; set; } = [];
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "paged-count", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/Catalog.API/Model/PagedResult.cs:7", "messageContains": "PagedResult.Items" }
+  ]
+}
+```
+
 ## bindable-changed
 
 The exception to `event.unmodelled`: a Bindable Property's `XChanged` callback. `Quantity` has the Bindable stereotype, and its `property.bindable` claim reads `QuantityChanged`, so the callback is located and isn't reported, though no Event Emitter models it. `property.bindable` has no phase yet, so neither has this case.

@@ -499,6 +499,182 @@ public class BasketService(IBasketRepository repository) : Basket.BasketBase
 }
 ```
 
+## grpc-stock
+
+eShop's Basket API serves a gRPC service, which ASP.NET Core secures as it does any endpoint, and the stock gRPC stack (`intent.grpc`) reads it with no house pack: the Services designer's Secured and Unsecured on an Operation no HTTP setting exposes, else its Service's, else `None`. `GetBasket` is `[AllowAnonymous]`; `UpdateBasket` rejects a caller that isn't authenticated through its class's `ThrowNotAuthenticated()`, which throws an `RpcException` with `StatusCode.Unauthenticated`, and `DeleteBasket` throws it itself. `OrderingService` has none of that, but its `MapGrpcService<OrderingService>()` is chained with `RequireAuthorization("Ordering")`, which secures every rpc with that policy. A Service that is no gRPC service and no HTTP setting exposes (`PricingService`, called in process) states nothing: its claim is blocked, with no finding.
+
+```json case
+{ "phase": 4, "kinds": ["security", "security.policy"], "requirements": ["R2", "R28"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.grpc"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Basket.API",
+        "elements": [
+          { "id": "basket-service", "type": "Service", "name": "BasketService",
+            "children": [
+              { "id": "get-basket", "type": "Operation", "name": "GetBasket", "stereotypes": { "Unsecured": {} } },
+              { "id": "update-basket", "type": "Operation", "name": "UpdateBasket", "stereotypes": { "Secured": {} } },
+              { "id": "delete-basket", "type": "Operation", "name": "DeleteBasket", "stereotypes": { "Secured": {} } }
+            ] },
+          { "id": "ordering-service", "type": "Service", "name": "OrderingService", "stereotypes": { "Secured": { "Policy": "Ordering" } },
+            "children": [
+              { "id": "get-orders", "type": "Operation", "name": "GetOrders" }
+            ] },
+          { "id": "pricing-service", "type": "Service", "name": "PricingService", "stereotypes": { "Secured": {} },
+            "children": [
+              { "id": "price", "type": "Operation", "name": "Price" }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Basket", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Basket.API/Grpc/BasketService.cs
+using Grpc.Core;
+using Microsoft.AspNetCore.Authorization;
+
+namespace eShop.Basket.API.Grpc;
+
+public class BasketService : Basket.BasketBase
+{
+    [AllowAnonymous]
+    public override Task<CustomerBasketResponse> GetBasket(GetBasketRequest request, ServerCallContext context) =>
+        Task.FromResult(new CustomerBasketResponse());
+
+    public override Task<CustomerBasketResponse> UpdateBasket(UpdateBasketRequest request, ServerCallContext context)
+    {
+        if (string.IsNullOrEmpty(context.Peer))
+        {
+            ThrowNotAuthenticated();
+        }
+
+        return Task.FromResult(new CustomerBasketResponse());
+    }
+
+    public override Task<DeleteBasketResponse> DeleteBasket(DeleteBasketRequest request, ServerCallContext context)
+    {
+        if (string.IsNullOrEmpty(context.Peer))
+        {
+            throw new RpcException(new Status(StatusCode.Unauthenticated, "The caller is not authenticated."));
+        }
+
+        return Task.FromResult(new DeleteBasketResponse());
+    }
+
+    private static void ThrowNotAuthenticated() => throw new RpcException(new Status(StatusCode.Unauthenticated, "The caller is not authenticated."));
+}
+```
+
+```csharp file src/Basket.API/Grpc/OrderingService.cs
+using Grpc.Core;
+
+namespace eShop.Basket.API.Grpc;
+
+public class OrderingService : Ordering.OrderingBase
+{
+    public override Task<OrdersResponse> GetOrders(OrdersRequest request, ServerCallContext context) =>
+        Task.FromResult(new OrdersResponse());
+}
+```
+
+```csharp file src/Basket.API/Services/PricingService.cs
+namespace eShop.Basket.API.Services;
+
+public class PricingService
+{
+    public decimal Price(decimal amount) => amount;
+}
+```
+
+```csharp file src/Basket.API/Program.cs
+using eShop.Basket.API.Grpc;
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGrpcService<BasketService>();
+app.MapGrpcService<OrderingService>().RequireAuthorization("Ordering");
+
+app.Run();
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security", "element": "get-basket", "outcome": "verified", "expected": "Unsecured", "actual": "Unsecured", "at": "src/Basket.API/Grpc/BasketService.cs:8" },
+    { "kind": "security", "element": "update-basket", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/Basket.API/Grpc/BasketService.cs:16" },
+    { "kind": "security", "element": "delete-basket", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/Basket.API/Grpc/BasketService.cs:26" },
+    { "kind": "security", "element": "get-orders", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/Basket.API/Program.cs:7" },
+    { "kind": "security.policy", "element": "get-orders", "outcome": "verified", "expected": "Ordering", "actual": "Ordering" },
+    { "kind": "security", "element": "price", "outcome": "cantVerify", "reason": "blocked" }
+  ],
+  "findings": [
+    { "rule": "claim/security", "count": 0 }
+  ]
+}
+```
+
+## grpc-stock-no-longer-rejects
+
+A planted drift: `UpdateBasket` stops rejecting a caller that isn't authenticated, so nothing secures it while the model says it is Secured. One finding.
+
+```json case
+{ "phase": 4, "base": "grpc-stock", "kinds": ["security"], "requirements": ["R3", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.grpc"], "language": "csharp" }
+```
+
+```csharp file src/Basket.API/Grpc/BasketService.cs
+using Grpc.Core;
+using Microsoft.AspNetCore.Authorization;
+
+namespace eShop.Basket.API.Grpc;
+
+public class BasketService : Basket.BasketBase
+{
+    [AllowAnonymous]
+    public override Task<CustomerBasketResponse> GetBasket(GetBasketRequest request, ServerCallContext context) =>
+        Task.FromResult(new CustomerBasketResponse());
+
+    public override Task<CustomerBasketResponse> UpdateBasket(UpdateBasketRequest request, ServerCallContext context)
+    {
+        return Task.FromResult(new CustomerBasketResponse());
+    }
+
+    public override Task<DeleteBasketResponse> DeleteBasket(DeleteBasketRequest request, ServerCallContext context)
+    {
+        if (string.IsNullOrEmpty(context.Peer))
+        {
+            throw new RpcException(new Status(StatusCode.Unauthenticated, "The caller is not authenticated."));
+        }
+
+        return Task.FromResult(new DeleteBasketResponse());
+    }
+
+    private static void ThrowNotAuthenticated() => throw new RpcException(new Status(StatusCode.Unauthenticated, "The caller is not authenticated."));
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security", "element": "update-basket", "outcome": "contradicted", "expected": "Secured", "actual": "None" },
+    { "kind": "security", "element": "delete-basket", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/security", "severity": "error", "subject": "update-basket" }
+  ]
+}
+```
+
 ## blazor-page-authorize
 
 A Blazor page is secured if and only if it is `[Authorize]`. The `intent.ui` pack gives the User Interface designer's vocabulary for a component's `Secured` stereotype, and the Blazor reader reads the `.razor` file's `@attribute [Authorize]`; a page without it states `None`. The `Orders` page is `Secured` and its file has the attribute. Traces ESC-FE-14.

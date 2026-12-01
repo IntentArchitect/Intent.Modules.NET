@@ -2129,3 +2129,107 @@ export default TextInput;
   ]
 }
 ```
+
+## csharp-extension-method-classes
+
+From eShop's Ordering, Basket and Webhooks APIs. A C# static class whose every method a caller can see is an extension method only adds members to other types (`basketItems.ToOrderItemsDTO()`, `context.GetUserIdentity()`): no designer has an element for it, and what its methods do is stated where the code calling them is described. Neither it, nor a file holding only such classes, is reported; a private helper beside the extension methods doesn't change that. A static class with a method that isn't an extension method (`OrderingApiTrace`'s logging helpers) is reported as before.
+
+```json case
+{ "phase": 2, "cases": ["optin/unmodelled.type", "optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.file" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.API/Extensions/BasketItemExtensions.cs
+namespace eShop.Ordering.API.Extensions;
+
+public static class BasketItemExtensions
+{
+    public static IEnumerable<string> ToOrderItemsDTO(this IEnumerable<string> basketItems)
+    {
+        foreach (var item in basketItems)
+        {
+            yield return Normalise(item);
+        }
+    }
+
+    private static string Normalise(string item) => item.Trim();
+}
+```
+
+```csharp file src/Basket.API/Extensions/ServerCallContextIdentityExtensions.cs
+namespace eShop.Basket.API.Extensions;
+
+internal static class ServerCallContextIdentityExtensions
+{
+    public static string? GetUserIdentity(this object context) => context.ToString();
+
+    public static string? GetUserName(this object context) => null;
+}
+```
+
+```csharp file src/Ordering.API/Infrastructure/OrderingApiTrace.cs
+namespace eShop.Ordering.API.Infrastructure;
+
+internal static class OrderingApiTrace
+{
+    public static void LogOrderStatusUpdated(object logger, int orderId) { }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:3", "count": 0, "note": "Only extension methods, and a private helper" },
+    { "rule": "optin/unmodelled.type", "subject": "src/Basket.API/Extensions/ServerCallContextIdentityExtensions.cs:3", "count": 0 },
+    { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:1", "count": 0, "note": "It holds only an extension class" },
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Ordering.API/Infrastructure/OrderingApiTrace.cs:3", "messageContains": "`OrderingApiTrace` isn't in the model." }
+  ]
+}
+```
+
+## csharp-extension-method-class-with-another-method
+
+A planted drift: `ToOrderItemsDTO` loses its `this`, so `BasketItemExtensions` is a static class of ordinary methods, a type the model doesn't describe: one more finding, the class.
+
+```json case
+{ "phase": 2, "base": "csharp-extension-method-classes", "cases": ["optin/unmodelled.type", "optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.API/Extensions/BasketItemExtensions.cs
+namespace eShop.Ordering.API.Extensions;
+
+public static class BasketItemExtensions
+{
+    public static IEnumerable<string> ToOrderItemsDTO(IEnumerable<string> basketItems)
+    {
+        foreach (var item in basketItems)
+        {
+            yield return Normalise(item);
+        }
+    }
+
+    private static string Normalise(string item) => item.Trim();
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:3", "messageContains": "`BasketItemExtensions` isn't in the model." },
+    { "rule": "optin/unmodelled.type", "subject": "src/Basket.API/Extensions/ServerCallContextIdentityExtensions.cs:3", "count": 0 }
+  ]
+}
+```

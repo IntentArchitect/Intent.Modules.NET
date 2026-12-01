@@ -142,21 +142,21 @@
     "User Interface": {
       "designer": "User Interface",
       "types": {
-        "Page": { "typeKinds": ["component", "class"], "states": ["property", "method"], "uniqueNames": true },
-        "Dialog": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true },
-        "Component": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true },
-        "Layout": { "typeKinds": ["component", "class"], "states": ["method"], "uniqueNames": true },
-        "Store": { "typeKinds": ["module", "class", "object"], "states": ["property"] },
-        "View Model": { "typeKinds": ["class", "record", "object", "module"], "states": ["property"] },
+        "Page": { "typeKinds": ["component", "class"], "states": ["property", "method"], "uniqueNames": true, "typeParameters": false },
+        "Dialog": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true, "typeParameters": false },
+        "Component": { "typeKinds": ["component", "class"], "states": ["property", "method", "event"], "uniqueNames": true, "typeParameters": false },
+        "Layout": { "typeKinds": ["component", "class"], "states": ["method"], "uniqueNames": true, "typeParameters": false },
+        "Store": { "typeKinds": ["module", "class", "object"], "states": ["property"], "typeParameters": false },
+        "View Model": { "typeKinds": ["class", "record", "object", "module"], "states": ["property"], "typeParameters": false },
         "UI Service": { "typeKinds": ["module", "class", "object", "interface"], "states": [] },
         "Utility": { "typeKinds": ["module", "class", "object"], "states": [] },
         "Behaviour": { "typeKinds": ["module", "class", "object"], "states": [] },
-        "Proxy": { "typeKinds": ["object", "class", "interface", "module"], "states": ["method"], "uniqueNames": true },
-        "Contract": { "typeKinds": ["interface", "typeAlias", "class", "record", "struct"], "states": ["property", "field"] },
-        "App Event": { "typeKinds": ["class", "record", "struct", "interface", "typeAlias"], "states": ["property", "field"] },
+        "Proxy": { "typeKinds": ["object", "class", "interface", "module"], "states": ["method"], "uniqueNames": true, "typeParameters": false },
+        "Contract": { "typeKinds": ["interface", "typeAlias", "class", "record", "struct"], "states": ["property", "field"], "typeParameters": true },
+        "App Event": { "typeKinds": ["class", "record", "struct", "interface", "typeAlias"], "states": ["property", "field"], "typeParameters": false },
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
-        "Model Definition": { "typeKinds": ["class", "record"], "states": ["property", "field", "method"] },
-        "Service Proxy": { "typeKinds": ["class", "interface"], "states": ["method"] }
+        "Model Definition": { "typeKinds": ["class", "record"], "states": ["property", "field", "method"], "typeParameters": false },
+        "Service Proxy": { "typeKinds": ["class", "interface"], "states": ["method"], "typeParameters": false }
       }
     }
   }
