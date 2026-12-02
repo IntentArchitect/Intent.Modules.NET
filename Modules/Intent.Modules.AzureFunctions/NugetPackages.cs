@@ -124,22 +124,12 @@ namespace Intent.Modules.AzureFunctions
             NugetRegistry.Register(MicrosoftApplicationInsightsWorkerServicePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("3.2.0")
-                            .WithNugetDependency("Microsoft.ApplicationInsights", "3.2.0")
-                            .WithNugetDependency("OpenTelemetry.Extensions.Hosting", "1.19.1")
-                            .WithNugetDependency("OpenTelemetry.Instrumentation.Http", "1.19.0")
-                            .WithNugetDependency("OpenTelemetry.Instrumentation.SqlClient", "1.19.0"),
-                        ( >= 9, >= 0) => new PackageVersion("3.2.0")
-                            .WithNugetDependency("Microsoft.ApplicationInsights", "3.2.0")
-                            .WithNugetDependency("OpenTelemetry.Extensions.Hosting", "1.19.1")
-                            .WithNugetDependency("OpenTelemetry.Instrumentation.Http", "1.19.0")
-                            .WithNugetDependency("OpenTelemetry.Instrumentation.SqlClient", "1.19.0"),
                         ( >= 8, >= 0) => new PackageVersion("3.2.0")
                             .WithNugetDependency("Microsoft.ApplicationInsights", "3.2.0")
                             .WithNugetDependency("OpenTelemetry.Extensions.Hosting", "1.19.1")
                             .WithNugetDependency("OpenTelemetry.Instrumentation.Http", "1.19.0")
                             .WithNugetDependency("OpenTelemetry.Instrumentation.SqlClient", "1.19.0"),
-                        ( >= 2, >= 0) => new PackageVersion("2.23.0")
+                        ( >= 2, >= 0) => new PackageVersion("2.23.0", locked: true)
                             .WithNugetDependency("Microsoft.ApplicationInsights", "2.23.0")
                             .WithNugetDependency("Microsoft.ApplicationInsights.DependencyCollector", "2.23.0")
                             .WithNugetDependency("Microsoft.ApplicationInsights.EventCounterCollector", "2.23.0")

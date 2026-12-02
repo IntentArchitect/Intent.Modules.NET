@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.AzureFunctions</id>
-  <version>5.1.1-pre.0</version>
+  <version>5.1.1-pre.1</version>
   <supportedClientVersions>[4.5.15-a, 6.0.0-a)</supportedClientVersions>
   <summary>Provides support to describe Azure Functions in the Services designer</summary>
   <description>Provides support to describe Azure Functions in the Services designer</description>
@@ -106,6 +106,10 @@
         <setting id="20b1fcbd-0a02-4bc6-993d-4127e1e3c893" title="Trigger Names From App Settings" type="switch">
           <hint>Read trigger names and schedules from app settings instead of hardcoding them.</hint>
           <defaultValue>false</defaultValue>
+        </setting>
+        <setting id="6be0fa55-03d6-4e38-b529-d6990e20750b" title="Use Application Insights" type="switch">
+          <hint>Isolated functions only. Registers Application Insights in Program.cs and installs its packages. Turn off to use other telemetry, such as OpenTelemetry.</hint>
+          <defaultValue>true</defaultValue>
         </setting>
       </settings>
     </group>

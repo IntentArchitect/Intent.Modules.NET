@@ -25,7 +25,7 @@
   <file path="Templates/InProcess/Startup/StartupTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplatePartial.cs" deviationsHash="F19DCE958B9700EF148711F6DBA661E22BD3832B946D534A04AE819634701BF6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/Isolated/Program/ProgramTemplatePartial.cs" deviationsHash="827BDF19C93D48C7A8EB08EB554C70FF447AEDE80256B15A1346010B078A9E3F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/Isolated/Program/ProgramTemplatePartial.cs" deviationsHash="4DD136E32DCA065705E0E3CB0BB48D9AA3089AB2B44342953DC02E78B7FDD2E6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/Isolated/Program/ProgramTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
   <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
