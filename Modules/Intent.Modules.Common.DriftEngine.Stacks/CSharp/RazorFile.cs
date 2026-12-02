@@ -74,6 +74,16 @@ internal sealed class RazorFile
     /// <summary>An <c>_Imports.razor</c>: what it has applies to the components in its folder and below, and it declares no type.</summary>
     public bool IsImports { get; }
 
+    /// <summary>
+    /// An <c>_Imports.razor</c> that holds only <c>@using</c> and <c>@namespace</c> directives (and comments): it brings names
+    /// into scope and states nothing a designer could. One with an <c>@layout</c>, <c>@attribute</c>, <c>@inject</c>, markup or
+    /// code says more, so it isn't.
+    /// </summary>
+    public bool OnlyNames => IsImports && CommentPattern.Replace(_text, "").Split('\n').Select(x => x.Trim())
+        .All(x => x.Length == 0 || x.StartsWith("@using ", StringComparison.Ordinal) || x.StartsWith("@namespace ", StringComparison.Ordinal));
+
+    private static readonly System.Text.RegularExpressions.Regex CommentPattern = new(@"@\*.*?\*@", System.Text.RegularExpressions.RegexOptions.Singleline);
+
     /// <summary>The component's class; null for an <c>_Imports.razor</c>.</summary>
     public ClassDeclarationSyntax? Component { get; }
 

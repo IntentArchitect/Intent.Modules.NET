@@ -241,10 +241,16 @@ internal sealed class AspNetCoreClaims : IClaimReader
             }
             default:
             {
-                // An action's security and versions: its own attributes, then its controller's.
+                // An action's security and versions: its own attributes, then its controller's. An element that is no member of
+                // a type, such as a User Interface page's or layout's security, is another stack's to read.
                 var member = context.Member ?? context.MemberOf(context.Element);
-                var owner = (member is null ? null : context.Code.Types.FirstOrDefault(x => x.Members.Contains(member))) ?? context.TypeOf(context.Owner(context.Element)!);
-                if (member is null || owner is null)
+                if (member is null)
+                {
+                    return null;
+                }
+
+                var owner = context.Code.Types.FirstOrDefault(x => x.Members.Contains(member)) ?? (context.Owner(context.Element) is { } parent ? context.TypeOf(parent) : null);
+                if (owner is null)
                 {
                     return null;
                 }

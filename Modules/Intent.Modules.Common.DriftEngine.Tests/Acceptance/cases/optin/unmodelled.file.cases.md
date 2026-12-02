@@ -384,7 +384,7 @@ The exception's glob names a folder the code no longer has, so it matches nothin
 
 ## blazor-files
 
-eShopCustom's Front End module held every adopted `.razor` file to the same strict rule. `Catalog.razor` is located by its page's claims, and `_Imports.razor`, which only holds `@using` lines, is excepted by a glob for every folder. `MainLayout.razor` has no Layout in the model, so it is reported.
+eShopCustom's Front End module held every adopted `.razor` file to the same strict rule. `Catalog.razor` is located by its page's claims, and `_Imports.razor`, which only holds `@using` lines, has nothing to state, so it needs no exception (eShopCustom excepted it by a glob for every folder). `MainLayout.razor` has no Layout in the model, so it is reported.
 
 ```json case
 { "phase": 6, "cases": ["optin/unmodelled.file"], "traces": ["ESC-FE-04"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
@@ -406,8 +406,7 @@ eShopCustom's Front End module held every adopted `.razor` file to the same stri
         "stereotypes": {
           "Drift Scope": { "Entries": [ { "Glob": "src/WebApp/**", "Scope": "In" } ] },
           "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.file", "Match": "**/_Imports.razor", "Reason": "Namespace imports only; nothing to model" } ]
+            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ]
           }
         } }]
     }
@@ -442,7 +441,7 @@ eShopCustom's Front End module held every adopted `.razor` file to the same stri
   ],
   "findings": [
     { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/WebApp/Components/Layout/MainLayout.razor:1", "messageContains": "MainLayout.razor" },
-    { "rule": "optin/unmodelled.file", "subject": "src/WebApp/Components/_Imports.razor:1", "count": 0, "note": "Excepted" },
+    { "rule": "optin/unmodelled.file", "subject": "src/WebApp/Components/_Imports.razor:1", "count": 0, "note": "Only @using lines: nothing to state" },
     { "rule": "optin/unmodelled.file", "subject": "src/WebApp/Components/Pages/Catalog/Catalog.razor:1", "count": 0 },
     { "rule": "optin/staleException", "count": 0 }
   ]

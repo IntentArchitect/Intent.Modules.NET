@@ -62,7 +62,8 @@ internal static class OpenApi
     public static ClaimReading? Action(ClaimContext context)
     {
         var member = context.Member ?? context.MemberOf(context.Element);
-        var owner = (member is null ? null : context.Code.Types.FirstOrDefault(x => x.Members.Contains(member))) ?? context.TypeOf(context.Owner(context.Element)!);
+        var owner = member is null ? null
+            : context.Code.Types.FirstOrDefault(x => x.Members.Contains(member)) ?? (context.Owner(context.Element) is { } parent ? context.TypeOf(parent) : null);
         if (member is null || owner is null || !AspNetCoreClaims.IsController(context.Code, owner))
         {
             return null;

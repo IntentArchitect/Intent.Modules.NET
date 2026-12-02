@@ -88,6 +88,12 @@
           "type": "boolean",
           "description": "unmodelled.member: whether the element type can declare type parameters, as its designer's Allow Generic Types says (a DTO can, a View Model can't); false: a member typed by its class's own type parameter (ValidatableObject<T>'s T Value), as its type, a type argument or a parameter's type, isn't asked for. The last pack whose convention for the element type says wins; absent: it may"
         },
+        "memberTypes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "unmodelled.member: the element types the element type's members can be typed by, as its designer's Target Types for them say (a User Interface Property takes a DTO, Contract, Type-Definition or Enum); a member whose type, a type argument of it or a parameter's type is code the model describes with an element of another type (a View Model) isn't asked for. The last pack whose convention for the element type says wins; absent: any type"
+        },
         "note": { "type": "string" }
       }
     },

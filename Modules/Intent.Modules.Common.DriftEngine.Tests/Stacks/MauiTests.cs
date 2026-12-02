@@ -23,10 +23,19 @@ public class MauiTests
             </Application>
             """,
         ["src/Shop/App.xaml.cs"] = """
+            using Shop.Services;
             namespace Shop;
             public partial class App : Application
             {
-                public App() { InitializeComponent(); }
+                private readonly INavigationService _navigationService;
+
+                public App(INavigationService navigationService)
+                {
+                    _navigationService = navigationService;
+                    InitializeComponent();
+                }
+
+                protected override Window CreateWindow(IActivationState? activationState) => new Window(new AppShell(_navigationService));
             }
             """,
         ["src/Shop/Resources/Styles/Colors.xaml"] = """
@@ -351,7 +360,7 @@ public class MauiTests
             """
     };
 
-    private static JsonNode Model(string productType = "Component", bool bindable = true, string catalogLabel = "CATALOG", string valueType = "object", bool persisted = true, string optIn = "") =>
+    private static JsonNode Model(string productType = "Component", bool bindable = true, string catalogLabel = "CATALOG", string valueType = "object", bool persisted = true, string optIn = "", bool app = false) =>
         JsonNode.Parse($$"""
         {
           "designers": {
@@ -359,6 +368,7 @@ public class MauiTests
               "packages": [{
                 "id": "ui", "name": "Shop", "type": "User Interface Package",
                 "elements": [
+                  {{(app ? """{ "id": "app", "type": "Layout", "name": "App" },""" : "")}}
                   { "id": "shell", "type": "Layout", "name": "AppShell", "children": [
                     { "id": "login-region", "type": "Region", "name": "Login" },
                     { "id": "main-region", "type": "Region", "name": "Main" }
@@ -393,6 +403,7 @@ public class MauiTests
                 ]
               }],
               "associations": [
+                {{(app ? """{ "id": "app-window", "type": "Composition", "source": { "element": "app" }, "target": { "element": "shell" } }, { "id": "app-navigation", "type": "Uses", "source": { "element": "app" }, "target": { "element": "navigation" } },""" : "")}}
                 { "id": "login-shows", "type": "Composition", "source": { "element": "login-region" }, "target": { "element": "login", "stereotypes": { "Entry": { "Key": "Login" } } } },
                 { "id": "main-shows", "type": "Composition", "source": { "element": "main-region" }, "target": { "element": "catalog", "stereotypes": { "Entry": { "Label": "{{catalogLabel}}", "Icon": "CatalogIcon", "Key": "Catalog" } } } },
                 { "id": "shell-navigation", "type": "Uses", "source": { "element": "shell" }, "target": { "element": "navigation" } },
@@ -468,6 +479,8 @@ public class MauiTests
 
         // The modelled views' markup and code (BadgeView's static TextProperty included), the Shell's items, and the app's own
         // and its resources' XAML report nothing; the unmodelled base classes and App are code the model doesn't describe.
+        // LoginViewModel's UserName is a ValidatableObject<string>, which the model describes as a View Model: no Property can
+        // be typed by one, so it isn't asked for.
         Errors(result).ShouldBeEmpty(Describe(result));
         result.Findings.Where(x => x.Rule.StartsWith("optin/", StringComparison.Ordinal) && x.Subject.File is { } file
                                    && (file.EndsWith(".xaml", StringComparison.Ordinal) || file.EndsWith(".xaml.cs", StringComparison.Ordinal) && !file.EndsWith("/App.xaml.cs", StringComparison.Ordinal)
@@ -475,7 +488,73 @@ public class MauiTests
             .ShouldBeEmpty(Describe(result));
         result.Findings.Where(x => x.Rule == "optin/unmodelled.region").ShouldBeEmpty(Describe(result));
         string.Join(", ", result.Findings.Where(x => x.Rule.StartsWith("optin/", StringComparison.Ordinal)).Select(x => x.Subject.File).Distinct().Order())
-            .ShouldBe("src/Shop/App.xaml.cs, src/Shop/ViewModels/LoginViewModel.cs, src/Shop/ViewModels/ViewModelBase.cs, src/Shop/Views/ContentPageBase.cs", Describe(result));
+            .ShouldBe("src/Shop/App.xaml.cs, src/Shop/ViewModels/ViewModelBase.cs, src/Shop/Views/ContentPageBase.cs", Describe(result));
+    }
+
+    [Fact]
+    public void The_app_is_a_layout_whose_window_shows_its_root_page()
+    {
+        var result = Run(Model(app: true), Code);
+
+        Errors(result).ShouldBeEmpty(Describe(result));
+        Claim(result, "app", "component.kind").Outcome.ShouldBe("verified", Describe(result));
+        Claim(result, "app", "security").Outcome.ShouldBe("verified", Describe(result));
+        Claim(result, "app-window", "intent.uses").Outcome.ShouldBe("verified", Describe(result));
+        Claim(result, "app-navigation", "intent.uses").Outcome.ShouldBe("verified", Describe(result));
+        Where(Claim(result, "app-window", "intent.uses")).ShouldBe("src/Shop/App.xaml.cs:13");
+    }
+
+    [Fact]
+    public void An_authorize_attribute_on_a_layout_no_ui_stack_reads_is_no_failure_of_aspnetcores()
+    {
+        // [Authorize] makes ASP.NET Core's reader look at the code. A User Interface layout isn't a member of a service, so it
+        // leaves the layout's security to the UI stacks instead of failing on an element with no owner; none reads a plain class.
+        var model = JsonNode.Parse("""
+            {
+              "designers": {
+                "User Interface": { "packages": [{ "id": "ui", "name": "Shop", "type": "User Interface Package",
+                  "elements": [ { "id": "frame", "type": "Layout", "name": "Frame" } ] }] },
+                "Codebase Structure": { "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+                  "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }] }
+              }
+            }
+            """)!;
+        var code = new Dictionary<string, string> { ["src/Shop/Frame.cs"] = "namespace Shop;\n[Authorize]\npublic class Frame { }\n" };
+
+        var result = Run(model, code, allStacks: true);
+
+        Claim(result, "frame", "type.exists").Outcome.ShouldBe("verified", Describe(result));
+        result.Findings.Where(x => x.Rule.StartsWith("config/", StringComparison.Ordinal) || x.Rule.EndsWith("Failed", StringComparison.Ordinal)).ShouldBeEmpty(Describe(result));
+        Claim(result, "frame", "security").Reason.ShouldBe("noRule", Describe(result));
+    }
+
+    [Fact]
+    public void A_window_showing_another_page_is_one_composition_error()
+    {
+        var result = Run(Model(app: true), With("src/Shop/App.xaml.cs", x => x.Replace("new AppShell(_navigationService)", "new LoginView()").Replace("using Shop.Services;", "using Shop.Services;\nusing Shop.Views;")));
+
+        var finding = Single(result);
+        finding.Rule.ShouldBe("claim/intent.uses");
+        finding.Message.ShouldStartWith("`App` uses `AppShell`: in the model, not in the code. `App` is the MAUI app, and its window shows `LoginView`, not a `AppShell`.");
+    }
+
+    [Fact]
+    public void A_view_models_child_view_models_and_a_views_static_members_are_never_asked_for()
+    {
+        const string optIn = """, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }""";
+        var code = With("src/Shop/ViewModels/BasketViewModel.cs", x => x.Replace("[ObservableProperty] public partial decimal Total { get; set; }",
+            "[ObservableProperty] public partial decimal Total { get; set; }\n\n    public IReadOnlyList<CatalogViewModel> Recent { get; } = [];\n\n    public string Note { get; set; } = \"\";\n\n    public static BasketViewModel Empty { get; } = null!;"
+            + "\n\n    public IAsyncRelayCommand RefreshCommand { get; } = null!;\n\n    public ICommand ClearCommand { get; } = null!;\n\n    public ResetCommand Reset { get; } = new();"));
+        code["src/Shop/ViewModels/ResetCommand.cs"] = "namespace Shop.ViewModels;\n\npublic class ResetCommand : System.Windows.Input.ICommand\n{\n    public event EventHandler? CanExecuteChanged;\n    public bool CanExecute(object? parameter) => true;\n    public void Execute(object? parameter) { }\n}\n";
+        code["src/Shop/Views/BadgeView.cs"] = code["src/Shop/Views/BadgeView.cs"].Replace("public string Text", "public static string Describe() => \"badge\";\n\n    public void Pulse() { }\n\n    public string Text");
+
+        var result = Run(Model(optIn: optIn), code);
+
+        // A Property is typed by a DTO, Contract, Type-Definition or Enum, never a View Model, the designer's Properties and
+        // Operations are never static, and a command (a library's, or the code's own ICommand) is the view model's method,
+        // which the designer doesn't model: only the string and the instance method are code the model could state.
+        string.Join(", ", result.Findings.Where(x => x.Rule == "optin/unmodelled.member").Select(x => x.Message[..x.Message.IndexOf('`', 1)].Trim('`')).Order())
+            .ShouldBe("BadgeView.Pulse, BasketViewModel.Note", Describe(result));
     }
 
     // ---------------------------------------------------------------- one planted fact each
@@ -729,7 +808,7 @@ public class MauiTests
         "\nClaims:\n" + string.Join("\n", result.Claims.Select(x => $"  {x.Kind} {x.Element} expected={x.Expected} -> {x.Outcome} {x.Reason} {x.Reading?.Value} {x.Reading?.At?.File}:{x.Reading?.At?.Line}"))
         + "\nFindings:\n" + string.Join("\n", result.Findings.Select(x => $"  {x.Rule} [{x.Severity}] {x.Subject.File}:{x.Subject.Line} {x.Subject.Element} {x.Message}"));
 
-    private static RunResult Run(JsonNode model, IReadOnlyDictionary<string, string> code)
+    private static RunResult Run(JsonNode model, IReadOnlyDictionary<string, string> code, bool allStacks = false)
     {
         var root = Directory.CreateTempSubdirectory("driftengine-maui-").FullName;
         try
@@ -741,8 +820,10 @@ public class MauiTests
                 File.WriteAllText(full, source);
             }
 
-            var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any())
-                .Concat(new[] { "intent.blazor", "intent.mvc", "intent.mvvmtoolkit", "intent.maui" }.Select(x => StockExtensions.Find(x)!)).ToList();
+            var extensions = allStacks
+                ? StockExtensions.All.ToList()
+                : StockExtensions.All.Where(x => !x.ClaimReaders.Any())
+                    .Concat(new[] { "intent.blazor", "intent.mvc", "intent.mvvmtoolkit", "intent.maui" }.Select(x => StockExtensions.Find(x)!)).ToList();
             var designers = FixtureModel.Build(model, out var references);
             return DriftEngine.Run(new DriftInput(designers, root, [Pack.Stock("intent.core")!, Pack.Stock("intent.ui")!], extensions) { References = references });
         }

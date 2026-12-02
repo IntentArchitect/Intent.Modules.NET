@@ -14,18 +14,27 @@ internal sealed record OptInRow(int Number, string Rule, IReadOnlyList<GlobLine>
 
 /// <summary>
 /// An <c>Exceptions</c> row: code an opt-in rule must not report, and why. Its Match lists one or more entries, one per line,
-/// so code skipped for one reason (helper classes) is one row.
+/// so code skipped for one reason (helper classes) is one row. A name entry (one with no <c>/</c>) takes <c>*</c> for any run
+/// of characters, as a Severity Overrides row's rule does: <c>*IdentifiedCommandHandler</c>, <c>*.Dispose</c>. A file is
+/// matched by the entry as a glob only, where <c>*</c> stays within a folder.
 /// </summary>
 internal sealed record ExceptionRow(int Number, string Rule, string Match, string? Reason)
 {
-    private readonly (string Entry, GlobPattern Glob)[] _entries =
-        Match.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(x => (x, new GlobPattern(x))).ToArray();
+    private readonly (string Entry, GlobPattern Glob, Regex? Name)[] _entries =
+        Match.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(x => (x, new GlobPattern(x), x.Contains('*') && !x.Contains('/') ? new Regex($"^{Regex.Escape(x).Replace("\\*", ".*")}$", RegexOptions.CultureInvariant) : null)).ToArray();
 
     public IEnumerable<string> Entries => _entries.Select(x => x.Entry);
 
-    /// <summary>The entry that matches: a file glob, a type's name, <c>Type.Member</c>, or the name the rule gives the code.</summary>
+    /// <summary>
+    /// The entry that matches: a file glob, a type's name, <c>Type.Member</c>, or the name the rule gives the code, a name
+    /// entry's <c>*</c> matching any run of characters. A rule that names the code by its file (<c>unmodelled.file</c>) is
+    /// matched by glob only.
+    /// </summary>
     public string? MatchOf(string file, string name, string? type) =>
-        _entries.FirstOrDefault(x => string.Equals(x.Entry, name, StringComparison.Ordinal) || string.Equals(x.Entry, type, StringComparison.Ordinal) || x.Glob.IsMatch(file)).Entry;
+        _entries.FirstOrDefault(x => string.Equals(x.Entry, name, StringComparison.Ordinal) || string.Equals(x.Entry, type, StringComparison.Ordinal)
+                                     || x.Name is { } pattern && (name != file && pattern.IsMatch(name) || type is not null && pattern.IsMatch(type))
+                                     || x.Glob.IsMatch(file)).Entry;
 
     public bool Matches(string file, string name, string? type) => MatchOf(file, name, type) is not null;
 }

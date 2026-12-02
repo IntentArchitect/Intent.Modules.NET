@@ -139,7 +139,9 @@ internal sealed class UnmodelledType : IOptInRule
 /// (<see cref="CodeGraph.StatedByLink"/>, a Blazor component's injected service). Where the element type's convention says
 /// its members are named uniquely (<c>uniqueNames</c>), only one of a type's overloads is asked for, and none when one is
 /// located; where it says the element type declares no type parameters (<c>typeParameters</c>), no member typed by its
-/// class's own is.
+/// class's own is; and where it says which element types its members can be typed by (<c>memberTypes</c>), no member whose
+/// type, a type argument of it or a parameter's is code the model describes with an element of another type (a View Model's
+/// <c>IReadOnlyList&lt;BrandViewModel&gt; Brands</c>, as a Property can't be typed by a View Model).
 /// </summary>
 internal sealed class UnmodelledMember : IOptInRule
 {
@@ -177,10 +179,14 @@ internal sealed class UnmodelledMember : IOptInRule
             // A member typed by the class's own type parameter (ValidatableObject<T>'s T Value) can't be stated on an element
             // type that declares none, as a View Model can't.
             var ownParameters = engine.DeclaresTypeParameters(claim.Designer, element) == false ? type.TypeParameters : [];
+            // A member typed by code the model describes as an element its members can't take (a View Model's list of child
+            // View Models) can't be stated on it.
+            var memberTypes = engine.MemberTypes(claim.Designer, element);
             foreach (var member in type.Members)
             {
                 if (!states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
                     ownParameters.Count > 0 && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => Mentions(x, ownParameters)) ||
+                    memberTypes is not null && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => TypedByOther(context, x, type, memberTypes)) ||
                     member is { Kind: "constructor", IsPrimary: true } && type.Kind == "record" || member.Kind == "method" && located.Contains(member.Name) ||
                     context.IsLocated(member) || context.Code.Unmodellable.ContainsKey(member) ||
                     uniqueNames && member.Kind == "method" && !named.Add(member.Name) ||
@@ -223,6 +229,15 @@ internal sealed class UnmodelledMember : IOptInRule
     /// <summary>The type is one of the names, or is written of one: <c>T</c> and <c>IReadOnlyList&lt;T&gt;</c> mention <c>T</c>.</summary>
     private static bool Mentions(TypeRefNode? type, IReadOnlyList<string> names) =>
         type is not null && (names.Contains(type.Name) || type.Arguments.Concat(type.Union).Any(x => Mentions(x, names)));
+
+    /// <summary>
+    /// The type, or one it is written of, is code the model describes with an element whose type isn't one of
+    /// <paramref name="allowed"/>: <c>IReadOnlyList&lt;BrandViewModel&gt;</c> where <c>BrandViewModel</c> is a View Model.
+    /// A library type, or code no element describes, is never one.
+    /// </summary>
+    private static bool TypedByOther(RuleContext context, TypeRefNode? type, TypeNode from, IReadOnlySet<string> allowed) =>
+        type is not null && (context.Code.TypeFor(type, from) is { } declared && context.ElementOf(declared) is { Element: var element } && !allowed.Contains(element.SpecializationType)
+                             || type.Arguments.Concat(type.Union).Any(x => TypedByOther(context, x, from, allowed)));
 
     internal static IEnumerable<string> FindPaths(JsonNode? find) => find switch
     {

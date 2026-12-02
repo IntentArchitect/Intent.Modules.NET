@@ -614,6 +614,94 @@ public record OrderSummary(int OrderNumber);
 }
 ```
 
+## csharp-path-with-an-empty-segment-the-model-states
+
+The case above, modelled as an adoption models it: the model says what the code does, never what it was meant to do. `CancelOrderAsync`'s request reaches no route of `CancelOrder`, so it isn't linked to it: its HTTP Request states the route as the code builds it, `api/orders//cancel`, empty segment and all, and verifies. The suspected bug stays visible in the model instead of being hidden by a house rule that reads the route as intended. A backend route whose Routes end and start with a slash (`api/orders/` and `/history`) still joins with one, so the linked `GetOrdersAsync` verifies too.
+
+```json case
+{ "phase": "later", "base": "csharp-path-a-helper-builds-with-an-empty-segment", "kinds": ["proxy.route"], "requirements": ["R3", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "clientapp", "name": "ClientApp", "type": "User Interface Package",
+        "elements": [
+          { "id": "order-service", "type": "Proxy", "name": "OrderService", "children": [
+            { "id": "get-orders", "type": "Proxy Operation", "name": "GetOrdersAsync" },
+            { "id": "cancel-order", "type": "Proxy Operation", "name": "CancelOrderAsync",
+              "stereotypes": { "HTTP Request": { "Verb": "PUT", "Route": "api/orders//cancel" } }, "children": [
+              { "id": "cancel-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "int" } }
+            ] }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "get-orders-calls-backend", "type": "Call Service Operation Action", "source": { "element": "get-orders" }, "target": { "element": "ordering-get-orders" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "ordering-api", "name": "Ordering.API",
+        "elements": [
+          { "id": "ordering-api-service", "type": "Service", "name": "OrdersApi", "stereotypes": { "Http Service Settings": { "Route": "api/orders/?api-version={version}" } }, "children": [
+            { "id": "ordering-get-orders", "type": "Operation", "name": "GetOrdersByUser", "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "/history" } } },
+            { "id": "ordering-cancel-order", "type": "Operation", "name": "CancelOrder", "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "cancel" } } }
+          ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/ClientApp/Services/Order/OrderService.cs
+using eShop.ClientApp.Helpers;
+using eShop.ClientApp.Services.RequestProvider;
+
+namespace eShop.ClientApp.Services.Order;
+
+public class OrderService(IRequestProvider requestProvider, ISettingsService settings)
+{
+    private const string ApiUrlBase = "api/orders";
+    private const string ApiVersion = "api-version=1.0";
+
+    public Task<List<OrderSummary>> GetOrdersAsync()
+    {
+        var uri = $"{UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, ApiUrlBase, "history")}?{ApiVersion}";
+        return requestProvider.GetAsync<List<OrderSummary>>(uri);
+    }
+
+    public Task<bool> CancelOrderAsync(int orderId)
+    {
+        var uri = UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, $"{ApiUrlBase}//cancel?{ApiVersion}");
+        return requestProvider.PutAsync(uri);
+    }
+}
+
+public record OrderSummary(int OrderNumber);
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "verified", "expected": "api/orders/history", "actual": "api/orders/history" },
+    { "kind": "proxy.route", "element": "cancel-order", "outcome": "verified", "expected": "api/orders//cancel", "actual": "api/orders//cancel" }
+  ],
+  "findings": [
+    { "rule": "claim/proxy.route", "count": 0 }
+  ]
+}
+```
+
 ## csharp-path-a-library-call-computes
 
 A helper whose result comes from a library's call, `string.Join("/", ...)`, isn't followed: what the library does is its own code. The path before the query string is all computed, so the route can't be verified; it isn't the empty route, which no backend route matches.

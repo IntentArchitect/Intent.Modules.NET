@@ -83,6 +83,23 @@ public class OptInRuleTests
     }
 
     [Fact]
+    public void An_exceptions_name_takes_a_wildcard_and_a_file_glob_still_stays_in_its_folder()
+    {
+        var result = Run("""
+            {
+              "Opt-in Rules": [ { "Rule": "optin/house.handler" } ],
+              "Exceptions": [
+                { "Rule": "optin/house.handler", "Match": "*OrderHandler", "Reason": "Order handlers are the idempotency wrapper" },
+                { "Rule": "optin/house.handler", "Match": "src/*.cs", "Reason": "Root files only" }
+              ]
+            }
+            """);
+        result.Findings.Where(x => x.Rule == "optin/house.handler").Select(x => x.Subject.File).ShouldBe(["src/Domain/LegacyHandler.cs"]);
+        // `src/*.cs` is a file glob, whose `*` stays within `src`: it matches neither handler, so it is stale.
+        result.Findings.Single(x => x.Rule == "optin/staleException").Message.ShouldContain("src/*.cs");
+    }
+
+    [Fact]
     public void A_severity_override_applies_to_a_modules_rule()
     {
         var result = Run("""

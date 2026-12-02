@@ -122,7 +122,7 @@ internal sealed class ProxyRequests : IClaimReader
                     : ClaimReading.Compared(verb, at, string.Equals(verb, context.Expected, StringComparison.OrdinalIgnoreCase));
             case "proxy.route":
                 return Route(request.Uri) is { } route
-                    ? ClaimReading.Compared(route.Shown, at, RouteMatches(route.Segments, context.Expected))
+                    ? ClaimReading.Compared(route.Shown, at, RouteMatches(route.Segments, context.Expected, keepEmpty: true))
                     : ClaimReading.CantVerify("unreadable", "The request's URI is computed.", at);
             case "proxy.header":
             {
@@ -325,11 +325,15 @@ internal sealed class ProxyRequests : IClaimReader
     /// <summary>
     /// The code's route against the model's, segment by segment, as ASP.NET Core matches one: a literal without case, a model's
     /// parameter against a value the code computes, and an optional parameter at the end (<c>{id?}</c>) may be left out. A query
-    /// string the model gives the service's route (<c>?api-version={version}</c>) isn't part of the path.
+    /// string the model gives the service's route (<c>?api-version={version}</c>) isn't part of the path. With
+    /// <paramref name="keepEmpty"/>, an empty segment inside the model's route is a segment, as it is in the code's (a Proxy
+    /// Operation's HTTP Request stating the code's <c>api/catalog//items</c> as written); a slash at either end is still dropped.
     /// </summary>
-    internal static bool RouteMatches(IReadOnlyList<string> code, string expected)
+    internal static bool RouteMatches(IReadOnlyList<string> code, string expected, bool keepEmpty = false)
     {
-        var model = Regex.Replace(expected, @"\?(?!\})[^/]*", "").Split('/', StringSplitOptions.RemoveEmptyEntries).Where(x => x != "~").ToList();
+        var path = Regex.Replace(expected, @"\?(?!\})[^/]*", "");
+        var model = (keepEmpty ? path.Trim('/') is { Length: > 0 } trimmed ? trimmed.Split('/') : [] : path.Split('/', StringSplitOptions.RemoveEmptyEntries))
+            .Where(x => x != "~").ToList();
         while (model.Count > code.Count && model[^1] is ['{', .., '?', '}'])
         {
             model.RemoveAt(model.Count - 1);

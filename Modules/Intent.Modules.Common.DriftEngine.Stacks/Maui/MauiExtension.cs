@@ -11,7 +11,7 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.Maui;
 
 /// <summary>
 /// Reads the User Interface designer's claims (the <c>intent.ui</c> pack's) from .NET MAUI's views, as <c>intent.blazor</c>
-/// reads them from Razor components: what a view is (a layout for a Shell or a page host, a page, a dialog, a component), the
+/// reads them from Razor components: what a view is (a layout for the app's window, a Shell or a page host, a page, a dialog, a component), the
 /// Shell routes and registered routes a page is shown at, its title, its bindable and query properties, the Shell's items as
 /// its Regions and the pages they show with their tab entries, and what a view's markup composes, what it uses (its binding
 /// context first), where it and its binding context navigate, and whether a Store saves its state on the device. The XAML is
@@ -348,6 +348,7 @@ internal sealed class ViewLinks : IClaimReader
     /// <summary>
     /// A view's Composition of a component: its XAML creates one (<c>&lt;templates:ProductTemplate /&gt;</c>), a data template
     /// of it makes one (<c>{DataTemplate views:X}</c>), or it names it (<c>{x:Type local:Routes}</c>, a Blazor hybrid app's root).
+    /// An <c>Application</c>'s is the root page its window shows (<see cref="MauiSite.WindowViews"/>).
     /// </summary>
     private static ClaimReading? Composes(ClaimContext context, MauiSite site, IElement owner, TypeNode type, IElement target)
     {
@@ -361,6 +362,13 @@ internal sealed class ViewLinks : IClaimReader
                 : ClaimReading.Found(hit, hit.At);
         }
 
+        if (targetType is not null && site.WindowViews(type).FirstOrDefault(x => x.Type == targetType) is { Creation: not null } shown)
+        {
+            return context.Kind == "intent.target"
+                ? ClaimReading.Compared(MauiSite.Qualified(shown.Type), shown.Creation.At, true)
+                : ClaimReading.Found(shown.Creation, shown.Creation.At);
+        }
+
         // What the target is waits on whether it is composed, which says so; a target nothing located is its own finding.
         if (context.Kind == "intent.target")
         {
@@ -370,6 +378,13 @@ internal sealed class ViewLinks : IClaimReader
         if (targetType is null)
         {
             return ClaimReading.CantVerify("blocked", $"Waits on `{target.Name}`, which nothing located.");
+        }
+
+        if (site.KindOf(type)?.Base == "Application")
+        {
+            var shows = site.WindowViews(type).Select(x => x.Type.Name).Distinct().ToList();
+            return ClaimReading.Compared(shows.Count == 0 ? "none" : string.Join(", ", shows), site.At(type), false,
+                $"`{owner.Name}` uses `{target.Name}`: in the model, not in the code. `{type.Name}` is the MAUI app, and its window shows {(shows.Count == 0 ? "none of the app's pages" : string.Join(", ", shows.Select(x => $"`{x}`")))}, not a `{target.Name}`. The model states it in its Composition. Show the page in the app's window (`CreateWindow`), or remove the Composition.");
         }
 
         var document = site.DocumentOf(type);

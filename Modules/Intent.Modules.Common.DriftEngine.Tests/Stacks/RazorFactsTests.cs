@@ -327,6 +327,23 @@ public class RazorFactsTests
 
     private static MemberNode Member(TypeNode type, string name) => type.Members.Single(x => x.Name == name);
 
+    [Fact]
+    public void A_file_that_only_brings_names_into_scope_has_nothing_to_state()
+    {
+        var graph = ReadAll(
+        [
+            ("src/Web/Web.csproj", Files[0].Source),
+            ("src/Web/_Imports.razor", "@* names for every component *@\n@using Shop.Web.Services\n@namespace Shop.Web\n"),
+            ("src/Web/Pages/_Imports.razor", "@using Shop.Web.Models\n@layout MainLayout\n"),
+            ("src/Web/GlobalUsings.cs", "global using Shop.Web.Services;\nglobal using System.Text.Json;\n"),
+            ("src/Web/GlobalSuppressions.cs", "using System.Diagnostics.CodeAnalysis;\n[assembly: SuppressMessage(\"Style\", \"IDE0090\")]\nnamespace Shop.Web;\n"),
+            ("src/Web/Handler.cs", "namespace Shop.Web;\npublic delegate void Handler();\n"),
+            ("src/Web/Services/OrderService.cs", "namespace Shop.Web.Services;\npublic class OrderService { }\n")
+        ]);
+
+        graph.NothingToState.Keys.Order(StringComparer.Ordinal).ShouldBe(["src/Web/GlobalSuppressions.cs", "src/Web/GlobalUsings.cs", "src/Web/_Imports.razor"]);
+    }
+
     private static CodeGraph ReadAll((string Path, string Source)[] files)
     {
         var root = Directory.CreateTempSubdirectory("driftengine-razor-").FullName;

@@ -17,8 +17,11 @@ public sealed class MauiSite
     /// <summary>The XAML namespaces of .NET MAUI and of Xamarin.Forms, which it continues.</summary>
     private static readonly HashSet<string> XamlNamespaces = new(StringComparer.Ordinal) { "http://schemas.microsoft.com/dotnet/2021/maui", "http://xamarin.com/schemas/2014/forms" };
 
-    /// <summary>Framework bases that make a type a Layout: an app shell, or a host of other pages (a bar and a page stack, tabs, a flyout).</summary>
-    private static readonly HashSet<string> LayoutBases = new(StringComparer.Ordinal) { "Shell", "NavigationPage", "TabbedPage", "FlyoutPage" };
+    /// <summary>
+    /// Framework bases that make a type a Layout: the app itself (an <c>Application</c>, whose window shows the root page), an
+    /// app shell, or a host of other pages (a bar and a page stack, tabs, a flyout).
+    /// </summary>
+    private static readonly HashSet<string> LayoutBases = new(StringComparer.Ordinal) { "Application", "Shell", "NavigationPage", "TabbedPage", "FlyoutPage" };
 
     /// <summary>Framework bases that make a type a Page: a screen.</summary>
     private static readonly HashSet<string> PageBases = new(StringComparer.Ordinal) { "ContentPage", "TemplatedPage", "Page" };
@@ -84,7 +87,7 @@ public sealed class MauiSite
     public Span At(TypeNode type) => DocumentOf(type) is { } document ? document.At(document.Root) : type.At;
 
     /// <summary>
-    /// What the type is to MAUI, from the first framework base on its base chain: <c>Layout</c> (<c>Shell</c>,
+    /// What the type is to MAUI, from the first framework base on its base chain: <c>Layout</c> (<c>Application</c>, <c>Shell</c>,
     /// <c>NavigationPage</c>, <c>TabbedPage</c>, <c>FlyoutPage</c>), <c>Page</c> (<c>ContentPage</c>), <c>Dialog</c> (a
     /// <c>Popup</c>) or <c>Component</c> (a view: <c>ContentView</c>, <c>Grid</c>, ...); null for a type that isn't a MAUI
     /// view, or isn't in a MAUI app.
@@ -370,6 +373,25 @@ public sealed class MauiSite
         }
 
         return used;
+    }
+
+    /// <summary>
+    /// The views an <c>Application</c>'s code creates for its window, its root page: <c>new Window(new AppShell(...))</c> in a
+    /// <c>CreateWindow</c> override, or <c>MainPage = new AppShell()</c>. Any view its members create counts, in the order
+    /// written, as the app's window is what an <c>Application</c> shows. Empty for any other type.
+    /// </summary>
+    public IReadOnlyList<(TypeNode Type, CreationNode Creation)> WindowViews(TypeNode app)
+    {
+        if (KindOf(app)?.Base != "Application")
+        {
+            return [];
+        }
+
+        return _graph.MembersOf(app).SelectMany(x => x.Creations)
+            .Select(x => (Type: _graph.TypeFor(x.Type, app), Creation: x))
+            .Where(x => x.Type is not null && KindOf(x.Type) is { Kind: "Page" or "Layout" })
+            .Select(x => (x.Type!, x.Creation))
+            .ToList();
     }
 
     /// <summary>The XAML language's <c>{x:Type}</c>, by its prefix's namespace.</summary>

@@ -18,7 +18,36 @@ public sealed class MvvmToolkitExtension : IDriftExtension
 {
     public string Id => "intent.mvvmtoolkit";
 
-    public IEnumerable<ICodeReader> Readers { get; } = [new MessageTypes()];
+    public IEnumerable<ICodeReader> Readers { get; } = [new MessageTypes(), new Commands()];
+
+    /// <summary>
+    /// A View Model's command property is how MVVM hands one of its methods to the view: <c>ICommand</c>, the toolkit's
+    /// <c>IAsyncRelayCommand</c> or <c>RelayCommand</c>, MAUI's <c>Command</c>, any other library's <c>…Command</c>, or a class of
+    /// the code's own implementing <c>ICommand</c>. The designer doesn't model a View Model's methods, and the toolkit's
+    /// <c>[RelayCommand]</c> method, which generates the same property, is never asked for, so a hand-written one isn't either
+    /// (<see cref="CodeGraph.Unstatable"/>). It holds wherever a View Model's code is C#, with or without the toolkit.
+    /// </summary>
+    private sealed class Commands : ICodeReader
+    {
+        public void Read(CodeGraph graph) => graph.Unstatable.Add((elementType, type, member) =>
+            elementType == "View Model" && member is { Kind: "property", Type: { } command } && IsCommand(graph, command, type, [])
+                ? "a command is how the view model hands one of its methods to the view, and the designer doesn't model a View Model's methods"
+                : null);
+
+        /// <summary>
+        /// The type is a command: a library type named <c>ICommand</c> or <c>…Command</c>, or a type of the code's own one of
+        /// whose bases, its own or an in-scope base's, is.
+        /// </summary>
+        private static bool IsCommand(CodeGraph graph, TypeRefNode type, TypeNode from, HashSet<TypeNode> seen)
+        {
+            if (graph.TypeFor(type, from) is not { } own)
+            {
+                return type.Name.EndsWith("Command", StringComparison.Ordinal);
+            }
+
+            return seen.Add(own) && own.BaseTypes.Any(x => IsCommand(graph, x, own, seen));
+        }
+    }
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Messenger()];
 

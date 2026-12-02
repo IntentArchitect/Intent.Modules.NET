@@ -148,6 +148,14 @@ public sealed partial class DriftEngine
     /// </summary>
     internal bool? DeclaresTypeParameters(string designer, IElement element) => Convention(designer, element)?["typeParameters"]?.GetValue<bool>();
 
+    /// <summary>
+    /// The element types the element type's members can be typed by (its conventions' <c>memberTypes</c>), as its designer's
+    /// Target Types for them say: a User Interface Property, Operation, Event Emitter or Parameter takes a DTO, Contract,
+    /// Type-Definition or Enum, never a View Model or Store. Null when no convention says, so any type can be.
+    /// </summary>
+    internal IReadOnlySet<string>? MemberTypes(string designer, IElement element) =>
+        (Convention(designer, element)?["memberTypes"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
+
     /// <summary>Whether the designer names each of the element type's members uniquely, so only one of a type's overloads can be stated.</summary>
     internal bool UniqueNames(string designer, IElement element) => Convention(designer, element)?["uniqueNames"]?.GetValue<bool>() == true;
 

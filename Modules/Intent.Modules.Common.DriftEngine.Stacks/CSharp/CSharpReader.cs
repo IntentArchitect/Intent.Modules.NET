@@ -127,6 +127,15 @@ internal static class CSharpReader
             syntax.Trees[file] = tree;
             var fileNode = FileOf(tree.GetRoot(), file, governing, razor);
             graph.Files.Add(fileNode);
+
+            // A file of only using directives and assembly attributes (GlobalUsings.cs, GlobalSuppressions.cs), or an
+            // _Imports.razor of only @using lines, declares nothing a designer could state, so unmodelled.file doesn't ask for it.
+            if (razor is null ? tree.GetRoot() is CompilationUnitSyntax compiled && DeclaresNothing(compiled.Members) : razor.OnlyNames)
+            {
+                graph.NothingToState[file] = razor is null
+                    ? "it declares nothing: only using directives and assembly attributes"
+                    : "it only brings names into scope with @using and @namespace";
+            }
             if (tree.GetRoot() is CompilationUnitSyntax unit && unit.Members.OfType<GlobalStatementSyntax>().ToList() is { Count: > 0 } statements)
             {
                 topLevel.Add((fileNode, statements, file));
@@ -624,6 +633,13 @@ internal static class CSharpReader
                 return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Language = CSharpLanguage.LanguageName };
         }
     }
+
+    /// <summary>
+    /// A file's members declare nothing: no type, delegate or top-level statement, only namespaces holding none. Its using
+    /// directives and assembly attributes aren't members.
+    /// </summary>
+    private static bool DeclaresNothing(SyntaxList<MemberDeclarationSyntax> members) =>
+        members.All(x => x is BaseNamespaceDeclarationSyntax ns && DeclaresNothing(ns.Members));
 
     private static string Kind(BaseTypeDeclarationSyntax declaration) => declaration switch
     {
