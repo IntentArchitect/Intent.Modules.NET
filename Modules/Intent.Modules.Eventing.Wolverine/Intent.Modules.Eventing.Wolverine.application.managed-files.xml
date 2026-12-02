@@ -7,7 +7,7 @@
   <file path="FactoryExtensions/WolverineEventingRegistrationExtension.cs" deviationsHash="FD3DC66BBA8379648907F8955EC0708B4CE1F773D7D7E3907249FC0A1AD53332" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/WolverineFinbuckleConfiguratorExtension.cs" deviationsHash="E35709048EBDAC68A1CE8C666B101E10D0144749CF99E4F8A91EBF27361263E0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/WolverineMessageBusInteropExtension.cs" deviationsHash="DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs" deviationsHash="FB4B09BCD871527D5E9BEC7BA248F09153D9B6B2208379B38A52EC2553FB75AB" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs" deviationsHash="FBC1D924AFC31C9A341AFF54DFF1378A07469737D925E200E530A3848AFE2508" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Eventing.Wolverine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Eventing.Wolverine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />

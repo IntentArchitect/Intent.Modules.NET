@@ -8,6 +8,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-11-16T20:20:58.7799707Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-02T18:14:55.1510727Z</approvedAt>
       <deviationsHash>FD3DC66BBA8379648907F8955EC0708B4CE1F773D7D7E3907249FC0A1AD53332</deviationsHash>
     </file>
     <file>
@@ -29,19 +32,10 @@
       <updatedByAccountName>dandrejvv@gmail.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-10-15T14:24:31.6845091Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-02T18:15:01.872928Z</approvedAt>
       <deviationsHash>DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01</deviationsHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#1d7c539a-1b3f-4440-adee-c0d75a8ea418</correlationId>
-      <path>FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs</path>
-      <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-08-25T08:07:09.9659215Z</updatedAt>
-      <approvedByAccountName>dandre.jvv@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>Dandre Jansen van Vuuren</approvedByDisplayName>
-      <approvedAt>2026-08-27T09:22:28.9696792Z</approvedAt>
-      <deviationsHash>FB4B09BCD871527D5E9BEC7BA248F09153D9B6B2208379B38A52EC2553FB75AB</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8ceb1781-c4df-414b-9bf3-1a5576aca5a9</correlationId>
@@ -62,6 +56,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-11T09:49:54.2408765Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-02T18:15:09.6489742Z</approvedAt>
       <deviationsHash>29FD55C71F60DD8B70AB9E93787FF4644ABCA992668A3E6C92E63D576EB9C33A</deviationsHash>
     </file>
     <file>
@@ -71,6 +68,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-10T10:26:23.2529469Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-02T18:15:17.2544396Z</approvedAt>
       <deviationsHash>76F30FE3BC99E63A96C422B1B25C83DEDD0ABD5069830ADE1DE020134BA41C9D</deviationsHash>
     </file>
     <file>

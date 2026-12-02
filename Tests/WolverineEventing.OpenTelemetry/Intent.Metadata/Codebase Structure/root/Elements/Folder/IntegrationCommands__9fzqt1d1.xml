@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="0db6c088-16d3-488c-b9ca-daa9baf80c32" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>IntegrationCommands</name>
+  <display>IntegrationCommands</display>
+  <parentFolderId>898b847e-6459-4d0c-8735-a36e7b9a999d</parentFolderId>
+  <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="015b070a-04f7-4e11-9745-4832106b6bde" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationCommand</name>
+      <display>Intent.Eventing.Contracts.IntegrationCommand</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>0db6c088-16d3-488c-b9ca-daa9baf80c32</parentFolderId>
+      <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

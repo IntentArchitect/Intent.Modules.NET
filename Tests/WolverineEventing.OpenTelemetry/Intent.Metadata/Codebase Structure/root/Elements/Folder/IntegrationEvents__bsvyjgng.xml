@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c7964c9c-7143-4947-bba9-1c0c1ab2d45f" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>IntegrationEvents</name>
+  <display>IntegrationEvents</display>
+  <parentFolderId>898b847e-6459-4d0c-8735-a36e7b9a999d</parentFolderId>
+  <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="d086fe9a-fde2-4c49-a53c-e76f23807019" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventDto</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventDto</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>c7964c9c-7143-4947-bba9-1c0c1ab2d45f</parentFolderId>
+      <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="fc5c3083-dc9f-49cf-9322-ae61c85df38e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventEnum</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventEnum</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>c7964c9c-7143-4947-bba9-1c0c1ab2d45f</parentFolderId>
+      <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="8d46f6e0-92f8-4e17-a78f-1d1d3609d09b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventMessage</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventMessage</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>c7964c9c-7143-4947-bba9-1c0c1ab2d45f</parentFolderId>
+      <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

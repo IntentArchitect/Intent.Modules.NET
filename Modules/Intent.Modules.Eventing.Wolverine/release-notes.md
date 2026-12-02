@@ -1,3 +1,7 @@
+### Version 1.0.2
+
+- Fixed: an application with `Intent.OpenTelemetry` installed and Capture Traces enabled failed to build (`CS1026: ) expected` and `CS1513: } expected` in `OpenTelemetryConfiguration.cs`). The `AddSource("Wolverine")` call this module adds to the tracing configuration ended in a semicolon inside the `WithTracing(...)` argument. It now ends without one, on its own line like the other instrumentation calls. If your application already generated the broken `OpenTelemetryConfiguration.cs`, delete that file once after upgrading and run the Software Factory again: regenerating over the broken file does not repair it.
+
 ### Version 1.0.1
 
 - Improvement: Applications dispatching through `Intent.Application.Mediator` are now supported: the Mediator message-bus flush is removed under the Durable outbox or when no bus is registered, and with Outbox = None the integration event middleware claims flush ownership so commands it sends do not flush the bus early.

@@ -7,7 +7,7 @@
   <iconType>UrlImagePath</iconType>
   <metadataRelativePath>Intent.Metadata</metadataRelativePath>
   <modulesCacheRelativePath>.intent/modules</modulesCacheRelativePath>
-  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.AzureFunctions" version="5.3.25" />
+  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.AspNetCore6.0.CleanArchitecture" version="5.3.3-pre.0" />
   <applications>
     <application id="a3039e69-7ab0-4ab4-8784-54706aa3fcd8" name="Standard.AspNetCore.TestApplication" solutionFolder="ASP.NET Core" relativePath="Standard.AspNetCore.TestApplication/Standard.AspNetCore.TestApplication.application.config" />
     <application id="859f5adf-c40e-40fb-9e68-e41da908d768" name="AzureFunctions.TestApplication" solutionFolder="Azure Functions" relativePath="AzureFunctions.TestApplication/AzureFunctions.TestApplication.application.config" />
@@ -253,5 +253,6 @@
     <application id="bce8d2b9-9e01-4ab3-8f25-1d0ffddbd832" name="SwashbuckleSettings.NET11" solutionFolder="OpenAPI/Swashbuckle" relativePath="SwashbuckleSettings.NET11/SwashbuckleSettings.NET11.application.config" />
     <application id="5311cab8-33e1-4f7b-a09b-6a41623db2ca" name="EntityFrameworkCore.Postgres.EF11" solutionFolder="Data Access/Entity Framework" relativePath="EntityFrameworkCore.Postgres.EF11/EntityFrameworkCore.Postgres.EF11.application.config" />
     <application id="dd6b3688-d56b-41dc-af72-c5c4a7532e51" name="AzureFunctions.Isolated.AppInsights" solutionFolder="Azure Functions" relativePath="AzureFunctions.Isolated.AppInsights/AzureFunctions.Isolated.AppInsights.application.config" />
+    <application id="05f0f210-1338-4f62-801a-48598f0dc2d0" name="WolverineEventing.OpenTelemetry" relativePath="WolverineEventing.OpenTelemetry/WolverineEventing.OpenTelemetry.application.config" />
   </applications>
 </solution>
