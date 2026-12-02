@@ -9,6 +9,9 @@
   <parentFolderId>bac1d216-e144-4b8a-9468-b4be84118dae</parentFolderId>
   <packageId>b3728b2a-36f7-45dc-b2d7-5301260b6b81</packageId>
   <packageName>EntityFrameworkCore.Repositories.TestApplication.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
   <stereotypes />
   <metadata />
   <childElements>

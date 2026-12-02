@@ -89,22 +89,32 @@ WHERE Id = @Id
         }
 
         [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-        public List<Customer> SearchCustomer(string searchTerm)
+        public List<Customer> SearchCustomer(string SearchTerm)
         {
             // TODO: Implement SearchCustomer (CustomerRepository) functionality
             throw new NotImplementedException("Your implementation here...");
         }
 
         [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-        public List<CustomerSummaryDataContract> GetCustomerSummaries(string searchTerm)
+        public List<CustomerSummaryDataContract> GetCustomerSummaries(string SearchTerm)
         {
             using var connection = GetConnection();
             var sql = "EXEC GetCusomerSummaries @SearchTerm";
-            var parameters = new { SearchTerm = searchTerm };
+            var parameters = new { SearchTerm };
 
             var results = connection.Query<CustomerSummaryDataContract>(sql, parameters).ToList();
 
             return results;
+        }
+
+        [IntentManaged(Mode.Fully, Body = Mode.Merge)]
+        public void DeactivateCustomers(string SearchTerm)
+        {
+            using var connection = GetConnection();
+            var sql = "EXEC DeactivateCustomers @SearchTerm";
+            var parameters = new { SearchTerm };
+
+            connection.Execute(sql, parameters);
         }
     }
 }

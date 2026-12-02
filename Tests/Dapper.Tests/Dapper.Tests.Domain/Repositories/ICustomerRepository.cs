@@ -17,7 +17,8 @@ namespace Dapper.Tests.Domain.Repositories
         Task UpdateAsync(Customer entity, CancellationToken cancellationToken = default);
         Task RemoveAsync(Customer entity, CancellationToken cancellationToken = default);
         Task<Customer?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default);
-        List<Customer> SearchCustomer(string searchTerm);
-        List<CustomerSummaryDataContract> GetCustomerSummaries(string searchTerm);
+        List<Customer> SearchCustomer(string SearchTerm);
+        List<CustomerSummaryDataContract> GetCustomerSummaries(string SearchTerm);
+        void DeactivateCustomers(string SearchTerm);
     }
 }

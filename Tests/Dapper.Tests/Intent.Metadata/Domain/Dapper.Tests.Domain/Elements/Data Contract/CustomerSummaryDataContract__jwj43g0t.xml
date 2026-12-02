@@ -9,6 +9,9 @@
   <parentFolderId>9a5e6c92-e3e2-4407-9066-baaed0bc87ee</parentFolderId>
   <packageId>9a5e6c92-e3e2-4407-9066-baaed0bc87ee</packageId>
   <packageName>Dapper.Tests.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
   <stereotypes />
   <metadata />
   <childElements>

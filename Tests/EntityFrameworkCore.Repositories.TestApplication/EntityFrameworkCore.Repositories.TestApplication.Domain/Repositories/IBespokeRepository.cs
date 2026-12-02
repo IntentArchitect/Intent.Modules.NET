@@ -11,6 +11,6 @@ namespace EntityFrameworkCore.Repositories.TestApplication.Domain.Repositories
 {
     public interface IBespokeRepository
     {
-        Task SpUpdateDataEntries(int? supplierID, IEnumerable<UdttDataEntityModel>? dataEntity, int? userID, CancellationToken cancellationToken = default);
+        Task SpUpdateDataEntries(int? SupplierID, IEnumerable<UdttDataEntityModel>? DataEntity, int? UserID, CancellationToken cancellationToken = default);
     }
 }

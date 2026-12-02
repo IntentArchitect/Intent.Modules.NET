@@ -9,6 +9,9 @@
   <parentFolderId>e5f472dc-c28a-4d36-b316-501b5de28680</parentFolderId>
   <packageId>116c0e9c-8dce-4f7e-8053-e0c702720ae9</packageId>
   <packageName>RichDomain.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
   <stereotypes />
   <metadata />
   <childElements>

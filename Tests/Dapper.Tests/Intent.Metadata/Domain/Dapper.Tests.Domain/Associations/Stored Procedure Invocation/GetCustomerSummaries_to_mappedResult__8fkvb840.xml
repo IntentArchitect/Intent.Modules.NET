@@ -53,16 +53,16 @@
             </sources>
           </mappedEnd>
           <mappedEnd>
-            <expression>{searchTerm}</expression>
+            <expression>{SearchTerm}</expression>
             <path>
               <target id="3fb5328d-6648-47e6-826d-d3585c34f217" name="GetCusomerSummaries" type="element" specialization="Stored Procedure" specializationId="575edd35-9438-406d-b0a7-b99d6f29b560" />
               <target id="2394b5be-6f42-42ce-99c0-44cfcfa05c27" name="searchTerm" type="element" specialization="Stored Procedure Parameter" specializationId="5823b192-eb03-47c8-90d8-5501c922e9a5" />
             </path>
             <sources>
-              <source identifier="searchTerm" mappingType="Data Mapping" mappingTypeId="d4c1f7fe-1f40-4e01-8e83-1120acb6143b">
+              <source identifier="SearchTerm" mappingType="Data Mapping" mappingTypeId="d4c1f7fe-1f40-4e01-8e83-1120acb6143b">
                 <path>
                   <target id="0af59c7c-47a4-445c-818c-c41999e8b20b" name="GetCustomerSummaries" type="element" specialization="Operation" specializationId="e042bb67-a1df-480c-9935-b26210f78591" />
-                  <target id="574120ee-1c66-40d9-b64c-25d1aada4bf7" name="searchTerm" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
+                  <target id="574120ee-1c66-40d9-b64c-25d1aada4bf7" name="SearchTerm" type="element" specialization="Parameter" specializationId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b" />
                 </path>
               </source>
             </sources>
