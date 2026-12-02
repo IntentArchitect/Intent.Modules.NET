@@ -290,9 +290,10 @@ internal sealed class ProxyRequests : IClaimReader
     /// <summary>
     /// A URI's path as a route, shown with each value the code computes as <c>{value}</c>, and its segments, each value a hole:
     /// without a scheme and host, a query string, or a leading value before any text, which is a base address the
-    /// application's settings give (<c>{GatewayOrdersEndpointBase}api/orders</c>). Empty segments are dropped, as the model
-    /// can't state one (<c>api/catalog//items</c>). Null when the code computes it whole, or all of its path, with only a query
-    /// string after the values (<c>$"{UriHelper.CombineUri(...)}?{ApiVersion}"</c>), which isn't an empty route.
+    /// application's settings give (<c>{GatewayOrdersEndpointBase}api/orders</c>). A slash at either end is dropped, but an empty
+    /// segment inside the path is kept, as ASP.NET Core's routing reads one: <c>api/catalog//items</c> has four segments, so it
+    /// reaches no <c>api/catalog/items</c> route. Null when the code computes it whole, or all of its path, with only a query
+    /// string after the values (a helper the engine can't follow, <c>$"{Combine(...)}?{ApiVersion}"</c>), which isn't an empty route.
     /// </summary>
     internal static (string Shown, IReadOnlyList<string> Segments)? Route(LiteralNode? uri)
     {
@@ -315,7 +316,8 @@ internal sealed class ProxyRequests : IClaimReader
         {
             return null;
         }
-        var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries).ToList();
+        var trimmed = path.Trim('/');
+        var segments = trimmed.Length == 0 ? [] : trimmed.Split('/').ToList();
         var shown = Regex.Replace(string.Join("/", segments), $@"{HoleStart}(\d+){HoleEnd}", m => $"{{{((LiteralNode)uri!).Parts![int.Parse(m.Groups[1].Value)].Text}}}");
         return (shown, segments);
     }

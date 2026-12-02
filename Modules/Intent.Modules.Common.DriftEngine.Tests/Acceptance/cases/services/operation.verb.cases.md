@@ -163,6 +163,50 @@ public static class OrdersApi
 }
 ```
 
+## map-methods-with-an-http-methods-constant
+
+`MapMethods` given ASP.NET Core's `HttpMethods.Put` constant states `PUT`, as the string does. It was read as no verb, and the endpoint wasn't read at all.
+
+```json case
+{ "phase": "later", "base": "map-methods-with-one-verb", "kinds": ["operation.verb"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.API/Apis/OrdersApi.cs
+namespace Ordering.API.Apis;
+
+public static class OrdersApi
+{
+    public static RouteGroupBuilder MapOrdersApiV1(this IEndpointRouteBuilder app)
+    {
+        var api = app.MapGroup("api/orders");
+
+        api.MapMethods("/cancel", [HttpMethods.Put], CancelOrderAsync);
+
+        return api;
+    }
+
+    public static async Task<Results<Ok, BadRequest<string>>> CancelOrderAsync(
+        [FromHeader(Name = "x-requestid")] Guid requestId,
+        CancelOrderCommand command,
+        [AsParameters] OrderServices services)
+    {
+        var requestCancelOrder = new IdentifiedCommand<CancelOrderCommand, bool>(command, requestId);
+        var commandResult = await services.Mediator.Send(requestCancelOrder);
+
+        return commandResult ? TypedResults.Ok() : TypedResults.BadRequest("Cancel order failed to process.");
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.verb", "element": "cancel-order", "outcome": "verified", "expected": "PUT", "actual": "PUT",
+      "at": "src/Ordering.API/Apis/OrdersApi.cs:9" }
+  ]
+}
+```
+
 ## map-methods-with-several-verbs
 
 `MapMethods` with two verbs serves both. The designer takes one Verb, and the model's `PUT` is one of them, so it is true and verified, as a model stating less than the code can is no drift.

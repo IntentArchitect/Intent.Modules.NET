@@ -444,6 +444,66 @@ public sealed class ValueNode
     /// <summary>The value it trims: C#'s <c>uri.TrimEnd('&amp;', '?')</c>, Java's and TypeScript's <c>trim()</c>.</summary>
     public TrimNode? Trimmed { get; init; }
 
+    /// <summary>
+    /// The local it reads, by name: one its unit declares, or a loop's variable. Which value that is depends on where it is
+    /// read, which a unit's steps say (<see cref="FunctionNode.Steps"/>); <see cref="Given"/> holds every value it may be.
+    /// Null for anything else, a parameter included (<see cref="Parameter"/>).
+    /// </summary>
+    public string? Local { get; init; }
+
+    private (bool Read, IndexNode? Value) _indexed;
+
+    /// <summary>An item it reads from another value by its index: <c>parts[i]</c>. Null for anything else.</summary>
+    public IndexNode? Indexed => _indexed.Read ? _indexed.Value : (_indexed = (true, IndexedOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="Indexed"/> the first time it is read.</summary>
+    public Func<IndexNode?>? IndexedOf { get; init; }
+
+    private (bool Read, ValueNode? Value) _lengthOf;
+
+    /// <summary>
+    /// The value whose number of items or characters it is: <c>parts</c> for C#'s <c>parts.Length</c> or <c>list.Count</c>,
+    /// TypeScript's <c>parts.length</c>. Null for anything else.
+    /// </summary>
+    public ValueNode? LengthOf => _lengthOf.Read ? _lengthOf.Value : (_lengthOf = (true, LengthOfOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="LengthOf"/> the first time it is read.</summary>
+    public Func<ValueNode?>? LengthOfOf { get; init; }
+
+    private (bool Read, OperationNode? Value) _operation;
+
+    /// <summary>
+    /// The operator whose result it is, with its operands: a comparison (<c>==</c>, <c>!=</c>, <c>&lt;</c>, <c>&lt;=</c>,
+    /// <c>&gt;</c>, <c>&gt;=</c>), a logical one (<c>&amp;&amp;</c>, <c>||</c>, <c>!</c>) or a subtraction (<c>-</c>); a test
+    /// for null (<c>x is null</c>) is an <c>==</c> with <c>null</c>. A <c>+</c> is <see cref="Joined"/>. Null for anything else.
+    /// </summary>
+    public OperationNode? Operation => _operation.Read ? _operation.Value : (_operation = (true, OperationOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="Operation"/> the first time it is read.</summary>
+    public Func<OperationNode?>? OperationOf { get; init; }
+
+    private (bool Read, CoalesceNode? Value) _coalesced;
+
+    /// <summary>
+    /// The value it is unless that is null, and what it is then: C#'s and TypeScript's <c>a ?? b</c>. Both are in
+    /// <see cref="Given"/> too. Null for anything else.
+    /// </summary>
+    public CoalesceNode? Coalesced => _coalesced.Read ? _coalesced.Value : (_coalesced = (true, CoalescedOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="Coalesced"/> the first time it is read.</summary>
+    public Func<CoalesceNode?>? CoalescedOf { get; init; }
+
+    private (bool Read, ConditionalNode? Value) _conditional;
+
+    /// <summary>
+    /// The condition it depends on and what it is either way: C#'s and TypeScript's <c>c ? a : b</c>. Both values are in
+    /// <see cref="Given"/> too. Null for anything else.
+    /// </summary>
+    public ConditionalNode? Conditional => _conditional.Read ? _conditional.Value : (_conditional = (true, ConditionalOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="Conditional"/> the first time it is read.</summary>
+    public Func<ConditionalNode?>? ConditionalOf { get; init; }
+
     private (bool Read, AccessNode? Value) _accessed;
 
     /// <summary>
@@ -479,6 +539,52 @@ public sealed record AccessNode(ValueNode Of, string Member);
 
 /// <summary>A value with characters trimmed from its start, its end or both; whitespace when <see cref="Characters"/> is empty.</summary>
 public sealed record TrimNode(ValueNode Value, bool Start, bool End, IReadOnlyList<char> Characters);
+
+/// <summary>An item read from a value by its index: <c>Of[Index]</c>.</summary>
+public sealed record IndexNode(ValueNode Of, ValueNode Index);
+
+/// <summary>An operator and its operands, in order (<see cref="ValueNode.Operation"/>).</summary>
+public sealed record OperationNode(string Operator, IReadOnlyList<ValueNode> Operands);
+
+/// <summary>A value, and the one it is instead when that value is null (<see cref="ValueNode.Coalesced"/>).</summary>
+public sealed record CoalesceNode(ValueNode Value, ValueNode Otherwise);
+
+/// <summary>A condition and the value it gives either way (<see cref="ValueNode.Conditional"/>).</summary>
+public sealed record ConditionalNode(ValueNode Condition, ValueNode WhenTrue, ValueNode WhenFalse);
+
+/// <summary>
+/// A statement of a unit, in no language's terms (<see cref="FunctionNode.Steps"/>): what it gives its locals, its branches
+/// and loops, and what it returns.
+/// </summary>
+public abstract record StepNode(Span At);
+
+/// <summary>
+/// A local, or a parameter, given a value: a declaration, or an assignment, a compound one written as the value it gives
+/// (<c>uri += "/"</c> is <c>uri + "/"</c>, <c>i++</c> is <c>i + 1</c>). A value of null is one the code doesn't say: a
+/// declaration with no initializer, or what a call gives an <c>out</c> argument.
+/// </summary>
+public sealed record SetStep(string Local, ValueNode? Value, Span At) : StepNode(At);
+
+/// <summary>A branch: <see cref="Then"/> when the condition holds, else <see cref="Else"/>.</summary>
+public sealed record IfStep(ValueNode Condition, IReadOnlyList<StepNode> Then, IReadOnlyList<StepNode> Else, Span At) : StepNode(At);
+
+/// <summary>A loop: while the condition holds, its body, then its next steps (C#'s <c>for</c> incrementors).</summary>
+public sealed record LoopStep(ValueNode Condition, IReadOnlyList<StepNode> Body, IReadOnlyList<StepNode> Next, Span At) : StepNode(At);
+
+/// <summary>A loop over the items of a value, its local given each item in turn: C#'s <c>foreach</c>.</summary>
+public sealed record EachStep(string Item, ValueNode Items, IReadOnlyList<StepNode> Body, Span At) : StepNode(At);
+
+/// <summary>
+/// Code that gives no local a value but may change what an object it is handed holds (<c>Array.Reverse(parts)</c>,
+/// <c>list.Add(x)</c>): the locals and parameters it names.
+/// </summary>
+public sealed record TouchStep(IReadOnlyList<string> Touched, Span At) : StepNode(At);
+
+/// <summary>A return, with its value; null for a return without one.</summary>
+public sealed record ReturnStep(ValueNode? Value, Span At) : StepNode(At);
+
+/// <summary>A throw: the unit returns nothing this way.</summary>
+public sealed record ThrowStep(Span At) : StepNode(At);
 
 /// <summary>
 /// An object creation in a body, <c>new HttpRequestMessage(HttpMethod.Post, uri) { Content = body }</c>: what it creates and
@@ -942,6 +1048,20 @@ public sealed class FunctionNode
     /// or each <c>return</c>'s, not a nested lambda's.
     /// </summary>
     public IReadOnlyList<ValueNode> Returns { get; init; } = [];
+
+    private (bool Read, IReadOnlyList<StepNode>? Value) _steps;
+
+    /// <summary>
+    /// Its statements in order, in no language's terms, where its language reader gives them: what each gives a local, its
+    /// branches and loops, and what it returns. The string a value is runs them when what a method returns, read from
+    /// <see cref="Returns"/> alone, leaves a hole, as a local built up in a loop does (<see cref="CodeGraph.StringOf"/>). Null
+    /// where the reader gives none, or the unit has a statement no step describes (a <c>break</c>, a <c>try</c>, a
+    /// <c>switch</c>).
+    /// </summary>
+    public IReadOnlyList<StepNode>? Steps => _steps.Read ? _steps.Value : (_steps = (true, StepsOf?.Invoke())).Value;
+
+    /// <summary>Gives <see cref="Steps"/> the first time it is read: a unit's steps are read only when a value needs them.</summary>
+    public Func<IReadOnlyList<StepNode>?>? StepsOf { get; init; }
 
     public bool IsAsync { get; init; }
 

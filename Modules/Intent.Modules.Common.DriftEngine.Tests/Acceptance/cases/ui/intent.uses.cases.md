@@ -1532,6 +1532,305 @@ A partial's name is found as MVC finds it, in the view's own folder first: the h
 }
 ```
 
+## mvc-view-loads-a-behaviour-script
+
+From eShop's Identity.API: an MVC view applies a Behaviour by loading its script, `<script src="~/js/signout-redirect.js">`, in a section it fills for its layout (inside an `@if`) or in its own markup. The source is relative to the project's `wwwroot`, as the browser asks for it, so the tag is the view's Uses of the Behaviour the file is. The MVC reader read no script tags, and the Uses was can't verify (noRule).
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses"], "requirements": ["R2", "R8", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "Identity.API", "type": "User Interface Package",
+        "elements": [
+          { "id": "views", "type": "Folder", "name": "Views", "children": [
+            { "id": "account", "type": "Folder", "name": "Account", "children": [
+              { "id": "logged-out", "type": "Page", "name": "LoggedOut", "stereotypes": { "Page": { "Route": "/Account/Logout" } } }
+            ] },
+            { "id": "shared", "type": "Folder", "name": "Shared", "children": [
+              { "id": "redirect", "type": "Page", "name": "Redirect", "stereotypes": { "Page": { "Route": "/External/Callback" } } }
+            ] }
+          ] },
+          { "id": "signout-redirect", "type": "Behaviour", "name": "signout-redirect" },
+          { "id": "signin-redirect", "type": "Behaviour", "name": "signin-redirect" }
+        ]
+      }],
+      "associations": [
+        { "id": "logged-out-uses-signout", "type": "Uses", "source": { "element": "logged-out" }, "target": { "element": "signout-redirect" } },
+        { "id": "redirect-uses-signin", "type": "Uses", "source": { "element": "redirect" }, "target": { "element": "signin-redirect" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```xml file src/Identity.API/Identity.API.csproj
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file src/Identity.API/Program.cs
+var app = WebApplication.CreateBuilder(args).Build();
+app.MapDefaultControllerRoute();
+app.Run();
+```
+
+```csharp file src/Identity.API/Controllers/AccountController.cs
+namespace Identity.API.Controllers;
+
+public class AccountController : Controller
+{
+    [HttpGet]
+    public IActionResult Logout() => View("LoggedOut", new LoggedOutViewModel());
+}
+
+public class LoggedOutViewModel
+{
+    public bool AutomaticRedirectAfterSignOut { get; set; }
+    public string? PostLogoutRedirectUri { get; set; }
+}
+```
+
+```csharp file src/Identity.API/Controllers/ExternalController.cs
+namespace Identity.API.Controllers;
+
+public class ExternalController : Controller
+{
+    [HttpGet]
+    public IActionResult Callback() => View("Redirect", new RedirectViewModel());
+}
+
+public class RedirectViewModel
+{
+    public string? RedirectUrl { get; set; }
+}
+```
+
+```cshtml file src/Identity.API/Views/Account/LoggedOut.cshtml
+@model LoggedOutViewModel
+
+<div class="logged-out-page">
+    <h1>Logout</h1>
+    @if (Model.PostLogoutRedirectUri != null)
+    {
+        <a class="PostLogoutRedirectUri" href="@Model.PostLogoutRedirectUri">here</a>
+    }
+</div>
+
+@section scripts
+{
+    @if (Model.AutomaticRedirectAfterSignOut)
+    {
+        <script src="~/js/signout-redirect.js"></script>
+    }
+}
+```
+
+```cshtml file src/Identity.API/Views/Shared/Redirect.cshtml
+@model RedirectViewModel
+
+<div class="redirect-page"><h1>You are now being returned to the application</h1></div>
+
+<meta http-equiv="refresh" content="0;url=@Model.RedirectUrl" data-url="@Model.RedirectUrl">
+<script src="~/js/signin-redirect.js"></script>
+```
+
+```js file src/Identity.API/wwwroot/js/signout-redirect.js
+window.addEventListener("load", function () {
+    var a = document.querySelector("a.PostLogoutRedirectUri");
+    if (a) {
+        window.location = a.href;
+    }
+});
+```
+
+```js file src/Identity.API/wwwroot/js/signin-redirect.js
+window.location.href = document.querySelector("meta[http-equiv=refresh]").getAttribute("data-url");
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "logged-out-uses-signout", "outcome": "verified", "at": "src/Identity.API/Views/Account/LoggedOut.cshtml:15" },
+    { "kind": "intent.uses", "element": "redirect-uses-signin", "outcome": "verified", "at": "src/Identity.API/Views/Shared/Redirect.cshtml:6" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "count": 0 }
+  ]
+}
+```
+
+## mvc-view-loads-another-script
+
+A planted drift (eShop's adoption proved its house rule with it): the logged-out view now loads `signin-redirect.js`. Nothing it or its layout loads is `signout-redirect.js`, so the Uses is one finding, and the other view's still verifies.
+
+```json case
+{ "phase": "later", "base": "mvc-view-loads-a-behaviour-script", "kinds": ["intent.uses"], "requirements": ["R3", "R8"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```cshtml file src/Identity.API/Views/Account/LoggedOut.cshtml
+@model LoggedOutViewModel
+
+<div class="logged-out-page">
+    <h1>Logout</h1>
+</div>
+
+@section scripts
+{
+    <script src="~/js/signin-redirect.js"></script>
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "logged-out-uses-signout", "outcome": "contradicted", "actual": "none" },
+    { "kind": "intent.uses", "element": "redirect-uses-signin", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "severity": "error", "subject": "logged-out-uses-signout", "messageContains": "`LoggedOut` uses `signout-redirect`: in the model, not in the code. No `<script src>` in `src/Identity.API/Views/Account/LoggedOut.cshtml` or the layout it is shown in loads `src/Identity.API/wwwroot/js/signout-redirect.js`." }
+  ]
+}
+```
+
+## mvc-behaviour-loaded-by-the-layout
+
+A script the layout loads for every page applies its behaviour to the pages whose markup it acts on, as Blazor reads a script the application loads: `_Layout.cshtml` loads `~/js/confirm.js`, which finds its elements by `[data-confirm]`, and the orders page's delete button carries it, so the page uses the Behaviour. The layout is the one `_ViewStart.cshtml` gives every view.
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses"], "requirements": ["R2", "R8", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "Shop.Web", "type": "User Interface Package",
+        "elements": [
+          { "id": "views", "type": "Folder", "name": "Views", "children": [
+            { "id": "orders", "type": "Folder", "name": "Orders", "children": [
+              { "id": "index", "type": "Page", "name": "Index", "stereotypes": { "Page": { "Route": "/Orders" } } }
+            ] }
+          ] },
+          { "id": "confirm", "type": "Behaviour", "name": "confirm" }
+        ]
+      }],
+      "associations": [
+        { "id": "index-uses-confirm", "type": "Uses", "source": { "element": "index" }, "target": { "element": "confirm" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```xml file src/Shop.Web/Shop.Web.csproj
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file src/Shop.Web/Program.cs
+var app = WebApplication.CreateBuilder(args).Build();
+app.MapDefaultControllerRoute();
+app.Run();
+```
+
+```csharp file src/Shop.Web/Controllers/OrdersController.cs
+namespace Shop.Web.Controllers;
+
+public class OrdersController : Controller
+{
+    public IActionResult Index() => View();
+}
+```
+
+```cshtml file src/Shop.Web/Views/_ViewStart.cshtml
+@{
+    Layout = "_Layout";
+}
+```
+
+```cshtml file src/Shop.Web/Views/Shared/_Layout.cshtml
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <main>@RenderBody()</main>
+    <script src="~/js/confirm.js"></script>
+</body>
+</html>
+```
+
+```cshtml file src/Shop.Web/Views/Orders/Index.cshtml
+<h1>Orders</h1>
+<form method="post" action="/Orders/Delete">
+    <button type="submit" data-confirm="Delete this order?">Delete</button>
+</form>
+```
+
+```js file src/Shop.Web/wwwroot/js/confirm.js
+document.addEventListener("click", function (e) {
+    var button = e.target.closest("[data-confirm]");
+    if (button && !window.confirm(button.getAttribute("data-confirm"))) {
+        e.preventDefault();
+    }
+});
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "index-uses-confirm", "outcome": "verified", "at": "src/Shop.Web/Views/Orders/Index.cshtml:3" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "count": 0 }
+  ]
+}
+```
+
+## mvc-behaviour-loaded-by-the-layout-not-marked
+
+A planted drift: the delete button no longer carries `data-confirm`. The layout still loads the script, but nothing in the page's markup is what it acts on: one finding, naming the selector.
+
+```json case
+{ "phase": "later", "base": "mvc-behaviour-loaded-by-the-layout", "kinds": ["intent.uses"], "requirements": ["R3", "R8"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```cshtml file src/Shop.Web/Views/Orders/Index.cshtml
+<h1>Orders</h1>
+<form method="post" action="/Orders/Delete">
+    <button type="submit">Delete</button>
+</form>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "index-uses-confirm", "outcome": "contradicted", "actual": "none" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "severity": "error", "subject": "index-uses-confirm", "messageContains": "`src/Shop.Web/wwwroot/js/confirm.js`, loaded for every page by `src/Shop.Web/Views/Shared/_Layout.cshtml`, acts on `[data-confirm]`, and no element of `src/Shop.Web/Views/Orders/Index.cshtml`'s markup matches." }
+  ]
+}
+```
+
 ## maui-views
 
 A .NET MAUI view's links (`intent.maui`). A Composition is its XAML placing the component: an element of it (`<templates:ProductTemplate />`), a data template making one (`{DataTemplate templates:RowTemplate}`), or a type it names (`{x:Type local:Routes}`, the root component a Blazor hybrid page hosts). A Uses of a view model is the view's binding context: set in its code (`BindingContext = viewModel`) or in a `<ContentPage.BindingContext>` element of its XAML.

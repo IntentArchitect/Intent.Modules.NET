@@ -494,9 +494,9 @@ public record OrderSummary(int OrderNumber);
 }
 ```
 
-## csharp-path-a-helper-computes
+## csharp-path-a-helper-builds-in-a-loop
 
-From eShop's MAUI client: `OrderService` builds each URI with the app's own `UriHelper.CombineUri(base, path)` and appends only the API version: `$"{UriHelper.CombineUri(...)}?api-version=1.0"`. The path is all computed (a helper whose result the engine doesn't evaluate), so the route can't be verified; it isn't the empty route, which no backend route matches.
+From eShop's MAUI client: `OrderService` builds each URI with the app's own `UriHelper.CombineUri(base, path)`, which joins the parts it is given (a `params` array) one by one in a loop, trimming the slashes at each join, and appends the API version after it: `$"{UriHelper.CombineUri(...)}?{ApiVersion}"`. The engine runs the helper's steps with the call's arguments, so the URI is the settings base, then `/api/orders`, and the route is read from it. A house rule used to stand in for this.
 
 ```json case
 { "phase": "later", "base": "csharp-request-wrapper", "kinds": ["proxy.route"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
@@ -507,12 +507,18 @@ namespace eShop.ClientApp.Helpers;
 
 public static class UriHelper
 {
+    private static readonly char[] _trims = {'\\', '/'};
     public static string CombineUri(params string[] uriParts)
     {
         var uri = string.Empty;
-        foreach (var part in uriParts)
+
+        if (uriParts != null && uriParts.Length > 0)
         {
-            uri = $"{uri.TrimEnd('/')}/{part.TrimStart('/')}";
+            uri = (uriParts[0] ?? string.Empty).TrimEnd(_trims);
+            for (var i = 1; i < uriParts.Length; i++)
+            {
+                uri = $"{uri.TrimEnd(_trims)}/{(uriParts[i] ?? string.Empty).TrimStart(_trims)}";
+            }
         }
 
         return uri;
@@ -528,11 +534,20 @@ namespace eShop.ClientApp.Services.Order;
 
 public class OrderService(IRequestProvider requestProvider, ISettingsService settings)
 {
-    public Task<List<OrderSummary>> GetOrdersAsync() =>
-        requestProvider.GetAsync<List<OrderSummary>>($"{UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, "api/orders")}?api-version=1.0");
+    private const string ApiUrlBase = "api/orders";
+    private const string ApiVersion = "api-version=1.0";
 
-    public Task<bool> CancelOrderAsync(int orderId) =>
-        requestProvider.PostAsync<object, bool>($"{settings.GatewayOrdersEndpointBase}api/orders/cancel?api-version=1.0", new { orderId });
+    public Task<List<OrderSummary>> GetOrdersAsync()
+    {
+        var uri = $"{UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, ApiUrlBase)}?{ApiVersion}";
+        return requestProvider.GetAsync<List<OrderSummary>>(uri);
+    }
+
+    public Task<bool> CancelOrderAsync(int orderId)
+    {
+        var uri = UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, $"{ApiUrlBase}/cancel?{ApiVersion}");
+        return requestProvider.PutAsync(uri);
+    }
 }
 
 public record OrderSummary(int OrderNumber);
@@ -541,8 +556,85 @@ public record OrderSummary(int OrderNumber);
 ```json expect
 {
   "claims": [
-    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "cantVerify", "reason": "unreadable" },
-    { "kind": "proxy.route", "element": "cancel-order-calls-backend", "outcome": "verified" }
+    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "verified", "expected": "api/orders", "actual": "api/orders" },
+    { "kind": "proxy.route", "element": "cancel-order-calls-backend", "outcome": "verified", "expected": "api/orders/cancel", "actual": "api/orders/cancel" },
+    { "kind": "proxy.verb", "element": "cancel-order-calls-backend", "outcome": "verified", "actual": "PUT" }
+  ],
+  "findings": [
+    { "rule": "claim/proxy.route", "count": 0 },
+    { "rule": "claim/proxy.verb", "count": 0 }
+  ]
+}
+```
+
+## csharp-path-a-helper-builds-with-an-empty-segment
+
+A planted drift, as eShop's `CatalogService.FilterAsync` really has it: the path handed to `UriHelper.CombineUri` has a double slash, `$"{ApiUrlBase}//cancel"`, which the helper trims only at its joins. ASP.NET Core's routing reads the empty segment as a segment, so the request reaches no `api/orders/cancel` route: one finding, the route as the code builds it.
+
+```json case
+{ "phase": "later", "base": "csharp-path-a-helper-builds-in-a-loop", "kinds": ["proxy.route"], "requirements": ["R3", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```csharp file src/ClientApp/Services/Order/OrderService.cs
+using eShop.ClientApp.Helpers;
+using eShop.ClientApp.Services.RequestProvider;
+
+namespace eShop.ClientApp.Services.Order;
+
+public class OrderService(IRequestProvider requestProvider, ISettingsService settings)
+{
+    private const string ApiUrlBase = "api/orders";
+    private const string ApiVersion = "api-version=1.0";
+
+    public Task<List<OrderSummary>> GetOrdersAsync()
+    {
+        var uri = $"{UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, ApiUrlBase)}?{ApiVersion}";
+        return requestProvider.GetAsync<List<OrderSummary>>(uri);
+    }
+
+    public Task<bool> CancelOrderAsync(int orderId)
+    {
+        var uri = UriHelper.CombineUri(settings.GatewayOrdersEndpointBase, $"{ApiUrlBase}//cancel?{ApiVersion}");
+        return requestProvider.PutAsync(uri);
+    }
+}
+
+public record OrderSummary(int OrderNumber);
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "verified" },
+    { "kind": "proxy.route", "element": "cancel-order-calls-backend", "outcome": "contradicted", "expected": "api/orders/cancel", "actual": "api/orders//cancel" }
+  ],
+  "findings": [
+    { "rule": "claim/proxy.route", "severity": "error", "subject": "cancel-order-calls-backend" }
+  ]
+}
+```
+
+## csharp-path-a-library-call-computes
+
+A helper whose result comes from a library's call, `string.Join("/", ...)`, isn't followed: what the library does is its own code. The path before the query string is all computed, so the route can't be verified; it isn't the empty route, which no backend route matches.
+
+```json case
+{ "phase": "later", "base": "csharp-path-a-helper-builds-in-a-loop", "kinds": ["proxy.route"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```csharp file src/ClientApp/Helpers/UriHelper.cs
+namespace eShop.ClientApp.Helpers;
+
+public static class UriHelper
+{
+    public static string CombineUri(params string[] uriParts) => string.Join("/", uriParts.Select(x => x.Trim('/')));
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "proxy.route", "element": "get-orders-calls-backend", "outcome": "cantVerify", "reason": "unreadable" }
   ]
 }
 ```

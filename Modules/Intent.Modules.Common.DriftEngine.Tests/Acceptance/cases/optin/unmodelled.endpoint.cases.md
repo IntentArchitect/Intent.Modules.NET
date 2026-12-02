@@ -69,6 +69,47 @@ public static class OrdersApi
 }
 ```
 
+## map-methods-verbs-the-designer-cant-state
+
+From eShop's WebhookClient: `MapMethods("/check", [HttpMethods.Options], ...)` answers a webhook's OPTIONS check. An Operation's Http Settings has no OPTIONS verb, so no Operation can describe it and it isn't reported; `MapMethods` given `HttpMethods.Put`, a verb the designer offers, is, named by that verb.
+
+```json case
+{ "phase": "later", "base": "on", "cases": ["optin/unmodelled.endpoint"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.API/Apis/OrdersApi.cs
+namespace Ordering.API.Apis;
+
+public static class OrdersApi
+{
+    public static RouteGroupBuilder MapOrdersApi(this IEndpointRouteBuilder app)
+    {
+        var api = app.MapGroup("api/orders");
+
+        api.MapPut("/cancel", CancelOrderAsync);
+        api.MapMethods("/check", [HttpMethods.Options], (HttpResponse response) => TypedResults.Ok());
+        api.MapMethods("/ship", [HttpMethods.Put], (int id) => TypedResults.Ok());
+
+        return api;
+    }
+
+    public static async Task<Results<Ok, BadRequest<string>>> CancelOrderAsync(CancelOrderCommand command, [AsParameters] OrderServices services)
+    {
+        var commandResult = await services.Mediator.Send(command);
+        return commandResult ? TypedResults.Ok() : TypedResults.BadRequest("Cancel order failed to process.");
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.endpoint", "severity": "error", "subject": "src/Ordering.API/Apis/OrdersApi.cs:11", "messageContains": "The endpoint `PUT /api/orders/ship` in `OrdersApi` isn't in the model." },
+    { "rule": "optin/unmodelled.endpoint", "subject": "src/Ordering.API/Apis/OrdersApi.cs:10", "count": 0, "note": "OPTIONS: no Operation can state it" }
+  ]
+}
+```
+
 ## off-by-default
 
 The same model and code with no `Opt-in Rules` row: nothing is reported.

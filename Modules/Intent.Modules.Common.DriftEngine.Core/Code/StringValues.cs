@@ -4,9 +4,10 @@ namespace Intent.Modules.Common.DriftEngine.Code;
 /// The string a value is, as far as the code says without running it (code-reader.md, String values), read from the facts
 /// every language gives a value, so it is the same for all of them: literals and interpolation, <c>+</c>, what a local is
 /// given, fields and constants, conversions that keep the text, trims, and what a method of the code returns, its
-/// parameters bound to the call's arguments. Anything else is a hole.
+/// parameters bound to the call's arguments, run step by step where its returns alone leave a hole
+/// (<c>StringValues.Steps.cs</c>). Anything else is a hole.
 /// </summary>
-internal static class StringValues
+internal static partial class StringValues
 {
     // How deep it follows names and calls; a URI is built a few helpers deep at most.
     private const int MaxDepth = 16;
@@ -100,9 +101,15 @@ internal static class StringValues
             return Evaluate(read.Value, read.Bindings, depth + 1);
         }
 
-        if (value.Call is { } call && (Returned(call, bindings, depth) ?? Invoked(value, bindings, depth)) is { } returned)
+        if (value.Call is { } call && (Returned(call, x => Argument(x, bindings, depth + 1), depth) ?? Invoked(value, bindings, depth)) is { } returned)
         {
             return returned;
+        }
+
+        // a ?? b is a when the code gives all of a's text: text is never null.
+        if (value.Coalesced is { } coalesced && Evaluate(coalesced.Value, bindings, depth + 1) is var first && first.All(x => x.Hole is null))
+        {
+            return first;
         }
 
         if (value.Given.Count > 0 && Agreed(value.Given.Select(x => Evaluate(x, bindings, depth + 1)).ToList()) is { } given)
@@ -138,16 +145,28 @@ internal static class StringValues
         return Agreed(values.Select(x => Evaluate(x, Unbound, depth + 1)).ToList());
     }
 
-    /// <summary>What a method of the code returns, with its parameters bound to the call's arguments: its every return, when they agree.</summary>
-    private static List<Part>? Returned(CallNode call, IReadOnlyDictionary<ParameterNode, List<Part>> bindings, int depth)
+    /// <summary>
+    /// What a method of the code returns, with its parameters bound to the call's arguments: its every return, when they agree.
+    /// Where that leaves a hole (a local the method builds up in a loop, given several values), its steps are run with the
+    /// arguments (<see cref="Stepped"/>), and say it when they can.
+    /// </summary>
+    /// <param name="argument">What an argument of the call is, where the call is made.</param>
+    private static List<Part>? Returned(CallNode call, Func<ValueNode, Val> argument, int depth)
     {
         if (call.Target?.Member.Body is not { Returns.Count: > 0 } body)
         {
             return null;
         }
 
-        var bound = Bind(body.Parameters, call.Arguments, x => Evaluate(x, bindings, depth + 1));
-        return Agreed(body.Returns.Select(x => Evaluate(x, bound, depth + 1)).ToList());
+        var arguments = call.Arguments.Select(x => (Node: x, Value: argument(x))).ToList();
+        var bound = Bind(body.Parameters, call.Arguments, x => ToParts(arguments.First(a => ReferenceEquals(a.Node, x)).Value, x));
+        var plain = Agreed(body.Returns.Select(x => Evaluate(x, bound, depth + 1)).ToList());
+        if (plain is not null && plain.All(x => x.Hole is null))
+        {
+            return plain;
+        }
+
+        return Stepped(body, arguments, depth) ?? plain;
     }
 
     /// <summary>What a call of a function a value holds returns (<c>this.endpoints.pokemon.v1.pokemon(id)</c>), where the call reaches no method of the code.</summary>

@@ -63,9 +63,11 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     {
         (_declaration, _declarationParameters) = (declaration, parameters);
         var body = (SyntaxNode?)declaration.Body ?? (SyntaxNode?)declaration.ExpressionBody ?? declaration;
-        return Function(declaration, [declaration], parameters,
-            declaration is MethodDeclarationSyntax { ReturnType: PredefinedTypeSyntax { Keyword.Text: "void" } } or ConstructorDeclarationSyntax ? null : declaration.ExpressionBody?.Expression,
-            declaration.Modifiers.Any(SyntaxKind.AsyncKeyword), Normalise(body), CSharpReader.SpanOf(body, file));
+        var returned = declaration is MethodDeclarationSyntax { ReturnType: PredefinedTypeSyntax { Keyword.Text: "void" } } or ConstructorDeclarationSyntax ? null : declaration.ExpressionBody?.Expression;
+        return Function(declaration, [declaration], parameters, returned, declaration.Modifiers.Any(SyntaxKind.AsyncKeyword), Normalise(body), CSharpReader.SpanOf(body, file),
+            declaration.Body is { } block ? () => Steps(block)
+            : returned is { } arrow && !Changes(arrow) && arrow is not ThrowExpressionSyntax ? () => [new ReturnStep(Value(arrow, arrow.SpanStart), CSharpReader.SpanOf(arrow, file))]
+            : null);
     }
 
     /// <summary>A field's or property's initializer, as a value of its type.</summary>
@@ -82,7 +84,9 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     /// <param name="function">The member or lambda; null for top-level statements.</param>
     /// <param name="nodes">What it is written in.</param>
     /// <param name="returned">Its expression body, when it returns that.</param>
-    private FunctionNode Function(SyntaxNode? function, IReadOnlyList<SyntaxNode> nodes, IReadOnlyList<ParameterNode> parameters, ExpressionSyntax? returned, bool isAsync, string text, Span at)
+    /// <param name="steps">Its statements as steps, read when a value needs them; null for a unit that gives none.</param>
+    private FunctionNode Function(SyntaxNode? function, IReadOnlyList<SyntaxNode> nodes, IReadOnlyList<ParameterNode> parameters, ExpressionSyntax? returned, bool isAsync, string text, Span at,
+        Func<IReadOnlyList<StepNode>?>? steps = null)
     {
         var inside = nodes.SelectMany(x => x.DescendantNodes()).ToList();
         return new FunctionNode
@@ -114,6 +118,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                     .Where(x => x.Expression is not null && x.Ancestors().FirstOrDefault(IsFunction) == function)
                     .Select(x => Value(x.Expression!, x.Expression!.SpanStart))
                     .ToList(),
+            StepsOf = steps,
             IsAsync = isAsync,
             Text = text,
             At = at
@@ -279,9 +284,250 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             // await factory.MakeAsync(id).ConfigureAwait(false).
             Call = sourced && (bare is AwaitExpressionSyntax awaited ? Bare(Configured(awaited.Expression)) : bare) is InvocationExpressionSyntax invocation ? Call(invocation) : null,
             Trimmed = sourced ? Trimmed(bare, before) : null,
+            Local = sourced && bare is IdentifierNameSyntax read ? LocalName(read, before) : null,
+            IndexedOf = sourced && bare is ElementAccessExpressionSyntax { ArgumentList.Arguments: [var index] } element
+                ? () => new IndexNode(Value(element.Expression, before), Value(index.Expression, before))
+                : null,
+            LengthOfOf = sourced && bare is MemberAccessExpressionSyntax { Name.Identifier.Text: "Length" or "Count" } length && length.Parent is not InvocationExpressionSyntax
+                ? () => Value(length.Expression, before)
+                : null,
+            OperationOf = sourced ? () => Operation(bare, before) : null,
+            CoalescedOf = sourced && bare is BinaryExpressionSyntax coalesce && coalesce.IsKind(SyntaxKind.CoalesceExpression)
+                ? () => new CoalesceNode(Value(coalesce.Left, before), Value(coalesce.Right, before))
+                : null,
+            ConditionalOf = sourced && bare is ConditionalExpressionSyntax conditional
+                ? () => new ConditionalNode(Value(conditional.Condition, before), Value(conditional.WhenTrue, before), Value(conditional.WhenFalse, before))
+                : null,
             At = CSharpReader.SpanOf(expression, file)
         };
     }
+
+    /// <summary>The operators <see cref="ValueNode.Operation"/> gives, by their syntax.</summary>
+    private static readonly Dictionary<SyntaxKind, string> Operators = new()
+    {
+        [SyntaxKind.EqualsExpression] = "==", [SyntaxKind.NotEqualsExpression] = "!=",
+        [SyntaxKind.LessThanExpression] = "<", [SyntaxKind.LessThanOrEqualExpression] = "<=",
+        [SyntaxKind.GreaterThanExpression] = ">", [SyntaxKind.GreaterThanOrEqualExpression] = ">=",
+        [SyntaxKind.LogicalAndExpression] = "&&", [SyntaxKind.LogicalOrExpression] = "||",
+        [SyntaxKind.SubtractExpression] = "-"
+    };
+
+    /// <summary>A comparison, logical operator or subtraction, and a test for null (<c>x is null</c>, <c>x is not null</c>).</summary>
+    private OperationNode? Operation(ExpressionSyntax bare, int before) => bare switch
+    {
+        BinaryExpressionSyntax binary when Operators.TryGetValue(binary.Kind(), out var written) =>
+            new OperationNode(written, [Value(binary.Left, before), Value(binary.Right, before)]),
+        PrefixUnaryExpressionSyntax not when not.IsKind(SyntaxKind.LogicalNotExpression) => new OperationNode("!", [Value(not.Operand, before)]),
+        IsPatternExpressionSyntax { Pattern: ConstantPatternSyntax { Expression: LiteralExpressionSyntax empty } } test when empty.IsKind(SyntaxKind.NullLiteralExpression) =>
+            new OperationNode("==", [Value(test.Expression, before), Value(empty, before)]),
+        IsPatternExpressionSyntax { Pattern: UnaryPatternSyntax { Pattern: ConstantPatternSyntax { Expression: LiteralExpressionSyntax empty } } } test when empty.IsKind(SyntaxKind.NullLiteralExpression) =>
+            new OperationNode("!=", [Value(test.Expression, before), Value(empty, before)]),
+        _ => null
+    };
+
+    /// <summary>The local a name reads, by its name: one the unit declares before the use, or a loop's variable.</summary>
+    private string? LocalName(IdentifierNameSyntax identifier, int before)
+    {
+        var name = identifier.Identifier.Text;
+        return Local(identifier, before) is not null || identifier.Ancestors().OfType<ForEachStatementSyntax>().Any(x => x.Identifier.Text == name) ? name : null;
+    }
+
+    /// <summary>
+    /// A method's block body as steps (<see cref="FunctionNode.Steps"/>); null when a statement in it is one no step describes:
+    /// a <c>break</c>, <c>continue</c>, <c>try</c>, <c>switch</c>, <c>do</c>, <c>using</c> block or <c>yield</c>, an
+    /// assignment into an item or one inside a condition or value, which steps don't run.
+    /// </summary>
+    private IReadOnlyList<StepNode>? Steps(BlockSyntax block)
+    {
+        var steps = new List<StepNode>();
+        return block.Statements.All(x => Lower(x, steps)) ? steps : null;
+    }
+
+    private bool Lower(StatementSyntax statement, List<StepNode> steps)
+    {
+        var at = CSharpReader.SpanOf(statement, file);
+        switch (statement)
+        {
+            case BlockSyntax block:
+                return block.Statements.All(x => Lower(x, steps));
+            case EmptyStatementSyntax or LocalFunctionStatementSyntax:
+                return true;
+            case LocalDeclarationStatementSyntax declaration:
+                foreach (var variable in declaration.Declaration.Variables)
+                {
+                    if (variable.Initializer is { Value: var initializer } && Changes(initializer))
+                    {
+                        return false;
+                    }
+
+                    steps.Add(new SetStep(variable.Identifier.Text, variable.Initializer is { Value: var declared } ? Value(declared, declared.SpanStart) : null, at));
+                }
+
+                return true;
+            case ExpressionStatementSyntax expression:
+                return LowerExpression(expression.Expression, at, steps);
+            case IfStatementSyntax branch:
+            {
+                var then = new List<StepNode>();
+                var otherwise = new List<StepNode>();
+                if (Changes(branch.Condition) || !Lower(branch.Statement, then) || branch.Else is { } other && !Lower(other.Statement, otherwise))
+                {
+                    return false;
+                }
+
+                steps.Add(new IfStep(Value(branch.Condition, branch.Condition.SpanStart), then, otherwise, at));
+                return true;
+            }
+            case ForStatementSyntax loop:
+            {
+                // A loop with no condition runs until a break, which no step describes.
+                if (loop.Condition is not { } condition || Changes(condition))
+                {
+                    return false;
+                }
+
+                foreach (var variable in loop.Declaration?.Variables ?? [])
+                {
+                    steps.Add(new SetStep(variable.Identifier.Text, variable.Initializer is { Value: var counter } ? Value(counter, counter.SpanStart) : null, at));
+                }
+
+                var body = new List<StepNode>();
+                var next = new List<StepNode>();
+                if (!loop.Initializers.All(x => LowerExpression(x, at, steps)) || !Lower(loop.Statement, body) || !loop.Incrementors.All(x => LowerExpression(x, at, next)))
+                {
+                    return false;
+                }
+
+                steps.Add(new LoopStep(Value(condition, condition.SpanStart), body, next, at));
+                return true;
+            }
+            case WhileStatementSyntax loop:
+            {
+                var body = new List<StepNode>();
+                if (Changes(loop.Condition) || !Lower(loop.Statement, body))
+                {
+                    return false;
+                }
+
+                steps.Add(new LoopStep(Value(loop.Condition, loop.Condition.SpanStart), body, [], at));
+                return true;
+            }
+            case ForEachStatementSyntax each:
+            {
+                var body = new List<StepNode>();
+                if (Changes(each.Expression) || !Lower(each.Statement, body))
+                {
+                    return false;
+                }
+
+                steps.Add(new EachStep(each.Identifier.Text, Value(each.Expression, each.Expression.SpanStart), body, at));
+                return true;
+            }
+            case ReturnStatementSyntax returned:
+                if (returned.Expression is { } result && Changes(result))
+                {
+                    return false;
+                }
+
+                steps.Add(new ReturnStep(returned.Expression is { } value ? Value(value, value.SpanStart) : null, at));
+                return true;
+            case ThrowStatementSyntax:
+                steps.Add(new ThrowStep(at));
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// An expression statement as steps: an assignment to a local or parameter is the value it gives it (a compound one or an
+    /// increment written out); one to a field or property gives no local a value; a call gives none either, but may change
+    /// what it is handed (<see cref="TouchStep"/>), and any local it assigns, in a lambda or through <c>out</c>, is no longer
+    /// known. An assignment into an item can't be followed.
+    /// </summary>
+    private bool LowerExpression(ExpressionSyntax expression, Span at, List<StepNode> steps)
+    {
+        switch (expression)
+        {
+            case AssignmentExpressionSyntax { Left: IdentifierNameSyntax target } assignment when IsLocalOrParameter(target, assignment.SpanStart):
+            {
+                if (Changes(assignment.Right))
+                {
+                    return false;
+                }
+
+                var value = assignment.Kind() switch
+                {
+                    SyntaxKind.SimpleAssignmentExpression => Value(assignment.Right, assignment.Right.SpanStart),
+                    SyntaxKind.AddAssignmentExpression => Combined(assignment, target, Value(assignment.Right, assignment.Right.SpanStart), "+"),
+                    SyntaxKind.SubtractAssignmentExpression => Combined(assignment, target, Value(assignment.Right, assignment.Right.SpanStart), "-"),
+                    _ => null
+                };
+                if (value is null)
+                {
+                    return false;
+                }
+
+                steps.Add(new SetStep(target.Identifier.Text, value, at));
+                return true;
+            }
+            case AssignmentExpressionSyntax { Left: IdentifierNameSyntax or MemberAccessExpressionSyntax } assignment:
+                // A field or property: no local changes, unless the value assigns one.
+                return !Changes(assignment.Right);
+            case PostfixUnaryExpressionSyntax { Operand: IdentifierNameSyntax target } step when IsLocalOrParameter(target, step.SpanStart):
+                steps.Add(new SetStep(target.Identifier.Text, Combined(step, target, One(step), step.IsKind(SyntaxKind.PostIncrementExpression) ? "+" : "-"), at));
+                return true;
+            case PrefixUnaryExpressionSyntax { Operand: IdentifierNameSyntax target } step when IsLocalOrParameter(target, step.SpanStart)
+                                                                                                && (step.IsKind(SyntaxKind.PreIncrementExpression) || step.IsKind(SyntaxKind.PreDecrementExpression)):
+                steps.Add(new SetStep(target.Identifier.Text, Combined(step, target, One(step), step.IsKind(SyntaxKind.PreIncrementExpression) ? "+" : "-"), at));
+                return true;
+            case InvocationExpressionSyntax or AwaitExpressionSyntax or ObjectCreationExpressionSyntax or ConditionalAccessExpressionSyntax:
+            {
+                var named = expression.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>()
+                    .Where(x => IsLocalOrParameter(x, expression.SpanStart))
+                    .Select(x => x.Identifier.Text)
+                    .Distinct()
+                    .ToList();
+                foreach (var changed in expression.DescendantNodesAndSelf().Select(x => x is AssignmentExpressionSyntax assigned ? assigned.Left : Changed(x))
+                             .OfType<ExpressionSyntax>().Select(Bare).OfType<IdentifierNameSyntax>().Select(x => x.Identifier.Text).Distinct())
+                {
+                    steps.Add(new SetStep(changed, null, at));
+                }
+
+                foreach (var declared in expression.DescendantNodes().OfType<SingleVariableDesignationSyntax>())
+                {
+                    steps.Add(new SetStep(declared.Identifier.Text, null, at));
+                }
+
+                if (named.Count > 0)
+                {
+                    steps.Add(new TouchStep(named, at));
+                }
+
+                return true;
+            }
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>The expression gives something a value as it is read: an assignment, an increment, a <c>ref</c> or <c>out</c> argument.</summary>
+    private static bool Changes(ExpressionSyntax expression) =>
+        expression.DescendantNodesAndSelf().Any(x => x is AssignmentExpressionSyntax || Changed(x) is not null);
+
+    /// <summary>A name is a local declared before the position, a loop's variable, or a parameter.</summary>
+    private bool IsLocalOrParameter(IdentifierNameSyntax identifier, int position) => LocalName(identifier, position + 1) is not null || IsParameter(identifier);
+
+    /// <summary><c>x += y</c>, <c>x++</c> and the like written out as the value they give: <c>x + y</c>, <c>x + 1</c>.</summary>
+    private ValueNode Combined(ExpressionSyntax written, IdentifierNameSyntax target, ValueNode operand, string op)
+    {
+        var current = Value(target, target.SpanStart);
+        return op == "+"
+            ? new ValueNode { Text = Normalise(written), Joined = [current, operand], At = CSharpReader.SpanOf(written, file) }
+            : new ValueNode { Text = Normalise(written), OperationOf = () => new OperationNode("-", [current, operand]), At = CSharpReader.SpanOf(written, file) };
+    }
+
+    private ValueNode One(ExpressionSyntax at) => new() { Text = "1", Literal = new LiteralNode { Kind = "number", Value = "1" }, At = CSharpReader.SpanOf(at, file) };
 
     private static ExpressionSyntax Unwrapped(ExpressionSyntax expression) => expression is ParenthesizedExpressionSyntax parenthesized ? Unwrapped(parenthesized.Expression) : expression;
 
@@ -395,13 +641,60 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
 
     private static bool IsParameter(IdentifierNameSyntax identifier) => identifier.Ancestors().SelectMany(Parameters).Any(x => x.Identifier.Text == identifier.Identifier.Text);
 
-    /// <summary>A trim, when the characters it trims are written: <c>uri.TrimEnd('&amp;', '?')</c>, <c>name.Trim()</c>.</summary>
+    /// <summary>
+    /// A trim, when the characters it trims are written: <c>uri.TrimEnd('&amp;', '?')</c>, <c>name.Trim()</c>, or one array of
+    /// them (<see cref="TrimCharacters"/>).
+    /// </summary>
     private TrimNode? Trimmed(ExpressionSyntax bare, int before) =>
         bare is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax { Name.Identifier.Text: "Trim" or "TrimStart" or "TrimEnd" } access } invocation
-        && invocation.ArgumentList.Arguments.All(x => x.Expression is LiteralExpressionSyntax literal && literal.IsKind(SyntaxKind.CharacterLiteralExpression))
-            ? new TrimNode(Value(access.Expression, before), access.Name.Identifier.Text != "TrimEnd", access.Name.Identifier.Text != "TrimStart",
-                invocation.ArgumentList.Arguments.Select(x => (char)((LiteralExpressionSyntax)x.Expression).Token.Value!).ToList())
+        && TrimCharacters(invocation.ArgumentList.Arguments, before) is { } characters
+            ? new TrimNode(Value(access.Expression, before), access.Name.Identifier.Text != "TrimEnd", access.Name.Identifier.Text != "TrimStart", characters)
             : null;
+
+    /// <summary>
+    /// The characters a trim is given: each a char literal, or one array of them, written in place (<c>new[] { '/', '\\' }</c>,
+    /// <c>['/', '\\']</c>) or held by a <c>readonly</c> field of the type (<c>private static readonly char[] _trims = { '\\', '/' };</c>).
+    /// Null when the code computes them.
+    /// </summary>
+    private IReadOnlyList<char>? TrimCharacters(SeparatedSyntaxList<ArgumentSyntax> arguments, int before)
+    {
+        if (arguments.All(x => CharOf(x.Expression) is not null))
+        {
+            return arguments.Select(x => CharOf(x.Expression)!.Value).ToList();
+        }
+
+        if (arguments is not [var only])
+        {
+            return null;
+        }
+
+        var array = only.Expression switch
+        {
+            IdentifierNameSyntax name when Local(name, before) is null && !IsParameter(name) => HeldArray(name.Identifier.Text),
+            MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax, Name: var name } => HeldArray(name.Identifier.Text),
+            var written => written
+        };
+        IEnumerable<ExpressionSyntax>? items = array switch
+        {
+            ArrayCreationExpressionSyntax { Initializer: { } initializer } => initializer.Expressions,
+            ImplicitArrayCreationExpressionSyntax { Initializer: var initializer } => initializer.Expressions,
+            InitializerExpressionSyntax initializer when initializer.IsKind(SyntaxKind.ArrayInitializerExpression) => initializer.Expressions,
+            CollectionExpressionSyntax collection when collection.Elements.All(x => x is ExpressionElementSyntax) => collection.Elements.Cast<ExpressionElementSyntax>().Select(x => x.Expression),
+            _ => null
+        };
+        var characters = items?.Select(CharOf).ToList();
+        return characters is not null && characters.All(x => x is not null) ? characters.Select(x => x!.Value).ToList() : null;
+    }
+
+    private static char? CharOf(ExpressionSyntax expression) =>
+        expression is LiteralExpressionSyntax literal && literal.IsKind(SyntaxKind.CharacterLiteralExpression) ? (char)literal.Token.Value! : null;
+
+    /// <summary>What a <c>readonly</c> field of the type declaring this code is initialized with; null for any other field.</summary>
+    private ExpressionSyntax? HeldArray(string name) =>
+        roots.FirstOrDefault()?.AncestorsAndSelf().OfType<TypeDeclarationSyntax>().FirstOrDefault()?.Members.OfType<FieldDeclarationSyntax>()
+            .Where(x => x.Modifiers.Any(SyntaxKind.ReadOnlyKeyword))
+            .SelectMany(x => x.Declaration.Variables)
+            .FirstOrDefault(x => x.Identifier.Text == name)?.Initializer?.Value;
 
     /// <summary>A creation, with what it is given; null while it is being read, as when invalid code passes a local to its own initializer.</summary>
     private CreationNode? Creation(ObjectCreationExpressionSyntax creation)

@@ -184,6 +184,164 @@ public class StringValueTests
         Show(CSharp.StringOf(Returned(CSharp, "CatalogService", "Formatted"))).ShouldBe("{remoteServiceBaseUrl}");
     }
 
+    private static readonly CodeGraph Helpers = ReadCSharp("""
+        using System;
+
+        namespace Shop.Client
+        {
+            public static class UriHelper
+            {
+                private static readonly char[] _trims = {'\\', '/'};
+
+                // eShop's MAUI client's helper: the first part, then each further one after one '/', trimmed at each join.
+                public static string CombineUri(params string[] uriParts)
+                {
+                    var uri = string.Empty;
+
+                    if (uriParts != null && uriParts.Length > 0)
+                    {
+                        uri = (uriParts[0] ?? string.Empty).TrimEnd(_trims);
+                        for (var i = 1; i < uriParts.Length; i++)
+                        {
+                            uri = $"{uri.TrimEnd(_trims)}/{(uriParts[i] ?? string.Empty).TrimStart(_trims)}";
+                        }
+                    }
+
+                    return uri;
+                }
+
+                public static string Under(string root, params string[] segments)
+                {
+                    if (root is null)
+                    {
+                        throw new ArgumentNullException(nameof(root));
+                    }
+
+                    var uri = root.TrimEnd('/');
+                    foreach (var segment in segments)
+                    {
+                        uri += "/" + segment.Trim('/');
+                    }
+
+                    return uri;
+                }
+
+                public static string Repeated(string part, int count)
+                {
+                    var uri = "";
+                    for (var i = 0; i < count; i++)
+                    {
+                        uri += part;
+                    }
+
+                    return uri;
+                }
+
+                public static string Either(string part, bool flag)
+                {
+                    var uri = "api";
+                    if (flag)
+                    {
+                        uri += "/" + part;
+                    }
+
+                    return uri;
+                }
+
+                public static string Picked(bool secure) => secure ? Prefix(true) : Prefix(false);
+
+                private static string Prefix(bool secure)
+                {
+                    var scheme = secure ? "https" : "http";
+                    return scheme + "://shop";
+                }
+
+                public static string Reversed(params string[] parts)
+                {
+                    Array.Reverse(parts);
+                    var uri = "";
+                    foreach (var part in parts)
+                    {
+                        uri += part;
+                    }
+
+                    return uri;
+                }
+            }
+
+            public class OrderService
+            {
+                private const string ApiUrlBase = "api/orders";
+
+                private readonly Settings _settings = new();
+
+                public string All() => $"{UriHelper.CombineUri(_settings.OrdersBase, ApiUrlBase)}?api-version=1.0";
+
+                public string One(int orderId) => UriHelper.CombineUri(_settings.OrdersBase, $"{ApiUrlBase}/{orderId}");
+
+                public string Doubled() => UriHelper.CombineUri("http://orders/", "/api//orders");
+
+                public string Segments(int id) => UriHelper.Under("http://orders/", "api", $"orders/{id}/");
+
+                public string Unknown(int count) => UriHelper.Repeated("x", count);
+
+                public string Unbounded() => UriHelper.Repeated("x", 3);
+
+                public string NotKnown(bool flag) => UriHelper.Either("orders", flag);
+
+                public string Known() => UriHelper.Either("orders", true);
+
+                public string Secure() => UriHelper.Picked(true);
+
+                public string Reversed() => UriHelper.Reversed("a", "b");
+            }
+
+            public class Settings
+            {
+                public string OrdersBase { get; set; } = "";
+            }
+        }
+        """);
+
+    [Fact]
+    public void A_helper_that_builds_its_string_in_a_loop_over_its_parts_is_run_with_the_calls_arguments()
+    {
+        // A params array, a char-array field's trim, null checks, ?? and a counted loop: the settings base stays a hole.
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "All"))).ShouldBe("{(uriParts[0] ?? string.Empty)}/api/orders?api-version=1.0");
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "One"))).ShouldBe("{(uriParts[0] ?? string.Empty)}/api/orders/{orderId}");
+
+        // Only the joins are trimmed, as the helper trims them.
+        Helpers.StringOf(Returned(Helpers, "OrderService", "Doubled")).Value.ShouldBe("http://orders/api//orders");
+    }
+
+    [Fact]
+    public void A_foreach_over_a_params_array_after_a_fixed_parameter_and_a_guard_that_throws_are_run()
+    {
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "Segments"))).ShouldBe("http://orders/api/orders/{id}");
+    }
+
+    [Fact]
+    public void A_loop_whose_bound_the_call_doesnt_give_and_branches_that_disagree_stay_holes()
+    {
+        // The helper's own local, given several values, as its returns alone read it.
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "Unknown"))).ShouldBe("{uri}");
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "NotKnown"))).ShouldBe("{uri}");
+    }
+
+    [Fact]
+    public void A_loop_and_branches_the_call_decides_are_followed()
+    {
+        Helpers.StringOf(Returned(Helpers, "OrderService", "Unbounded")).Value.ShouldBe("xxx");
+        Helpers.StringOf(Returned(Helpers, "OrderService", "Known")).Value.ShouldBe("api/orders");
+        Helpers.StringOf(Returned(Helpers, "OrderService", "Secure")).Value.ShouldBe("https://shop");
+    }
+
+    [Fact]
+    public void An_array_handed_to_a_call_is_no_longer_known()
+    {
+        Show(Helpers.StringOf(Returned(Helpers, "OrderService", "Reversed"))).ShouldBe("{uri}");
+    }
+
     [Fact]
     public void TypeScript_follows_module_constants_template_literals_and_its_functions()
     {

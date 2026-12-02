@@ -147,7 +147,18 @@ internal sealed class MinimalApiReader : ICodeReader
                 if (access.Name.Identifier.Text == "MapMethods"
                     && call.ArgumentList.Arguments is [{ Expression: var mapped }, { Expression: var methods }, { Expression: var mappedHandler }, ..])
                 {
-                    var listed = methods.DescendantNodesAndSelf().OfType<LiteralExpressionSyntax>().Select(x => x.Token.ValueText.ToUpperInvariant()).Distinct().ToList();
+                    // Each as a string, or one of ASP.NET Core's HttpMethods constants (HttpMethods.Put is "PUT").
+                    var listed = methods.DescendantNodesAndSelf()
+                        .Select(x => x switch
+                        {
+                            LiteralExpressionSyntax literal => literal.Token.ValueText,
+                            MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.Text: "HttpMethods" } or MemberAccessExpressionSyntax { Name.Identifier.Text: "HttpMethods" } } constant => constant.Name.Identifier.Text,
+                            _ => null
+                        })
+                        .OfType<string>()
+                        .Select(x => x.ToUpperInvariant())
+                        .Distinct()
+                        .ToList();
                     (verb, template, handler) = (listed.Count == 0 ? null : string.Join(",", listed), mapped, mappedHandler);
                 }
                 else if (Verbs.TryGetValue(access.Name.Identifier.Text, out var named)

@@ -220,7 +220,7 @@ internal sealed class ViewLinks : IClaimReader
             "Composition" when context.Kind is "intent.uses" or "intent.target" => Composes(context, site, view, source, owner, target),
             "Navigation" when context.Kind == "intent.navigates" => Navigates(context, site, view, owner, target),
             "Call Service Operation Action" when context.Kind is "intent.invokes" or "intent.target" => Invokes(context, site, view, owner, target),
-            "Uses" when context.Kind == "intent.uses" => Uses(context, view, owner, target),
+            "Uses" when context.Kind == "intent.uses" => Uses(context, site, view, owner, target),
             _ => null
         };
     }
@@ -376,23 +376,69 @@ internal sealed class ViewLinks : IClaimReader
     private static string Bare(string name) =>
         name.EndsWith("Controller", StringComparison.Ordinal) ? name[..^"Controller".Length] : name.EndsWith("Service", StringComparison.Ordinal) ? name[..^"Service".Length] : name;
 
-    /// <summary>A Uses: what the view injects (<c>@inject</c>) or otherwise holds, as any class's dependency is read. A Behaviour isn't read here.</summary>
-    private static ClaimReading? Uses(ClaimContext context, MvcView view, IElement owner, IElement target)
+    /// <summary>
+    /// A Uses: of a Behaviour, the script the view loads (<see cref="Script"/>); of anything else, what the view injects
+    /// (<c>@inject</c>) or otherwise holds, as any class's dependency is read.
+    /// </summary>
+    private static ClaimReading? Uses(ClaimContext context, MvcSite site, MvcView view, IElement owner, IElement target)
     {
-        if (UiCode.Bound(context, "Behaviour") is not null)
-        {
-            return null;
-        }
-
         if (context.TypeOf(target) is not { } used)
         {
             return ClaimReading.CantVerify("blocked", $"Waits on `{target.Name}`, which nothing located.");
+        }
+
+        if (UiCode.Bound(context, "Behaviour") is not null)
+        {
+            return BlazorMarkup.ScriptFile(used) is { } file ? Script(context, site, view, owner, target, file) : null;
         }
 
         return Dependencies.Find(context.Code, view.Type, used) is { } dependency
             ? ClaimReading.Found(dependency.Node, dependency.At).Through(dependency.Others)
             : ClaimReading.Compared("none", view.Type.At, false,
                 $"`{owner.Name}` uses `{target.Name}`: in the model, not in the code. `{view.Path}` injects no `{used.Name}` or interface of it. The model states it in its Uses. Inject it with `@inject`, or remove the Uses.");
+    }
+
+    /// <summary>
+    /// A view's Uses of a Behaviour, the script file it is: a <c>&lt;script src&gt;</c> of the view's own markup (a section it
+    /// fills included) loading the file, the source relative to its project's <c>wwwroot</c> (<c>~/js/x.js</c>), as the
+    /// browser asks for it; else a script the layout it is shown in loads for every page (or that layout's own layout), acting on
+    /// an element of the view's markup a selector it passes to the DOM matches, as Blazor reads a script the application loads.
+    /// </summary>
+    private static ClaimReading Script(ClaimContext context, MvcSite site, MvcView view, IElement owner, IElement target, string file)
+    {
+        bool Loads(MarkupNode tag, MvcView from) => string.Equals(tag.Tag, "script", StringComparison.OrdinalIgnoreCase)
+                                                    && BlazorMarkup.Literal(tag, "src") is { } src && BlazorMarkup.Serves(context.Code, src, file, from.Path, webRoot: true);
+
+        if (site.Markup(view).FirstOrDefault(x => Loads(x, view)) is { } own)
+        {
+            return ClaimReading.Found(own, own.At);
+        }
+
+        (MvcView Layout, MarkupNode Tag)? loading = null;
+        var shown = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { view.Path };
+        for (var current = view; loading is null && site.LayoutOf(current).Path is { } path && shown.Add(path) && site.Views.GetValueOrDefault(path) is { } layout; current = layout)
+        {
+            if (site.Markup(layout).FirstOrDefault(x => Loads(x, layout)) is { } tag)
+            {
+                loading = (layout, tag);
+            }
+        }
+
+        if (loading is not { } loaded)
+        {
+            return ClaimReading.Compared("none", view.Type.At, false,
+                $"`{owner.Name}` uses `{target.Name}`: in the model, not in the code. No `<script src>` in `{view.Path}` or the layout it is shown in loads `{file}`. The model states it in its Uses. Load the script in the view, or remove the Uses.");
+        }
+
+        var selectors = BlazorMarkup.MarkingSelectors(context.Code, file);
+        if (site.Markup(view).FirstOrDefault(x => selectors.Any(s => s.Matches(x))) is { } marked)
+        {
+            return ClaimReading.Found(marked, marked.At);
+        }
+
+        var acts = selectors.Count == 0 ? "no element by a selector naming a class, an id or a data- attribute" : string.Join(", ", selectors.Select(x => $"`{x.Text}`"));
+        return ClaimReading.Compared("none", view.Type.At, false,
+            $"`{owner.Name}` uses `{target.Name}`: in the model, not in the code. `{file}`, loaded for every page by `{loaded.Layout.Path}`, acts on {acts}, and no element of `{view.Path}`'s markup matches. The model states it in its Uses. Load the script in the view, mark the element it acts on, or remove the Uses.");
     }
 }
 

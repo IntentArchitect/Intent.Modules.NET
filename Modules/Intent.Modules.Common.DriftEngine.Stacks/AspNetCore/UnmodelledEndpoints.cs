@@ -5,10 +5,15 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.AspNetCore;
 /// <summary>
 /// <c>unmodelled.endpoint</c>: a Minimal API endpoint the code maps in checked code, a lambda or a method group, that no
 /// Operation's <c>endpoint.exists</c> located. It is named by its verb and route. A controller's actions are public methods,
-/// which <c>unmodelled.member</c> reports, and a controller no Service describes is <c>unmodelled.type</c>'s.
+/// which <c>unmodelled.member</c> reports, and a controller no Service describes is <c>unmodelled.type</c>'s. An endpoint
+/// serving only verbs an Operation's Http Settings can't state (<c>MapMethods("/check", [HttpMethods.Options], ...)</c>) isn't
+/// asked for: no Operation can describe it.
 /// </summary>
 internal sealed class UnmodelledEndpoints : IOptInRule
 {
+    /// <summary>The verbs an Operation's Http Settings offers.</summary>
+    private static readonly HashSet<string> Statable = new(StringComparer.OrdinalIgnoreCase) { "GET", "POST", "PUT", "PATCH", "DELETE" };
+
     public string Id => "unmodelled.endpoint";
 
     public IEnumerable<UnmodelledCode> Find(RuleContext context)
@@ -17,7 +22,8 @@ internal sealed class UnmodelledEndpoints : IOptInRule
         {
             var router = context.Code.Types.FirstOrDefault(x => x.Name == endpoint.Router && x.Files.Contains(endpoint.At.File));
             var handler = endpoint.Handler is null ? null : router?.Members.FirstOrDefault(x => x.Kind == "method" && x.Name == endpoint.Handler);
-            if (!context.Scope.Checks(endpoint.At.File) || context.IsLocated(endpoint.At) || handler is not null && context.IsLocated(handler))
+            if (!context.Scope.Checks(endpoint.At.File) || context.IsLocated(endpoint.At) || handler is not null && context.IsLocated(handler)
+                || !endpoint.Verb.Split(',').Any(Statable.Contains))
             {
                 continue;
             }
