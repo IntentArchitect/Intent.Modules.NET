@@ -1,0 +1,53 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 17
+VisualStudioVersion = 17.8.34322.80
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1 - Api", "1 - Api", "{B8D2CFB2-6C91-4547-9EC4-45381675C1AE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureFunctions.Isolated.AppInsights.Api", "AzureFunctions.Isolated.AppInsights.Api\AzureFunctions.Isolated.AppInsights.Api.csproj", "{4BC76D19-7B0A-4186-8883-7F51578CD457}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2 - Application", "2 - Application", "{2893F55F-3AA8-4C57-A5DB-44A64233AE60}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureFunctions.Isolated.AppInsights.Application", "AzureFunctions.Isolated.AppInsights.Application\AzureFunctions.Isolated.AppInsights.Application.csproj", "{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3 - Domain", "3 - Domain", "{1C30309A-3C25-4B33-A71E-34B4D1D942DF}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureFunctions.Isolated.AppInsights.Domain", "AzureFunctions.Isolated.AppInsights.Domain\AzureFunctions.Isolated.AppInsights.Domain.csproj", "{64C4D880-28D0-493F-87B1-F949451CC1B0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4 - Infrastructure", "4 - Infrastructure", "{56EC7678-4EA8-44A6-8753-377E5197389D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureFunctions.Isolated.AppInsights.Infrastructure", "AzureFunctions.Isolated.AppInsights.Infrastructure\AzureFunctions.Isolated.AppInsights.Infrastructure.csproj", "{69C2600B-FF00-440E-B222-8709477F0487}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4BC76D19-7B0A-4186-8883-7F51578CD457} = {B8D2CFB2-6C91-4547-9EC4-45381675C1AE}
+		{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5} = {2893F55F-3AA8-4C57-A5DB-44A64233AE60}
+		{64C4D880-28D0-493F-87B1-F949451CC1B0} = {1C30309A-3C25-4B33-A71E-34B4D1D942DF}
+		{69C2600B-FF00-440E-B222-8709477F0487} = {56EC7678-4EA8-44A6-8753-377E5197389D}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4BC76D19-7B0A-4186-8883-7F51578CD457}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BC76D19-7B0A-4186-8883-7F51578CD457}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BC76D19-7B0A-4186-8883-7F51578CD457}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BC76D19-7B0A-4186-8883-7F51578CD457}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FAD986D-38F0-451A-B7D7-6BEA7D7DA4F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64C4D880-28D0-493F-87B1-F949451CC1B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64C4D880-28D0-493F-87B1-F949451CC1B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64C4D880-28D0-493F-87B1-F949451CC1B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64C4D880-28D0-493F-87B1-F949451CC1B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69C2600B-FF00-440E-B222-8709477F0487}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69C2600B-FF00-440E-B222-8709477F0487}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69C2600B-FF00-440E-B222-8709477F0487}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69C2600B-FF00-440E-B222-8709477F0487}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

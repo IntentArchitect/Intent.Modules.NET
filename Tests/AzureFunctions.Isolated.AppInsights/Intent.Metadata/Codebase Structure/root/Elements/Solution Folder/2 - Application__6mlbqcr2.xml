@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2893f55f-3aa8-4c57-a5db-44a64233ae60" type="Solution Folder" typeId="0dc2b846-c968-49eb-99b7-8776919313a8">
+  <name>2 - Application</name>
+  <display>2 - Application</display>
+  <externalReference>54d80a73-fad8-4a64-a53f-db2fbcbefd24</externalReference>
+  <order>1</order>
+  <parentFolderId>87529e73-96d6-4e6f-b249-2d0259df5fbf</parentFolderId>
+  <packageId>2f20fa3a-5e69-41c3-bd38-57081d13fc07</packageId>
+  <packageName>root</packageName>
+</class>
