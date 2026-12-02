@@ -87,8 +87,10 @@ internal static class StoredProcedureInvocationHelper
         if (operationModel.TryGetStoredProcedure(out var stereotype))
         {
             var storedProcedure = new GeneralizedStoredProcedure(operationModel, stereotype);
+            // RepositoryOperationHelper declares the method's parameters with their modelled names, and the builder
+            // @-escapes keywords when writing them, so refer to them the same way rather than camel-casing them.
             var sourceExpressionsByParameterId = operationModel.Parameters
-                .ToDictionary(x => x.Id, x => x.Name.ToCamelCase());
+                .ToDictionary(x => x.Id, x => Intent.Modules.Common.Templates.CSharp.ReservedWords.Contains(x.Name) ? $"@{x.Name}" : x.Name);
 
             ApplyInvocationWithReturnStatement(template, method, storedProcedure, sourceExpressionsByParameterId, isAsync);
         }

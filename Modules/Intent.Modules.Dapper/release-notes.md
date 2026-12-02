@@ -1,3 +1,7 @@
+### Version 1.1.1
+
+- Fixed: A repository operation with the `Stored Procedure` stereotype generated code that did not compile when a parameter was modelled in anything other than camelCase (e.g. `SearchTerm`): the method declared `SearchTerm` but passed `searchTerm` to the stored procedure. It now uses the parameter names exactly as the method declares them. Parameters modelled in camelCase generate the same code as before.
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:
