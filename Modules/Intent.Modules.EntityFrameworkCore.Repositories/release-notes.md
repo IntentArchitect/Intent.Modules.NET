@@ -1,5 +1,6 @@
 ### Version 4.8.8
 
+- Fixed: A repository operation backed by a stored procedure generated code that did not compile when a parameter was modelled in anything other than camelCase (e.g. `SupplierID`): the method declared `SupplierID` but the stored procedure call used `supplierID`. The call now uses the parameter names exactly as the method declares them. Parameters modelled in camelCase generate the same code as before.
 - Fixed: The Wolverine domain event handler skill told agents not to call `SaveChangesAsync`, but Wolverine runs the handler in its own scope, outside the save that raised the event, so without a transaction around the handler its changes were never saved. It now says to call `SaveChangesAsync` once after the last change, unless `Intent.Eventing.Wolverine`'s Transactional Outbox is `Durable`: then Wolverine wraps the handler in a transaction and saves for it, and the skill says not to call it. MediatR and Mediator domain event handler skills are unchanged.
 
 ### Version 4.8.7

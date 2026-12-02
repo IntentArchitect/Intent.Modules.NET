@@ -157,14 +157,16 @@ namespace Intent.Modules.EntityFrameworkCore.Repositories.DbParameterFactories
             return $"\"EXECUTE {storeProcedureName}{string.Join(",", parameters.Select(x => $" @{x.SpParameterName}{x.OutputKeyword}"))}\"";
         }
 
+        // VariableName is already the C# expression to interpolate (a method parameter or a local declared for it),
+        // so it is used as is: re-casing it broke parameters modelled in anything other than camelCase.
         public string GenerateTypeElementSqlStatement(string storeProcedureName, List<SqlParameter> parameters)
         {
-            return $"$\"EXECUTE {storeProcedureName}{string.Join(",", parameters.Select(x => $" {{{x.VariableName.ToParameterName()}}}{x.OutputKeyword}"))}\"";
+            return $"$\"EXECUTE {storeProcedureName}{string.Join(",", parameters.Select(x => $" {{{x.VariableName}}}{x.OutputKeyword}"))}\"";
         }
 
         public string GenerateTableTypeSqlStatement(string storeProcedureName, List<SqlParameter> parameters)
         {
-            return $"$\"EXECUTE {storeProcedureName}{string.Join(",", parameters.Select(x => $" {{{x.VariableName.ToParameterName()}}}{x.OutputKeyword}"))}\"";
+            return $"$\"EXECUTE {storeProcedureName}{string.Join(",", parameters.Select(x => $" {{{x.VariableName}}}{x.OutputKeyword}"))}\"";
         }
     }
 }

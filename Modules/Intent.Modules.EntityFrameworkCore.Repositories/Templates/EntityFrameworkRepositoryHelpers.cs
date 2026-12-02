@@ -286,6 +286,11 @@ internal static class EntityFrameworkRepositoryHelpers
         }
     }
 
+    private static string ToDeclaredParameterName(string name)
+    {
+        return Intent.Modules.Common.Templates.CSharp.ReservedWords.Contains(name) ? $"@{name}" : name;
+    }
+
     private static bool TryGetStereotypeStoredProcedure(
         OperationModel operationModel,
         [NotNullWhen(true)] out GeneralizedStoredProcedure? storedProcedure,
@@ -299,7 +304,9 @@ internal static class EntityFrameworkRepositoryHelpers
         }
 
         storedProcedure = new GeneralizedStoredProcedure(operationModel, stereotype);
-        parameterIdToSourceExpressions = operationModel.Parameters.ToDictionary(x => x.Id, x => x.Name.ToCamelCase());
+        // The method's parameters are declared with their modelled names (CustomRepositoryHelper), and the builder
+        // @-escapes keywords when writing them, so refer to them the same way rather than camel-casing them.
+        parameterIdToSourceExpressions = operationModel.Parameters.ToDictionary(x => x.Id, x => ToDeclaredParameterName(x.Name));
         return true;
     }
 

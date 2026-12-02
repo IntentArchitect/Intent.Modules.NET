@@ -64,7 +64,23 @@ interfaces describe. It also adds repository guidance to the AI handler skills t
   restoring the imperative description is the first lever. The full reasoning is in `Intent.Application.MediatR`'s
   `CONTEXT.md`, "Handler skills: trimmed text, no pointer rule".
 
+- **Stored-procedure calls use the declared parameter names (4.8.8).** Domain repository operations are declared by
+  `Intent.Entities.Repositories.Api`'s `CustomRepositoryHelper` with the parameter name exactly as modelled (the
+  builder `@`-escapes keywords). Two places re-cased them for the stored-procedure call: the `[Stored Procedure]`
+  stereotype path (`ToCamelCase()`), and the SQL Server and PostgreSQL parameter factories, which ran every
+  interpolated `VariableName` through `ToParameterName()`. Both now use the declared name, so the method and its call
+  agree whatever casing the parameter was modelled with. `Intent.Modelers.Domain` 3.14.0's `Parameter Naming
+  Convention` lets Pascal Case and Manual names through. Developer decision: bodies follow the declarations.
+  Rejected: normalising the declarations to camelCase instead, which would have changed `Entities.Repositories.Api`
+  and every mapped `Stored Procedure Invocation`. Verified: the EF Core Repositories test app's `SpUpdateDataEntries`
+  probe (PascalCase) compiles, and the three MultiDbContext apps regenerate with no change. The PostgreSQL factory
+  is not exercised by any test app.
+
 ## Invariants & Constraints
+
+- **A stored-procedure call's expressions must be the method's declared parameter names.** `VariableName` reaching a
+  parameter factory is already a C# expression (a parameter, or a local declared for one), so the factories must
+  not re-case it.
 
 - **The skill-kind checks depend on template id substrings** owned by other modules: `QueryHandler` (MediatR,
   Mediator, Wolverine), `DomainEventHandler` (MediatR.DomainEvents, Mediator.DomainEvents, Wolverine.DomainEvents)
