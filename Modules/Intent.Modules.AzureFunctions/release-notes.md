@@ -1,6 +1,12 @@
 ### Version 5.1.1
 
+- Improvement: Added a `Use Application Insights` setting (on by default). Turned off, isolated Functions apps get no Application Insights registration in `Program.cs`, `Microsoft.Azure.Functions.Worker.ApplicationInsights` is removed, and `Microsoft.ApplicationInsights.WorkerService` is installed at 3.x for telemetry you configure yourself.
 - Improvement: Functions for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
+- Fixed: Isolated Functions apps on .NET 8 and later failed at startup with a `TypeLoadException` for `ITelemetryInitializer`, because `Microsoft.ApplicationInsights.WorkerService` 3.x is incompatible with `Microsoft.Azure.Functions.Worker.ApplicationInsights`. With Application Insights on, the module now keeps it at 2.23.0, changing an existing 3.x reference back.
+
+> ⚠️ **EXISTING APPS ON `Microsoft.ApplicationInsights.WorkerService` 3.x**
+>
+> Apps that picked up 3.x from versions 5.0.25 to 5.1.0 are changed back to 2.23.0 on the next Software Factory run, unless the reference is marked `IntentIgnore="true"` or the project uses Central Package Management. In those two cases set it to `2.23.0` yourself: Microsoft does not plan to support 3.x in the Functions package ([azure-functions-dotnet-worker#3322](https://github.com/Azure/azure-functions-dotnet-worker/issues/3322)).
 
 ### Version 5.1.0
 

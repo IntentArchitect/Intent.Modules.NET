@@ -43,5 +43,7 @@ namespace Intent.Modules.AzureFunctions.Settings
         public bool UseGlobalExceptionMiddleware() => bool.TryParse(_groupSettings.GetSetting("312bcf3a-c8a7-41e4-b1f9-be7ef43ece07")?.Value.ToPascalCase(), out var result) && result;
 
         public bool TriggerNamesFromAppSettings() => bool.TryParse(_groupSettings.GetSetting("20b1fcbd-0a02-4bc6-993d-4127e1e3c893")?.Value.ToPascalCase(), out var result) && result;
+
+        public bool UseApplicationInsights() => bool.TryParse(_groupSettings.GetSetting("6be0fa55-03d6-4e38-b529-d6990e20750b")?.Value.ToPascalCase(), out var result) && result;
     }
 }

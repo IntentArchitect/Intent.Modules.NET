@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="9230d610-5fb5-4757-8adb-522405d4095a" type="Diagram" typeId="4d66fecd-e9b8-436f-aa50-c59040ad0879">
+  <name>Default Diagram</name>
+  <display>Default Diagram</display>
+  <externalReference>65792618-171d-4fb9-a0e3-cf2a06efc463</externalReference>
+  <order>1</order>
+  <parentFolderId>fba55822-7d7a-43ec-b4e5-229ebd43a4ab</parentFolderId>
+  <packageId>fba55822-7d7a-43ec-b4e5-229ebd43a4ab</packageId>
+  <packageName>AzureFunctions.Isolated.AppInsights.Domain</packageName>
+  <diagram>
+    <targetPackageId>fba55822-7d7a-43ec-b4e5-229ebd43a4ab</targetPackageId>
+  </diagram>
+</class>
