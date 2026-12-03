@@ -60,10 +60,12 @@ internal static class Binding
     /// <summary>A template as the route comparer reads it: no slashes at its ends, no constraints, case aside.</summary>
     internal static string Normal(string template) => Regex.Replace(template.Trim().Trim('/'), @"(?::[^}]*?)?(\??)\}", "$1}").ToLowerInvariant();
 
-    public static ClaimReading Infer(ClaimContext context, MemberNode member, ParameterNode parameter)
+    /// <param name="handlerOwner">The controller or router of a handler that is no member of a type (a lambda), where the claim's element doesn't say it: a request's field's.</param>
+    public static ClaimReading Infer(ClaimContext context, MemberNode member, ParameterNode parameter, TypeNode? handlerOwner = null)
     {
         var code = context.Code;
         var owner = code.Types.FirstOrDefault(x => x.Members.Contains(member))
+                    ?? handlerOwner
                     ?? (context.Owner(context.Element) is { } operation && context.Owner(operation) is { } service ? context.TypeOf(service) : null);
         if (owner is null)
         {

@@ -154,7 +154,8 @@ internal sealed class AspNetCoreClaims : IClaimReader
 
         // A Command or Query is served by the controller action that dispatches it (DispatchedRequests).
         TypeNode? request = null;
-        if (context.Kind != "type.exists" && context.Claim.Designer == "Services" && DispatchedRequests.IsRequest(context.Element))
+        TypeNode? handlerOwner = null;
+        if (context.Kind is not ("type.exists" or "member.exists") && context.Claim.Designer == "Services" && DispatchedRequests.RequestOf(context.Element) is not null)
         {
             var dispatched = Dispatched(context);
             if (dispatched.Reading is { } reading)
@@ -167,7 +168,7 @@ internal sealed class AspNetCoreClaims : IClaimReader
                 return null;
             }
 
-            (context, request) = (dispatched.Context, dispatched.Request);
+            (context, request, handlerOwner) = (dispatched.Context, dispatched.Request, dispatched.Owner);
         }
 
         switch (context.Kind)
@@ -251,18 +252,21 @@ internal sealed class AspNetCoreClaims : IClaimReader
             }
             case "parameter.source":
             {
-                // A binding attribute states the source; without one, it is where ASP.NET binds it (Binding).
+                // A binding attribute states the source; without one, it is where ASP.NET binds it (Binding). A request's field is
+                // bound by its handler's parameter of its name, or by its property of the request the handler takes whole.
                 var member = context.Member!;
-                if (member.Parameters.FirstOrDefault(x => x.Name == context.Element.Name) is not { } parameter)
+                if (Bound(context, member, request, handlerOwner) is not { } bound)
                 {
                     return ClaimReading.Absent(member.At);
                 }
 
-                var binding = parameter.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name));
-                return binding is not null ? ClaimReading.Stated(BindingSources[binding.Name], binding.At) : Binding.Infer(context, member, parameter);
+                var parameter = bound.Parameter;
+                var binding = bound.Property?.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name))
+                              ?? parameter.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name));
+                return binding is not null ? ClaimReading.Stated(BindingSources[binding.Name], binding.At) : Binding.Infer(context, member, parameter, handlerOwner);
             }
             case "parameter.name":
-                return BoundName(context);
+                return BoundName(context, request, handlerOwner);
             case "operation.status":
                 return Http.SuccessStatus.Read(context, context.Member!);
             case "api.versionScheme":
@@ -401,46 +405,48 @@ internal sealed class AspNetCoreClaims : IClaimReader
     }
 
     /// <summary>
-    /// A Command's or Query's claim read against the controller action that dispatches it (<see cref="DispatchedRequests"/>), with
-    /// the request's own type; or its reading: the endpoint is the action, or is missing, or several dispatch it. Neither, for one
-    /// a Minimal API handler dispatches, which <see cref="MinimalApiClaims"/> reads.
+    /// A Command's or Query's claim, or one on a field of it, read against the controller action that dispatches the request
+    /// (<see cref="DispatchedRequests"/>), with the request's own type and the action's controller; or its reading: the endpoint
+    /// is the action, or is missing, or several dispatch it. Neither, for one a Minimal API handler dispatches, which
+    /// <see cref="MinimalApiClaims"/> reads, except a field's binding, read here from the handler's parameters for both.
     /// </summary>
-    private static (ClaimContext? Context, TypeNode? Request, ClaimReading? Reading) Dispatched(ClaimContext context)
+    private static (ClaimContext? Context, TypeNode? Request, TypeNode? Owner, ClaimReading? Reading) Dispatched(ClaimContext context)
     {
-        var what = context.Element.SpecializationType.ToLowerInvariant();
-        if (context.TypeOf(context.Element) is not { } request)
+        var element = DispatchedRequests.RequestOf(context.Element)!;
+        var what = element.SpecializationType.ToLowerInvariant();
+        if (context.TypeOf(element) is not { } request)
         {
-            return (null, null, ClaimReading.CantVerify("unresolved", $"`{context.Element.Name}`'s own type isn't in the code, so the endpoint that dispatches it can't be found."));
+            return (null, null, null, ClaimReading.CantVerify("unresolved", $"`{element.Name}`'s own type isn't in the code, so the endpoint that dispatches it can't be found."));
         }
 
-        if (DispatchedRequests.Endpoint(context.Code, request, context.Element) is not { } endpoint)
+        if (DispatchedRequests.Endpoint(context.Code, request, element) is not { } endpoint)
         {
             var dispatchers = DispatchedRequests.Of(context.Code, request);
             if (dispatchers.Count > 1)
             {
-                return (null, request, ClaimReading.CantVerify("ambiguous",
+                return (null, request, null, ClaimReading.CantVerify("ambiguous",
                     $"{dispatchers.Count} endpoints dispatch `{request.Name}`, and none is named for it: {string.Join(", ", dispatchers.Select(x => $"`{x.Owner.Name}.{x.Handler.Name}`"))}.",
                     dispatchers[0].Handler.At, dispatchers.Select(x => x.Handler.At).ToList()));
             }
 
-            return (null, request, context.Kind == "endpoint.exists"
+            return (null, request, null, context.Kind == "endpoint.exists"
                 ? ClaimReading.Compared("absent", request.At, context.Expected == "absent",
-                    $"`{context.Element.Name}` isn't in the code as an endpoint: no controller action or Minimal API handler dispatches `{request.Name}`. The model states it in the {what}'s Http Settings. Add an endpoint that sends it, or remove its Http Settings.")
+                    $"`{element.Name}` isn't in the code as an endpoint: no controller action or Minimal API handler dispatches `{request.Name}`. The model states it in the {what}'s Http Settings. Add an endpoint that sends it, or remove its Http Settings.")
                 : ClaimReading.CantVerify("unresolved", $"No controller action or Minimal API handler dispatches `{request.Name}`, so the code doesn't say how the {what} is served.", request.At));
         }
 
-        if (endpoint.Endpoint is not null)
+        if (endpoint.Endpoint is not null && context.Kind is not ("parameter.source" or "parameter.name"))
         {
-            return (null, request, null);
+            return (null, request, endpoint.Owner, null);
         }
 
         if (context.Kind == "endpoint.exists")
         {
-            return (null, request, ClaimReading.Found(endpoint.Handler));
+            return (null, request, endpoint.Owner, ClaimReading.Found(endpoint.Handler));
         }
 
-        var element = context.Element.Id;
-        return (context.Seeing(x => x.Id == element ? endpoint.Handler : null), request, null);
+        var id = element.Id;
+        return (context.Seeing(x => x.Id == id ? endpoint.Handler : null), request, endpoint.Owner, null);
     }
 
     /// <summary>The claim's Operation, or its Service, has an HTTP setting: Http Settings, or Http Service Settings.</summary>
@@ -601,26 +607,45 @@ internal sealed class AspNetCoreClaims : IClaimReader
     /// The name a binding attribute gives (<c>[FromHeader(Name = "x-requestid")]</c>), a constant's included. Without one the
     /// code doesn't state it, although ASP.NET would bind by the parameter's own name (decision 4).
     /// </summary>
-    private static ClaimReading BoundName(ClaimContext context)
+    private static ClaimReading BoundName(ClaimContext context, TypeNode? request, TypeNode? handlerOwner)
     {
         var member = context.Member!;
-        if (member.Parameters.FirstOrDefault(x => x.Name == context.Element.Name) is not { } parameter)
+        if (Bound(context, member, request, handlerOwner) is not { } bound)
         {
             return ClaimReading.Absent(member.At);
         }
 
-        var binding = parameter.Attributes.FirstOrDefault(x => NamedBindings.Contains(x.Name) && x.Named.ContainsKey("Name"))
-                      ?? parameter.Attributes.FirstOrDefault(x => NamedBindings.Contains(x.Name));
+        // A request's property's own binding names it, over the parameter that takes the whole request.
+        var parameter = bound.Parameter;
+        var attributes = (bound.Property?.Attributes ?? []).Concat(parameter.Attributes).ToList();
+        var binding = attributes.FirstOrDefault(x => NamedBindings.Contains(x.Name) && x.Named.ContainsKey("Name"))
+                      ?? attributes.FirstOrDefault(x => NamedBindings.Contains(x.Name));
         if (binding?.Values.FirstOrDefault(x => x.Name == "Name") is not { } name)
         {
             return ClaimReading.Absent(binding?.At ?? parameter.At);
         }
 
-        var owner = context.Code.Types.FirstOrDefault(x => x.Members.Contains(member));
+        var owner = bound.Property is not null && request is not null ? request : context.Code.Types.FirstOrDefault(x => x.Members.Contains(member)) ?? handlerOwner;
         var value = owner is null ? name.Literal : context.Code.StringOf(name, owner);
         return value is not null
             ? ClaimReading.Stated(value, binding.At)
             : ClaimReading.CantVerify("unreadable", $"The code can't read `{name.Text}`, the name `[{binding.Name}]` gives: it isn't a string constant of the in-scope code.", binding.At);
+    }
+
+    /// <summary>
+    /// The handler's parameter a modelled Parameter is bound by: the one of its name. A request's field's is found by
+    /// <see cref="DispatchedRequests.BindingOf"/>, with the request's property where the handler takes the whole request.
+    /// </summary>
+    private static (ParameterNode Parameter, MemberNode? Property)? Bound(ClaimContext context, MemberNode member, TypeNode? request, TypeNode? handlerOwner)
+    {
+        if (request is null)
+        {
+            return member.Parameters.FirstOrDefault(x => x.Name == context.Element.Name) is { } parameter ? (parameter, null) : null;
+        }
+
+        return (context.Code.Types.FirstOrDefault(x => x.Members.Contains(member)) ?? handlerOwner) is { } owner
+            ? DispatchedRequests.BindingOf(context.Code, owner, member, request, context.Element.Name)
+            : null;
     }
 
     /// <summary>Route tokens: <c>[controller]</c> is the class name less <c>Controller</c>, <c>[action]</c> the method's.</summary>

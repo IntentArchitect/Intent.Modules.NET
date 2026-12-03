@@ -23,6 +23,35 @@ internal static class DispatchedRequests
     /// <summary>The element is a request the Services designer models: a Command or a Query.</summary>
     public static bool IsRequest(IElement element) => element.SpecializationType is "Command" or "Query";
 
+    /// <summary>The request a claim is about: the element itself, or the Command or Query a field of it is of; null for anything else.</summary>
+    public static IElement? RequestOf(IElement element) =>
+        IsRequest(element) ? element
+        : element.SpecializationType == "DTO-Field" && element.ParentElement is { } parent && IsRequest(parent) ? parent
+        : null;
+
+    /// <summary>
+    /// What binds a request's field in the handler that dispatches it: the handler's parameter of the field's name, without case
+    /// (<c>[FromRoute] Guid id</c> for the field <c>Id</c>, handed to <c>new ActivateProductCommand(id)</c>); else its parameter
+    /// that is the request itself (<c>[FromBody] CreateProductCommand command</c>), with the request's property of the field's
+    /// name, whose own binding attribute (<c>[FromQuery(Name = "page")]</c>) overrides the parameter's. Null when neither is.
+    /// </summary>
+    public static (ParameterNode Parameter, MemberNode? Property)? BindingOf(CodeGraph code, TypeNode owner, MemberNode handler, TypeNode request, string field)
+    {
+        if (handler.Parameters.FirstOrDefault(x => string.Equals(x.Name.TrimStart('@'), field, StringComparison.OrdinalIgnoreCase)) is { } named)
+        {
+            return (named, null);
+        }
+
+        if (handler.Parameters.FirstOrDefault(x => x.Type is { } type && ReferenceEquals(code.TypeFor(type, owner), request)) is not { } whole)
+        {
+            return null;
+        }
+
+        var property = new[] { request }.Concat(code.Bases(request)).SelectMany(code.MembersOf)
+            .FirstOrDefault(x => x.Kind is "property" or "field" && string.Equals(x.Name, field, StringComparison.OrdinalIgnoreCase));
+        return (whole, property);
+    }
+
     /// <summary>
     /// The endpoints that dispatch the request: each controller action, public and of an instance, and each Minimal API handler
     /// that passes one to a call, with the controller or router it is of. A Minimal API endpoint has its mapping.

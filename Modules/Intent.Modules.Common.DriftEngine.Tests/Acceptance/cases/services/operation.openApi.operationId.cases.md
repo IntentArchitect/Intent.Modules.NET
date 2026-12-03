@@ -809,3 +809,141 @@ public static class CatalogApi
   ]
 }
 ```
+
+## command-verified
+
+A Command's OpenAPI Settings OperationId, a plain name, is the route name of the controller action that dispatches it. One with placeholders (`{ServiceName}`) states no operationId here: the designer doesn't say which controller serves a request, so the Query's makes no claim.
+
+```json case
+{ "phase": 4, "kinds": ["operation.openApi.operationId"], "requirements": ["R2", "R4"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "activate-product", "type": "Command", "name": "ActivateProductCommand",
+            "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "api/products/{id}/activate" }, "OpenAPI Settings": { "OperationId": "ActivateProduct" } },
+            "children": [
+              { "id": "activate-product-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } }
+            ] },
+          { "id": "get-product", "type": "Query", "name": "GetProductByIdQuery", "typeRef": { "type": "string" },
+            "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products/{id}" }, "OpenAPI Settings": { "OperationId": "{ServiceName}_{MethodName}" } },
+            "children": [
+              { "id": "get-product-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Products/Requests.cs
+using MediatR;
+
+namespace Shop.Application.Products;
+
+public record ActivateProductCommand(Guid Id) : IRequest;
+
+public record GetProductByIdQuery(Guid Id) : IRequest<string>;
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+public class ProductsController : ControllerBase
+{
+    private readonly ISender _mediator;
+
+    public ProductsController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpPut("api/products/{id}/activate", Name = "ActivateProduct")]
+    public async Task<ActionResult> ActivateProduct([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        await _mediator.Send(new ActivateProductCommand(id), cancellationToken);
+        return NoContent();
+    }
+
+    [HttpGet("api/products/{id}", Name = "Products_GetProductById")]
+    public async Task<ActionResult<string>> GetProductById([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _mediator.Send(new GetProductByIdQuery(id), cancellationToken));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.openApi.operationId", "element": "activate-product", "outcome": "verified", "expected": "ActivateProduct", "actual": "ActivateProduct", "at": "src/Api/Controllers/ProductsController.cs:17" },
+    { "kind": "operation.openApi.operationId", "element": "get-product", "absent": true }
+  ]
+}
+```
+
+## command-contradicted
+
+The action's route name is another than the Command's OperationId.
+
+```json case
+{ "phase": 4, "base": "command-verified", "kinds": ["operation.openApi.operationId"], "requirements": ["R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+public class ProductsController : ControllerBase
+{
+    private readonly ISender _mediator;
+
+    public ProductsController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpPut("api/products/{id}/activate", Name = "Activate")]
+    public async Task<ActionResult> ActivateProduct([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        await _mediator.Send(new ActivateProductCommand(id), cancellationToken);
+        return NoContent();
+    }
+
+    [HttpGet("api/products/{id}", Name = "Products_GetProductById")]
+    public async Task<ActionResult<string>> GetProductById([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _mediator.Send(new GetProductByIdQuery(id), cancellationToken));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.openApi.operationId", "element": "activate-product", "outcome": "contradicted", "expected": "ActivateProduct", "actual": "Activate" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.openApi.operationId", "severity": "error", "subject": "activate-product" }
+  ]
+}
+```

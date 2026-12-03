@@ -739,3 +739,292 @@ The same controller, with `cancelOrder`'s `orderId` and `body` Parameters given 
   ]
 }
 ```
+
+## request-field-bound-by-its-handlers-parameter
+
+A Query with Http Settings states where each field of it comes from in the request, in the field's Parameter Settings. The controller action that dispatches the Query binds the field through its parameter of the field's name, without case (`pageNo` for `PageNo`): its source and the query string name it is read by.
+
+```json case
+{ "phase": 4, "kinds": ["parameter.source", "parameter.name"], "requirements": ["R2", "R10"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "get-products", "type": "Query", "name": "GetProductsQuery", "typeRef": { "type": "string" },
+            "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products" } },
+            "children": [
+              { "id": "get-products-page-no", "type": "DTO-Field", "name": "PageNo", "typeRef": { "type": "int" },
+                "stereotypes": { "Parameter Settings": { "Source": "From Query", "Query String Name": "page" } } },
+              { "id": "get-products-tenant", "type": "DTO-Field", "name": "Tenant", "typeRef": { "type": "string" },
+                "stereotypes": { "Parameter Settings": { "Source": "From Header", "Header Name": "X-Tenant" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Products/GetProductsQuery.cs
+using MediatR;
+
+namespace Shop.Application.Products;
+
+public class GetProductsQuery : IRequest<string>
+{
+    public GetProductsQuery(int pageNo, string tenant)
+    {
+        PageNo = pageNo;
+        Tenant = tenant;
+    }
+
+    public int PageNo { get; set; }
+    public string Tenant { get; set; }
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+public class ProductsController : ControllerBase
+{
+    private readonly ISender _mediator;
+
+    public ProductsController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpGet("api/products")]
+    public async Task<ActionResult<string>> GetProducts([FromQuery(Name = "page")] int pageNo, [FromHeader(Name = "X-Tenant")] string tenant, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _mediator.Send(new GetProductsQuery(pageNo, tenant), cancellationToken));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "parameter.source", "element": "get-products-page-no", "outcome": "verified", "expected": "From Query", "actual": "From Query", "at": "src/Api/Controllers/ProductsController.cs:18" },
+    { "kind": "parameter.name", "element": "get-products-page-no", "outcome": "verified", "expected": "page", "actual": "page" },
+    { "kind": "parameter.source", "element": "get-products-tenant", "outcome": "verified", "expected": "From Header", "actual": "From Header" },
+    { "kind": "parameter.name", "element": "get-products-tenant", "outcome": "verified", "expected": "X-Tenant", "actual": "X-Tenant" }
+  ],
+  "findings": [
+    { "rule": "engine/noVocabulary", "count": 0 }
+  ]
+}
+```
+
+## request-field-bound-elsewhere
+
+The action binds the page number from a header, under another name. The field's source is contradicted, and so is its query string name: the name the code binds it by is the header's, `X-Page`.
+
+```json case
+{ "phase": 4, "base": "request-field-bound-by-its-handlers-parameter", "kinds": ["parameter.source", "parameter.name"], "requirements": ["R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+public class ProductsController : ControllerBase
+{
+    private readonly ISender _mediator;
+
+    public ProductsController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpGet("api/products")]
+    public async Task<ActionResult<string>> GetProducts([FromHeader(Name = "X-Page")] int pageNo, [FromHeader(Name = "X-Tenant")] string tenant, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _mediator.Send(new GetProductsQuery(pageNo, tenant), cancellationToken));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "parameter.source", "element": "get-products-page-no", "outcome": "contradicted", "expected": "From Query", "actual": "From Header" },
+    { "kind": "parameter.name", "element": "get-products-page-no", "outcome": "contradicted", "expected": "page", "actual": "X-Page" },
+    { "kind": "parameter.source", "element": "get-products-tenant", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/parameter.source", "severity": "error", "subject": "get-products-page-no" }
+  ]
+}
+```
+
+## request-taken-whole-from-the-body
+
+The action takes the Command itself, from the body, and its fields come with it: a field the model says is From Body is bound where the parameter that is the whole request is.
+
+```json case
+{ "phase": 4, "kinds": ["parameter.source"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "create-product", "type": "Command", "name": "CreateProductCommand",
+            "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "api/products" } },
+            "children": [
+              { "id": "create-product-name", "type": "DTO-Field", "name": "Name", "typeRef": { "type": "string" },
+                "stereotypes": { "Parameter Settings": { "Source": "From Body" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Products/CreateProductCommand.cs
+using MediatR;
+
+namespace Shop.Application.Products;
+
+public class CreateProductCommand : IRequest
+{
+    public string Name { get; set; } = "";
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+public class ProductsController : ControllerBase
+{
+    private readonly ISender _mediator;
+
+    public ProductsController(ISender mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpPost("api/products")]
+    public async Task<ActionResult> CreateProduct([FromBody] CreateProductCommand command, CancellationToken cancellationToken = default)
+    {
+        await _mediator.Send(command, cancellationToken);
+        return Created();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "parameter.source", "element": "create-product-name", "outcome": "verified", "expected": "From Body", "actual": "From Body", "at": "src/Api/Controllers/ProductsController.cs:18" }
+  ]
+}
+```
+
+## request-field-bound-by-a-minimal-api-lambda
+
+A Minimal API lambda dispatches the Query, binding its field from the query string under the name the model gives.
+
+```json case
+{ "phase": 4, "kinds": ["parameter.source", "parameter.name"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "get-products", "type": "Query", "name": "GetProductsQuery", "typeRef": { "type": "string" },
+            "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products" } },
+            "children": [
+              { "id": "get-products-page-no", "type": "DTO-Field", "name": "PageNo", "typeRef": { "type": "int" },
+                "stereotypes": { "Parameter Settings": { "Source": "From Query", "Query String Name": "page" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Products/GetProductsQuery.cs
+using MediatR;
+
+namespace Shop.Application.Products;
+
+public class GetProductsQuery : IRequest<string>
+{
+    public GetProductsQuery(int pageNo)
+    {
+        PageNo = pageNo;
+    }
+
+    public int PageNo { get; set; }
+}
+```
+
+```csharp file src/Api/Endpoints/ProductEndpoints.cs
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Products;
+
+namespace Shop.Api.Endpoints;
+
+public static class ProductEndpoints
+{
+    public static void MapProductEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("api/products");
+
+        group.MapGet("", async ([FromQuery(Name = "page")] int pageNo, ISender sender) => await sender.Send(new GetProductsQuery(pageNo)));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "parameter.source", "element": "get-products-page-no", "outcome": "verified", "expected": "From Query", "actual": "From Query" },
+    { "kind": "parameter.name", "element": "get-products-page-no", "outcome": "verified", "expected": "page", "actual": "page" }
+  ]
+}
+```
