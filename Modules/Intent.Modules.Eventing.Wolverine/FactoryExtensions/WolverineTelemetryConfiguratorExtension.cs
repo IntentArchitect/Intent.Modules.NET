@@ -74,8 +74,13 @@ namespace Intent.Modules.Eventing.Wolverine.FactoryExtensions
                 return;
             }
 
+            // The chain is the trace lambda's expression body, an argument of WithTracing(...), so the
+            // appended call must not carry the semicolon a new invocation statement gets by default:
+            // with one, the generated code reads "...AddSource("Wolverine");)" and fails CS1026/CS1513.
             var currentChain = traceLambda.Statements[0];
-            traceLambda.Statements[0] = currentChain.AddInvocation("AddSource", inv => inv.AddArgument(@"""Wolverine"""));
+            traceLambda.Statements[0] = currentChain
+                .AddInvocation("AddSource", inv => inv.AddArgument(@"""Wolverine""").OnNewLine())
+                .WithoutSemicolon();
         }
 
         /// <summary>
@@ -88,7 +93,7 @@ namespace Intent.Modules.Eventing.Wolverine.FactoryExtensions
         /// </remarks>
         protected override void OnBeforeTemplateExecution(IApplication application)
         {
-            // Your custom logic here.
+        // Your custom logic here.
         }
     }
 }
