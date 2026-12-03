@@ -54,10 +54,22 @@ The design source is `intent/.plans/2026-10-13-mediator-dispatch-modules.mdx` (d
 - **Logging, UnhandledException, Performance and Authorization are always generated** (developer decision,
   2026-10-20), as Wolverine's middleware is. Rejected: the plan's opt-in settings (D9, the three `Enable ...
   behaviour` switches, removed with their Mediator Settings group) and gating Authorization on Identity plus a
-  secured request. Without Identity, `AuthorizationBehaviour` is a pass-through (`return next(request,
+  secured request. Without Identity, `AuthorizationBehaviour` is a pass-through (`return next(message,
   cancellationToken);`): no request can be secured there, because `CqrsModelTemplateHelpers` raises an
   `ElementException` for one that is. Wolverine's equivalent is an empty middleware class; Mediator needs a `Handle`
   to be a valid `IPipelineBehavior`.
+- **Behaviours name the message parameter `message`; handlers keep `request`** (`1.1.2-pre.1`, 2026-12-02, after a
+  client migrating from MediatR had SonarCloud report S927 on every behaviour). Mediator's `IPipelineBehavior.Handle`
+  and `MessagePreProcessor.Handle` declare `TMessage message`; the MediatR-era name `request` differs from it.
+  Behaviours are fully generated, so the rename is free. Handlers are not renamed although Mediator declares
+  `command` / `query` there: their bodies are AI-written and kept, and a signature rename would leave every existing
+  body referring to a `request` that no longer exists. The structured-log property stays `{@Request}`, so log queries
+  keep working.
+- **`AuthorizationBehaviour.Handle` delegates each check to a private method** (`EnsureAuthenticatedAsync`,
+  `EnsureInAnyRoleAsync`, `EnsureAnyPolicyAsync`; `1.1.2-pre.1`). The inline version scored cognitive complexity 27
+  in SonarCloud (a client report), above the default limit of 15. The role and policy checks share one emitting
+  helper in the template (`AddAnyOfCheck`) because they have the same shape: a blank value requires nothing,
+  otherwise at least one item must pass or `ForbiddenAccessException` is thrown. Behaviour is unchanged.
 - **`MessageBusFlushOwner` lives in the core** (G12), registered scoped, beside `MessageBusPublishBehaviour`.
   The flush owner lets a unit of work that spans a nested command (an integration handler Invoking a command)
   defer the flush to whoever owns the transaction, so messages never leave before the commit.
@@ -179,7 +191,10 @@ The design source is `intent/.plans/2026-10-13-mediator-dispatch-modules.mdx` (d
 
 - **Intent.EntityFrameworkCore** — `UnitOfWorkExternalTransactionExtension` gains a Mediator branch that finds
   `Intent.Application.Mediator.UnitOfWorkBehaviour` by id and inserts the `HasDbTransaction()` guard. It emits
-  `next(request, cancellationToken)` itself: the MediatR branch only recognises `next(cancellationToken)` / `next()`.
+  `next(<first parameter of Handle>, cancellationToken)` itself, reading the name from the method (from EF Core
+  `5.3.2-pre.0`; before that it matched the literal `next(request, cancellationToken)`). An EF Core older than that,
+  paired with core `1.1.2-pre.1` or later, emits `next()`, which does not compile, so the imodspec floor on EF Core
+  moved with the parameter rename.
 - **Intent.Eventing.MassTransit / NServiceBus / Wolverine** — under a transactional outbox they remove the
   `eventbus-flush` item by id (`Intent.Application.Mediator.MediatorConfiguration`); no project reference.
   MassTransit's consumer and Wolverine's integration-event middleware claim `MessageBusFlushOwner`.
@@ -203,7 +218,8 @@ The design source is `intent/.plans/2026-10-13-mediator-dispatch-modules.mdx` (d
   so a mixed pair silently loses validation (found 2026-10-20, when they were all still at `pre.0`). A satellite's
   pin on the core is a minimum, so it moves only when a contract the satellite uses changes: core `pre.2` (the
   publisher move) changes none, so the satellites still declare `pre.1`. Seam modules are pinned to the pre-release that carries the seam (EF Core
-  5.2.1-pre.0, MassTransit 7.2.4-pre.0, NServiceBus 1.0.4-pre.0, Eventing.Wolverine 1.0.1-pre.0, QuartzScheduler
+  5.3.2-pre.0, the first that reads the behaviour's parameter name rather than expecting `request`; MassTransit
+  7.2.4-pre.0, NServiceBus 1.0.4-pre.0, Eventing.Wolverine 1.0.1-pre.0, QuartzScheduler
   1.0.17-pre.0, Hangfire 1.0.14-pre.0). These must match
   those modules' versions in their own packages; they were bumped for the seams. EF Core Repositories 4.8.2,
   AutoMapper 5.3.10 and Mapperly 1.1.4 are minimum-compatible pins copied from Wolverine's imodspec.

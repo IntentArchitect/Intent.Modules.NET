@@ -25,14 +25,14 @@ namespace TestMediator.Outbox.Infrastructure.Dispatch.Behaviours
             _logRequestPayload = configuration.GetValue<bool?>("CqrsSettings:LogRequestPayload") ?? false;
         }
 
-        protected override async ValueTask Handle(TRequest request, CancellationToken cancellationToken)
+        protected override async ValueTask Handle(TRequest message, CancellationToken cancellationToken)
         {
             var requestName = typeof(TRequest).Name;
             var user = await _currentUserService.GetAsync();
 
             if (_logRequestPayload)
             {
-                _logger.LogInformation("TestMediator.Outbox Request: {Name} {@UserId} {@UserName} {@Request}", requestName, user?.Id, user?.Name, request);
+                _logger.LogInformation("TestMediator.Outbox Request: {Name} {@UserId} {@UserName} {@Request}", requestName, user?.Id, user?.Name, message);
             }
             else
             {

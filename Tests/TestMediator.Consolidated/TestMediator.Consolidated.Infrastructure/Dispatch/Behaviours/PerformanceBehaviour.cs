@@ -23,13 +23,13 @@ namespace TestMediator.Consolidated.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
             var started = Stopwatch.GetTimestamp();
 
-            var response = await next(request, cancellationToken);
+            var response = await next(message, cancellationToken);
 
             var elapsedMilliseconds = (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds;
 
@@ -39,7 +39,7 @@ namespace TestMediator.Consolidated.Infrastructure.Dispatch.Behaviours
 
                 if (_logRequestPayload)
                 {
-                    _logger.LogWarning("TestMediator.Consolidated Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@Request}", requestName, elapsedMilliseconds, request);
+                    _logger.LogWarning("TestMediator.Consolidated Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@Request}", requestName, elapsedMilliseconds, message);
                 }
                 else
                 {

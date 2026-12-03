@@ -47,13 +47,13 @@ namespace Intent.Modules.Application.Mediator.Templates.UnhandledExceptionBehavi
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
                         method.AddTryBlock(tryBlock =>
                         {
-                            tryBlock.AddStatement("return await next(request, cancellationToken);");
+                            tryBlock.AddStatement("return await next(message, cancellationToken);");
                         });
                         method.AddCatchBlock(catchBlock =>
                         {
@@ -61,7 +61,7 @@ namespace Intent.Modules.Application.Mediator.Templates.UnhandledExceptionBehavi
                             catchBlock.AddStatement($"var requestName = typeof({tRequest}).Name;", s => s.SeparatedFromNext());
                             catchBlock.AddIfStatement("_logRequestPayload", logIf =>
                             {
-                                logIf.AddStatement($@"_logger.LogError(ex, ""{appName} Request: Unhandled Exception for Request {{Name}} {{@Request}}"", requestName, request);");
+                                logIf.AddStatement($@"_logger.LogError(ex, ""{appName} Request: Unhandled Exception for Request {{Name}} {{@Request}}"", requestName, message);");
                             });
                             catchBlock.AddElseStatement(@else =>
                             {

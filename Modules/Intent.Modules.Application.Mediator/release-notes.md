@@ -1,5 +1,7 @@
 ### Version 1.1.2
 
+- Improvement: The pipeline behaviours name their `Handle` parameter `message`, as Mediator's `IPipelineBehavior` does, so SonarAnalyzer no longer reports S927. With `Intent.Application.Identity` installed, `AuthorizationBehaviour` moves its role and policy checks into private methods, which brings `Handle` under Sonar's cognitive complexity limit. Applications with `Intent.EntityFrameworkCore` need it at 5.3.2 or later; installing this version updates it.
+
 - Improvement: Command and Query properties and return types typed with a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace, in the request and its handler.
 
 ### Version 1.1.1

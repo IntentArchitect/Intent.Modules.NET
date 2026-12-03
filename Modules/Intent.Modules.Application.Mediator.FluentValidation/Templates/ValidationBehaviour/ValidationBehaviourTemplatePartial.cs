@@ -24,6 +24,8 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Validat
             AddNugetDependency(NugetPackages.FluentValidation(outputTarget));
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
+                // Any() and Where() below: without this, a project with ImplicitUsings off does not compile.
+                .AddUsing("System.Linq")
                 .AddClass("ValidationBehaviour", @class =>
                 {
                     @class.AddGenericParameter("TRequest", out var tRequest);
@@ -43,17 +45,18 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Validat
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        // "message", not "request": the name Mediator's IPipelineBehavior declares (Sonar S927).
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
-                        method.AddIfStatement($"request is {this.GetBypassValidationInterfaceName()}", bypass =>
+                        method.AddIfStatement($"message is {this.GetBypassValidationInterfaceName()}", bypass =>
                         {
-                            bypass.AddReturn("await next(request, cancellationToken)");
+                            bypass.AddReturn("await next(message, cancellationToken)");
                         });
                         method.AddIfStatement("_validators.Any()", anyValidator =>
                         {
-                            anyValidator.AddStatement($"var context = new {UseType("FluentValidation.ValidationContext")}<{tRequest}>(request);");
+                            anyValidator.AddStatement($"var context = new {UseType("FluentValidation.ValidationContext")}<{tRequest}>(message);");
                             anyValidator.AddStatement($"var failures = new {UseType("System.Collections.Generic.List")}<{UseType("FluentValidation.Results.ValidationFailure")}>();", s => s.SeparatedFromNext());
 
                             anyValidator.AddStatement("// One validator at a time: async rules (such as unique constraint checks) share the scoped DbContext, which does not support concurrent operations.");
@@ -67,7 +70,7 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Validat
                                 failed.AddStatement($"throw new {UseType("FluentValidation.ValidationException")}(failures);");
                             }).SeparatedFromPrevious();
                         });
-                        method.AddStatement("return await next(request, cancellationToken);", s => s.SeparatedFromPrevious());
+                        method.AddStatement("return await next(message, cancellationToken);", s => s.SeparatedFromPrevious());
                     });
                 });
         }

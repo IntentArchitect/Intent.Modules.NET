@@ -20,7 +20,7 @@ namespace TestMediator.WolverineSubscribeOnly.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
@@ -28,7 +28,7 @@ namespace TestMediator.WolverineSubscribeOnly.Infrastructure.Dispatch.Behaviours
 
             try
             {
-                var response = await next(request, cancellationToken);
+                var response = await next(message, cancellationToken);
 
                 if (isOwner)
                 {

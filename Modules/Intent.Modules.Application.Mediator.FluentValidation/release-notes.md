@@ -1,3 +1,7 @@
+### Version 1.0.2
+
+- Fixed: `ValidationBehaviour` did not compile in projects with `ImplicitUsings` turned off, because it was missing `using System.Linq;`. Its `Handle` parameter is now named `message`, as in Mediator's `IPipelineBehavior` (SonarAnalyzer S927).
+
 ### Version 1.0.1
 
 - Fixed: Command and query validators with nested DTO properties no longer generate a redundant null-forgiving operator (`!`) on `GetValidator<T>()` that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

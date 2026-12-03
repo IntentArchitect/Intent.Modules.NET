@@ -140,16 +140,26 @@ the optimisation is lost without an error (same fail-closed behaviour). The coup
 closed**: if the name ever changes, injection is skipped and the build stays green (the
 co-existence optimisation is silently lost) rather than emitting code that will not compile.
 
-### Guard: `next()` vs `next(cancellationToken)` vs `next(request, cancellationToken)`
+### Guard: `next()` vs `next(cancellationToken)` vs `next(<message>, cancellationToken)`
 
 Older MediatR versions (used in .NET 6 projects) use `next()` with no argument. Newer
 MediatR versions use `next(cancellationToken)`. Mediator's pipeline delegate takes the message
-as well, so its `Handle` calls `next(request, cancellationToken)`. The injected block must match
+as well, so its `Handle` calls `next(<message>, cancellationToken)`. The injected block must match
 the existing call style already present in the Handle method — do not hardcode one form.
 
-Detection: inspect `handleMethod.Statements` for `"next(request, cancellationToken)"` first, then
-`"next(cancellationToken)"`, and fall back to `"next()"` if neither is found. The three strings
-do not overlap as substrings, so the order only matters for readability, not correctness.
+Detection: take the name of `Handle`'s first parameter and inspect `handleMethod.Statements` for
+`"next(<that name>, cancellationToken)"` first, then `"next(cancellationToken)"`, and fall back to
+`"next()"` if neither is found. The strings do not overlap as substrings, so the order only matters
+for readability, not correctness.
+
+**Why the name is read, not assumed** (`5.3.2-pre.0`, 2026-12-02). Until then the Mediator form was
+the literal `"next(request, cancellationToken)"`. `Intent.Application.Mediator` `1.1.2-pre.1`
+renamed the behaviour's parameter to `message` (Mediator's own name for it, after a client's
+SonarCloud reported S927), and the literal then matched nothing: the guard fell through to
+`next()`, which does not compile against Mediator's delegate. Reading the parameter name works with
+both Mediator versions and leaves MediatR, whose first parameter is `request` but whose call passes
+only the token, on its existing branch. The Mediator core's imodspec raises its floor on this module
+to `5.3.2-pre.0` so a consumer cannot pair the renamed behaviour with the old literal.
 
 ### Mediator Branch — A Sibling Registration, Not a Copy of the MediatR Branch
 

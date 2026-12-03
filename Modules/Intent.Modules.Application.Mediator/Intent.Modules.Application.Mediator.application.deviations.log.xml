@@ -5,10 +5,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#a6e986a8-41f1-4686-82bb-6c0e55a0d66c</correlationId>
       <path>Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplatePartial.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-20T11:37:51.8191776Z</updatedAt>
-      <deviationsHash>253EFF4E7789B370E3E3426E65CBB51161400C7CEF8B54531370D49BCAB30F50</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-02T14:38:14.7202914Z</updatedAt>
+      <deviationsHash>CC7260046D04A9DF1036A35566195E4B99D84DE0C0A45C426D6528554A485989</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#061aa6b4-bd6b-4445-8c54-aba775068e78</correlationId>
@@ -77,10 +77,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#91d0ef29-20e0-40c2-9333-b447a6cfbc5b</correlationId>
       <path>Templates/MessageBusPublishBehaviour/MessageBusPublishBehaviourTemplatePartial.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandrejvv@gmail.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-14T03:37:00.581495Z</updatedAt>
-      <deviationsHash>B4911B9DA8B537B518DE0A584F0C7CFE30D7664A91C86C4ADD1C02C1914EF79F</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-02T14:38:14.7206009Z</updatedAt>
+      <deviationsHash>8372775DAC2046A991976EF2039C3E5F46C9936B1ADB94B639D84EBDDFC52072</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#4be771b6-464e-4aa4-9c21-42bc5cbbcfa6</correlationId>

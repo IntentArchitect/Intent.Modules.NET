@@ -26,7 +26,7 @@ G1, G5, D20, D21).
   concurrent operations. The generated code carries a comment saying so; do not "optimise" it.
 - **`IBypassValidation` is a marker, not a convention.** It fills `Application.Common.BypassValidationInterface`, the
   same role the MediatR and Wolverine modules fill, and the behaviour short-circuits with
-  `request is IBypassValidation`. Nothing in the family adds the interface to a request automatically.
+  `message is IBypassValidation`. Nothing in the family adds the interface to a request automatically.
 - **Validators reuse `DtoValidatorTemplateBase` from `Intent.Modules.FluentValidation.Shared`** (a shared project
   imported into this csproj, as in the Wolverine module), keyed to the Mediator `CommandModels` / `QueryModels` template
   ids. Rejected: copying generation logic from a sibling module. All three transports must stay in sync through the
@@ -78,9 +78,14 @@ G1, G5, D20, D21).
   exactly `"Exception"` and silently does nothing if the core changes it (the method is found with `FindMethod("Handle")`
   and `FindStatement`, both of which return null rather than throw). If the core's behaviour changes shape, re-check
   this extension.
-- **Mediator signatures.** Handle is `ValueTask<TResponse> Handle(TRequest request, MessageHandlerDelegate<TRequest,
-  TResponse> next, CancellationToken cancellationToken)`, with `TRequest : IMessage`, and calls `next(request,
-  cancellationToken)`. Not interchangeable with MediatR's `next()`.
+- **Mediator signatures.** Handle is `ValueTask<TResponse> Handle(TRequest message, MessageHandlerDelegate<TRequest,
+  TResponse> next, CancellationToken cancellationToken)`, with `TRequest : IMessage`, and calls `next(message,
+  cancellationToken)`. Not interchangeable with MediatR's `next()`. The parameter is `message` because Mediator's
+  `IPipelineBehavior` declares it so (SonarAnalyzer S927; `1.0.2-pre.0`, in step with the core's behaviours).
+- **The file declares `using System.Linq;` itself** (`1.0.2-pre.0`). `Handle` calls `Any()` and `Where()`; until then
+  it relied on the global `System.Linq` that `ImplicitUsings` brings, so a client project with it off did not compile.
+  Every `Tests/TestMediator.*` app has `ImplicitUsings` on, which is why the gap went unnoticed. The builder drops the
+  using where implicit usings already cover it, so those apps' output does not change.
 - **NuGet dependencies are declared in the template constructor** (`AddNugetDependency(NugetPackages.FluentValidation(...))`),
   never in an `OnBuild`.
 

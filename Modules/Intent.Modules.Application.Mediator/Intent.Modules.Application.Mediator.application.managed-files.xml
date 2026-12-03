@@ -5,7 +5,7 @@
   <file path="Intent.Modules.Application.Mediator.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplatePartial.cs" deviationsHash="253EFF4E7789B370E3E3426E65CBB51161400C7CEF8B54531370D49BCAB30F50" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplatePartial.cs" deviationsHash="CC7260046D04A9DF1036A35566195E4B99D84DE0C0A45C426D6528554A485989" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/CommandHandler/CommandHandlerTemplatePartial.cs" deviationsHash="8228EAF5744DD92D54557DA7168A6ADD341E6ACCF1CF9C4F6797E53D716F0508" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/CommandHandler/CommandHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
@@ -21,7 +21,7 @@
   <file path="Templates/MediatorConfiguration/MediatorConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/MessageBusFlushOwner/MessageBusFlushOwnerTemplatePartial.cs" deviationsHash="89CDC844DEC42DC3CC2DB078A2F7C662EF498BCDF61923AFBA125F166FA9728F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/MessageBusFlushOwner/MessageBusFlushOwnerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MessageBusPublishBehaviour/MessageBusPublishBehaviourTemplatePartial.cs" deviationsHash="B4911B9DA8B537B518DE0A584F0C7CFE30D7664A91C86C4ADD1C02C1914EF79F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/MessageBusPublishBehaviour/MessageBusPublishBehaviourTemplatePartial.cs" deviationsHash="8372775DAC2046A991976EF2039C3E5F46C9936B1ADB94B639D84EBDDFC52072" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/MessageBusPublishBehaviour/MessageBusPublishBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/PerformanceBehaviour/PerformanceBehaviourTemplatePartial.cs" deviationsHash="798C913468E8B9309C545EF21F57B1D545C5131379395F07DFD658D02BB04DB7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/PerformanceBehaviour/PerformanceBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />

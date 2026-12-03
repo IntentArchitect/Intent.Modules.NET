@@ -21,69 +21,68 @@ namespace TestMediator.Subscriber.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
-            var authorizeAttributes = request.GetType().GetCustomAttributes<AuthorizeAttribute>();
+            var authorizeAttributes = message.GetType().GetCustomAttributes<AuthorizeAttribute>();
 
             foreach (var authorizeAttribute in authorizeAttributes)
             {
-                // Must be an authenticated user
-                if (await _currentUserService.GetAsync() is null)
-                {
-                    throw new UnauthorizedAccessException();
-                }
-
-                // Role-based authorization
-                if (!string.IsNullOrWhiteSpace(authorizeAttribute.Roles))
-                {
-                    var authorized = false;
-                    var roles = authorizeAttribute.Roles.Split(",").Select(x => x.Trim());
-
-                    foreach (var role in roles)
-                    {
-                        var isInRole = await _currentUserService.IsInRoleAsync(role);
-                        if (isInRole)
-                        {
-                            authorized = true;
-                            break;
-                        }
-                    }
-
-                    // Must be a member of at least one role in roles
-                    if (!authorized)
-                    {
-                        throw new ForbiddenAccessException();
-                    }
-                }
-
-                // Policy-based authorization
-                if (!string.IsNullOrWhiteSpace(authorizeAttribute.Policy))
-                {
-                    var authorized = false;
-                    var policies = authorizeAttribute.Policy.Split(",").Select(x => x.Trim());
-
-                    foreach (var policy in policies)
-                    {
-                        var isAuthorized = await _currentUserService.AuthorizeAsync(policy);
-                        if (isAuthorized)
-                        {
-                            authorized = true;
-                            break;
-                        }
-                    }
-
-                    // Must be authorized by at least one policy
-                    if (!authorized)
-                    {
-                        throw new ForbiddenAccessException();
-                    }
-                }
+                await EnsureAuthenticatedAsync();
+                await EnsureInAnyRoleAsync(authorizeAttribute.Roles);
+                await EnsureAnyPolicyAsync(authorizeAttribute.Policy);
             }
 
             // User is authorized / authorization not required
-            return await next(request, cancellationToken);
+            return await next(message, cancellationToken);
+        }
+
+        private async Task EnsureAuthenticatedAsync()
+        {
+            // Must be an authenticated user
+            if (await _currentUserService.GetAsync() is null)
+            {
+                throw new UnauthorizedAccessException();
+            }
+        }
+
+        private async Task EnsureInAnyRoleAsync(string roles)
+        {
+            // Role-based authorization: must be a member of at least one role in roles
+            if (string.IsNullOrWhiteSpace(roles))
+            {
+                return;
+            }
+
+            foreach (var role in roles.Split(",").Select(x => x.Trim()))
+            {
+                if (await _currentUserService.IsInRoleAsync(role))
+                {
+                    return;
+                }
+            }
+
+            throw new ForbiddenAccessException();
+        }
+
+        private async Task EnsureAnyPolicyAsync(string policies)
+        {
+            // Policy-based authorization: must be authorized by at least one policy
+            if (string.IsNullOrWhiteSpace(policies))
+            {
+                return;
+            }
+
+            foreach (var policy in policies.Split(",").Select(x => x.Trim()))
+            {
+                if (await _currentUserService.AuthorizeAsync(policy))
+                {
+                    return;
+                }
+            }
+
+            throw new ForbiddenAccessException();
         }
     }
 }

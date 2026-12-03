@@ -1,3 +1,7 @@
+### Version 5.3.2
+
+- Fixed: With `Intent.Application.Mediator` 1.1.2 or later, the external-transaction guard in `UnitOfWorkBehaviour` emitted a `next()` call that did not compile, because the behaviour's parameter is now named `message`. The guard now takes the parameter name from the behaviour's `Handle` method.
+
 ### Version 5.3.1
 
 - Improvement: The loading rule added to the handler and service skills is condensed into a shared "Persistence (EF Core)" section and still follows the lazy-loading setting.
