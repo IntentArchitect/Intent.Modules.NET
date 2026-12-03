@@ -38,6 +38,15 @@
       <deviationsHash>DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#1d7c539a-1b3f-4440-adee-c0d75a8ea418</correlationId>
+      <path>FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-03T09:14:19.0649715Z</updatedAt>
+      <deviationsHash>FBC1D924AFC31C9A341AFF54DFF1378A07469737D925E200E530A3848AFE2508</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8ceb1781-c4df-414b-9bf3-1a5576aca5a9</correlationId>
       <path>Templates/WolverineCompositeConfiguration/WolverineCompositeConfigurationTemplatePartial.cs</path>
       <count>1</count>
