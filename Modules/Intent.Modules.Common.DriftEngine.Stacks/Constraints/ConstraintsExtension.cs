@@ -99,9 +99,9 @@ internal static class Constraint
         return Number(text) is { } number ? ClaimReading.Stated(number, attribute.At) : Unreadable(attribute, value.Text);
     }
 
-    /// <summary>A text a constraint attribute gives: a string literal's value, or a string constant's the code declares.</summary>
+    /// <summary>A text a constraint attribute gives: a string literal's value, a string constant's the code declares, or an interpolated string of them.</summary>
     public static string? Text(ClaimContext context, AttributeValueNode value, TypeNode? owner) =>
-        value.Literal ?? (owner is null ? null : context.Code.ConstantOf(value.Text, owner));
+        owner is null ? value.Literal : context.Code.StringOf(value, owner);
 
     public static ClaimReading Unreadable(AttributeNode attribute, string written) =>
         ClaimReading.CantVerify("unreadable",

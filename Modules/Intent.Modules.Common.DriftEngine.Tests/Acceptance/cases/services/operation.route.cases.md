@@ -965,3 +965,107 @@ The application no longer installs the module the Http Settings come from (it wa
   ]
 }
 ```
+
+## controller-templates-from-constants
+
+A controller's and an action's route templates are the code's own constants: the controller's an interpolated string of one, the action's a constant itself. Each is read as the string it stands for, not as the name written.
+
+```json case
+{ "phase": 4, "kinds": ["operation.route", "service.route"], "requirements": ["R2", "R10"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Api",
+        "elements": [
+          { "id": "products-controller", "type": "Service", "name": "ProductsController",
+            "stereotypes": { "Http Service Settings": { "Route": "api/v1/products" } },
+            "children": [
+              { "id": "get-product", "type": "Operation", "name": "GetProduct",
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "{id}" } },
+                "children": [
+                  { "id": "get-product-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Api/ApiRoutes.cs
+namespace Shop.Api;
+
+public static class ApiRoutes
+{
+    public const string Base = "api/v1";
+    public const string ById = "{id}";
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Mvc;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route($"{ApiRoutes.Base}/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpGet(ApiRoutes.ById)]
+    public IActionResult GetProduct(Guid id) => Ok();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.route", "element": "get-product", "outcome": "verified", "expected": "{id}", "actual": "{id}",
+      "at": "src/Api/Controllers/ProductsController.cs:9" },
+    { "kind": "service.route", "element": "products-controller", "outcome": "verified", "expected": "api/v1/products", "actual": "api/v1/products",
+      "at": "src/Api/Controllers/ProductsController.cs:6" }
+  ]
+}
+```
+
+## controller-template-from-a-value-the-code-doesnt-give
+
+The action's template names a constant no in-scope code declares. It is can't verify, `unreadable`, rather than its name compared as a route.
+
+```json case
+{ "phase": 4, "base": "controller-templates-from-constants", "kinds": ["operation.route"], "cases": ["engine/unreadable"], "requirements": ["R5"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Mvc;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route($"{ApiRoutes.Base}/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpGet(SharedRoutes.ById)]
+    public IActionResult GetProduct(Guid id) => Ok();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.route", "element": "get-product", "outcome": "cantVerify", "reason": "unreadable",
+      "at": "src/Api/Controllers/ProductsController.cs:9" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.route", "severity": "error", "subject": "get-product", "messageContains": "SharedRoutes.ById" }
+  ]
+}
+```

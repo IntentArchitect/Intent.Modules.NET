@@ -114,7 +114,9 @@ public sealed class HttpExtension : IDriftExtension
 /// Whether an Operation is an endpoint (<c>endpoint.exists</c>): one with Http Settings states it is; one without them, in a
 /// service that serves HTTP (its Http Service Settings, or another of its Operations' Http Settings), states it isn't. A
 /// service with no HTTP at all, such as a gRPC service or a business class, states nothing about endpoints. The claim waits
-/// on the service's type and the operation's method, so a missing router or method is one finding, its own.
+/// on the service's type and the operation's method, so a missing router or method is one finding, its own. A Command or
+/// Query with Http Settings states it is one too, served by what dispatches it; one without them states nothing, as a
+/// request the application sends itself is no endpoint.
 /// </summary>
 internal sealed class Endpoints : IClaimSource
 {
@@ -152,6 +154,19 @@ internal sealed class Endpoints : IClaimSource
                         : "its service's HTTP settings, where an Operation without Http Settings isn't an endpoint"
                 };
             }
+        }
+
+        foreach (var request in model.Elements(Designer).Where(x => x.SpecializationType is "Command" or "Query" && model.HasStereotype(x, "Http Settings")))
+        {
+            yield return new ClaimSpec
+            {
+                Designer = Designer,
+                Element = request,
+                Kind = "endpoint.exists",
+                Expected = "present",
+                DependsOn = new ClaimRef(Designer, request.Id, "type.exists"),
+                Source = $"the {request.SpecializationType.ToLowerInvariant()}'s Http Settings"
+            };
         }
     }
 }

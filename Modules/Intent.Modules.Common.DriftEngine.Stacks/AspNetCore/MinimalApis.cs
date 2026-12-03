@@ -44,7 +44,8 @@ internal sealed record MinimalEndpoint(string Router, string? Handler, string Ve
     public string? TemplateIn(CodeGraph code) => TemplateWritten ? Constant(code, Template) : Template;
 
     /// <summary>A value the endpoint's chain gives: a string literal's, else a string constant's the code declares; null when neither.</summary>
-    public string? TextIn(CodeGraph code, WrittenValue value) => value.Literal ?? Constant(code, value.Written);
+    public string? TextIn(CodeGraph code, WrittenValue value) =>
+        value.Literal ?? (code.Types.FirstOrDefault(x => x.Name == Router) is { } router ? value.TextIn(code, router) : null);
 
     /// <summary>The groups' prefixes, as <see cref="TemplateIn"/> reads a pattern; null when one can't be read.</summary>
     public string? GroupIn(CodeGraph code) =>
@@ -55,9 +56,24 @@ internal sealed record MinimalEndpoint(string Router, string? Handler, string Ve
 
 /// <summary>
 /// An argument that names a role, a policy or a version: a literal's value, else the argument as written, for the claim
-/// reader to read as a constant the code declares, or to report it can't.
+/// reader to read as a constant the code declares, or to report it can't. An interpolated string has its
+/// <paramref name="Parts"/>, so one made of constants is read as the string they make.
 /// </summary>
-internal sealed record WrittenValue(string? Literal, string Written);
+internal sealed record WrittenValue(string? Literal, string Written, IReadOnlyList<ValueNode>? Parts = null)
+{
+    /// <summary>A value written in C#: a string literal's value (verbatim, raw and <c>nameof</c> included), an interpolated string's parts.</summary>
+    public static WrittenValue Of(ExpressionSyntax value, string file) =>
+        CSharpReader.ValueOf(value, file).Literal switch
+        {
+            { Kind: "string" } literal => new WrittenValue(literal.Value, value.ToString()),
+            { Kind: "interpolated" } interpolated => new WrittenValue(null, value.ToString(), interpolated.Parts),
+            _ => new WrittenValue(null, value.ToString())
+        };
+
+    /// <summary>Its string, seen from code in <paramref name="from"/>: the literal's, the constant's it names, or the one an interpolated string of constants makes.</summary>
+    public string? TextIn(CodeGraph code, TypeNode from) =>
+        Literal ?? (Parts is { Count: > 0 } parts ? code.InterpolatedOf(parts, from) : code.ConstantOf(Written, from));
+}
 
 /// <summary>A value a call states and where: the name <c>.WithName("ListItems")</c> gives an endpoint.</summary>
 internal sealed record NamedValue(WrittenValue Value, Span At);
@@ -476,8 +492,7 @@ internal sealed class MinimalApiReader : ICodeReader
     }
 
     /// <summary>A value as written, with its string literal's value (verbatim, raw and <c>nameof</c> included) where it is one.</summary>
-    private static WrittenValue Text(ExpressionSyntax value, string file) =>
-        new(CSharpReader.ValueOf(value, file).Literal is { Kind: "string" } literal ? literal.Value : null, value.ToString());
+    private static WrittenValue Text(ExpressionSyntax value, string file) => WrittenValue.Of(value, file);
 
     /// <summary>
     /// What a <c>RequireAuthorization(...)</c> names: a policy's name (a literal, or a constant the claim reader reads), an
@@ -492,20 +507,20 @@ internal sealed class MinimalApiReader : ICodeReader
         {
             switch (argument)
             {
-                case LiteralExpressionSyntax:
-                    policies.Add(Written(argument));
+                case LiteralExpressionSyntax or InterpolatedStringExpressionSyntax:
+                    policies.Add(WrittenValue.Of(argument, file));
                     break;
                 case BaseObjectCreationExpressionSyntax creation:
-                    policies.AddRange(creation.ArgumentList?.Arguments.Select(x => Written(x.Expression)) ?? []);
+                    policies.AddRange(creation.ArgumentList?.Arguments.Select(x => WrittenValue.Of(x.Expression, file)) ?? []);
                     foreach (var assignment in creation.Initializer?.Expressions.OfType<AssignmentExpressionSyntax>() ?? [])
                     {
                         switch ((assignment.Left as IdentifierNameSyntax)?.Identifier.Text)
                         {
                             case "Roles":
-                                roles.Add(Written(assignment.Right));
+                                roles.Add(WrittenValue.Of(assignment.Right, file));
                                 break;
                             case "Policy":
-                                policies.Add(Written(assignment.Right));
+                                policies.Add(WrittenValue.Of(assignment.Right, file));
                                 break;
                         }
                     }
@@ -514,7 +529,7 @@ internal sealed class MinimalApiReader : ICodeReader
                 case AnonymousFunctionExpressionSyntax lambda:
                     roles.AddRange(lambda.DescendantNodes().OfType<InvocationExpressionSyntax>()
                         .Where(x => x.Expression is MemberAccessExpressionSyntax { Name.Identifier.Text: "RequireRole" })
-                        .SelectMany(x => x.ArgumentList.Arguments.Select(a => Written(a.Expression))));
+                        .SelectMany(x => x.ArgumentList.Arguments.Select(a => WrittenValue.Of(a.Expression, file))));
                     break;
                 default:
                     opaque.Add(argument.ToString());
@@ -524,9 +539,6 @@ internal sealed class MinimalApiReader : ICodeReader
 
         return new Authorization(access.Name.Identifier.Text, SpanOf(access.Name, file), roles, policies, opaque);
     }
-
-    private static WrittenValue Written(ExpressionSyntax value) =>
-        new(value is LiteralExpressionSyntax literal && literal.IsKind(Microsoft.CodeAnalysis.CSharp.SyntaxKind.StringLiteralExpression) ? literal.Token.ValueText : null, value.ToString());
 
     /// <summary>
     /// The versions <c>HasApiVersion</c> or <c>MapToApiVersion</c> gives: <c>(1.0)</c>, <c>(1, 0)</c>, <c>("1.0")</c> or
@@ -636,6 +648,19 @@ internal sealed class MinimalApiClaims : IClaimReader
             return model.Endpoints.Count == 0 ? null : Lambda(context, model);
         }
 
+        // A Command or Query is served by the endpoint whose handler dispatches it (DispatchedRequests); one a controller action
+        // dispatches is the controller rules'.
+        if (context.Claim.Designer == "Services" && DispatchedRequests.IsRequest(context.Element))
+        {
+            if (context.Kind == "type.exists" || context.TypeOf(context.Element) is not { } request
+                || DispatchedRequests.Endpoint(context.Code, request, context.Element) is not { Endpoint: { } dispatched } found)
+            {
+                return null;
+            }
+
+            return context.Kind == "endpoint.exists" ? ClaimReading.Found(dispatched, dispatched.At) : ReadAt(context, model, dispatched, found.Handler, found.Owner, request);
+        }
+
         if (context.Kind == "endpoint.exists")
         {
             return Endpoint(context, model);
@@ -675,17 +700,32 @@ internal sealed class MinimalApiClaims : IClaimReader
             return null;
         }
 
-        return context.Kind switch
+        return ReadAt(context, model, endpoint, member, router);
+    }
+
+    /// <summary>
+    /// A claim read at the endpoint that serves it, mapped by <paramref name="router"/> with <paramref name="member"/> its handler.
+    /// A request's endpoint is secured by the request's own type's authorization attributes too (<paramref name="request"/>), as
+    /// its dispatch pipeline reads them.
+    /// </summary>
+    private static ClaimReading? ReadAt(ClaimContext context, MinimalApiModel model, MinimalEndpoint endpoint, MemberNode member, TypeNode router, TypeNode? request = null) =>
+        context.Kind switch
         {
             // MapMethods with several verbs serves each, so the one Verb the designer takes is true when it is any of them.
             "operation.verb" when endpoint.Verb.Contains(',') => endpoint.Verb.Split(',').FirstOrDefault(x => string.Equals(x, context.Expected, StringComparison.OrdinalIgnoreCase)) is { } served
                 ? ClaimReading.Compared(served, endpoint.At, true)
                 : ClaimReading.Compared(endpoint.Verb.Replace(",", ", "), endpoint.At, false),
             "operation.verb" => ClaimReading.Stated(endpoint.Verb, endpoint.At),
+            // A request's Route is the whole route: its group's prefix and its own pattern.
+            "operation.route" when request is not null => endpoint.GroupWritten is not null && endpoint.GroupIn(context.Code) is null
+                ? Unreadable($"The group's prefix is `{endpoint.GroupWritten}`", endpoint.GroupAt ?? endpoint.At)
+                : endpoint.TemplateIn(context.Code) is { } own
+                    ? ClaimReading.Stated(string.Join("/", new[] { endpoint.GroupIn(context.Code), own }.Select(x => x?.Trim('/')).Where(x => !string.IsNullOrEmpty(x))), endpoint.At)
+                    : Unreadable($"The pattern is `{endpoint.Template}`", endpoint.At),
             "operation.route" => endpoint.TemplateIn(context.Code) is { } template
                 ? ClaimReading.Stated(template, endpoint.At)
                 : Unreadable($"The pattern is `{endpoint.Template}`", endpoint.At),
-            "security" or "security.roles" or "security.policy" => Security.Read(context, Levels(context.Code, model, endpoint, member, router), router, endpoint.At),
+            "security" or "security.roles" or "security.policy" => Security.Read(context, Levels(context.Code, model, endpoint, member, router, request), router, endpoint.At),
             // The endpoint's own versions, else its groups', which it serves.
             "operation.versions" => Versioning.Read(context, endpoint.Versions.Count > 0 ? endpoint.Versions : endpoint.GroupVersions, router, endpoint.At),
             "operation.returns" when endpoint.Lambda is not null && member.Type is null => LambdaReturns(context, endpoint, member),
@@ -695,20 +735,21 @@ internal sealed class MinimalApiClaims : IClaimReader
             OpenApi.IgnoreKind => OpenApi.Ignore(model, endpoint, member, router),
             _ => Parameters(context, member)
         };
-    }
 
     private static MinimalEndpoint? EndpointOf(MinimalApiModel model, TypeNode router, MemberNode member) =>
         model.Endpoints.FirstOrDefault(x => x.Router == router.Name && (x.Lambda is { } lambda ? lambda.At == member.At : x.Handler == member.Name));
 
     /// <summary>
     /// The places that may secure an endpoint, most specific first: its own <c>RequireAuthorization</c> or <c>AllowAnonymous</c>,
-    /// its handler's attributes, its group's call, and its router's mapping call (in Program.cs).
+    /// its handler's attributes, its group's call, its router's mapping call (in Program.cs), and for a request it dispatches,
+    /// the request's own type's attributes.
     /// </summary>
-    private static List<Authorization> Levels(CodeGraph code, MinimalApiModel model, MinimalEndpoint endpoint, MemberNode member, TypeNode router) =>
+    private static List<Authorization> Levels(CodeGraph code, MinimalApiModel model, MinimalEndpoint endpoint, MemberNode member, TypeNode router, TypeNode? request) =>
         new[] { endpoint.Authorization }
             .Concat(Security.Attributes(code, member.Attributes, router))
             .Append(endpoint.GroupAuthorization)
             .Append(model.RouterSecurity.GetValueOrDefault(router.Name))
+            .Concat(request is null ? Enumerable.Empty<Authorization>() : Security.OfType(code, request))
             .Append(AppAuthorization.Of(code).Fallback)
             .OfType<Authorization>()
             .ToList();

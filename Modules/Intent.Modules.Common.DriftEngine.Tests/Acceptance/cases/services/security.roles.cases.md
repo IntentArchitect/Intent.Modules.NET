@@ -348,3 +348,198 @@ public class StaffOnlyAttribute : AuthorizeAttribute, IAuthorizationFilter
   ]
 }
 ```
+
+## security-roles-lookup-interpolated-constants
+
+The Operation's `Secured` selects the Security Configuration's Roles, the lookup rather than the text Roles, and the action's `[Authorize]` writes them as an interpolated string of the code's own constants. The claim is the selected roles' names, and the code's roles are the string the constants make: `Admin,Product`.
+
+```json case
+{ "phase": 4, "kinds": ["security.roles", "security"], "requirements": ["R2", "R10"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Api",
+        "elements": [
+          { "id": "security-configuration", "type": "Security Configuration", "name": "Security Configuration",
+            "children": [
+              { "id": "admin-role", "type": "Role", "name": "Admin" },
+              { "id": "product-role", "type": "Role", "name": "Product" }
+            ] },
+          { "id": "products-controller", "type": "Service", "name": "ProductsController",
+            "stereotypes": { "Http Service Settings": { "Route": "api/products" } },
+            "children": [
+              { "id": "activate-product", "type": "Operation", "name": "ActivateProduct",
+                "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "{id}/activate" }, "Secured": { "Security Roles": [{ "ref": "admin-role" }, { "ref": "product-role" }] } },
+                "children": [
+                  { "id": "activate-product-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Security/Permissions.cs
+namespace Shop.Application.Security;
+
+public static class Permissions
+{
+    public const string RoleAdmin = "Admin";
+    public const string RoleProduct = "Product";
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Roles = $"{Permissions.RoleAdmin},{Permissions.RoleProduct}")]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.roles", "element": "activate-product", "outcome": "verified", "expected": "Admin, Product", "actual": "Admin, Product",
+      "at": "src/Api/Controllers/ProductsController.cs:12" },
+    { "kind": "security", "element": "activate-product", "outcome": "verified", "expected": "Secured", "actual": "Secured" }
+  ],
+  "findings": [
+    { "rule": "claim/security.roles", "count": 0 }
+  ]
+}
+```
+
+## security-roles-lookup-interpolated-constants-contradicted
+
+The action's interpolated string makes only `Admin`: a role the model selects is missing.
+
+```json case
+{ "phase": 4, "base": "security-roles-lookup-interpolated-constants", "kinds": ["security.roles"], "requirements": ["R10", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Roles = $"{Permissions.RoleAdmin}")]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.roles", "element": "activate-product", "outcome": "contradicted", "expected": "Admin, Product", "actual": "Admin",
+      "at": "src/Api/Controllers/ProductsController.cs:12" }
+  ],
+  "findings": [
+    { "rule": "claim/security.roles", "severity": "error", "subject": "activate-product", "messageContains": "Product" }
+  ]
+}
+```
+
+## interpolated-string-with-a-hole-the-code-doesnt-give
+
+One hole of the interpolated string names a value the in-scope code doesn't declare, so the roles are can't verify, `unreadable`, rather than read from the constants alone.
+
+```json case
+{ "phase": 4, "base": "security-roles-lookup-interpolated-constants", "kinds": ["security.roles"], "cases": ["engine/unreadable"], "requirements": ["R5"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Roles = $"{Permissions.RoleAdmin},{RoleNames.Current}")]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.roles", "element": "activate-product", "outcome": "cantVerify", "reason": "unreadable",
+      "at": "src/Api/Controllers/ProductsController.cs:12" }
+  ]
+}
+```
+
+## constant-interpolated-from-constants
+
+The roles are one constant, itself interpolated from two others. It stands for the string they make.
+
+```json case
+{ "phase": 4, "base": "security-roles-lookup-interpolated-constants", "kinds": ["security.roles"], "requirements": ["R10"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Application/Security/Permissions.cs
+namespace Shop.Application.Security;
+
+public static class Permissions
+{
+    public const string RoleAdmin = "Admin";
+    public const string RoleProduct = "Product";
+    public const string ProductManagers = $"{RoleAdmin},{RoleProduct}";
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Roles = Permissions.ProductManagers)]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.roles", "element": "activate-product", "outcome": "verified", "expected": "Admin, Product", "actual": "Admin, Product" }
+  ]
+}
+```

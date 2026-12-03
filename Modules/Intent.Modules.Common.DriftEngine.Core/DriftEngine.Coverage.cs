@@ -36,6 +36,9 @@ public sealed partial class DriftEngine
     /// <summary>The engine's own configuration on the Codebase Structure designer, which it reads itself.</summary>
     private static readonly string[] EngineStereotypes = ["Drift Scope", "Drift Check"];
 
+    /// <summary>What a stereotype read on anything is read on: another value's, an enclosing folder's or package's.</summary>
+    private const string Anywhere = "*";
+
     /// <summary>What a designer's features are read through, or declared non-checkable by.</summary>
     private sealed class DesignerReads
     {
@@ -43,14 +46,17 @@ public sealed partial class DriftEngine
 
         public HashSet<string> Associations { get; } = new(StringComparer.Ordinal);
 
-        /// <summary>Each stereotype read, with the properties read by name; null when all of them are.</summary>
-        public Dictionary<string, HashSet<string>?> Stereotypes { get; } = new(StringComparer.Ordinal);
+        /// <summary>
+        /// Each stereotype read, by the element or package type it is read on (<see cref="Anywhere"/> for any), with the
+        /// properties read by name; null when all of them are.
+        /// </summary>
+        public Dictionary<(string On, string Name), HashSet<string>?> Stereotypes { get; } = [];
 
         public bool Any => Elements.Count > 0 || Associations.Count > 0 || Stereotypes.Count > 0;
 
-        public void Stereotype(string name, string? property)
+        public void Stereotype(string name, string? property, string on = Anywhere)
         {
-            if (Stereotypes.TryGetValue(name, out var properties))
+            if (Stereotypes.TryGetValue((on, name), out var properties))
             {
                 if (properties is not null && property is not null)
                 {
@@ -58,13 +64,41 @@ public sealed partial class DriftEngine
                 }
                 else if (property is null)
                 {
-                    Stereotypes[name] = null;
+                    Stereotypes[(on, name)] = null;
                 }
 
                 return;
             }
 
-            Stereotypes[name] = property is null ? null : new HashSet<string>(StringComparer.Ordinal) { property };
+            Stereotypes[(on, name)] = property is null ? null : new HashSet<string>(StringComparer.Ordinal) { property };
+        }
+
+        /// <summary>
+        /// Whether the stereotype is read on an owner of the type (on anything, for a null type), and the properties read:
+        /// those read on the type and on anything; null when all of them are.
+        /// </summary>
+        public bool Read(string name, string? on, out HashSet<string>? properties)
+        {
+            properties = new HashSet<string>(StringComparer.Ordinal);
+            var found = false;
+            foreach (var ((type, stereotype), read) in Stereotypes)
+            {
+                if (stereotype != name || on is not null && type != on && type != Anywhere)
+                {
+                    continue;
+                }
+
+                found = true;
+                if (read is null)
+                {
+                    properties = null;
+                    return true;
+                }
+
+                properties?.UnionWith(read);
+            }
+
+            return found;
         }
     }
 
@@ -174,9 +208,18 @@ public sealed partial class DriftEngine
     private IEnumerable<Finding> UnreadStereotypes(string designer, IHasStereotypes owner, string display, Anchor subject, DesignerReads reads,
         Func<string, NonClaim?> covered)
     {
+        // A stereotype is read on the element types whose vocabulary reads it, so a Command's Secured isn't read because an
+        // Operation's is. A package's is read on its type; an association end's on any.
+        var on = owner switch
+        {
+            IAssociationEnd => null,
+            IElement element => element.SpecializationType,
+            IPackage package => package.SpecializationType,
+            _ => null
+        };
         foreach (var stereotype in owner.Stereotypes ?? [])
         {
-            if (!reads.Stereotypes.TryGetValue(stereotype.Name, out var properties))
+            if (!reads.Read(stereotype.Name, on, out var properties))
             {
                 // A pack that reads the stereotype overrides another's non-claim for it, as for an element or a link.
                 if (covered($"stereotype:{stereotype.Name}") is { } whole)
@@ -190,8 +233,11 @@ public sealed partial class DriftEngine
                 // empty, says nothing).
                 if (!AppliedByDesigner(stereotype))
                 {
+                    // Read on other types only, it is named with the type it isn't read on.
                     yield return new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
-                        $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                        on is not null && reads.Read(stereotype.Name, null, out _)
+                            ? $"{display}'s `{stereotype.Name}` stereotype: packs read it on other element types, but none says what it states on {Article(on)} {on} in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason."
+                            : $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                         subject);
                     continue;
                 }
@@ -223,6 +269,8 @@ public sealed partial class DriftEngine
             }
         }
     }
+
+    private static string Article(string noun) => noun.Length > 0 && "AEIOU".Contains(char.ToUpperInvariant(noun[0])) ? "an" : "a";
 
     /// <summary>
     /// The designer applies the stereotype by itself, when an element is created or always (its definition's Apply Mode), not a
@@ -277,12 +325,14 @@ public sealed partial class DriftEngine
     private DesignerReads ReadsOf(string designer)
     {
         var reads = new DesignerReads();
+        var model = Elements(designer);
         foreach (var pack in _packs)
         {
             var vocabulary = pack.Data["vocabulary"]?[designer];
             foreach (var entry in pack.Vocabulary(designer))
             {
-                if (entry["for"]?["element"]?.GetValue<string>() is { } element)
+                var element = entry["for"]?["element"]?.GetValue<string>();
+                if (element is not null)
                 {
                     reads.Elements.Add(element);
                 }
@@ -301,15 +351,35 @@ public sealed partial class DriftEngine
                 {
                     reads.Elements.Add(child);
                 }
+
+                // The stereotypes and properties its expressions name, each on what it is read on: the entry's element type, the
+                // types of those elements' parents, or anything.
+                foreach (var (name, property, receiver) in StereotypeReads(entry.ToJsonString(Unescaped)))
+                {
+                    var selected = model.Where(x => x.SpecializationType == element).ToList();
+                    IEnumerable<string?> types = element is null || receiver == Receiver.Anything ? [Anywhere]
+                        : receiver switch
+                        {
+                            Receiver.Self => [element],
+                            Receiver.Parent => selected.Select(x => x.ParentElement?.SpecializationType),
+                            Receiver.Package => selected.Select(x => x.Package?.SpecializationType),
+                            _ => selected.SelectMany(x => Ancestors(x).Select(a => a.SpecializationType).Append(x.Package?.SpecializationType))
+                        };
+                    foreach (var type in types.OfType<string>().Distinct())
+                    {
+                        reads.Stereotype(name, property, type);
+                    }
+                }
             }
 
-            // The stereotypes and properties its entries' expressions name, and its conventions' for the designer.
-            var text = string.Join("\n", new[] { vocabulary, pack.Data["conventions"]?[designer] }.OfType<JsonNode>().Select(x => x.ToJsonString(Unescaped)));
-            foreach (Match match in StereotypeExpression.Matches(text))
+            // The rest of its vocabulary for the designer, and its conventions, read stereotypes on anything.
+            var rest = (vocabulary as JsonObject)?.Where(x => x.Key != "entries").Select(x => x.Value) ?? [];
+            foreach (var (name, property, _) in StereotypeReads(string.Join("\n", rest.Append(pack.Data["conventions"]?[designer]).OfType<JsonNode>().Select(x => x.ToJsonString(Unescaped)))))
             {
-                var property = match.Groups["property"].Success ? match.Groups["property"].Value : match.Groups["quoted"].Success ? match.Groups["quoted"].Value : null;
-                reads.Stereotype(match.Groups["name"].Value, match.Groups["fn"].Value == "hasStereotype" ? "" : property);
+                reads.Stereotype(name, property);
             }
+
+            var text = string.Join("\n", new[] { vocabulary, pack.Data["conventions"]?[designer] }.OfType<JsonNode>().Select(x => x.ToJsonString(Unescaped)));
 
             foreach (Match match in ChildrenExpression.Matches(text))
             {
@@ -356,7 +426,7 @@ public sealed partial class DriftEngine
 
             if (read.Stereotype is not null)
             {
-                reads.Stereotype(read.Stereotype, read.Property);
+                reads.Stereotype(read.Stereotype, read.Property, read.Element ?? Anywhere);
             }
         }
 
@@ -371,6 +441,95 @@ public sealed partial class DriftEngine
         // hasStereotype reads presence alone, recorded as the empty property; it reads none of the stereotype's values.
         return reads;
     }
+
+    /// <summary>What an expression's stereotype is read on, from how it is written.</summary>
+    private enum Receiver
+    {
+        /// <summary><c>stereotype('Secured')</c>: the element the expression is evaluated for.</summary>
+        Self,
+
+        /// <summary><c>parent.stereotype('Secured')</c>: the element's parent.</summary>
+        Parent,
+
+        /// <summary><c>package.stereotype('Secured')</c>: the element's package.</summary>
+        Package,
+
+        /// <summary><c>enclosing('Schema')</c>: the folders holding the element, and its package.</summary>
+        Enclosing,
+
+        /// <summary>Another value's (<c>item.element.stereotype(...)</c>), or each item's a <c>where</c> or <c>map</c> evaluates its second argument for.</summary>
+        Anything
+    }
+
+    /// <summary>The stereotypes the text's expressions read, each with the property read (empty for presence alone) and what it is read on.</summary>
+    private static IEnumerable<(string Name, string? Property, Receiver On)> StereotypeReads(string text)
+    {
+        var perItem = PerItemArguments(text);
+        foreach (Match match in StereotypeExpression.Matches(text))
+        {
+            var property = match.Groups["property"].Success ? match.Groups["property"].Value : match.Groups["quoted"].Success ? match.Groups["quoted"].Value : null;
+            var receiver = perItem.Any(x => match.Index > x.Start && match.Index < x.End) ? Receiver.Anything
+                : Follows(text, match.Index, "parent.") ? Receiver.Parent
+                : Follows(text, match.Index, "package.") ? Receiver.Package
+                : match.Index > 0 && text[match.Index - 1] == '.' ? Receiver.Anything
+                : match.Groups["fn"].Value == "enclosing" ? Receiver.Enclosing
+                : Receiver.Self;
+            yield return (match.Groups["name"].Value, match.Groups["fn"].Value == "hasStereotype" ? "" : property, receiver);
+        }
+
+        static bool Follows(string text, int index, string prefix) =>
+            index >= prefix.Length && string.CompareOrdinal(text, index - prefix.Length, prefix, 0, prefix.Length) == 0;
+    }
+
+    /// <summary>The elements holding one, nearest first.</summary>
+    private static IEnumerable<IElement> Ancestors(IElement element)
+    {
+        for (var parent = element.ParentElement; parent is not null; parent = parent.ParentElement)
+        {
+            yield return parent;
+        }
+    }
+
+    /// <summary>
+    /// Where each <c>where</c> and <c>map</c> call's second argument is written, which is evaluated with each item of its first as
+    /// the element: <c>map(children('Operation'), stereotype('Http Settings').Route)</c> reads the operations' stereotype.
+    /// </summary>
+    private static List<(int Start, int End)> PerItemArguments(string text)
+    {
+        var spans = new List<(int Start, int End)>();
+        foreach (Match call in PerItemCall.Matches(text))
+        {
+            var depth = 0;
+            var second = -1;
+            for (var i = call.Index + call.Length - 1; i < text.Length; i++)
+            {
+                switch (text[i])
+                {
+                    case '\'':
+                        i = text.IndexOf('\'', i + 1) is var close and >= 0 ? close : text.Length;
+                        break;
+                    case '(':
+                        depth++;
+                        break;
+                    case ',' when depth == 1 && second < 0:
+                        second = i;
+                        break;
+                    case ')' when --depth == 0:
+                        if (second >= 0)
+                        {
+                            spans.Add((second, i));
+                        }
+
+                        i = text.Length;
+                        break;
+                }
+            }
+        }
+
+        return spans;
+    }
+
+    private static readonly Regex PerItemCall = new(@"\b(?:where|map)\(", RegexOptions.Compiled);
 
     /// <summary>Every pack's and extension's non-claims, keyed by designer and feature (<c>""</c> for the whole designer).</summary>
     private List<NonClaim> NonClaims()

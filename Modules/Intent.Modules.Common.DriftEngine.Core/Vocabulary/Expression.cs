@@ -187,8 +187,14 @@ internal sealed class Expression
         var name = Identifier();
         if (name is "where" or "map" && Accept("("))
         {
-            // The second argument is evaluated per item, with the item as self: map(children('Attribute'), name).
-            var list = Coalesce() as IEnumerable<IElement> ?? [];
+            // The second argument is evaluated per item, with the item as self: map(children('Attribute'), name). One element
+            // is a list of it, so a single-select lookup reads as a multi-select one does: map(stereotype('Secured')['Security Policies'], name).
+            var list = Coalesce() switch
+            {
+                IEnumerable<IElement> elements => elements,
+                IElement element => [element],
+                _ => []
+            };
             Expect(",");
             var each = Argument();
             Expect(")");

@@ -550,3 +550,119 @@ app.Run();
   ]
 }
 ```
+
+## stereotype-read-on-another-element-type
+
+A house pack reads `Placement` on a Class. An Enum carrying it isn't read by that: what a stereotype states depends on what it is on, so reading it on one element type says nothing of another. The Enum's is reported, naming the type it isn't read on; the Class's isn't.
+
+```json case
+{ "phase": 2, "cases": ["engine/noVocabulary"], "requirements": ["R6"], "packs": ["intent.core", "intent.domain", "house.shop"], "language": "csharp" }
+```
+
+```json pack house.shop
+{
+  "id": "house.shop",
+  "version": "1.0.0",
+  "engine": "^1.0.0",
+  "requires": [{ "id": "intent.domain", "version": "^1.0.0" }],
+  "languages": ["csharp"],
+  "designers": ["Domain"],
+  "vocabulary": {
+    "Domain": {
+      "entries": [
+        { "kind": "type.location", "for": { "element": "Class", "where": "hasStereotype('Placement')" }, "value": "stereotype('Placement').Path", "dependsOn": "type.exists", "source": "the class's Placement Path" }
+      ]
+    }
+  }
+}
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Placement": { "Path": "src/Domain/Order.cs" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "string" } }
+            ] },
+          { "id": "order-status", "type": "Enum", "name": "OrderStatus",
+            "stereotypes": { "Placement": { "Path": "src/Domain/OrderStatus.cs" } },
+            "children": [
+              { "id": "order-status-placed", "type": "Literal", "name": "Placed" }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString();
+}
+```
+
+```csharp file src/Domain/OrderStatus.cs
+namespace Shop.Domain;
+
+public enum OrderStatus
+{
+    Placed
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "engine/noVocabulary", "severity": "error", "subject": "order-status", "messageContains": "none says what it states on an Enum" },
+    { "rule": "engine/noVocabulary", "subject": "order", "count": 0 }
+  ]
+}
+```
+
+## stereotype-read-through-the-parent
+
+The house pack reads `Placement` on each Attribute's parent (`parent.stereotype('Placement')`). That reads it on the Class holding the attributes, so the Class's isn't reported, while the Enum's, which no attribute's parent is, still is.
+
+```json case
+{ "phase": 2, "base": "stereotype-read-on-another-element-type", "cases": ["engine/noVocabulary"], "requirements": ["R6"], "packs": ["intent.core", "intent.domain", "house.shop"], "language": "csharp" }
+```
+
+```json pack house.shop
+{
+  "id": "house.shop",
+  "version": "1.0.0",
+  "engine": "^1.0.0",
+  "requires": [{ "id": "intent.domain", "version": "^1.0.0" }],
+  "languages": ["csharp"],
+  "designers": ["Domain"],
+  "vocabulary": {
+    "Domain": {
+      "entries": [
+        { "kind": "type.location", "for": { "element": "Attribute", "where": "parent.hasStereotype('Placement')" }, "value": "parent.stereotype('Placement').Path", "dependsOn": "member.exists", "source": "its class's Placement Path" }
+      ]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "engine/noVocabulary", "severity": "error", "subject": "order-status", "messageContains": "on an Enum" },
+    { "rule": "engine/noVocabulary", "subject": "order", "count": 0 }
+  ]
+}
+```

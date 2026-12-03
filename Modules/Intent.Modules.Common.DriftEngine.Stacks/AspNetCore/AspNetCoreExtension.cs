@@ -152,6 +152,24 @@ internal sealed class AspNetCoreClaims : IClaimReader
             context = controller.Context!;
         }
 
+        // A Command or Query is served by the controller action that dispatches it (DispatchedRequests).
+        TypeNode? request = null;
+        if (context.Kind != "type.exists" && context.Claim.Designer == "Services" && DispatchedRequests.IsRequest(context.Element))
+        {
+            var dispatched = Dispatched(context);
+            if (dispatched.Reading is { } reading)
+            {
+                return reading;
+            }
+
+            if (dispatched.Context is null)
+            {
+                return null;
+            }
+
+            (context, request) = (dispatched.Context, dispatched.Request);
+        }
+
         switch (context.Kind)
         {
             case "type.exists":
@@ -163,10 +181,7 @@ internal sealed class AspNetCoreClaims : IClaimReader
                 // its own name (BaseController's [Route("api/[controller]")] routes ActivitiesController at api/activities);
                 // Web API 2's [RoutePrefix] isn't.
                 var type = context.Type!;
-                var route = type.Attributes.FirstOrDefault(x => x.Name is "Route" or "RoutePrefix" && x.Arguments.Count > 0)
-                            ?? (IsController(context.Code, type) && !Binding.WebApi2(context.Code, type)
-                                ? context.Code.Bases(type).Select(b => b.Attributes.FirstOrDefault(x => x.Name == "Route" && x.Arguments.Count > 0)).FirstOrDefault(x => x is not null)
-                                : null);
+                var route = ControllerRoute(context.Code, type);
                 // With none, a controller a conventional route serves is under that route's prefix up to its {controller}: the
                 // routing's convention, not a value the code states, so unmodelled.value doesn't report it.
                 if (route is null && IsController(context.Code, type) && Binding.ConventionalPrefix(context.Code, type) is { } conventional)
@@ -174,7 +189,12 @@ internal sealed class AspNetCoreClaims : IClaimReader
                     return ClaimReading.Defaulted(conventional, type.At, "no route attribute: a conventional route serves its actions");
                 }
 
-                return Value(route is null ? null : Tokens(route.Arguments[0], type.Name, null), route?.At ?? type.At);
+                if (route is null)
+                {
+                    return ClaimReading.Absent(type.At);
+                }
+
+                return Template(context.Code, route, type) is { } template ? Value(Tokens(template, type.Name, null), route.At) : UnreadableRoute(route);
             }
             case "operation.verb":
             {
@@ -204,10 +224,21 @@ internal sealed class AspNetCoreClaims : IClaimReader
             }
             case "operation.route":
             {
-                // The action's own template, from [Route] or the verb attribute; the controller's route is service.route.
+                // The action's own template, from [Route] or the verb attribute; the controller's route is service.route. A
+                // request's action is of the controller that declares it.
                 var member = context.Member!;
-                var owner = context.TypeOf(context.Owner(context.Element)!)!;
+                var owner = request is null ? context.TypeOf(context.Owner(context.Element)!)! : context.Code.Types.First(x => x.Members.Contains(member));
                 var route = Route(context.Code, owner, member);
+                if (route.Unread is { } unread)
+                {
+                    return UnreadableRoute(unread);
+                }
+
+                if (request is not null)
+                {
+                    return RequestRoute(context.Code, owner, route.Route, route.At);
+                }
+
                 // Under a controller with no route of its own, a conventional route's absolute form is its relative one too:
                 // OData's ~/odata/RequestPacks is odata/RequestPacks, as a migrated application's model states it.
                 if (route.Route is ['~', '/', .. var relative] && !new[] { owner }.Concat(context.Code.Bases(owner)).Any(x => x.Attributes.Any(a => a.Name is "Route" or "RoutePrefix" && a.Arguments.Count > 0))
@@ -287,7 +318,9 @@ internal sealed class AspNetCoreClaims : IClaimReader
                         owner, member.At);
                 }
 
+                // A request's own type's attributes secure it too, as its dispatch pipeline reads them ([Authorize] on the command).
                 return Security.Read(context, Security.Attributes(context.Code, member.Attributes, owner).Concat(Security.OfType(context.Code, owner))
+                    .Concat(request is null ? Enumerable.Empty<Authorization>() : Security.OfType(context.Code, request))
                     .Concat(AppAuthorization.Of(context.Code).Controllers).ToList(), owner, member.At);
             }
         }
@@ -365,6 +398,49 @@ internal sealed class AspNetCoreClaims : IClaimReader
         }
 
         return (context.Seeing(x => x.Id == service.Id ? controller : operation is not null && x.Id == operation.Id ? action : null), null);
+    }
+
+    /// <summary>
+    /// A Command's or Query's claim read against the controller action that dispatches it (<see cref="DispatchedRequests"/>), with
+    /// the request's own type; or its reading: the endpoint is the action, or is missing, or several dispatch it. Neither, for one
+    /// a Minimal API handler dispatches, which <see cref="MinimalApiClaims"/> reads.
+    /// </summary>
+    private static (ClaimContext? Context, TypeNode? Request, ClaimReading? Reading) Dispatched(ClaimContext context)
+    {
+        var what = context.Element.SpecializationType.ToLowerInvariant();
+        if (context.TypeOf(context.Element) is not { } request)
+        {
+            return (null, null, ClaimReading.CantVerify("unresolved", $"`{context.Element.Name}`'s own type isn't in the code, so the endpoint that dispatches it can't be found."));
+        }
+
+        if (DispatchedRequests.Endpoint(context.Code, request, context.Element) is not { } endpoint)
+        {
+            var dispatchers = DispatchedRequests.Of(context.Code, request);
+            if (dispatchers.Count > 1)
+            {
+                return (null, request, ClaimReading.CantVerify("ambiguous",
+                    $"{dispatchers.Count} endpoints dispatch `{request.Name}`, and none is named for it: {string.Join(", ", dispatchers.Select(x => $"`{x.Owner.Name}.{x.Handler.Name}`"))}.",
+                    dispatchers[0].Handler.At, dispatchers.Select(x => x.Handler.At).ToList()));
+            }
+
+            return (null, request, context.Kind == "endpoint.exists"
+                ? ClaimReading.Compared("absent", request.At, context.Expected == "absent",
+                    $"`{context.Element.Name}` isn't in the code as an endpoint: no controller action or Minimal API handler dispatches `{request.Name}`. The model states it in the {what}'s Http Settings. Add an endpoint that sends it, or remove its Http Settings.")
+                : ClaimReading.CantVerify("unresolved", $"No controller action or Minimal API handler dispatches `{request.Name}`, so the code doesn't say how the {what} is served.", request.At));
+        }
+
+        if (endpoint.Endpoint is not null)
+        {
+            return (null, request, null);
+        }
+
+        if (context.Kind == "endpoint.exists")
+        {
+            return (null, request, ClaimReading.Found(endpoint.Handler));
+        }
+
+        var element = context.Element.Id;
+        return (context.Seeing(x => x.Id == element ? endpoint.Handler : null), request, null);
     }
 
     /// <summary>The claim's Operation, or its Service, has an HTTP setting: Http Settings, or Http Service Settings.</summary>
@@ -456,18 +532,68 @@ internal sealed class AspNetCoreClaims : IClaimReader
     /// <summary>
     /// The route an action states, relative to its controller's: its <c>[Route]</c> or verb attribute's template; with neither,
     /// the conventional route Web API 2 serves it on, or ASP.NET Core one whose controller has no route either; else none.
+    /// <c>Unread</c> is the attribute when its template is a value the code doesn't give.
     /// </summary>
-    private static (string? Route, Span At) Route(CodeGraph code, TypeNode owner, MemberNode member)
+    private static (string? Route, Span At, AttributeNode? Unread) Route(CodeGraph code, TypeNode owner, MemberNode member)
     {
         var route = member.Attributes.FirstOrDefault(x => x.Name == "Route" && x.Arguments.Count > 0)
                     ?? member.Attributes.FirstOrDefault(x => HttpVerbs.Contains(x.Name) && x.Arguments.Count > 0);
-        if (route is null && Binding.ConventionalRoute(code, owner, member) is { } conventional)
+        if (route is null)
         {
-            return (conventional, member.At);
+            return (Binding.ConventionalRoute(code, owner, member), member.At, null);
         }
 
-        return (route is null ? null : Tokens(route.Arguments[0], owner.Name, member.Name), route?.At ?? member.At);
+        return Template(code, route, owner) is { } template ? (Tokens(template, owner.Name, member.Name), route.At, null) : (null, route.At, route);
     }
+
+    /// <summary>
+    /// A controller's route attribute: its own <c>[Route]</c>, or Web API 2's <c>[RoutePrefix]</c>; with neither, its nearest
+    /// base's <c>[Route]</c>, as ASP.NET Core inherits it and Web API 2 doesn't.
+    /// </summary>
+    private static AttributeNode? ControllerRoute(CodeGraph code, TypeNode type) =>
+        type.Attributes.FirstOrDefault(x => x.Name is "Route" or "RoutePrefix" && x.Arguments.Count > 0)
+        ?? (IsController(code, type) && !Binding.WebApi2(code, type)
+            ? code.Bases(type).Select(b => b.Attributes.FirstOrDefault(x => x.Name == "Route" && x.Arguments.Count > 0)).FirstOrDefault(x => x is not null)
+            : null);
+
+    /// <summary>
+    /// The whole route a Command's or Query's action serves, as its Http Settings Route gives it with no Service's before it: its
+    /// controller's route and its own template (<c>api/products</c> and <c>{id}/activate</c>), or its template alone when that is
+    /// absolute (<c>/api/products/{id}/activate</c>, <c>~/...</c>).
+    /// </summary>
+    private static ClaimReading RequestRoute(CodeGraph code, TypeNode controller, string? action, Span at)
+    {
+        if (action is not null && (action.StartsWith("~/", StringComparison.Ordinal) || action.StartsWith('/')))
+        {
+            return ClaimReading.Stated(action.TrimStart('~').TrimStart('/'), at);
+        }
+
+        string? prefix = null;
+        if (ControllerRoute(code, controller) is { } attribute)
+        {
+            if (Template(code, attribute, controller) is not { } template)
+            {
+                return UnreadableRoute(attribute);
+            }
+
+            prefix = Tokens(template, controller.Name, null);
+        }
+
+        return prefix is null && action is null
+            ? ClaimReading.Absent(at)
+            : ClaimReading.Stated(string.Join("/", new[] { prefix, action }.Select(x => x?.Trim('/')).Where(x => !string.IsNullOrEmpty(x))), at);
+    }
+
+    /// <summary>
+    /// The template a route attribute gives, seen from code in <paramref name="from"/>: a literal's, a string constant's it names
+    /// (<c>[Route(ApiRoutes.Orders)]</c>), or an interpolated string of them. Null when the code doesn't give it.
+    /// </summary>
+    private static string? Template(CodeGraph code, AttributeNode route, TypeNode from) =>
+        route.Values.FirstOrDefault(x => x.Name is null) is { } value ? code.StringOf(value, from) : null;
+
+    private static ClaimReading UnreadableRoute(AttributeNode route) =>
+        ClaimReading.CantVerify("unreadable",
+            $"The code can't read `{route.Values.FirstOrDefault(x => x.Name is null)?.Text}`, the template `[{route.Name}]` gives: it isn't a string constant of the in-scope code.", route.At);
 
     private static ClaimReading Value(string? value, Span at) => value is null ? ClaimReading.Absent(at) : ClaimReading.Stated(value, at);
 
@@ -491,7 +617,7 @@ internal sealed class AspNetCoreClaims : IClaimReader
         }
 
         var owner = context.Code.Types.FirstOrDefault(x => x.Members.Contains(member));
-        var value = name.Literal ?? (owner is null ? null : context.Code.ConstantOf(name.Text, owner));
+        var value = owner is null ? name.Literal : context.Code.StringOf(name, owner);
         return value is not null
             ? ClaimReading.Stated(value, binding.At)
             : ClaimReading.CantVerify("unreadable", $"The code can't read `{name.Text}`, the name `[{binding.Name}]` gives: it isn't a string constant of the in-scope code.", binding.At);

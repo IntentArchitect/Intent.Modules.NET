@@ -266,3 +266,116 @@ public class OrdersController {
   ]
 }
 ```
+
+## security-policies-lookup
+
+The Operation's `Secured` selects the Security Configuration's Policy, the lookup rather than the text Policy. Security Policies selects one, so its value is the Policy itself, not a list; the claim is its name. The action requires it through the code's own constant.
+
+```json case
+{ "phase": 4, "kinds": ["security.policy", "security"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Api",
+        "elements": [
+          { "id": "security-configuration", "type": "Security Configuration", "name": "Security Configuration",
+            "children": [
+              { "id": "my-policy", "type": "Policy", "name": "MyPolicy" }
+            ] },
+          { "id": "products-controller", "type": "Service", "name": "ProductsController",
+            "stereotypes": { "Http Service Settings": { "Route": "api/products" } },
+            "children": [
+              { "id": "activate-product", "type": "Operation", "name": "ActivateProduct",
+                "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "{id}/activate" }, "Secured": { "Security Policies": { "ref": "my-policy" } } },
+                "children": [
+                  { "id": "activate-product-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Security/Permissions.cs
+namespace Shop.Application.Security;
+
+public static class Permissions
+{
+    public const string MyPolicy = "MyPolicy";
+    public const string OtherPolicy = "OtherPolicy";
+}
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Policy = Permissions.MyPolicy)]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.policy", "element": "activate-product", "outcome": "verified", "expected": "MyPolicy", "actual": "MyPolicy",
+      "at": "src/Api/Controllers/ProductsController.cs:12" },
+    { "kind": "security", "element": "activate-product", "outcome": "verified", "expected": "Secured", "actual": "Secured" }
+  ]
+}
+```
+
+## security-policies-lookup-contradicted
+
+The action requires another policy than the one the model selects.
+
+```json case
+{ "phase": 4, "base": "security-policies-lookup", "kinds": ["security.policy"], "requirements": ["R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/ProductsController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Security;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/products")]
+public class ProductsController : ControllerBase
+{
+    [HttpPut("{id}/activate")]
+    [Authorize(Policy = Permissions.OtherPolicy)]
+    public IActionResult ActivateProduct(Guid id) => NoContent();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security.policy", "element": "activate-product", "outcome": "contradicted", "expected": "MyPolicy", "actual": "OtherPolicy",
+      "at": "src/Api/Controllers/ProductsController.cs:12" }
+  ],
+  "findings": [
+    { "rule": "claim/security.policy", "severity": "error", "subject": "activate-product", "messageContains": "OtherPolicy" }
+  ]
+}
+```

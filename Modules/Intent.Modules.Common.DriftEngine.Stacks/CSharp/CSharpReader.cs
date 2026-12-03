@@ -574,11 +574,13 @@ internal static class CSharpReader
             CollectionExpressionSyntax collection => collection.Elements.OfType<ExpressionElementSyntax>().Select(x => x.Expression),
             _ => []
         };
+        var literal = LiteralOf(expression, file, x => ValueOf(x, file));
         return new AttributeValueNode
         {
             Name = name,
             Text = Whitespace.Replace(expression.ToString(), " ").Trim(),
-            Literal = LiteralOf(expression, file, x => ValueOf(x, file))?.Value,
+            Literal = literal?.Value,
+            Parts = literal is { Kind: "interpolated" } ? literal.Parts : [],
             Items = items.Select(x => AttributeValue(x, file)).ToList()
         };
     }

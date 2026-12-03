@@ -108,9 +108,7 @@ internal static class OpenApi
         if (routed is not null)
         {
             var name = Named(routed)!;
-            return name.Literal is { } literal ? ClaimReading.Stated(literal, routed.At)
-                : context.Code.ConstantOf(name.Text, owner) is { } constant ? ClaimReading.Stated(constant, routed.At)
-                : Unreadable(name.Text, routed.At);
+            return context.Code.StringOf(name, owner) is { } text ? ClaimReading.Stated(text, routed.At) : Unreadable(name.Text, routed.At);
         }
 
         return EndpointName(context, member, owner) ?? ClaimReading.Absent(member.At);
@@ -124,9 +122,7 @@ internal static class OpenApi
             return null;
         }
 
-        return value.Literal is { } literal ? ClaimReading.Stated(literal, attribute.At)
-            : context.Code.ConstantOf(value.Text, owner) is { } constant ? ClaimReading.Stated(constant, attribute.At)
-            : Unreadable(value.Text, attribute.At);
+        return context.Code.StringOf(value, owner) is { } text ? ClaimReading.Stated(text, attribute.At) : Unreadable(value.Text, attribute.At);
     }
 
     private static AttributeValueNode? Named(AttributeNode attribute) => attribute.Values.FirstOrDefault(x => x.Name == "Name");

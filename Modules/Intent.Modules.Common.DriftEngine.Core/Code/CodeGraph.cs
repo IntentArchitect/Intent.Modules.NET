@@ -689,6 +689,12 @@ public sealed class AttributeValueNode
     public string? Literal { get; init; }
 
     /// <summary>
+    /// An interpolated string's parts, as <see cref="LiteralNode.Parts"/> gives them, each hole as written: C#'s
+    /// <c>$"{Permissions.RoleAdmin},{Permissions.RoleProduct}"</c>. Empty for anything else.
+    /// </summary>
+    public IReadOnlyList<ValueNode> Parts { get; init; } = [];
+
+    /// <summary>
     /// A list's items: C#'s <c>new[] { ... }</c> or <c>[ ... ]</c>, Java's <c>{ ... }</c>. A Protobuf option's message value
     /// has its fields, each named: <c>get</c> for <c>{ get: "/v1/orders" }</c>.
     /// </summary>
@@ -1474,14 +1480,60 @@ public sealed class CodeGraph
     /// argument is: <c>AuthorizationRoles.Reader</c> for a type's field, a bare name for one of <paramref name="from"/>'s
     /// own. Null when it isn't a name, or the code doesn't give it one string.
     /// </summary>
-    public string? ConstantOf(string name, TypeNode from) => LiteralOf(name, from) is { Kind: "string" } literal ? literal.Value : null;
+    public string? ConstantOf(string name, TypeNode from) => ConstantOf(name, from, 0);
+
+    private string? ConstantOf(string name, TypeNode from, int depth) => LiteralOf(name, from, depth) is { Kind: "string" } literal ? literal.Value : null;
+
+    /// <summary>
+    /// The string an annotation's argument is, as far as the code says without running it: a literal's, a constant's it names
+    /// (<see cref="ConstantOf"/>), or an interpolated string's whose every hole is one (<see cref="InterpolatedOf"/>). Null
+    /// when the code doesn't give it.
+    /// </summary>
+    public string? StringOf(AttributeValueNode value, TypeNode from) =>
+        value.Literal ?? (value.Parts.Count > 0 ? InterpolatedOf(value.Parts, from) : ConstantOf(value.Text, from));
+
+    /// <summary>
+    /// The string an interpolated string written where only text is kept is (an annotation's argument, a constant's
+    /// initializer), when the code gives every hole: a literal, or a constant it names, seen from <paramref name="from"/>.
+    /// <c>$"{Permissions.RoleAdmin},{Permissions.RoleProduct}"</c> is <c>Admin,Product</c>. Null when a hole is anything else.
+    /// </summary>
+    public string? InterpolatedOf(IReadOnlyList<ValueNode> parts, TypeNode from) => InterpolatedOf(parts, from, 0);
+
+    // How many constants deep an interpolated string's holes are followed; a constant built of constants is a level or two.
+    private const int MaxConstantDepth = 8;
+
+    private string? InterpolatedOf(IReadOnlyList<ValueNode> parts, TypeNode from, int depth)
+    {
+        var text = new List<string>();
+        foreach (var part in parts)
+        {
+            var known = part.Literal switch
+            {
+                { Kind: "string" or "char" } literal => literal.Value,
+                { Kind: "interpolated" } nested when depth < MaxConstantDepth => InterpolatedOf(nested.Parts, from, depth + 1),
+                null when depth < MaxConstantDepth => ConstantOf(part.Text, from, depth + 1),
+                _ => null
+            };
+            if (known is null)
+            {
+                return null;
+            }
+
+            text.Add(known);
+        }
+
+        return string.Concat(text);
+    }
 
     /// <summary>
     /// The literal a constant stands for, named as <see cref="ConstantOf"/>'s are: a string, or a number or boolean a
     /// <c>const</c> or <c>readonly</c> (Java's <c>final</c>) field is initialised with (<c>OrderConstraints.DescriptionMaxLength</c>).
-    /// Null when it isn't a name, or the code doesn't give it one value: a field set in a constructor has none until it runs.
+    /// A string interpolated from other constants is the string they make (<c>$"{Prefix}/orders"</c>). Null when it isn't a
+    /// name, or the code doesn't give it one value: a field set in a constructor has none until it runs.
     /// </summary>
-    public LiteralNode? LiteralOf(string name, TypeNode from)
+    public LiteralNode? LiteralOf(string name, TypeNode from) => LiteralOf(name, from, 0);
+
+    private LiteralNode? LiteralOf(string name, TypeNode from, int depth)
     {
         if (!Regex.IsMatch(name, @"^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$"))
         {
@@ -1496,6 +1548,8 @@ public sealed class CodeGraph
         }
 
         return StringOf(value) is { Kind: "string" } text ? text
+            : value.Literal is { Kind: "interpolated" } interpolated && depth < MaxConstantDepth && InterpolatedOf(interpolated.Parts, owner, depth + 1) is { } joined
+                ? new LiteralNode { Kind = "string", Value = joined }
             : value.Literal is { Kind: "number" or "boolean" } literal && member.Modifiers.Any(x => x is "const" or "readonly" or "final") ? literal
             : null;
     }

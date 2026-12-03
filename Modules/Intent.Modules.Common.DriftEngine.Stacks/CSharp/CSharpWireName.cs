@@ -37,7 +37,7 @@ internal sealed class CSharpWireName : IClaimReader
                 continue;
             }
 
-            if ((value.Literal ?? (context.Located<TypeNode>() is { } type ? context.Code.LiteralOf(value.Text, type)?.Value : null)) is not { } name)
+            if ((context.Located<TypeNode>() is { } type ? context.Code.StringOf(value, type) : value.Literal) is not { } name)
             {
                 return ClaimReading.CantVerify("unreadable", $"The code names it `{value.Text}`, which the rule can't read without running the code: it isn't a literal or a constant the code declares.", attribute.At);
             }

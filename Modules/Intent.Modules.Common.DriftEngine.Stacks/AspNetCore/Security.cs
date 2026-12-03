@@ -47,7 +47,7 @@ internal static class Security
             var named = new List<string>();
             foreach (var value in roles ? level.Roles : level.Policies)
             {
-                if ((value.Literal ?? context.Code.ConstantOf(value.Written, from)) is not { } text)
+                if (value.TextIn(context.Code, from) is not { } text)
                 {
                     return ClaimReading.CantVerify("unreadable", $"The code can't read `{value.Written}`, the {what} `{Name(level)}` gives: it isn't a string constant of the in-scope code.", level.At);
                 }
@@ -146,8 +146,8 @@ internal static class Security
             else if (attribute.Name == "Authorize" || ClassOf(code, attribute, from) is not null)
             {
                 yield return new Authorization(attribute.Name, attribute.At,
-                    attribute.Values.Where(x => x.Name == "Roles").Select(x => new WrittenValue(x.Literal, x.Text)).ToList(),
-                    attribute.Values.Where(x => x.Name is null or "Policy").Select(x => new WrittenValue(x.Literal, x.Text)).ToList(),
+                    attribute.Values.Where(x => x.Name == "Roles").Select(x => new WrittenValue(x.Literal, x.Text, x.Parts)).ToList(),
+                    attribute.Values.Where(x => x.Name is null or "Policy").Select(x => new WrittenValue(x.Literal, x.Text, x.Parts)).ToList(),
                     []) { Custom = attribute.Name != "Authorize", Class = attribute.Name == "Authorize" ? null : ClassOf(code, attribute, from) };
             }
         }
