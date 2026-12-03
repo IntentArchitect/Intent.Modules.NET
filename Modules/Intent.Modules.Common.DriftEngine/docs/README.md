@@ -98,7 +98,7 @@ When the house's own code changes what a framework's reading should see, a modul
 
 ## What it reports
 
-Each run adds its drift to the application's drift report (Intent.Common.DriftReporting): a designer's in `Domain (DriftEngine)`, `Services (DriftEngine)` or `User Interface (DriftEngine)`, scope and configuration problems in `Drift Scope (DriftEngine)`. The report holds only drift: an Area appears only when it has a finding. Without a Drift Scope the run only warns.
+Each run adds its drift to the application's drift report (Intent.Common.DriftReporting): a designer's in `Domain`, `Services` or `User Interface`, scope and configuration problems in `Drift Scope`. The report holds only drift: an Area appears only when it has a finding. Without a Drift Scope the run only warns.
 
 Each run also links every element to its code for Intent Architect's **View Code** and **Open in IDE**, and for **Changes Review**, which counts a changed line covered by a link as verified. So an element is linked only to the code its checks verified: a class to its declaration without its members, each member to its own declaration, an association to its navigations and the `HasOne(...).WithMany(...)` and `HasForeignKey(...)` that configure it, and an attribute to its EF Core configuration too. No line holding drift, or code the model doesn't describe, such as an unmodelled method inside a modelled class, is linked to anything. An element whose code holds drift is linked to its file instead, so View Code still opens it, with no lines counted as verified. The links are written to `.intent/model-links.json` on every run, which needs Intent Architect 5.4.2 or later.
 

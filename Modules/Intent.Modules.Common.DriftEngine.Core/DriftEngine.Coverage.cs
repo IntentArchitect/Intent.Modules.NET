@@ -127,7 +127,7 @@ public sealed partial class DriftEngine
                 }
                 else if (elements.Count > 0)
                 {
-                    findings.Add(new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                    findings.Add(new Finding(NoVocabulary, designer, "ModelCode", "error",
                         $"The {designer} designer has {elements.Count} elements, and no installed pack or extension says what any of them states in code, so none of it is checked. Install the module whose extension reads the {designer} designer, or declare it non-checkable with a reason.",
                         new Anchor(Text: designer)));
                 }
@@ -152,7 +152,7 @@ public sealed partial class DriftEngine
                     }
                     else
                     {
-                        findings.Add(new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                        findings.Add(new Finding(NoVocabulary, designer, "ModelCode", "error",
                             $"`{element.Name}` is a {element.SpecializationType}, and no pack says what a {element.SpecializationType} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                             new Anchor(Element: element.Id)));
                     }
@@ -182,7 +182,7 @@ public sealed partial class DriftEngine
                         continue;
                     }
 
-                    findings.Add(new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                    findings.Add(new Finding(NoVocabulary, designer, "ModelCode", "error",
                         $"`{element.Name}`'s {association} to `{end.TypeReference?.Element?.Name ?? end.Name}`: no pack says what a {association} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                         new Anchor(Element: end.Id)));
                 }
@@ -234,7 +234,7 @@ public sealed partial class DriftEngine
                 if (!AppliedByDesigner(stereotype))
                 {
                     // Read on other types only, it is named with the type it isn't read on.
-                    yield return new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                    yield return new Finding(NoVocabulary, designer, "ModelCode", "error",
                         on is not null && reads.Read(stereotype.Name, null, out _)
                             ? $"{display}'s `{stereotype.Name}` stereotype: packs read it on other element types, but none says what it states on {Article(on)} {on} in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason."
                             : $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
@@ -263,7 +263,7 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                yield return new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                yield return new Finding(NoVocabulary, designer, "ModelCode", "error",
                     $"{display}'s `{stereotype.Name}` {name} is `{value}`, and no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                     subject);
             }

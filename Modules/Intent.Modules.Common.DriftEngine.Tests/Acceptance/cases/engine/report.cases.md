@@ -1,12 +1,12 @@
 # engine/report
 
-Findings go through Intent.Common.DriftReporting exactly as Common.Drift's do, in the engine's own Areas so both engines can run on one application (R12). A claim's finding is in the Area `<Designer> (DriftEngine)`, category `ModelCode`; its subject is an `Element` anchor to the innermost model element, so the report links straight to it; and what it was compared with is a `File` anchor (path and line), for a member the code lacks its owner's declaration (R11). Its message names the claim's label and the element, never an id, and says what disagrees and which model property states it, with code in backticks (R14).
+Findings go through Intent.Common.DriftReporting exactly as Common.Drift's do, in an Area named after the designer (R12). A claim's finding is in the Area `<Designer>`, category `ModelCode`; its subject is an `Element` anchor to the innermost model element, so the report links straight to it; and what it was compared with is a `File` anchor (path and line), for a member the code lacks its owner's declaration (R11). Its message names the claim's label and the element, never an id, and says what disagrees and which model property states it, with code in backticks (R14).
 
 The suite's `expect` block asserts a finding's rule, severity, subject and message, not its Area, category or anchors; those are stated here for the hub adapter's own tests.
 
 ## contradiction-names-what-disagrees
 
-The model types `Order.Total` as `decimal`; the code declares a `double`. The one finding is in the `Domain (DriftEngine)` Area, its subject an `Element` anchor to `Total` and its `File` anchor `src/Domain/Order.cs:7`. Its message names the claim's label (type), the element and both values; the line is the finding's file link, so the message doesn't repeat it.
+The model types `Order.Total` as `decimal`; the code declares a `double`. The one finding is in the `Domain` Area, its subject an `Element` anchor to `Total` and its `File` anchor `src/Domain/Order.cs:7`. Its message names the claim's label (type), the element and both values; the line is the finding's file link, so the message doesn't repeat it.
 
 ```json case
 { "phase": 1, "kinds": ["member.type"], "cases": ["engine/report"], "requirements": ["R11", "R12", "R14"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }

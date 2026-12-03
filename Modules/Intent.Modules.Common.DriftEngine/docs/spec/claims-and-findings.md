@@ -147,16 +147,16 @@ A finding is one row of the drift report. Claim outcomes produce most of them; s
 
 ### Onto Intent.Common.DriftReporting
 
-The engine reports through the hub exactly as Common.Drift does, in its own Areas so both engines can run on one application ([R12](requirements.md)).
+The engine reports through the hub exactly as Common.Drift does, in an Area named after the designer ([R12](requirements.md)).
 
 | Finding                                                    | Area                        | Category                    | Subject                              | Against                                                    |
 | ---------------------------------------------------------- | --------------------------- | --------------------------- | ------------------------------------ | ---------------------------------------------------------- |
-| A contradicted or can't-verify claim                       | `<Designer> (DriftEngine)`  | `ModelCode`                 | `Element`, the innermost element     | `File` (path and line): where the code states it, or where a missing member belongs; none for a missing type |
-| A model feature with no vocabulary (`engine/noVocabulary`) | `<Designer> (DriftEngine)`  | `ModelCode`                 | `Element`                            | none                                                       |
-| A designer with content and no vocabulary                  | `<Designer> (DriftEngine)`  | `ModelCode`                 | `Text`, the designer                 | none                                                       |
+| A contradicted or can't-verify claim                       | `<Designer>`                | `ModelCode`                 | `Element`, the innermost element     | `File` (path and line): where the code states it, or where a missing member belongs; none for a missing type |
+| A model feature with no vocabulary (`engine/noVocabulary`) | `<Designer>`                | `ModelCode`                 | `Element`                            | none                                                       |
+| A designer with content and no vocabulary                  | `<Designer>`                | `ModelCode`                 | `Text`, the designer                 | none                                                       |
 | An opt-in rule's finding (`optin/*`)                       | the designer the rule names | `ModelCode`                 | `File` (path and line)               | `Element`, the nearest modelled owner, if any              |
-| A reader failure for a file (`engine/readerFailed`)        | `DriftEngine`               | `Code`                      | `File`                               | none                                                       |
-| Scope and configuration (`scope/*`, `config/*`)            | `DriftEngine`               | `Code`                      | `Element` (the scope host) or `Text` | none                                                       |
+| A reader failure for a file (`engine/readerFailed`)        | `Drift Scope`               | `Code`                      | `File`                               | none                                                       |
+| Scope and configuration (`scope/*`, `config/*`)            | `Drift Scope`               | `Code`                      | `Element` (the scope host) or `Text` | none                                                       |
 
 `Rule` on the hub's finding is the finding's `rule`. Claims `blocked` by another aren't separate rows. The hub names an element subject with the elements that own it, each a link: `Order`.`Total`.
 

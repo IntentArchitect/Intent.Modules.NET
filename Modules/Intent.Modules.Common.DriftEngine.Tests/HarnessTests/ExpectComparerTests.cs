@@ -17,7 +17,7 @@ public class ExpectComparerTests
               "dependsOn": { "kind": "member.exists", "element": "order-total" } }
           ],
           "findings": [
-            { "rule": "claim/table.name", "area": "Domain (DriftEngine)", "category": "ModelCode", "severity": "error", "message": "Order's table name is Orders in the model, Order in the code",
+            { "rule": "claim/table.name", "area": "Domain", "category": "ModelCode", "severity": "error", "message": "Order's table name is Orders in the model, Order in the code",
               "subject": { "element": "order" }, "against": [ { "file": "src/OrderConfiguration.cs", "line": 5 } ] }
           ],
           "coverage": { "rows": [], "builtin": {}, "unmatched": {} },

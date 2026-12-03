@@ -354,7 +354,7 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                findings.Add(new Finding(id, code.Designer is null ? ScopeArea : $"{code.Designer} (DriftEngine)", "ModelCode", "error", code.Message,
+                findings.Add(new Finding(id, code.Designer ?? ScopeArea, "ModelCode", "error", code.Message,
                     new Anchor(File: code.At.File, Line: code.At.Line), Against: code.Owner is null ? null : [new Anchor(Element: code.Owner)]));
             }
 

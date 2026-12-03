@@ -33,7 +33,7 @@ Every file it rewrites and every row it writes is listed in the install's output
 
 - No contract file is proposed for deletion.
 - The old AI files are proposed for deletion: the `guardrails-model-sync` rule, the sync-model, configure-drift-check, validate-drift-recipes and reverse-engineer skills, and the recipe guides. Apply those deletions.
-- Findings appear under the engine's Areas of the drift report (`Domain (DriftEngine)`, `Services (DriftEngine)`, …). A model that was clean under v1 is clean under the engine too. One difference shows itself: a model element the code lacks was a pending change v1's contract templates would write, and is now drift, because nothing generates it any more. Add it to the code, or remove it from the model.
+- Findings appear in the drift report under each designer's Area (`Domain`, `Services`, …). A model that was clean under v1 is clean under the engine too. One difference shows itself: a model element the code lacks was a pending change v1's contract templates would write, and is now drift, because nothing generates it any more. Add it to the code, or remove it from the model.
 - If the run finds drift, its errors untick every staged change, the old AI file deletions included. Resolve the findings, or delete those files by hand.
 
 If the application had a Guardrails Contracts module but no recipe files, v1's check was off, so no rows are written. Set up a Drift Scope as the engine's README describes.

@@ -230,11 +230,11 @@ public sealed partial class DriftEngine
         _timings.Add(new Timing(what, Stopwatch.GetElapsedTime(started).TotalMilliseconds, count));
     }
 
-    private const string ScopeArea = "Drift Scope (DriftEngine)";
+    private const string ScopeArea = "Drift Scope";
 
     /// <summary>
     /// The extensions' rules, over in-scope code, the last registered of each id: a module's rule replaces a stock one of its
-    /// id, and the Software Factory log says so. Their Areas are marked as the engine's, like its claims'.
+    /// id, and the Software Factory log says so.
     /// </summary>
     private List<Finding> Rules()
     {
@@ -252,7 +252,6 @@ public sealed partial class DriftEngine
                 // Code a Context row decides is read for the rules, never reported on itself.
                 findings.AddRange(rule.Check(context)
                     .Where(x => x.Subject.File is not { } file || !_codeScope.Includes(file) || _codeScope.Checks(file))
-                    .Select(x => x with { Area = $"{x.Area} (DriftEngine)" })
                     .ToList());
             }
             catch (Exception e)
@@ -2800,7 +2799,7 @@ public sealed partial class DriftEngine
             _ => $"`{display}` {label} can't be verified ({claim.Reason}). {reading.Detail}"
         };
 
-        return new Finding($"claim/{claim.Kind}", $"{claim.Area} (DriftEngine)", "ModelCode", "error", message, new Anchor(Element: claim.Element), [claim.Kind])
+        return new Finding($"claim/{claim.Kind}", claim.Area, "ModelCode", "error", message, new Anchor(Element: claim.Element), [claim.Kind])
         {
             Corrections = claim.Outcome == "contradicted" ? reading.Corrections : []
         };

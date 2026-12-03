@@ -22,7 +22,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
     /// </summary>
     internal static class DriftEngineReport
     {
-        private const string ScopeArea = "Drift Scope (DriftEngine)";
+        private const string ScopeArea = "Drift Scope";
 
         /// <summary>
         /// The designers the engine reads, by the name packs give them. The ids are each designer module's own

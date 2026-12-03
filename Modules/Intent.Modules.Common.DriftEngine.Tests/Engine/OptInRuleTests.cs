@@ -60,7 +60,7 @@ public class OptInRuleTests
         var result = Run("""{ "Opt-in Rules": [ { "Rule": "optin/house.handler" } ] }""");
         var findings = result.Findings.Where(x => x.Rule == "optin/house.handler").ToList();
         findings.Select(x => x.Subject.File).ShouldBe(["src/Domain/LegacyHandler.cs", "src/Domain/PlaceOrderHandler.cs"]);
-        findings.ShouldAllBe(x => x.Severity == "error" && x.Area == "Domain (DriftEngine)" && x.Subject.Line == 3);
+        findings.ShouldAllBe(x => x.Severity == "error" && x.Area == "Domain" && x.Subject.Line == 3);
     }
 
     [Fact]
