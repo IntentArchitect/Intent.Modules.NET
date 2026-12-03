@@ -524,6 +524,16 @@
       "phase": "later"
     },
     {
+      "kind": "service.lifetime",
+      "label": "lifetime",
+      "area": "structure",
+      "valueType": "text",
+      "comparer": "ignoreCase",
+      "stated": "whenSet",
+      "existence": false,
+      "phase": "later"
+    },
+    {
       "kind": "intent.raises",
       "label": "raises",
       "area": "behaviour",
@@ -1118,6 +1128,7 @@
     "intent.grpc",
     "intent.dataannotations",
     "intent.beanvalidation",
-    "intent.fluentvalidation"
+    "intent.fluentvalidation",
+    "intent.dependencyinjection"
   ]
 }

@@ -8,8 +8,9 @@ public sealed class ClaimContext
 {
     private readonly DriftEngine _engine;
     private readonly Func<ClaimReading?>? _next;
+    private readonly Func<IElement, object?>? _seen;
 
-    internal ClaimContext(DriftEngine engine, Claim claim, CodeGraph code, CodeScope scope, Func<ClaimReading?>? next = null)
+    internal ClaimContext(DriftEngine engine, Claim claim, CodeGraph code, CodeScope scope, Func<ClaimReading?>? next = null, Func<IElement, object?>? seen = null)
     {
         _engine = engine;
         Claim = claim;
@@ -17,7 +18,17 @@ public sealed class ClaimContext
         Scope = scope;
         Model = new ModelContext(engine);
         _next = next;
+        _seen = seen;
     }
+
+    /// <summary>
+    /// This claim read against other code than its elements' existence claims located: <paramref name="code"/> gives the type or
+    /// member an element is read as (null keeps what its claim located), and <see cref="Type"/>, <see cref="Member"/>,
+    /// <see cref="Located{T}"/>, <see cref="TypeOf"/>, <see cref="MemberOf"/> and <see cref="LocatedOf"/> answer through it. For
+    /// a framework that serves an element from code other than its own type: ASP.NET Core reads a Service's HTTP claims from the
+    /// controller whose actions delegate to the application service the Service located.
+    /// </summary>
+    public ClaimContext Seeing(Func<IElement, object?> code) => new(_engine, Claim, Code, Scope, _next, code);
 
     /// <summary>
     /// What the claim readers after this one read, as if this one had passed the claim on: a later extension's reader comes
@@ -51,28 +62,35 @@ public sealed class ClaimContext
     public CodeScope Scope { get; }
 
     /// <summary>The type the claim's dependency located, such as a class for its table name.</summary>
-    public TypeNode? Type => _engine.LocatedType(Claim);
+    public TypeNode? Type => Seen(_engine.DependencyOf(Claim)?.Source) as TypeNode ?? _engine.LocatedType(Claim);
 
     /// <summary>The member the claim's dependency located, such as an attribute's property or an operation's method.</summary>
-    public MemberNode? Member => _engine.LocatedMember(Claim);
+    public MemberNode? Member => Seen(_engine.DependencyOf(Claim)?.Source) as MemberNode ?? _engine.LocatedMember(Claim);
 
     /// <summary>
     /// What the claims this one waits on located, nearest first, that is a <typeparamref name="T"/>: a type, a member, or
     /// whatever an extension's existence claim found (<see cref="ClaimReading.Found(object, Span)"/>).
     /// </summary>
-    public T? Located<T>() where T : class => _engine.Located<T>(Claim);
+    public T? Located<T>() where T : class => _engine.Located<T>(Claim, _seen);
 
     /// <summary>What an element is a member of: its parent, or for an association end, the element at the other end.</summary>
     public IElement? Owner(IElement element) => DriftEngine.Owner(element);
 
     /// <summary>The type an element's <c>type.exists</c> claim located, or null when none did.</summary>
-    public TypeNode? TypeOf(IElement element) => _engine.TypeOf(Claim.Designer, element);
+    public TypeNode? TypeOf(IElement element) => Seen(element) as TypeNode ?? _engine.TypeOf(Claim.Designer, element);
 
     /// <summary>The member an element's <c>member.exists</c> claim located, or null when none did.</summary>
-    public MemberNode? MemberOf(IElement element) => _engine.MemberOf(Claim.Designer, element);
+    public MemberNode? MemberOf(IElement element) => Seen(element) as MemberNode ?? _engine.MemberOf(Claim.Designer, element);
 
     /// <summary>What an element's existence claim of <paramref name="kind"/> located, in any designer; null when nothing did.</summary>
-    public object? LocatedOf(IElement element, string kind, string? designer = null) => _engine.Locate(designer ?? Claim.Designer, element, kind);
+    public object? LocatedOf(IElement element, string kind, string? designer = null) => kind switch
+    {
+        "type.exists" when Seen(element) is TypeNode type => type,
+        "member.exists" when Seen(element) is MemberNode member => member,
+        _ => _engine.Locate(designer ?? Claim.Designer, element, kind)
+    };
+
+    private object? Seen(IElement? element) => element is null ? null : _seen?.Invoke(element);
 
     /// <summary>Another claim on an element, of this claim's designer or another.</summary>
     public Claim? ClaimOn(IElement element, string kind, string? designer = null) => _engine.ClaimOn(designer ?? Claim.Designer, element, kind);

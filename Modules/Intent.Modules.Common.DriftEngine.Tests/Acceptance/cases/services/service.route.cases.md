@@ -680,3 +680,178 @@ public abstract class BaseController : ControllerBase
   ]
 }
 ```
+
+## application-service-served-by-its-controller
+
+The Service is an application service of its own name, `OrdersService` (with its `IOrdersService`), which no controller is: the controller that serves it is `OrdersController`, whose actions delegate to it (`_appService.CreateOrder(...)` on `IOrdersService`). Its HTTP claims are read there, the route, verb, endpoint, security and success status, and its signatures from the application service. From a training workshop's Intent-built application, whose 15 HTTP claims each read "`OrdersService` is neither a controller nor a Minimal API router".
+
+```json case
+{ "phase": 4, "kinds": ["service.route", "operation.route", "operation.verb", "endpoint.exists", "security", "operation.status"], "requirements": ["R2", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "orders-service", "type": "Service", "name": "OrdersService",
+            "stereotypes": { "Http Service Settings": { "Route": "api/orders" }, "Secured": {} },
+            "children": [
+              { "id": "create-order", "type": "Operation", "name": "CreateOrder", "typeRef": { "type": "guid" },
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "", "Success Response Code": "201 (Created)" } },
+                "children": [
+                  { "id": "create-order-name", "type": "Parameter", "name": "name", "typeRef": { "type": "string" } }
+                ] },
+              { "id": "find-order-by-id", "type": "Operation", "name": "FindOrderById", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "{id}" } },
+                "children": [
+                  { "id": "find-order-by-id-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Interfaces/IOrdersService.cs
+#nullable enable
+namespace Shop.Application.Interfaces;
+
+public interface IOrdersService
+{
+    Task<Guid> CreateOrder(string name, CancellationToken cancellationToken = default);
+    Task<string> FindOrderById(Guid id, CancellationToken cancellationToken = default);
+}
+```
+
+```csharp file src/Application/Implementation/OrdersService.cs
+#nullable enable
+using Shop.Application.Interfaces;
+
+namespace Shop.Application.Implementation;
+
+public class OrdersService : IOrdersService
+{
+    public async Task<Guid> CreateOrder(string name, CancellationToken cancellationToken = default)
+    {
+        return Guid.NewGuid();
+    }
+
+    public async Task<string> FindOrderById(Guid id, CancellationToken cancellationToken = default)
+    {
+        return id.ToString();
+    }
+}
+```
+
+```csharp file src/Api/Controllers/OrdersController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Interfaces;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/orders")]
+[Authorize]
+public class OrdersController : ControllerBase
+{
+    private readonly IOrdersService _appService;
+
+    public OrdersController(IOrdersService appService)
+    {
+        _appService = appService;
+    }
+
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    public async Task<ActionResult<Guid>> CreateOrder(string name, CancellationToken cancellationToken = default)
+    {
+        var result = await _appService.CreateOrder(name, cancellationToken);
+        return Created(string.Empty, result);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<string>> FindOrderById([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        var result = await _appService.FindOrderById(id, cancellationToken);
+        return Ok(result);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "service.route", "element": "orders-service", "outcome": "verified", "expected": "api/orders", "actual": "api/orders", "at": "src/Api/Controllers/OrdersController.cs:8" },
+    { "kind": "operation.verb", "element": "create-order", "outcome": "verified", "expected": "POST", "at": "src/Api/Controllers/OrdersController.cs:19" },
+    { "kind": "operation.route", "element": "find-order-by-id", "outcome": "verified", "expected": "{id}", "actual": "{id}", "at": "src/Api/Controllers/OrdersController.cs:27" },
+    { "kind": "endpoint.exists", "element": "create-order", "outcome": "verified", "at": "src/Api/Controllers/OrdersController.cs:19" },
+    { "kind": "endpoint.exists", "element": "find-order-by-id", "outcome": "verified", "at": "src/Api/Controllers/OrdersController.cs:27" },
+    { "kind": "security", "element": "create-order", "outcome": "verified", "expected": "Secured", "actual": "Secured" },
+    { "kind": "operation.status", "element": "create-order", "outcome": "verified", "expected": "201", "actual": "201" },
+    { "kind": "member.exists", "element": "create-order", "outcome": "verified", "at": "src/Application/Implementation/OrdersService.cs:8" }
+  ],
+  "others": "verified",
+  "noOtherFindings": true
+}
+```
+
+## application-service-served-by-its-controller-contradicted
+
+The controller that delegates to `OrdersService` moves to `api/sales`, and has no action for `FindOrderById`: its route is the controller's, and the endpoint is missing from it, not from the application service, which still has the method.
+
+```json case
+{ "phase": 4, "base": "application-service-served-by-its-controller", "kinds": ["service.route", "endpoint.exists"], "requirements": ["R2", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/OrdersController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Interfaces;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/sales")]
+[Authorize]
+public class OrdersController : ControllerBase
+{
+    private readonly IOrdersService _appService;
+
+    public OrdersController(IOrdersService appService)
+    {
+        _appService = appService;
+    }
+
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    public async Task<ActionResult<Guid>> CreateOrder(string name, CancellationToken cancellationToken = default)
+    {
+        var result = await _appService.CreateOrder(name, cancellationToken);
+        return Created(string.Empty, result);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "service.route", "element": "orders-service", "outcome": "contradicted", "expected": "api/orders", "actual": "api/sales", "at": "src/Api/Controllers/OrdersController.cs:8" },
+    { "kind": "endpoint.exists", "element": "find-order-by-id", "outcome": "contradicted" },
+    { "kind": "member.exists", "element": "find-order-by-id", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/service.route", "severity": "error", "subject": "orders-service" },
+    { "rule": "claim/endpoint.exists", "severity": "error", "subject": "find-order-by-id", "messageContains": "`OrdersController`, the controller whose actions delegate to `OrdersService`, has no action that calls `OrdersService.FindOrderById`" }
+  ]
+}
+```

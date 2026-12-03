@@ -9,6 +9,7 @@ using Intent.Modules.Common.DriftEngine.Stacks.Constraints;
 using Intent.Modules.Common.DriftEngine.Stacks.Cqrs;
 using Intent.Modules.Common.DriftEngine.Stacks.CSharp;
 using Intent.Modules.Common.DriftEngine.Stacks.DataAnnotations;
+using Intent.Modules.Common.DriftEngine.Stacks.DependencyInjection;
 using Intent.Modules.Common.DriftEngine.Stacks.EfCore;
 using Intent.Modules.Common.DriftEngine.Stacks.FastApi;
 using Intent.Modules.Common.DriftEngine.Stacks.FluentValidation;
@@ -45,7 +46,7 @@ namespace Intent.Modules.Common.DriftEngine.Stacks;
 
 /// <summary>
 /// The extensions shipped with the engine. A language is one (CSharp, XAML, Java, Python, TypeScript): the engine reads no code itself. What the model
-/// states is technology-neutral (Relational, Http, Constraints, Cqrs); how one framework's code states it is a separate extension
+/// states is technology-neutral (Relational, Http, Constraints, Cqrs, DependencyInjection); how one framework's code states it is a separate extension
 /// (EfCore, Jpa and SqlAlchemy, AspNetCore, SpringMvc, FastApi and Nitro, DataAnnotations, BeanValidation and FluentValidation, MediatR, Mediator and Wolverine; Blazor,
 /// MVC views, Jinja and Thymeleaf templates, .NET MAUI, the MVVM Toolkit, Vue, Nuxt, React and Angular for the User Interface designer), each reading the same claims with no
 /// change to the others. A framework's extension answers only when its framework is in the code; otherwise it leaves the claim to another,
@@ -98,7 +99,8 @@ public static class StockExtensions
         new ReactExtension(),
         new AngularExtension(),
         new ProxiesExtension(),
-        new SignalRExtension()
+        new SignalRExtension(),
+        new DependencyInjectionExtension()
     ];
 
     /// <summary>A stock extension by its id, or null.</summary>

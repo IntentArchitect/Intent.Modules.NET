@@ -54,6 +54,7 @@
       "nonClaims": [
         { "for": { "element": "Security Configuration" }, "reason": "Holds the roles Secured stereotypes name; each endpoint's roles are checked." },
         { "for": { "element": "Role" }, "reason": "A role Secured stereotypes name; each endpoint's roles are checked." },
+        { "for": { "element": "Policy" }, "reason": "A policy Secured stereotypes name; each endpoint's policies are checked." },
         { "for": { "element": "Api Version" }, "reason": "Holds the versions Api Version Settings name; each versioned service's and endpoint's versions are checked." },
         { "for": { "element": "Version" }, "reason": "A version Api Version Settings name; each versioned service's and endpoint's versions are checked." }
       ]

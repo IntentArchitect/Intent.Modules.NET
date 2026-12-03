@@ -39,6 +39,7 @@
         "application": { "type": "string", "minLength": 1, "description": "The application the package belongs to; defaults to the application being checked" },
         "referenced": { "type": "boolean", "description": "true: a package referenced from another application (application names it)" },
         "stereotypeDefinitions": { "type": "boolean", "description": "false: the application being checked doesn't have the definitions of this package's stereotypes (their module isn't installed in it), so Intent gives only their stored values, and reading their typed properties throws" },
+        "appliedByDesigner": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "Stereotypes, by name, whose definitions the designer applies by itself (Apply Mode Always), as Service Registration Settings on a Domain Service is; others are applied manually" },
         "stereotypes": { "$ref": "#/$defs/stereotypes" },
         "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
       }

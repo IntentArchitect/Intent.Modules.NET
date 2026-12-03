@@ -296,6 +296,14 @@ public sealed class ModelContext
     public IElement? Owner(IElement element) => DriftEngine.Owner(element);
 
     /// <summary>
+    /// The names an element's type may have in the code, as <c>type.exists</c> looks for them: its own, then its own with each
+    /// suffix its type conventions give (<c>suffixes</c>): a Message <c>CustomerCreated</c> is <c>CustomerCreated</c>,
+    /// <c>CustomerCreatedEvent</c> or <c>CustomerCreatedIntegrationEvent</c>. For matching an element another application owns,
+    /// whose type no claim locates, as the code names it.
+    /// </summary>
+    public IReadOnlyList<string> CodeNames(string designer, IElement element) => _engine.CodeNames(designer, element);
+
+    /// <summary>
     /// What an element, or an association end, links to through associations of one type, such as an Operation's
     /// <c>Perform Invocation</c> targets: each link's target end, for a finding to point at, and the element it targets.
     /// </summary>

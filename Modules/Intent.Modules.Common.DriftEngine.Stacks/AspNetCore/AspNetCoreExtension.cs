@@ -51,11 +51,13 @@ internal sealed class ConventionalRoutes : IDriftRule
                 || !string.IsNullOrWhiteSpace(context.Model.Stereotype(operation, "Http Settings", "Route"))
                 || context.Model.Owner(operation) is not { } service
                 || context.Model.Stereotype(service, "Http Service Settings", "Route") is not { Length: > 0 } serviceRoute
-                || context.TypeOf(Designer, service) is not { } owner
+                || context.TypeOf(Designer, service) is not { } located
+                // An application service is served by the controller whose actions delegate to it (ServedServices).
+                || (AspNetCoreClaims.IsController(context.Code, located) ? located : ServedServices.ControllerOf(context.Code, located)) is not { } owner
                 // Only a controller is served on a conventional route: a Minimal API router maps its own (2026-11-25, a migrated
                 // eShop's router read as served on another project's MapDefaultControllerRoute).
                 || !AspNetCoreClaims.IsController(context.Code, owner)
-                || context.MemberOf(Designer, operation) is not { } member
+                || (owner == located ? context.MemberOf(Designer, operation) : ServedServices.ActionOf(context.Code, owner, located, context.MemberOf(Designer, operation), operation.Name)) is not { } member
                 || !context.Scope.Checks(member.At.File)
                 || Binding.ConventionalRoute(context.Code, owner, member) is not { } conventional
                 || Binding.Normal(conventional[2..]) == Binding.Normal(serviceRoute))
@@ -137,6 +139,17 @@ internal sealed class AspNetCoreClaims : IClaimReader
         if (context.Code.Get<AspNetCoreCode>() is null)
         {
             return null;
+        }
+
+        // A Service whose own type is an application service is served by the controller whose actions delegate to it.
+        if (context.Kind != "type.exists" && Served(context) is { } controller)
+        {
+            if (controller.Reading is { } reading)
+            {
+                return reading;
+            }
+
+            context = controller.Context!;
         }
 
         switch (context.Kind)
@@ -313,6 +326,45 @@ internal sealed class AspNetCoreClaims : IClaimReader
             [] => MinimalApiClaims.Router(context),
             var several => ClaimReading.CantVerify("ambiguous", $"{several.Count} controllers are named `{name}`.", several[0].At, several.Select(x => x.At).ToList())
         };
+    }
+
+    /// <summary>
+    /// The claim read against the controller that serves its Service (<see cref="ServedServices"/>), when the Service's own type
+    /// is neither a controller nor a Minimal API router; or, for an Operation that controller has no action for, its reading:
+    /// the endpoint is missing. Null when the claim is read where its Service located.
+    /// </summary>
+    private static (ClaimContext? Context, ClaimReading? Reading)? Served(ClaimContext context)
+    {
+        if (context.Claim.Designer != "Services" || ServedServices.ServiceOf(context) is not { } service || context.TypeOf(service) is not { } type
+            || IsController(context.Code, type)
+            || context.Code.Get<MinimalApiModel>() is { } minimal && (minimal.Routers.Contains(type.Name) || minimal.Endpoints.Any(x => x.Router == type.Name))
+            || ServedServices.ControllerOf(context.Code, type) is not { } controller)
+        {
+            return null;
+        }
+
+        var operation = context.Element.SpecializationType switch
+        {
+            "Operation" => context.Element,
+            "Parameter" => context.Element.ParentElement,
+            _ => null
+        };
+        MemberNode? action = null;
+        if (operation is not null)
+        {
+            var method = context.MemberOf(operation);
+            action = ServedServices.ActionOf(context.Code, controller, type, method, operation.Name);
+            if (action is null)
+            {
+                var what = method is null ? $"is named `{operation.Name}`" : $"calls `{type.Name}.{method.Name}`";
+                return (null, context.Kind != "endpoint.exists"
+                    ? ClaimReading.CantVerify("unresolved", $"`{controller.Name}`, the controller that serves `{service.Name}`, has no action that {what}.", controller.At)
+                    : ClaimReading.Compared("absent", controller.At, context.Expected == "absent",
+                        $"`{service.Name}.{operation.Name}` isn't in the code as an endpoint: `{controller.Name}`, the controller whose actions delegate to `{type.Name}`, has no action that {what}. The model states it in the operation's Http Settings. Add the action, or remove its Http Settings."));
+            }
+        }
+
+        return (context.Seeing(x => x.Id == service.Id ? controller : operation is not null && x.Id == operation.Id ? action : null), null);
     }
 
     /// <summary>The claim's Operation, or its Service, has an HTTP setting: Http Settings, or Http Service Settings.</summary>

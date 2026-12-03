@@ -1163,3 +1163,122 @@ public record UpdateProductCmd(String name) {
   ]
 }
 ```
+
+## domain-service-parameter-as-its-interface
+
+`Product.CaptureCategoriesAsync` takes the Domain Service `CategoryService`, and the method takes it as `ICategoryService`, the interface the Domain Service's class implements: the designer has no element for the interface, so the Domain Service is how the model states it. Its `string` collection is an `IEnumerable<string>`, as the C# profile writes a collection.
+
+```json case
+{ "phase": 1, "kinds": ["operation.parameters"], "requirements": ["R2", "R43"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "category-service", "type": "Domain Service", "name": "CategoryService" },
+          { "id": "product", "type": "Class", "name": "Product",
+            "children": [
+              { "id": "product-capture-categories", "type": "Operation", "name": "CaptureCategoriesAsync",
+                "children": [
+                  { "id": "product-capture-categories-names", "type": "Parameter", "name": "categoryNames", "typeRef": { "type": "string", "collection": true } },
+                  { "id": "product-capture-categories-service", "type": "Parameter", "name": "categoryService", "typeRef": { "element": "category-service" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Shop.Domain/Services/ICategoryService.cs
+namespace Shop.Domain.Services;
+
+public interface ICategoryService
+{
+}
+```
+
+```csharp file src/Shop.Domain/Services/CategoryService.cs
+namespace Shop.Domain.Services;
+
+public class CategoryService : ICategoryService
+{
+}
+```
+
+```csharp file src/Shop.Domain/Entities/Product.cs
+#nullable enable
+using Shop.Domain.Services;
+
+namespace Shop.Domain.Entities;
+
+public class Product
+{
+    public async Task CaptureCategoriesAsync(IEnumerable<string> categoryNames, ICategoryService categoryService, CancellationToken cancellationToken = default)
+    {
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "product-capture-categories", "outcome": "verified", "at": "src/Shop.Domain/Entities/Product.cs:8" }
+  ],
+  "others": "verified",
+  "noOtherFindings": true
+}
+```
+
+## domain-service-parameter-as-another-interface
+
+The method takes `IPricingService`, an interface the Domain Service's class also implements but not its own: only the interface its language names for it (`ICategoryService`) is the Domain Service.
+
+```json case
+{ "phase": 1, "base": "domain-service-parameter-as-its-interface", "kinds": ["operation.parameters"], "requirements": ["R2", "R43"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Domain/Services/CategoryService.cs
+namespace Shop.Domain.Services;
+
+public interface IPricingService
+{
+}
+
+public class CategoryService : ICategoryService, IPricingService
+{
+}
+```
+
+```csharp file src/Shop.Domain/Entities/Product.cs
+using Shop.Domain.Services;
+
+namespace Shop.Domain.Entities;
+
+public class Product
+{
+    public async Task CaptureCategoriesAsync(IEnumerable<string> categoryNames, IPricingService categoryService, CancellationToken cancellationToken = default)
+    {
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.parameters", "element": "product-capture-categories", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.parameters", "severity": "error", "subject": "product-capture-categories" }
+  ]
+}
+```

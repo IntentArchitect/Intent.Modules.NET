@@ -66,6 +66,12 @@
           "description": "Globs relative to the output folder; placeholders allowed"
         },
         "name": { "type": "string", "description": "The type's name: {Name} is the element's name, with the placeholder filters (I{Name}, {Name|trimEnd:Service}Controller); defaults to the language profile's naming" },
+        "suffixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Words the element's type may add to its name, saying what kind of thing it is (a Message's Event, an Integration Command's Command): with no type of the element's own name, the first suffix with one locates it. A name already ending in a suffix doesn't take it again. Not with `name`. The last pack whose convention for the element type says wins"
+        },
         "find": { "type": "string", "description": "unmodelled.type: optional; a find path that narrows the rule, within the convention's files, to the types it reaches" },
         "files": { "$ref": "#/$defs/files" },
         "states": {

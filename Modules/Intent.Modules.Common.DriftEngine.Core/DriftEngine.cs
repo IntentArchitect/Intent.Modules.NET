@@ -1104,6 +1104,21 @@ public sealed partial class DriftEngine
         return _conventions[key] = merged;
     }
 
+    /// <summary>
+    /// The suffixes its conventions say the element's type may add to its name (a Message's <c>Event</c>), less any its name
+    /// already ends with.
+    /// </summary>
+    private IReadOnlyList<string> Suffixes(string designer, IElement element) =>
+        (Convention(designer, element)?["suffixes"] as JsonArray)?.Select(x => x!.GetValue<string>())
+        .Where(x => x.Length > 0 && !element.Name.EndsWith(x, StringComparison.Ordinal)).ToList() ?? [];
+
+    /// <summary>
+    /// The names an element's type may have in the code, in the order <c>type.exists</c> looks for them: its own, then its own
+    /// with each suffix its conventions give it (<c>CustomerCreated</c>, <c>CustomerCreatedEvent</c>, ...).
+    /// </summary>
+    internal IReadOnlyList<string> CodeNames(string designer, IElement element) =>
+        [element.Name, .. Suffixes(designer, element).Select(x => element.Name + x)];
+
     /// <summary>The kinds an element's type may be: its convention's, else every kind the languages read have.</summary>
     private IReadOnlyList<string> TypeKinds(string designer, IElement element) =>
         (Convention(designer, element)?["typeKinds"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToList()
@@ -1666,6 +1681,9 @@ public sealed partial class DriftEngine
 
     private Claim? Dependency(Claim claim) => claim.Needs is { } needs ? _index.GetValueOrDefault(needs) : null;
 
+    /// <summary>The claim a claim depends on: the existence claim that locates the code it is read from.</summary>
+    internal Claim? DependencyOf(Claim claim) => Dependency(claim);
+
     /// <summary>
     /// The same method on the other side of an interface: for a class's method, the declarations its interfaces have of it;
     /// for an interface's, its implementations'. Of the same name and parameter count.
@@ -1695,7 +1713,11 @@ public sealed partial class DriftEngine
         string NameIn(JsonNode profile) => nameIn.TryGetValue(profile, out var known) ? known : nameIn[profile] = pattern is not null
             ? Naming.Fill(pattern, new Dictionary<string, string> { ["Name"] = element.Name })
             : Naming.InCode(profile, element.Name, kinds);
+        // A suffix of its conventions' that says what kind of thing it is (a Message's Event) may end its type's name, which is
+        // looked for only when no type has the element's own.
+        var suffixes = pattern is null ? Suffixes(claim.Designer, element) : [];
         var names = ReadProfiles().Select(NameIn).Distinct().ToList();
+        names = names.Concat(suffixes.SelectMany(suffix => names.Select(x => x + suffix))).Distinct().ToList();
         var name = string.Join("` or `", names);
         // A location may name the element and its designer folders: src/{FolderPath}/*.ts.
         var folderPath = string.Join("/", Folders(element));
@@ -1704,6 +1726,10 @@ public sealed partial class DriftEngine
             .ToList() ?? [];
         bool Located(TypeNode type) => locations.Count == 0 || type.Files.Any(f => locations.Any(g => g.IsMatch(f)));
         var candidates = TypesNamedIn(NameIn).Where(Located).ToList();
+        foreach (var suffix in suffixes.TakeWhile(_ => candidates.Count == 0))
+        {
+            candidates = TypesNamedIn(profile => NameIn(profile) + suffix).Where(Located).ToList();
+        }
 
         // Designer folders become namespaces, or the folders the files are in: of several types with the name, the one
         // whose namespace or folder ends with most of the element's folders is it. A folder named as a namespace
@@ -2598,6 +2624,45 @@ public sealed partial class DriftEngine
         return null;
     }
 
+    /// <summary>
+    /// As <see cref="Located{T}(Claim)"/>, each dependency's element read as <paramref name="seen"/> gives it, where it gives one
+    /// (<see cref="ClaimContext.Seeing"/>): a Service's controller, an Operation's action.
+    /// </summary>
+    internal T? Located<T>(Claim claim, Func<IElement, object?>? seen) where T : class
+    {
+        if (seen is null)
+        {
+            return Located<T>(claim);
+        }
+
+        var first = Dependency(claim);
+        for (var current = first; current is not null; current = Dependency(current))
+        {
+            var instead = seen(current.Source);
+            if (instead is T own)
+            {
+                return own;
+            }
+
+            if (instead is not null)
+            {
+                continue;
+            }
+
+            if (current == first && _refined.TryGetValue(claim, out var refined) && refined is T refinedOwn)
+            {
+                return refinedOwn;
+            }
+
+            if (LocatedBy(current) is T found)
+            {
+                return found;
+            }
+        }
+
+        return null;
+    }
+
     private object? LocatedBy(Claim claim) =>
         _types.TryGetValue(claim, out var type) ? type : _members.TryGetValue(claim, out var member) ? member : _located.GetValueOrDefault(claim);
 
@@ -2617,14 +2682,26 @@ public sealed partial class DriftEngine
         return LocatedBy(exists);
     }
 
-    internal bool TypeMatches(ITypeReference model, TypeRefNode code) => TypeComparer.Matches(model, code, ProfileOf(code));
+    internal bool TypeMatches(ITypeReference model, TypeRefNode code) => TypeComparer.Matches(model, code, ProfileOf(code), codeOf: IsContractOf);
 
     /// <summary>
     /// The code type is the model's, a type <paramref name="from"/> names by an import's other name being the type it imports
     /// (<c>import type { FormSchema as AcmeFormSchema }</c>, or through a barrel's <c>export { FormSchema as AcmeFormSchema }</c>).
     /// </summary>
     internal bool TypeMatches(ITypeReference model, TypeRefNode code, TypeNode? from) =>
-        TypeComparer.Matches(model, code, ProfileOf(code), from is null ? null : x => _graph.TypeFor(x, from) is { } declared && declared.Name != x.Name ? declared.Name : null);
+        TypeComparer.Matches(model, code, ProfileOf(code), from is null ? null : x => _graph.TypeFor(x, from) is { } declared && declared.Name != x.Name ? declared.Name : null,
+            IsContractOf);
+
+    /// <summary>
+    /// The code type is the element's own contract: the interface its language names for it (C#'s <c>I{Name}</c>) that the class
+    /// its <c>type.exists</c> located implements. A Domain Service <c>CategoryService</c> taken as <c>ICategoryService</c>. A
+    /// located class's interfaces are its code (<see cref="LocateCode"/>), with no element of their own, so a reference to the
+    /// element may be written as it. Not any interface the class has: an entity's <c>IAggregateRoot</c> is no <c>Order</c>.
+    /// </summary>
+    private bool IsContractOf(ICanBeReferencedType element, TypeRefNode code) =>
+        element is IElement own && !code.IsArray
+        && DesignerNames.Select(x => Locate(x, own, "type.exists")).OfType<TypeNode>().FirstOrDefault() is { Kind: not "interface" } located
+        && _graph.Bases(located).Any(x => x.Kind == "interface" && x.Name == code.Name && x.Name == Naming.InCode(ProfileOf(x), own.Name, ["interface"]));
 
     /// <summary>
     /// The collection a type of the code's own is through its bases, its own or an in-scope base's: <c>CreditsCollection :

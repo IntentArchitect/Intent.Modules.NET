@@ -185,10 +185,18 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                yield return new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
-                    $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
-                    subject);
-                continue;
+                // A stereotype the designer applies by itself states nothing by being there: only its properties set away from
+                // their defaults do, each its own finding below (a Domain Service's Service Registration Settings, its scope left
+                // empty, says nothing).
+                if (!AppliedByDesigner(stereotype))
+                {
+                    yield return new Finding(NoVocabulary, $"{designer} (DriftEngine)", "ModelCode", "error",
+                        $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                        subject);
+                    continue;
+                }
+
+                properties = [];
             }
 
             if (properties is null)
@@ -213,6 +221,22 @@ public sealed partial class DriftEngine
                     $"{display}'s `{stereotype.Name}` {name} is `{value}`, and no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                     subject);
             }
+        }
+    }
+
+    /// <summary>
+    /// The designer applies the stereotype by itself, when an element is created or always (its definition's Apply Mode), not a
+    /// developer. False when the application doesn't have its definition, as whether it does can't be told.
+    /// </summary>
+    private static bool AppliedByDesigner(IStereotype stereotype)
+    {
+        try
+        {
+            return stereotype.Definition?.ApplyMode is StereotypeApplyMode.OnElementCreated or StereotypeApplyMode.Always;
+        }
+        catch (ElementException)
+        {
+            return false;
         }
     }
 

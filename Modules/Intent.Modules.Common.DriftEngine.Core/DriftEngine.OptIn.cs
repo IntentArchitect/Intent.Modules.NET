@@ -383,14 +383,21 @@ public sealed partial class DriftEngine
     /// <summary>
     /// <c>scope/unread</c>: each checked file no language reads, by its extension or a framework's claim (code-reader.md,
     /// Claimed files), as nothing in it is checked. The AI sees it and builds a house rule that reads it; code that isn't to
-    /// be checked is taken out of the Drift Scope, or excepted with a reason. A Context row's code is read, not checked.
+    /// be checked is taken out of the Drift Scope, or excepted with a reason. A Context row's code is read, not checked. A
+    /// hidden file (a name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one.
     /// </summary>
     private List<Finding> UnreadFiles()
     {
         var findings = new List<Finding>();
         var matched = new HashSet<(ExceptionRow, string)>();
-        var claimers = _languages.Select(x => x.Language).OfType<IClaimingLanguage>().ToList();
-        foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null).Select(x => x.Path).OrderBy(x => x, StringComparer.Ordinal))
+        // Only a framework the code uses, whose language claimed a file this run, is named as reading some files of the kind: a
+        // .NET application's README.md isn't left unread by Vue's Markdown reader, which reads none of its files.
+        var claiming = _claimed.Values.Select(x => x.Language).ToHashSet(StringComparer.Ordinal);
+        var claimers = _languages.Select(x => x.Language).OfType<IClaimingLanguage>().Where(x => claiming.Contains(x.Name)).ToList();
+        // A hidden file no language reads is a tool's configuration, as a hidden folder is (.gitignore, .editorconfig, .env), and
+        // no designer states anything of it; one a language reads is code like any other (Nitro's dept/.post.ts).
+        foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null && !Path.GetFileName(x.Path).StartsWith('.'))
+                     .Select(x => x.Path).OrderBy(x => x, StringComparer.Ordinal))
         {
             if (_check.Exceptions.LastOrDefault(x => x.Rule == UnreadRule && x.Matches(path, path, null)) is { } exception)
             {

@@ -84,8 +84,8 @@
         "Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
         "Service Proxy": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
-        "Message": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
-        "Integration Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
+        "Message": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false, "suffixes": ["Event", "IntegrationEvent"] },
+        "Integration Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false, "suffixes": ["Command", "IntegrationCommand"] },
         "Eventing DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true },
         "Integration Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false },
         "Domain Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false }

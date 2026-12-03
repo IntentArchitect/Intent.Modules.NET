@@ -232,3 +232,135 @@ public class OrderPaymentSucceededHandler : IHandleMessages<OrderPaymentSucceede
   ]
 }
 ```
+
+## message-named-with-its-kinds-suffix
+
+The Message is `CustomerCreated`, and the code's record says what kind of thing it is: `CustomerCreatedEvent`. With no type of the Message's own name, the Services conventions' suffixes for a Message (`Event`, `IntegrationEvent`) locate it, and the Command's handler publishes it.
+
+```json case
+{ "phase": 4, "kinds": ["intent.publishes", "type.exists"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [
+        {
+          "id": "services", "name": "Ordering.Services",
+          "elements": [
+            { "id": "create-customer-command", "type": "Command", "name": "CreateCustomerCommand", "typeRef": { "type": "guid" },
+              "children": [
+                { "id": "create-customer-command-name", "type": "DTO-Field", "name": "Name", "typeRef": { "type": "string" } }
+              ] }
+          ]
+        },
+        {
+          "id": "eventing", "name": "Ordering.Eventing.Messages", "type": "Eventing Package",
+          "elements": [
+            { "id": "customer-created", "type": "Message", "name": "CustomerCreated",
+              "children": [
+                { "id": "customer-created-name", "type": "Property", "name": "Name", "typeRef": { "type": "string" } }
+              ] }
+          ]
+        }
+      ],
+      "associations": [
+        { "id": "create-customer-publishes-customer-created", "type": "Publish Integration Event",
+          "source": { "element": "create-customer-command" }, "target": { "element": "customer-created" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Application/IntegrationEvents/CustomerCreatedEvent.cs
+#nullable enable
+namespace Ordering.Eventing.Messages;
+
+public record CustomerCreatedEvent
+{
+    public string Name { get; init; } = null!;
+}
+```
+
+```csharp file src/Ordering.Application/Customers/CreateCustomerCommand.cs
+#nullable enable
+namespace Ordering.Application.Customers;
+
+public record CreateCustomerCommand(string Name) : IRequest<Guid>;
+```
+
+```csharp file src/Ordering.Application/Customers/CreateCustomerCommandHandler.cs
+using Ordering.Eventing.Messages;
+
+namespace Ordering.Application.Customers;
+
+public class CreateCustomerCommandHandler(IMessageBus messageBus) : IRequestHandler<CreateCustomerCommand, Guid>
+{
+    public async Task<Guid> Handle(CreateCustomerCommand request, CancellationToken cancellationToken)
+    {
+        messageBus.Publish(new CustomerCreatedEvent { Name = request.Name });
+        return Guid.NewGuid();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "customer-created", "outcome": "verified", "at": "src/Ordering.Application/IntegrationEvents/CustomerCreatedEvent.cs:4" },
+    { "kind": "intent.publishes", "element": "create-customer-publishes-customer-created", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Ordering.Application/Customers/CreateCustomerCommandHandler.cs:9" }
+  ],
+  "others": "verified",
+  "noOtherFindings": true
+}
+```
+
+## message-named-with-another-word
+
+The record is `CustomerCreatedNotice`: `Notice` isn't a suffix the conventions give a Message, so the Message isn't in the code.
+
+```json case
+{ "phase": 4, "base": "message-named-with-its-kinds-suffix", "without": ["src/Ordering.Application/IntegrationEvents/CustomerCreatedEvent.cs"], "kinds": ["type.exists"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.Application/IntegrationEvents/CustomerCreatedNotice.cs
+namespace Ordering.Eventing.Messages;
+
+public record CustomerCreatedNotice
+{
+    public string Name { get; init; } = null!;
+}
+```
+
+```csharp file src/Ordering.Application/Customers/CreateCustomerCommandHandler.cs
+using Ordering.Eventing.Messages;
+
+namespace Ordering.Application.Customers;
+
+public class CreateCustomerCommandHandler(IMessageBus messageBus) : IRequestHandler<CreateCustomerCommand, Guid>
+{
+    public async Task<Guid> Handle(CreateCustomerCommand request, CancellationToken cancellationToken)
+    {
+        messageBus.Publish(new CustomerCreatedNotice { Name = request.Name });
+        return Guid.NewGuid();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "customer-created", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/type.exists", "severity": "error", "subject": "customer-created" }
+  ]
+}
+```

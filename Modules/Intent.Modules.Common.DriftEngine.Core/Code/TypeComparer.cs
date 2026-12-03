@@ -13,7 +13,12 @@ internal static class TypeComparer
     /// The name the code's type is declared with, when the code names it otherwise: an import's other name
     /// (<c>import type { FormSchema as AcmeFormSchema }</c>, or a barrel's <c>export { FormSchema as AcmeFormSchema }</c>).
     /// </param>
-    public static bool Matches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null)
+    /// <param name="codeOf">
+    /// Whether the code's type is a model element's own code by what located it, though not of its name: an interface of the
+    /// class a Domain Service located (<c>ICategoryService</c> for <c>CategoryService</c>).
+    /// </param>
+    public static bool Matches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null,
+        Func<ICanBeReferencedType, TypeRefNode, bool>? codeOf = null)
     {
         if (!model.IsCollection && IsWrittenAs(model, code, profile))
         {
@@ -31,7 +36,7 @@ internal static class TypeComparer
         // A model that names one of the profile's collection forms itself, with its argument (a Type-Definition IQueryable given
         // Brand), states that type as the code writes it, not a collection of its item: IQueryable<Brand> is IQueryable<Brand>.
         if (!model.IsCollection && model.GenericTypeParameters?.Any() == true && CollectionItem(code, profile) is not null && !code.IsArray
-            && ItemMatches(model, code, profile, declared))
+            && ItemMatches(model, code, profile, declared, codeOf))
         {
             return true;
         }
@@ -56,7 +61,7 @@ internal static class TypeComparer
             return false;
         }
 
-        return ItemMatches(model, code, profile, declared);
+        return ItemMatches(model, code, profile, declared, codeOf);
     }
 
     /// <summary>An association end's multiplicity as the designer writes it: <c>1</c>, <c>0..1</c>, <c>*</c> or <c>1..*</c>.</summary>
@@ -77,7 +82,8 @@ internal static class TypeComparer
     }
 
     /// <summary>The code type, past any collection, is the model's type: a primitive as the profile writes it, an element by name.</summary>
-    private static bool ItemMatches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null)
+    private static bool ItemMatches(ITypeReference model, TypeRefNode code, JsonNode profile, Func<TypeRefNode, string?>? declared = null,
+        Func<ICanBeReferencedType, TypeRefNode, bool>? codeOf = null)
     {
         if (model.Element is not { } element)
         {
@@ -112,8 +118,8 @@ internal static class TypeComparer
         // gives every type parameter it isn't told otherwise, is true of any argument, and of one the code leaves to its default
         // (TypeScript's FormCommonConfig for FormCommonConfig<TValues = FormValues>): less precise, but true.
         var arguments = model.GenericTypeParameters?.ToList() ?? [];
-        return !code.IsArray && (Named(element.Name, code) || declared?.Invoke(code) == element.Name) && (arguments.Count == 0 ||
-            code.Arguments.Count <= arguments.Count && arguments.Select((x, i) => IsObject(x) || i < code.Arguments.Count && Matches(x, code.Arguments[i], profile, declared)).All(x => x));
+        return !code.IsArray && (Named(element.Name, code) || declared?.Invoke(code) == element.Name || codeOf?.Invoke(element, code) == true) && (arguments.Count == 0 ||
+            code.Arguments.Count <= arguments.Count && arguments.Select((x, i) => IsObject(x) || i < code.Arguments.Count && Matches(x, code.Arguments[i], profile, declared, codeOf)).All(x => x));
     }
 
     private static bool IsObject(ITypeReference model) => model.Element is { SpecializationType: "Type-Definition", Name: "object" } && !model.IsCollection;

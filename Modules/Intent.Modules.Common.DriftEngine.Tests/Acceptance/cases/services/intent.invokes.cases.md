@@ -405,6 +405,94 @@ public class CreateOrderCommandHandler(
 }
 ```
 
+## another-applications-operation-through-its-async-client
+
+The Command invokes `FindOrderById` of another application's `OrdersService`, which a referenced package models, so no method of this application's is its. The handler calls it through this application's HTTP client, `IOrdersService.FindOrderByIdAsync`: the name .NET's task-based pattern gives its asynchronous form.
+
+```json case
+{ "phase": "later", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Invoicing.Services",
+        "elements": [
+          { "id": "create-invoice-command", "type": "Command", "name": "CreateInvoiceCommand",
+            "children": [
+              { "id": "create-invoice-command-order-id", "type": "DTO-Field", "name": "OrderId", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "create-invoice-invokes-find-order", "type": "Perform Invocation",
+          "source": { "element": "create-invoice-command" }, "target": { "element": "find-order-by-id" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Invoicing", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "ordering-services", "name": "Ordering.Services",
+        "elements": [
+          { "id": "orders-service", "type": "Service", "name": "OrdersService",
+            "children": [
+              { "id": "find-order-by-id", "type": "Operation", "name": "FindOrderById", "typeRef": { "type": "string" },
+                "children": [
+                  { "id": "find-order-by-id-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Invoicing.Application/Invoices/CreateInvoiceCommand.cs
+namespace Invoicing.Application.Invoices;
+
+public record CreateInvoiceCommand(Guid OrderId) : IRequest;
+```
+
+```csharp file src/Invoicing.Application/Invoices/CreateInvoiceCommandHandler.cs
+using Invoicing.Application.IntegrationServices;
+
+namespace Invoicing.Application.Invoices;
+
+public class CreateInvoiceCommandHandler(IOrdersService ordersService) : IRequestHandler<CreateInvoiceCommand>
+{
+    public async Task Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
+    {
+        var order = await ordersService.FindOrderByIdAsync(request.OrderId, cancellationToken);
+    }
+}
+```
+
+```csharp file src/Invoicing.Application/IntegrationServices/IOrdersService.cs
+namespace Invoicing.Application.IntegrationServices;
+
+public interface IOrdersService
+{
+    Task<string> FindOrderByIdAsync(Guid id, CancellationToken cancellationToken = default);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "create-invoice-invokes-find-order", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Invoicing.Application/Invoices/CreateInvoiceCommandHandler.cs:9" }
+  ]
+}
+```
+
 ## blazor-page-calls-service-proxy
 
 eShopCustom's orders page calls the ordering service proxy's `GetOrders` from `OnInitializedAsync`, through the member `@inject` gives it. The `intent.ui` pack gives the vocabulary for a `Call Service Operation Action`, and the Blazor reader reads only the calling Component Operation's method, where it finds the Operation called on the proxy's type (by name or `I<Name>`). Traces ESC-FE-35.

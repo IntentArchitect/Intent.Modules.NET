@@ -450,3 +450,82 @@ public class OrderQueueConsumer : IHostedService
   ]
 }
 ```
+
+## referenced-message-named-with-its-kinds-suffix
+
+Invoicing subscribes to Ordering's Message `CustomerCreated`, which a referenced package models. Its own copy of the message says what kind of thing it is, `CustomerCreatedEvent`, as its handler's `IIntegrationEventHandler<CustomerCreatedEvent>` does: one of the Message's names (`Event`, `IntegrationEvent`), so the handler handles it, and the copy is the copy of it.
+
+```json case
+{ "phase": "later", "kinds": ["subscription.handler", "message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Invoicing.Services",
+        "elements": [
+          { "id": "customer-created-handler", "type": "Integration Event Handler", "name": "CustomerCreatedHandler" }
+        ]
+      }],
+      "associations": [
+        { "id": "handler-subscribes-customer-created", "type": "Subscribe Integration Event",
+          "source": { "element": "customer-created-handler" }, "target": { "element": "customer-created" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Invoicing", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "ordering-eventing", "name": "Ordering.Eventing.Messages", "type": "Eventing Package",
+        "elements": [
+          { "id": "customer-created", "type": "Message", "name": "CustomerCreated",
+            "children": [
+              { "id": "customer-created-name", "type": "Property", "name": "Name", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Invoicing.Application/IntegrationEvents/CustomerCreatedEvent.cs
+#nullable enable
+namespace Ordering.Eventing.Messages;
+
+public record CustomerCreatedEvent
+{
+    public string Name { get; init; } = null!;
+}
+```
+
+```csharp file src/Invoicing.Application/IntegrationEvents/EventHandlers/CustomerCreatedHandler.cs
+using Ordering.Eventing.Messages;
+
+namespace Invoicing.Application.IntegrationEvents.EventHandlers;
+
+public class CustomerCreatedHandler : IIntegrationEventHandler<CustomerCreatedEvent>
+{
+    public async Task HandleAsync(CustomerCreatedEvent message, CancellationToken cancellationToken = default)
+    {
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "handler-subscribes-customer-created", "outcome": "verified",
+      "at": "src/Invoicing.Application/IntegrationEvents/EventHandlers/CustomerCreatedHandler.cs:7" },
+    { "kind": "message.copy", "element": "handler-subscribes-customer-created", "outcome": "verified" }
+  ],
+  "others": "verified",
+  "noOtherFindings": true
+}
+```

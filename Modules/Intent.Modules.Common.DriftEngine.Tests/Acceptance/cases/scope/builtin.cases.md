@@ -323,3 +323,64 @@ Row 2 tries to bring an `obj` folder in. The built-in exclusion still wins, so t
   "filesRead": { "exclude": ["src/Domain/obj/**"] }
 }
 ```
+
+## hidden-files-nothing-reads-arent-unread
+
+A .NET application's whole folder is in scope. Its `.gitignore` and `.editorconfig` are hidden files no language reads: a tool's configuration, as a hidden folder is, so they aren't `scope/unread`. Its migrations folder's `README.md` is unread, and the finding says no installed language reads `.md` files: Vue's Markdown components are read only where a Vite config says so, and nothing in this application does, so that reader isn't named.
+
+```json case
+{ "phase": 1, "cases": ["scope/builtin"], "requirements": ["R22"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "**/*", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+}
+```
+
+```text file .gitignore
+bin/
+obj/
+```
+
+```text file src/.editorconfig
+root = true
+```
+
+```text file src/Infrastructure/Migrations/README.md
+# Migrations
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" }
+  ],
+  "findings": [
+    { "rule": "scope/unread", "subject": ".gitignore:1", "count": 0 },
+    { "rule": "scope/unread", "subject": "src/.editorconfig:1", "count": 0 },
+    { "rule": "scope/unread", "severity": "error", "subject": "src/Infrastructure/Migrations/README.md:1", "messageContains": "no installed language reads `.md` files" }
+  ]
+}
+```

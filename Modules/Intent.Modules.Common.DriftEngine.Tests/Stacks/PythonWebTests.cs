@@ -563,7 +563,8 @@ public class PythonWebTests
 
         var unread = result.Findings.Single(x => x.Rule == "scope/unread");
         unread.Subject.File.ShouldBe("app/static/help.html");
-        unread.Message.ShouldBe("Nothing reads `app/static/help.html`: the Angular and Jinja readers read `.html` files only where their code names one or a folder they declare holds it, and no code does for this one, so nothing in it is checked. Build a house rule that reads it, take it out of the Drift Scope with a reason, or add an exception with a reason to the Root Folder's Drift Check.");
+        // Angular claims nothing in a Python app, so only Jinja is named.
+        unread.Message.ShouldBe("Nothing reads `app/static/help.html`: the Jinja reader reads `.html` files only where their code names one or a folder they declare holds it, and no code does for this one, so nothing in it is checked. Build a house rule that reads it, take it out of the Drift Scope with a reason, or add an exception with a reason to the Root Folder's Drift Check.");
         Errors(Run(Code)).ShouldBeEmpty();
     }
 

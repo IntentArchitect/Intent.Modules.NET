@@ -36,7 +36,7 @@ internal static class Reach
     /// <summary>The source's own methods (<see cref="MessageCode.Units"/>), then what they reach, nearest first.</summary>
     public static IReadOnlyList<(TypeNode Type, MemberNode Member)> From(ClaimContext context, IElement source, out int own)
     {
-        var units = MessageCode.Units(context.Code, source, context.MemberOf, context.TypeOf, context.Owner);
+        var units = MessageCode.Units(context.Code, source, context.MemberOf, context.TypeOf, context.Owner, x => MessageCode.NamesOf(context.Model, x));
         own = units.Count;
         if (context.Code.Get<Cache>() is not { } cache)
         {
@@ -150,7 +150,10 @@ internal sealed class InvocationReader : IClaimReader
         var name = method?.Name ?? target.Name;
         foreach (var (type, member) in reached)
         {
-            foreach (var call in member.Calls.Where(x => x.Name == name))
+            // An operation with no method of its own in the code, another application's that a client of this one calls, is
+            // called by its name, or by the name .NET's task-based pattern gives its asynchronous form: Ordering's
+            // OrdersService.FindOrderById is IOrdersService.FindOrderByIdAsync in Invoicing's HTTP client.
+            foreach (var call in member.Calls.Where(x => x.Name == name || method is null && x.Name == name + "Async"))
             {
                 if (method is not null && (call.Target?.Member == method
                                            || context.Code.Targets(call.Name, call.Receiver, call.ReceiverType, call.Arguments.Count, type).Any(x => x.Member == method))

@@ -222,9 +222,10 @@ internal sealed class SubscriptionReader : IClaimReader
 
         var designer = message.SpecializationType == "Domain Event" ? "Domain" : Subscription.Designer;
         var located = context.LocatedOf(message, "type.exists", designer) as TypeNode;
-        // A service's own copy of a message it shares is the message too.
+        var names = MessageCode.NamesOf(context.Model, message);
+        // A service's own copy of a message it shares is the message too, of its name or with its kind's suffix (CustomerCreatedEvent).
         bool Is(TypeRefNode reference, TypeNode from) =>
-            context.Code.TypeFor(reference, from) is { } resolved ? resolved == located || resolved.Name == message.Name : reference.Name == message.Name;
+            context.Code.TypeFor(reference, from) is { } resolved ? resolved == located || names.Contains(resolved.Name) : names.Contains(reference.Name);
         bool Over(TypeRefNode reference, TypeNode from) => reference.Arguments.Any(x => Is(x, from) || Over(x, from));
 
         // The methods that take the message are where it is handled (a framework's Handle, and the implementation method a
@@ -323,7 +324,7 @@ internal sealed class MessageCopyReader : IClaimReader
             return null;
         }
 
-        var copy = CopyOf(context.Code, handler, message);
+        var copy = CopyOf(context.Code, handler, MessageCode.NamesOf(context.Model, message));
         if (copy is null)
         {
             // A handler that takes no such type is its subscription's finding; one that takes a library's has no copy to read.
@@ -367,7 +368,7 @@ internal sealed class MessageCopyReader : IClaimReader
             // A handler whose class isn't found, or that takes no copy of the message, is its own claims' finding.
             if (subscription.TypeReference?.Element is not IElement message || context.Owner(subscription) is not { } handler
                 || context.LocatedOf(handler, "type.exists", Subscription.Designer) is not TypeNode handlerType
-                || CopyOf(context.Code, handlerType, message) is not { } messageCopy)
+                || CopyOf(context.Code, handlerType, MessageCode.NamesOf(context.Model, message)) is not { } messageCopy)
             {
                 continue;
             }
@@ -432,14 +433,15 @@ internal sealed class MessageCopyReader : IClaimReader
     }
 
     /// <summary>
-    /// The handler's copy of a message: the type of the code of the message's name that it, or a class it derives from, takes
-    /// for it, in a base's type arguments (<c>IIntegrationEventHandler&lt;T&gt;</c>) or a method's parameter. Null for none.
+    /// The handler's copy of a message: the type of the code of one of the message's names (<see cref="MessageCode.NamesOf"/>)
+    /// that it, or a class it derives from, takes for it, in a base's type arguments (<c>IIntegrationEventHandler&lt;T&gt;</c>)
+    /// or a method's parameter. Null for none.
     /// </summary>
-    private static TypeNode? CopyOf(CodeGraph code, TypeNode handler, IElement message) =>
+    private static TypeNode? CopyOf(CodeGraph code, TypeNode handler, IReadOnlyCollection<string> names) =>
         new[] { handler }.Concat(code.Bases(handler))
             .SelectMany(x => x.BaseTypes.Concat(x.Members.Where(m => m.Kind == "method").SelectMany(m => m.Parameters).Select(p => p.Type).OfType<TypeRefNode>()))
             .SelectMany(Nested)
-            .Where(x => x.Name == message.Name)
+            .Where(x => names.Contains(x.Name))
             .Select(x => code.TypeFor(x, handler))
             .OfType<TypeNode>()
             .FirstOrDefault();
@@ -485,15 +487,16 @@ internal sealed class MessageLinkReader : IClaimReader
             return null;
         }
 
-        var units = MessageCode.Units(context.Code, source, context.MemberOf, context.TypeOf, context.Owner);
+        var units = MessageCode.Units(context.Code, source, context.MemberOf, context.TypeOf, context.Owner, x => MessageCode.NamesOf(context.Model, x));
         if (units.Count == 0)
         {
             return ClaimReading.CantVerify("notFound", MessageCode.NotFound(context, source, link));
         }
 
-        var type = MessageCode.TypeOf(context.Code, (designer, element) => context.LocatedOf(element, "type.exists", designer) as TypeNode, link, message);
+        var names = MessageCode.NamesOf(context.Model, message);
+        var type = MessageCode.TypeOf(context.Code, (designer, element) => context.LocatedOf(element, "type.exists", designer) as TypeNode, link, message, names);
         // A publish isn't a send, nor a send a publish, on any bus: NServiceBus's, MassTransit's, MediatR's, Wolverine's.
-        var calls = units.SelectMany(x => MessageCode.Raising(context.Code, x.Type, x.Member, created => MessageCode.Is(context.Code, created, x.Type, type, message.Name))
+        var calls = units.SelectMany(x => MessageCode.Raising(context.Code, x.Type, x.Member, created => MessageCode.Is(context.Code, created, x.Type, type, names))
                 .Where(r => !MessageCode.IsOther(context.Code, r.In, r.Call, link)))
             .ToList();
         MessageCode.Cover(context.Code, calls.Select(x => x.Call));
@@ -510,7 +513,7 @@ internal sealed class MessageLinkReader : IClaimReader
         if (units.SelectMany(x => x.Member.Calls.Select(call => (x.Type, x.Member, Call: call)))
                 .FirstOrDefault(x => (link.Own is not { } own || Interactions.Reach.Words(x.Call.Name).Contains(own))
                     && x.Call.Arguments.Select((a, i) => (Value: a, Index: i))
-                        .Any(a => MessageCode.Untyped(context.Code, x.Type, a.Value, supertypes) && MessageCode.HandsOn(context.Code, x.Type, x.Member, x.Call, a.Index, message.Name)))
+                        .Any(a => MessageCode.Untyped(context.Code, x.Type, a.Value, supertypes) && MessageCode.HandsOn(context.Code, x.Type, x.Member, x.Call, a.Index, names)))
                 is { Call: { } unreadable })
         {
             return ClaimReading.CantVerify("unreadable",
@@ -684,7 +687,8 @@ internal sealed class UnmodelledMessages : IDriftRule
         var queue = new Queue<(IElement Source, TypeNode Type, MemberNode Member, bool Own)>();
         foreach (var source in Sources(context, link))
         {
-            foreach (var unit in MessageCode.Units(context.Code, source, x => context.MemberOf(link.Designer, x), x => context.TypeOf(link.Designer, x), context.Model.Owner))
+            foreach (var unit in MessageCode.Units(context.Code, source, x => context.MemberOf(link.Designer, x), x => context.TypeOf(link.Designer, x), context.Model.Owner,
+                         x => MessageCode.NamesOf(context.Model, x)))
             {
                 if (seen.Add(unit.Member))
                 {
@@ -807,18 +811,20 @@ internal static class MessageCode
     /// <param name="memberOf">The member an element's existence claim located.</param>
     /// <param name="typeOf">The type an element's existence claim located.</param>
     /// <param name="owner">What an element is a member of: for a subscription, its handler.</param>
-    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> Units(CodeGraph code, IElement source, Func<IElement, MemberNode?> memberOf, Func<IElement, TypeNode?> typeOf, Func<IElement, IElement?> owner)
+    /// <param name="names">The names a subscribed message's type may have (<see cref="NamesOf"/>); its own name alone when null.</param>
+    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> Units(CodeGraph code, IElement source, Func<IElement, MemberNode?> memberOf, Func<IElement, TypeNode?> typeOf, Func<IElement, IElement?> owner,
+        Func<IElement, IReadOnlyCollection<string>>? names = null)
     {
         if (source is IAssociationEnd subscription)
         {
             return subscription.TypeReference?.Element is IElement handled
-                ? Handlers(code, owner(subscription) is { } handler ? typeOf(handler) : null, owner(subscription)?.Name, handled.Name)
+                ? Handlers(code, owner(subscription) is { } handler ? typeOf(handler) : null, owner(subscription)?.Name, names?.Invoke(handled) ?? [handled.Name])
                 : [];
         }
 
         if (source.SpecializationType is "Command" or "Query")
         {
-            return Handlers(code, null, null, typeOf(source)?.Name ?? source.Name);
+            return Handlers(code, null, null, [typeOf(source)?.Name ?? source.Name]);
         }
 
         // A Minimal API lambda is no type's member: it runs in its router's, the type its service located.
@@ -833,12 +839,12 @@ internal static class MessageCode
     /// migrated application's data service took its entity of a library message's name, and the move removed the handler's
     /// true sends as missing from it.
     /// </summary>
-    private static IReadOnlyList<(TypeNode Type, MemberNode Member)> Handlers(CodeGraph code, TypeNode? located, string? handler, string message)
+    private static IReadOnlyList<(TypeNode Type, MemberNode Member)> Handlers(CodeGraph code, TypeNode? located, string? handler, IReadOnlyCollection<string> message)
     {
         if (located is not null)
         {
             var taking = located.Members.Where(m => m.Kind == "method" && m.Parameters.Any(p => p.Type is { } x && Mentions(x, message))).ToList();
-            return (taking.Count > 0 ? taking : located.Members.Where(m => Makes(m, x => x.Name == message)).ToList()).Select(m => (located, m)).ToList();
+            return (taking.Count > 0 ? taking : located.Members.Where(m => Makes(m, x => message.Contains(x.Name))).ToList()).Select(m => (located, m)).ToList();
         }
 
         var all = code.Types
@@ -853,7 +859,15 @@ internal static class MessageCode
         return own.Count > 0 ? own : all;
     }
 
-    private static bool Mentions(TypeRefNode type, string name) => type.Name == name || type.Arguments.Any(x => Mentions(x, name));
+    private static bool Mentions(TypeRefNode type, IReadOnlyCollection<string> names) => names.Contains(type.Name) || type.Arguments.Any(x => Mentions(x, names));
+
+    /// <summary>
+    /// The names a message's type may have in the code: its own, then with each suffix the Services (or, for a Domain Event,
+    /// Domain) conventions give its kind (<see cref="ModelContext.CodeNames"/>): Message <c>CustomerCreated</c> is
+    /// <c>CustomerCreatedEvent</c> in an application whose code names its kind.
+    /// </summary>
+    public static IReadOnlyList<string> NamesOf(ModelContext model, IElement message) =>
+        model.CodeNames(message.SpecializationType == "Domain Event" ? "Domain" : Subscription.Designer, message);
 
     /// <summary>
     /// A method that makes the message from what it receives, by a call given it as a type argument: a deserializer's
@@ -1013,13 +1027,14 @@ internal static class MessageCode
     /// returns when the method returns the message: it builds it for its caller (<c>return Task.FromResult(message)</c>).
     /// </summary>
     public static bool HandsOn(CodeGraph code, TypeNode type, MemberNode member, CallNode call, int argument, TypeRefNode message) =>
-        HandsOn(code, type, member, call, argument, message.Name);
+        HandsOn(code, type, member, call, argument, [message.Name]);
 
     /// <inheritdoc cref="HandsOn(CodeGraph, TypeNode, MemberNode, CallNode, int, TypeRefNode)"/>
-    public static bool HandsOn(CodeGraph code, TypeNode type, MemberNode member, CallNode call, int argument, string message) =>
+    /// <param name="message">The names the message's type may have (<see cref="NamesOf"/>).</param>
+    public static bool HandsOn(CodeGraph code, TypeNode type, MemberNode member, CallNode call, int argument, IReadOnlyCollection<string> message) =>
         HandsOn(code, type, member, call, argument, message, new HashSet<MemberNode>(ReferenceEqualityComparer.Instance));
 
-    private static bool HandsOn(CodeGraph code, TypeNode type, MemberNode member, CallNode call, int argument, string message, HashSet<MemberNode> seen)
+    private static bool HandsOn(CodeGraph code, TypeNode type, MemberNode member, CallNode call, int argument, IReadOnlyCollection<string> message, HashSet<MemberNode> seen)
     {
         if (member.Type is { } returns && Mentions(returns, message) && (member.Body?.Returns ?? []).Any(x => x.At.Contains(call.At)))
         {
@@ -1034,7 +1049,7 @@ internal static class MessageCode
     /// The method hands its parameter on: to a call that hands it on, into something it creates, such as an outbox's entry
     /// (<c>new IntegrationEventLogEntry(@event, transactionId)</c>), or into what it keeps (<c>_events = [.._events, item]</c>).
     /// </summary>
-    private static bool Passes(CodeGraph code, TypeNode type, MemberNode member, ParameterNode parameter, string message, HashSet<MemberNode> seen) =>
+    private static bool Passes(CodeGraph code, TypeNode type, MemberNode member, ParameterNode parameter, IReadOnlyCollection<string> message, HashSet<MemberNode> seen) =>
         member.Creations.Any(x => x.Arguments.Concat(x.Initializers.Select(i => i.Value)).Any(v => Names(v, parameter, 0)))
         || (member.Body?.Assignments ?? []).Any(x => Names(x.Value, parameter, 0))
         || member.Calls.Any(call => call.Arguments.Select((x, i) => (Value: x, Index: i)).Any(a => Names(a.Value, parameter, 0) && HandsOn(code, type, member, call, a.Index, message, seen)));
@@ -1210,11 +1225,11 @@ internal static class MessageCode
     }
 
     /// <summary>
-    /// The type handed on is the message: the type the model's element is in the code, or one of its name. Services each keep
-    /// their own copy of a message they share, so a copy of the name is the message too.
+    /// The type handed on is the message: the type the model's element is in the code, or one of its names (<see cref="NamesOf"/>).
+    /// Services each keep their own copy of a message they share, so a copy of the name is the message too.
     /// </summary>
-    public static bool Is(CodeGraph code, TypeRefNode sent, TypeNode from, TypeNode? message, string name) =>
-        code.TypeFor(sent, from) is { } type ? type == message || type.Name == name : sent.Name == name;
+    public static bool Is(CodeGraph code, TypeRefNode sent, TypeNode from, TypeNode? message, IReadOnlyCollection<string> names) =>
+        code.TypeFor(sent, from) is { } type ? type == message || names.Contains(type.Name) : names.Contains(sent.Name);
 
     /// <summary>
     /// The messages the code can raise for a kind of link: each modelled one, as its existence claim located it or by name,
@@ -1232,7 +1247,7 @@ internal static class MessageCode
         foreach (var element in context.Model.Elements(link.Designer, link.Message)
                      .Concat(context.Model.ReferencedElements(link.Designer).Concat(subscribed).Where(x => x.SpecializationType == link.Message)))
         {
-            if (TypeOf(context.Code, (designer, x) => context.LocatedOf(designer, x, "type.exists") as TypeNode, link, element) is { } type)
+            if (TypeOf(context.Code, (designer, x) => context.LocatedOf(designer, x, "type.exists") as TypeNode, link, element, NamesOf(context.Model, element)) is { } type)
             {
                 messages.TryAdd(type, element);
             }
@@ -1261,10 +1276,13 @@ internal static class MessageCode
         return new MessageTypes(messages, bases);
     }
 
-    /// <summary>The type a message element is in the code: where its existence claim located it, or the type of its name.</summary>
-    public static TypeNode? TypeOf(CodeGraph code, Func<string, IElement, TypeNode?> located, MessageLink link, IElement element) =>
+    /// <summary>
+    /// The type a message element is in the code: where its existence claim located it, or the type of the first of its names
+    /// (<see cref="NamesOf"/>) the code has.
+    /// </summary>
+    public static TypeNode? TypeOf(CodeGraph code, Func<string, IElement, TypeNode?> located, MessageLink link, IElement element, IReadOnlyList<string> names) =>
         located(link.Designer, element)
-        ?? code.Types.FirstOrDefault(x => x.Name == element.Name && x.Kind is "class" or "record");
+        ?? names.Select(name => code.Types.FirstOrDefault(x => x.Name == name && x.Kind is "class" or "record")).FirstOrDefault(x => x is not null);
 
     public static TypeNode? Resolve(CodeGraph code, TypeRefNode sent, TypeNode from, IEnumerable<TypeNode> messages) =>
         code.TypeFor(sent, from) is { } type && messages.Contains(type) ? type : null;

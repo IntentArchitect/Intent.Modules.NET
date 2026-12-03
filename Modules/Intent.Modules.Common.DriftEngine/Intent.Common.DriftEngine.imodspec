@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Common.DriftEngine</id>
-  <version>1.0.0-pre.3</version>
+  <version>1.0.0-pre.4</version>
   <supportedClientVersions>[5.4.6-a,6.0.0)</supportedClientVersions>
   <summary>The drift engine: compares a designer's model with hand-written code through stack packs, within a modelled Drift Scope, and reports through Intent.Common.DriftReporting.</summary>
   <description>The drift engine: compares a designer's model with hand-written code through stack packs, within a modelled Drift Scope, and reports through Intent.Common.DriftReporting.</description>

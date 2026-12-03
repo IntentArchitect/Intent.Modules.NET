@@ -26,6 +26,9 @@ internal sealed class FixtureModel
     // The package being built has "stereotypeDefinitions": false: its stereotypes are built as Intent gives them without their definitions.
     private bool _withoutDefinitions;
 
+    // The stereotypes the package being built names in "appliedByDesigner": their definitions' Apply Mode is Always.
+    private HashSet<string> _appliedByDesigner = [];
+
     public static IReadOnlyDictionary<string, IReadOnlyList<IPackage>> Build(JsonNode model) => Build(model, out _);
 
     /// <param name="references">
@@ -151,9 +154,11 @@ internal sealed class FixtureModel
         // A substitute is never created inside another's Returns(), so every value is built first.
         var package = Substitute.For<IPackage>();
         _withoutDefinitions = data["stereotypeDefinitions"]?.GetValue<bool>() == false;
+        _appliedByDesigner = (data["appliedByDesigner"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
         var stereotypes = Stereotypes(data);
         var elements = data.Items("elements").Select(x => Element(x, null, package)).ToList();
         _withoutDefinitions = false;
+        _appliedByDesigner = [];
         package.Id.Returns(data.Text("id"));
         package.Name.Returns(data.Text("name"));
         package.SpecializationType.Returns(data.Text("type") ?? "Package");
@@ -258,11 +263,18 @@ internal sealed class FixtureModel
     private IStereotype Stereotype(string name, JsonObject properties)
     {
         var values = properties.Select(x => Property(x.Key, x.Value)).ToList();
+        var definition = _appliedByDesigner.Contains(name) ? Substitute.For<IStereotypeDefinition>() : null;
+        definition?.ApplyMode.Returns(StereotypeApplyMode.Always);
         var stereotype = Substitute.For<IStereotype>();
         stereotype.Name.Returns(name);
         if (!_withoutDefinitions)
         {
             stereotype.Properties.Returns(values);
+            if (definition is not null)
+            {
+                stereotype.Definition.Returns(definition);
+            }
+
             return stereotype;
         }
 

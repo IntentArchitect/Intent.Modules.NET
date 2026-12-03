@@ -420,3 +420,133 @@ public class Order
   ]
 }
 ```
+
+## stereotype-the-designer-applies-left-unset
+
+The Domain designer applies `Service Registration Settings` to every Domain Service by itself (its Apply Mode), and `CategoryService`'s Service Registration Scope is left empty. Being there, the stereotype states nothing a developer chose, and nothing is set on it, so no pack needs to read it.
+
+```json case
+{ "phase": 1, "cases": ["engine/noVocabulary"], "requirements": ["R6"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain", "appliedByDesigner": ["Service Registration Settings"],
+        "elements": [
+          { "id": "category-service", "type": "Domain Service", "name": "CategoryService",
+            "stereotypes": { "Service Registration Settings": { "Service Registration Scope": "" } } }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Services/CategoryService.cs
+namespace Shop.Domain.Services;
+
+public class CategoryService
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "category-service", "outcome": "verified", "at": "src/Domain/Services/CategoryService.cs:3" }
+  ],
+  "findings": [
+    { "rule": "engine/noVocabulary", "count": 0 }
+  ]
+}
+```
+
+## stereotype-the-designer-applies-with-a-property-set
+
+The same stereotype with its Service Registration Scope set to `Scoped`: a developer chose that, and no pack reads it, so it is reported as the property set, not as the stereotype the designer put there.
+
+```json case
+{ "phase": 1, "base": "stereotype-the-designer-applies-left-unset", "cases": ["engine/noVocabulary"], "requirements": ["R6"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain", "appliedByDesigner": ["Service Registration Settings"],
+        "elements": [
+          { "id": "category-service", "type": "Domain Service", "name": "CategoryService",
+            "stereotypes": { "Service Registration Settings": { "Service Registration Scope": "Scoped" } } }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "engine/noVocabulary", "severity": "error", "subject": "category-service", "messageContains": "`Service Registration Settings` Service Registration Scope is `Scoped`" }
+  ]
+}
+```
+
+## policy-is-not-checked-on-its-own
+
+A `Policy` of the Services designer's Security Configuration is a name the `Secured` stereotypes give: each endpoint's policies are checked (`security.policy`), so the Policy itself is declared non-checkable, as a Role is, and isn't reported.
+
+```json case
+{ "phase": 4, "cases": ["engine/noVocabulary", "scope/coverage"], "requirements": ["R6", "R32"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "security-configuration", "type": "Security Configuration", "name": "Security Configuration",
+            "children": [
+              { "id": "my-policy", "type": "Policy", "name": "MyPolicy" },
+              { "id": "admin-role", "type": "Role", "name": "Admin" }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Api/Program.cs
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddAuthorization(options => options.AddPolicy("MyPolicy", policy => policy.RequireRole("Admin")));
+var app = builder.Build();
+app.Run();
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "engine/noVocabulary", "count": 0 },
+    { "rule": "scope/coverage", "severity": "info", "messageContains": "Policy elements" }
+  ]
+}
+```
