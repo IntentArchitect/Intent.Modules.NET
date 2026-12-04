@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <outputFiles>
   <files>
+    <file relativePath="Api/AzureFunctionsProjectDriftRulesModel.cs" state="ignored" />
+    <file relativePath="Api/CSharpProjectDriftRulesModel.cs" state="ignored" />
+    <file relativePath="Api/JavaScriptProjectDriftRulesModel.cs" state="ignored" />
     <file relativePath="release-notes.md" state="ignored;once-off-generated" />
   </files>
 </outputFiles>

@@ -772,9 +772,11 @@ The Operation has no Success Response Code and the controller returns `noContent
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }

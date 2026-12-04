@@ -920,9 +920,11 @@ What isn't a view states nothing: with the opt-in rules for unmodelled types and
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Web", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files"] } } }
+        ] }]
     }
   }
 }

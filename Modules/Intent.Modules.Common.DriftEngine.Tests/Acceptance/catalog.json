@@ -93,6 +93,16 @@
       "phase": 1
     },
     {
+      "kind": "project.exists",
+      "label": "project",
+      "area": "structure",
+      "valueType": "presence",
+      "comparer": "presence",
+      "stated": "always",
+      "existence": true,
+      "phase": 2
+    },
+    {
       "kind": "member.exists",
       "label": "member",
       "area": "structure",
@@ -1116,6 +1126,7 @@
     "intent.nservicebus",
     "intent.messaging",
     "intent.interactions",
+    "intent.projects",
     "intent.java",
     "intent.python",
     "intent.springmvc",

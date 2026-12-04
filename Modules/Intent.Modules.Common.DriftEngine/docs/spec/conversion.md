@@ -2,7 +2,7 @@
 
 Phase 6 maps every Common.Drift recipe file onto the engine ([R55](requirements.md)), and runs both engines side by side ([R57](requirements.md)). The engine has no recipes (user decision, 2026-11-16: a JSON way of reading code beside C# claim readers was a second system to learn and choose between). So a recipe isn't copied: the fact it reads is the stock reader's, where one reads its kind, and otherwise a claim reader in the house's module. This document fixes what each construct becomes, and which verdicts change and why. The acceptance suite's conversion test keeps it complete: it reads the real recipe files and fails on any construct this map doesn't cover.
 
-The conversion is Intent.Common.Drift 2.0's migration (user decision, 2026-11-23: updating Common.Drift is the whole move). It writes the rows itself, on the first Codebase Structure package's Root Folder, unless the application already has a Drift Scope or Drift Check, and logs each one ([R56](requirements.md)). Its tests read the same five codebases' recipe files.
+The conversion is Intent.Common.Drift 2.0's migration (user decision, 2026-11-23: updating Common.Drift is the whole move). It writes the rows itself, on the first Codebase Structure package's Root Folder, unless the application already has a Drift Scope or Drift Check, and logs each one ([R56](requirements.md)). Its tests read the same five codebases' recipe files. The rows it writes are the engine's 1.x shape, a Drift Scope and a Drift Check: updating Intent.Common.DriftEngine to 2.0 converts the Drift Check into rule elements ([rules.md](rules.md#opt-in-must-be-modelled-rules)), so Common.Drift needs no change for it (guardrails plan, decision 11).
 
 ## What converts into what
 

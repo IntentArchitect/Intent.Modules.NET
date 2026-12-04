@@ -1,6 +1,6 @@
 # optin/unmodelled.endpoint
 
-The opt-in rule that reports a Minimal API endpoint, a lambda or a method group the code maps, that no Operation's `endpoint.exists` claim located (rules.md, "Opt-in must be modelled rules"). It is named by its verb and route. A controller's actions are public methods, which [unmodelled.member](unmodelled.member.cases.md) reports, and a router or controller no Service describes is [unmodelled.type](unmodelled.type.cases.md)'s, so this rule reports only what neither can: an endpoint written as a lambda. By principle 1 it is off until the Root Folder's `Drift Check` lists it, it reads only in-scope code, and each finding can be excepted with a reason (R49).
+The opt-in rule that reports a Minimal API endpoint, a lambda or a method group the code maps, that no Operation's `endpoint.exists` claim located (rules.md, "Opt-in must be modelled rules"). It is named by its verb and route. A controller's actions are public methods, which [unmodelled.member](unmodelled.member.cases.md) reports, and a router or controller no Service describes is [unmodelled.type](unmodelled.type.cases.md)'s, so this rule reports only what neither can: an endpoint written as a lambda. By principle 1 it is off until a Must Be Modelled rule chooses Endpoints, it reads only in-scope code, and each finding can be excepted with a reason (R49).
 
 ## on
 
@@ -29,9 +29,11 @@ The `Orders` Service models `CancelOrder`, which `OrdersApi` maps to the method 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.endpoint" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Endpoints"] } } }
+        ] }]
     }
   }
 }
@@ -112,7 +114,7 @@ public static class OrdersApi
 
 ## off-by-default
 
-The same model and code with no `Opt-in Rules` row: nothing is reported.
+The same model and code with no Must Be Modelled rule choosing Endpoints: nothing is reported.
 
 ```json case
 { "phase": 4, "base": "on", "cases": ["optin/unmodelled.endpoint"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }

@@ -163,9 +163,11 @@ With the opt-in rule for unmodelled values on, a Store the model doesn't mark Pe
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }

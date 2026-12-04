@@ -1,12 +1,12 @@
 # optin/unmodelled.exposed
 
-The opt-in rule that reports an in-scope type an endpoint exposes, a request or response type, that no element describes (rules.md, "Opt-in must be modelled rules"). It replaces eShopCustom Services' exposure check: a type that crosses the API boundary should be in the model, so a consumer's contract and the code can't part ways unseen. By principle 1 the rule is off until the Root Folder's `Drift Check` lists it under `Opt-in Rules`.
+The opt-in rule that reports an in-scope type an endpoint exposes, a request or response type, that no element describes (rules.md, "Opt-in must be modelled rules"). It replaces eShopCustom Services' exposure check: a type that crosses the API boundary should be in the model, so a consumer's contract and the code can't part ways unseen. By principle 1 the rule is off until a Must Be Modelled rule chooses Exposed types.
 
 A pack's `exposed` conventions say where a type is exposed: each find ends at a parameter, and the rule follows the parameter's type to its declaration, which needs the reader's `declared` resolution. A type an element describes is located by that element's claims and is never reported. A finding's subject is the file and the line where the exposed type is declared.
 
 ## off-by-default
 
-The `Orders` router maps two endpoints. `CancelOrderCommand`, the cancel endpoint's body, is a modelled DTO; `ShipOrderCommand`, the ship endpoint's body, isn't modelled. No `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
+The `Orders` router maps two endpoints. `CancelOrderCommand`, the cancel endpoint's body, is a modelled DTO; `ShipOrderCommand`, the ship endpoint's body, isn't modelled. No Must Be Modelled rule turns it on, so nothing is reported (principle 1).
 
 ```json case
 { "phase": 4, "cases": ["optin/unmodelled.exposed"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "house.ordering"], "language": "csharp" }
@@ -145,9 +145,11 @@ The same model and code, with the rule on. `ShipOrderCommand` is the body of an 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.exposed" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Exposed types"] } } }
+        ] }]
     }
   }
 }
@@ -203,9 +205,11 @@ The rule is on, but `ShipOrderCommand` is declared in the shared contracts proje
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Ordering.Contracts/**", "Scope": "Out", "Reason": "Shared contracts, modelled in the Contracts team's own application" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.exposed" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Exposed types"] } } }
+        ] }]
     }
   }
 }
@@ -245,9 +249,11 @@ The Java spike's check: every record the API exposes is a DTO. The house convent
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.exposed" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Exposed types"] } } }
+        ] }]
     }
   }
 }

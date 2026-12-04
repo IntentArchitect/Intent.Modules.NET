@@ -152,7 +152,7 @@ public sealed record Finding(
 /// </param>
 /// <param name="Element">
 /// The element changed: a link's source (an operation, constructor, command or a handler's subscription end), the target end of
-/// a link to remove, the class an attribute is added to, the element a stereotype goes on, or the Drift Check's host.
+/// a link to remove, the class an attribute is added to, the element a stereotype goes on, or the Rule Exception an entry is removed from.
 /// </param>
 public sealed record ModelCorrection(string Kind, string Element)
 {
@@ -177,7 +177,7 @@ public sealed record ModelCorrection(string Kind, string Element)
     /// <summary>Apply <see cref="Stereotype"/> to the element, if it hasn't it, and set each of <see cref="Properties"/>.</summary>
     public const string SetStereotype = "setStereotype";
 
-    /// <summary>Remove <see cref="Entry"/> from row <see cref="Row"/> of the Drift Check's Exceptions, which it matches nothing.</summary>
+    /// <summary>Remove <see cref="Entry"/> from the Rule Exception <see cref="ModelCorrection.Element"/>'s Match, which it matches nothing.</summary>
     public const string RemoveException = "removeException";
 
     /// <summary>For <see cref="AddLink"/>: the association type, as <c>Send Integration Command</c>.</summary>
@@ -266,6 +266,14 @@ public sealed record DriftInput(
     /// a Service Proxy's target operations, and never claimed on, since their code is another application's.
     /// </summary>
     public IReadOnlyDictionary<string, IReadOnlyList<IPackage>> References { get; init; } = new Dictionary<string, IReadOnlyList<IPackage>>();
+
+    /// <summary>
+    /// Each Codebase Structure element's folder, by the element's or package's id, relative to <see cref="OutputFolder"/>
+    /// with <c>/</c> separators, as Intent resolves its output targets: a project's Relative Location, and a solution or
+    /// solution folder that is no folder of its own. Drift Scope rows and rule elements are relative to their element's
+    /// folder. An element it doesn't name is its parent's folder joined with its name.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> FolderPaths { get; init; } = new Dictionary<string, string>();
 
     /// <summary>
     /// Keep what the code's read produced, in this process, for the next run over the same output folder, and reuse what the

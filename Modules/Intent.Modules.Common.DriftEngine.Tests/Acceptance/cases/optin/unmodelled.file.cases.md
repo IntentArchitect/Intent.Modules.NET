@@ -1,12 +1,12 @@
 # optin/unmodelled.file
 
-The opt-in rule that reports an in-scope file in which no claim located anything (rules.md, "Opt-in must be modelled rules"). It replaces eShopCustom's Strict scope mode, where every adopted file had to be owned by the model or excluded. By principle 1 the rule is off until the Root Folder's `Drift Check` lists it under `Opt-in Rules`; scope already keeps out what the team never meant to describe, and an `Exceptions` row with a file glob keeps out the rest, with a reason.
+The opt-in rule that reports an in-scope file in which no claim located anything (rules.md, "Opt-in must be modelled rules"). It replaces eShopCustom's Strict scope mode, where every adopted file had to be owned by the model or excluded. By principle 1 the rule is off until a Must Be Modelled rule chooses Files; scope already keeps out what the team never meant to describe, and an exception with a file glob keeps out the rest, with a reason.
 
 A finding's subject is the file, at line 1.
 
 ## off-by-default
 
-`Order` and `OrderSummary` are modelled, and their files are located by their `type.exists` claims. `OrderingDomainException.cs` and `IdentityService.cs` hold nothing the model describes. No `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
+`Order` and `OrderSummary` are modelled, and their files are located by their `type.exists` claims. `OrderingDomainException.cs` and `IdentityService.cs` hold nothing the model describes. No Must Be Modelled rule turns it on, so nothing is reported (principle 1).
 
 ```json case
 { "phase": 1, "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -124,9 +124,11 @@ The same model and code, with the rule on. The two files no claim located anythi
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }
@@ -143,6 +145,75 @@ The same model and code, with the rule on. The two files no claim located anythi
     { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Services/IdentityService.cs:1", "messageContains": "IdentityService.cs" },
     { "rule": "optin/unmodelled.file", "subject": "src/Domain/OrderAggregate/Order.cs:1", "count": 0 },
     { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Application/Queries/OrderSummary.cs:1", "count": 0 }
+  ]
+}
+```
+
+## project-file-in-scope
+
+A project file in scope needs no Drift Scope Out row. The C# reader reads it, for the nullable context, root namespace and project references the code builds with, so it isn't `scope/unread`. It holds no code a claim could locate, and the Files rule asks only for code files to be described, so it isn't `optin/unmodelled.file` either. The project itself is the Codebase Structure's C# Project, which the Software Factory writes.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-description", "type": "Attribute", "name": "Description", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files", "Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```xml file src/Ordering.Domain/Ordering.Domain.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.4.1" />
+  </ItemGroup>
+</Project>
+```
+
+```csharp file src/Ordering.Domain/Order.cs
+namespace eShop.Ordering.Domain;
+
+public class Order
+{
+    public string Description { get; private set; } = "";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Ordering.Domain/Order.cs:3" }
+  ],
+  "findings": [
+    { "rule": "scope/unread", "count": 0 },
+    { "rule": "optin/unmodelled.file", "count": 0 },
+    { "rule": "optin/unmodelled.type", "count": 0 }
   ]
 }
 ```
@@ -172,9 +243,11 @@ A scope row may leave types out by name, as test doubles a feature flag swaps in
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/**", "Types": ["CurrencyExchangeFake"], "Scope": "Out", "Reason": "Test double a feature flag swaps in" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }
@@ -218,7 +291,7 @@ public sealed class CurrencyExchange
 
 ## narrowed-by-glob
 
-The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to strict ownership so far. `OrderingDomainException.cs` is under it and is reported; `IdentityService.cs` isn't.
+The Must Be Modelled rule has a Filter: the team holds only the Domain project to strict ownership so far. `OrderingDomainException.cs` is under it and is reported; `IdentityService.cs` isn't.
 
 ```json case
 { "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -252,9 +325,11 @@ The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to s
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file", "Glob": "src/Domain/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"], "Filter": "src/Domain/**" } } }
+        ] }]
     }
   }
 }
@@ -271,7 +346,7 @@ The `Opt-in Rules` row has a `Glob`: the team holds only the Domain project to s
 
 ## excepted-by-glob
 
-An `Exceptions` row's `Match` can be a file glob. The team keeps domain exceptions out of the model, and says why; those files aren't reported, and `IdentityService.cs` still is. The exception matched, so it isn't stale.
+An exception's Match can be a file glob. The team keeps domain exceptions out of the model, and says why; those files aren't reported, and `IdentityService.cs` still is. The exception matched, so it isn't stale.
 
 ```json case
 { "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
@@ -305,12 +380,14 @@ An `Exceptions` row's `Match` can be a file glob. The team keeps domain exceptio
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.file", "Match": "src/Domain/Exceptions/**", "Reason": "Domain exceptions are plumbing; the model describes the rules that throw them" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } },
+            "children": [
+              { "id": "domain-exceptions", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "src/Domain/Exceptions/**", "Reason": "Domain exceptions are plumbing; the model describes the rules that throw them" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -362,12 +439,14 @@ The exception's glob names a folder the code no longer has, so it matches nothin
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.file", "Match": "src/Ordering.API/Infrastructure/**", "Reason": "Startup wiring isn't modelled" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } },
+            "children": [
+              { "id": "startup-wiring", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "src/Ordering.API/Infrastructure/**", "Reason": "Startup wiring isn't modelled" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -404,11 +483,11 @@ eShopCustom's Front End module held every adopted `.razor` file to the same stri
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/WebApp/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/WebApp/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }
@@ -450,7 +529,7 @@ eShopCustom's Front End module held every adopted `.razor` file to the same stri
 
 ## unlayered
 
-eShopCustom's Architecture module warned about files under its Sources that no Layer covers. Its Layers sit on the Root Folder with a Layer Settings Path; the house module's `layer.populated` reader gives each in-scope file the Layer whose Path is its longest prefix and reads every such file, so every file inside a Layer is located by its Layer's claim. No reader for it is built yet, so the case waits. With `unmodelled.file` on, `Program.cs`, in no Layer, is reported, and a `Severity Overrides` row makes it the warning eShopCustom gave (R13). eShopCustom gave one warning per Source with a count of files; the engine reports each file, and has no finding that groups an opt-in rule's findings.
+eShopCustom's Architecture module warned about files under its Sources that no Layer covers. Its Layers sit on the Root Folder with a Layer Settings Path; the house module's `layer.populated` reader gives each in-scope file the Layer whose Path is its longest prefix and reads every such file, so every file inside a Layer is located by its Layer's claim. No reader for it is built yet, so the case waits. With `unmodelled.file` on, `Program.cs`, in no Layer, is reported, as an error: eShopCustom gave a warning, but there are no severity overrides, and a team not ready to fail on it adds it to the rule's known violations (guardrails plan, decision 4). eShopCustom gave one warning per Source with a count of files; the engine reports each file, and has no finding that groups an opt-in rule's findings.
 
 ```json case
 { "phase": 3, "kinds": ["layer.populated"], "cases": ["optin/unmodelled.file"], "traces": ["ESC-ARC-07"], "requirements": ["R13", "R46", "R49"], "packs": ["intent.core", "house.eshop"], "language": "csharp" }
@@ -462,13 +541,10 @@ eShopCustom's Architecture module warned about files under its Sources that no L
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ],
-            "Severity Overrides": [ { "Rule": "optin/unmodelled.file", "Severity": "Warning", "Reason": "Unlayered files are listed for the architecture review, not failed" } ]
-          }
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
         },
         "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } },
           { "id": "domain-layer", "type": "Layer", "name": "Domain",
             "stereotypes": { "Layer Settings": { "Path": "src/Ordering.Domain" } } },
           { "id": "infrastructure-layer", "type": "Layer", "name": "Infrastructure",
@@ -539,7 +615,7 @@ app.Run();
     { "kind": "layer.populated", "element": "infrastructure-layer", "outcome": "verified" }
   ],
   "findings": [
-    { "rule": "optin/unmodelled.file", "severity": "warning", "subject": "src/Ordering.API/Program.cs:1", "messageContains": "Program.cs" },
+    { "rule": "optin/unmodelled.file", "severity": "error", "subject": "src/Ordering.API/Program.cs:1", "messageContains": "Program.cs" },
     { "rule": "optin/unmodelled.file", "subject": "src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs:1", "count": 0 },
     { "rule": "optin/unmodelled.file", "subject": "src/Ordering.Infrastructure/OrderingContext.cs:1", "count": 0 }
   ]
@@ -548,7 +624,7 @@ app.Run();
 
 ## java-layer-files
 
-The Java spike's check: every source file in a Layer is some convention's file or matches a File Exception glob. The `Opt-in Rules` row's `Glob` narrows the rule to the domain package, the spike's Domain Layer, and an `Exceptions` row stands for the spike's File Exception glob. `Wishlist.java` is located by its class's claim and `WishlistNotFoundException.java` is excepted; `Utc.java` is reported. `JsonConfig.java`, outside the domain package, isn't.
+The Java spike's check: every source file in a Layer is some convention's file or matches a File Exception glob. The Must Be Modelled rule's Filter narrows it to the domain package, the spike's Domain Layer, and an exception stands for the spike's File Exception glob. `Wishlist.java` is located by its class's claim and `WishlistNotFoundException.java` is excepted; `Utc.java` is reported. `JsonConfig.java`, outside the domain package, isn't.
 
 ```json case
 { "phase": 4, "cases": ["optin/unmodelled.file"], "traces": ["JAV-ARC-06"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.java", "intent.jpa"], "language": "java" }
@@ -571,12 +647,14 @@ The Java spike's check: every source file in a Layer is some convention's file o
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file", "Glob": "src/main/java/com/eshop/backend/domain/**" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.file", "Match": "**/*Exception.java", "Reason": "Domain exceptions aren't modelled" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"], "Filter": "src/main/java/com/eshop/backend/domain/**" } },
+            "children": [
+              { "id": "domain-exceptions", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "**/*Exception.java", "Reason": "Domain exceptions aren't modelled" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -673,15 +751,15 @@ The Java spike's storefront: every `.ts` and `.vue` file under `src` is owned by
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/**/*.test.ts", "Scope": "Out", "Reason": "Unit tests describe no element" },
             { "Glob": "src/**/*.d.ts", "Scope": "Out", "Reason": "Type declarations for tooling" }
-          ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ],
-            "Exceptions": [
-              { "Rule": "optin/unmodelled.file", "Match": "src/main.ts", "Reason": "The app's entry point wires plugins; nothing to model" },
-              { "Rule": "optin/unmodelled.file", "Match": "src/router.ts", "Reason": "Routes are each Page's own; the router file only lists them" }
-            ]
-          }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } },
+            "children": [
+              { "id": "entry-point", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "src/main.ts", "Reason": "The app's entry point wires plugins; nothing to model" } } },
+              { "id": "router", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "src/router.ts", "Reason": "Routes are each Page's own; the router file only lists them" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -782,9 +860,11 @@ A XAML view (`intent.xaml`) is the markup half of the class its `x:Class` names,
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" }, { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files", "Types"] } } }
+        ] }]
     }
   }
 }
@@ -850,9 +930,11 @@ An Angular app's root routes file holds only lazy parents and a redirect: `{ pat
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" }, { "Glob": "src/main.ts", "Scope": "Context" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file", "Glob": "src/app/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" }, { "Glob": "src/main.ts", "Scope": "Context" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"], "Filter": "src/app/**" } } }
+        ] }]
     }
   }
 }
@@ -934,9 +1016,11 @@ With no Page modelled under it, the root routes file and the child routes file d
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" }, { "Glob": "src/main.ts", "Scope": "Context" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file", "Glob": "src/app/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" }, { "Glob": "src/main.ts", "Scope": "Context" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"], "Filter": "src/app/**" } } }
+        ] }]
     }
   }
 }

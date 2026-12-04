@@ -110,7 +110,7 @@ internal sealed class UnmodelledRegions : IOptInRule
                 if (name is not null && !regions.Contains(name))
                 {
                     yield return new UnmodelledCode(designer, at, $"{type.Name}.{name}",
-                        $"{written} is a named placement point of `{type.Name}`, which the {designer} {element.SpecializationType} `{element.Name}` describes, but no Region of `{element.Name}` names it. Add the Region `{name}` to `{element.Name}`, or add an exception with a reason to the Root Folder's Drift Check.",
+                        $"{written} is a named placement point of `{type.Name}`, which the {designer} {element.SpecializationType} `{element.Name}` describes, but no Region of `{element.Name}` names it. Add the Region `{name}` to `{element.Name}`, or add an exception with a reason to its rule.",
                         element.Id, type.Name);
                 }
             }

@@ -143,18 +143,24 @@ namespace Intent.Modules.Guardrails.Contracts.Tests.EngineMigration
             Check(V1Footprint.DriftEngine.DriftScopeEntry.Name, V1Footprint.DriftEngine.DriftScopeEntry.DefinitionId,
                 ("Glob", V1Footprint.DriftEngine.DriftScopeEntry.Glob), ("Types", V1Footprint.DriftEngine.DriftScopeEntry.Types),
                 ("Scope", V1Footprint.DriftEngine.DriftScopeEntry.Scope), ("Reason", V1Footprint.DriftEngine.DriftScopeEntry.Reason));
-            Check(V1Footprint.DriftEngine.DriftCheck.Name, V1Footprint.DriftEngine.DriftCheck.DefinitionId,
-                ("Opt-in Rules", V1Footprint.DriftEngine.DriftCheck.OptInRules), ("Exceptions", V1Footprint.DriftEngine.DriftCheck.Exceptions));
-            Check(V1Footprint.DriftEngine.OptInRule.Name, V1Footprint.DriftEngine.OptInRule.DefinitionId,
-                ("Rule", V1Footprint.DriftEngine.OptInRule.Rule), ("Glob", V1Footprint.DriftEngine.OptInRule.Glob), ("Description", V1Footprint.DriftEngine.OptInRule.Description));
-            Check(V1Footprint.DriftEngine.Exception.Name, V1Footprint.DriftEngine.Exception.DefinitionId,
-                ("Rule", V1Footprint.DriftEngine.Exception.Rule), ("Match", V1Footprint.DriftEngine.Exception.Match), ("Reason", V1Footprint.DriftEngine.Exception.Reason));
-
             // The engine's generated API agrees with its metadata.
             var api = File.ReadAllText(Path.Combine(ModulesFolder(), "Intent.Modules.Common.DriftEngine", "Api", "RootFolderModelStereotypeExtensions.cs"));
-            foreach (var id in new[] { V1Footprint.DriftEngine.DriftScope.DefinitionId, V1Footprint.DriftEngine.DriftScopeEntry.DefinitionId, V1Footprint.DriftEngine.DriftCheck.DefinitionId, V1Footprint.DriftEngine.OptInRule.DefinitionId, V1Footprint.DriftEngine.Exception.DefinitionId })
+            foreach (var id in new[] { V1Footprint.DriftEngine.DriftScope.DefinitionId, V1Footprint.DriftEngine.DriftScopeEntry.DefinitionId })
             {
                 api.ShouldContain($"DefinitionId = \"{id}\"");
+            }
+
+            // DriftEngine 2.0 replaced the Drift Check with rule elements, and its Version Migration converts the Drift Check this
+            // move writes, so the ids written must be the ones that migration reads.
+            var conversion = File.ReadAllText(Path.Combine(ModulesFolder(), "Intent.Modules.Common.DriftEngine", "Migrations", "DriftCheckConversion.cs"));
+            foreach (var id in new[]
+                     {
+                         V1Footprint.DriftEngine.DriftCheck.DefinitionId, V1Footprint.DriftEngine.DriftCheck.OptInRules, V1Footprint.DriftEngine.DriftCheck.Exceptions,
+                         V1Footprint.DriftEngine.OptInRule.DefinitionId, V1Footprint.DriftEngine.OptInRule.Rule, V1Footprint.DriftEngine.OptInRule.Glob, V1Footprint.DriftEngine.OptInRule.Description,
+                         V1Footprint.DriftEngine.Exception.DefinitionId, V1Footprint.DriftEngine.Exception.Rule, V1Footprint.DriftEngine.Exception.Match, V1Footprint.DriftEngine.Exception.Reason
+                     })
+            {
+                conversion.ShouldContain($"= \"{id}\";");
             }
         }
 

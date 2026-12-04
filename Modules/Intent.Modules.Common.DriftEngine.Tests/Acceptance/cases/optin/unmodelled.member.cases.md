@@ -1,12 +1,12 @@
 # optin/unmodelled.member
 
-The opt-in rule that reports a public member of a located type, of a kind its element type can state, that no claim located (rules.md, "Opt-in must be modelled rules"). A Class can state attributes, constructors and operations, so an unmodelled public property, constructor or method of a located class is reported once the rule is on; a member the model has is located by its own `member.exists` claim and never is. By principle 1 the rule is off until the Root Folder's `Drift Check` lists it under `Opt-in Rules`.
+The opt-in rule that reports a public member of a located type, of a kind its element type can state, that no claim located (rules.md, "Opt-in must be modelled rules"). A Class can state attributes, constructors and operations, so an unmodelled public property, constructor or method of a located class is reported once the rule is on; a member the model has is located by its own `member.exists` claim and never is. By principle 1 the rule is off until a Must Be Modelled rule chooses Members.
 
 A pack's `members` conventions widen the rule beyond an element type's own public members: non-public members, a field EF Core maps by name, an endpoint inside a router, a request-bound parameter. A finding's subject is the file and the line where the member's node starts.
 
 ## off-by-default
 
-`Order` is modelled with `Id`, `Description` and `SetPaidStatus`, and the class also has `BuyerId`, which the model doesn't mention. No `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
+`Order` is modelled with `Id`, `Description` and `SetPaidStatus`, and the class also has `BuyerId`, which the model doesn't mention. No Must Be Modelled rule turns it on, so nothing is reported (principle 1).
 
 ```json case
 { "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
@@ -93,9 +93,11 @@ The same model and code, with the rule on. `BuyerId` is a public instance proper
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -238,7 +240,7 @@ public class Order
 
 ## excepted-by-type-member
 
-The rule is on, and an `Exceptions` row names `Order.BuyerId` in the `Type.Member` form, with a reason. It isn't reported, and the exception matched, so it isn't stale.
+The rule is on, and an exception under it names `Order.BuyerId` in the `Type.Member` form, with a reason. It isn't reported, and the exception matched, so it isn't stale.
 
 ```json case
 { "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
@@ -263,12 +265,14 @@ The rule is on, and an `Exceptions` row names `Order.BuyerId` in the `Type.Membe
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.member", "Match": "Order.BuyerId", "Reason": "The buyer link is a foreign key the Buyer association will state once Buyer is modelled" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } },
+            "children": [
+              { "id": "buyer-key", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Order.BuyerId", "Reason": "The buyer link is a foreign key the Buyer association will state once Buyer is modelled" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -308,9 +312,11 @@ A Domain Event's Property is a public property of the event. `UserName` isn't mo
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -365,9 +371,11 @@ A private field EF Core maps by name, `Property<int?>("_buyerId")`, with no Back
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -458,9 +466,11 @@ A property EF doesn't map can't be an attribute of a persisted class, since the 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -556,9 +566,11 @@ An endpoint mapped inside a modelled router that no Operation describes (`servic
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -709,9 +721,11 @@ A DTO's DTO-Fields are its public properties. `Total` isn't modelled (`*.field.u
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -793,9 +807,11 @@ An application service's public method that no Operation describes (`services.ap
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -856,9 +872,11 @@ A hosted service's public override that no Operation describes (`services.hosted
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -926,9 +944,11 @@ A gRPC service's override that no Operation describes (`services.grpc.operation.
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1012,9 +1032,11 @@ A `.proto` message no Proto Message DTO describes (`services.proto-message.unmod
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" }, { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members", "Types"] } } }
+        ] }]
     }
   }
 }
@@ -1082,9 +1104,11 @@ A component's `[Parameter]` with no Property (`property.unmodelled`) and its `Ev
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1153,9 +1177,11 @@ A component's injected services are its Uses of what it injects, never Propertie
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1231,9 +1257,11 @@ A Page's properties that are no parameter are written in code: the User Interfac
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1296,9 +1324,11 @@ What the User Interface designer can state of an element's members, as its own r
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1377,9 +1407,11 @@ A Domain Class's Attributes are never static (only its Operations may be), so a 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Bank", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1437,9 +1469,11 @@ What React calls or reads on every class component is React's, never the designe
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "spa", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1527,9 +1561,11 @@ A View Model adds Properties only, as its designer says ("Add a Property only fo
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1594,9 +1630,11 @@ From a .NET MAUI app's view models (eShop's ClientApp). A View Model's Property 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1671,9 +1709,11 @@ A DTO can declare type parameters (the Services designer's DTO allows generic ty
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1726,9 +1766,11 @@ The exception to `event.unmodelled`: a Bindable Property's `XChanged` callback. 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1788,9 +1830,11 @@ A Model Definition's public property with no Property (`definition.property.unmo
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1853,9 +1897,11 @@ A Service Proxy's public method with no Operation, overload-aware (`proxy.operat
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1924,9 +1970,11 @@ A Proxy of the standard User Interface designer (2.0.0): the designer names each
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -1993,9 +2041,11 @@ The Java spike's check: unmodelled non-private methods and constructors of an en
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2110,9 +2160,11 @@ An unmodelled handler method of a controller. The house convention finds every m
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2266,9 +2318,11 @@ A DTO's DTO-Fields are a Java record's components. `price` isn't modelled.
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2361,9 +2415,11 @@ The Java spike's storefront: a Front End Contract is an exported interface, and 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Storefront", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2444,9 +2500,11 @@ An Integration Event Handler's `Handle` takes the message its subscription names
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2494,9 +2552,11 @@ An MVC view takes no parameters, and what a user does on it is a form or a link 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2550,9 +2610,11 @@ What a .NET MAUI view's members are to the designer (`intent.maui`): a page's Pr
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2636,9 +2698,11 @@ A MobX root store creates each store and hands it itself (`this.activityStore = 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "client-app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2737,9 +2801,11 @@ An Angular component's Properties and Event Emitters are its bindings (`input()`
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }
@@ -2829,9 +2895,11 @@ An Angular API client's method that sends no request can't be a Proxy Operation,
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }

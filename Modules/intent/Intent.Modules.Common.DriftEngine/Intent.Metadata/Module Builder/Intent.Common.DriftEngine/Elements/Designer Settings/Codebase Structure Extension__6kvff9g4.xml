@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c7c5255f-74ba-4e57-9714-2630dba555d9" type="Designer Settings" typeId="7a6411a8-ffef-4209-91c6-8d12755a806a">
+  <name>Codebase Structure Extension</name>
+  <display>Codebase Structure Extension</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>ea03235f-c2eb-4f89-98ba-8c831e1f8581</parentFolderId>
+  <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+  <packageName>Intent.Common.DriftEngine</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="81e5637b-05d7-43a4-9619-6ef873be9f47" name="Designer Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="9566aa04-ab84-4fbc-b039-6e676159ed82" display="Is Reference" value="false" />
+        <property name="fdbbd211-a162-4f29-bcdb-1250309d8aef" display="Extend Designers" value="[&quot;0701433c-36c0-4569-b1f4-9204986b587d&quot;]" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+</class>

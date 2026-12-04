@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Intent.Exceptions;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.DriftEngine.Scope;
 
 namespace Intent.Modules.Common.DriftEngine;
 
@@ -34,7 +35,7 @@ public sealed partial class DriftEngine
     };
 
     /// <summary>The engine's own configuration on the Codebase Structure designer, which it reads itself.</summary>
-    private static readonly string[] EngineStereotypes = ["Drift Scope", "Drift Check"];
+    private static readonly string[] EngineStereotypes = ["Drift Scope", RuleModel.DriftCheck, RuleModel.RuleExceptionType];
 
     /// <summary>What a stereotype read on anything is read on: another value's, an enclosing folder's or package's.</summary>
     private const string Anywhere = "*";
@@ -436,6 +437,16 @@ public sealed partial class DriftEngine
             {
                 reads.Stereotype(stereotype, null);
             }
+
+            // Rule elements, the engine's and its extensions', are policy the engine reads itself: their settings are the
+            // stereotype named as the type.
+            foreach (var type in _ruleTypes)
+            {
+                reads.Elements.Add(type);
+                reads.Stereotype(type, null);
+            }
+
+            reads.Elements.Add(RuleModel.RuleExceptionType);
         }
 
         // hasStereotype reads presence alone, recorded as the empty property; it reads none of the stereotype's values.

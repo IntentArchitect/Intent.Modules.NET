@@ -206,7 +206,7 @@ public sealed partial class DriftEngine
         findings.AddRange(_extensionFailures.GroupBy(x => x.Extension).Select(x => new Finding("config/pluginFailed", ScopeArea, "Code", "error",
             $"The {x.Key} extension failed: {x.First().Error}{(x.Count() > 1 ? $" ({x.Count() - 1} more failures)" : "")} Claims it reads can't be verified.", new Anchor(Text: x.Key))));
         findings.AddRange(_packFindings.DistinctBy(x => x.Message));
-        var reported = Overridden(findings);
+        var reported = findings;
         List<CodeLink> links = [];
         if (_scope.Rows.Count > 0)
         {
@@ -390,11 +390,11 @@ public sealed partial class DriftEngine
         var walk = Stopwatch.GetTimestamp();
         var walked = ScopeModel.Walk(_input.OutputFolder);
         _builtin = walked.Builtin;
-        _scope = ScopeModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure));
-        _check = CheckModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure));
+        _scope = ScopeModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _input.FolderPaths);
+        _rules = RuleModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _ruleTypes, _input.FolderPaths);
 
         // The last run's read of this folder, when nothing it depends on has changed since: its scope, decisions, graph and
-        // what its readers stored, all of a piece. The Drift Check is the model's, so it is this run's either way.
+        // what its readers stored, all of a piece. The rule elements are the model's, so they are this run's either way.
         _readKey = _input.KeepCode ? ReadKey(walked, _scope) : null;
         if (_readKey is not null && TakeKept(_readKey) is { } kept)
         {

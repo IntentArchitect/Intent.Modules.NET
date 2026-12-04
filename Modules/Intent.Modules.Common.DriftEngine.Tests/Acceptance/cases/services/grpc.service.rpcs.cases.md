@@ -40,9 +40,11 @@ The fixtures adapt eShop's `Basket.API` gRPC service.
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Basket", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.member" }, { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Members", "Files"] } } }
+        ] }]
     }
   }
 }

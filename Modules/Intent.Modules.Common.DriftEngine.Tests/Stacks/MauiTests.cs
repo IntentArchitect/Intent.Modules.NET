@@ -423,7 +423,7 @@ public class MauiTests
             },
             "Codebase Structure": {
               "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
-                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }{{optIn}} } }]
+                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } }{{optIn}} }]
             }
           }
         }
@@ -474,7 +474,7 @@ public class MauiTests
     [Fact]
     public void The_views_and_shell_markup_are_located_and_what_a_view_cant_state_is_never_asked_for()
     {
-        const string optIn = """, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.file" }, { "Rule": "optin/unmodelled.member" }, { "Rule": "optin/unmodelled.region" } ] }""";
+        const string optIn = """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files", "Members", "Regions"] } } } ]""";
         var result = Run(Model(optIn: optIn), Code);
 
         // The modelled views' markup and code (BadgeView's static TextProperty included), the Shell's items, and the app's own
@@ -541,7 +541,7 @@ public class MauiTests
     [Fact]
     public void A_view_models_child_view_models_and_a_views_static_members_are_never_asked_for()
     {
-        const string optIn = """, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }""";
+        const string optIn = """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } } ]""";
         var code = With("src/Shop/ViewModels/BasketViewModel.cs", x => x.Replace("[ObservableProperty] public partial decimal Total { get; set; }",
             "[ObservableProperty] public partial decimal Total { get; set; }\n\n    public IReadOnlyList<CatalogViewModel> Recent { get; } = [];\n\n    public string Note { get; set; } = \"\";\n\n    public static BasketViewModel Empty { get; } = null!;"
             + "\n\n    public IAsyncRelayCommand RefreshCommand { get; } = null!;\n\n    public ICommand ClearCommand { get; } = null!;\n\n    public ResetCommand Reset { get; } = new();"));
@@ -670,7 +670,7 @@ public class MauiTests
         var plain = With("src/Shop/Services/SettingsService.cs", x => x.Replace("Preferences.Get(IdUseMocks, true)", "_useMocks").Replace("Preferences.Set(IdUseMocks, value)", "_useMocks = value")
             .Replace("private const", "private bool _useMocks;\n    private const"));
         var result = Run(Model(), plain);
-        var unset = Run(Model(persisted: false, optIn: """, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }"""), Code);
+        var unset = Run(Model(persisted: false, optIn: """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } } ]"""), Code);
 
         var finding = Single(result);
         finding.Rule.ShouldBe("claim/store.persisted");

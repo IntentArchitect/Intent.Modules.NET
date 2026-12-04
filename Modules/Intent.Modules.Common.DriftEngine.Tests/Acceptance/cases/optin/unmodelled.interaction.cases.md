@@ -1,12 +1,12 @@
 # optin/unmodelled.interaction
 
-The opt-in rule that reports a call the model's interactions can state that no `intent.*` claim located (rules.md, "Opt-in must be modelled rules"): a domain event raised with no Domain Event Origin, a request sent with no Perform Invocation, a component rendered with no Composition. eShopCustom reported these as Backlog. By principle 1 the rule is off until the Root Folder's `Drift Check` lists it under `Opt-in Rules`; a modelled interaction's own claim locates its call, so only the calls the model lacks are reported.
+The opt-in rule that reports a call the model's interactions can state that no `intent.*` claim located (rules.md, "Opt-in must be modelled rules"): a domain event raised with no Domain Event Origin, a request sent with no Perform Invocation, a component rendered with no Composition. eShopCustom reported these as Backlog. By principle 1 the rule is off until a Must Be Modelled rule chooses Interactions; a modelled interaction's own claim locates its call, so only the calls the model lacks are reported.
 
 A pack's `interactions` conventions say which calls count. No stock pack has eShop's, so each case brings a house pack. A finding's subject is the file and the line of the call, or of the markup element for a rendered component or a link.
 
 ## off-by-default
 
-`Order`'s constructor raises `OrderStartedDomainEvent`, and the model has no Domain Event Origin for it. The house convention finds every `AddDomainEvent(new X(...))`, but no `Opt-in Rules` row turns the rule on, so nothing is reported (principle 1).
+`Order`'s constructor raises `OrderStartedDomainEvent`, and the model has no Domain Event Origin for it. The house convention finds every `AddDomainEvent(new X(...))`, but no Must Be Modelled rule chooses Interactions, so nothing is reported (principle 1).
 
 ```json case
 { "phase": 2, "cases": ["optin/unmodelled.interaction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -116,9 +116,11 @@ The same model and code, with the rule on. The raise is a call a Domain Event Or
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -168,9 +170,11 @@ The model links the constructor to the event with a Domain Event Origin. Its `in
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -219,12 +223,14 @@ An `Exceptions` row can match the name a finding gives, here the convention's `{
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.interaction", "Match": "Order raises OrderStartedDomainEvent", "Reason": "Raised for the audit log only; no handler in this application depends on it" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } },
+            "children": [
+              { "id": "audit-event", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Order raises OrderStartedDomainEvent", "Reason": "Raised for the audit log only; no handler in this application depends on it" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -271,9 +277,11 @@ Three calls in handlers that the model's interactions could state and don't: an 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -354,7 +362,7 @@ public class OrderCancelledDomainEventHandler(IOrderingIntegrationEventService o
 
 ## component-renders
 
-A page renders two components, neither through a Composition. `CatalogListItem` is modelled, so the model could state the Composition (`composition.unmodelled`, Backlog); `CatalogSearch` isn't modelled yet (`composition.not-modelled`, a note in eShopCustom). Both are reported, as errors by default: the engine's opt-in findings have one default severity, and a team that wants either as a note says so with a `Severity Overrides` row. The convention matches a markup element whose tag is PascalCase, a component.
+A page renders two components, neither through a Composition. `CatalogListItem` is modelled, so the model could state the Composition (`composition.unmodelled`, Backlog); `CatalogSearch` isn't modelled yet (`composition.not-modelled`, a note in eShopCustom). Both are reported, as errors by default: the engine's opt-in findings have one severity, and a team not ready for either adds the existing ones to the rule's known violations. The convention matches a markup element whose tag is PascalCase, a component.
 
 ```json case
 { "phase": 6, "cases": ["optin/unmodelled.interaction"], "traces": ["ESC-FE-28", "ESC-FE-29"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui", "house.webapp"], "language": "csharp" }
@@ -380,9 +388,11 @@ A page renders two components, neither through a Composition. `CatalogListItem` 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -480,9 +490,11 @@ The model adds the Composition from `Catalog` to `CatalogListItem`. Its `intent.
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -610,9 +622,11 @@ The Java spike's check: an aggregate the code reaches through a repository with 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }
@@ -698,9 +712,11 @@ The Java spike's Vue storefront, against its own Front End designer, which has n
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Storefront", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.interaction" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
     }
   }
 }

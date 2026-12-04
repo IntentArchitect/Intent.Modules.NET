@@ -1,6 +1,6 @@
 # optin/unmodelled.type
 
-The opt-in rule that reports an in-scope type no claim located (rules.md, "Opt-in must be modelled rules"). By principle 1 such a type is never drift on its own: the rule is off until the Root Folder's `Drift Check` lists it under `Opt-in Rules`, it reads only in-scope code, and each finding can be excepted with a reason (R49).
+The opt-in rule that reports an in-scope type no claim located (rules.md, "Opt-in must be modelled rules"). By principle 1 such a type is never drift on its own: the rule is off until a Must Be Modelled rule chooses Types, it reads only in-scope code, and each finding can be excepted with a reason (R49).
 
 The row is all the rule needs (user decision, 2026-11-16): its Glob says where to look, as a Common.Drift `own` entry's `files` did, and every type there the model doesn't describe is reported, with the designer whose elements describe the types in its folder, or the nearest folder above it, when there is one. A module that wants more, such as only a base class's subclasses, gives an element type's convention a `find`: within the convention's `files` only the types it finds are reported, as that element type. Most cases here bring a small inline house pack to show that narrowing; `glob-only`, `whole-scope` and `pattern-narrows-its-files` show the rule without one and beside one. A type is located when a claim's reading came from it or from code inside it, so a modelled type is never reported. A type nested in another is part of it, never reported on its own.
 
@@ -8,7 +8,7 @@ A finding's subject is the file and the line where the type's node starts. For a
 
 ## off-by-default
 
-The house pack's convention says every class deriving `Entity` under `src/Domain` is a Domain Class. `Buyer` follows it and isn't modelled, but no `Opt-in Rules` row turns the rule on, so nothing is reported: code the model doesn't mention isn't drift (principle 1).
+The house pack's convention says every class deriving `Entity` under `src/Domain` is a Domain Class. `Buyer` follows it and isn't modelled, but no Must Be Modelled rule turns it on, so nothing is reported: code the model doesn't mention isn't drift (principle 1).
 
 ```json case
 { "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -83,7 +83,7 @@ public class Buyer : Entity, IAggregateRoot
 
 ## on
 
-The same model and code, with an `Opt-in Rules` row turning the rule on. `Buyer` follows the Class convention and no claim located it, so it is reported, an error by default. `Order` follows the convention too, but its `type.exists` claim located it, so it isn't. eShopCustom's Domain module reported this as `type.unmodelled` in adopted code; the engine reports it only once the team opts in.
+The same model and code, with a Must Be Modelled rule on the Root Folder choosing Types. `Buyer` follows the Class convention and no claim located it, so it is reported, an error by default. `Order` follows the convention too, but its `type.exists` claim located it, so it isn't. eShopCustom's Domain module reported this as `type.unmodelled` in adopted code; the engine reports it only once the team opts in.
 
 ```json case
 { "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "traces": ["ESC-DOM-22"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -106,9 +106,11 @@ The same model and code, with an `Opt-in Rules` row turning the rule on. `Buyer`
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -128,7 +130,7 @@ The same model and code, with an `Opt-in Rules` row turning the rule on. `Buyer`
 
 ## narrowed-by-glob
 
-The `Opt-in Rules` row has a `Glob`, so the rule reports only under `src/Domain/OrderAggregate`, the area the team has finished modelling. `OrderItem` is there and is reported; `Buyer` is outside the glob and isn't.
+The Must Be Modelled rule has a Filter, so it reports only under `src/Domain/OrderAggregate`, the area the team has finished modelling. `OrderItem` is there and is reported; `Buyer` is outside the glob and isn't.
 
 ```json case
 { "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -151,9 +153,11 @@ The `Opt-in Rules` row has a `Glob`, so the rule reports only under `src/Domain/
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "src/Domain/OrderAggregate/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/Domain/OrderAggregate/**" } } }
+        ] }]
     }
   }
 }
@@ -202,9 +206,11 @@ The row's Glob reads as a Drift Scope row's does: a `#` line is a comment, and a
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "# The Domain but what is still being modelled\nsrc/Domain/**\n!src/Domain/BuyerAggregate/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "# The Domain but what is still being modelled\nsrc/Domain/**\n!src/Domain/BuyerAggregate/**" } } }
+        ] }]
     }
   }
 }
@@ -230,7 +236,7 @@ public class OrderItem : Entity
 
 ## excepted
 
-The rule is on, and an `Exceptions` row names `Buyer` by its type name, with a reason. The team has chosen not to model it, so it isn't reported, and the exception matched something, so it isn't stale either.
+The rule is on, and an exception under it names `Buyer` by its type name, with a reason. The team has chosen not to model it, so it isn't reported, and the exception matched something, so it isn't stale either.
 
 ```json case
 { "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -253,12 +259,14 @@ The rule is on, and an `Exceptions` row names `Buyer` by its type name, with a r
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.type", "Match": "Buyer", "Reason": "The buyer aggregate is owned by the Identity team and modelled in their application" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } },
+            "children": [
+              { "id": "buyer-elsewhere", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Buyer", "Reason": "The buyer aggregate is owned by the Identity team and modelled in their application" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -275,7 +283,7 @@ The rule is on, and an `Exceptions` row names `Buyer` by its type name, with a r
 
 ## excepted-several-in-one-row
 
-One `Exceptions` row lists several types, one per line, for one reason: code skipped for the same reason is one row. `Buyer` is excepted by it; `Ghost`, which the code doesn't have, is the row's one stale entry, and the warning names it alone.
+One exception lists several types, one per line, for one reason: code skipped for the same reason is one exception. `Buyer` is excepted by it; `Ghost`, which the code doesn't have, is the row's one stale entry, and the warning names it alone.
 
 ```json case
 { "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -298,12 +306,14 @@ One `Exceptions` row lists several types, one per line, for one reason: code ski
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.type", "Match": "Buyer\nGhost", "Reason": "Owned by other teams' applications" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } },
+            "children": [
+              { "id": "other-teams", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Buyer\nGhost", "Reason": "Owned by other teams' applications" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -344,12 +354,14 @@ The exception names `Customer`, which no finding of the rule matches: there is n
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.type", "Match": "Customer", "Reason": "Renamed to Buyer in the domain model" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } },
+            "children": [
+              { "id": "renamed", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Customer", "Reason": "Renamed to Buyer in the domain model" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -366,7 +378,104 @@ The exception names `Customer`, which no finding of the rule matches: there is n
 
 ## exception-without-reason
 
-The exception names `Buyer` but gives no reason. That is a configuration error, `config/exceptionReason`, on the Root Folder that holds the `Drift Check`: an exception records a decision, and a decision needs its reason.
+The exception names `Buyer` but gives no reason. That is a configuration error, `config/exceptionReason`, on the exception itself: an exception records a decision, and a decision needs its reason.
+
+```json case
+{ "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-description", "type": "Attribute", "name": "Description", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } },
+            "children": [
+              { "id": "unexplained", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Buyer" } } }
+            ] }
+        ] }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "config": [
+    { "rule": "config/exceptionReason", "severity": "error", "subject": "unexplained", "messageContains": "Buyer" }
+  ]
+}
+```
+
+## exception-under-two-rules
+
+Two Must Be Modelled rules cover `Buyer`'s file, one over all of `src` and one over the domain, and each holds an exception for it, as the conversion of a Drift Check whose exception applied to both of its rows writes them. `Buyer` isn't reported, and neither exception is stale: both excepted it, though only one was needed.
+
+```json case
+{ "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-description", "type": "Attribute", "name": "Description", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "everything", "type": "Must Be Modelled", "name": "Everything", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/**" } },
+            "children": [
+              { "id": "buyer-everywhere", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Buyer", "Reason": "Buyers come from the identity service" } } }
+            ] },
+          { "id": "domain-types", "type": "Must Be Modelled", "name": "Domain types", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/Domain/**" } },
+            "children": [
+              { "id": "buyer-in-domain", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Buyer", "Reason": "Buyers come from the identity service" } } }
+            ] }
+        ] }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "count": 0 },
+    { "rule": "optin/staleException", "count": 0 }
+  ]
+}
+```
+
+## drift-check-left
+
+The Root Folder still has the Drift Check stereotype that the update to 2.0 converts into rule elements, so the conversion failed or the stereotype was put back. Its rows don't run, so `Buyer` isn't reported, and the stereotype is a configuration error, `config/driftCheck`, saying how to replace it.
 
 ```json case
 { "phase": 2, "base": "off-by-default", "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -390,10 +499,7 @@ The exception names `Buyer` but gives no reason. That is a configuration error, 
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
           "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.type", "Match": "Buyer" } ]
-          }
+          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Description": "Domain types" } ] }
         } }]
     }
   }
@@ -402,8 +508,11 @@ The exception names `Buyer` but gives no reason. That is a configuration error, 
 
 ```json expect
 {
+  "findings": [
+    { "rule": "optin/unmodelled.type", "count": 0 }
+  ],
   "config": [
-    { "rule": "config/exceptionReason", "severity": "error", "subject": "root", "messageContains": "Buyer" }
+    { "rule": "config/driftCheck", "severity": "error", "messageContains": "Drift Check stereotype on `Ordering`" }
   ]
 }
 ```
@@ -436,9 +545,11 @@ The rule is on, but `Buyer` sits in a folder a scope row excludes. Opt-in rules 
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Domain/BuyerAggregate/**", "Scope": "Out", "Reason": "Buyers move to the Identity service; not adopted here" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -565,9 +676,11 @@ An `IEntityTypeConfiguration<T>` for a class the model doesn't have. The house c
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -675,9 +788,11 @@ A Minimal API router, a static class that calls `MapGroup`, that no Service desc
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -777,9 +892,11 @@ An `IRequest` type, and the handler and validator of a request, that the model d
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -876,9 +993,11 @@ An `IntegrationEvent` subclass that no Message describes (`services.message.unmo
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -954,9 +1073,11 @@ A domain event handler and an integration event handler that the Services design
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1197,9 +1318,11 @@ The User Interface designer has a Page, a Model Definition and a Service Proxy, 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1378,9 +1501,11 @@ The Java spike's check: an unmodelled `@Entity`, `@Embeddable`, `@MappedSupercla
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1501,9 +1626,11 @@ An unmodelled `@RestController`. `WishlistsController` holds the handler the `Wi
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop.Backend", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1633,9 +1760,11 @@ The Java spike's storefront keeps its Contracts in `src/api/types.ts`. An export
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Storefront", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1688,9 +1817,11 @@ No pack says what the code's types look like: the row's Glob, `src/Domain/**`, i
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "src/Domain/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/Domain/**" } } }
+        ] }]
     }
   }
 }
@@ -1744,11 +1875,92 @@ public class OrderService
   ],
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Buyer.cs:3",
-      "messageContains": "`Buyer` isn't in the model. Model it in the Domain designer, or add an exception with a reason to the Root Folder's Drift Check." },
+      "messageContains": "`Buyer` isn't in the model. Model it in the Domain designer, or add an exception with a reason to its rule." },
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/SeedWork/Entity.cs:3", "messageContains": "`Entity` isn't in the model. Model it in the Domain designer" },
     { "rule": "optin/unmodelled.type", "subject": "src/Domain/Order.cs:3", "count": 0, "note": "Located by its type.exists claim" },
     { "rule": "optin/unmodelled.type", "messageContains": "Snapshot", "count": 0, "note": "Nested in Order, so part of it" },
     { "rule": "optin/unmodelled.type", "messageContains": "OrderService", "count": 0, "note": "Outside the row's Glob" }
+  ]
+}
+```
+
+## folder-beside-modelled-folders
+
+A domain event in `src/Domain/Events`, a folder that holds no modelled type, beside `src/Domain/AggregatesModel`, where the Domain designer's `Order` is. Neither `Events` nor the folders above it hold a located type directly, but the event is in the same project as `Order`, so it is reported with the Domain designer. `OrderService`, in a project of its own with nothing modelled, names no designer: a project beside the domain's isn't the domain.
+
+```json case
+{ "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```xml file src/Domain/Ordering.Domain.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file src/Domain/AggregatesModel/OrderAggregate/Order.cs
+namespace Ordering.Domain.AggregatesModel.OrderAggregate;
+
+public class Order
+{
+}
+```
+
+```csharp file src/Domain/Events/OrderStartedDomainEvent.cs
+namespace Ordering.Domain.Events;
+
+public record OrderStartedDomainEvent(int OrderId);
+```
+
+```xml file src/Application/Ordering.Application.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file src/Application/OrderService.cs
+namespace Ordering.Application;
+
+public class OrderService
+{
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Events/OrderStartedDomainEvent.cs:3",
+      "messageContains": "`OrderStartedDomainEvent` isn't in the model. Model it in the Domain designer" },
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Application/OrderService.cs:3",
+      "messageContains": "`OrderService` isn't in the model. Model it, or add an exception" }
   ]
 }
 ```
@@ -1775,9 +1987,11 @@ An MVC view the API renders for its error page, `CustomError.cshtml`, sits besid
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Bank", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "src/WebApi/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/WebApi/**" } } }
+        ] }]
     }
   }
 }
@@ -1811,7 +2025,7 @@ public sealed class ErrorModel
   ],
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/WebApi/CustomError/CustomError.cshtml:1",
-      "messageContains": "`CustomError` isn't in the model. Model it, or add an exception with a reason to the Root Folder's Drift Check." },
+      "messageContains": "`CustomError` isn't in the model. Model it, or add an exception with a reason to its rule." },
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/WebApi/CustomError/CustomErrorController.cs:11",
       "messageContains": "`ErrorModel` isn't in the model. Model it in the Services designer" }
   ]
@@ -1884,9 +2098,11 @@ The same code, with a row that has no Glob: the rule looks at every type in scop
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1896,7 +2112,7 @@ The same code, with a row that has no Glob: the rule looks at every type in scop
 {
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Application/OrderService.cs:3",
-      "messageContains": "`OrderService` isn't in the model. Model it, or add an exception with a reason to the Root Folder's Drift Check." },
+      "messageContains": "`OrderService` isn't in the model. Model it, or add an exception with a reason to its rule." },
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Buyer.cs:3", "messageContains": "Buyer" },
     { "rule": "optin/unmodelled.type", "subject": "src/Domain/Order.cs:3", "count": 0 }
   ]
@@ -1928,9 +2144,11 @@ The house pack's Class convention finds the types deriving `Entity` in `src/Doma
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -1988,9 +2206,11 @@ A located class's interfaces are its code: Intent's own Domain Service, Reposito
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "src/Domain/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/Domain/**" } } }
+        ] }]
     }
   }
 }
@@ -2094,9 +2314,11 @@ A component's props type is its code, whether or not it declares a prop of its o
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "client-app", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
     }
   }
 }
@@ -2144,9 +2366,11 @@ From eShop's Ordering, Basket and Webhooks APIs. A C# static class whose every m
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files"] } } }
+        ] }]
     }
   }
 }

@@ -61,6 +61,7 @@ public static class StockExtensions
     public static IReadOnlyList<IDriftExtension> With(INodeRunner node) =>
     [
         new CSharpExtension(),
+        new ProjectsExtension(),
         new XamlExtension(),
         new JavaExtension(),
         new PythonExtension(),

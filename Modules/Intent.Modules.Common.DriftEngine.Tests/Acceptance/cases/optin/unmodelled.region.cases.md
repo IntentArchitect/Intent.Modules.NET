@@ -1,6 +1,6 @@
 # optin/unmodelled.region
 
-The opt-in rule that reports a named placement point of a component the model describes that no Region of its element names: the code-to-model side of [region.outlet](../ui/region.outlet.cases.md). The Blazor stack reports a `<SectionOutlet SectionName="...">` whose name no `region.outlet` claim on a child of the component's element states. A component no element describes is [unmodelled.type](unmodelled.type.cases.md)'s, and a layout's `@Body`, which the code doesn't name, is never asked for: the designer adds a Region for a named placement point. By principle 1 it is off until the Root Folder's `Drift Check` lists it, it reads only in-scope code, and each finding can be excepted with a reason (R49).
+The opt-in rule that reports a named placement point of a component the model describes that no Region of its element names: the code-to-model side of [region.outlet](../ui/region.outlet.cases.md). The Blazor stack reports a `<SectionOutlet SectionName="...">` whose name no `region.outlet` claim on a child of the component's element states. A component no element describes is [unmodelled.type](unmodelled.type.cases.md)'s, and a layout's `@Body`, which the code doesn't name, is never asked for: the designer adds a Region for a named placement point. By principle 1 it is off until a Must Be Modelled rule chooses Regions, it reads only in-scope code, and each finding can be excepted with a reason (R49).
 
 ## on
 
@@ -26,9 +26,11 @@ The model gives eShop's header bar a Region for the page title, not for the subt
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions"] } } }
+        ] }]
     }
   }
 }
@@ -56,7 +58,7 @@ The model gives eShop's header bar a Region for the page title, not for the subt
 
 ## off-by-default
 
-The same model and code with no `Opt-in Rules` row: nothing is reported.
+The same model and code with no Must Be Modelled rule choosing Regions: nothing is reported.
 
 ```json case
 { "phase": 6, "base": "on", "cases": ["optin/unmodelled.region"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
@@ -114,9 +116,11 @@ What isn't a named placement point states nothing: a page filling the header's s
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions"] } } }
+        ] }]
     }
   }
 }
@@ -169,9 +173,11 @@ A component's `RenderFragment` parameters are named placement points too. The ca
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" }, { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions", "Members"] } } }
+        ] }]
     }
   }
 }
@@ -225,9 +231,11 @@ The designer adds Regions "only where an element has more than one placement poi
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" }, { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions", "Members"] } } }
+        ] }]
     }
   }
 }
@@ -278,9 +286,11 @@ An MVC layout's named placement points are the sections it renders (`RenderSecti
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions"] } } }
+        ] }]
     }
   }
 }
@@ -336,9 +346,11 @@ A .NET MAUI Shell's named items join this rule (`intent.maui`): the flyout item 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.region" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Regions"] } } }
+        ] }]
     }
   }
 }

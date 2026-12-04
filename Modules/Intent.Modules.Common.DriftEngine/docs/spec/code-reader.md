@@ -138,7 +138,7 @@ An extension several frameworks share, such as `.html`, says nothing of which fr
 
 No framework claims a file because it is the only one in use, or because the file merely looks like its syntax: a static page beside a Jinja app, and an Angular app's `index.html`, aren't templates. The engine asks the frameworks' languages after every other language has read, so the code they need is on the graph, and gives each file to one of them: the strongest evidence; on equal evidence, the one whose syntax the file is written in (Jinja's `{% %}`, Angular's `@if` or `[binding]`), which only breaks a tie and never claims a file alone; then the higher `Priority`; then the extension registered last, as a module's language replaces a stock one. The run result's `files` says, for each claimed file, the evidence and how a tie was broken.
 
-An in-scope, checked file nothing reads, by its extension or a claim, is a `scope/unread` error: nothing in it is checked, so the AI sees it and builds a house rule that reads it, or the file is taken out of the Drift Scope with a reason, or excepted in the Drift Check with a reason. A Context row's file is read, not checked, so it isn't reported.
+An in-scope, checked file nothing reads, by its extension or a claim, is a `scope/unread` error: nothing in it is checked, so the AI sees it and builds a house rule that reads it, or the file is taken out of the Drift Scope with a reason. A Context row's file is read, not checked, so it isn't reported.
 
 ### Razor components
 

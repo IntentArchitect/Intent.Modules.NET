@@ -144,6 +144,7 @@ public class ExtensionAdjustmentTests
     private static RunResult Run(string order, bool check = false, IReadOnlyList<Pack>? packs = null, IReadOnlyList<IDriftExtension>? extensions = null,
         Dictionary<string, string>? files = null)
     {
+        var elements = new JsonArray();
         var stereotypes = new JsonObject
         {
             ["Drift Scope"] = JsonNode.Parse("""
@@ -155,7 +156,7 @@ public class ExtensionAdjustmentTests
         };
         if (check)
         {
-            stereotypes["Drift Check"] = JsonNode.Parse("""{ "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }""");
+            elements.Add(JsonNode.Parse("""{ "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }"""));
         }
 
         var model = JsonNode.Parse("""
@@ -177,6 +178,7 @@ public class ExtensionAdjustmentTests
             }
             """)!;
         model["designers"]!["Codebase Structure"]!["packages"]![0]!["stereotypes"] = stereotypes;
+        model["designers"]!["Codebase Structure"]!["packages"]![0]!["elements"] = elements;
         if (files is not null)
         {
             ((JsonArray)model["designers"]!["Domain"]!["packages"]![0]!["elements"]!).Add(JsonNode.Parse("""{ "id": "order-repository", "type": "Repository", "name": "OrderRepository" }"""));

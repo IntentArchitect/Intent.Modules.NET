@@ -426,11 +426,11 @@ public class WorkspaceMonorepoTests
             .Replace("""{ "id": "access", "type": "Store", "name": "access" }""",
                 """{ "id": "access", "type": "Store", "name": "access", "children": [ { "id": "access-token", "type": "Property", "name": "accessToken", "typeRef": { "type": "string", "nullable": true } } ] }""")
             .Replace("""{ "Glob": "**/src/**", "Scope": "In" } ] } } }]""",
-                """{ "Glob": "**/src/**", "Scope": "In" } ] }, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" }, { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.member" } ] } } }]""");
+                """{ "Glob": "**/src/**", "Scope": "In" } ] } }, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files", "Types", "Members"] } } } ] }]""");
         model.ShouldContain("collapse-model");
         model.ShouldContain("\"authentication\"");
         model.ShouldContain("access-token");
-        model.ShouldContain("optin/unmodelled.member");
+        model.ShouldContain("Must Be Modelled");
 
         var result = Run(code, model);
 

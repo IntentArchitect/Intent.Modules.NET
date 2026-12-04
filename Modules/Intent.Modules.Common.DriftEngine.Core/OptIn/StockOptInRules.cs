@@ -22,7 +22,7 @@ internal sealed class UnmodelledFile : IOptInRule
             .Where(x => context.Scope.Checks(x.Path) && !excluded.Contains(x.Path) && !context.IsLocated(x.Path) && !context.Code.NothingToState.ContainsKey(x.Path)
                         && !OnlyStatedByOwners(context.Code, x.Path))
             .Select(x => new UnmodelledCode(null, new Span(x.Path, 1), x.Path,
-                $"Nothing in the model describes the code in `{x.Path}`. Model what it holds, or add an exception with a reason to the Root Folder's Drift Check."));
+                $"Nothing in the model describes the code in `{x.Path}`. Model what it holds, or add an exception with a reason to its rule."));
     }
 
     private static bool OnlyStatedByOwners(CodeGraph code, string path) =>
@@ -30,7 +30,7 @@ internal sealed class UnmodelledFile : IOptInRule
 }
 
 /// <summary>
-/// <c>unmodelled.type</c>: an in-scope type that no claim located. The Drift Check row's Glob says where the rule looks, so
+/// <c>unmodelled.type</c>: an in-scope type that no claim located. The Must Be Modelled rule's folder and Filter say where it looks, so
 /// the model alone sets it up (user decision, 2026-11-16). A module that wants more, such as only a base class's subclasses,
 /// gives a convention a <c>find</c>: within its <c>files</c> only the types it finds are reported, as that element type.
 /// A type nested in another is part of it, and what a file declares outside its types isn't a type.
@@ -52,9 +52,7 @@ internal sealed class UnmodelledType : IOptInRule
         // Every part of a partial type encloses what is nested in it: a ClientB handler declares a nested enum in its
         // second part, which isn't where the type is said to be (2026-11-24).
         var byFile = context.Code.Types.SelectMany(x => x.Declarations.Select(at => (Type: x, At: at))).ToLookup(x => x.At.File, StringComparer.Ordinal);
-        var designers = context.Engine.LocatedTypes()
-            .GroupBy(x => Folder(x.Type.At.File)!, StringComparer.Ordinal)
-            .ToDictionary(x => x.Key, x => x.GroupBy(c => c.Claim.Designer).OrderByDescending(c => c.Count()).First().Key, StringComparer.Ordinal);
+        var designers = DesignersOf(context.Engine.LocatedTypes(), context.Code);
         foreach (var type in types)
         {
             // A type whose declaration is a part of another's is that one's code too: a React component's props interface. A
@@ -85,13 +83,13 @@ internal sealed class UnmodelledType : IOptInRule
                 }
 
                 yield return new UnmodelledCode(designer, type.At, type.Name,
-                    $"`{type.Name}` isn't in the model. Model it{(designer is null ? "" : $" in the {designer} designer")}, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"`{type.Name}` isn't in the model. Model it{(designer is null ? "" : $" in the {designer} designer")}, or add an exception with a reason to its rule.",
                     Type: type.Name);
             }
             else if (applying.FirstOrDefault(x => x.Found.Contains(type)) is { } pattern)
             {
                 yield return new UnmodelledCode(pattern.Designer, type.At, type.Name,
-                    $"`{type.Name}` isn't in the model: no {pattern.ElementType} in the {pattern.Designer} designer describes it. Model it, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"`{type.Name}` isn't in the model: no {pattern.ElementType} in the {pattern.Designer} designer describes it. Model it, or add an exception with a reason to its rule.",
                     Type: type.Name);
             }
         }
@@ -103,20 +101,39 @@ internal sealed class UnmodelledType : IOptInRule
         outer.File == inner.File && (outer.Line < inner.Line || outer.Line == inner.Line && (outer.Column ?? 0) < (inner.Column ?? 0)) && inner.Line <= (outer.EndLine ?? outer.Line);
 
     /// <summary>
-    /// The designer whose elements describe the types nearest the file, by the folders' located types: its folder's, else
-    /// the closest folder's above it. A type of an entities folder is reported with the Domain designer's findings.
+    /// Where a type's designer is looked for: by the folder of each located type, and by the project file of the build unit it
+    /// belongs to (<see cref="FileNode.Project"/>), each the designer that describes most of them.
     /// </summary>
-    private static string? DesignerNear(IReadOnlyDictionary<string, string> designers, string file)
+    private sealed record Designers(IReadOnlyDictionary<string, string> ByFolder, IReadOnlyDictionary<string, string> ByProject, IReadOnlyDictionary<string, string?> ProjectOf);
+
+    private static Designers DesignersOf(IEnumerable<(Claim Claim, TypeNode Type)> located, CodeGraph code)
+    {
+        var projectOf = code.Files.ToDictionary(x => x.Path, x => x.Project, StringComparer.Ordinal);
+        var list = located.ToList();
+        return new Designers(Majority(list, x => Folder(x.Type.At.File)), Majority(list, x => projectOf.GetValueOrDefault(x.Type.At.File)), projectOf);
+
+        static Dictionary<string, string> Majority(List<(Claim Claim, TypeNode Type)> types, Func<(Claim Claim, TypeNode Type), string?> key) =>
+            types.Where(x => key(x) is not null)
+                .GroupBy(x => key(x)!, StringComparer.Ordinal)
+                .ToDictionary(x => x.Key, x => x.GroupBy(c => c.Claim.Designer).OrderByDescending(c => c.Count()).ThenBy(c => c.Key, StringComparer.Ordinal).First().Key, StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// The designer whose elements describe the types nearest the file, by the folders' located types: its folder's, else
+    /// the closest folder's above it, else the one its build unit's located types share. A type of an entities folder is
+    /// reported with the Domain designer's findings; so is one of a domain project's Events folder, beside its aggregates.
+    /// </summary>
+    private static string? DesignerNear(Designers designers, string file)
     {
         for (var folder = Folder(file); folder is not null; folder = folder.Length == 0 ? null : Folder(folder))
         {
-            if (designers.TryGetValue(folder, out var designer))
+            if (designers.ByFolder.TryGetValue(folder, out var designer))
             {
                 return designer;
             }
         }
 
-        return null;
+        return designers.ProjectOf.GetValueOrDefault(file) is { } project ? designers.ByProject.GetValueOrDefault(project) : null;
     }
 
     private static string? Folder(string path) => path.LastIndexOf('/') is var i and >= 0 ? path[..i] : path.Length == 0 ? null : "";
@@ -197,7 +214,7 @@ internal sealed class UnmodelledMember : IOptInRule
 
                 var what = member.Kind == "enumMember" ? "enum member" : member.Kind;
                 yield return new UnmodelledCode(claim.Designer, member.At, $"{type.Name}.{member.Name}",
-                    $"`{type.Name}.{member.Name}` is a public {what} of `{type.Name}`, which the {claim.Designer} {element.SpecializationType} `{element.Name}` describes, but the model doesn't state it. Add it to `{element.Name}`, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"`{type.Name}.{member.Name}` is a public {what} of `{type.Name}`, which the {claim.Designer} {element.SpecializationType} `{element.Name}` describes, but the model doesn't state it. Add it to `{element.Name}`, or add an exception with a reason to its rule.",
                     element.Id, type.Name);
             }
         }
@@ -220,7 +237,7 @@ internal sealed class UnmodelledMember : IOptInRule
                 var name = hit.Name(convention["name"]?.GetValue<string>());
                 var owner = context.ElementOf(hit.Type);
                 yield return new UnmodelledCode(owner?.Designer ?? designer, hit.At, name,
-                    $"`{name}` is a {kind} of `{hit.Type.Name}` the model doesn't state. Model it, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"`{name}` is a {kind} of `{hit.Type.Name}` the model doesn't state. Model it, or add an exception with a reason to its rule.",
                     owner?.Element.Id, hit.Type.Name);
             }
         }
@@ -281,7 +298,7 @@ internal sealed class UnmodelledInteraction : IOptInRule
                 var name = hit.Name(convention["name"]?.GetValue<string>());
                 var owner = context.ElementOf(hit.Type);
                 yield return new UnmodelledCode(owner?.Designer ?? designer, hit.At, name,
-                    $"`{name}` is a {kind} the {designer} designer's links can state, but no link in the model states it. Model it, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"`{name}` is a {kind} the {designer} designer's links can state, but no link in the model states it. Model it, or add an exception with a reason to its rule.",
                     owner?.Element.Id, hit.Type.Name);
             }
         }
@@ -322,7 +339,7 @@ internal sealed class UnmodelledExposed : IOptInRule
                     }
 
                     yield return new UnmodelledCode(designer, type.At, type.Name,
-                        $"`{type.Name}` is exposed as the {kind} of `{by}`, but no element of the {designer} designer describes it. Model it, or add an exception with a reason to the Root Folder's Drift Check.",
+                        $"`{type.Name}` is exposed as the {kind} of `{by}`, but no element of the {designer} designer describes it. Model it, or add an exception with a reason to its rule.",
                         Type: type.Name);
                 }
             }

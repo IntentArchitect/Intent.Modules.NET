@@ -4,7 +4,7 @@ A claim exists because the model states it; whether anything can check it depend
 
 ## vocabulary-without-rule
 
-`Order`'s Table stereotype names its table and schema, and the code configures both. Only the core and Domain packs are active, so the table claims exist but no rule reads them: each is can't verify, `noRule`, and its finding says no rule in the active packs reads it. Listing `intent.efcore` in the model's Drift Check Packs is the fix. The structure claims, which the core pack reads, are verified as usual.
+`Order`'s Table stereotype names its table and schema, and the code configures both. Only the core and Domain packs are active, so the table claims exist but no rule reads them: each is can't verify, `noRule`, and its finding says no rule in the active packs reads it. Installing the stack that brings `intent.efcore` is the fix: every installed pack runs. The structure claims, which the core pack reads, are verified as usual.
 
 ```json case
 { "phase": 1, "cases": ["engine/noRule"], "requirements": ["R1", "R5"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }

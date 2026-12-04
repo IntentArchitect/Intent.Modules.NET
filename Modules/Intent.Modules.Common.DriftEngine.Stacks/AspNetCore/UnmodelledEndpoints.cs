@@ -33,7 +33,7 @@ internal sealed class UnmodelledEndpoints : IOptInRule
             var shown = $"{endpoint.Verb.ToUpperInvariant()} /{route}";
             var owner = router is null ? null : context.ElementOf(router);
             yield return new UnmodelledCode(owner?.Designer ?? "Services", endpoint.At, shown,
-                $"The endpoint `{shown}` in `{endpoint.Router}` isn't in the model. Model it as an Operation with Http Settings{(owner is null ? "" : $" on `{owner.Value.Element.Name}`")}, or add an exception with a reason to the Root Folder's Drift Check.",
+                $"The endpoint `{shown}` in `{endpoint.Router}` isn't in the model. Model it as an Operation with Http Settings{(owner is null ? "" : $" on `{owner.Value.Element.Name}`")}, or add an exception with a reason to its rule.",
                 owner?.Element.Id, endpoint.Router);
         }
     }

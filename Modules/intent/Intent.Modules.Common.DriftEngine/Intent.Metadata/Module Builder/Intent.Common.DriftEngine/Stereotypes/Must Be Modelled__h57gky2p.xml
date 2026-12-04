@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="e8be7bdb-c99f-444e-ae06-7952353911be" version="3.1.0">
+  <name>Must Be Modelled</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="1c186abb-5e74-4f84-baba-827bbb30f13d">Must Be Modelled</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>b4107910-4d30-42b3-a453-ccbfda74f7cc</parentFolderId>
+  <order>0</order>
+  <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+  <packageName>Intent.Common.DriftEngine</packageName>
+  <properties>
+    <property id="aef70bc2-4294-4f9a-a586-424f89ee75b8">
+      <hint>What in this folder's code must be described by the model.</hint>
+      <name>What</name>
+      <type>string</type>
+      <controlType>multi-select</controlType>
+      <optionsSource>options</optionsSource>
+      <valueOptions>
+        <option>Files</option>
+        <option>Types</option>
+        <option>Members</option>
+        <option>Interactions</option>
+        <option>Exposed types</option>
+        <option>Values</option>
+        <option>Indexes</option>
+        <option>Endpoints</option>
+        <option>Regions</option>
+      </valueOptions>
+    </property>
+    <property id="4060c106-a4ec-431a-a1c7-dc49dd074109">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="565663e9-44ac-4f17-ae3f-057be72883a8">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8543fa76-ebe6-4d0c-ab1f-300ee4500cbb" type="Package Extension" typeId="ab4152df-3add-4a08-81b6-0fefc7cbb204">
+  <name>Root Folder Drift Rules</name>
+  <display>Root Folder Drift Rules: Root Folder</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <typeReference id="f29ce475-8661-431a-9bf8-e007b2a515c3">
+    <typeId>07e7b690-a59d-4b72-8440-4308a121d32c</typeId>
+    <typeName>Root Folder</typeName>
+    <typePackageName>Intent.Modelers.CodebaseStructure</typePackageName>
+    <typePackageId>525868ff-adc0-4ab6-a90e-352288da941f</typePackageId>
+  </typeReference>
+  <parentFolderId>c7c5255f-74ba-4e57-9714-2630dba555d9</parentFolderId>
+  <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+  <packageName>Intent.Common.DriftEngine</packageName>
+  <children>
+    <element id="afb61954-acc7-423e-8686-faa9a993e751" type="Context Menu" typeId="d45e383d-90ba-4b64-aca7-34ca100cea21">
+      <name>[context menu]</name>
+      <display>[context menu]</display>
+      <sort-children>manually</sort-children>
+      <parentFolderId>8543fa76-ebe6-4d0c-ab1f-300ee4500cbb</parentFolderId>
+      <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+      <packageName>Intent.Common.DriftEngine</packageName>
+      <children>
+        <element id="cd716799-6b4f-43b3-85c2-51d466cd34ac" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+          <name>New Must Be Modelled</name>
+          <display>New Must Be Modelled: Must Be Modelled</display>
+          <typeReference id="650e3699-2af3-4616-b759-ccd9d0bb72cb">
+            <typeId>1c186abb-5e74-4f84-baba-827bbb30f13d</typeId>
+            <typeName>Must Be Modelled</typeName>
+            <typePackageName>Intent.Common.DriftEngine</typePackageName>
+            <typePackageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</typePackageId>
+          </typeReference>
+          <parentFolderId>afb61954-acc7-423e-8686-faa9a993e751</parentFolderId>
+          <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+          <packageName>Intent.Common.DriftEngine</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="f4250b35-559d-4c0b-91ee-c3d7aa239814" name="Option Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+              <properties>
+                <property name="9df41a97-0a8b-42c6-9d95-becf3d6d1e0b" display="Shortcut" />
+                <property name="5572d05e-dd37-47f6-944a-73710c07f4f1" display="Shortcut (macOS)" />
+                <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="Must Be Modelled" />
+                <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
+                <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
+                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="-1" />
+                <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
+                <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
+                <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

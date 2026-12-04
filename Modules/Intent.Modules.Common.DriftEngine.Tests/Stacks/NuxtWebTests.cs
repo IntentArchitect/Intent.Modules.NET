@@ -347,11 +347,12 @@ public class NuxtWebTests
             "Codebase Structure": {
               "packages": [{ "id": "root", "name": "Elk", "type": "Root Folder",
                 "stereotypes": {
-                  "Drift Scope": { "Entries": [ { "Glob": "app/**\nserver/**\nshared/**\nservice-worker/**", "Scope": "In" } ] },
-                  "Drift Check": { "Opt-in Rules": [
-                    { "Rule": "optin/unmodelled.type", "Glob": "shared/**\nserver/**" }
-                  ] }
-                } }]
+                  "Drift Scope": { "Entries": [ { "Glob": "app/**\nserver/**\nshared/**\nservice-worker/**", "Scope": "In" } ] }
+                },
+                "elements": [
+                  { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled",
+                    "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "shared/**\nserver/**" } } }
+                ] }]
             }
           }
         }

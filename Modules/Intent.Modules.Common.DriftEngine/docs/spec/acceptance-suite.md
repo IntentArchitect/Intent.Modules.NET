@@ -134,7 +134,7 @@ Primitive type names are Intent's: `string`, `int`, `long`, `decimal`, `bool`, `
 - **Model builder.** Turns a `model` block into Intent's model objects (`IPackage`, `IElement`, `IAssociation`, `IStereotype`, `ITypeReference`), the same interfaces the engine reads in the Software Factory. Phase 1 builds it, beside the engine.
 - **Code files.** A case's `file` blocks are written to a temporary folder that stands for the output folder, so the engine reads real files.
 - **Engine adapter.** One interface the phase plugs its engine into: given the model, the output folder and the packs, return the [run result](claims-and-findings.md#the-run-result) as data. Until phase 1 sets it, every engine test calls `Assert.Skip` with "The engine arrives in phase 1".
-- **Packs.** The packs a case's `case` block names become its Root Folder's `Drift Check` `Packs` rows, as a real model lists them, unless the model's `Drift Check` lists `Packs` itself; configuration cases do, to show a missing or unused pack. A case that only turns on opt-in rules or adds exceptions sets those lists and leaves `Packs` to the harness.
+- **Packs.** The packs a case's `case` block names are the ones installed for its run, as installed modules give them in the Software Factory. A stock extension with no claim readers, as a language's is, runs in every case; one with claim readers only in a case that names it.
 - **Comparison.** Checks a run result against `expect`, reporting every difference, not only the first.
 
 The engine adapter is the only thing the suite adds around the engine: the engine itself reads the model and the files exactly as it does in a Software Factory run.

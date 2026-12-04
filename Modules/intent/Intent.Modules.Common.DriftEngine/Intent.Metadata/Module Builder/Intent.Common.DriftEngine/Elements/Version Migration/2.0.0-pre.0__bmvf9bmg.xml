@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="a522f599-129d-4f12-95ce-06cccfe8c011" type="Version Migration" typeId="03f24c57-66d8-4868-95a7-6daef900dc7f">
+  <name>2.0.0-pre.0</name>
+  <display>2.0.0-pre.0</display>
+  <parentFolderId>0a8ac25a-afa6-496e-8dae-bb602efac36b</parentFolderId>
+  <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+  <packageName>Intent.Common.DriftEngine</packageName>
+</class>

@@ -62,7 +62,6 @@
         { "for": { "element": "Output Anchor" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
         { "for": { "element": "Visual Studio Solution" }, "reason": "Where the Software Factory writes generated files; it manages the solution itself." },
         { "for": { "element": "Solution Folder" }, "reason": "Where the Software Factory writes generated files; it manages the solution itself." },
-        { "for": { "element": "C# Project (.NET)" }, "reason": "Where the Software Factory writes generated files; it manages the project file itself." },
         { "for": { "element": "File Classifications" }, "reason": "Review importance for Change Review, not a statement about the code." },
         { "for": { "element": "File Classification" }, "reason": "Review importance for Change Review, not a statement about the code." },
         { "for": { "stereotype": "Folder Options" }, "reason": "How the Software Factory names namespaces for generated files." },

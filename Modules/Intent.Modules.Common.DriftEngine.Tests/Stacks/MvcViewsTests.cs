@@ -179,7 +179,7 @@ public class MvcViewsTests
             },
             "Codebase Structure": {
               "packages": [{ "id": "root", "name": "Web", "type": "Root Folder",
-                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }{{optIn}} } }]
+                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } }{{optIn}} }]
             }
           },
           {{Services}}
@@ -304,7 +304,7 @@ public class MvcViewsTests
     [Fact]
     public void A_view_no_element_describes_is_reported_by_the_stock_opt_in_rules_and_its_members_are_never_asked_for()
     {
-        const string optIn = """, "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type" }, { "Rule": "optin/unmodelled.file" }, { "Rule": "optin/unmodelled.member" }, { "Rule": "optin/unmodelled.region" } ] }""";
+        const string optIn = """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files", "Members", "Regions"] } } } ]""";
         var injecting = With("src/Web/Views/Home/Index.cshtml", x => "@inject IConfiguration Configuration\n@functions { private int clicks; }\n" + x);
         var clean = Run(Model(optIn: optIn), injecting);
         var result = Run(Model(optIn: optIn, redirect: false), injecting);

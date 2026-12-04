@@ -2,10 +2,22 @@
 <managedFiles version="1" applicationId="8b22dae3-4a19-4ceb-bfee-9b85b8622381">
   <file path="../.gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+  <file path="Api/AzureFunctionsProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/CSharpProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/FolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/JavaScriptProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/MustBeModelledModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/MustBeModelledModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/RootFolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
   <file path="Api/RootFolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/RuleExceptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/RuleExceptionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="FactoryExtensions/DriftEngineReporter.cs" deviationsHash="E59D893735470D2A05B125CAAA49F538A63BE205E3444C8F5A1EF2321BAAB201" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Common.DriftEngine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
+  <file path="modelers/Codebase Structure Extension.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

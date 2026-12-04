@@ -139,20 +139,30 @@ internal sealed class ScopeModel
     public IReadOnlyList<ScopeRow> Rows { get; }
 
     /// <param name="codebaseStructure">The Codebase Structure designer's packages.</param>
-    public static ScopeModel From(IReadOnlyList<IPackage>? codebaseStructure)
+    /// <param name="folderPaths">Each element's folder as Intent resolves it (<see cref="DriftInput.FolderPaths"/>); none reads them by name.</param>
+    public static ScopeModel From(IReadOnlyList<IPackage>? codebaseStructure, IReadOnlyDictionary<string, string>? folderPaths = null)
     {
+        folderPaths ??= new Dictionary<string, string>();
         var rows = new List<ScopeRow>();
         foreach (var package in codebaseStructure ?? [])
         {
-            AddRows(rows, package.Id, "", package.Stereotypes);
+            var root = FolderOf(package.Id, "", folderPaths);
+            AddRows(rows, package.Id, root, package.Stereotypes);
             foreach (var element in package.ChildElements)
             {
-                AddFolder(rows, element, "");
+                AddFolder(rows, element, root, folderPaths);
             }
         }
 
         return new ScopeModel(rows);
     }
+
+    /// <summary>
+    /// An element's folder: as Intent resolves it when the host says (a project's Relative Location, a solution that is no
+    /// folder of its own), else the path its names give. <c>.</c> is the output folder itself.
+    /// </summary>
+    internal static string FolderOf(string id, string byName, IReadOnlyDictionary<string, string> folderPaths) =>
+        folderPaths.TryGetValue(id, out var resolved) ? (resolved is "." ? "" : resolved.Replace('\\', '/').Trim('/')) : byName;
 
     /// <summary>
     /// Every file under the output folder that no built-in exclusion takes (scope.md, Built-in exclusions). The walk never
@@ -297,13 +307,13 @@ internal sealed class ScopeModel
     public ScopeRow? ExcludesType(string path, string typeName) =>
         Rows.LastOrDefault(x => !x.In && x.Types.Contains(typeName, StringComparer.Ordinal) && x.Matches(path));
 
-    private static void AddFolder(List<ScopeRow> rows, IElement element, string parentPath)
+    private static void AddFolder(List<ScopeRow> rows, IElement element, string parentPath, IReadOnlyDictionary<string, string> folderPaths)
     {
-        var path = parentPath.Length == 0 ? element.Name : $"{parentPath}/{element.Name}";
+        var path = FolderOf(element.Id, parentPath.Length == 0 ? element.Name : $"{parentPath}/{element.Name}", folderPaths);
         AddRows(rows, element.Id, path, element.Stereotypes);
         foreach (var child in element.ChildElements)
         {
-            AddFolder(rows, child, path);
+            AddFolder(rows, child, path, folderPaths);
         }
     }
 

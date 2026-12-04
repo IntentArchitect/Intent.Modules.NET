@@ -207,13 +207,13 @@ The exception is a fact the code can't state at all. Outside a nullable context 
 
 A type the code leaves out is the same. JavaScript declares no types, TypeScript infers the ones a declaration leaves out, and Python states one only in an annotation, so a JavaScript component's props, a TypeScript `useState(1)` and an unannotated Python attribute say nothing about the type the model states. Where the language profile has `untyped` ([rules.md](rules.md), Language profiles), each such `member.type`, `operation.returns`, `parameter.type` and `operation.parameters` claim, and the nullability claims on the same declarations, is can't verify, `unresolved`, with no finding of its own, and a second `engine/notStated` note per language lists them with the profile's `untyped.notStated`.
 
-### Overrides
+### No overrides
 
-The model can change a severity, with a reason, on the `Drift Check` stereotype ([scope.md](scope.md#the-drift-check-stereotype)): a row of `Rule` (a rule id, `*` allowed, such as `claim/column.*`), `Severity` and `Reason`. A row without a reason is a `config/overrideReason` error. An override changes severity only: the finding is still reported.
+Nothing in the model changes a finding's severity (guardrails plan, decision 4). A rule is phased into existing code by its exceptions, not by lowering it to a warning, which a run with warnings alone wouldn't show anyway.
 
 ### Exceptions
 
-Exceptions apply to opt-in rules only. They describe code the model deliberately doesn't describe ([rules.md](rules.md#opt-in-must-be-modelled-rules)). A claim can't be excepted: the model states it, so the model, the code or the rule must change.
+Exceptions apply to opt-in rules only: a rule's Rule Exception children ([rules.md](rules.md#opt-in-must-be-modelled-rules)). They describe code the model deliberately doesn't describe. A claim can't be excepted: the model states it, so the model, the code or the rule must change.
 
 ## The run result
 

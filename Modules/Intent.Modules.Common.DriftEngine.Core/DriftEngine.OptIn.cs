@@ -13,12 +13,36 @@ namespace Intent.Modules.Common.DriftEngine;
 internal sealed record LocatedCode(HashSet<TypeNode> Types, HashSet<MemberNode> Members, HashSet<string> Files, ILookup<string, Span> Readings);
 
 /// <summary>
-/// Policy (block 5): the opt-in "must be modelled" rules, the exceptions to them and severity overrides, all from the Root
-/// Folder's <c>Drift Check</c> stereotype. One place does it for every rule, so a module's rule finds code and nothing else.
+/// Policy (block 5): the opt-in "must be modelled" rules, turned on by Must Be Modelled rule elements on the Codebase Structure
+/// designer, with their exceptions (guardrails plan, decisions 1 to 5). One place does it for every rule, so a module's rule
+/// finds code and nothing else.
 /// </summary>
 public sealed partial class DriftEngine
 {
-    private CheckModel _check = null!;
+    private RuleModel _rules = null!;
+
+    private IReadOnlySet<string>? _ruleTypesCache;
+
+    /// <summary>The element types that are rules: the engine's own Must Be Modelled, and each module opt-in rule's own type.</summary>
+    private IReadOnlySet<string> _ruleTypes => _ruleTypesCache ??= _extensions.SelectMany(x => x.OptInRules)
+        .Select(x => x.RuleType)
+        .OfType<string>()
+        .Append(RuleModel.MustBeModelled)
+        .ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>Each opt-in rule's choice in a Must Be Modelled rule's What. A rule with none is never turned on.</summary>
+    internal static readonly IReadOnlyDictionary<string, string> WhatChoices = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["optin/unmodelled.file"] = "Files",
+        ["optin/unmodelled.type"] = "Types",
+        ["optin/unmodelled.member"] = "Members",
+        ["optin/unmodelled.interaction"] = "Interactions",
+        ["optin/unmodelled.exposed"] = "Exposed types",
+        ["optin/unmodelled.value"] = "Values",
+        ["optin/unmodelled.index"] = "Indexes",
+        ["optin/unmodelled.endpoint"] = "Endpoints",
+        ["optin/unmodelled.region"] = "Regions"
+    };
     private LocatedCode? _locatedCode;
 
     internal LocatedCode LocatedNodes => _locatedCode ??= LocateCode();
@@ -241,7 +265,7 @@ public sealed partial class DriftEngine
             var name = element is IAssociationEnd && Owner(element) is { } holder ? $"{holder.Name}.{NameOf(element)}"
                 : type == element.Name ? element.Name : $"{type}.{element.Name}";
             found.Add(new UnmodelledCode(probe.Area, at, name,
-                $"`{name}` {definition.Label}: the code states `{value}`, which the model leaves unset; it would state it in {probe.SourceText}. Model it, or add an exception with a reason to the Root Folder's Drift Check.",
+                $"`{name}` {definition.Label}: the code states `{value}`, which the model leaves unset; it would state it in {probe.SourceText}. Model it, or add an exception with a reason to its rule.",
                 element.Id, type));
         }
     }
@@ -292,9 +316,11 @@ public sealed partial class DriftEngine
     }
 
     /// <summary>
-    /// The opt-in rules the Drift Check turns on, each narrowed by its rows' globs and its exceptions. Code a rule already
-    /// reports as differing from the model (a <c>ModelCode</c> finding at its file and line, such as the raise
-    /// <c>messaging/unmodelled.raise</c> reports) isn't reported again, so one place is one finding.
+    /// The opt-in rules the Must Be Modelled rule elements turn on: a kind of code is checked in a file when the deepest such
+    /// rule that chooses it in its What covers the file, and the exceptions of every Must Be Modelled rule
+    /// covering the file apply. Code a rule already reports as differing from the model (a <c>ModelCode</c> finding at its
+    /// file and line, such as the raise <c>messaging/unmodelled.raise</c> reports) isn't reported again, so one place is one
+    /// finding.
     /// </summary>
     private List<Finding> OptIn(IReadOnlyList<Finding> reported)
     {
@@ -305,17 +331,33 @@ public sealed partial class DriftEngine
             .Concat(_extensions.SelectMany(x => x.OptInRules.Select(r => (Extension: x.Id, Rule: r))))
             .GroupBy(x => $"optin/{x.Rule.Id}")
             .ToDictionary(x => x.Key, x => x.Last());
-        var findings = CheckFindings([.. rules.Keys, UnreadRule]);
+        var findings = RuleFindings();
         var context = new RuleContext(this, _graph, _codeScope, _claims);
+        // Each entry of an exception that excepted something: one that excepts nothing is stale on its own.
+        var matched = new HashSet<(RuleException, string)>();
+        // The rule elements that turned on a rule that ran: only those can say an exception of theirs matches nothing.
+        var ran = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (id, (extension, rule)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
             _input.CancellationToken.ThrowIfCancellationRequested();
-            var rows = _check.OptIn.Where(x => x.Rule == id).ToList();
-            if (rows.Count == 0)
+            // A stock rule is turned on by its choice in a Must Be Modelled rule's What; a module's own by an element of its type.
+            (string Type, Func<RuleElement, bool> Chooses)? turnedOn = WhatChoices.TryGetValue(id, out var choice)
+                ? (RuleModel.MustBeModelled, x => x.What.Contains(choice, StringComparer.Ordinal))
+                : rule.RuleType is { } own ? (own, _ => true) : null;
+            if (turnedOn is not { } on)
             {
                 continue;
             }
 
+            var (type, chooses) = on;
+
+            var choosing = _rules.Rules.Where(x => x.Type == type && chooses(x)).ToList();
+            if (choosing.Count == 0)
+            {
+                continue;
+            }
+
+            ran.UnionWith(choosing.Select(x => x.Id));
             List<UnmodelledCode> found;
             try
             {
@@ -333,19 +375,22 @@ public sealed partial class DriftEngine
                 continue;
             }
 
-            // Each entry of a row's Match that excepted something: one that excepts nothing is stale on its own.
-            var matched = new HashSet<(ExceptionRow, string)>();
             foreach (var code in found.OrderBy(x => x.At.File, StringComparer.Ordinal).ThenBy(x => x.At.Line))
             {
-                // A row's glob narrows the rule within scope; it never widens it, and Context code is read, not checked.
-                if (!_codeScope.Checks(code.At.File) || !rows.Any(x => x.Covers(code.At.File)))
+                // Placement and Filter narrow the rule within scope; they never widen it, and Context code is read, not checked.
+                if (!_codeScope.Checks(code.At.File) || _rules.Deciding(type, code.At.File, chooses) is not { } deciding)
                 {
                     continue;
                 }
 
-                if (_check.Exceptions.LastOrDefault(x => x.Rule == id && x.Matches(code.At.File, code.Name, code.Type)) is { } exception)
+                // Every exception that matches excepted the code, so none of them is stale, whichever covering rule holds it.
+                var excepting = _rules.Covering(type, code.At.File).SelectMany(x => x.Exceptions)
+                    .Select(x => (Exception: x, Entry: x.MatchOf(code.At.File, code.Name, code.Type)))
+                    .Where(x => x.Entry is not null)
+                    .ToList();
+                if (excepting.Count > 0)
                 {
-                    matched.Add((exception, exception.MatchOf(code.At.File, code.Name, code.Type)!));
+                    matched.UnionWith(excepting.Select(x => (x.Exception, x.Entry!)));
                     continue;
                 }
 
@@ -354,19 +399,22 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                findings.Add(new Finding(id, code.Designer ?? ScopeArea, "ModelCode", "error", code.Message,
-                    new Anchor(File: code.At.File, Line: code.At.Line), Against: code.Owner is null ? null : [new Anchor(Element: code.Owner)]));
+                findings.Add(new Finding(id, code.Designer ?? ScopeArea, "ModelCode", "error", $"{code.Message} {Because(deciding)}",
+                    new Anchor(File: code.At.File, Line: code.At.Line),
+                    Against: [.. code.Owner is null ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: deciding.Id)]));
             }
+        }
 
-            // Only a rule that ran can say its exception matches nothing: one for a rule that's off waits for it.
-            foreach (var exception in _check.Exceptions.Where(x => x.Rule == id))
+        foreach (var holder in _rules.Rules.Where(x => ran.Contains(x.Id)))
+        {
+            foreach (var exception in holder.Exceptions)
             {
                 foreach (var entry in exception.Entries.Where(x => !matched.Contains((exception, x))))
                 {
                     findings.Add(new Finding("optin/staleException", ScopeArea, "Code", "warning",
-                        $"Exception row {exception.Number} of the Drift Check ({id}, `{entry}`) matches nothing. Remove it, or correct its Match.", Root)
+                        $"An exception of the {holder.Label} rule (`{entry}`) matches nothing. Remove it, or correct its Match.", new Anchor(Element: exception.Id))
                     {
-                        Corrections = _check.Host is { } host ? [new ModelCorrection(ModelCorrection.RemoveException, host) { Row = exception.Number, Entry = entry }] : []
+                        Corrections = [new ModelCorrection(ModelCorrection.RemoveException, exception.Id) { Entry = entry }]
                     });
                 }
             }
@@ -375,21 +423,24 @@ public sealed partial class DriftEngine
         return findings;
     }
 
-    private Anchor Root => _check.Host is null ? new Anchor(Text: CodebaseStructure) : new Anchor(Element: _check.Host);
+    /// <summary>The rule a finding answers to, and why it exists when its Reason says.</summary>
+    private static string Because(RuleElement rule) =>
+        rule.Reason is { } reason ? $"Rule: {rule.Label} ({reason.TrimEnd('.')})." : $"Rule: {rule.Label}.";
 
-    /// <summary>The rule of an in-scope file no reader reads; the Drift Check's exceptions apply to it as to the opt-in rules.</summary>
+    private Anchor Root => new(Text: CodebaseStructure);
+
+    /// <summary>The rule of an in-scope file no reader reads.</summary>
     internal const string UnreadRule = "scope/unread";
 
     /// <summary>
     /// <c>scope/unread</c>: each checked file no language reads, by its extension or a framework's claim (code-reader.md,
     /// Claimed files), as nothing in it is checked. The AI sees it and builds a house rule that reads it; code that isn't to
-    /// be checked is taken out of the Drift Scope, or excepted with a reason. A Context row's code is read, not checked. A
-    /// hidden file (a name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one.
+    /// be checked is taken out of the Drift Scope with a reason. A Context row's code is read, not checked. A hidden file (a
+    /// name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one.
     /// </summary>
     private List<Finding> UnreadFiles()
     {
         var findings = new List<Finding>();
-        var matched = new HashSet<(ExceptionRow, string)>();
         // Only a framework the code uses, whose language claimed a file this run, is named as reading some files of the kind: a
         // .NET application's README.md isn't left unread by Vue's Markdown reader, which reads none of its files.
         var claiming = _claimed.Values.Select(x => x.Language).ToHashSet(StringComparer.Ordinal);
@@ -399,96 +450,63 @@ public sealed partial class DriftEngine
         foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null && !Path.GetFileName(x.Path).StartsWith('.'))
                      .Select(x => x.Path).OrderBy(x => x, StringComparer.Ordinal))
         {
-            if (_check.Exceptions.LastOrDefault(x => x.Rule == UnreadRule && x.Matches(path, path, null)) is { } exception)
-            {
-                matched.Add((exception, exception.MatchOf(path, path, null)!));
-                continue;
-            }
-
             var extension = Path.GetExtension(path) is { Length: > 0 } written ? $"`{written}` files" : "files like it";
             var could = claimers.Where(x => x.MayClaim(path)).Select(x => x.Title).Distinct().Order(StringComparer.Ordinal).ToList();
             var why = could.Count > 0
                 ? $"the {string.Join(" and ", could)} {(could.Count == 1 ? "reader reads" : "readers read")} {extension} only where their code names one or a folder they declare holds it, and no code does for this one"
                 : $"no installed language reads {extension}";
             findings.Add(new Finding(UnreadRule, ScopeArea, "Code", "error",
-                $"Nothing reads `{path}`: {why}, so nothing in it is checked. Build a house rule that reads it, take it out of the Drift Scope with a reason, or add an exception with a reason to the Root Folder's Drift Check.",
+                $"Nothing reads `{path}`: {why}, so nothing in it is checked. Build a house rule that reads it, or take it out of the Drift Scope with a reason.",
                 new Anchor(File: path, Line: 1)));
         }
 
-        foreach (var exception in _check.Exceptions.Where(x => x.Rule == UnreadRule))
-        {
-            foreach (var entry in exception.Entries.Where(x => !matched.Contains((exception, x))))
-            {
-                findings.Add(new Finding("optin/staleException", ScopeArea, "Code", "warning",
-                    $"Exception row {exception.Number} of the Drift Check ({UnreadRule}, `{entry}`) matches nothing. Remove it, or correct its Match.", Root)
-                {
-                    Corrections = _check.Host is { } host ? [new ModelCorrection(ModelCorrection.RemoveException, host) { Row = exception.Number, Entry = entry }] : []
-                });
-            }
-        }
-
         return findings;
     }
 
-    /// <summary>The Drift Check's own rows: each needs a reason, a known rule, and an override a severity the report has.</summary>
-    private List<Finding> CheckFindings(IReadOnlyList<string> optInRules)
+    /// <summary>
+    /// The rule elements' own configuration: a Drift Check stereotype left from 1.x, whose rules no longer run, a Filter
+    /// line the matcher can't take, a Must Be Modelled rule that chooses nothing, and an exception with no Match or no reason.
+    /// Each finding names the element at fault.
+    /// </summary>
+    private List<Finding> RuleFindings()
     {
         var findings = new List<Finding>();
-        var known = string.Join(", ", optInRules.Order(StringComparer.Ordinal).Select(x => $"`{x}`"));
-        foreach (var row in _check.OptIn.Where(x => !optInRules.Contains(x.Rule)))
+        foreach (var (element, name) in _rules.DriftChecks)
         {
-            findings.Add(Config("config/unknownRule", $"Opt-in Rules row {row.Number} of the Drift Check names `{row.Rule}`, which no installed module provides. The opt-in rules are {known}."));
+            findings.Add(Config("config/driftCheck",
+                $"The Drift Check stereotype on `{name}` isn't read any more: rule elements replaced it. Add a Must Be Modelled rule for its Opt-in Rules, " +
+                "with its exceptions as the rule's children and a Drift Scope Out row for each scope/unread exception, then remove the stereotype.", element));
         }
 
-        foreach (var (row, line) in _check.OptIn.SelectMany(x => x.Globs.Where(g => g.Unsupported is not null).Select(g => (x, g))))
+        foreach (var rule in _rules.Rules)
         {
-            findings.Add(Config("config/glob", $"Opt-in Rules row {row.Number} of the Drift Check ({row.Rule}) has the glob `{line.Pattern}`, which matches no file: {line.Unsupported}."));
-        }
-
-        foreach (var row in _check.Exceptions)
-        {
-            if (!optInRules.Contains(row.Rule))
+            foreach (var line in rule.Filter.Where(x => x.Unsupported is not null))
             {
-                findings.Add(Config("config/unknownRule", $"Exceptions row {row.Number} of the Drift Check names `{row.Rule}`, which no installed module provides. Exceptions apply to the opt-in rules: {known}."));
+                findings.Add(Config("config/glob", $"The {rule.Label} rule's Filter has the glob `{line.Pattern}`, which matches no file: {line.Unsupported}.", rule.Id));
             }
 
-            if (row.Reason is null)
+            if (rule.Type == RuleModel.MustBeModelled && !rule.What.Any(x => WhatChoices.Values.Contains(x, StringComparer.Ordinal)))
             {
-                findings.Add(Config("config/exceptionReason", $"Exceptions row {row.Number} of the Drift Check ({row.Rule}, `{row.Match}`) has no reason. Say why this code isn't modelled."));
-            }
-        }
-
-        foreach (var row in _check.Overrides)
-        {
-            if (row.Reason is null)
-            {
-                findings.Add(Config("config/overrideReason", $"Severity Overrides row {row.Number} of the Drift Check ({row.Rule}) has no reason. Say why these findings take another severity."));
+                findings.Add(Config("config/ruleEmpty", $"The {rule.Label} rule chooses nothing in its What, so it checks nothing. Choose what must be modelled, or remove the rule.", rule.Id));
             }
 
-            if (OverrideSeverity(row) is null)
+            foreach (var exception in rule.Exceptions)
             {
-                findings.Add(Config("config/overrideSeverity", $"Severity Overrides row {row.Number} of the Drift Check ({row.Rule}) has severity `{row.Severity}`. Use Error or Warning."));
-            }
+                if (!exception.Entries.Any())
+                {
+                    findings.Add(Config("config/exceptionMatch", $"An exception of the {rule.Label} rule has no Match entries, so it excepts nothing. Say what code it excepts, or remove it.", exception.Id));
+                }
 
-            // The engine's own families are checked; a module's rule names its findings as it likes.
-            var family = row.Rule.Split('/')[0];
-            if ((family == "optin" && !optInRules.Append("optin/staleException").Any(row.Matches)) || (family == "claim" && !_kinds.Keys.Any(x => row.Matches($"claim/{x}"))))
-            {
-                findings.Add(Config("config/unknownRule", $"Severity Overrides row {row.Number} of the Drift Check names `{row.Rule}`, which matches no rule the installed modules provide."));
+                if (exception.Reason is null)
+                {
+                    findings.Add(Config("config/exceptionReason", $"An exception of the {rule.Label} rule (`{exception.Match.Replace('\n', ' ')}`) has no reason. Say why this code is right, though the rule would report it.", exception.Id));
+                }
             }
         }
 
         return findings;
     }
 
-    private Finding Config(string rule, string message) => new(rule, ScopeArea, "Code", "error", message, Root);
-
-    /// <summary>A finding takes the last override row that matches its rule; one with no usable severity changes nothing.</summary>
-    private List<Finding> Overridden(IEnumerable<Finding> findings) => findings
-        .Select(x => x.Severity != "info" && _check?.Overrides.LastOrDefault(o => OverrideSeverity(o) is not null && o.Matches(x.Rule)) is { } row
-            ? x with { Severity = OverrideSeverity(row)! }
-            : x)
-        .ToList();
-
-    private static string? OverrideSeverity(OverrideRow row) => row.Severity?.ToLowerInvariant() is "error" or "warning" ? row.Severity.ToLowerInvariant() : null;
+    private Finding Config(string rule, string message, string? element = null) =>
+        new(rule, ScopeArea, "Code", "error", message, element is null ? Root : new Anchor(Element: element));
 }

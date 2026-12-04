@@ -413,12 +413,12 @@ public class PythonWebTests
             "Codebase Structure": {
               "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
                 "stereotypes": {
-                  "Drift Scope": { "Entries": [ { "Glob": "app/**", "Scope": "In" }, { "Glob": "app/main.py\napp/dependencies.py\napp/database.py", "Scope": "Context", "Reason": "Wiring" } ] },
-                  "Drift Check": { "Opt-in Rules": [
-                    { "Rule": "optin/unmodelled.member", "Glob": "app/models.py" },
-                    { "Rule": "optin/unmodelled.value", "Glob": "app/models.py\napp/api/**" }
-                  ], "Exceptions": [ { "Rule": "scope/unread", "Match": "app/static/*.html", "Reason": "Static pages the app serves as they are" } ] }
-                } }]
+                  "Drift Scope": { "Entries": [ { "Glob": "app/**", "Scope": "In" }, { "Glob": "app/main.py\napp/dependencies.py\napp/database.py", "Scope": "Context", "Reason": "Wiring" }, { "Glob": "app/static/*.html", "Scope": "Out", "Reason": "Static pages the app serves as they are" } ] }
+                },
+                "elements": [
+                  { "id": "models-modelled", "type": "Must Be Modelled", "name": "Models", "stereotypes": { "Must Be Modelled": { "What": ["Members"], "Filter": "app/models.py" } } },
+                  { "id": "values-modelled", "type": "Must Be Modelled", "name": "Values", "stereotypes": { "Must Be Modelled": { "What": ["Values"], "Filter": "app/models.py\napp/api/**" } } }
+                ] }]
             }
           }
         }
@@ -554,9 +554,9 @@ public class PythonWebTests
     }
 
     [Fact]
-    public void Html_nothing_claims_is_unread_unless_excepted()
+    public void Html_nothing_claims_is_unread_unless_out_of_scope()
     {
-        var model = Model.Replace("""], "Exceptions": [ { "Rule": "scope/unread", "Match": "app/static/*.html", "Reason": "Static pages the app serves as they are" } ] }""", "] }");
+        var model = Model.Replace(""", { "Glob": "app/static/*.html", "Scope": "Out", "Reason": "Static pages the app serves as they are" }""", "");
         model.ShouldNotBe(Model);
 
         var result = Run(Code, model);
@@ -564,7 +564,7 @@ public class PythonWebTests
         var unread = result.Findings.Single(x => x.Rule == "scope/unread");
         unread.Subject.File.ShouldBe("app/static/help.html");
         // Angular claims nothing in a Python app, so only Jinja is named.
-        unread.Message.ShouldBe("Nothing reads `app/static/help.html`: the Jinja reader reads `.html` files only where their code names one or a folder they declare holds it, and no code does for this one, so nothing in it is checked. Build a house rule that reads it, take it out of the Drift Scope with a reason, or add an exception with a reason to the Root Folder's Drift Check.");
+        unread.Message.ShouldBe("Nothing reads `app/static/help.html`: the Jinja reader reads `.html` files only where their code names one or a folder they declare holds it, and no code does for this one, so nothing in it is checked. Build a house rule that reads it, or take it out of the Drift Scope with a reason.");
         Errors(Run(Code)).ShouldBeEmpty();
     }
 

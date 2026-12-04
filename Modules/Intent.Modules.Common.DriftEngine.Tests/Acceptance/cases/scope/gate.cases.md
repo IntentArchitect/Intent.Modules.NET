@@ -32,9 +32,11 @@ eShopCustom's Services module fired every code-to-model rule only for adopted fi
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Application/Legacy/**", "Scope": "Out", "Reason": "v1 API contracts, kept until v1 is retired" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }
@@ -108,9 +110,11 @@ The opt-in row is narrowed by a glob to the legacy folder, the only place it wou
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Application/Legacy/**", "Scope": "Out", "Reason": "v1 API contracts, kept until v1 is retired" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file", "Glob": "src/Application/Legacy/**" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"], "Filter": "src/Application/Legacy/**" } } }
+        ] }]
     }
   }
 }
@@ -152,9 +156,11 @@ One In row does what the first case's two rows do, as a File Classification row 
         "stereotypes": {
           "Drift Scope": { "Entries": [
             { "Glob": "# Everything under src but the v1 contracts\nsrc/**\n!src/Application/Legacy/**", "Scope": "In" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }

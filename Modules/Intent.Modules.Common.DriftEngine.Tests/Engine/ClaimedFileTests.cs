@@ -9,7 +9,7 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Engine;
 /// <summary>
 /// A file of an extension several frameworks share goes to the one whose code claims it (code-reader.md, Claimed files): the
 /// strongest evidence, then the one whose syntax the file is written in, then the higher priority, then the extension
-/// registered last. A file nothing reads is a <c>scope/unread</c> finding, which the Drift Check's exceptions take.
+/// registered last. A file nothing reads is a <c>scope/unread</c> finding, which a Drift Scope Out row, with its reason, takes.
 /// </summary>
 public class ClaimedFileTests
 {
@@ -18,7 +18,7 @@ public class ClaimedFileTests
           "designers": {
             "Codebase Structure": {
               "packages": [{ "id": "root", "name": "Site", "type": "Root Folder",
-                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "web/**", "Scope": "In" } ] }EXCEPTIONS } }]
+                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "web/**", "Scope": "In" }ROWS ] } } }]
             }
           }
         }
@@ -53,24 +53,22 @@ public class ClaimedFileTests
     }
 
     [Fact]
-    public void An_exception_takes_an_unread_file_and_one_that_matches_nothing_is_stale()
+    public void An_out_row_takes_an_unread_file_and_one_that_decides_nothing_is_stale()
     {
-        var result = Run(new Dictionary<string, string> { ["web/site.css"] = "body {}" }, exceptions: """
-            , "Drift Check": { "Exceptions": [
-                { "Rule": "scope/unread", "Match": "web/**/*.css", "Reason": "Stylesheets" },
-                { "Rule": "scope/unread", "Match": "web/**/*.svg", "Reason": "Images" } ] }
+        var result = Run(new Dictionary<string, string> { ["web/site.css"] = "body {}" }, rows: """
+            , { "Glob": "web/**/*.css", "Scope": "Out", "Reason": "Stylesheets" },
+              { "Glob": "web/**/*.svg", "Scope": "Out", "Reason": "Images" }
             """);
 
         result.Findings.ShouldNotContain(x => x.Rule == "scope/unread");
-        result.Findings.Single(x => x.Rule == "optin/staleException").Message.ShouldContain("web/**/*.svg");
-        result.Findings.ShouldNotContain(x => x.Rule == "config/unknownRule");
+        result.Findings.Where(x => x.Rule == "scope/stale").ShouldContain(x => x.Message.Contains("web/**/*.svg"));
     }
 
     private static FileRead Read(RunResult result, string path) => result.Files.Single(x => x.Path == path);
 
     private static RunResult Run(IReadOnlyDictionary<string, string> files, params IDriftExtension[] extensions) => Run(files, "", extensions);
 
-    private static RunResult Run(IReadOnlyDictionary<string, string> files, string exceptions, params IDriftExtension[] extensions)
+    private static RunResult Run(IReadOnlyDictionary<string, string> files, string rows, params IDriftExtension[] extensions)
     {
         var root = Directory.CreateTempSubdirectory("driftengine-claims-").FullName;
         try
@@ -81,7 +79,7 @@ public class ClaimedFileTests
                 File.WriteAllText(Path.Combine(root, path), text);
             }
 
-            var designers = FixtureModel.Build(JsonNode.Parse(Scope.Replace("EXCEPTIONS", exceptions))!, out var references);
+            var designers = FixtureModel.Build(JsonNode.Parse(Scope.Replace("ROWS", rows))!, out var references);
             return DriftEngine.Run(new DriftInput(designers, root, [Pack.Stock("intent.core")!], extensions) { References = references });
         }
         finally

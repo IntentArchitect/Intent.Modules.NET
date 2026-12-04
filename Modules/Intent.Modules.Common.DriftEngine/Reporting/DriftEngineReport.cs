@@ -38,9 +38,30 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             ["User Interface"] = "f492faed-0665-4513-9853-5a230721786f"
         };
 
-        // Every stock pack and extension runs; one whose designer isn't installed makes no claims. Choosing them on the Root
-        // Folder's Drift Check stereotype (scope.md) replaces these lists when that stereotype is modelled.
+        // Every stock pack and extension runs; one whose designer isn't installed makes no claims, and a framework's extension
+        // reads nothing where its framework is absent (guardrails plan, decision 12: packs are vocabulary, not rules).
         private static readonly string[] StockPacks = { "intent.domain", "intent.services", "intent.ui" };
+
+        /// <summary>
+        /// Each Codebase Structure element's folder, relative to the output folder, as Intent resolves its output targets: a
+        /// project's Relative Location, and a Visual Studio solution or solution folder, which is no folder of its own. Drift
+        /// Scope rows and rule elements are placed on these elements, so their paths must be the real ones, not their names.
+        /// </summary>
+        private static IReadOnlyDictionary<string, string> FolderPaths(IApplication application, string output)
+        {
+            var paths = new Dictionary<string, string>();
+            foreach (var target in application.OutputTargets)
+            {
+                if (string.IsNullOrEmpty(target.Id) || string.IsNullOrEmpty(target.Location) || paths.ContainsKey(target.Id))
+                {
+                    continue;
+                }
+
+                paths[target.Id] = Path.GetRelativePath(output, Path.GetFullPath(target.Location)).Replace('\\', '/');
+            }
+
+            return paths;
+        }
 
         /// <param name="context">The drift report's context.</param>
         /// <param name="extensions">The extensions installed modules registered; they run after the stock ones, so theirs win.</param>
@@ -83,6 +104,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 result = DriftEngine.Run(new DriftInput(designers, output, StockPacks.Select(x => Pack.Stock(x)).ToList(), all)
                 {
                     References = references,
+                    FolderPaths = FolderPaths(application, output),
                     KeepCode = true,
                     CancellationToken = CancellationToken.None
                 });

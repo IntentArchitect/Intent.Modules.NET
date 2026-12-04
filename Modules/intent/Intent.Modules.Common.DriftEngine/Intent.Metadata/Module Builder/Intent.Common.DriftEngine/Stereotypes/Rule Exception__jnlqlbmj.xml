@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="7d8c1ff1-9d74-4fd4-ad10-eb26f2d69c42" version="3.1.0">
+  <name>Rule Exception</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="008d7312-54f2-4cd5-afe1-cb4cbdebe38c">Rule Exception</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>b4107910-4d30-42b3-a453-ccbfda74f7cc</parentFolderId>
+  <order>0</order>
+  <packageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</packageId>
+  <packageName>Intent.Common.DriftEngine</packageName>
+  <properties>
+    <property id="c0e04a50-b9e3-485f-a9fa-027fd3ab7773">
+      <hint>File globs, type names, Type.Member entries or a finding's name, one per line. A name entry takes * for any run of characters.</hint>
+      <name>Match</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="5519e915-b96f-4b82-a37e-a5094938363d">
+      <hint>Why this code is right, though the rule would report it.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

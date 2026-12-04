@@ -6,7 +6,7 @@ The rule reports only what the code states explicitly: a framework's convention 
 
 ## off-by-default
 
-`Order` has the Table stereotype with no Name, and `Description` has no MaxLength. The configuration says `ToTable("Orders")` and `HasMaxLength(200)`. Neither value is a claim, and no `Opt-in Rules` row turns the rule on, so nothing is reported.
+`Order` has the Table stereotype with no Name, and `Description` has no MaxLength. The configuration says `ToTable("Orders")` and `HasMaxLength(200)`. Neither value is a claim, and no Must Be Modelled rule chooses Values, so nothing is reported.
 
 ```json case
 { "phase": 4, "kinds": ["table.name", "column.maxLength"], "cases": ["optin/unmodelled.value"], "requirements": ["R4", "R49"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
@@ -106,9 +106,11 @@ The same model and code, with the rule on. The code states a table name and a ma
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }
@@ -157,9 +159,11 @@ The model sets both values. Each is a claim now, verified where the code states 
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }
@@ -238,12 +242,14 @@ The rule is on, and an `Exceptions` row names `Order.Description`, with a reason
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": {
-            "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ],
-            "Exceptions": [ { "Rule": "optin/unmodelled.value", "Match": "Order.Description", "Reason": "The length guards a legacy column and is due to be removed" } ]
-          }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } },
+            "children": [
+              { "id": "legacy-length", "type": "Rule Exception", "name": "Exception", "stereotypes": { "Rule Exception": { "Match": "Order.Description", "Reason": "The length guards a legacy column and is due to be removed" } } }
+            ] }
+        ] }]
     }
   }
 }
@@ -289,9 +295,11 @@ The rule is on, but the configuration sits in a folder a scope row excludes. Opt
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Infrastructure/**", "Scope": "Out", "Reason": "The persistence layer is checked in a later adoption step" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }
@@ -344,9 +352,11 @@ Key generation is a Primary Key's Data source, so it is probed only on a primary
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }
@@ -446,9 +456,11 @@ A database-first configuration writes every column's store type. `Description`'s
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.value" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
     }
   }
 }

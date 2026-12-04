@@ -65,6 +65,9 @@ Compared from the code graph for any language with a profile ([rules.md](rules.m
 | `parameter.default`    | parameter default  | whenSet | `exact`       | 1     | ESC-SVC 31                                                                                                              |
 | `enum.literals`        | literals           | always  | `subsequence` | 1     | ESC-DOM 24, 26; ESC-SVC 49; JAV-DOM 28                                                                                  |
 | `enum.literal.value`   | literal value      | whenSet | `number`      | 1     | ESC-DOM 25                                                                                                              |
+| `project.exists`       | project            | always  | `presence`    | 2     | none: new in 2.0 (user, 2026-12-04)                                                                                     |
+
+`project.exists` is claimed by `intent.projects` on each Codebase Structure C# Project: its project file, named for the element (`Ordering.Domain.csproj`), exists anywhere under the output folder, whatever the Drift Scope says of it. Its other direction is the always-on rule `csharp/unmodelled.project`: an in-scope project file no C# Project is named for. What a project file says isn't claimed, as the Software Factory writes it from the model.
 
 `type.generalization` is the model's own inheritance (a Generalization to another modelled class). `type.base` is a base the model implies without modelling it: eShopCustom's aggregate roots implement `IAggregateRoot` and its entities derive `Entity`, which a house pack's vocabulary states from the element's stereotypes and associations. `type.marker` is a named marker both ways: modelled means present, not modelled means absent.
 

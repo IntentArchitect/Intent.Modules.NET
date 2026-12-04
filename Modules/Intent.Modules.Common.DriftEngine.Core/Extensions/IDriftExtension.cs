@@ -94,15 +94,24 @@ public interface IDriftRule
 
 /// <summary>
 /// A "must be modelled" rule (rules.md, Opt-in rules): it finds code of a kind the model can describe that no claim
-/// located. Code the model doesn't mention is never drift on its own, so the rule runs only when the Root Folder's
-/// <c>Drift Check</c> lists <c>optin/{Id}</c> under Opt-in Rules. The engine does the rest, the same for every such rule:
-/// it keeps what the row's Glob covers, drops what an exception matches and what a Context row decides, flags exceptions
-/// that match nothing, and reports each as an error unless the model overrides its severity.
+/// located. Code the model doesn't mention is never drift on its own, so the rule runs only where a rule element on the
+/// Codebase Structure designer turns it on: a stock rule by its choice in a Must Be Modelled rule's What, a module's own by
+/// an element of its <see cref="RuleType"/>. The engine does the rest, the same for every such rule: a rule covers the
+/// folder it is placed in and everything below, the deepest covering rule decides a file, its Filter narrows it, the
+/// exceptions of every covering rule apply, a Context row's code is read and not reported, exceptions that match nothing
+/// are flagged, and each finding is an error that names its rule.
 /// </summary>
 public interface IOptInRule
 {
     /// <summary>The rule's id, without <c>optin/</c>: <c>unmodelled.type</c>.</summary>
     string Id { get; }
+
+    /// <summary>
+    /// The rule element type that turns a module's own rule on: an element type the module adds to the Codebase Structure
+    /// designer, whose settings stereotype has its name and carries Reason and Filter, and whose children may be
+    /// Rule Exceptions. Null for the engine's stock rules, which Must Be Modelled's What turns on.
+    /// </summary>
+    string? RuleType => null;
 
     /// <summary>
     /// What it finds, in checked code (<see cref="CodeScope.Checks"/>). <see cref="RuleContext.IsLocated(TypeNode)"/> and its

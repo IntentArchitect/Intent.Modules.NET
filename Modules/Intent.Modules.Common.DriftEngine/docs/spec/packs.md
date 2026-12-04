@@ -37,12 +37,7 @@ The schemas are [`schemas/pack.schema.json`](schemas/pack.schema.json) (the mani
 
 ## Choosing packs
 
-The model lists the packs a codebase uses on the `Drift Check` stereotype's `Packs` ([scope.md](scope.md#the-drift-check-stereotype)), each with its version ([R52](requirements.md)). Only listed packs are used, plus the engine's own core pack.
-
-- **A listed pack that isn't available** is a `config/packMissing` error. Nothing it would have provided runs, so its kinds' claims are `noRule` and its designers' features `noVocabulary`, all reported.
-- **An available pack at a different version** is a `config/packVersion` error, and the pack doesn't run. Upgrading a module that ships a pack never silently changes what is checked: the team reviews the pack's changes and moves the pin, one row in the model.
-- **A missing required pack** is a `config/packRequires` error.
-- **A plug-in whose SHA-256 differs from the manifest's**, or, for a house pack, from the `Hash` pinned in the model's `Packs` row, isn't loaded (`config/pluginHash`). A house pack's plug-in is code from the repository run during the Software Factory; the pin makes changing it a reviewed model change.
+Every installed pack runs wherever its framework is in the code, with the engine's own core pack: a stack pack comes with the module that ships it, so installing the module chooses it ([R52](requirements.md)). The model doesn't list packs (guardrails plan, decision 12). Packs are vocabulary, not rules, so there is nothing to turn on, and the 1.x Drift Check's `Packs` list, never built, went with its other lists in 2.0.
 
 ## Where packs live
 

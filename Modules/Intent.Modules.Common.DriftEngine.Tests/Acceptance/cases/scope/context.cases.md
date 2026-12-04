@@ -30,9 +30,11 @@ A `Context` row reads its files without checking them (R20). Some code is needed
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Api/**", "Scope": "Context", "Reason": "The composition root: rules read its registrations, and the model doesn't describe it" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.file" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files"] } } }
+        ] }]
     }
   }
 }
@@ -110,9 +112,11 @@ The model describes `Order`, whose code is in a Context file. The file is read, 
           "Drift Scope": { "Entries": [
             { "Glob": "src/**", "Scope": "In" },
             { "Glob": "src/Shared/**", "Scope": "Context", "Reason": "Shared with the billing service, which owns it" }
-          ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.member" } ] }
-        } }]
+          ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
     }
   }
 }

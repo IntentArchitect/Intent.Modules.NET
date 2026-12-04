@@ -33,7 +33,7 @@ internal sealed class UnmodelledIndexes : IOptInRule
                 var name = chain.LastOrDefault(x => x.Name is "HasDatabaseName" or "HasName")?.Arguments.FirstOrDefault() ?? chain[0].Arguments.ElementAtOrDefault(1);
                 var shown = name ?? $"{entity.Entity}({string.Join(", ", chain[0].Selected)})";
                 yield return new UnmodelledCode(owner?.Designer ?? "Domain", at, shown,
-                    $"The index `{shown}` on `{entity.Entity}` isn't in the model. Model it as an Index on `{entity.Entity}`, or add an exception with a reason to the Root Folder's Drift Check.",
+                    $"The index `{shown}` on `{entity.Entity}` isn't in the model. Model it as an Index on `{entity.Entity}`, or add an exception with a reason to its rule.",
                     owner?.Element.Id, entity.Entity);
             }
         }

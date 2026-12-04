@@ -48,7 +48,9 @@ public class CatalogTests
             .SelectMany(pack => (pack.Data["vocabulary"] as JsonObject ?? []).SelectMany(designer => pack.Vocabulary(designer.Key)))
             .Select(x => x["kind"]?.GetValue<string>())
             .OfType<string>();
-        var used = byChecks.Concat(SpecDocuments.CommonDriftKinds(Paths.Conversion)).Concat(byStockVocabulary).ToHashSet(StringComparer.Ordinal);
+        // A kind a stock extension defines and claims in code, such as project.exists on the Codebase Structure's C# projects.
+        var byStockCode = StockExtensions.All.Where(x => x.ClaimSources.Any()).SelectMany(x => x.Kinds).Select(x => x.Kind);
+        var used = byChecks.Concat(SpecDocuments.CommonDriftKinds(Paths.Conversion)).Concat(byStockVocabulary).Concat(byStockCode).ToHashSet(StringComparer.Ordinal);
 
         AcceptanceData.Kinds.Keys.Where(x => !used.Contains(x)).ShouldBeEmpty();
     }

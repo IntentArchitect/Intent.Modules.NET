@@ -10,5 +10,14 @@
       <updatedAt>2026-11-16T15:31:46.2673771Z</updatedAt>
       <deviationsHash>E59D893735470D2A05B125CAAA49F538A63BE205E3444C8F5A1EF2321BAAB201</deviationsHash>
     </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#a522f599-129d-4f12-95ce-06cccfe8c011</correlationId>
+      <path>Migrations/Migration_02_00_00_Pre_00.cs</path>
+      <count>4</count>
+      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
+      <updatedAt>2026-12-04T18:07:19.8771115Z</updatedAt>
+      <deviationsHash>0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399</deviationsHash>
+    </file>
   </files>
 </deviationsLog>

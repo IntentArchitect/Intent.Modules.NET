@@ -1,6 +1,6 @@
 # optin/unmodelled.index
 
-The EF Core extension's opt-in rule that reports an index the configuration declares, a `HasIndex` in checked code, that no index claim located: one no Index element or Index stereotype describes (rules.md, "Opt-in must be modelled rules"). Common.Drift's `own` entry for indexes caught these. It is off until the Root Folder's `Drift Check` lists it; an index is named by its database name, else by its entity and columns.
+The EF Core extension's opt-in rule that reports an index the configuration declares, a `HasIndex` in checked code, that no index claim located: one no Index element or Index stereotype describes (rules.md, "Opt-in must be modelled rules"). Common.Drift's `own` entry for indexes caught these. It is off until a Must Be Modelled rule chooses Indexes; an index is named by its database name, else by its entity and columns.
 
 ## on
 
@@ -32,9 +32,11 @@ The EF Core extension's opt-in rule that reports an index the configuration decl
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.index" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Indexes"] } } }
+        ] }]
     }
   }
 }
@@ -86,7 +88,7 @@ public class BuyerConfiguration : IEntityTypeConfiguration<Buyer>
 
 ## off-by-default
 
-The same model and code with no `Opt-in Rules` row: nothing is reported.
+The same model and code with no Must Be Modelled rule choosing Indexes: nothing is reported.
 
 ```json case
 { "phase": 4, "base": "on", "kinds": ["index.columns"], "cases": ["optin/unmodelled.index"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }

@@ -1,6 +1,6 @@
 # scope/glob
 
-A row's Glob follows the File Classification matcher's rules (R20, scope.md's Glob rules), which take neither a leading `/`, braces `{a,b}` nor character classes `[ab]`. A line using one matches no file, which would quietly change what the row means, so each is a `config/glob` error on the element that holds the row, naming the row, the line and the fix. That holds for a Drift Scope row and for a Drift Check Opt-in Rules row alike. A `!` line and a `#` comment are the matcher's own and are fine.
+A row's Glob follows the File Classification matcher's rules (R20, scope.md's Glob rules), which take neither a leading `/`, braces `{a,b}` nor character classes `[ab]`. A line using one matches no file, which would quietly change what the row means, so each is a `config/glob` error on the element that holds the row, naming the row, the line and the fix. That holds for a Drift Scope row and for a rule element's Filter alike. A `!` line and a `#` comment are the matcher's own and are fine.
 
 ## unsupported-scope-globs
 
@@ -82,7 +82,7 @@ public static class Seed
 
 ## unsupported-opt-in-glob
 
-An Opt-in Rules row's Glob is read the same way, so braces in it are one `config/glob` error on the Root Folder that holds the Drift Check.
+A rule element's Filter is read the same way, so braces in it are one `config/glob` error on the rule.
 
 ```json case
 { "phase": 2, "base": "unsupported-scope-globs", "cases": ["scope/glob", "optin/unmodelled.type"], "requirements": ["R20", "R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
@@ -105,9 +105,11 @@ An Opt-in Rules row's Glob is read the same way, so braces in it are one `config
     "Codebase Structure": {
       "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
         "stereotypes": {
-          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] },
-          "Drift Check": { "Opt-in Rules": [ { "Rule": "optin/unmodelled.type", "Glob": "src/{Domain,Legacy}/**" } ] }
-        } }]
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"], "Filter": "src/{Domain,Legacy}/**" } } }
+        ] }]
     }
   }
 }
@@ -116,7 +118,7 @@ An Opt-in Rules row's Glob is read the same way, so braces in it are one `config
 ```json expect
 {
   "config": [
-    { "rule": "config/glob", "severity": "error", "subject": "root", "messageContains": "Opt-in Rules row 1 of the Drift Check (optin/unmodelled.type) has the glob `src/{Domain,Legacy}/**`, which matches no file: braces aren't supported" }
+    { "rule": "config/glob", "severity": "error", "subject": "must-be-modelled", "messageContains": "The `Must Be Modelled` rule's Filter has the glob `src/{Domain,Legacy}/**`, which matches no file: braces aren't supported" }
   ],
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0, "note": "The row's only glob matches nothing" }

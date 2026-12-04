@@ -110,34 +110,19 @@ The Software Factory log lists what is out of scope, so a person can see what a 
 - the built-in exclusions, with how many folders each took (their files are never listed, so aren't counted);
 - files in no row, with a count per top-level folder.
 
-## The `Drift Check` stereotype
+## Rule elements
 
-The rest of the engine's model configuration sits on the Root Folder in a second stereotype, `Drift Check`, with four item lists.
-
-| List                 | Row                          | Meaning                                                                                                                                                                                                                                  |
-| -------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Packs`              | `Pack`, `Version`, `Hash`    | The packs the codebase uses, pinned ([R52](requirements.md)). Stack packs come from installed modules; the house pack from the application's `drift/` folder. `Hash` pins a house pack's plug-ins ([packs.md](packs.md#choosing-packs)). |
-| `Severity Overrides` | `Rule`, `Severity`, `Reason` | A severity change for findings whose rule id matches ([claims-and-findings.md](claims-and-findings.md#overrides))                                                                                                                        |
-| `Opt-in Rules`       | `Rule`, `Glob`               | Turns an opt-in rule on, optionally narrowed by a glob relative to the output folder ([rules.md](rules.md#opt-in-must-be-modelled-rules))                                                                                                |
-| `Exceptions`         | `Rule`, `Match`, `Reason`    | Code an opt-in rule must not report, and why                                                                                                                                                                                             |
-
-Every `Rule` column holds a finding's rule id, as findings carry it: `optin/unmodelled.type` to turn that rule on or except its findings, `claim/column.*` to override every column claim's severity. A `Severity Overrides` row's `Severity` is `Error` or `Warning`, it applies to every finding but the log's info, and the last matching row wins.
-
-The module models `Opt-in Rules`, `Exceptions` and `Severity Overrides`. `Packs` isn't modelled yet: every installed pack runs until pack selection ([R52](requirements.md)) is built.
+The rest of the engine's model configuration is rule elements in the same designer ([rules.md](rules.md#opt-in-must-be-modelled-rules)): a Must Be Modelled rule on a Root Folder, Folder or project turns opt-in rules on for the code below it, and its Rule Exception children say what it mustn't report. A rule sees only the code the Drift Scope reads, and never reports Context code. No setting changes a finding's severity ([claims-and-findings.md](claims-and-findings.md#no-overrides)), and every installed pack runs: pack selection ([R52](requirements.md)) isn't built.
 
 Configuration findings:
 
-| Rule                     | When                                                                     | Severity |
-| ------------------------ | ------------------------------------------------------------------------ | -------- |
-| `config/packMissing`     | A listed pack isn't available at any version                             | Error    |
-| `config/packVersion`     | A listed pack is available only at another version, or its row has no `Version` | Error    |
-| `config/packUnused`      | A pack provides vocabulary for no designer with content and no rule used | Warning  |
-| `config/overrideReason`  | A severity override with no reason                                       | Error    |
-| `config/exceptionReason` | An exception with no reason                                              | Error    |
-| `config/glob`            | An Opt-in Rules row's glob line the matcher can't take, as a scope row's | Error    |
-| `optin/staleException`   | An exception that matches nothing                                        | Warning  |
-| `config/unknownRule`     | An override, opt-in row or exception naming a rule no pack provides      | Error    |
-| `config/overrideSeverity` | A severity override whose severity isn't Error or Warning               | Error    |
+| Rule                     | When                                                                  | Severity |
+| ------------------------ | --------------------------------------------------------------------- | -------- |
+| `config/exceptionReason` | A Rule Exception with no reason                                       | Error    |
+| `config/glob`            | A rule's Filter line the matcher can't take, as a scope row's         | Error    |
+| `config/ruleInvalid`     | An opt-in rule whose pack's find path the engine can't read           | Error    |
+| `config/driftCheck`      | A 1.x Drift Check stereotype, which 2.0 no longer reads               | Error    |
+| `optin/staleException`   | An exception entry that matches nothing                               | Warning  |
 
 ## Acceptance cases
 
