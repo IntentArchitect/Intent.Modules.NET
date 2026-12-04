@@ -149,6 +149,62 @@ The same model and code, with the rule on. The two files no claim located anythi
 }
 ```
 
+## types-chosen-too
+
+The same model and code, with the rule choosing Types as well as Files. Each of the two files holds one type no element describes, and Types reports that type. Its file isn't reported again: modelling the type locates the file, so the file's finding would say nothing more. Files still reports a file no type of it answers for (`format.ts` in `vue-files`, an owned file a `file.exists` claim locates).
+
+```json case
+{ "phase": 1, "base": "off-by-default", "cases": ["optin/unmodelled.file", "optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-description", "type": "Attribute", "name": "Description", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Ordering.Services",
+        "elements": [
+          { "id": "order-summary", "type": "DTO", "name": "OrderSummary",
+            "children": [
+              { "id": "order-summary-order-number", "type": "DTO-Field", "name": "OrderNumber", "typeRef": { "type": "int" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Files", "Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Exceptions/OrderingDomainException.cs:3", "messageContains": "OrderingDomainException" },
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Ordering.API/Services/IdentityService.cs:3", "messageContains": "IdentityService" },
+    { "rule": "optin/unmodelled.file", "count": 0, "note": "Each file's type is reported, so its file isn't" }
+  ]
+}
+```
+
 ## project-file-in-scope
 
 A project file in scope needs no Drift Scope Out row. The C# reader reads it, for the nullable context, root namespace and project references the code builds with, so it isn't `scope/unread`. It holds no code a claim could locate, and the Files rule asks only for code files to be described, so it isn't `optin/unmodelled.file` either. The project itself is the Codebase Structure's C# Project, which the Software Factory writes.

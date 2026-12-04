@@ -19,6 +19,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Intent.Modules.Common.DriftEngine.Tests" />
+    <!-- The 2.0.0-pre.0 migration matches a rule's Filter as the engine does (GlobLine). -->
+    <InternalsVisibleTo Include="Intent.Modules.Common.DriftEngine" />
   </ItemGroup>
 
 </Project>

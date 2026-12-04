@@ -405,6 +405,11 @@ public sealed partial class DriftEngine
             }
         }
 
+        // Where Files and Types are both chosen, a file holding a type Types reports is that one finding, not also its file's:
+        // modelling the type locates the file, so the file's finding said nothing more. An excepted type leaves its file's.
+        var typed = findings.Where(x => x.Rule == "optin/unmodelled.type" && x.Subject.File is not null).Select(x => x.Subject.File!).ToHashSet(StringComparer.Ordinal);
+        findings.RemoveAll(x => x.Rule == "optin/unmodelled.file" && x.Subject.File is { } file && typed.Contains(file));
+
         foreach (var holder in _rules.Rules.Where(x => ran.Contains(x.Id)))
         {
             foreach (var exception in holder.Exceptions)

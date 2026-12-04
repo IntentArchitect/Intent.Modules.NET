@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using Intent.Modules.Common.DriftEngine.Scope;
 using Intent.Modules.Common.Types.Api;
 using Intent.Persistence.V2;
 
@@ -113,8 +114,13 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
             public const string EntryReason = "cc06fdd0-1072-4601-8cc2-323e9b8fbe79";
         }
 
-        /// <summary>A rule the conversion wrote: its element, its folder under the output folder, and the rule ids it chooses.</summary>
-        private sealed record PlacedRule(IElementPersistable Element, string Path, HashSet<string> Rules);
+        /// <summary>A rule the conversion wrote: its element, its folder under the output folder, its Filter, and the rule ids it chooses.</summary>
+        private sealed record PlacedRule(IElementPersistable Element, string Path, string Filter, HashSet<string> Rules)
+        {
+            /// <summary>Whether the rule's Filter, relative to its folder, takes a path under it, as the engine reads it (<c>RuleElement.Covers</c>).</summary>
+            public bool Takes(string path) =>
+                path.Length <= Path.Length || GlobLine.Matches(GlobLine.Of(Filter), Path.Length == 0 ? path : path[(Path.Length + 1)..]);
+        }
 
         /// <summary>
         /// A Codebase Structure element a path names (null for the Root Folder), with that path. It is the same node by the
@@ -215,7 +221,7 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
                 AddStereotype(element.Stereotypes, MustBeModelled.DefinitionId, MustBeModelled.Name,
                     (MustBeModelled.What, "What", JsonSerializer.Serialize(choices, DisplayOptions)),
                     (MustBeModelled.Filter, "Filter", filter.Length == 0 ? null : filter));
-                rules.Add(new PlacedRule(element, node.Path, chosen));
+                rules.Add(new PlacedRule(element, node.Path, filter, chosen));
                 log.Add($"Must Be Modelled rule on {Where(node, package)}: {string.Join(", ", choices)}{(filter.Length == 0 ? "" : $", Filter {filter.Replace("\n", ", ")}")}.");
             }
 
@@ -431,9 +437,11 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
         }
 
         /// <summary>
-        /// The rules an exception's entry goes under: the one whose folder holds the code it names, the deepest where several
-        /// do. A glob names its files' folder; a name its type's declarations (<c>Order.Total</c> names <c>Order</c>). An entry
-        /// that names no code a rule holds, or a name pattern, goes under every rule.
+        /// The rules an exception's entry goes under: the one whose folder holds the code it names and whose Filter takes its
+        /// file, the deepest where several do. Two rows over one folder are two rules there, one perhaps naming only some files
+        /// (Catalog's Domain rows name three files in <c>Model</c>, its Services rows the whole folder), and an exception under
+        /// the one that doesn't take the file never applies. A glob names its files' folder; a name its type's declarations
+        /// (<c>Order.Total</c> names <c>Order</c>). An entry that names no code a rule holds, or a name pattern, goes under every rule.
         /// </summary>
         private static IEnumerable<PlacedRule> Holders(string entry, IReadOnlyList<PlacedRule> holders, DeclaringCode code)
         {
@@ -456,8 +464,9 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
                 files = code.FilesDeclaring(entry.Split('.')[0]);
             }
 
+            // A file glob's own wildcards can't be matched against a Filter: its folder decides.
             var deepest = files
-                .Select(file => holders.Where(x => Under(file, x.Path)).OrderByDescending(x => x.Path.Length).FirstOrDefault())
+                .Select(file => holders.Where(x => Under(file, x.Path) && (file.Contains('*') || x.Takes(file))).OrderByDescending(x => x.Path.Length).FirstOrDefault())
                 .Where(x => x != null)
                 .Distinct()
                 .ToList();

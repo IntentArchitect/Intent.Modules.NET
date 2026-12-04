@@ -310,7 +310,8 @@ public class MvcViewsTests
         var result = Run(Model(optIn: optIn, redirect: false), injecting);
 
         ViewFindings(clean).ShouldBeEmpty(Describe(clean));
-        string.Join(", ", ViewFindings(result).Select(x => x.Rule).Order()).ShouldBe("optin/unmodelled.file, optin/unmodelled.type", Describe(result));
+        // The view's type is the one finding: Files, also chosen, doesn't report its file again.
+        string.Join(", ", ViewFindings(result).Select(x => x.Rule).Order()).ShouldBe("optin/unmodelled.type", Describe(result));
         ViewFindings(result).Single(x => x.Rule == "optin/unmodelled.type").Message.ShouldStartWith("`Redirect` isn't in the model.");
     }
 

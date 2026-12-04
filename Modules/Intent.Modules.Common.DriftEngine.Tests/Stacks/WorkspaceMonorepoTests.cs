@@ -438,11 +438,12 @@ public class WorkspaceMonorepoTests
         // finding.
         result.Findings.Where(x => x.Rule.StartsWith("optin/", StringComparison.Ordinal)).ShouldBeEmpty(Describe(result));
 
-        // A type beside a props type that no component states through its props is still asked for, and so is its file.
+        // A type beside a props type that no component states through its props is still asked for, once: the type, not
+        // also its file.
         code["layouts/src/authentication/types.ts"] += "\nexport interface Unused {\n  a: string;\n}\n";
         var planted = Run(code, model);
         planted.Findings.Where(x => x.Rule.StartsWith("optin/", StringComparison.Ordinal)).Select(x => $"{x.Rule} {x.Subject.File}")
-            .ShouldBe(["optin/unmodelled.file layouts/src/authentication/types.ts", "optin/unmodelled.type layouts/src/authentication/types.ts"], Describe(planted));
+            .ShouldBe(["optin/unmodelled.type layouts/src/authentication/types.ts"], Describe(planted));
     }
 
     // ------------------------------------------------------------------ harness

@@ -145,6 +145,32 @@ public class DriftCheckConversionTests : IDisposable
     }
 
     [Fact]
+    public void An_exception_goes_under_the_rule_on_its_folder_whose_Filter_takes_its_file()
+    {
+        // Catalog's shape: the Domain rows name some files of a folder, the Services rows take the whole folder, so the folder
+        // has two rules. An exception for a type in another file of it applies only under the rule that takes that file.
+        Write("src/Ordering.API/Model/CatalogItem.cs", "namespace Catalog.API.Model; public class CatalogItem { }");
+        Write("src/Ordering.API/Model/CatalogServices.cs", "namespace Catalog.API.Model; public class CatalogServices { }");
+        var (package, projects) = Ordering(DriftCheck(
+            optIn:
+            [
+                OptIn("optin/unmodelled.type", "src/Ordering.API/Model/CatalogItem.cs"),
+                OptIn("optin/unmodelled.index", "src/Ordering.API/Model/CatalogItem.cs"),
+                OptIn("optin/unmodelled.type", "src/Ordering.API/Model/**"),
+                OptIn("optin/unmodelled.endpoint", "src/Ordering.API/Model/**")
+            ],
+            exceptions: [Exception("optin/unmodelled.type", "CatalogServices", "[AsParameters] holder of injected services")]));
+
+        Ids.Convert(package, _code, new List<string>());
+
+        var model = Child(package, projects["Ordering.API"], "Model");
+        var rules = Rules(Under(package, model));
+        rules.Select(x => Value(x, Ids.MustBeModelled.Filter)).ShouldBe(["CatalogItem.cs", null]);
+        Under(package, rules[0]).ShouldBeEmpty();
+        Under(package, rules[1]).Select(x => Value(x, Ids.RuleException.Match)).ShouldBe(["CatalogServices"]);
+    }
+
+    [Fact]
     public void What_follows_the_path_is_the_Filter_and_a_line_with_no_path_stays_on_the_Root_Folder()
     {
         var (package, projects) = Ordering(DriftCheck(optIn: [OptIn("optin/unmodelled.type", "src/Ordering.API/**/*Controller.cs\n**/*.razor")]));
