@@ -127,7 +127,16 @@ public interface IOptInRule
 /// <param name="Message">The finding's text: what isn't modelled, and what would model it.</param>
 /// <param name="Owner">The nearest modelled element it belongs to, by id, if any.</param>
 /// <param name="Type">The type it is in, so an exception naming the type covers its members.</param>
-public sealed record UnmodelledCode(string? Designer, Span At, string Name, string Message, string? Owner = null, string? Type = null);
+public sealed record UnmodelledCode(string? Designer, Span At, string Name, string Message, string? Owner = null, string? Type = null)
+{
+    /// <summary>
+    /// What the code is, wherever it is, for a rule element's known violations list, which recognises a violation by its
+    /// rule, file, enclosing member and this key, never its line: <see cref="Name"/> when null. A rule whose name says where
+    /// the code is (<c>{Class}.{Method} sends a request</c>) gives one that doesn't, so a violation that moves into another
+    /// member, or another file, is still known.
+    /// </summary>
+    public string? Key { get; init; }
+}
 
 /// <summary>
 /// A language's reader (code-reader.md). It parses each in-scope file of its language once, adds the files, types and

@@ -22,7 +22,11 @@ internal sealed class UnmodelledFile : IOptInRule
             .Where(x => context.Scope.Checks(x.Path) && !excluded.Contains(x.Path) && !context.IsLocated(x.Path) && !context.Code.NothingToState.ContainsKey(x.Path)
                         && !OnlyStatedByOwners(context.Code, x.Path))
             .Select(x => new UnmodelledCode(null, new Span(x.Path, 1), x.Path,
-                $"Nothing in the model describes the code in `{x.Path}`. Model what it holds, or add an exception with a reason to its rule."));
+                $"Nothing in the model describes the code in `{x.Path}`. Model what it holds, or add an exception with a reason to its rule.")
+            {
+                // Its path says where it is; its name, what it is, so a moved file is still known.
+                Key = Path.GetFileName(x.Path)
+            });
     }
 
     private static bool OnlyStatedByOwners(CodeGraph code, string path) =>
@@ -238,7 +242,10 @@ internal sealed class UnmodelledMember : IOptInRule
                 var owner = context.ElementOf(hit.Type);
                 yield return new UnmodelledCode(owner?.Designer ?? designer, hit.At, name,
                     $"`{name}` is a {kind} of `{hit.Type.Name}` the model doesn't state. Model it, or add an exception with a reason to its rule.",
-                    owner?.Element.Id, hit.Type.Name);
+                    owner?.Element.Id, hit.Type.Name)
+                {
+                    Key = hit.Key
+                };
             }
         }
     }
@@ -299,7 +306,10 @@ internal sealed class UnmodelledInteraction : IOptInRule
                 var owner = context.ElementOf(hit.Type);
                 yield return new UnmodelledCode(owner?.Designer ?? designer, hit.At, name,
                     $"`{name}` is a {kind} the {designer} designer's links can state, but no link in the model states it. Model it, or add an exception with a reason to its rule.",
-                    owner?.Element.Id, hit.Type.Name);
+                    owner?.Element.Id, hit.Type.Name)
+                {
+                    Key = hit.Key
+                };
             }
         }
     }

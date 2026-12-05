@@ -332,11 +332,15 @@ public sealed partial class DriftEngine
             .GroupBy(x => $"optin/{x.Rule.Id}")
             .ToDictionary(x => x.Key, x => x.Last());
         var findings = RuleFindings();
+        var lists = KnownLists(findings);
         var context = new RuleContext(this, _graph, _codeScope, _claims);
         // Each entry of an exception that excepted something: one that excepts nothing is stale on its own.
         var matched = new HashSet<(RuleException, string)>();
         // The rule elements that turned on a rule that ran: only those can say an exception of theirs matches nothing.
         var ran = new HashSet<string>(StringComparer.Ordinal);
+        // The rules that threw, whose known violations this run says nothing of.
+        var failed = new HashSet<string>(StringComparer.Ordinal);
+        var candidates = new List<Candidate>();
         foreach (var (id, (extension, rule)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
             _input.CancellationToken.ThrowIfCancellationRequested();
@@ -367,11 +371,13 @@ public sealed partial class DriftEngine
             {
                 // A convention's find path the engine can't read is the pack's error, not the rule's.
                 findings.Add(Config("config/ruleInvalid", $"`{id}` can't run: {e.Message}"));
+                failed.Add(id);
                 continue;
             }
             catch (Exception e)
             {
                 Failed(extension, rule, e);
+                failed.Add(id);
                 continue;
             }
 
@@ -394,21 +400,29 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                if (places.Contains((code.At.File, code.At.Line)))
-                {
-                    continue;
-                }
-
-                findings.Add(new Finding(id, code.Designer ?? ScopeArea, "ModelCode", "error", $"{code.Message} {Because(deciding)}",
-                    new Anchor(File: code.At.File, Line: code.At.Line),
-                    Against: [.. code.Owner is null ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: deciding.Id)]));
+                candidates.Add(new Candidate(id, code, deciding, places.Contains((code.At.File, code.At.Line)),
+                    new KnownViolation(id, code.At.File, MemberAt(code.At), code.Key ?? code.Name)));
             }
         }
 
         // Where Files and Types are both chosen, a file holding a type Types reports is that one finding, not also its file's:
-        // modelling the type locates the file, so the file's finding said nothing more. An excepted type leaves its file's.
-        var typed = findings.Where(x => x.Rule == "optin/unmodelled.type" && x.Subject.File is not null).Select(x => x.Subject.File!).ToHashSet(StringComparer.Ordinal);
-        findings.RemoveAll(x => x.Rule == "optin/unmodelled.file" && x.Subject.File is { } file && typed.Contains(file));
+        // modelling the type locates the file, so the file's finding said nothing more. An excepted type leaves its file's, and
+        // a known one keeps it out, as a list holds only what the report showed.
+        var typed = candidates.Where(x => x.Rule == "optin/unmodelled.type" && !x.Placed).Select(x => x.Code.At.File).ToHashSet(StringComparer.Ordinal);
+        candidates.RemoveAll(x => x.Rule == "optin/unmodelled.file" && typed.Contains(x.Code.At.File));
+
+        // A violation another finding reports at its place is still the rule's, so its list keeps it.
+        var known = MatchKnown(candidates, lists, failed, findings);
+        foreach (var candidate in candidates.Where(x => !x.Placed))
+        {
+            var code = candidate.Code;
+            var list = lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id);
+            var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
+                $"{code.Message} {Because(candidate.Deciding)} Only when asked to accept it as a known violation, add `{KnownViolationList.Entry(candidate.Violation)}` to `{_input.KnownViolationsFolder}/{list}`.",
+                new Anchor(File: code.At.File, Line: code.At.Line),
+                Against: [.. code.Owner is null ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: candidate.Deciding.Id)]);
+            (known.Contains(candidate) ? _knownFindings : findings).Add(finding);
+        }
 
         foreach (var holder in _rules.Rules.Where(x => ran.Contains(x.Id)))
         {

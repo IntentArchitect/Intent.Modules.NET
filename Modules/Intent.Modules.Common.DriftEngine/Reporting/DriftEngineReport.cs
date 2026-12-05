@@ -63,6 +63,30 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             return paths;
         }
 
+        /// <summary>
+        /// The folder beside the application's <c>.application.config</c> that holds its rule elements' known violations lists,
+        /// one per rule (guardrails plan, decision 6). It is committed: the Intent folder's <c>.intent</c>, where the drift
+        /// report goes, is git-ignored.
+        /// </summary>
+        private const string KnownViolationsFolder = "known-violations";
+
+        /// <summary>Each list's text, by its file name; none when the folder doesn't exist.</summary>
+        private static IReadOnlyDictionary<string, string> KnownViolations(string folder) =>
+            Directory.Exists(folder)
+                ? Directory.EnumerateFiles(folder, "*.json").ToDictionary(x => Path.GetFileName(x), x => File.ReadAllText(x), StringComparer.OrdinalIgnoreCase)
+                : new Dictionary<string, string>();
+
+        /// <summary>
+        /// The folder as findings name it, from the folder holding the solution's <c>.isln</c>, as the drift report's path is
+        /// given (<c>intent/Ordering/known-violations</c>): the same on every machine.
+        /// </summary>
+        private static string Shown(IApplication application, string folder)
+        {
+            var solution = Path.GetFullPath(application.GetSolutionConfig().SolutionRootLocation).TrimEnd('/', '\\');
+            var parent = Path.GetDirectoryName(solution) ?? solution;
+            return Path.GetRelativePath(parent, Path.GetFullPath(folder)).Replace('\\', '/');
+        }
+
         /// <param name="context">The drift report's context.</param>
         /// <param name="extensions">The extensions installed modules registered; they run after the stock ones, so theirs win.</param>
         /// <param name="node">Intent Architect's own Node.js, which runs TypeScript's parser.</param>
@@ -96,6 +120,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             }
 
             var model = Stopwatch.GetElapsedTime(started);
+            var knownFolder = Path.Combine(config.DirectoryPath, KnownViolationsFolder);
             RunResult result;
             try
             {
@@ -106,7 +131,9 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     References = references,
                     FolderPaths = FolderPaths(application, output),
                     KeepCode = true,
-                    CancellationToken = CancellationToken.None
+                    CancellationToken = CancellationToken.None,
+                    KnownViolations = KnownViolations(knownFolder),
+                    KnownViolationsFolder = Shown(application, knownFolder)
                 });
             }
             catch (Exception e)
@@ -144,6 +171,12 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     application.ReportCodeLink(link.Element, path);
                 }
             }
+            // A list whose violations were fixed or moved is staged as the run leaves it, for review with the code that fixed them.
+            foreach (var (fileName, text) in result.KnownViolations)
+            {
+                application.ChangeManager.AddChange(Path.Combine(knownFolder, fileName), text);
+            }
+
             var timings = $"Drift engine timings: model {model.TotalMilliseconds:0} ms, " +
                 string.Join(", ", result.Timings.Take(result.Timings.Count(x => !x.What.StartsWith("kind ")) + 8)
                     .Select(x => $"{x.What} {x.Milliseconds:0} ms{(x.Count is { } count ? $" ({count})" : "")}"));

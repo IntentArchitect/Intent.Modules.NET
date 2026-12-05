@@ -26,6 +26,29 @@ public sealed record FindHit(TypeNode Type, MemberNode? Member, object Node, Spa
 
         return name;
     }
+
+    /// <summary>
+    /// What the place is, wherever it is: its node's own name (a call's with what it is called on), then what the last step's
+    /// expression captured, never the type or member it is in. A known violation is recognised by it once it moves, such as
+    /// a call into an extracted method: <c>_mediator.Send</c>, <c>AddDomainEvent OrderStartedDomainEvent</c>.
+    /// </summary>
+    public string Key
+    {
+        get
+        {
+            var own = Node switch
+            {
+                ParameterNode x => x.Name,
+                MemberNode x => x.Name,
+                CallNode { Receiver: { } receiver } x => $"{receiver}.{x.Name}",
+                CallNode x => x.Name,
+                AttributeNode x => x.Name,
+                MarkupNode x => x.Tag,
+                _ => Type.Name
+            };
+            return Groups.Count > 1 ? $"{own} {string.Join(" ", Groups.Skip(1))}" : own;
+        }
+    }
 }
 
 /// <summary>

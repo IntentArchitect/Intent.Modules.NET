@@ -27,7 +27,8 @@ internal static class CaseValidator
     {
         void Error(string message) => errors.Add($"{@case.FullId}: {message}");
 
-        foreach (var block in @case.OwnBlocks.Where(x => x.Role != CaseBlock.File && @case.Parsed.ContainsKey(x)))
+        // A known violations list is the engine's own format, which it reads and reports on itself.
+        foreach (var block in @case.OwnBlocks.Where(x => x.Role is not (CaseBlock.File or CaseBlock.Known) && @case.Parsed.ContainsKey(x)))
         {
             var schema = block.Role switch
             {

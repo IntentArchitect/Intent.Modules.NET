@@ -231,6 +231,13 @@ public sealed record RunResult(IReadOnlyList<Claim> Claims, IReadOnlyList<Findin
     /// <summary>The code each element is linked to, for Intent Architect's View Code and Changes Review; not part of the result's schema.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public IReadOnlyList<CodeLink> Links { get; init; } = [];
+
+    /// <summary>
+    /// Each known violations list (<see cref="DriftInput.KnownViolations"/>) this run changed, by its file name, with its new
+    /// text for the host to stage: a violation fixed is removed, one that moved is where it is now. A list never gains an
+    /// entry here.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
 }
 
 /// <summary>
@@ -282,6 +289,18 @@ public sealed record DriftInput(
     /// The read is held in memory between runs, one per output folder.
     /// </summary>
     public bool KeepCode { get; init; }
+
+    /// <summary>
+    /// The rule elements' known violations lists, by file name, with their text (<see cref="KnownViolationList"/>): a rule's
+    /// violations the code had when it was turned on, which it doesn't report. A list is its rule element's by the
+    /// <c>__</c> and first eight characters of the element's id that end its name: <c>Ordering.Domain__1a2b3c4d.json</c>.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>
+    /// The folder holding the known violations lists, as findings name it for whoever adds to one: <c>intent/Ordering/known-violations</c>.
+    /// </summary>
+    public string KnownViolationsFolder { get; init; } = "known-violations";
 
     /// <summary>
     /// Stops the run, with an <see cref="OperationCanceledException"/>, at its next checkpoint once cancelled: each file a

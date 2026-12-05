@@ -327,8 +327,9 @@ internal sealed class MinimalApiReader : ICodeReader
 
     /// <summary>
     /// The <c>MapGroup</c> prefixes, security, API versions and API description exclusion of the builder an endpoint is mapped
-    /// on, following a local variable to its initializer: <c>var api = app.MapGroup("api/orders").HasApiVersion(1.0);</c>. A
-    /// group is also excluded by a statement on its variable (<c>api.ExcludeFromDescription();</c>).
+    /// on, following a local variable to its initializer: <c>var api = app.MapGroup("api/orders").HasApiVersion(1.0);</c>, and a
+    /// helper method's parameter to what the type's one call of it passes: <c>MapPing(api)</c>, whose <c>api.MapGet(...)</c> is
+    /// on the caller's group. A group is also excluded by a statement on its variable (<c>api.ExcludeFromDescription();</c>).
     /// </summary>
     private static (string? Prefix, Span? At, Authorization? Authorization, IReadOnlyList<VersionValue> Versions, string? Written, Span? Excluded) Group(ExpressionSyntax builder, string file)
     {
@@ -338,7 +339,8 @@ internal sealed class MinimalApiReader : ICodeReader
         Authorization? authorization = null;
         Span? excluded = null;
         var versions = new List<VersionValue>();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
+        // A name by where it is declared: a helper's parameter `api` is the caller's local `api`'s group, followed on.
+        var seen = new HashSet<(SyntaxNode? Scope, string Name)>();
         var current = builder;
         while (true)
         {
@@ -371,19 +373,68 @@ internal sealed class MinimalApiReader : ICodeReader
 
                 current = access.Expression;
             }
-            else if (current is IdentifierNameSyntax variable && seen.Add(variable.Identifier.Text)
-                     && LocalScope(current) is { } scope
+            else if (current is IdentifierNameSyntax variable && LocalScope(current) is { } scope && seen.Add((scope, variable.Identifier.Text))
                      && scope.DescendantNodes().OfType<VariableDeclaratorSyntax>()
                          .FirstOrDefault(x => x.Identifier.Text == variable.Identifier.Text)?.Initializer?.Value is { } initializer)
             {
                 excluded ??= ExcludedByStatement(scope, variable.Identifier.Text, file);
                 current = initializer;
             }
+            else if (current is IdentifierNameSyntax parameter && PassedTo(parameter, seen) is { } argument)
+            {
+                current = argument;
+            }
             else
             {
                 return (prefixes.Count == 0 ? null : string.Join("/", prefixes.Select(x => x.Trim('/'))), at, authorization, versions, written, excluded);
             }
         }
+    }
+
+    /// <summary>
+    /// What the type's one call of a method passes for a parameter of it the name is: <c>api</c> in <c>MapPing(api)</c> for
+    /// <c>MapPing(RouteGroupBuilder api)</c>'s <c>api</c>, the receiver for an extension method's <c>this</c> parameter. Null for
+    /// a name that is no parameter, a method the type calls more than once or not at all, and a parameter already followed, so
+    /// a method calling itself ends.
+    /// </summary>
+    private static ExpressionSyntax? PassedTo(IdentifierNameSyntax name, HashSet<(SyntaxNode? Scope, string Name)> seen)
+    {
+        if (name.FirstAncestorOrSelf<MethodDeclarationSyntax>() is not { Parent: TypeDeclarationSyntax type } method)
+        {
+            return null;
+        }
+
+        var index = method.ParameterList.Parameters.IndexOf(x => x.Identifier.Text == name.Identifier.Text);
+        if (index < 0 || !seen.Add((method.ParameterList, name.Identifier.Text)))
+        {
+            return null;
+        }
+
+        var extension = method.ParameterList.Parameters[0].Modifiers.Any(x => x.Text == "this");
+        var calls = type.DescendantNodes().OfType<InvocationExpressionSyntax>()
+            .Where(x => x.Expression switch
+            {
+                IdentifierNameSyntax called => called.Identifier.Text == method.Identifier.Text,
+                MemberAccessExpressionSyntax access => access.Name.Identifier.Text == method.Identifier.Text,
+                _ => false
+            })
+            .ToList();
+        if (calls is not [var call])
+        {
+            return null;
+        }
+
+        // An extension method called on its receiver is given its `this` parameter as that receiver, and the rest after it.
+        var onReceiver = extension && call.Expression is MemberAccessExpressionSyntax { Expression: var receiver } && receiver is not ThisExpressionSyntax;
+        if (onReceiver && index == 0)
+        {
+            return ((MemberAccessExpressionSyntax)call.Expression).Expression;
+        }
+
+        var position = onReceiver ? index - 1 : index;
+        var arguments = call.ArgumentList.Arguments;
+        return arguments.FirstOrDefault(x => x.NameColon?.Name.Identifier.Text == name.Identifier.Text)?.Expression
+               ?? (position < arguments.Count && arguments[position].NameColon is null ? arguments[position].Expression : null);
     }
 
     /// <summary>
@@ -690,7 +741,8 @@ internal sealed class MinimalApiClaims : IClaimReader
             var groups = endpoints.Select(x => x.GroupIn(context.Code)).Distinct().ToList();
             return groups is [{ } group]
                 ? ClaimReading.Stated(group, endpoints[0].GroupAt!)
-                : groups is [null] ? ClaimReading.Absent(endpoints[0].At) : ClaimReading.CantVerify("ambiguous", $"its endpoints are mapped on {groups.Count} different groups.");
+                : groups is [null] ? ClaimReading.Absent(endpoints[0].At)
+                : ClaimReading.CantVerify("ambiguous", $"its endpoints are mapped on {groups.Count} different groups.", endpoints[0].At, endpoints.Select(x => x.At).ToList());
         }
 
         if ((context.Member ?? context.MemberOf(context.Element)) is not { } member

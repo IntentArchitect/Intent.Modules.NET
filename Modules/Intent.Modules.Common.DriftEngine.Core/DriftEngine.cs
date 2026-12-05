@@ -211,13 +211,19 @@ public sealed partial class DriftEngine
         if (_scope.Rows.Count > 0)
         {
             cancellation.ThrowIfCancellationRequested();
-            Timed("links", () => links = Links(reported));
+            // A known violation isn't reported, and is no more verified code than one that is.
+            Timed("links", () => links = Links([.. reported, .. _knownFindings]));
         }
 
         _timings.Add(new Timing("total", Stopwatch.GetElapsedTime(run).TotalMilliseconds));
         _timings.AddRange(_kindTimes.OrderByDescending(x => x.Value.Ticks)
             .Select(x => new Timing($"kind {x.Key}", TimeSpan.FromTicks(x.Value.Ticks * TimeSpan.TicksPerSecond / Stopwatch.Frequency).TotalMilliseconds, x.Value.Count)));
-        return new RunResult(_claims, reported, Coverage(), _packs.Select(x => new PackRef(x.Id, x.Version)).ToList(), FilesRead()) { Timings = _timings, Links = links };
+        return new RunResult(_claims, reported, Coverage(), _packs.Select(x => new PackRef(x.Id, x.Version)).ToList(), FilesRead())
+        {
+            Timings = _timings,
+            Links = links,
+            KnownViolations = _knownRewrites
+        };
     }
 
     /// <summary>How long each part of the run took, for the log.</summary>
@@ -2788,8 +2794,11 @@ public sealed partial class DriftEngine
                 $"`{display}` {label}: model `{claim.Expected}`, the code doesn't state it{(reading.Detail is { } unstated ? $" ({unstated})" : "")}, so it is `{reading.Value}`. The model states it in {claim.SourceText}.",
             ("contradicted", _) =>
                 $"`{display}` {label}: model `{claim.Expected}`, code `{reading.Value}`. The model states it in {claim.SourceText}.",
+            (_, "ambiguous") when reading.Candidates is { Count: > 0 } candidates =>
+                $"`{display}` {label} can't be verified: {candidates.Count} {(claim.Definition.Existence ? "in-scope types match" : "places in the in-scope code state it")}, at {string.Join(", ", candidates)}.",
+            // A reader that found it ambiguous without saying where gives its own reason.
             (_, "ambiguous") =>
-                $"`{display}` {label} can't be verified: {reading.Candidates!.Count} {(claim.Definition.Existence ? "in-scope types match" : "places in the in-scope code state it")}, at {string.Join(", ", reading.Candidates)}.",
+                $"`{display}` {label} can't be verified: more than one {(claim.Definition.Existence ? "in-scope type matches" : "place in the in-scope code states it")}{(reading.Detail is { } detail ? $" ({detail})" : "")}.",
             (_, "outOfScope") when reading.ShadowFile is not null && reading.ScopeRow is not null =>
                 $"`{display}` {label} can't be verified: {reading.ShadowFile} may hold it, but scope row {ScopeRowText(reading.ScopeRow)} excludes that file, so it isn't read.",
             (_, "outOfScope") when reading.ShadowFile is not null =>

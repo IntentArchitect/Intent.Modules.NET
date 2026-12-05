@@ -38,7 +38,10 @@ public class CaseRunTests
                 @case.Model!,
                 outputFolder,
                 @case.Meta.Texts("packs").Where(x => AcceptanceData.StockPacks.Contains(x) || HouseExtensions.Find(x) is not null).ToList(),
-                @case.Packs.ToList());
+                @case.Packs.ToList())
+            {
+                KnownViolations = @case.KnownViolations
+            };
             var result = engine.Run(input);
 
             SchemaSet.Instance.Validate("run-result.schema.json", result).ShouldBeEmpty("The engine's run result must match run-result.schema.json.");

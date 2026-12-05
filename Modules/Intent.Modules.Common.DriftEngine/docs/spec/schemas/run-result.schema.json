@@ -32,7 +32,12 @@
         }
       }
     },
-    "graph": { "$ref": "code-graph.schema.json", "description": "The code graph, for reader cases" }
+    "graph": { "$ref": "code-graph.schema.json", "description": "The code graph, for reader cases" },
+    "knownViolations": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Each known violations list the run changed, by its file name, with its new text for the host to stage (rules.md, Known violations)"
+    }
   },
   "$defs": {
     "span": {

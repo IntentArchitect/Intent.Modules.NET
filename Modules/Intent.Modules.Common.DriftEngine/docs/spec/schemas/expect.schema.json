@@ -20,6 +20,29 @@
     },
     "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
     "config": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "knownViolations": {
+      "type": "object",
+      "description": "Each of the case's known violations lists (a `known` block), by file name: the violations the run leaves in it, in the order it writes them, or null when the run leaves the list unchanged",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "null" },
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule", "file", "member", "key"],
+              "additionalProperties": false,
+              "properties": {
+                "rule": { "type": "string" },
+                "file": { "type": "string" },
+                "member": { "type": "string" },
+                "key": { "type": "string" }
+              }
+            }
+          }
+        ]
+      }
+    },
     "note": { "type": "string" }
   },
   "$defs": {

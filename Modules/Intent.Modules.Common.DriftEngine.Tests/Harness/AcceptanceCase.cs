@@ -11,7 +11,10 @@ internal sealed record CaseBlock(string Role, string Language, string? Argument,
     public const string Pack = "pack";
     public const string Expect = "expect";
 
-    public static readonly IReadOnlySet<string> Roles = new HashSet<string>(StringComparer.Ordinal) { Case, Model, File, Pack, Expect };
+    /// <summary>A rule element's known violations list, named by its file name: <c>json known Domain__mustbemo.json</c>.</summary>
+    public const string Known = "known";
+
+    public static readonly IReadOnlySet<string> Roles = new HashSet<string>(StringComparer.Ordinal) { Case, Model, File, Pack, Expect, Known };
 
     /// <summary>What a case's own block replaces in its base: the block of the same role and path.</summary>
     public string Key => Argument is null ? Role : $"{Role} {Argument}";
@@ -59,6 +62,12 @@ internal sealed class AcceptanceCase
         .Where(x => x.Role == CaseBlock.File)
         .GroupBy(x => x.Argument!, StringComparer.Ordinal)
         .ToDictionary(x => x.Key, x => x.Last(), StringComparer.Ordinal);
+
+    /// <summary>The case's known violations lists, by file name, with their text.</summary>
+    public IReadOnlyDictionary<string, string> KnownViolations => Blocks
+        .Where(x => x.Role == CaseBlock.Known)
+        .GroupBy(x => x.Argument!, StringComparer.Ordinal)
+        .ToDictionary(x => x.Key, x => x.Last().Content + "\n", StringComparer.Ordinal);
 
     public string? BaseId => OwnBlocks.FirstOrDefault(x => x.Role == CaseBlock.Case) is { } own && Parsed.TryGetValue(own, out var meta)
         ? meta.Text("base")

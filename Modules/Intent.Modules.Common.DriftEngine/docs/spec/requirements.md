@@ -124,6 +124,12 @@ Each requirement names the principle (P1 to P6 in [the plan](../plan.md)) or the
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------- |
 | R60 | Each run links every element (an association end's being its association's) to the code its verified claims read, for Intent Architect's View Code and Changes Review, which counts a linked line as verified. A declaration inside that code is linked only by its own element's claims, and no line holding a contradicted claim's reading, a finding or code no claim located is linked. An element with no line left is linked to the file. | User decision, 2026-11-17                     | the engine's code link tests |
 
+## M. Known violations
+
+| Id  | Requirement | From | Cases |
+| --- | ----------- | ---- | ----- |
+| R61 | A rule element's committed known violations list holds violations its rule doesn't report. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never its line; one the code moved, by its rule and key in the same file, then in any file. A violation fixed leaves the list and one moved is written where it is, and the Software Factory stages the list; it never adds to it. Each finding gives the line that would hold it. | Guardrails plan, decision 6; user, 2026-12-05 | `optin/knownViolations.cases.md` |
+
 ## Not required
 
 - **Model-only rules.** Naming, "a Layer has a Path", and "a Navigation targets a Page" are designer validation, provided by the vocabulary's own module. The catalog marks them `model-rule`.

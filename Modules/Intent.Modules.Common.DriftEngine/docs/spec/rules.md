@@ -151,7 +151,27 @@ A module adds an opt-in rule as an `IOptInRule` (`OptInRules` on its extension):
 
 An exception is a Rule Exception element under a rule, with `Match` and `Reason`. `Match` lists one or more entries, one per line, each a file glob (relative to the output folder), a type name, a `Type.Member`, or the name a finding gives, so code skipped for one reason is one exception; the designer shows it as `Exception: ` and its entries. A name entry (one with no `/`) takes `*` for any run of characters: `*IdentifiedCommandHandler`, `*.Dispose`. A file is matched by an entry as a glob only, whose `*` stays within a folder. Every exception of every rule covering the code applies, whichever rule decides it. An entry that matches nothing is an `optin/staleException` warning naming it; one with no reason is a `config/exceptionReason` error. Both name the exception.
 
-Each opt-in rule's findings are errors, and nothing changes that ([claims-and-findings.md](claims-and-findings.md#no-overrides)): a rule is phased into existing code by its exceptions.
+Each opt-in rule's findings are errors, and nothing changes that ([claims-and-findings.md](claims-and-findings.md#no-overrides)): a rule is phased into existing code by its known violations list, below, and code it should never report is an exception.
+
+### Known violations
+
+A rule element's known violations list holds the violations the code had when the rule was turned on, which the rule doesn't report ([R61](requirements.md); guardrails plan, decision 6). It is a committed file beside the application's `.application.config`, in its `known-violations` folder, one per rule element, named for the rule as Intent Architect names an element's own file: the rule's name, `__` and the first eight letters and digits of its id (`Ordering.Domain__1a2b3c4d.json`). The short id says whose list it is, so a renamed rule keeps its list. It holds a `violations` array, one violation per line:
+
+```json
+{
+  "violations": [
+    { "rule": "optin/unmodelled.type", "file": "src/Ordering.Domain/Exceptions/OrderingDomainException.cs", "member": "OrderingDomainException", "key": "OrderingDomainException" }
+  ]
+}
+```
+
+- **A violation is recognised** by its rule, its file, the type or member whose declaration holds it (`Type.Member`, else `Type`, else empty) and the key its rule gives, never by its line, in three passes: all four; then its rule and key in the same file; then its rule and key in any file. So a call moved into an extracted method, or a type moved to another folder, is the same violation, not a new one. A rule's key says what the code is, never where (`UnmodelledCode.Key`): a type's or member's name, a file's name, or for a convention's find path the node's own name and what the path captured (`_mediator.Send`, `AddDomainEvent OrderStartedDomainEvent`), never the type or method it is in. A rule that gives none is keyed by its finding's name. Accepted gap: fixing one violation and adding an identical one in the same place nets out.
+- **A violation the list holds isn't reported**, and its line still isn't verified code: no element is linked to it ([R60](requirements.md)). The log says how many each run held, fixed and moved (`optin/knownViolations`, info).
+- **The list only shrinks.** A violation nothing found any more was fixed, and leaves the list; one recognised elsewhere is written where it is now. The run gives each list it changed with its new text (`RunResult.KnownViolations`), written in order of file, member, rule and key, which the Software Factory stages beside the change that fixed it. A violation whose rule failed this run, or whose file couldn't be read cleanly, stays, as the run says nothing of it. A list a run would leave alone isn't rewritten, so a hand-written list's layout stays until its first change. In a CI/CD run that fails on outstanding changes, a list left unshrunk fails the build until the shrink is committed.
+- **The list grows only by hand**, when the team asks to accept a rule's findings. Each finding ends with the line that would hold it and the list's path: `Only when asked to accept it as a known violation, add { … } to intent/Ordering/known-violations/Ordering.Domain__1a2b3c4d.json.` A line with no member is recognised by its key, and the next run writes its member in.
+- **What can't be read is a configuration error** (`config/knownViolations`): a list whose name ends with no rule element's short id (its rule was removed; the Software Factory can stage a file's change but not its deletion, so it is deleted by hand), a second list for one rule, and a list that isn't one. While a rule's list can't be read, the rule reports everything it finds and the list is left alone.
+
+A known violation is a policy rule's: a claim's finding has none, since drift in a model drawn from unchanged code is a bug, not a decision.
 
 Opt-in rules are policy (block 5) and arrive in phase 1 with scope. Each case's phase is the latest phase of the packs and kinds it relies on: a rule over Domain conventions is phase 1, one over EF Core configuration phase 4.
 

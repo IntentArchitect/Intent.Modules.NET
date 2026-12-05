@@ -12,7 +12,11 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Harness;
 /// <param name="OutputFolder">The folder standing for the application's output folder, holding the case's files.</param>
 /// <param name="StockPacks">The stock packs and house extensions the case names, by id.</param>
 /// <param name="InlinePacks">The case's own single-file packs.</param>
-internal sealed record EngineInput(JsonNode Model, string OutputFolder, IReadOnlyList<string> StockPacks, IReadOnlyList<JsonNode> InlinePacks);
+internal sealed record EngineInput(JsonNode Model, string OutputFolder, IReadOnlyList<string> StockPacks, IReadOnlyList<JsonNode> InlinePacks)
+{
+    /// <summary>The case's known violations lists, by file name (<see cref="DriftInput.KnownViolations"/>).</summary>
+    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+}
 
 /// <summary>
 /// The one interface a phase plugs its engine into (acceptance-suite.md, The harness): given a run's input, the run
@@ -85,7 +89,7 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
             .Distinct()
             .ToList();
         var designers = FixtureModel.Build(input.Model, out var references);
-        var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions) { References = references });
+        var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions) { References = references, KnownViolations = input.KnownViolations });
         return JsonSerializer.SerializeToNode(result, Options)!;
     }
 

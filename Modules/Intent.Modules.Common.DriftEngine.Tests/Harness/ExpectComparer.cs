@@ -18,7 +18,37 @@ internal static class ExpectComparer
         Findings(expect.Items("findings").Concat(expect.Items("config")).ToList(), expect["noOtherFindings"]?.GetValue<bool>() == true, result, differences);
         FilesRead(expect["filesRead"], result, differences);
         Nodes(expect.Items("nodes").ToList(), result["graph"], differences);
+        KnownViolations(expect["knownViolations"] as JsonObject, result["knownViolations"] as JsonObject, differences);
         return differences;
+    }
+
+    /// <summary>Each expected list: unchanged (null), or written with exactly these violations, in the order the run writes them.</summary>
+    private static void KnownViolations(JsonObject? expect, JsonObject? result, List<string> differences)
+    {
+        foreach (var (list, expected) in expect ?? [])
+        {
+            var written = result?[list]?.GetValue<string>();
+            if (expected is null)
+            {
+                if (written is not null)
+                {
+                    differences.Add($"known violations list '{list}': expected unchanged, was written as {written}");
+                }
+
+                continue;
+            }
+
+            if (written is null)
+            {
+                differences.Add($"known violations list '{list}': expected written, was unchanged");
+                continue;
+            }
+
+            var actual = new JsonArray(KnownViolationList.Read(written)
+                .Select(x => (JsonNode)new JsonObject { ["rule"] = x.Rule, ["file"] = x.File, ["member"] = x.Member, ["key"] = x.Key })
+                .ToArray());
+            Same($"known violations list '{list}'", "violations", expected, actual, differences);
+        }
     }
 
     private static void Claims(JsonNode expect, JsonNode result, List<string> differences)

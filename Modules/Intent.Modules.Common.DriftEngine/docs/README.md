@@ -46,6 +46,20 @@ Its **Rule Exception** children (New Exception, shown as `Exception: ValueObject
 
 Each finding is an error. An exception without a reason is a configuration error, and so is a Drift Check stereotype, which 2.0 no longer reads (`config/driftCheck`).
 
+### Known violations
+
+To turn a rule on over code that already breaks it, put what it finds on its **known violations list** instead of fixing it all at once. Each rule has one committed file beside the application's `.application.config`, named for the rule and the start of its id: `intent/Ordering/known-violations/Ordering.Domain__1a2b3c4d.json`. Each finding ends with the line that would hold it, for when you ask the AI to accept the findings; the list never grows by itself.
+
+```json
+{
+  "violations": [
+    { "rule": "optin/unmodelled.type", "file": "src/Ordering.Domain/Exceptions/OrderingDomainException.cs", "member": "OrderingDomainException", "key": "OrderingDomainException" }
+  ]
+}
+```
+
+A violation on the list isn't reported; a new one is. A violation is known by its rule, file, enclosing type or member, and what it is, never its line, so code moved into another method or file is still known. When one is fixed, the Software Factory stages the list without it, and when one moves, the list with where it is now. A list whose rule was removed is a configuration error until it is deleted.
+
 ## Updating from 1.x
 
 2.0 replaces the Drift Check stereotype with rules, and the update converts each Root Folder's. Each path in an Opt-in Rules row's Glob puts a Must Be Modelled rule on the project or folder it names, adding a Folder the model lacks. What follows the path becomes the rule's Filter, a `!` line a `!` Filter line, and the rows on one project or folder become one rule choosing all their rules. Each exception goes under the rule whose code declares what it names, and a `scope/unread` exception becomes a Drift Scope Out row. Severity overrides are dropped, as rules have none, and a module's own opt-in row is left to add again as that module's rule; the Software Factory log lists each.

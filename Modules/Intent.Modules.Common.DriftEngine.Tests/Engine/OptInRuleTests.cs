@@ -62,8 +62,11 @@ public class OptInRuleTests
         var findings = result.Findings.Where(x => x.Rule == "optin/house.handler").ToList();
         findings.Select(x => x.Subject.File).ShouldBe(["src/Domain/LegacyHandler.cs", "src/Domain/PlaceOrderHandler.cs"]);
         findings.ShouldAllBe(x => x.Severity == "error" && x.Area == "Domain" && x.Subject.Line == 3);
-        // Each finding names the rule that turned it on, with its reason, and links to it.
-        findings.ShouldAllBe(x => x.Message.EndsWith("Rule: `Handlers` (Every handler is designed)."));
+        // Each finding names the rule that turned it on, with its reason, and links to it, then gives the line its rule's known
+        // violations list would hold it on.
+        findings.ShouldAllBe(x => x.Message.Contains("Rule: `Handlers` (Every handler is designed). Only when asked to accept it as a known violation, add "));
+        findings[0].Message.ShouldEndWith(
+            "add `{ \"rule\": \"optin/house.handler\", \"file\": \"src/Domain/LegacyHandler.cs\", \"member\": \"LegacyHandler\", \"key\": \"LegacyHandler\" }` to `known-violations/Handlers__handlers.json`.");
         findings.ShouldAllBe(x => x.Against!.Any(a => a.Element == "handlers"));
     }
 

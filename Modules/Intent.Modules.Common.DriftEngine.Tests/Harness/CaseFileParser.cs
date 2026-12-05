@@ -211,6 +211,12 @@ internal static class CaseFileParser
             return null;
         }
 
+        if (role == CaseBlock.Known && (argument is null || argument.Contains('/') || argument.Contains('\\')))
+        {
+            errors.Add($"{path}:{fenceLine}: a known block names its list's file name, as 'json known <Rule>__<short id>.json'");
+            return null;
+        }
+
         if (role is CaseBlock.Case or CaseBlock.Model or CaseBlock.Expect && argument is not null)
         {
             errors.Add($"{path}:{fenceLine}: a {role} block takes no argument");
