@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="06193310-291d-49b7-90d7-f2dcd2205cff" version="3.1.0">
+  <name>New Packages</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="2fc47175-c3f6-4c9b-8c78-05eea6094ce5">New Packages</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="07de3238-6d42-498c-b361-ceeae6c3a07a">
+      <hint>Needs approval: each package a project here takes on since the default branch needs a person's approval, given by accepting it as a known violation. Allowlist: only the Allowed packages may be referenced, with no git needed.</hint>
+      <name>Mode</name>
+      <type>string</type>
+      <controlType>select</controlType>
+      <optionsSource>options</optionsSource>
+      <defaultValue>Needs approval</defaultValue>
+      <valueOptions>
+        <option>Needs approval</option>
+        <option>Allowlist</option>
+      </valueOptions>
+    </property>
+    <property id="cf215bf8-55c2-4729-8170-04d50ef98273">
+      <hint>For an Allowlist: the packages a project here may reference, one per line, * matching any run of characters: Microsoft.Extensions.*.</hint>
+      <name>Allowed</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. Microsoft.Extensions.*</placeholder>
+    </property>
+    <property id="849db368-38ac-465e-96cf-c5670cff55a5">
+      <hint>For Needs approval: a package whose major version rose since the default branch needs approval too.</hint>
+      <name>Major Upgrades</name>
+      <type>string</type>
+      <controlType>checkbox</controlType>
+      <optionsSource>n/a</optionsSource>
+      <defaultValue>false</defaultValue>
+    </property>
+    <property id="a46101af-9a50-4039-abad-d7ee7522f013">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="55a33562-cd88-4ee0-b327-e5c7859f60f6">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

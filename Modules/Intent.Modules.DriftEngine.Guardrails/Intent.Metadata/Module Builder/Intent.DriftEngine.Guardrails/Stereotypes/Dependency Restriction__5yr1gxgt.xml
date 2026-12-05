@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="de773a56-f62c-4a4a-853d-d011fbf8be82" version="3.1.0">
+  <name>Dependency Restriction</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="552c9bf5-adc5-4e38-80d3-3914974b099a">Dependency Restriction</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="ff279c9d-da09-4b7c-8fa9-163c212b54c1">
+      <hint>Namespaces the code here may not use, one per line, each with the namespaces inside it: Microsoft.EntityFrameworkCore. Code uses one when it imports it, or names something in it qualified.</hint>
+      <name>Namespaces</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. Microsoft.EntityFrameworkCore</placeholder>
+    </property>
+    <property id="8a09b569-0637-4b49-a56b-6833ec31aa4c">
+      <hint>Packages a project here may not reference, one per line, * matching any run of characters: Microsoft.EntityFrameworkCore*. Read from the project files the rule covers.</hint>
+      <name>Packages</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. Microsoft.EntityFrameworkCore*</placeholder>
+    </property>
+    <property id="8666cc1f-b334-4fa3-b0f8-8ea0e45b6377">
+      <hint>Projects the code here may not use, by name, one per line: Ordering.Infrastructure. Code uses one when its project references it, or it imports or names a namespace only that project declares.</hint>
+      <name>Projects</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. Ordering.Infrastructure</placeholder>
+    </property>
+    <property id="8579b539-44ba-4f08-9b1e-71c052d7f6d5">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="8262fd03-fdfc-4de0-8ec7-418a5731251c">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

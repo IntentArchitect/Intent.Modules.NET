@@ -13,7 +13,7 @@ Every rule considered for the guardrails, from research on what architects and t
 - **M→C:** the model picks the code the rule looks at.
 - **F:** files that aren't code, such as manifests, CI configuration and migrations.
 
-**Status:** Planned (phase), Proposed (not yet scheduled), Dropped (with the reason, so it isn't proposed again).
+**Status:** Built (phase), Planned (phase), Proposed (not yet scheduled), Dropped (with the reason, so it isn't proposed again).
 
 ## Generic rule types
 
@@ -21,13 +21,13 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule type | Settings | Kind, reads | Status |
 |---|---|---|---|
-| Banned API | Members or types; the alternative to use; reason | Policy, C | Planned (C) |
-| Dependency Restriction | Code under the rule's folder may not use these namespaces, packages or projects | Policy, C/C | Planned (C) |
-| New Packages | Needs approval, or an allowlist; ecosystems (NuGet, npm, Maven, PyPI); major upgrades too (on or off) | Change (approval) or Policy (allowlist), F | Planned (D) |
-| Protected Files | Globs, each Unchanged, Existing files frozen (new ones allowed) or No delete | Change, F | Planned (D) |
+| Banned API | Members or types; the alternative to use; reason | Policy, C | Built (C) |
+| Dependency Restriction | Code under the rule's folder may not use these namespaces, packages or projects | Policy, C/C | Built (C) |
+| New Packages | Needs approval, or an allowlist; major upgrades too (on or off). Every project file under the rule, whichever ecosystem: NuGet's are read today, npm's, Maven's and PyPI's once their languages read their manifests | Change (approval) or Policy (allowlist), F | Built (D) |
+| Protected Files | Globs, each Unchanged, Existing files frozen (new ones allowed) or No delete | Change, F | Built (D) |
 | Required Shape | Types matching X must derive from, implement or carry Y | Policy, C | Proposed |
 | Naming and Placement | Types deriving from X are named `*Y` and live under Z | Policy, C | Proposed |
-| Must Be Modelled | What: Files, Types, Members, Interactions, Exposed types, Values, Indexes, Endpoints, Regions | Policy, M→C (engine) | Planned (A) |
+| Must Be Modelled | What: Files, Types, Members, Interactions, Exposed types, Values, Indexes, Endpoints, Regions | Policy, M→C (engine) | Built (A) |
 
 ## Boundaries and dependencies
 
@@ -36,7 +36,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 | Layers and May Depend On, on imports and project references | Design, C/C | The engine has `layer.populated` and `layer.dependencies` cases waiting for a reader | Planned (E) |
 | A module or bounded context is reached only through its contracts or messages, never its internals, DbContext or tables | Design, C/C | Layers with module boundaries | Proposed |
 | No dependency cycles between modules or namespaces | Policy, C/C | | Proposed |
-| A library stays in its layer (EF Core, the Azure SDK and `HttpClient` only in Infrastructure; no framework packages in Domain) | Policy, C | Dependency Restriction filled in. 58 of the 184 rules in agent context files are this kind | Planned (C, as Dependency Restriction) |
+| A library stays in its layer (EF Core, the Azure SDK and `HttpClient` only in Infrastructure; no framework packages in Domain) | Policy, C | Dependency Restriction filled in. 58 of the 184 rules in agent context files are this kind | Built (C, as Dependency Restriction) |
 | Placement and naming (handlers under `Features/{Feature}`, `*Controller` only in the API project, file name matches type) | Policy, C | Naming and Placement filled in | Proposed |
 
 ## Domain and application patterns
@@ -80,7 +80,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 | HTTP contracts change only additively | Design + Change, C/C | A published-contract mark on a Services package; plan decision 8 | Planned (E) |
 | Message contracts change only additively, knowing which fields each subscriber reads | Design + Change, C/C | The engine already reads each subscriber's own copy of a message | Planned (E) |
 | gRPC and a library's public API change only additively | Change, C | | Proposed |
-| An applied migration is never edited | Change, F | Protected Files, Existing files frozen, on the migrations folder | Planned (D, as Protected Files) |
+| An applied migration is never edited | Change, F | Protected Files, Existing files frozen, on the migrations folder | Built (D, as Protected Files) |
 | Destructive DDL flagged (drop, rename, NOT NULL with no default); the EF snapshot matches the entities (no missing migration) | Policy, C/C | | Proposed |
 | Every front-end call reaches a real endpoint with the same verb, route and shape, with or without a model | Policy, C/C | Proxy readings exist, through the model | Proposed |
 
@@ -88,7 +88,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule | Kind, reads | Notes | Status |
 |---|---|---|---|
-| A new package needs approval, or must be on an allowlist | Change or Policy, F | New Packages. A person sees every new name, which is the practical defence against invented package names (slopsquatting) | Planned (D) |
+| A new package needs approval, or must be on an allowlist | Change or Policy, F | New Packages. A person sees every new name, which is the practical defence against invented package names (slopsquatting) | Built (D) |
 | Package versions managed centrally (`Directory.Packages.props`); a lockfile changes only when its manifest does | Policy and Change, F | | Proposed |
 | The package exists and is older than N days; licence on an allowlist; no prerelease | Policy, F | Needs the network, so not deterministic or offline. Leave to supply-chain tools | Dropped |
 
@@ -98,8 +98,8 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 |---|---|---|---|
 | A new suppression (`#pragma warning disable`, `[SuppressMessage]`, `eslint-disable`, `@ts-ignore`, `as any`, `!`, `<NoWarn>`) needs a reason | Policy, C | Known violations absorb the existing ones | Proposed |
 | No `TODO`, `NotImplementedException` or placeholder returns | Policy, C | | Proposed |
-| Hand edits to generated or protected files | Change, F | Protected Files. A pending Software Factory change never counts | Planned (D, as Protected Files) |
-| "Use the approved way": each concern has one approved abstraction, and the finding names it | Policy, C | Banned API's "use instead" setting | Planned (C, as Banned API) |
+| Hand edits to generated or protected files | Change, F | Protected Files. A pending Software Factory change never counts | Built (D, as Protected Files) |
+| "Use the approved way": each concern has one approved abstraction, and the finding names it | Policy, C | Banned API's "use instead" setting | Built (C, as Banned API) |
 | Size and complexity budgets (method and file length, constructor dependencies) | Policy, C | Known violations absorb what exists | Proposed |
 
 ## Keeping the maps true

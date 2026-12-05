@@ -1,0 +1,108 @@
+using Intent.Metadata.Models;
+using Intent.Modules.Common.DriftEngine.Scope;
+
+namespace Intent.Modules.Common.DriftEngine.Extensions;
+
+/// <summary>
+/// A policy rule type (guardrails plan, decisions 1, 2, 14 and 18): a team's convention, added as an element of
+/// <see cref="RuleType"/> on a Codebase Structure folder or project, whose settings say what it enforces there, such as the
+/// APIs a Banned API rule bans. The engine runs it once for each element of its type, with that element, and does the rest as
+/// it does for Must Be Modelled: a violation outside the element's folder or Filter, or in code a Context row decides, isn't
+/// reported; the exceptions of every rule of the type covering the code apply, and one that matches nothing is flagged; the
+/// element's known violations aren't reported; and each finding is an error that names its rule and links to it. Every rule of
+/// a type applies where it is placed: where two report the same violation (the same file, line and key), the deepest rule's
+/// finding stands, the later in model order of two in one folder.
+/// </summary>
+public interface IPolicyRule
+{
+    /// <summary>
+    /// The rule's id, as its findings and known violations name it: <c>guardrails/bannedApi</c>. A module's rule of the same id
+    /// replaces it, the last registered winning.
+    /// </summary>
+    string Id { get; }
+
+    /// <summary>
+    /// The element type that is the rule: one the module adds to the Codebase Structure designer, whose settings stereotype has
+    /// its name and carries Reason and Filter, and whose children may be the engine's Rule Exceptions.
+    /// </summary>
+    string RuleType { get; }
+
+    /// <summary>
+    /// What breaks one rule element, in the code it covers (<see cref="PolicyRuleElement.Files"/>). Throw
+    /// <see cref="ArgumentException"/> for settings it can't use, saying what is wrong with them: the run reports
+    /// <c>config/ruleInvalid</c> on the element, and its known violations are kept, as this run says nothing of them.
+    /// </summary>
+    IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule);
+
+    /// <summary>
+    /// The element compares the code with the base (<see cref="RuleContext.Base"/>; guardrails plan, decision 7), as a rule
+    /// that a new package needs approval does. Without a base it doesn't run at all: no finding and no "can't verify", its
+    /// exceptions aren't stale and its known violations stay, and the Software Factory log says once why change rules didn't run.
+    /// </summary>
+    bool NeedsBase(PolicyRuleElement rule) => false;
+
+    /// <summary>
+    /// The rule is about files, not code (guardrails plan, decision 3): it looks at the files its element covers whatever
+    /// the Drift Scope says (<see cref="PolicyRuleElement.Covers"/>, <see cref="RuleContext.Read"/>), since those files are
+    /// often deliberately out of scope (generated migrations, <c>.github</c>, project files), so its violations in files the
+    /// scope leaves out or reads for context stand.
+    /// </summary>
+    bool IsFileRule => false;
+}
+
+/// <summary>Code that breaks a policy rule.</summary>
+/// <param name="At">Where, as the finding names it: the file and line.</param>
+/// <param name="Key">
+/// What the violation is, wherever it is: the banned API the code uses, the namespace it imports. The rule element's known
+/// violations list recognises a violation by its rule, file, enclosing member and this key, never its line, and of two rules
+/// of a type reporting the same file, line and key, one finding stands.
+/// </param>
+/// <param name="Message">What breaks the rule, and what to do instead. The engine adds the rule's name and reason.</param>
+public sealed record RuleViolation(Span At, string Key, string Message);
+
+/// <summary>A rule element as its policy rule sees it: its name and reason, where it is placed, the code it covers, and its settings.</summary>
+public sealed class PolicyRuleElement
+{
+    private readonly RuleElement _rule;
+    private readonly CodeScope _scope;
+
+    internal PolicyRuleElement(RuleElement rule, CodeScope scope)
+    {
+        _rule = rule;
+        _scope = scope;
+    }
+
+    /// <summary>The element's id.</summary>
+    public string Id => _rule.Id;
+
+    /// <summary>The element's name: what the rule is for (<c>No DateTime.Now</c>).</summary>
+    public string Name => _rule.Name;
+
+    /// <summary>Its Reason: why the rule exists. Null when it gives none.</summary>
+    public string? Reason => _rule.Reason;
+
+    /// <summary>The folder it is placed on, relative to the output folder with <c>/</c>; empty for the Root Folder.</summary>
+    public string Folder => _rule.BasePath;
+
+    /// <summary>The rule as a finding names it: its name, and its folder unless it is the Root Folder's.</summary>
+    public string Label => _rule.Label;
+
+    /// <summary>Its settings: the stereotype named as its element type. Null when the element doesn't carry it.</summary>
+    public IStereotype? Settings => _rule.Settings;
+
+    /// <summary>The rule covers a path: it is under the rule's folder, and the rule's Filter takes it. The scope isn't asked.</summary>
+    public bool Covers(string path) => _rule.Covers(path);
+
+    /// <summary>The files it checks: those it covers that the Drift Scope reads and checks, in path order.</summary>
+    public IReadOnlyList<string> Files => _scope.Files.Where(x => _rule.Covers(x) && _scope.Checks(x)).ToList();
+
+    /// <summary>A setting's text, trimmed; null when it is unset or blank.</summary>
+    public string? Setting(string property) => RuleModel.Text(_rule.Settings, property);
+
+    /// <summary>A text-area setting's lines, trimmed, without blank lines or <c>#</c> comments: one entry each.</summary>
+    public IReadOnlyList<string> Lines(string property) =>
+        Setting(property)?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(x => !x.StartsWith('#')).ToList() ?? [];
+
+    /// <summary>A multi-select setting's chosen values.</summary>
+    public IReadOnlyList<string> Values(string property) => RuleModel.Values(_rule.Settings, property);
+}

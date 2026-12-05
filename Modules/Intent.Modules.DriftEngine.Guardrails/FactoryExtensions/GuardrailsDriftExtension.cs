@@ -1,0 +1,37 @@
+using System.Collections.Generic;
+using Intent.Engine;
+using Intent.Modules.Common;
+using Intent.Modules.Common.DriftEngine.Api;
+using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.Plugins;
+using Intent.Modules.DriftEngine.Guardrails.Rules;
+using Intent.Plugins.FactoryExtensions;
+using Intent.RoslynWeaver.Attributes;
+
+[assembly: DefaultIntentManaged(Mode.Fully)]
+[assembly: IntentTemplate("Intent.ModuleBuilder.Templates.FactoryExtension", Version = "1.0")]
+
+namespace Intent.Modules.DriftEngine.Guardrails.FactoryExtensions
+{
+    /// <summary>
+    /// The guardrails' policy rule types, added to the drift engine through its public API only (guardrails plan, decision 10):
+    /// each is an element type on the Codebase Structure designer, run by the engine once per element.
+    /// </summary>
+    [IntentManaged(Mode.Merge)]
+    public class GuardrailsDriftExtension : DriftEngineExtensionBase
+    {
+        public override string Id => "Intent.DriftEngine.Guardrails.GuardrailsDriftExtension";
+
+        [IntentManaged(Mode.Ignore)]
+        public override int Order => 0;
+
+        [IntentManaged(Mode.Ignore)]
+        public override IEnumerable<IPolicyRule> PolicyRules =>
+        [
+            new BannedApi(),
+            new DependencyRestriction(),
+            new NewPackages(),
+            new ProtectedFiles()
+        ];
+    }
+}

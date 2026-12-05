@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="f4dea776-8e5e-44a9-8f73-574353de608d" version="3.1.0">
+  <name>Protected Files</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="8604140c-a00d-4036-a2bc-de3bb833c562">Protected Files</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="c5e1267d-a64c-4637-bdc4-77aa2bf929a3">
+      <hint>How the files under this folder, narrowed by the Filter, may change since the default branch. Unchanged: not at all. Existing files frozen: only by new files, as for applied migrations. No delete: by anything but deleting a file.</hint>
+      <name>Protection</name>
+      <type>string</type>
+      <controlType>select</controlType>
+      <optionsSource>options</optionsSource>
+      <defaultValue>Unchanged</defaultValue>
+      <valueOptions>
+        <option>Unchanged</option>
+        <option>Existing files frozen</option>
+        <option>No delete</option>
+      </valueOptions>
+    </property>
+    <property id="b8c52fb9-3bd8-4d03-98a8-75e6f20d834a">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="bcc396fd-eda0-413e-8734-8d31f2961bbd">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

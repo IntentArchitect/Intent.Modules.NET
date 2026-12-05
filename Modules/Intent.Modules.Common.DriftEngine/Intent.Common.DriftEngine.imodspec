@@ -35,7 +35,7 @@
   <releaseNotes>release-notes.md</releaseNotes>
   <moduleSettingsExtensions />
   <metadata>
-    <install target="Codebase Structure" src="../intent/Intent.Modules.Common.DriftEngine/Intent.Metadata/Module Builder/Intent.Common.DriftEngine/Intent.Common.DriftEngine.pkg.config" externalReference="b4107910-4d30-42b3-a453-ccbfda74f7cc" />
+    <install target="Codebase Structure;Module Builder" src="../intent/Intent.Modules.Common.DriftEngine/Intent.Metadata/Module Builder/Intent.Common.DriftEngine/Intent.Common.DriftEngine.pkg.config" externalReference="b4107910-4d30-42b3-a453-ccbfda74f7cc" />
     <install target="Codebase Structure" src="modelers/Codebase Structure Extension.designer.settings" externalReference="c7c5255f-74ba-4e57-9714-2630dba555d9" />
   </metadata>
   <migrations>

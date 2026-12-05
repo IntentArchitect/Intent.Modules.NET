@@ -110,7 +110,9 @@
                 "chain",
                 "call",
                 "creation",
-                "markup"
+                "markup",
+                "dependency",
+                "reference"
               ]
             },
             { "type": "string", "pattern": "^[a-z][a-z0-9]*\\.[a-z][A-Za-z]*$", "description": "A framework node kind, such as ef.entity" }

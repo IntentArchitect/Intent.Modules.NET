@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built on the drift engine's public API only (guardrails plan, decision 10). The engine ships in its own module, which
+         this one depends on, so its assemblies are compiled against and never packed into this .imod. -->
+    <ProjectReference Include="..\Intent.Modules.Common.DriftEngine.Core\Intent.Modules.Common.DriftEngine.Core.csproj" Private="false" />
+    <ProjectReference Include="..\Intent.Modules.Common.DriftEngine\Intent.Modules.Common.DriftEngine.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Intent.Modules.DriftEngine.Guardrails.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Intent.Modules.Common" Version="3.11.1" />
+    <PackageReference Include="Intent.Modules.Common.CSharp" Version="3.8.1" />
+    <PackageReference Include="Intent.Modules.Modelers.CodebaseStructure" Version="1.1.2" />
+    <PackageReference Include="Intent.Packager" Version="3.6.2-pre.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Intent.RoslynWeaver.Attributes" Version="3.0.0" />
+    <PackageReference Include="Intent.SoftwareFactory.SDK" Version="3.17.0" />
+  </ItemGroup>
+
+</Project>

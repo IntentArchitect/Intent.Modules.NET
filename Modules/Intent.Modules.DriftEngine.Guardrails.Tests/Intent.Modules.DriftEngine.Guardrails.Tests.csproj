@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Intent.Modules.DriftEngine.Guardrails.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Intent.Modules.DriftEngine.Guardrails\Intent.Modules.DriftEngine.Guardrails.csproj" />
+    <!-- The engine runs the rules in the tests, as it does in the Software Factory. -->
+    <ProjectReference Include="..\Intent.Modules.Common.DriftEngine.Core\Intent.Modules.Common.DriftEngine.Core.csproj" />
+    <ProjectReference Include="..\Intent.Modules.Common.DriftEngine.Stacks\Intent.Modules.Common.DriftEngine.Stacks.csproj" />
+    <ProjectReference Include="..\Intent.Modules.Common.DriftEngine\Intent.Modules.Common.DriftEngine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The engine's fixture models: a designer model written as JSON, read through the SDK's interfaces. Linked, never copied. -->
+    <Compile Include="..\Intent.Modules.Common.DriftEngine.Tests\Harness\FixtureModel.cs" Link="Harness\FixtureModel.cs" />
+    <Compile Include="..\Intent.Modules.Common.DriftEngine.Tests\Harness\JsonText.cs" Link="Harness\JsonText.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

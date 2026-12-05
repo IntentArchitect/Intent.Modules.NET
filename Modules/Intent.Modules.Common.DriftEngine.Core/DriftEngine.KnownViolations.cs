@@ -116,7 +116,7 @@ public sealed partial class DriftEngine
                     kept.Add(found);
                     movedCount += found == was ? 0 : 1;
                 }
-                else if (failed.Contains(was.Rule) || unclean.Contains(was.File))
+                else if (failed.Contains(was.Rule) || failed.Contains(list.Rule.Id) || unclean.Contains(was.File))
                 {
                     kept.Add(was);
                 }

@@ -7,6 +7,7 @@
   <iconType>UrlImagePath</iconType>
   <metadataRelativePath>Intent.Metadata</metadataRelativePath>
   <modulesCacheRelativePath>.cache/modules</modulesCacheRelativePath>
+  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.ModuleBuilder" version="4.2.23" />
   <applications>
     <application id="ad79943a-b771-42b0-9563-9e01f7ea2dbc" name="VisualStudio.Projects" solutionFolder="Developer Tooling" relativePath="Intent.Modules.VisualStudio.Projects\VisualStudio.Projects.application.config" />
     <application id="b6fc9928-d295-416f-a408-a1730334a2e9" name="Intent.Modules.Application.Contracts" solutionFolder="Application" relativePath="Intent.Modules.Application.Contracts\Intent.Modules.Application.Contracts.application.config" />
@@ -196,6 +197,7 @@
     <application id="619128f4-2f6d-458d-af6c-65b9e9bb9cfd" name="Intent.Modules.Wolverine.Common" solutionFolder="Application" relativePath="Intent.Modules.Wolverine.Common/Intent.Modules.Wolverine.Common.application.config" />
     <application id="8b22dae3-4a19-4ceb-bfee-9b85b8622381" name="Intent.Modules.Common.DriftEngine" solutionFolder="Drift" relativePath="intent/Intent.Modules.Common.DriftEngine/Intent.Modules.Common.DriftEngine.application.config" />
     <application id="d751d77e-dd44-4a5f-9925-eb358b35c46f" name="Intent.Modules.Common.Drift" solutionFolder="Drift/Old" relativePath="intent/Intent.Modules.Common.Drift/Intent.Modules.Common.Drift.application.config" />
+    <application id="a4299ac2-4cc9-4189-8c76-a245415cd4bb" name="Intent.Modules.DriftEngine.Guardrails" solutionFolder="Drift" relativePath="Intent.Modules.DriftEngine.Guardrails/Intent.Modules.DriftEngine.Guardrails.application.config" />
   </applications>
   <folders>
     <folder path="../../Intent.Modules" />

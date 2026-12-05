@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="826c504d-be57-4ce5-9df7-d2f8ef3641ae" version="3.1.0">
+  <name>Banned API</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="668620e1-5dd6-473a-b89a-1f4402a0b77d">Banned API</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="05f63c89-7c4c-475f-8710-ad5085572b6b">
+      <hint>The types and members it bans, fully qualified, one per line: System.DateTime.Now, System.Runtime.Serialization.Formatters.Binary.BinaryFormatter. A type bans its members too.</hint>
+      <name>APIs</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. System.DateTime.Now</placeholder>
+    </property>
+    <property id="2af81971-24b8-4051-a624-4e4e9e60db9f">
+      <hint>What the code uses instead, named in each finding: TimeProvider.</hint>
+      <name>Use Instead</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. TimeProvider</placeholder>
+    </property>
+    <property id="de4f06af-e4c2-4ec7-bb67-d8eb77be7562">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="cbeb931c-b79a-45a3-bc09-f8b89aaeb48e">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

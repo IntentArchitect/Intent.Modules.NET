@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <id>Intent.DriftEngine.Guardrails</id>
+  <version>1.0.0-pre.0</version>
+  <supportedClientVersions>[5.4.6-a,6.0.0)</supportedClientVersions>
+  <summary>Guardrails for the drift engine: policy rule types such as Banned API and Dependency Restriction, placed on Codebase Structure folders and projects.</summary>
+  <description>Guardrails for the drift engine: policy rule types such as Banned API and Dependency Restriction, placed on Codebase Structure folders and projects.</description>
+  <authors>Intent Architect</authors>
+  <iconUrl>data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djkuMmMwIDcuNi01IDEzLjItMTIgMTUuOC03LTIuNi0xMi04LjItMTItMTUuOFYxNXoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJtMTkuMiAyNS4yIDQuMiA0LjIgNy42LTcuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==</iconUrl>
+  <templates></templates>
+  <decorators></decorators>
+  <factoryExtensions>
+    <factoryExtension id="Intent.DriftEngine.Guardrails.GuardrailsDriftExtension" externalReference="a6a0b52a-d759-4295-8782-e4a545b803cd" />
+  </factoryExtensions>
+  <moduleSettings></moduleSettings>
+  <dependencies>
+    <dependency id="Intent.Common" version="3.11.1" />
+    <dependency id="Intent.Common.DriftEngine" version="2.0.0-pre.0" />
+    <dependency id="Intent.Common.DriftReporting" version="1.0.2-pre.2" />
+    <dependency id="Intent.Common.Types" version="3.4.0" />
+    <dependency id="Intent.Modelers.CodebaseStructure" version="1.1.2" />
+  </dependencies>
+  <files>
+    <file src="$outDir$/$id$.dll" />
+    <file src="$outDir$/$id$.pdb" />
+  </files>
+  <tags>drift-engine guardrails policy-rules architecture codebase-structure</tags>
+  <releaseNotes>release-notes.md</releaseNotes>
+  <moduleSettingsExtensions />
+  <metadata>
+    <install target="Codebase Structure" src="modelers/Codebase Structure Extension.designer.settings" externalReference="1aa15a8e-3d76-4227-933b-2ebd144d8b70" />
+    <install target="Codebase Structure" src="Intent.Metadata/Module Builder/Intent.DriftEngine.Guardrails/Intent.DriftEngine.Guardrails.pkg.config" externalReference="fca23985-a394-434f-803c-415c2efcc54c" />
+  </metadata>
+  <migrations />
+</package>

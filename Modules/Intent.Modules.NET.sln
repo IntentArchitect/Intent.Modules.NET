@@ -456,6 +456,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.ApiGateway.O
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Common.DriftEngine", "Intent.Modules.Common.DriftEngine\Intent.Modules.Common.DriftEngine.csproj", "{D45D7958-A4A0-4711-9E14-718E84D04A36}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.DriftEngine.Guardrails", "Intent.Modules.DriftEngine.Guardrails\Intent.Modules.DriftEngine.Guardrails.csproj", "{2E7ACC1D-1A50-4EEB-9C6B-0A558E9D892F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1210,6 +1212,10 @@ Global
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E7ACC1D-1A50-4EEB-9C6B-0A558E9D892F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E7ACC1D-1A50-4EEB-9C6B-0A558E9D892F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E7ACC1D-1A50-4EEB-9C6B-0A558E9D892F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E7ACC1D-1A50-4EEB-9C6B-0A558E9D892F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

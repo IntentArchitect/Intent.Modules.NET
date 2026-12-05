@@ -151,6 +151,7 @@ public sealed partial class DriftEngine
         finally
         {
             Keep();
+            DisposeBase();
         }
     }
 

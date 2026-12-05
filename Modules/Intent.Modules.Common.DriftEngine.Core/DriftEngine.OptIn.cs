@@ -23,9 +23,10 @@ public sealed partial class DriftEngine
 
     private IReadOnlySet<string>? _ruleTypesCache;
 
-    /// <summary>The element types that are rules: the engine's own Must Be Modelled, and each module opt-in rule's own type.</summary>
+    /// <summary>The element types that are rules: the engine's own Must Be Modelled, each module opt-in rule's own type, and each policy rule's.</summary>
     private IReadOnlySet<string> _ruleTypes => _ruleTypesCache ??= _extensions.SelectMany(x => x.OptInRules)
         .Select(x => x.RuleType)
+        .Concat(_extensions.SelectMany(x => x.PolicyRules).Select(x => x.RuleType))
         .OfType<string>()
         .Append(RuleModel.MustBeModelled)
         .ToHashSet(StringComparer.Ordinal);
@@ -405,6 +406,8 @@ public sealed partial class DriftEngine
             }
         }
 
+        candidates.AddRange(PolicyViolations(context, matched, ran, failed, findings));
+
         // Where Files and Types are both chosen, a file holding a type Types reports is that one finding, not also its file's:
         // modelling the type locates the file, so the file's finding said nothing more. An excepted type leaves its file's, and
         // a known one keeps it out, as a list holds only what the report showed.
@@ -440,6 +443,102 @@ public sealed partial class DriftEngine
         }
 
         return findings;
+    }
+
+    /// <summary>
+    /// The policy rules' violations that no exception excepts (guardrails plan, decision 18): each rule runs once per element of
+    /// its type; a violation outside the element's folder and Filter, or in code a Context row decides, is dropped; of
+    /// several elements reporting one file, line and key, the deepest's stands, the later in model order of two in one folder;
+    /// and the exceptions of every rule of the type covering the file apply. A file out of scope is the rule's own reading, as
+    /// a rule about project files makes, so it stands. A rule that throws for an element says nothing of that element's code.
+    /// </summary>
+    private List<Candidate> PolicyViolations(RuleContext context, HashSet<(RuleException, string)> matched, HashSet<string> ran, HashSet<string> failed, List<Finding> findings)
+    {
+        var candidates = new List<Candidate>();
+        var rules = _extensions.SelectMany(x => x.PolicyRules.Select(r => (Extension: x.Id, Rule: r)))
+            .GroupBy(x => x.Rule.Id, StringComparer.Ordinal)
+            .ToDictionary(x => x.Key, x => x.Last(), StringComparer.Ordinal);
+        var skipped = new List<RuleElement>();
+        foreach (var (id, (extension, rule)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
+        {
+            var found = new List<Candidate>();
+            foreach (var element in _rules.Rules.Where(x => x.Type == rule.RuleType))
+            {
+                _input.CancellationToken.ThrowIfCancellationRequested();
+                var view = new PolicyRuleElement(element, _codeScope);
+                // A change rule with no base doesn't run: it says nothing, so its exceptions aren't stale and its list stays.
+                if (rule.NeedsBase(view) && context.Base is null)
+                {
+                    skipped.Add(element);
+                    failed.Add(element.Id);
+                    continue;
+                }
+
+                ran.Add(element.Id);
+                List<RuleViolation> violations;
+                try
+                {
+                    violations = rule.Check(context, view).ToList();
+                }
+                catch (ArgumentException e)
+                {
+                    findings.Add(Config("config/ruleInvalid", $"The {element.Label} rule can't run: {e.Message.TrimEnd('.')}.", element.Id));
+                    failed.Add(id);
+                    continue;
+                }
+                catch (Exception e) when (e is not OperationCanceledException)
+                {
+                    Failed(extension, rule, e);
+                    failed.Add(id);
+                    continue;
+                }
+
+                foreach (var violation in violations)
+                {
+                    // A rule about files looks whatever the scope says (decision 3); a code rule's Context code is read, not checked.
+                    var file = violation.At.File;
+                    if (!element.Covers(file) || !rule.IsFileRule && _codeScope.Includes(file) && !_codeScope.Checks(file))
+                    {
+                        continue;
+                    }
+
+                    // An exception names the code by its type, its member (Type.Member) or its file, as for any rule.
+                    var member = MemberAt(violation.At);
+                    var code = new UnmodelledCode(null, violation.At, member.Length > 0 ? member : file, violation.Message,
+                        Type: member.Length > 0 ? member.Split('.')[0] : null) { Key = violation.Key };
+                    found.Add(new Candidate(id, code, element, false, new KnownViolation(id, file, member, violation.Key)));
+                }
+            }
+
+            foreach (var same in found.GroupBy(x => (x.Code.At.File, x.Code.At.Line, x.Violation.Key)).OrderBy(x => x.Key.File, StringComparer.Ordinal).ThenBy(x => x.Key.Line))
+            {
+                var deepest = same.OrderByDescending(x => x.Deciding.BasePath.Length).ThenByDescending(x => x.Deciding.Order).First();
+                var code = deepest.Code;
+                var excepting = _rules.Covering(rule.RuleType, code.At.File).SelectMany(x => x.Exceptions)
+                    .Select(x => (Exception: x, Entry: x.MatchOf(code.At.File, code.Name, code.Type)))
+                    .Where(x => x.Entry is not null)
+                    .ToList();
+                if (excepting.Count > 0)
+                {
+                    matched.UnionWith(excepting.Select(x => (x.Exception, x.Entry!)));
+                    continue;
+                }
+
+                candidates.Add(deepest);
+            }
+        }
+
+        // The report holds only drift, so a run that couldn't compare with a base says so once, in the log (decision 21).
+        if (skipped.Count > 0)
+        {
+            findings.Add(new Finding("scope/changeRulesNotRun", ScopeArea, "Code", "info",
+                skipped.Count == 1
+                    ? $"Change rules not run: {BaseMissing}. The {skipped[0].Label} rule compares the code with the default branch, so it said nothing."
+                    : $"Change rules not run: {BaseMissing}. The {string.Join(", ", skipped.Take(skipped.Count - 1).Select(x => x.Label))} and {skipped[^1].Label} rules compare the code with the default branch, so they said nothing.",
+                Root));
+        }
+
+        return candidates;
     }
 
     /// <summary>The rule a finding answers to, and why it exists when its Reason says.</summary>

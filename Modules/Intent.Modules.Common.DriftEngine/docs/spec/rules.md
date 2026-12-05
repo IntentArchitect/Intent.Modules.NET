@@ -98,6 +98,7 @@ A module extends the engine in C#, through its extension (`DriftEngineExtensionB
 | `IValueComparer`   | the expected value and a reading                         | verified or contradicted, with the text to show for each side |
 | `IModelFunction`   | a model element and arguments                            | a value; it declares the stereotypes and properties it reads  |
 | `IOptInRule`       | the scoped graph and the claims' readings                | the code it finds unmodelled                                  |
+| `IPolicyRule`      | one rule element of its type, and the scoped graph       | the code that breaks that element's settings                  |
 | `IDriftRule`       | the scoped graph, the model and the claims' readings     | findings that are no one claim's, under its own id            |
 
 A claim reader that finds the code it needs only in a file the Drift Scope leaves out says so (`ClaimReading.OutOfScope`), and the claim is can't verify, `outOfScope`, naming the scope row. One that finds nothing anywhere states silence without a place (`ClaimReading.Absent(null, value)`).
@@ -172,6 +173,19 @@ A rule element's known violations list holds the violations the code had when th
 - **What can't be read is a configuration error** (`config/knownViolations`): a list whose name ends with no rule element's short id (its rule was removed; the Software Factory can stage a file's change but not its deletion, so it is deleted by hand), a second list for one rule, and a list that isn't one. While a rule's list can't be read, the rule reports everything it finds and the list is left alone.
 
 A known violation is a policy rule's: a claim's finding has none, since drift in a model drawn from unchanged code is a bug, not a decision.
+
+### Policy rule types
+
+A module adds a policy rule type as an `IPolicyRule` (`PolicyRules` on its extension): a team convention with settings of its own, such as the APIs a Banned API rule bans (guardrails plan, decisions 1, 14 and 18). Its element type (`RuleType`) is offered on the Codebase Structure designer's New menu, carrying Filter, Reason and its own settings on the stereotype named as the type, read by name (`PolicyRuleElement.Setting`, `Lines` and `Values`). The engine runs it once for each element of its type, giving it that element, and does the rest as for Must Be Modelled:
+
+- **Placement and scope.** A violation outside the element's folder, or that its Filter leaves out, isn't reported; nor is one in code a Context row decides. `PolicyRuleElement.Files` lists the checked files the element covers. A violation in a file out of scope is the rule's own reading, as of a project file the language read for the code it governs, so it stands.
+- **Every rule of a type applies where it is placed.** Where two report the same violation, the same file, line and key, the deepest rule's finding stands, the later in model order of two in one folder. A deeper rule's Filter narrows only itself: code a shallower rule should leave alone is an exception.
+- **Exceptions, known violations and findings** are as for the opt-in rules above: the exceptions of every rule of the type covering the code apply, matched by the code's file, type or `Type.Member`; each violation's key (`RuleViolation.Key`: the banned API, the namespace) keys its known violation; each finding is an error naming its rule and linking to it.
+- **Settings a rule can't use** are a `config/ruleInvalid` error on its element, which the rule raises by throwing `ArgumentException`; that element's known violations stay.
+- **A rule about files** (`IsFileRule`; guardrails plan, decision 3) looks at the files its element covers whatever the Drift Scope says, reading them through the languages (`RuleContext.Read`), so its violations in Out and Context files stand: project files, migrations and CI files are often deliberately out of scope.
+- **A change rule** (`NeedsBase`, per element; decision 7) compares with the base (`RuleContext.Base`, `ChangeBase`): the merge-base of HEAD and the branch `origin/HEAD` names, with no setting, against the workspace, committed, staged, unstaged and untracked changes included (`Changes`), with any file's text at the base (`Text`) and files read at the base by the languages (`Read`). Without git, without `origin/HEAD` or without a merge-base (a shallow clone), there is no base and the element doesn't run: no finding and no can't verify, its exceptions aren't stale, its known violations stay, and one info finding, `scope/changeRulesNotRun`, says why in the Software Factory log, never the report (decision 21). An accepted one-off change is a known violation, which leaves its list once the change is merged and nothing finds it (decision 20).
+
+A module's policy rule of the same id replaces the other, the last registered winning.
 
 Opt-in rules are policy (block 5) and arrive in phase 1 with scope. Each case's phase is the latest phase of the packs and kinds it relies on: a rule over Domain conventions is phase 1, one over EF Core configuration phase 4.
 

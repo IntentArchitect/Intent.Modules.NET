@@ -38,6 +38,8 @@ namespace Intent.Modules.Common.DriftEngine.Api
 
         public virtual IEnumerable<IOptInRule> OptInRules => Enumerable.Empty<IOptInRule>();
 
+        public virtual IEnumerable<IPolicyRule> PolicyRules => Enumerable.Empty<IPolicyRule>();
+
         public virtual IEnumerable<IValueComparer> Comparers => Enumerable.Empty<IValueComparer>();
 
         public virtual IEnumerable<IDriftRule> Rules => Enumerable.Empty<IDriftRule>();

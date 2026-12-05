@@ -54,6 +54,9 @@ public interface IDriftExtension
     /// <summary>"Must be modelled" rules a team turns on in the model (<see cref="IOptInRule"/>).</summary>
     IEnumerable<IOptInRule> OptInRules => [];
 
+    /// <summary>Policy rule types a team adds to the Codebase Structure, each with settings of its own (<see cref="IPolicyRule"/>).</summary>
+    IEnumerable<IPolicyRule> PolicyRules => [];
+
     /// <summary>
     /// What its claim sources, claim readers and rules read of the model in code, besides the elements they claim on: element
     /// types, stereotypes (one property, or all of them) and association types (vocabulary.md, Coverage of the model). A

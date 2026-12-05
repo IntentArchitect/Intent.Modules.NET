@@ -169,11 +169,11 @@ internal sealed class RuleModel
         };
     }
 
-    private static string? Text(IStereotype? stereotype, string key) =>
+    internal static string? Text(IStereotype? stereotype, string key) =>
         stereotype?.Properties.FirstOrDefault(x => x.Key == key)?.Value is { } value && !string.IsNullOrWhiteSpace(value) ? value.Trim() : null;
 
     /// <summary>A multi-select's values: Intent stores them as a JSON array; a fixture may give one per line.</summary>
-    private static IReadOnlyList<string> Values(IStereotype? stereotype, string key)
+    internal static IReadOnlyList<string> Values(IStereotype? stereotype, string key)
     {
         if (Text(stereotype, key) is not { } text)
         {

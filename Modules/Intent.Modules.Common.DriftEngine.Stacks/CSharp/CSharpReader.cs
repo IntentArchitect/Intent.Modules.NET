@@ -44,17 +44,20 @@ internal static class CSharpReader
             string? rootNamespace = null;
             var addsImports = true;
             IReadOnlyList<string> references = [];
+            IReadOnlyList<string> buildImports = [];
+            IReadOnlyList<DependencyNode> dependencies = [];
             try
             {
-                (nullable, rootNamespace, addsImports, references) = ProjectSettings(root, project);
+                (nullable, rootNamespace, addsImports, references, buildImports, dependencies) = ProjectSettings(root, project);
             }
             catch (System.Xml.XmlException e)
             {
                 graph.Failures.Add((project, e.Message));
             }
 
-            projects[Path.GetDirectoryName(project)!.Replace('\\', '/')] = new Project(project, nullable, rootNamespace, addsImports);
+            projects[Path.GetDirectoryName(project)!.Replace('\\', '/')] = new Project(project, nullable, rootNamespace, addsImports, buildImports);
             graph.ProjectReferences[project] = references;
+            graph.Dependencies[project] = dependencies;
         }
 
         var parts = new Dictionary<string, TypeNode>(StringComparer.Ordinal);
@@ -322,6 +325,8 @@ internal static class CSharpReader
         Language = CSharpLanguage.LanguageName,
         Project = project?.Path,
         ImportsKnown = project is { AddsImports: false } && razor is null,
+        BuildImports = project?.BuildImports ?? [],
+        ReferencesOf = () => References(root, file, razor),
         Namespaces = razor is { IsImports: true } ? [] : root.DescendantNodes().OfType<BaseNamespaceDeclarationSyntax>().Select(x => Namespace(x.Name)).Distinct().ToList(),
         ImportsFrom = razor?.ImportsFrom ?? [],
         Markup = razor?.Markup ?? [],
@@ -681,6 +686,63 @@ internal static class CSharpReader
         return CanonicalText.Of(tokens);
     }
 
+    /// <summary>C#'s keywords for the base library's types, as a member access through one names them: <c>string.Join</c>.</summary>
+    private static readonly Dictionary<string, string> KeywordTypes = new(StringComparer.Ordinal)
+    {
+        ["string"] = "System.String", ["object"] = "System.Object", ["bool"] = "System.Boolean", ["byte"] = "System.Byte", ["sbyte"] = "System.SByte",
+        ["char"] = "System.Char", ["decimal"] = "System.Decimal", ["double"] = "System.Double", ["float"] = "System.Single", ["int"] = "System.Int32",
+        ["uint"] = "System.UInt32", ["long"] = "System.Int64", ["ulong"] = "System.UInt64", ["short"] = "System.Int16", ["ushort"] = "System.UInt16"
+    };
+
+    /// <summary>
+    /// The names a file's code refers to (<see cref="FileNode.References"/>): each outermost name written where only a type can
+    /// be, its type arguments' names each a reference of their own, and each outermost chain of names a member access writes,
+    /// up to a call or anything that isn't a name (<c>DateTime.Now.AddDays</c> in <c>DateTime.Now.AddDays(1).Year</c>). Its
+    /// usings are imports and its namespace declarations declarations, so neither refers to anything; nor does what
+    /// <c>nameof</c> names, or <c>var</c>. A Razor component's are only those written in its file, not the code its compiler adds.
+    /// </summary>
+    private static IReadOnlyList<NameRefNode> References(SyntaxNode root, string file, RazorFile? razor)
+    {
+        var references = new List<NameRefNode>();
+        foreach (var node in root.DescendantNodes(x => x is not UsingDirectiveSyntax and not ExternAliasDirectiveSyntax))
+        {
+            if (razor is not null && !razor.IsWritten(node) || node.Ancestors().Any(x => x is InvocationExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.Text: "nameof" } }))
+            {
+                continue;
+            }
+
+            switch (node)
+            {
+                case NameSyntax name when name.Parent is not (QualifiedNameSyntax or AliasQualifiedNameSyntax or BaseNamespaceDeclarationSyntax)
+                                          && name is not IdentifierNameSyntax { IsVar: true } && SyntaxFacts.IsInTypeOnlyContext(name) && NameText(name) is { } type:
+                    references.Add(new NameRefNode(type, true, SpanOf(name, file)) { IsAttribute = name.Parent is AttributeSyntax attribute && attribute.Name == name });
+                    break;
+                case MemberAccessExpressionSyntax { RawKind: (int)SyntaxKind.SimpleMemberAccessExpression } access
+                    when access.Parent is not MemberAccessExpressionSyntax { RawKind: (int)SyntaxKind.SimpleMemberAccessExpression } outer || outer.Expression != access:
+                    if (NameText(access) is { } chain)
+                    {
+                        references.Add(new NameRefNode(chain, false, SpanOf(access, file)));
+                    }
+
+                    break;
+            }
+        }
+
+        return references;
+
+        // A name, or a chain of names a member access writes, as written without generic arguments or global::; null for anything else.
+        static string? NameText(ExpressionSyntax expression) => expression switch
+        {
+            IdentifierNameSyntax identifier => identifier.Identifier.Text,
+            GenericNameSyntax generic => generic.Identifier.Text,
+            QualifiedNameSyntax qualified => NameText(qualified.Left) is { } left && NameText(qualified.Right) is { } right ? $"{left}.{right}" : null,
+            AliasQualifiedNameSyntax alias => NameText(alias.Name),
+            MemberAccessExpressionSyntax { RawKind: (int)SyntaxKind.SimpleMemberAccessExpression } access => NameText(access.Expression) is { } left ? $"{left}.{access.Name.Identifier.Text}" : null,
+            PredefinedTypeSyntax predefined => KeywordTypes.GetValueOrDefault(predefined.Keyword.Text),
+            _ => null
+        };
+    }
+
     internal static Span SpanOf(SyntaxNode node, string file)
     {
         if (RazorFile.Of(node.SyntaxTree) is { } razor)
@@ -696,7 +758,8 @@ internal static class CSharpReader
     /// A project file, with its nullable context and root namespace, both null when it doesn't say or won't parse, and whether
     /// it may add imports the graph doesn't hold: true when it won't parse.
     /// </summary>
-    private sealed record Project(string Path, bool? Nullable, string? RootNamespace, bool AddsImports);
+    /// <param name="BuildImports">The namespaces its build imports into every file of it (<see cref="FileNode.BuildImports"/>).</param>
+    private sealed record Project(string Path, bool? Nullable, string? RootNamespace, bool AddsImports, IReadOnlyList<string> BuildImports);
 
     /// <summary>
     /// How many extension methods a part of a static class declares when they are all its non-private members (private
@@ -795,22 +858,148 @@ internal static class CSharpReader
     /// imports of its own (a <c>&lt;Using&gt;</c> item in it, or in the Directory.Build.props or Directory.Build.targets
     /// MSBuild brings in, the nearest of each in its folder or above; the SDK's implicit usings are only its libraries'
     /// namespaces, so they make none of the code's types nameable), and the projects it references, relative to the output
-    /// folder.
+    /// folder. Also what its build imports into every file (<see cref="BuildImportsOf"/>), and the packages and projects it
+    /// declares, each where it is written.
     /// </summary>
-    private static (bool Nullable, string? RootNamespace, bool AddsImports, IReadOnlyList<string> References) ProjectSettings(string root, string project)
+    private static (bool Nullable, string? RootNamespace, bool AddsImports, IReadOnlyList<string> References, IReadOnlyList<string> BuildImports,
+        IReadOnlyList<DependencyNode> Dependencies) ProjectSettings(string root, string project)
     {
         var projectFile = Path.Combine(root, project);
-        var elements = XDocument.Load(projectFile).Descendants().ToList();
+        var document = XDocument.Load(projectFile, LoadOptions.SetLineInfo);
+        var elements = document.Descendants().ToList();
         var nullable = elements.FirstOrDefault(x => x.Name.LocalName == "Nullable")?.Value.Trim();
         var rootNamespace = elements.FirstOrDefault(x => x.Name.LocalName == "RootNamespace")?.Value.Trim();
-        var addsImports = AddsImports(elements) || DirectoryBuildFiles(Path.GetDirectoryName(Path.GetFullPath(projectFile))).Any(AddsImports);
+        var buildFiles = DirectoryBuildFiles(Path.GetDirectoryName(Path.GetFullPath(projectFile))).ToList();
+        var addsImports = AddsImports(elements) || buildFiles.Any(AddsImports);
         var folder = Path.GetDirectoryName(Path.GetFullPath(projectFile))!;
+        string ProjectPath(string include) =>
+            Path.GetRelativePath(Path.GetFullPath(root), Path.GetFullPath(Path.Combine(folder, include.Replace('\\', Path.DirectorySeparatorChar)))).Replace('\\', '/');
         var references = elements.Where(x => x.Name.LocalName == "ProjectReference")
             .Select(x => x.Attribute("Include")?.Value.Trim())
             .Where(x => !string.IsNullOrEmpty(x))
-            .Select(x => Path.GetRelativePath(Path.GetFullPath(root), Path.GetFullPath(Path.Combine(folder, x!.Replace('\\', Path.DirectorySeparatorChar)))).Replace('\\', '/'))
+            .Select(x => ProjectPath(x!))
             .ToList();
-        return (string.Equals(nullable, "enable", StringComparison.OrdinalIgnoreCase), string.IsNullOrEmpty(rootNamespace) ? null : rootNamespace, addsImports, references);
+        var dependencies = new List<DependencyNode>();
+        IReadOnlyDictionary<string, string>? central = null;
+        foreach (var element in elements.Where(x => x.Name.LocalName is "PackageReference" or "ProjectReference"))
+        {
+            if (element.Attribute("Include")?.Value.Trim() is not { Length: > 0 } include)
+            {
+                continue;
+            }
+
+            var at = new Span(project, ((System.Xml.IXmlLineInfo)element).HasLineInfo() ? ((System.Xml.IXmlLineInfo)element).LineNumber : 1);
+            if (element.Name.LocalName == "ProjectReference")
+            {
+                dependencies.Add(new DependencyNode("project", ProjectPath(include), null, at));
+                continue;
+            }
+
+            // Under central package management the version is the Directory.Packages.props one, unless the reference overrides it.
+            var version = element.Attribute("Version")?.Value ?? element.Elements().FirstOrDefault(x => x.Name.LocalName == "Version")?.Value ?? element.Attribute("VersionOverride")?.Value;
+            version ??= (central ??= CentralVersions(folder)).GetValueOrDefault(include);
+            dependencies.Add(new DependencyNode("package", include, version?.Trim(), at));
+        }
+
+        return (string.Equals(nullable, "enable", StringComparison.OrdinalIgnoreCase), string.IsNullOrEmpty(rootNamespace) ? null : rootNamespace, addsImports, references,
+            BuildImportsOf(document, buildFiles), dependencies);
+    }
+
+    /// <summary>
+    /// The package versions central package management sets for a project: the <c>&lt;PackageVersion&gt;</c> items of the
+    /// nearest Directory.Packages.props in its folder or above, as MSBuild finds it. None when there is none, or it won't parse.
+    /// </summary>
+    private static IReadOnlyDictionary<string, string> CentralVersions(string folder)
+    {
+        for (var current = folder; current is not null; current = Path.GetDirectoryName(current))
+        {
+            var file = Path.Combine(current, "Directory.Packages.props");
+            if (!File.Exists(file))
+            {
+                continue;
+            }
+
+            try
+            {
+                return XDocument.Load(file).Descendants().Where(x => x.Name.LocalName == "PackageVersion")
+                    .Select(x => (Include: x.Attribute("Include")?.Value.Trim(), Version: x.Attribute("Version")?.Value.Trim()))
+                    .Where(x => !string.IsNullOrEmpty(x.Include) && !string.IsNullOrEmpty(x.Version))
+                    .GroupBy(x => x.Include!, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(x => x.Key, x => x.Last().Version!, StringComparer.OrdinalIgnoreCase);
+            }
+            catch (Exception e) when (e is System.Xml.XmlException or IOException or UnauthorizedAccessException)
+            {
+                return new Dictionary<string, string>();
+            }
+        }
+
+        return new Dictionary<string, string>();
+    }
+
+    /// <summary>The namespaces every project's implicit usings import, when it turns them on (Microsoft.NET.Sdk's).</summary>
+    private static readonly string[] ImplicitUsings = ["System", "System.Collections.Generic", "System.IO", "System.Linq", "System.Net.Http", "System.Threading", "System.Threading.Tasks"];
+
+    /// <summary>What each SDK's implicit usings add to <see cref="ImplicitUsings"/>, as .NET documents them.</summary>
+    private static readonly Dictionary<string, string[]> SdkImplicitUsings = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Microsoft.NET.Sdk.Web"] =
+        [
+            "System.Net.Http.Json", "Microsoft.AspNetCore.Builder", "Microsoft.AspNetCore.Hosting", "Microsoft.AspNetCore.Http", "Microsoft.AspNetCore.Routing",
+            "Microsoft.Extensions.Configuration", "Microsoft.Extensions.DependencyInjection", "Microsoft.Extensions.Hosting", "Microsoft.Extensions.Logging"
+        ],
+        ["Microsoft.NET.Sdk.Worker"] = ["Microsoft.Extensions.Configuration", "Microsoft.Extensions.DependencyInjection", "Microsoft.Extensions.Hosting", "Microsoft.Extensions.Logging"],
+        ["Microsoft.NET.Sdk.BlazorWebAssembly"] =
+        [
+            "System.Net.Http.Json", "Microsoft.AspNetCore.Components.Forms", "Microsoft.AspNetCore.Components.Routing", "Microsoft.AspNetCore.Components.Web",
+            "Microsoft.AspNetCore.Components.Web.Virtualization", "Microsoft.AspNetCore.Components.WebAssembly.Http", "Microsoft.Extensions.Configuration",
+            "Microsoft.Extensions.DependencyInjection", "Microsoft.Extensions.Logging", "Microsoft.JSInterop"
+        ]
+    };
+
+    /// <summary>
+    /// What a project's build imports into every file of it: its SDK's implicit usings when <c>ImplicitUsings</c> turns them on,
+    /// and the namespaces and types its <c>&lt;Using&gt;</c> items include and don't remove, in the Directory.Build files first,
+    /// as MSBuild reads them, then the project. An aliased item is no namespace the code names through, so it is left out.
+    /// </summary>
+    private static IReadOnlyList<string> BuildImportsOf(XDocument project, IReadOnlyList<string> buildFiles)
+    {
+        var documents = new List<XDocument>();
+        foreach (var file in buildFiles)
+        {
+            try
+            {
+                documents.Add(XDocument.Load(file));
+            }
+            catch (Exception e) when (e is System.Xml.XmlException or IOException or UnauthorizedAccessException)
+            {
+                // A Directory.Build file that won't parse adds nothing the reader can name.
+            }
+        }
+
+        documents.Add(project);
+        var elements = documents.SelectMany(x => x.Descendants()).ToList();
+        var imports = new List<string>();
+        if (elements.LastOrDefault(x => x.Name.LocalName == "ImplicitUsings")?.Value.Trim() is { } implicitUsings
+            && (implicitUsings.Equals("enable", StringComparison.OrdinalIgnoreCase) || implicitUsings.Equals("true", StringComparison.OrdinalIgnoreCase)))
+        {
+            imports.AddRange(ImplicitUsings);
+            var sdk = project.Root?.Attribute("Sdk")?.Value.Split(';', '/')[0].Trim() ?? "";
+            imports.AddRange(SdkImplicitUsings.GetValueOrDefault(sdk) ?? []);
+        }
+
+        foreach (var item in elements.Where(x => x.Name.LocalName == "Using" && x.Attribute("Alias") is null))
+        {
+            if (item.Attribute("Include")?.Value.Trim() is { Length: > 0 } include)
+            {
+                imports.Add(include);
+            }
+            else if (item.Attribute("Remove")?.Value.Trim() is { Length: > 0 } remove)
+            {
+                imports.RemoveAll(x => x == remove);
+            }
+        }
+
+        return imports.Distinct(StringComparer.Ordinal).ToList();
     }
 
     private static bool AddsImports(IEnumerable<XElement> elements) => elements.Any(x => x.Name.LocalName == "Using" && x.Attribute("Include") is not null);

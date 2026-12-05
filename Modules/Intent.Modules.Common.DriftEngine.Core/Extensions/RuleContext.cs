@@ -65,6 +65,21 @@ public sealed class RuleContext
     /// <summary>The element whose <c>type.exists</c> claim located the type, with its designer; null when none did.</summary>
     public (string Designer, IElement Element)? ElementOf(TypeNode type) => _engine.ElementOf(type);
 
+    /// <summary>
+    /// What change rules compare against: the merge-base of HEAD and <c>origin/HEAD</c>, with the workspace's changes since.
+    /// Null without git, without <c>origin/HEAD</c> or without a merge-base; a rule that needs it says so
+    /// (<see cref="IPolicyRule.NeedsBase"/>) and doesn't run then. Found once, on first use.
+    /// </summary>
+    public ChangeBase? Base => _engine.Base;
+
+    /// <summary>
+    /// Files under the output folder as they are now, read by the languages as the run reads the code, whatever the Drift
+    /// Scope says: what a rule about files reads (<see cref="IPolicyRule.IsFileRule"/>), such as a project file the scope
+    /// leaves out. A file no language reads, or that isn't there, adds nothing.
+    /// </summary>
+    public CodeGraph Read(IEnumerable<string> paths) => _engine.ReadFiles(_engine.OutputFolder, paths.Distinct(StringComparer.Ordinal)
+        .Where(x => File.Exists(Path.Combine(_engine.OutputFolder, x))).OrderBy(x => x, StringComparer.Ordinal).ToList());
+
     internal DriftEngine Engine => _engine;
 }
 

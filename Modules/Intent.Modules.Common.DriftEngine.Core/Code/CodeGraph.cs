@@ -913,10 +913,64 @@ public sealed class FileNode
     /// was meant, so its claim can't be verified (<c>readerFailed</c>).
     /// </summary>
     public IReadOnlyList<SyntaxError> Errors { get; init; } = [];
+
+    /// <summary>
+    /// The namespaces its build imports into it without its code writing them: C#'s implicit usings, from its project's SDK,
+    /// and its project's <c>&lt;Using&gt;</c> items. <see cref="CodeGraph.ImportsOf"/> leaves them out, as the implicit ones
+    /// are only libraries' namespaces; <see cref="CodeGraph.QualifiedNames"/> names a library's types through them.
+    /// </summary>
+    public IReadOnlyList<string> BuildImports { get; init; } = [];
+
+    private IReadOnlyList<NameRefNode>? _references;
+
+    /// <summary>
+    /// The names its code refers to, in the order written (<see cref="NameRefNode"/>): every type it names and every member it
+    /// reaches through a name. Empty from a reader that doesn't record them (<see cref="ReferencesKnown"/>).
+    /// </summary>
+    public IReadOnlyList<NameRefNode> References => _references ??= ReferencesOf?.Invoke() ?? [];
+
+    /// <summary>Gives <see cref="References"/> the first time it is read: only a rule about names reads them.</summary>
+    public Func<IReadOnlyList<NameRefNode>>? ReferencesOf { get; init; }
+
+    /// <summary>Its reader records the names its code refers to, so no <see cref="References"/> means its code names none.</summary>
+    public bool ReferencesKnown => ReferencesOf is not null;
 }
 
 /// <summary>A span of a file its reader couldn't parse cleanly, and the parser's diagnostic.</summary>
 public sealed record SyntaxError(Span At, string Message);
+
+/// <summary>
+/// A name the code refers to, as written (code-reader.md, references): a type it names where only a type can be (a member's,
+/// parameter's or local's type, a creation, a cast, a type argument, a base type, an attribute), or a name followed by
+/// members (<c>DateTime.Now</c>, <c>Console.WriteLine</c>, <c>order.Ship</c>). What it names isn't resolved: a reader that
+/// doesn't build the code can't tell which library declares a name, so <see cref="CodeGraph.QualifiedNames"/> gives what it
+/// may stand for, from the file's imports.
+/// </summary>
+/// <param name="Text">
+/// The name as written, qualified as written, without generic arguments, whitespace or a <c>global::</c>:
+/// <c>System.DateTime.Now</c>, <c>DateTime.Now</c>, <c>BinaryFormatter</c>.
+/// </param>
+/// <param name="IsType">
+/// It is written where only a type can be. Otherwise its first part may be a type, a namespace, or a local, field or parameter.
+/// </param>
+/// <param name="At">Where it is written.</param>
+public sealed record NameRefNode(string Text, bool IsType, Span At)
+{
+    /// <summary>It names an attribute, which C# lets the code write without its <c>Attribute</c> suffix.</summary>
+    public bool IsAttribute { get; init; }
+}
+
+/// <summary>
+/// A dependency a project file declares (code-reader.md, project files), as a language with project files or manifests reads
+/// it: C#'s <c>&lt;PackageReference&gt;</c> and <c>&lt;ProjectReference&gt;</c>.
+/// </summary>
+/// <param name="Kind"><c>package</c> or <c>project</c>.</param>
+/// <param name="Name">
+/// A package's id as written (<c>Microsoft.EntityFrameworkCore</c>); a project's file, relative to the output folder, with <c>/</c>.
+/// </param>
+/// <param name="Version">A package's version as written; null where it sets none, as under central package management, and for a project.</param>
+/// <param name="At">Where it is declared, in the project file.</param>
+public sealed record DependencyNode(string Kind, string Name, string? Version, Span At);
 
 /// <summary>
 /// An element written in markup, the same whatever the language: a Razor component's <c>&lt;CatalogListItem Item="@item" /&gt;</c>,
@@ -1140,6 +1194,13 @@ public sealed class CodeGraph
     public Dictionary<string, IReadOnlyList<string>> ProjectReferences { get; } = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// What each project file a language read declares it builds with, by its path relative to the output folder, in the order
+    /// written: its packages and the projects it references (<see cref="DependencyNode"/>). A project file is read when it
+    /// governs in-scope code, whether or not the scope reads it. Empty where no language says.
+    /// </summary>
+    public Dictionary<string, IReadOnlyList<DependencyNode>> Dependencies { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// The members a framework's reader knows no designer can state, each with why: a property EF doesn't map
     /// (<c>[NotMapped]</c>, <c>Ignore</c>) of a type it does, which an attribute of a persisted class can't be, since the model
     /// persists every attribute of one. The <c>unmodelled.member</c> rule passes over them: if the diagram can't reflect it,
@@ -1206,6 +1267,66 @@ public sealed class CodeGraph
     /// </summary>
     public bool Reaches(FileNode file, string ns) =>
         file.Namespaces.Any(x => x == ns || x.StartsWith(ns + ".", StringComparison.Ordinal)) || ImportsOf(file).Any(x => !x.Static && x.Alias is null && x.Target == ns);
+
+    /// <summary>
+    /// The fully qualified names a reference may stand for, as its file's code can name them, without duplicates: what an
+    /// alias it imports names; else the in-scope types of its first name the file's code can name, and only those, since the
+    /// code's own type hides a library's of the name; else the name as written, then through each namespace the file imports
+    /// (its build's too, <see cref="FileNode.BuildImports"/>), each it declares and those they are in, and a static or
+    /// single-type import of its first name. A library's names are guesses from the imports, as no reader builds the code, so
+    /// a rule matching one matches what the code most likely names. An attribute's come with the <c>Attribute</c> suffix too.
+    /// </summary>
+    public IReadOnlyList<string> QualifiedNames(FileNode file, NameRefNode reference)
+    {
+        var texts = reference.IsAttribute && !reference.Text.EndsWith("Attribute", StringComparison.Ordinal)
+            ? new[] { reference.Text, reference.Text + "Attribute" }
+            : new[] { reference.Text };
+        var names = new List<string>();
+        var imports = ImportsOf(file).ToList();
+        foreach (var text in texts)
+        {
+            var dot = text.IndexOf('.');
+            var first = dot < 0 ? text : text[..dot];
+            var rest = dot < 0 ? "" : text[dot..];
+            if (imports.FirstOrDefault(x => x.Alias == first) is { } alias)
+            {
+                names.Add(alias.Target + rest);
+                continue;
+            }
+
+            var own = TypesNamed(first).Where(x => x.Namespace.Length == 0 || Reaches(file, x.Namespace)).ToList();
+            if (own.Count > 0)
+            {
+                names.AddRange(own.Select(x => (x.Namespace.Length == 0 ? "" : x.Namespace + ".") + text));
+                continue;
+            }
+
+            names.Add(text);
+            foreach (var import in imports.Where(x => x.Alias is null))
+            {
+                if (import.Static || import.Wildcard)
+                {
+                    names.Add($"{import.Target}.{text}");
+                }
+                else if (import.Target.EndsWith("." + first, StringComparison.Ordinal))
+                {
+                    names.Add(import.Target + rest);
+                }
+            }
+
+            foreach (var ns in file.Namespaces)
+            {
+                for (var current = ns; current.Length > 0; current = current.LastIndexOf('.') is var last and > 0 ? current[..last] : "")
+                {
+                    names.Add($"{current}.{text}");
+                }
+            }
+
+            names.AddRange(file.BuildImports.Select(x => $"{x}.{text}"));
+        }
+
+        return names.Distinct(StringComparer.Ordinal).ToList();
+    }
 
     /// <summary>
     /// Everything a type derives from or implements, nearest first: an in-scope base by its qualified name
