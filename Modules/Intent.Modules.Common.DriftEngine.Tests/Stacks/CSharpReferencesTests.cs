@@ -5,8 +5,7 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Stacks;
 
 /// <summary>
 /// The names C# code refers to (<see cref="FileNode.References"/>), what they may stand for (<see cref="CodeGraph.QualifiedNames"/>)
-/// and what a project file declares it builds with (<see cref="CodeGraph.Dependencies"/>): what policy rules such as a banned
-/// API or a dependency restriction read.
+/// and what its project file imports into it: what policy rules such as a banned API or a dependency restriction read.
 /// </summary>
 public class CSharpReferencesTests
 {
@@ -55,12 +54,12 @@ public class CSharpReferencesTests
     {
         var file = Read().Files.Single(x => x.Path == "src/Api/OrderExporter.cs");
         file.ReferencesKnown.ShouldBeTrue();
-        // The usings, the namespace and var refer to nothing; nameof names without using.
+        // The usings, the namespace and var refer to nothing; nameof names without using. Map is a method called by its bare name.
         file.References.Select(x => (x.Text, x.IsType)).ShouldBe(
         [
             ("Obsolete", true), ("Exporter", true), ("Order", true), ("BinaryFormatter", true), ("BinaryFormatter", true), ("List", true), ("Order", true),
             ("DateTime.Now.AddDays", false), ("System.DateTime.UtcNow", false), ("Clock.Today", false), ("Console.WriteLine", false),
-            ("System.String.Join", false), ("OrderDto", true)
+            ("System.String.Join", false), ("Map", false), ("OrderDto", true)
         ], ignoreOrder: true);
         file.References.Single(x => x.Text == "Obsolete").IsAttribute.ShouldBeTrue();
         file.References.Single(x => x.Text == "DateTime.Now.AddDays").At.Line.ShouldBe(13);
@@ -87,18 +86,6 @@ public class CSharpReferencesTests
         NamesOf("Obsolete").ShouldContain("System.ObsoleteAttribute");
         // The code's own type of the name hides a library's: Order is Shop.Api.Order, never System.Order.
         NamesOf("Order").ShouldBe(["Shop.Api.Order"]);
-    }
-
-    [Fact]
-    public void A_project_file_declares_its_packages_and_projects_where_it_writes_them()
-    {
-        var graph = Read();
-        graph.Dependencies["src/Api/Shop.Api.csproj"].ShouldBe(
-        [
-            new DependencyNode("package", "Microsoft.EntityFrameworkCore", "8.0.0", new Span("src/Api/Shop.Api.csproj", 6)),
-            new DependencyNode("package", "MediatR", "12.2.0", new Span("src/Api/Shop.Api.csproj", 7)),
-            new DependencyNode("project", "src/Domain/Shop.Domain.csproj", null, new Span("src/Api/Shop.Api.csproj", 10))
-        ]);
     }
 
     [Fact]

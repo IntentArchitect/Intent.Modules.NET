@@ -106,7 +106,96 @@ public class DependencyRestrictionTests
     {
         var result = Run(Folder("src/Domain/Entities", GuardrailsRun.Rule("entities", "Dependency Restriction", "Entities", new Dictionary<string, string> { ["Packages"] = "MediatR" })), Code);
         result.Findings.Single(x => x.Rule == "config/ruleInvalid").Message.ShouldBe(
-            "The `Entities` on `src/Domain/Entities` rule can't run: it lists packages, but covers no project file, and only a project file references a package. Put it on the project, or list the packages in a rule that covers its project file.");
+            "The `Entities` on `src/Domain/Entities` rule can't run: it lists packages, but covers no package file (a project file, package.json, pom.xml, build.gradle, requirements.txt, pyproject.toml), and only a package file declares a package. Put it on the project, or list the packages in a rule that covers its package file.");
+    }
+
+    [Fact]
+    public void In_TypeScript_a_module_is_inside_the_one_its_path_starts_with_and_a_package_is_declared_in_package_json()
+    {
+        var result = Run(Folder("src/web", GuardrailsRun.Rule("no-http", "Dependency Restriction", "No HTTP", new Dictionary<string, string>
+            {
+                ["Namespaces"] = "@angular/common",
+                ["Packages"] = "moment"
+            })),
+            ("src/web/package.json", """
+                {
+                  "name": "web",
+                  "dependencies": { "@angular/core": "^17.3.0", "moment": "^2.30.1" }
+                }
+                """),
+            ("src/web/src/app/order.service.ts", """
+                import { Injectable } from '@angular/core';
+                import { HttpClient } from '@angular/common/http';
+
+                @Injectable()
+                export class OrderService {
+                  constructor(private http: HttpClient) {}
+                }
+                """));
+
+        result.Of(Rule).Select(x => (x.Subject.File, x.Subject.Line)).ShouldBe([("src/web/package.json", 3), ("src/web/src/app/order.service.ts", 2)]);
+        result.Of(Rule)[1].Message.ShouldContain("uses the namespace `@angular/common`, which code here may not use");
+    }
+
+    [Fact]
+    public void In_Python_a_module_is_used_where_it_is_imported_and_a_package_where_a_requirements_file_declares_it()
+    {
+        var result = Run(Folder("src/api", GuardrailsRun.Rule("no-orm", "Dependency Restriction", "No ORM", new Dictionary<string, string>
+            {
+                ["Namespaces"] = "sqlalchemy",
+                ["Packages"] = "SQLAlchemy"
+            })),
+            ("src/api/requirements.txt", "fastapi==0.110.0\nSQLAlchemy>=2.0\n"),
+            ("src/api/app/orders.py", """
+                from sqlalchemy.orm import Session
+                import fastapi
+
+
+                def load(session: Session) -> None:
+                    pass
+                """));
+
+        result.Of(Rule).Select(x => (x.Subject.File, x.Subject.Line)).ShouldBe([("src/api/app/orders.py", 1), ("src/api/requirements.txt", 2)]);
+    }
+
+    [Fact]
+    public void In_Java_a_project_is_used_where_a_pom_depends_on_its_module_or_code_imports_a_package_only_it_declares()
+    {
+        const string Parent = """
+            <project xmlns="http://maven.apache.org/POM/4.0.0">
+              <groupId>com.shop</groupId><artifactId>shop</artifactId><version>1.0.0</version>
+            </project>
+            """;
+        var result = Run(Folder("src/api", GuardrailsRun.Rule("no-infra", "Dependency Restriction", "No infra", new Dictionary<string, string> { ["Projects"] = "infra" })),
+            ("src/pom.xml", Parent),
+            ("src/infra/pom.xml", """
+                <project xmlns="http://maven.apache.org/POM/4.0.0">
+                  <parent><groupId>com.shop</groupId><artifactId>shop</artifactId><version>1.0.0</version></parent>
+                  <artifactId>shop-infra</artifactId>
+                </project>
+                """),
+            ("src/infra/src/main/java/com/shop/infra/persistence/OrderRepository.java", "package com.shop.infra.persistence;\n\npublic class OrderRepository { }\n"),
+            ("src/api/pom.xml", """
+                <project xmlns="http://maven.apache.org/POM/4.0.0">
+                  <parent><groupId>com.shop</groupId><artifactId>shop</artifactId><version>1.0.0</version></parent>
+                  <artifactId>shop-api</artifactId>
+                  <dependencies>
+                    <dependency><groupId>com.shop</groupId><artifactId>shop-infra</artifactId><version>1.0.0</version></dependency>
+                  </dependencies>
+                </project>
+                """),
+            ("src/api/src/main/java/com/shop/api/OrderController.java", """
+                package com.shop.api;
+
+                import com.shop.infra.persistence.OrderRepository;
+
+                public class OrderController { private OrderRepository repository; }
+                """));
+
+        var findings = result.Of(Rule);
+        findings.Select(x => (x.Subject.File, x.Subject.Line)).ShouldBe([("src/api/pom.xml", 5), ("src/api/src/main/java/com/shop/api/OrderController.java", 3)]);
+        findings[0].Message.ShouldStartWith("`src/api/pom.xml` references the project `infra`");
+        findings[1].Message.ShouldStartWith("`import com.shop.infra.persistence.OrderRepository;` uses `com.shop.infra.persistence`, a namespace of the project `infra`");
     }
 
     [Fact]

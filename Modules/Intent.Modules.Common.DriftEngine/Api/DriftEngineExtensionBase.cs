@@ -30,6 +30,12 @@ namespace Intent.Modules.Common.DriftEngine.Api
         /// </summary>
         public virtual IEnumerable<ILanguage> Languages => Enumerable.Empty<ILanguage>();
 
+        /// <summary>
+        /// The package files it reads (an ecosystem the engine doesn't know). One with the same name as a stock ecosystem
+        /// replaces it, as a later extension's always does.
+        /// </summary>
+        public virtual IEnumerable<IPackageFiles> PackageFiles => Enumerable.Empty<IPackageFiles>();
+
         public virtual IEnumerable<ICodeReader> Readers => Enumerable.Empty<ICodeReader>();
 
         public virtual IEnumerable<IClaimReader> ClaimReaders => Enumerable.Empty<IClaimReader>();

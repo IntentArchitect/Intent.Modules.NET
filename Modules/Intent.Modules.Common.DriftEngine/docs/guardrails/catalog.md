@@ -21,9 +21,9 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule type | Settings | Kind, reads | Status |
 |---|---|---|---|
-| Banned API | Members or types; the alternative to use; reason | Policy, C | Built (C) |
-| Dependency Restriction | Code under the rule's folder may not use these namespaces, packages or projects | Policy, C/C | Built (C) |
-| New Packages | Needs approval, or an allowlist; major upgrades too (on or off). Every project file under the rule, whichever ecosystem: NuGet's are read today, npm's, Maven's and PyPI's once their languages read their manifests | Change (approval) or Policy (allowlist), F | Built (D) |
+| Banned API | Members or types; the alternative to use; reason. Every language the engine reads | Policy, C | Built (C) |
+| Dependency Restriction | Code under the rule's folder may not use these namespaces, packages or projects. Every language and ecosystem | Policy, C/C | Built (C) |
+| New Packages | Needs approval, or an allowlist; major upgrades too (on or off). Every package file under the rule, whichever ecosystem: NuGet, npm, Maven, Gradle, PyPI. Direct packages only: no tools, plugins or lock files | Change (approval) or Policy (allowlist), F | Built (D) |
 | Protected Files | Globs, each Unchanged, Existing files frozen (new ones allowed) or No delete | Change, F | Built (D) |
 | Required Shape | Types matching X must derive from, implement or carry Y | Policy, C | Proposed |
 | Naming and Placement | Types deriving from X are named `*Y` and live under Z | Policy, C | Proposed |

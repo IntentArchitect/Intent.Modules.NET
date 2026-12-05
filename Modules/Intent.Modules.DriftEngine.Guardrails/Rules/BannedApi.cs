@@ -11,18 +11,22 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 {
     /// <summary>
     /// Banned API (guardrails catalog, generic rule types): the code a rule element covers may not use the types and members
-    /// its APIs list, and each finding names what to use instead. A type bans its members too. The code uses an API where it
-    /// names it: a type written where only a type can be, a member reached through a name (<c>DateTime.Now</c>), or a call
-    /// whose receiver's type the language reader knows (<c>task.Wait()</c>). What a name stands for comes from the file's
-    /// imports (<see cref="CodeGraph.QualifiedNames"/>), as no reader builds the code. A namespace is a Dependency
-    /// Restriction's: an entry matches a name only where the code writes some of it, so a namespace's imports don't make
-    /// every name in the file its.
+    /// its APIs list, and each finding names what to use instead, in whichever language the code is written. A type bans its
+    /// members too. The code uses an API where it names it: a type written where only a type can be, a member reached through
+    /// a name (<c>DateTime.Now</c>, <c>System.out.println</c>, <c>os.system</c>, <c>console.log</c>), a function called by its
+    /// bare name (<c>eval(code)</c>), or a call whose receiver's type the language reader knows (<c>task.Wait()</c>). What a
+    /// name stands for comes from the file's imports (<see cref="CodeGraph.QualifiedNames"/>), as no reader builds the code:
+    /// an API is written as the language qualifies it (<c>java.util.Date</c>, <c>datetime.datetime.now</c>, a TypeScript
+    /// module's <c>moment</c> or <c>@angular/common/http.HttpClient</c>), and a global or builtin as written
+    /// (<c>console.log</c>, <c>eval</c>). A namespace is a Dependency Restriction's: an entry matches a name only where the
+    /// code writes some of it, so a namespace's imports don't make every name in the file its.
     /// </summary>
     public sealed class BannedApi : IPolicyRule
     {
         public const string RuleTypeName = "Banned API";
 
-        private static readonly Regex QualifiedName = new(@"^[\p{L}_][\p{L}\p{N}_]*(\.[\p{L}_][\p{L}\p{N}_]*)*$", RegexOptions.CultureInvariant);
+        /// <summary>Parts joined by dots, none empty and none with whitespace: a TypeScript module's part may hold <c>@</c>, <c>/</c> and <c>-</c>.</summary>
+        private static readonly Regex QualifiedName = new(@"^[^\s.]+(\.[^\s.]+)*$", RegexOptions.CultureInvariant);
 
         public string Id => "guardrails/bannedApi";
 

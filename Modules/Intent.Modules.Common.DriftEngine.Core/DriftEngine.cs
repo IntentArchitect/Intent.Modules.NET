@@ -135,6 +135,7 @@ public sealed partial class DriftEngine
 
         // Of two extensions reading a language, the later one's reader is used.
         _languages = _extensions.SelectMany(x => x.Languages.Select(l => (x.Id, l))).GroupBy(x => x.l.Name).Select(x => x.Last()).ToList();
+        _packageFiles = _extensions.SelectMany(x => x.PackageFiles.Select(p => (x.Id, p))).GroupBy(x => x.p.Name).Select(x => x.Last()).ToList();
     }
 
     /// <exception cref="OperationCanceledException">The input's <see cref="DriftInput.CancellationToken"/> was cancelled.</exception>
@@ -423,6 +424,7 @@ public sealed partial class DriftEngine
 
         _codeScope = new CodeScope(_files.Select(x => (x.Path, x.Decision)));
         _timings.Add(new Timing("code files", Stopwatch.GetElapsedTime(walk).TotalMilliseconds, _files.Count));
+        Timed("code packages", ReadPackageFiles);
 
         // Each language reads its in-scope files by their extension; then the frameworks' languages claim, from what the code
         // read so far says, the files of an extension several share (code-reader.md, Claimed files), and read them with their

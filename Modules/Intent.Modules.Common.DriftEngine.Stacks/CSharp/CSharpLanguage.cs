@@ -1,6 +1,7 @@
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
+using Intent.Modules.Common.DriftEngine.Stacks.Ecosystems;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -9,13 +10,16 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.CSharp;
 /// <summary>
 /// C# as a language the engine reads: <c>.cs</c> files, Razor components (<c>.razor</c>), MVC views and Razor Pages
 /// (<c>.cshtml</c>, each a component named after its file), and the <c>.csproj</c> files that set their nullable context and
-/// root namespace. Its profile (the <c>csharp</c> pack) names C#'s types, collections and type kinds.
+/// root namespace. Its profile (the <c>csharp</c> pack) names C#'s types, collections and type kinds. .NET's package files are
+/// NuGet's (<see cref="NuGetPackages"/>).
 /// </summary>
 public sealed class CSharpExtension : IDriftExtension
 {
     public string Id => "csharp";
 
     public IEnumerable<ILanguage> Languages => [new CSharpLanguage()];
+
+    public IEnumerable<IPackageFiles> PackageFiles => [new NuGetPackages()];
 
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(Id)];
 }

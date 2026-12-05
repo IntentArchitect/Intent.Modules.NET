@@ -116,6 +116,62 @@ public class BannedApiTests
         invalid.Message.ShouldBe($"The `No DateTime.Now` on `src` rule can't run: {why}");
     }
 
+    [Fact]
+    public void In_Java_a_member_of_java_lang_is_found_as_written()
+    {
+        var result = Run(Banned("java.lang.System.out", "a Logger", null),
+            ("src/main/java/com/shop/OrderService.java", """
+                package com.shop;
+
+                public class OrderService {
+                    public void place() {
+                        System.out.println("placed");
+                    }
+                }
+                """));
+        var finding = result.Of(Rule).ShouldHaveSingleItem();
+        finding.Subject.Line.ShouldBe(5);
+        finding.Message.ShouldStartWith("`System.out.println` uses `java.lang.System.out`, which is banned here: use a Logger instead.");
+    }
+
+    [Fact]
+    public void In_Python_a_builtin_called_by_its_bare_name_and_a_module_function_are_found()
+    {
+        var result = Run(Banned("eval\\nos.system", null, null),
+            ("src/app/run.py", """
+                import os
+
+
+                def run(code: str) -> None:
+                    eval(code)
+                    os.system("ls")
+                """));
+        result.Of(Rule).Select(x => (x.Subject.Line, x.Message.Split(',')[0])).ShouldBe(
+        [
+            (5, "`eval` uses `eval`"),
+            (6, "`os.system` uses `os.system`")
+        ]);
+    }
+
+    [Fact]
+    public void In_TypeScript_a_global_and_a_module_are_found()
+    {
+        var result = Run(Banned("console.log\\nmoment", null, null),
+            ("src/web/src/clock.ts", """
+                import moment from 'moment';
+
+                export function now(): string {
+                  console.log('now');
+                  return moment().format();
+                }
+                """));
+        result.Of(Rule).Select(x => (x.Subject.Line, x.Message.Split(',')[0])).ShouldBe(
+        [
+            (4, "`console.log` uses `console.log`"),
+            (5, "`moment` uses `moment`")
+        ]);
+    }
+
     private static string Banned(string apis, string? instead, string? reason, string exceptions = "")
     {
         var settings = new Dictionary<string, string> { ["APIs"] = apis.Replace("\\n", "\n") };

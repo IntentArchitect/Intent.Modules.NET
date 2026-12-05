@@ -57,7 +57,10 @@ internal static class JavaReader
                 Path = file,
                 Language = JavaLanguage.LanguageName,
                 Namespaces = package.Length > 0 ? [package] : [],
-                Imports = tree.importDeclaration().Select(x => Import(x, file)).ToList()
+                Imports = tree.importDeclaration().Select(x => Import(x, file)).ToList(),
+                // Every Java file imports java.lang without writing it.
+                BuildImports = ["java.lang"],
+                ReferencesOf = () => JavaReferences.Of(tree, file)
             });
             foreach (var declaration in tree.typeDeclaration())
             {

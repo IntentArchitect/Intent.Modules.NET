@@ -11,14 +11,17 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 {
     /// <summary>
     /// Dependency Restriction (guardrails catalog, generic rule types): the code a rule element covers may not use these
-    /// namespaces, packages or projects, which keeps a library in its layer (no EF Core in the domain) and a layer off another.
+    /// namespaces, packages or projects, which keeps a library in its layer (no EF Core in the domain) and a layer off another,
+    /// in whichever language the code is written.
     /// <list type="bullet">
-    /// <item>Code uses a namespace where it imports it or a namespace inside it, or writes a name qualified by it. A name the
-    /// file can use unqualified through an import is the import's finding, never one per use.</item>
-    /// <item>A project here uses a package where its project file references it. A rule that lists packages must cover a
-    /// project file, as only a project file references a package.</item>
-    /// <item>Code here uses a project where its project file references it, or where it imports or qualifies a name by a
-    /// namespace only that project's code declares. The project's own code is never held to it.</item>
+    /// <item>Code uses a namespace where it imports it or a namespace inside it, or writes a name qualified by it: a C# or
+    /// Java namespace, a Python module, a TypeScript module (<c>@angular/common</c> takes <c>@angular/common/http</c>). A name
+    /// the file can use unqualified through an import is the import's finding, never one per use.</item>
+    /// <item>A project here uses a package where its package file declares it (<see cref="IPackageFiles"/>). A rule that lists
+    /// packages must cover a package file, as only a package file declares a package.</item>
+    /// <item>Code here uses a project where its package file references it, or where it imports or qualifies a name by a
+    /// namespace only that project's code declares. A project is named by its name (a .NET project file's, another's folder)
+    /// or its path. The project's own code is never held to it.</item>
     /// </list>
     /// </summary>
     public sealed class DependencyRestriction : IPolicyRule
@@ -43,7 +46,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             var projectFiles = code.Dependencies.Keys.Where(rule.Covers).OrderBy(x => x, StringComparer.Ordinal).ToList();
             if (packages.Count > 0 && projectFiles.Count == 0)
             {
-                throw new ArgumentException($"it lists packages, but covers no project file, and only a project file references a package. Put it on the project, or list the packages in a rule that covers its project file");
+                throw new ArgumentException($"it lists packages, but covers no package file (a project file, package.json, pom.xml, build.gradle, requirements.txt, pyproject.toml), and only a package file declares a package. Put it on the project, or list the packages in a rule that covers its package file");
             }
 
             var violations = new List<RuleViolation>();
@@ -65,8 +68,9 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             }
 
             // Each restricted namespace with what it is keyed and named by: a namespace by itself, a project's by the project.
+            var projectOf = ProjectOf(code);
             var restricted = namespaces.Select(x => (Namespace: x, Key: x, Project: (string?)null))
-                .Concat(projects.SelectMany(p => NamespacesOnlyOf(code, p).Select(x => (Namespace: x, Key: p, Project: (string?)p))))
+                .Concat(projects.SelectMany(p => NamespacesOnlyOf(code, projectOf, p).Select(x => (Namespace: x, Key: p, Project: (string?)p))))
                 .ToList();
             if (restricted.Count == 0)
             {
@@ -77,7 +81,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             foreach (var file in code.Files.Where(x => files.Contains(x.Path)))
             {
                 // A project's own code may use its own namespaces.
-                var mine = restricted.Where(x => x.Project is null || !string.Equals(ProjectName(file.Project ?? ""), x.Project, StringComparison.OrdinalIgnoreCase)).ToList();
+                var own = ProjectName(projectOf(file) ?? "");
+                var mine = restricted.Where(x => x.Project is null || !string.Equals(own, x.Project, StringComparison.OrdinalIgnoreCase)).ToList();
                 if (mine.Count == 0)
                 {
                     continue;
@@ -111,19 +116,54 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             return violations;
         }
 
-        /// <summary>The most specific restricted namespace a namespace is or is inside.</summary>
+        /// <summary>
+        /// The most specific restricted namespace a namespace is or is inside, by <c>.</c> or by <c>/</c>: TypeScript's
+        /// <c>@angular/common/http.HttpClient</c> is inside <c>@angular/common</c>.
+        /// </summary>
         private static (string Namespace, string Key, string? Project)? Under(IReadOnlyList<(string Namespace, string Key, string? Project)> restricted, string ns)
         {
             (string Namespace, string Key, string? Project)? found = null;
             foreach (var entry in restricted)
             {
-                if ((ns == entry.Namespace || ns.StartsWith(entry.Namespace + ".", StringComparison.Ordinal)) && (found is null || entry.Namespace.Length > found.Value.Namespace.Length))
+                if ((ns == entry.Namespace || ns.StartsWith(entry.Namespace + ".", StringComparison.Ordinal) || ns.StartsWith(entry.Namespace + "/", StringComparison.Ordinal))
+                    && (found is null || entry.Namespace.Length > found.Value.Namespace.Length))
                 {
                     found = entry;
                 }
             }
 
             return found;
+        }
+
+        /// <summary>
+        /// The project each file is in: its language's (a C# file's project file), else the package file in its folder or the
+        /// nearest above it (a <c>package.json</c>, <c>pom.xml</c>, <c>pyproject.toml</c>).
+        /// </summary>
+        private static Func<FileNode, string?> ProjectOf(CodeGraph code)
+        {
+            var byFolder = code.Dependencies.Keys.GroupBy(Folder, StringComparer.Ordinal).ToDictionary(x => x.Key, x => x.OrderBy(y => y, StringComparer.Ordinal).First(), StringComparer.Ordinal);
+            return file =>
+            {
+                if (file.Project is { } project)
+                {
+                    return project;
+                }
+
+                for (var folder = Folder(file.Path); ; folder = Folder(folder))
+                {
+                    if (byFolder.TryGetValue(folder, out var found))
+                    {
+                        return found;
+                    }
+
+                    if (folder.Length == 0)
+                    {
+                        return null;
+                    }
+                }
+            };
+
+            static string Folder(string path) => path.LastIndexOf('/') is var slash and >= 0 ? path[..slash] : "";
         }
 
         /// <summary>Everything a name is written inside: <c>Microsoft.EntityFrameworkCore</c> for <c>Microsoft.EntityFrameworkCore.DbContext</c>.</summary>
@@ -133,23 +173,35 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         /// The namespaces a project's code declares that no other project's code declares, nor a namespace inside them: what
         /// naming one of them means using that project.
         /// </summary>
-        private static IReadOnlyList<string> NamespacesOnlyOf(CodeGraph code, string project)
+        private static IReadOnlyList<string> NamespacesOnlyOf(CodeGraph code, Func<FileNode, string?> projectOf, string project)
         {
-            bool Of(FileNode file) => file.Project is not null && string.Equals(ProjectName(file.Project), project, StringComparison.OrdinalIgnoreCase);
+            bool Of(FileNode file) => projectOf(file) is { } path && string.Equals(ProjectName(path), project, StringComparison.OrdinalIgnoreCase);
             var theirs = code.Files.Where(Of).SelectMany(x => x.Namespaces).ToHashSet(StringComparer.Ordinal);
             var others = code.Files.Where(x => !Of(x)).SelectMany(x => x.Namespaces).ToList();
             return theirs.Where(ns => !others.Any(x => x == ns || x.StartsWith(ns + ".", StringComparison.Ordinal))).Order(StringComparer.Ordinal).ToList();
         }
 
         /// <summary>
-        /// A project's name: a project file's name without its extension (<c>.csproj</c>, <c>.fsproj</c>, any <c>*proj</c>),
-        /// from a path; a name as written stays, dots and all (<c>Ordering.Infrastructure</c>).
+        /// A project's name: a .NET project file's name without its extension (<c>.csproj</c>, <c>.fsproj</c>, any
+        /// <c>*proj</c>); another package file's folder's name (<c>libs/core/package.json</c> is <c>core</c>); a folder's own
+        /// name; a name as written stays, dots and all (<c>Ordering.Infrastructure</c>).
         /// </summary>
         private static string ProjectName(string project)
         {
-            var name = project.Trim().Replace('\\', '/').Split('/')[^1];
-            return Path.GetExtension(name).EndsWith("proj", StringComparison.OrdinalIgnoreCase) ? Path.GetFileNameWithoutExtension(name) : name;
+            var parts = project.Trim().Replace('\\', '/').TrimEnd('/').Split('/');
+            var name = parts[^1];
+            if (Path.GetExtension(name).EndsWith("proj", StringComparison.OrdinalIgnoreCase))
+            {
+                return Path.GetFileNameWithoutExtension(name);
+            }
+
+            return PackageFileNames.Contains(name, StringComparer.OrdinalIgnoreCase) || name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+                ? parts.Length > 1 ? parts[^2] : ""
+                : name;
         }
+
+        /// <summary>The package files a project other than .NET's is named for by its folder.</summary>
+        private static readonly string[] PackageFileNames = ["package.json", "pom.xml", "build.gradle", "build.gradle.kts", "pyproject.toml", "setup.cfg", "setup.py", "Pipfile"];
 
         /// <summary>A package entry, whose <c>*</c> matches any run of characters, without case.</summary>
         private static Regex Wildcard(string entry) =>

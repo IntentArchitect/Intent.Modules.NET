@@ -37,6 +37,12 @@ public interface IDriftExtension
     /// </summary>
     IEnumerable<ILanguage> Languages => [];
 
+    /// <summary>
+    /// The ecosystems' package files it reads (<see cref="IPackageFiles"/>): every project file, manifest and requirements
+    /// file under the output folder, whatever the Drift Scope says, into what each declares.
+    /// </summary>
+    IEnumerable<IPackageFiles> PackageFiles => [];
+
     /// <summary>Readers run over the in-scope code once the language readers have built the graph.</summary>
     IEnumerable<ICodeReader> Readers => [];
 

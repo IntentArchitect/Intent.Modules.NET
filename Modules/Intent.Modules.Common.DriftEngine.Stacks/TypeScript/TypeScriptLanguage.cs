@@ -1,6 +1,7 @@
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
+using Intent.Modules.Common.DriftEngine.Stacks.Ecosystems;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 
@@ -10,6 +11,7 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 /// types), and Vue single-file components' scripts (<c>.vue</c>, and the Markdown a Vite project compiles into components,
 /// <see cref="VueMarkdownLanguage"/>), parsed by TypeScript's own parser on Node.js
 /// (<see cref="INodeRunner"/>). Its profile (the <c>typescript</c> pack) names TypeScript's types, collections and type kinds.
+/// Its package files are npm's (<see cref="NpmPackages"/>).
 /// </summary>
 /// <param name="node">How Node.js is run: Intent Architect's own in a Software Factory run; the machine's <c>node</c> by default.</param>
 public sealed class TypeScriptExtension(INodeRunner? node = null) : IDriftExtension
@@ -17,6 +19,8 @@ public sealed class TypeScriptExtension(INodeRunner? node = null) : IDriftExtens
     public string Id => "intent.typescript";
 
     public IEnumerable<ILanguage> Languages => [new TypeScriptLanguage(node ?? MachineNodeRunner.Instance), new VueMarkdownLanguage(node ?? MachineNodeRunner.Instance)];
+
+    public IEnumerable<IPackageFiles> PackageFiles => [new NpmPackages()];
 
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(TypeScriptLanguage.LanguageName)];
 }

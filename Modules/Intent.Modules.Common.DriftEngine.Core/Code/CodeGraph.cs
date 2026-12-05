@@ -915,9 +915,10 @@ public sealed class FileNode
     public IReadOnlyList<SyntaxError> Errors { get; init; } = [];
 
     /// <summary>
-    /// The namespaces its build imports into it without its code writing them: C#'s implicit usings, from its project's SDK,
-    /// and its project's <c>&lt;Using&gt;</c> items. <see cref="CodeGraph.ImportsOf"/> leaves them out, as the implicit ones
-    /// are only libraries' namespaces; <see cref="CodeGraph.QualifiedNames"/> names a library's types through them.
+    /// The namespaces its language or build imports into it without its code writing them: C#'s implicit usings, from its
+    /// project's SDK, and its project's <c>&lt;Using&gt;</c> items; Java's <c>java.lang</c>; Python's <c>builtins</c>.
+    /// <see cref="CodeGraph.ImportsOf"/> leaves them out, as the implicit ones are only libraries' namespaces;
+    /// <see cref="CodeGraph.QualifiedNames"/> names a library's types through them.
     /// </summary>
     public IReadOnlyList<string> BuildImports { get; init; } = [];
 
@@ -961,15 +962,25 @@ public sealed record NameRefNode(string Text, bool IsType, Span At)
 }
 
 /// <summary>
-/// A dependency a project file declares (code-reader.md, project files), as a language with project files or manifests reads
-/// it: C#'s <c>&lt;PackageReference&gt;</c> and <c>&lt;ProjectReference&gt;</c>.
+/// A dependency a package file declares (code-reader.md, Package files), as its ecosystem reads it
+/// (<see cref="Extensions.IPackageFiles"/>): a NuGet <c>&lt;PackageReference&gt;</c> or <c>&lt;ProjectReference&gt;</c>, an
+/// npm dependency, a Maven or Gradle dependency, a Python requirement.
 /// </summary>
-/// <param name="Kind"><c>package</c> or <c>project</c>.</param>
-/// <param name="Name">
-/// A package's id as written (<c>Microsoft.EntityFrameworkCore</c>); a project's file, relative to the output folder, with <c>/</c>.
+/// <param name="Kind">
+/// <c>package</c>, taken from a feed; or <c>project</c>, another project under the output folder that it builds with (a
+/// <c>&lt;ProjectReference&gt;</c>, an npm <c>workspace:</c> or <c>file:</c> dependency, a sibling Maven module, Gradle's
+/// <c>project(':core')</c>, an editable Python path).
 /// </param>
-/// <param name="Version">A package's version as written; null where it sets none, as under central package management, and for a project.</param>
-/// <param name="At">Where it is declared, in the project file.</param>
+/// <param name="Name">
+/// A package's name as its ecosystem gives it (<c>Microsoft.EntityFrameworkCore</c>, <c>@angular/core</c>,
+/// <c>org.springframework:spring-web</c>, <c>requests</c>); a project's package file, relative to the output folder, with
+/// <c>/</c> (<c>libs/core/package.json</c>).
+/// </param>
+/// <param name="Version">
+/// A package's version or range as it resolves in the package file (a central or catalog version, a Maven property); null
+/// where none is set, and for a project.
+/// </param>
+/// <param name="At">Where it is declared, in the package file.</param>
 public sealed record DependencyNode(string Kind, string Name, string? Version, Span At);
 
 /// <summary>
@@ -1194,9 +1205,9 @@ public sealed class CodeGraph
     public Dictionary<string, IReadOnlyList<string>> ProjectReferences { get; } = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// What each project file a language read declares it builds with, by its path relative to the output folder, in the order
-    /// written: its packages and the projects it references (<see cref="DependencyNode"/>). A project file is read when it
-    /// governs in-scope code, whether or not the scope reads it. Empty where no language says.
+    /// What each package file declares it builds with, by its path relative to the output folder, in the order written: its
+    /// packages and the projects it references (<see cref="DependencyNode"/>). Every package file under the output folder is
+    /// read, whatever the Drift Scope says, but one git ignores (<see cref="Extensions.IPackageFiles"/>).
     /// </summary>
     public Dictionary<string, IReadOnlyList<DependencyNode>> Dependencies { get; } = new(StringComparer.Ordinal);
 
@@ -1304,13 +1315,15 @@ public sealed class CodeGraph
             names.Add(text);
             foreach (var import in imports.Where(x => x.Alias is null))
             {
-                if (import.Static || import.Wildcard)
-                {
-                    names.Add($"{import.Target}.{text}");
-                }
-                else if (import.Target.EndsWith("." + first, StringComparison.Ordinal))
+                // An import of the name itself names it (Java's import static java.lang.Math.abs, Python's from os import system);
+                // a wildcard or a static import of a type names what is in it.
+                if (!import.Wildcard && import.Target.EndsWith("." + first, StringComparison.Ordinal))
                 {
                     names.Add(import.Target + rest);
+                }
+                else if (import.Static || import.Wildcard)
+                {
+                    names.Add($"{import.Target}.{text}");
                 }
             }
 

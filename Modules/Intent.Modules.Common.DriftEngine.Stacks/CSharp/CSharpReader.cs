@@ -45,10 +45,9 @@ internal static class CSharpReader
             var addsImports = true;
             IReadOnlyList<string> references = [];
             IReadOnlyList<string> buildImports = [];
-            IReadOnlyList<DependencyNode> dependencies = [];
             try
             {
-                (nullable, rootNamespace, addsImports, references, buildImports, dependencies) = ProjectSettings(root, project);
+                (nullable, rootNamespace, addsImports, references, buildImports) = ProjectSettings(root, project);
             }
             catch (System.Xml.XmlException e)
             {
@@ -57,7 +56,6 @@ internal static class CSharpReader
 
             projects[Path.GetDirectoryName(project)!.Replace('\\', '/')] = new Project(project, nullable, rootNamespace, addsImports, buildImports);
             graph.ProjectReferences[project] = references;
-            graph.Dependencies[project] = dependencies;
         }
 
         var parts = new Dictionary<string, TypeNode>(StringComparer.Ordinal);
@@ -696,8 +694,9 @@ internal static class CSharpReader
 
     /// <summary>
     /// The names a file's code refers to (<see cref="FileNode.References"/>): each outermost name written where only a type can
-    /// be, its type arguments' names each a reference of their own, and each outermost chain of names a member access writes,
-    /// up to a call or anything that isn't a name (<c>DateTime.Now.AddDays</c> in <c>DateTime.Now.AddDays(1).Year</c>). Its
+    /// be, its type arguments' names each a reference of their own, each outermost chain of names a member access writes,
+    /// up to a call or anything that isn't a name (<c>DateTime.Now.AddDays</c> in <c>DateTime.Now.AddDays(1).Year</c>), and
+    /// a method called by its bare name (<c>WriteLine("x")</c> under <c>using static System.Console</c>). Its
     /// usings are imports and its namespace declarations declarations, so neither refers to anything; nor does what
     /// <c>nameof</c> names, or <c>var</c>. A Razor component's are only those written in its file, not the code its compiler adds.
     /// </summary>
@@ -724,6 +723,10 @@ internal static class CSharpReader
                         references.Add(new NameRefNode(chain, false, SpanOf(access, file)));
                     }
 
+                    break;
+                case InvocationExpressionSyntax { Expression: IdentifierNameSyntax or GenericNameSyntax } invocation when NameText(invocation.Expression) is { } called and not "nameof":
+                    // A method called by its bare name: the type's own, or a static import's (WriteLine through using static System.Console).
+                    references.Add(new NameRefNode(called, false, SpanOf(invocation.Expression, file)));
                     break;
             }
         }
@@ -858,11 +861,11 @@ internal static class CSharpReader
     /// imports of its own (a <c>&lt;Using&gt;</c> item in it, or in the Directory.Build.props or Directory.Build.targets
     /// MSBuild brings in, the nearest of each in its folder or above; the SDK's implicit usings are only its libraries'
     /// namespaces, so they make none of the code's types nameable), and the projects it references, relative to the output
-    /// folder. Also what its build imports into every file (<see cref="BuildImportsOf"/>), and the packages and projects it
-    /// declares, each where it is written.
+    /// folder. Also what its build imports into every file (<see cref="BuildImportsOf"/>). The packages it declares are its
+    /// package file's (<see cref="NuGetPackages"/>).
     /// </summary>
-    private static (bool Nullable, string? RootNamespace, bool AddsImports, IReadOnlyList<string> References, IReadOnlyList<string> BuildImports,
-        IReadOnlyList<DependencyNode> Dependencies) ProjectSettings(string root, string project)
+    private static (bool Nullable, string? RootNamespace, bool AddsImports, IReadOnlyList<string> References, IReadOnlyList<string> BuildImports)
+        ProjectSettings(string root, string project)
     {
         var projectFile = Path.Combine(root, project);
         var document = XDocument.Load(projectFile, LoadOptions.SetLineInfo);
@@ -879,61 +882,8 @@ internal static class CSharpReader
             .Where(x => !string.IsNullOrEmpty(x))
             .Select(x => ProjectPath(x!))
             .ToList();
-        var dependencies = new List<DependencyNode>();
-        IReadOnlyDictionary<string, string>? central = null;
-        foreach (var element in elements.Where(x => x.Name.LocalName is "PackageReference" or "ProjectReference"))
-        {
-            if (element.Attribute("Include")?.Value.Trim() is not { Length: > 0 } include)
-            {
-                continue;
-            }
-
-            var at = new Span(project, ((System.Xml.IXmlLineInfo)element).HasLineInfo() ? ((System.Xml.IXmlLineInfo)element).LineNumber : 1);
-            if (element.Name.LocalName == "ProjectReference")
-            {
-                dependencies.Add(new DependencyNode("project", ProjectPath(include), null, at));
-                continue;
-            }
-
-            // Under central package management the version is the Directory.Packages.props one, unless the reference overrides it.
-            var version = element.Attribute("Version")?.Value ?? element.Elements().FirstOrDefault(x => x.Name.LocalName == "Version")?.Value ?? element.Attribute("VersionOverride")?.Value;
-            version ??= (central ??= CentralVersions(folder)).GetValueOrDefault(include);
-            dependencies.Add(new DependencyNode("package", include, version?.Trim(), at));
-        }
-
         return (string.Equals(nullable, "enable", StringComparison.OrdinalIgnoreCase), string.IsNullOrEmpty(rootNamespace) ? null : rootNamespace, addsImports, references,
-            BuildImportsOf(document, buildFiles), dependencies);
-    }
-
-    /// <summary>
-    /// The package versions central package management sets for a project: the <c>&lt;PackageVersion&gt;</c> items of the
-    /// nearest Directory.Packages.props in its folder or above, as MSBuild finds it. None when there is none, or it won't parse.
-    /// </summary>
-    private static IReadOnlyDictionary<string, string> CentralVersions(string folder)
-    {
-        for (var current = folder; current is not null; current = Path.GetDirectoryName(current))
-        {
-            var file = Path.Combine(current, "Directory.Packages.props");
-            if (!File.Exists(file))
-            {
-                continue;
-            }
-
-            try
-            {
-                return XDocument.Load(file).Descendants().Where(x => x.Name.LocalName == "PackageVersion")
-                    .Select(x => (Include: x.Attribute("Include")?.Value.Trim(), Version: x.Attribute("Version")?.Value.Trim()))
-                    .Where(x => !string.IsNullOrEmpty(x.Include) && !string.IsNullOrEmpty(x.Version))
-                    .GroupBy(x => x.Include!, StringComparer.OrdinalIgnoreCase)
-                    .ToDictionary(x => x.Key, x => x.Last().Version!, StringComparer.OrdinalIgnoreCase);
-            }
-            catch (Exception e) when (e is System.Xml.XmlException or IOException or UnauthorizedAccessException)
-            {
-                return new Dictionary<string, string>();
-            }
-        }
-
-        return new Dictionary<string, string>();
+            BuildImportsOf(document, buildFiles));
     }
 
     /// <summary>The namespaces every project's implicit usings import, when it turns them on (Microsoft.NET.Sdk's).</summary>

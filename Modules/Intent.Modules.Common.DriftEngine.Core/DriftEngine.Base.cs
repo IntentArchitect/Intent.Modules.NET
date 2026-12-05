@@ -1,15 +1,19 @@
+using System.Text;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 
 namespace Intent.Modules.Common.DriftEngine;
 
 /// <summary>
-/// The base change rules compare against (guardrails plan, decision 7), found once a rule asks for it, and the files a rule
-/// about files reads whatever the Drift Scope says (decision 3).
+/// The base change rules compare against (guardrails plan, decision 7), found once a rule asks for it, the files a rule
+/// about files reads whatever the Drift Scope says (decision 3), and the package files every project declares its packages
+/// in (<see cref="IPackageFiles"/>).
 /// </summary>
 public sealed partial class DriftEngine
 {
     private (ChangeBase? Base, string? Missing)? _base;
+
+    private readonly IReadOnlyList<(string Extension, IPackageFiles Reader)> _packageFiles;
 
     internal string OutputFolder => _input.OutputFolder;
 
@@ -20,8 +24,9 @@ public sealed partial class DriftEngine
     internal string? BaseMissing => _base?.Missing;
 
     /// <summary>
-    /// Files under a folder read by the languages, each by the first that reads its extension, into a graph of their own: the
-    /// workspace's files a rule about files asks for, or the base's. A language that fails records it on the graph.
+    /// Files under a folder read by the languages, each by the first that reads its extension, and by the ecosystem that reads
+    /// it as a package file, into a graph of their own: the workspace's files a rule about files asks for, or the base's. A
+    /// reader that fails records it on the graph.
     /// </summary>
     internal CodeGraph ReadFiles(string root, IReadOnlyList<string> paths)
     {
@@ -46,8 +51,94 @@ public sealed partial class DriftEngine
             }
         }
 
+        ReadPackages(root, paths, graph, (_, reader, files, e) => graph.Failures.AddRange(files.Select(x => (x, $"{reader.Name} reader failed: {e.Message}"))));
         return graph;
     }
+
+    /// <summary>
+    /// Every package file under the output folder, whatever the Drift Scope says, read into the graph by its ecosystem, so a
+    /// rule about packages covers every project wherever it is placed. A file git ignores is left out: build output (an
+    /// Angular library's <c>dist/</c> copy of its <c>package.json</c>) or a local environment is no project's own. One that
+    /// can't be read is reported only where the scope reads it, and a language doesn't read it too (a <c>.csproj</c> is C#'s,
+    /// which reports it); elsewhere it is no file of the check's, and adds nothing.
+    /// </summary>
+    private void ReadPackageFiles()
+    {
+        var candidates = _files.Select(x => x.Path).Where(x => _packageFiles.Any(p => p.Reader.Reads(x))).ToList();
+        if (candidates.Count == 0)
+        {
+            return;
+        }
+
+        var ignored = IgnoredByGit(_input.OutputFolder, candidates, _input.CancellationToken);
+        var failures = _graph.Failures.Count;
+        ReadPackages(_input.OutputFolder, candidates.Where(x => !ignored.Contains(x)).ToList(), _graph, (extension, reader, _, e) => Failed(extension, reader, e));
+        for (var i = _graph.Failures.Count - 1; i >= failures; i--)
+        {
+            var file = _graph.Failures[i].File;
+            if (!_codeScope.Includes(file) || _languages.Any(x => x.Language.Reads(file)))
+            {
+                _graph.Failures.RemoveAt(i);
+            }
+        }
+    }
+
+    /// <summary>The package files of these each read by the first ecosystem that reads it.</summary>
+    private void ReadPackages(string root, IReadOnlyList<string> paths, CodeGraph graph, Action<string, IPackageFiles, IReadOnlyList<string>, Exception> failed)
+    {
+        var left = paths.ToList();
+        foreach (var (extension, reader) in _packageFiles)
+        {
+            var files = left.Where(reader.Reads).ToList();
+            if (files.Count == 0)
+            {
+                continue;
+            }
+
+            left.RemoveAll(files.Contains);
+            try
+            {
+                reader.Read(root, files, graph);
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                failed(extension, reader, files, e);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The files of these that git ignores, under a folder in a repository; none outside one, or without git. A tracked file
+    /// is never ignored, whatever the ignore rules say.
+    /// </summary>
+    private static HashSet<string> IgnoredByGit(string folder, IReadOnlyList<string> paths, CancellationToken cancellationToken)
+    {
+        var ignored = new HashSet<string>(StringComparer.Ordinal);
+        for (var i = 0; i < paths.Count; i += 100)
+        {
+            // Exit code 1 is "none of these is ignored", and 128 "not a repository": either way nothing is. It writes each
+            // ignored path as given, a line each (-z needs --stdin).
+            var (ok, output, _) = Git.Run(folder, cancellationToken, ["-c", "core.quotepath=off", "check-ignore", "--", .. paths.Skip(i).Take(100)]);
+            if (!ok)
+            {
+                if (i == 0 && !IsRepository(folder, cancellationToken))
+                {
+                    return ignored;
+                }
+
+                continue;
+            }
+
+            foreach (var line in Encoding.UTF8.GetString(output).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                ignored.Add(line.Trim('"').Replace('\\', '/'));
+            }
+        }
+
+        return ignored;
+    }
+
+    private static bool IsRepository(string folder, CancellationToken cancellationToken) => Git.Run(folder, cancellationToken, "rev-parse", "--git-dir").Ok;
 
     private void DisposeBase()
     {

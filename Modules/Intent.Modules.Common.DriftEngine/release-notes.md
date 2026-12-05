@@ -3,7 +3,7 @@
 - New Feature: Must Be Modelled rules replace the Drift Check stereotype. Each is an element on a Codebase Structure folder or project, covering the code below it, with its exceptions as child elements; updating converts an existing Drift Check, and severity overrides are gone.
 - New Feature: The Codebase Structure's C# projects are checked against the project files, so a modelled project with no project file, or a project added by hand, is drift.
 - New Feature: Known violations: a committed list per rule turns it on over existing code without reporting what the code already breaks, and the Software Factory stages the list shrinking as each is fixed.
-- New Feature: Policy rule types: a module adds a rule type with settings of its own, run once per rule element, reading the names the code refers to and the packages and projects each project file declares, and comparing with the default branch through git for a rule about changes.
+- New Feature: Policy rule types: a module adds a rule type with settings of its own, run once per rule element, reading the names the code refers to in C#, Java, Python and TypeScript and the packages and projects every NuGet, npm, Maven, Gradle and PyPI package file declares, and comparing with the default branch through git for a rule about changes.
 - Fixed: a Minimal API endpoint mapped in a helper method that is given the route group made the drift engine fail; it is now read with the group's route.
 
 ### Version 1.0.0

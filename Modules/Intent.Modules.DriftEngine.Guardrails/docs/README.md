@@ -18,10 +18,10 @@ The types and members code under the rule may not use, and what to use instead.
 
 | Setting     | Meaning                                                                                                                                                                             |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| APIs        | The types and members it bans, fully qualified, one per line: `System.DateTime.Now`, `System.Runtime.Serialization.Formatters.Binary.BinaryFormatter`. A type bans its members too. |
+| APIs        | The types and members it bans, one per line, qualified as the code's language qualifies them: `System.DateTime.Now`, `java.util.Date`, `datetime.datetime.now`, `@angular/common/http.HttpClient`; a global or builtin as written: `console.log`, `eval`. A type bans its members too. |
 | Use Instead | What the code uses instead, named in each finding: `TimeProvider`.                                                                                                                  |
 
-The code uses an API where it names it: a type in a declaration, creation, cast or type argument, a member reached through a name (`DateTime.Now`, `Console.WriteLine`), or a call whose receiver's type is known (`task.Wait()`). What a name stands for comes from the file's usings and its project's implicit usings and `<Using>` items, and the code's own type of a name hides a library's. A finding reads:
+The code uses an API where it names it, in C#, Java, Python, TypeScript or JavaScript: a type in a declaration, creation, cast, annotation or type argument, a member reached through a name (`DateTime.Now`, `System.out.println`, `os.system`, `console.log`), a function called by its bare name (`eval(code)`), or a call whose receiver's type is known (`task.Wait()`). What a name stands for comes from the file's imports and what its language or build imports without writing (C#'s implicit usings and `<Using>` items, Java's `java.lang`, Python's builtins), and the code's own type of a name hides a library's. A finding reads:
 
 > `DateTime.Now` uses `System.DateTime.Now`, which is banned here: use `TimeProvider` instead. Rule: `No DateTime.Now` on `src/Ordering.Domain` (The clock is injected).
 
@@ -31,11 +31,11 @@ The namespaces, packages and projects code under the rule may not use, which kee
 
 | Setting    | Meaning                                                                                                                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Namespaces | Namespaces it may not use, one per line, each with the namespaces inside it: `Microsoft.EntityFrameworkCore`. Code uses one where it imports it, or writes a name qualified by it.                                                              |
-| Packages   | Packages a project here may not reference, one per line, `*` matching any run of characters: `Microsoft.EntityFrameworkCore*`. Read from the project files the rule covers, so put it on the project.                                           |
-| Projects   | Projects it may not use, by name: `Ordering.Infrastructure`. Code uses one where its project file references it, or where it imports or qualifies a name by a namespace only that project declares. The project's own code is never held to it. |
+| Namespaces | Namespaces it may not use, one per line, each with those inside it: a C# or Java namespace (`Microsoft.EntityFrameworkCore`, `javax.persistence`), a Python module (`sqlalchemy`), a TypeScript module (`@angular/common` takes `@angular/common/http`). Code uses one where it imports it, or writes a name qualified by it. |
+| Packages   | Packages a project here may not reference, one per line, `*` matching any run of characters: `Microsoft.EntityFrameworkCore*`, `@angular/*`, `org.hibernate:*`. Read from the package files the rule covers (see New Packages), so put it on the project.                                           |
+| Projects   | Projects it may not use, by name: a .NET project file's (`Ordering.Infrastructure`), another project's folder (`core` for `libs/core/package.json`). Code uses one where its package file references it, or where it imports or qualifies a name by a namespace only that project declares. The project's own code is never held to it. |
 
-A name the code uses unqualified through an import is the import's finding, not one per use. A rule that lists packages but covers no project file is a configuration error.
+A name the code uses unqualified through an import is the import's finding, not one per use. A rule that lists packages but covers no package file is a configuration error.
 
 ## Changes since the default branch
 
@@ -45,13 +45,24 @@ To accept a one-off change, such as an approved package, accept its finding as a
 
 ## New Packages
 
-A person sees every package a project takes on: the practical defence against a package an agent invented the name of.
+A person sees every package a project takes on: the practical defence against a package an agent invented the name of. On the Root Folder it covers every project, whatever its language.
 
 | Setting | Meaning |
 | --- | --- |
-| Mode | **Needs approval**: each package a project file under the rule references now and didn't on the default branch is a finding until approved. **Allowlist**: only the Allowed packages may be referenced, and no git is needed. |
+| Mode | **Needs approval**: each package a package file under the rule declares now and didn't on the default branch is a finding until approved. **Allowlist**: only the Allowed packages may be referenced, and no git is needed. |
 | Allowed | For an Allowlist: the packages a project here may reference, one per line, `*` matching any run of characters: `Microsoft.Extensions.*`. |
-| Major Upgrades | For Needs approval: a package whose major version rose since the default branch needs approval too. A version central package management sets in Directory.Packages.props counts. |
+| Major Upgrades | For Needs approval: a package whose major version rose since the default branch needs approval too. A version set elsewhere counts: Directory.Packages.props, a Maven property or parent, a Gradle version catalog. |
+
+The package files it reads:
+
+| Ecosystem | Files |
+| --- | --- |
+| NuGet | `.csproj`, `.fsproj`, `.vbproj`; `Directory.Build.props` and `.targets`; `Directory.Packages.props`' `GlobalPackageReference`; `packages.config` |
+| npm | `package.json`: `dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies` |
+| Maven, Gradle | `pom.xml` (profiles and BOM imports included); `build.gradle`, `build.gradle.kts`, with `gradle/libs.versions.toml` |
+| PyPI | `requirements*.txt` and the files they `-r` include; `pyproject.toml` (`[project]`, `[dependency-groups]`, Poetry, uv, PDM); `Pipfile`; `setup.cfg` |
+
+Only packages someone writes count: a lock file's indirect packages, tools and build plugins aren't read. A dependency on another project in the folder (`ProjectReference`, `workspace:`, a sibling Maven module, `project(':core')`, an editable path) is a project, not a package. A package file git ignores, such as a `dist/` copy of a `package.json`, is build output and isn't read.
 
 > `src/Ordering.Domain/Ordering.Domain.csproj` adds the package `Newtonsoft.Json` 13.0.3 since `origin/main`, and a new package needs a person's approval: remove it, or have it approved.
 
@@ -69,7 +80,7 @@ For migrations, put an Existing files frozen rule on the project with the Filter
 
 ## Languages
 
-The rules read what the drift engine's language readers record. C# records every name its code refers to and every package and project a `.csproj` declares, with Directory.Packages.props' central versions; the other languages don't yet, so Banned API and Dependency Restriction find nothing in their code, and New Packages nothing in `package.json`, `pom.xml` or `requirements.txt`. Protected Files needs no reader.
+The rules read what the drift engine's readers record, the same for every language it reads: C# (with Razor), Java, Python, and TypeScript and JavaScript (with Vue). A module that adds a language or an ecosystem's package files to the engine is covered by these rules once its reader records the same. Protected Files needs no reader.
 
 ## Related Modules
 

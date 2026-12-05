@@ -3,18 +3,22 @@ using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
 using Intent.Modules.Common.DriftEngine.Stacks.Java.Grammar;
+using Intent.Modules.Common.DriftEngine.Stacks.Ecosystems;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.Java;
 
 /// <summary>
 /// Java as a language the engine reads: <c>.java</c> files, parsed with ANTLR's Java grammar (grammars-v4 java/java, patched;
-/// see Grammar/regen.ps1). Its profile (the <c>java</c> pack) names Java's types, collections, names and type kinds.
+/// see Grammar/regen.ps1). Its profile (the <c>java</c> pack) names Java's types, collections, names and type kinds. Java's
+/// package files are Maven's and Gradle's (<see cref="MavenPackages"/>, <see cref="GradlePackages"/>).
 /// </summary>
 public sealed class JavaExtension : IDriftExtension
 {
     public string Id => "intent.java";
 
     public IEnumerable<ILanguage> Languages => [new JavaLanguage()];
+
+    public IEnumerable<IPackageFiles> PackageFiles => [new MavenPackages(), new GradlePackages()];
 
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(JavaLanguage.LanguageName)];
 }

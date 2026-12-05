@@ -1,6 +1,7 @@
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
+using Intent.Modules.Common.DriftEngine.Stacks.Ecosystems;
 using Intent.Modules.Common.DriftEngine.Stacks.Python.Syntax;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.Python;
@@ -8,13 +9,15 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.Python;
 /// <summary>
 /// Python as a language the engine reads: <c>.py</c> files and <c>.pyi</c> stubs, parsed by the engine's own parser
 /// (<see cref="PythonParser"/>), so no Python is needed. Its profile (the <c>python</c> pack) names Python's types,
-/// collections, names and type kinds.
+/// collections, names and type kinds. Python's package files are PyPI's (<see cref="PythonPackages"/>).
 /// </summary>
 public sealed class PythonExtension : IDriftExtension
 {
     public string Id => "intent.python";
 
     public IEnumerable<ILanguage> Languages => [new PythonLanguage()];
+
+    public IEnumerable<IPackageFiles> PackageFiles => [new PythonPackages()];
 
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(PythonLanguage.LanguageName)];
 }

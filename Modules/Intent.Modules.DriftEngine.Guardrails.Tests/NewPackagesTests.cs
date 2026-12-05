@@ -83,6 +83,58 @@ public class NewPackagesTests
     }
 
     [Fact]
+    public void On_the_Root_Folder_it_covers_every_project_of_every_ecosystem_but_not_what_git_ignores()
+    {
+        const string Pom = """
+            <project xmlns="http://maven.apache.org/POM/4.0.0">
+              <groupId>com.shop</groupId><artifactId>orders</artifactId><version>1.0.0</version>
+              <dependencies>
+                <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.12</version></dependency>
+              </dependencies>
+            </project>
+            """;
+        const string Csproj = "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n    <PackageReference Include=\"MediatR\" Version=\"12.2.0\" />\n  </ItemGroup>\n</Project>\n";
+        using var repository = new GitRepository(
+            (".gitignore", "dist/\n"),
+            ("src/Api/Shop.Api.csproj", Csproj),
+            ("src/web/package.json", "{\n  \"dependencies\": {\n    \"@angular/core\": \"^17.3.0\"\n  }\n}\n"),
+            ("src/orders/pom.xml", Pom),
+            ("src/billing/build.gradle", "dependencies {\n    implementation 'org.apache.commons:commons-lang3:3.14.0'\n}\n"),
+            ("src/reports/requirements.txt", "pandas==2.2.1\n"));
+        repository.Write("src/Api/Shop.Api.csproj", Csproj.Replace("<PackageReference Include=\"MediatR\" Version=\"12.2.0\" />", "<PackageReference Include=\"MediatR\" Version=\"12.2.0\" />\n    <PackageReference Include=\"Serilog\" Version=\"4.0.0\" />"));
+        repository.Write("src/web/package.json", "{\n  \"dependencies\": {\n    \"@angular/core\": \"^17.3.0\",\n    \"lodash\": \"^4.17.21\"\n  }\n}\n");
+        repository.Write("src/orders/pom.xml", Pom.Replace("</dependencies>", "  <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.17.0</version></dependency>\n  </dependencies>"));
+        repository.Write("src/billing/build.gradle", "dependencies {\n    implementation 'org.apache.commons:commons-lang3:3.14.0'\n    implementation 'com.google.guava:guava:33.1.0-jre'\n}\n");
+        repository.Write("src/reports/requirements.txt", "pandas==2.2.1\nrequests==2.31.0\n");
+        // An Angular library's build output, which git ignores, copies its package.json: no project's own.
+        repository.Write("src/web/dist/ui/package.json", "{ \"dependencies\": { \"left-pad\": \"1.3.0\" } }");
+
+        var findings = repository.Run(GuardrailsRun.Rule("packages", "New Packages", "Packages", new Dictionary<string, string>())).Of(Rule);
+        findings.Select(x => (x.Subject.File, x.Subject.Line)).ShouldBe(
+        [
+            ("src/Api/Shop.Api.csproj", 4),
+            ("src/billing/build.gradle", 3),
+            ("src/orders/pom.xml", 5),
+            ("src/reports/requirements.txt", 2),
+            ("src/web/package.json", 4)
+        ]);
+        findings.Select(x => x.Message).ToList().ShouldSatisfyAllConditions(
+            x => x[0].ShouldStartWith("`src/Api/Shop.Api.csproj` adds the package `Serilog` 4.0.0"),
+            x => x[1].ShouldStartWith("`src/billing/build.gradle` adds the package `com.google.guava:guava` 33.1.0-jre"),
+            x => x[2].ShouldStartWith("`src/orders/pom.xml` adds the package `com.fasterxml.jackson.core:jackson-databind` 2.17.0"),
+            x => x[3].ShouldStartWith("`src/reports/requirements.txt` adds the package `requests` ==2.31.0"),
+            x => x[4].ShouldStartWith("`src/web/package.json` adds the package `lodash` ^4.17.21"));
+    }
+
+    [Fact]
+    public void A_renamed_package_file_is_compared_with_its_old_path()
+    {
+        using var repository = new GitRepository(("src/Domain/Shop.Domain.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n    <PackageReference Include=\"MediatR\" Version=\"12.2.0\" />\n  </ItemGroup>\n</Project>\n"));
+        repository.Git("mv", "src/Domain/Shop.Domain.csproj", "src/Domain/Shop.Core.csproj");
+        repository.Run(GuardrailsRun.Rule("packages", "New Packages", "Packages", new Dictionary<string, string>())).Of(Rule).ShouldBeEmpty();
+    }
+
+    [Fact]
     public void Needing_approval_with_no_git_it_doesnt_run()
     {
         var result = Run(OnDomain(new()), ("src/Domain/Shop.Domain.csproj", Project));

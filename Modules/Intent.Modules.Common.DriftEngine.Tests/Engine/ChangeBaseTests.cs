@@ -5,6 +5,7 @@ using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
 using Intent.Modules.Common.DriftEngine.Stacks;
 using Intent.Modules.Common.DriftEngine.Stacks.CSharp;
+using Intent.Modules.Common.DriftEngine.Stacks.Ecosystems;
 using Intent.Modules.Common.DriftEngine.Tests.Harness;
 
 namespace Intent.Modules.Common.DriftEngine.Tests.Engine;
@@ -138,6 +139,8 @@ public class ChangeBaseTests
     {
         var graph = new CodeGraph();
         new CSharpExtension().Languages.Single().Read(root, paths, graph, TestContext.Current.CancellationToken);
+        var packages = new NuGetPackages();
+        packages.Read(root, paths.Where(packages.Reads).ToList(), graph);
         return graph;
     }
 
