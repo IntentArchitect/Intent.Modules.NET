@@ -44,7 +44,7 @@ internal static class JavaReader
         foreach (var file in files)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var (tree, errors) = Parse(File.ReadAllText(Path.Combine(root, file)));
+            var (tree, tokens, errors) = Parse(File.ReadAllText(Path.Combine(root, file)));
             if (errors.Count > 0)
             {
                 graph.Failures.Add((file, string.Join("; ", errors)));
@@ -60,7 +60,10 @@ internal static class JavaReader
                 Imports = tree.importDeclaration().Select(x => Import(x, file)).ToList(),
                 // Every Java file imports java.lang without writing it.
                 BuildImports = ["java.lang"],
-                ReferencesOf = () => JavaReferences.Of(tree, file)
+                ReferencesOf = () => JavaReferences.Of(tree, file),
+                CommentsOf = () => JavaComments.Of(tokens, file),
+                CatchesOf = () => JavaComments.Catches(tree, tokens, file),
+                SuppressionsOf = () => JavaComments.Suppressions(tree, tokens, file)
             });
             foreach (var declaration in tree.typeDeclaration())
             {
@@ -80,7 +83,14 @@ internal static class JavaReader
     /// ANTLR's two-stage parse: SLL prediction with a bail-out error strategy, which is fast and right for almost every
     /// file, then the full LL parse with error recovery only when that fails.
     /// </summary>
-    private static (CompilationunitContext Tree, IReadOnlyList<string> Errors) Parse(string text)
+    private static (CompilationunitContext Tree, CommonTokenStream Tokens, IReadOnlyList<string> Errors) Parse(string text)
+    {
+        var (tree, tokens, errors) = ParseTree(text);
+        tokens.Fill();
+        return (tree, tokens, errors);
+    }
+
+    private static (CompilationunitContext Tree, CommonTokenStream Tokens, IReadOnlyList<string> Errors) ParseTree(string text)
     {
         var errors = new Errors();
         var lexer = new JavaLexer(CharStreams.fromString(text));
@@ -93,7 +103,7 @@ internal static class JavaReader
         parser.ErrorHandler = new BailErrorStrategy();
         try
         {
-            return (parser.compilationunit(), errors.Messages);
+            return (parser.compilationunit(), tokens, errors.Messages);
         }
         catch (ParseCanceledException)
         {
@@ -102,7 +112,7 @@ internal static class JavaReader
             parser.AddErrorListener(errors);
             parser.ErrorHandler = new DefaultErrorStrategy();
             parser.Interpreter.PredictionMode = PredictionMode.LL;
-            return (parser.compilationunit(), errors.Messages);
+            return (parser.compilationunit(), tokens, errors.Messages);
         }
     }
 

@@ -32,6 +32,14 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
+        public string? Guidance(PolicyRuleElement rule) => (rule.Setting("Protection") ?? Unchanged) switch
+        {
+            Unchanged => "Don't add, change, rename or delete these files.",
+            ExistingFilesFrozen => "Don't change, rename or delete files that exist on the default branch; add new files instead.",
+            NoDelete => "Don't delete these files or move them out.",
+            _ => null
+        };
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
             var protection = rule.Setting("Protection") ?? Unchanged;

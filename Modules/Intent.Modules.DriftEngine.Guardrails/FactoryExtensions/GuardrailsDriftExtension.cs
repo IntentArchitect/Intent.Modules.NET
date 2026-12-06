@@ -28,12 +28,21 @@ namespace Intent.Modules.DriftEngine.Guardrails.FactoryExtensions
         [IntentManaged(Mode.Ignore)]
         public override IEnumerable<IPolicyRule> PolicyRules =>
         [
+            new AggregateBoundaries(),
             new BannedApi(),
             new ContractCompatibility(),
             new DependencyRestriction(),
+            new EndpointSecurity(),
             new Layers(),
+            new NamingAndPlacement(),
             new NewPackages(),
-            new ProtectedFiles()
+            new NoPlaceholders(),
+            new NoSwallowedExceptions(),
+            new ProtectedFiles(),
+            new ReadOnlyQueries(),
+            new RequiredShape(),
+            new Slices(),
+            new SuppressionsNeedAReason()
         ];
     }
 }

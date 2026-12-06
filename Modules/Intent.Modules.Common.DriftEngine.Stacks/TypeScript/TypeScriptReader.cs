@@ -306,6 +306,9 @@ internal static class TypeScriptReader
                     Namespaces = [module.Namespace],
                     Imports = [.. Imports(module, _modules), .. AutoImports(module, _modules, _exports)],
                     ReferencesOf = () => TypeScriptReferences.Of(module.File.Root),
+                    CommentsOf = () => module.File.Comments,
+                    CatchesOf = () => module.File.Catches(),
+                    SuppressionsOf = () => CodeComments.Suppressions(module.File.Comments, []),
                     // A Vue template's markup is read from its file; JSX's with the code, once every module is.
                     Markup = templates.GetValueOrDefault(module.File.Path) ?? module.Markup
                 };

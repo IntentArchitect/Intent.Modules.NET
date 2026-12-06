@@ -20,6 +20,66 @@ public sealed class InteractionsExtension : IDriftExtension
 }
 
 /// <summary>
+/// What reading what an element's code reaches needs, from a claim (<see cref="ClaimContext"/>) or a rule
+/// (<see cref="RuleContext"/>), so a rule reads the Entity Action reading's facts as a claim does.
+/// </summary>
+internal sealed record ReachContext(
+    CodeGraph Code,
+    ModelContext Model,
+    Func<IElement, MemberNode?> MemberOf,
+    Func<IElement, TypeNode?> TypeOf,
+    Func<IElement, IElement?> Owner,
+    Func<IElement, string, string?, object?> LocatedOf)
+{
+    public static ReachContext Of(ClaimContext context) =>
+        new(context.Code, context.Model, context.MemberOf, context.TypeOf, context.Owner, (element, kind, designer) => context.LocatedOf(element, kind, designer));
+
+    /// <param name="designer">The designer of the elements it reads the code of: <c>Services</c>.</param>
+    public static ReachContext Of(RuleContext context, string designer) =>
+        new(context.Code, context.Model, x => context.MemberOf(designer, x), x => context.TypeOf(designer, x), context.Owner,
+            (element, kind, other) => context.LocatedOf(other ?? designer, element, kind));
+}
+
+/// <summary>A Domain class an element's code creates, updates or deletes, and where (<see cref="EntityActions.WritesOf"/>).</summary>
+/// <param name="Entity">The Domain designer's class.</param>
+/// <param name="Action"><c>creates</c>, <c>updates</c> or <c>deletes</c>.</param>
+/// <param name="At">The code that does it.</param>
+public sealed record EntityWrite(IElement Entity, string Action, Span At);
+
+/// <summary>
+/// What an element's code does to the Domain designer's classes, as the Entity Action links are read
+/// (<see cref="EntityActionReader"/>), for a rule: a query that must not write, say.
+/// </summary>
+public static class EntityActions
+{
+    /// <summary>
+    /// The Domain classes the code of <paramref name="source"/> (an operation, a command or query, a handler) and what it
+    /// reaches creates, updates or deletes, each with where. Null when no code of it was located, so what it does can't be read.
+    /// </summary>
+    /// <param name="designer">The designer <paramref name="source"/> is in: <c>Services</c>.</param>
+    public static IReadOnlyList<EntityWrite>? WritesOf(RuleContext context, string designer, IElement source)
+    {
+        var reach = ReachContext.Of(context, designer);
+        var reached = Reach.From(reach, source, out var own);
+        if (own == 0)
+        {
+            return null;
+        }
+
+        var writes = new List<EntityWrite>();
+        foreach (var entity in context.Model.Elements("Domain", "Class"))
+        {
+            var acts = EntityActionReader.Act(reach, entity, null, reached);
+            writes.AddRange(new[] { ("creates", acts.Created), ("updates", acts.Updated), ("deletes", acts.Deleted) }
+                .Where(x => x.Item2 is not null)
+                .Select(x => new EntityWrite(entity, x.Item1, x.Item2!)));
+        }
+
+        return writes;
+    }
+}
+
+/// <summary>
 /// The code a link's source runs: its own methods, and every method of the code they call or a library they hand an object
 /// to calls back (<see cref="MessageCode.Runs"/>), transitively.
 /// </summary>
@@ -34,7 +94,10 @@ internal static class Reach
     public static IElement? Source(ClaimContext context, IAssociationEnd end) => context.Owner(end);
 
     /// <summary>The source's own methods (<see cref="MessageCode.Units"/>), then what they reach, nearest first.</summary>
-    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> From(ClaimContext context, IElement source, out int own)
+    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> From(ClaimContext context, IElement source, out int own) => From(ReachContext.Of(context), source, out own);
+
+    /// <summary>The source's own methods (<see cref="MessageCode.Units"/>), then what they reach, nearest first.</summary>
+    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> From(ReachContext context, IElement source, out int own)
     {
         var units = MessageCode.Units(context.Code, source, context.MemberOf, context.TypeOf, context.Owner, x => MessageCode.NamesOf(context.Model, x));
         own = units.Count;
@@ -81,8 +144,11 @@ internal static class Reach
     };
 
     /// <summary>What an element's existence claim located, in this claim's designer or another.</summary>
-    public static T? Located<T>(ClaimContext context, IElement element, string kind) where T : class =>
-        context.LocatedOf(element, kind) as T
+    public static T? Located<T>(ClaimContext context, IElement element, string kind) where T : class => Located<T>(ReachContext.Of(context), element, kind);
+
+    /// <summary>What an element's existence claim located, in the context's designer or another.</summary>
+    public static T? Located<T>(ReachContext context, IElement element, string kind) where T : class =>
+        context.LocatedOf(element, kind, null) as T
         ?? context.LocatedOf(element, kind, "Domain") as T
         ?? context.LocatedOf(element, kind, "Services") as T;
 
@@ -234,18 +300,53 @@ internal sealed class EntityActionReader : IClaimReader
         // A link to a constructor or operation acts on its class.
         var entity = target.SpecializationType == "Class" ? target : context.Owner(target) ?? target;
         var (verb, link) = Actions[context.Kind];
-        var reached = Reach.From(context, source, out var own);
+        var reach = ReachContext.Of(context);
+        var reached = Reach.From(reach, source, out var own);
         if (own == 0)
         {
             return ClaimReading.CantVerify("notFound", $"No method of the code is {Reach.Describe(context, source)}, so what it {verb} can't be read.");
         }
 
+        // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus.
+        var operation = target.SpecializationType == "Operation" ? target.Name : null;
+        var (created, deleted, updated, queried, called, loadedWithOwner, owners) = Act(reach, entity, operation, reached);
+        var at = operation is not null ? called : context.Kind switch
+        {
+            "intent.creates" => created,
+            "intent.deletes" => deleted,
+            "intent.updates" => updated,
+            _ => queried
+        };
+        if (at is { } found)
+        {
+            return ClaimReading.Compared("present", found, true);
+        }
+
+        var what = operation is not null ? $"no call of `{entity.Name}.{operation}` is made" : context.Kind switch
+        {
+            "intent.creates" => $"no `new {entity.Name}(...)`, and no add or insert of one, is made",
+            "intent.deletes" => $"no delete or remove of `{entity.Name}` is made",
+            "intent.updates" when queried is not null => $"`{entity.Name}` is loaded but never changed",
+            "intent.updates" when loadedWithOwner is not null => $"`{entity.Name}` is loaded with its {string.Join(" or ", owners.Select(x => $"`{x}`"))} but never changed",
+            "intent.updates" => $"`{entity.Name}` is neither updated nor saved, nor loaded and then changed",
+            _ => $"`{entity.Name}` is never read"
+        };
+        return ClaimReading.Compared("absent", reached[0].Member.At, false,
+            $"{Reach.Describe(context, source)} {verb} `{entity.Name}` in the model, but it isn't in the code: {what} in {Reach.Where(reached, own)} or the code's own methods it calls. Remove the {link} if the code is right.");
+    }
+
+    /// <summary>What the reached code does to the entity, and where: each action's first place, or null where it doesn't.</summary>
+    /// <param name="Owners">The entity's owners in its aggregate, by name.</param>
+    internal sealed record Acts(Span? Created, Span? Deleted, Span? Updated, Span? Queried, Span? Called, Span? LoadedWithOwner, IReadOnlyList<string> Owners);
+
+    /// <param name="operation">An operation of the entity the link names as the way it acts, which is then looked for as a call.</param>
+    /// <param name="reached">What the source's code reaches (<see cref="Reach.From(ReachContext, IElement, out int)"/>).</param>
+    internal static Acts Act(ReachContext context, IElement entity, string? operation, IReadOnlyList<(TypeNode Type, MemberNode Member)> reached)
+    {
         var located = Reach.Located<TypeNode>(context, entity, "type.exists");
         var repositories = Repositories(context, entity);
         var parts = Aggregate(entity, towardsParts: true).Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
         var owners = Aggregate(entity, towardsParts: false).Select(x => (x.Name, Repositories: Repositories(context, x))).ToList();
-        // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus.
-        var operation = target.SpecializationType == "Operation" ? target.Name : null;
         Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
         foreach (var (type, member) in reached)
         {
@@ -338,29 +439,7 @@ internal sealed class EntityActionReader : IClaimReader
         // A load, then a change, writes it back. A save alone changes nothing: the one a handler reaches may be another
         // context's (an integration event log's), and a unit of work commits whatever is tracked. A part's load is its owner's.
         updated ??= queried is not null || loadedWithOwner is not null ? changed : null;
-        var at = operation is not null ? called : context.Kind switch
-        {
-            "intent.creates" => created,
-            "intent.deletes" => deleted,
-            "intent.updates" => updated,
-            _ => queried
-        };
-        if (at is { } found)
-        {
-            return ClaimReading.Compared("present", found, true);
-        }
-
-        var what = operation is not null ? $"no call of `{entity.Name}.{operation}` is made" : context.Kind switch
-        {
-            "intent.creates" => $"no `new {entity.Name}(...)`, and no add or insert of one, is made",
-            "intent.deletes" => $"no delete or remove of `{entity.Name}` is made",
-            "intent.updates" when queried is not null => $"`{entity.Name}` is loaded but never changed",
-            "intent.updates" when loadedWithOwner is not null => $"`{entity.Name}` is loaded with its {string.Join(" or ", owners.Select(x => $"`{x.Name}`"))} but never changed",
-            "intent.updates" => $"`{entity.Name}` is neither updated nor saved, nor loaded and then changed",
-            _ => $"`{entity.Name}` is never read"
-        };
-        return ClaimReading.Compared("absent", reached[0].Member.At, false,
-            $"{Reach.Describe(context, source)} {verb} `{entity.Name}` in the model, but it isn't in the code: {what} in {Reach.Where(reached, own)} or the code's own methods it calls. Remove the {link} if the code is right.");
+        return new Acts(created, deleted, updated, queried, called, loadedWithOwner, owners.Select(x => x.Name).ToList());
     }
 
     private enum Touch
@@ -445,7 +524,7 @@ internal sealed class EntityActionReader : IClaimReader
     /// when it is only given one.
     /// </summary>
     /// <summary>The code of each Domain Repository the model gives the entity (its type is the entity), as its <c>type.exists</c> located it.</summary>
-    private static IReadOnlyList<TypeNode> Repositories(ClaimContext context, IElement entity) =>
+    private static IReadOnlyList<TypeNode> Repositories(ReachContext context, IElement entity) =>
         context.Model.Elements("Domain", "Repository")
             .Where(x => x.TypeReference?.Element?.Id == entity.Id)
             .Select(x => context.LocatedOf(x, "type.exists", "Domain") as TypeNode)

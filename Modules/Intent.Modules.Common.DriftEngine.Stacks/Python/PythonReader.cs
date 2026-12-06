@@ -77,7 +77,10 @@ internal static class PythonReader
                 Imports = Imports(file, project),
                 // Every Python module has the builtins without importing them.
                 BuildImports = ["builtins"],
-                ReferencesOf = () => PythonReferences.Of(file.Tree, file.Path)
+                ReferencesOf = () => PythonReferences.Of(file.Tree, file.Path),
+                CommentsOf = () => PythonComments.Of(file),
+                CatchesOf = () => PythonComments.Catches(file),
+                SuppressionsOf = () => PythonComments.Suppressions(file)
             });
         }
 

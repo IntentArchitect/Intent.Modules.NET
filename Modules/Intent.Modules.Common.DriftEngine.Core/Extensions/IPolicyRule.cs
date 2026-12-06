@@ -48,6 +48,14 @@ public interface IPolicyRule
     /// scope leaves out or reads for context stand.
     /// </summary>
     bool IsFileRule => false;
+
+    /// <summary>
+    /// The rule as the architecture guidance file states it to an agent (guardrails plan, decision 29): one or two short
+    /// sentences, from its settings, saying what code here must or must not do and what to do instead, such as "Don't use
+    /// `System.DateTime.Now`; use `TimeProvider` instead." The file adds its name, reason, Filter and exceptions, so leave
+    /// them out. Null states it by its name alone. Settings it can't use give null rather than throwing: the run reports them.
+    /// </summary>
+    string? Guidance(PolicyRuleElement rule) => null;
 }
 
 /// <summary>Code, or a model element, that breaks a policy rule.</summary>
@@ -87,9 +95,10 @@ public sealed record RuleViolation(Span At, string Key, string Message)
 public sealed class PolicyRuleElement
 {
     private readonly RuleElement _rule;
-    private readonly CodeScope _scope;
+    private readonly CodeScope? _scope;
 
-    internal PolicyRuleElement(RuleElement rule, CodeScope scope)
+    /// <param name="scope">The run's code, or null where none is read, as for the architecture guidance file.</param>
+    internal PolicyRuleElement(RuleElement rule, CodeScope? scope)
     {
         _rule = rule;
         _scope = scope;
@@ -126,7 +135,7 @@ public sealed class PolicyRuleElement
     public bool Covers(string path) => _rule.Covers(path);
 
     /// <summary>The files it checks: those it covers that the Drift Scope reads and checks, in path order.</summary>
-    public IReadOnlyList<string> Files => _scope.Files.Where(x => _rule.Covers(x) && _scope.Checks(x)).ToList();
+    public IReadOnlyList<string> Files => _scope is null ? [] : _scope.Files.Where(x => _rule.Covers(x) && _scope.Checks(x)).ToList();
 
     /// <summary>A setting's text, trimmed; null when it is unset or blank.</summary>
     public string? Setting(string property) => RuleModel.Text(_rule.Settings, property);

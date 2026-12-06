@@ -7,7 +7,12 @@
   <description>The drift engine: compares a designer's model with hand-written code through stack packs, within a modelled Drift Scope, and reports through Intent.Common.DriftReporting.</description>
   <authors>Intent Architect</authors>
   <iconUrl>data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAACi0lEQVR4AeyYz2sTQRTHv7OtHsSmsStevYg3QVDvgkKppwQvIoj0H1CUBHtUT0oj1L9AT4pY255qFAW969mbosdCmx94aZvs9L2lgWyyu9lsXjJD2WG+uzszb968z3ssS+LgiLQMxLZCWleRBubntrHwmu/DJMsqkBoK+RacKgHcbQFfm7jm0nOibg0IQ3jY/UxRXyFRdy7uY/pLUhgrQPohiMPvyWGMg0RD+CR0SQZjFGQwBHH4fTCMMZDkED4JXeJhjIBs4epJerFXNfQ5Uu1QexRtX6e1PdKhjTq7j+PveH+voRGQM/j238XH66dRnetIwXmDkKZovmPDd5f28X70NCMgPTGIDDMQkTQKOskqIphMEVexFZkpvjg/W6z8GJsKlUsiFOQkFmRKt0+QDR82FinoGfIv0mNBRE6YkBNJkAmFHH5MBhKeF3OzqSuilH4C6KVRpI61f0uhpwaBN73SWC8/H0W190v/zINIRSDkJ31FugLYxo3FHSw8GkWAd6HL5dCPIiBA+54Gno0iQPFHF2mbEEja4+X2ZSByuZTxlFUkmMepX4D+OR7hb/Cs8JFIRVxs3nZRvTwebT4ODz04KwISdGlmlIGYyXv0qVlFonNjZiVQkXxxeZH+MdnpyFPqe1RYnmr96djNFpa3cjcr81G2k5gPgNTXy6/oB9NT+h7k6fBTCipH99BOa74NtM5pqPvND6VPoYbpJofeFQDh3fW18opSeEgwmsex0rqtoe40N0pvY+0msNgHwmcmgrEIgmMOBeGFWBjLIDjeSBBeDIWxEIJjjQVhgwCMpRAc50AQNvJhtHoAR92y4cXmmHqVCIQ31TdKLxtrpVV+tlGJQWwMvjumIwNyAAAA//9bSjKjAAAABklEQVQDADITs3RqoA4zAAAAAElFTkSuQmCC</iconUrl>
-  <templates></templates>
+  <templates>
+    <template id="Intent.Common.DriftEngine.ArchitectureGuidance" externalReference="367ff4d0-8634-4c9b-9988-972c269c5b06">
+      <role>AI.Context.Instructions</role>
+      <location></location>
+    </template>
+  </templates>
   <decorators></decorators>
   <factoryExtensions>
     <factoryExtension id="Intent.Common.DriftEngine.DriftEngineReporter" externalReference="d07782de-f1dc-422f-8a46-3cf013ed9901" />

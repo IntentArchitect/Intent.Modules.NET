@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Intent.Configuration;
 using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Extensions;
@@ -47,10 +48,10 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
         /// project's Relative Location, and a Visual Studio solution or solution folder, which is no folder of its own. Drift
         /// Scope rows and rule elements are placed on these elements, so their paths must be the real ones, not their names.
         /// </summary>
-        private static IReadOnlyDictionary<string, string> FolderPaths(IApplication application, string output)
+        internal static IReadOnlyDictionary<string, string> FolderPaths(IEnumerable<IOutputTarget> targets, string output)
         {
             var paths = new Dictionary<string, string>();
-            foreach (var target in application.OutputTargets)
+            foreach (var target in targets)
             {
                 if (string.IsNullOrEmpty(target.Id) || string.IsNullOrEmpty(target.Location) || paths.ContainsKey(target.Id))
                 {
@@ -80,12 +81,20 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
         /// The folder as findings name it, from the folder holding the solution's <c>.isln</c>, as the drift report's path is
         /// given (<c>intent/Ordering/known-violations</c>): the same on every machine.
         /// </summary>
-        private static string Shown(IApplication application, string folder)
+        internal static string Shown(string solutionRoot, string folder)
         {
-            var solution = Path.GetFullPath(application.GetSolutionConfig().SolutionRootLocation).TrimEnd('/', '\\');
+            var solution = Path.GetFullPath(solutionRoot).TrimEnd('/', '\\');
             var parent = Path.GetDirectoryName(solution) ?? solution;
-            return Path.GetRelativePath(parent, Path.GetFullPath(folder)).Replace('\\', '/');
+            var shown = Path.GetRelativePath(parent, Path.GetFullPath(folder)).Replace('\\', '/');
+            return shown == "." ? "" : shown;
         }
+
+        /// <summary>The application's output folder, absolute.</summary>
+        internal static string OutputFolder(IApplicationConfig config) => Path.GetFullPath(Path.Combine(config.DirectoryPath, config.OutputLocation));
+
+        /// <summary>The Codebase Structure designer's packages the application owns, where its rule elements are.</summary>
+        internal static IReadOnlyList<IPackage> CodebaseStructure(IMetadataManager metadata, string applicationId) =>
+            metadata.GetDesigner(applicationId, DesignerIds["Codebase Structure"])?.Packages.Where(x => x.ApplicationId == applicationId).ToList() ?? new List<IPackage>();
 
         /// <param name="context">The drift report's context.</param>
         /// <param name="extensions">The extensions installed modules registered; they run after the stock ones, so theirs win.</param>
@@ -95,7 +104,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             var started = Stopwatch.GetTimestamp();
             var application = context.Application;
             var config = application.GetApplicationConfig();
-            var output = Path.GetFullPath(Path.Combine(config.DirectoryPath, config.OutputLocation));
+            var output = OutputFolder(config);
             var designers = new Dictionary<string, IReadOnlyList<IPackage>>();
             var references = new Dictionary<string, IReadOnlyList<IPackage>>();
             var all = StockExtensions.With(node).Concat(extensions).ToList();
@@ -140,11 +149,11 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 result = DriftEngine.Run(new DriftInput(designers, output, StockPacks.Select(x => Pack.Stock(x)).ToList(), all)
                 {
                     References = references,
-                    FolderPaths = FolderPaths(application, output),
+                    FolderPaths = FolderPaths(application.OutputTargets, output),
                     KeepCode = true,
                     CancellationToken = CancellationToken.None,
                     KnownViolations = KnownViolations(knownFolder),
-                    KnownViolationsFolder = Shown(application, knownFolder),
+                    KnownViolationsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, knownFolder),
                     MetadataFolder = Path.Combine(config.DirectoryPath, "Intent.Metadata"),
                     Solution = solution
                 });

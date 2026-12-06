@@ -935,6 +935,30 @@ public sealed class FileNode
 
     /// <summary>Its reader records the names its code refers to, so no <see cref="References"/> means its code names none.</summary>
     public bool ReferencesKnown => ReferencesOf is not null;
+
+    private IReadOnlyList<CommentNode>? _comments;
+
+    /// <summary>Its comments, in the order written (<see cref="CommentNode"/>). Empty from a reader that doesn't record them.</summary>
+    public IReadOnlyList<CommentNode> Comments => _comments ??= CommentsOf?.Invoke() ?? [];
+
+    /// <summary>Gives <see cref="Comments"/> the first time they are read: only a rule about them reads them.</summary>
+    public Func<IReadOnlyList<CommentNode>>? CommentsOf { get; init; }
+
+    private IReadOnlyList<CatchNode>? _catches;
+
+    /// <summary>Its <c>catch</c> and <c>except</c> clauses, in the order written (<see cref="CatchNode"/>).</summary>
+    public IReadOnlyList<CatchNode> Catches => _catches ??= CatchesOf?.Invoke() ?? [];
+
+    /// <summary>Gives <see cref="Catches"/> the first time they are read.</summary>
+    public Func<IReadOnlyList<CatchNode>>? CatchesOf { get; init; }
+
+    private IReadOnlyList<SuppressionNode>? _suppressions;
+
+    /// <summary>What turns a check off in it, in the order written (<see cref="SuppressionNode"/>).</summary>
+    public IReadOnlyList<SuppressionNode> Suppressions => _suppressions ??= SuppressionsOf?.Invoke() ?? [];
+
+    /// <summary>Gives <see cref="Suppressions"/> the first time they are read.</summary>
+    public Func<IReadOnlyList<SuppressionNode>>? SuppressionsOf { get; init; }
 }
 
 /// <summary>A span of a file its reader couldn't parse cleanly, and the parser's diagnostic.</summary>
@@ -960,6 +984,37 @@ public sealed record NameRefNode(string Text, bool IsType, Span At)
     /// <summary>It names an attribute, which C# lets the code write without its <c>Attribute</c> suffix.</summary>
     public bool IsAttribute { get; init; }
 }
+
+/// <summary>A comment in the code (code-reader.md, comments), in any language.</summary>
+/// <param name="Text">
+/// Its text without its delimiters (<c>//</c>, <c>/*</c> and <c>*/</c>, <c>#</c>, a documentation comment's <c>///</c> or
+/// leading <c>*</c>), each line trimmed, lines joined with <c>\n</c>: <c>TODO: page the results</c>.
+/// </param>
+/// <param name="At">Where it is written, from its first delimiter to its end.</param>
+public sealed record CommentNode(string Text, Span At);
+
+/// <summary>A <c>catch</c> or <c>except</c> clause (code-reader.md, catches), in any language.</summary>
+/// <param name="At">Where it is written, from its keyword to the end of its body.</param>
+/// <param name="Caught">What it catches, as written (<c>HttpRequestException</c>); null for one that catches everything.</param>
+/// <param name="Empty">
+/// Its body does nothing and says nothing: no statement (Python's <c>pass</c> or <c>...</c> are none) and no comment, so the
+/// exception is dropped without a word of why.
+/// </param>
+public sealed record CatchNode(Span At, string? Caught, bool Empty);
+
+/// <summary>
+/// Code that turns a check off (code-reader.md, suppressions): C#'s <c>#pragma warning disable</c> and
+/// <c>[SuppressMessage]</c>, Java's <c>@SuppressWarnings</c>, and the comments a tool reads as one (<c>eslint-disable</c>,
+/// <c>@ts-ignore</c>, <c>noqa</c>, <c>type: ignore</c>, <c>pylint: disable</c>, <c>NOSONAR</c>, <c>ReSharper disable</c>).
+/// </summary>
+/// <param name="At">Where it is written.</param>
+/// <param name="Text">It as written, whitespace normalised, without its reason: <c>#pragma warning disable CS0618</c>.</param>
+/// <param name="Reason">
+/// Why, as the code gives it: its own justification (<c>Justification = "..."</c>, eslint's <c>-- ...</c>, the text after
+/// <c>@ts-expect-error</c> or a <c>noqa</c>'s codes), else a comment after it on its line, else a comment on the line above
+/// that turns nothing off. Null when the code gives none (a <c>[SuppressMessage]</c>'s <c>&lt;Pending&gt;</c> is none).
+/// </param>
+public sealed record SuppressionNode(Span At, string Text, string? Reason);
 
 /// <summary>
 /// A dependency a package file declares (code-reader.md, Package files), as its ecosystem reads it

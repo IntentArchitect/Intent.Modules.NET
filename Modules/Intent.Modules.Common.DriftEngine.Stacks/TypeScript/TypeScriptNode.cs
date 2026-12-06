@@ -145,6 +145,27 @@ public sealed class TypeScriptFile
     /// <summary>What the parser couldn't read, with where; empty when it read it all.</summary>
     public IReadOnlyList<string> Errors { get; internal init; } = [];
 
+    private IReadOnlyList<CommentNode>? _comments;
+
+    /// <summary>Its comments: what lies between its tokens is whitespace and comments only.</summary>
+    public IReadOnlyList<CommentNode> Comments => _comments ??= CodeComments.Between(Text, _tokens, SpanOf);
+
+    /// <summary>
+    /// Its <c>catch</c> clauses (<see cref="FileNode.Catches"/>): TypeScript's catch everything, so none names what it
+    /// catches, and one is empty when its block has no statement and no comment, one after its closing brace on that line
+    /// included.
+    /// </summary>
+    public IReadOnlyList<CatchNode> Catches() =>
+        Root.Descendants().Where(x => x.Is("CatchClause") && x["block"] is not null)
+            .Select(x =>
+            {
+                var block = x["block"]!;
+                var close = block.Span.EndLine ?? block.Span.Line;
+                var commented = Comments.Any(c => (c.At.Line, c.At.Column ?? 0).CompareTo((block.Span.Line, block.Span.Column ?? 0)) > 0 && c.At.Line <= close);
+                return new CatchNode(x.Span, null, block.List("statements").Count == 0 && !commented);
+            })
+            .ToList();
+
     /// <summary>The canonical text of the code between two positions: its tokens, with only the spaces words need.</summary>
     public string Canonical(int start, int end)
     {

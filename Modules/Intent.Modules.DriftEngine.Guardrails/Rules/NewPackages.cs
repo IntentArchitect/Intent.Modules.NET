@@ -30,6 +30,18 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public bool NeedsBase(PolicyRuleElement rule) => !IsAllowlist(rule);
 
+        public string? Guidance(PolicyRuleElement rule)
+        {
+            if (IsAllowlist(rule))
+            {
+                var allowed = rule.Lines("Allowed");
+                return allowed.Count == 0 ? null : $"Use only these packages: {Prose.List(Prose.Quoted(allowed))}. Ask the user before adding another.";
+            }
+
+            var majors = string.Equals(rule.Setting("Major Upgrades"), "true", StringComparison.OrdinalIgnoreCase);
+            return $"Ask the user before adding a package{(majors ? " or moving one to a new major version" : "")}.";
+        }
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
             var all = context.Code.Dependencies;

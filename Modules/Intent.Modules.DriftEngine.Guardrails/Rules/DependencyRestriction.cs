@@ -32,11 +32,24 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Guidance(PolicyRuleElement rule)
+        {
+            var (namespaces, packages, projects) = Restricted(rule);
+            var parts = new[] { (namespaces, "namespace"), (packages, "package"), (projects, "project") }
+                .Where(x => x.Item1.Count > 0)
+                .Select(x => Prose.The(x.Item1, x.Item2))
+                .ToList();
+            return parts.Count == 0 ? null : $"Code here may not use {Prose.List(parts, "or")}: depend on an abstraction here instead.";
+        }
+
+        private static (List<string> Namespaces, List<string> Packages, List<string> Projects) Restricted(PolicyRuleElement rule) => (
+            rule.Lines("Namespaces").Select(x => x.TrimEnd('.', '*')).Where(x => x.Length > 0).Distinct(StringComparer.Ordinal).ToList(),
+            rule.Lines("Packages").Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+            rule.Lines("Projects").Select(ProjectName).Distinct(StringComparer.OrdinalIgnoreCase).ToList());
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
-            var namespaces = rule.Lines("Namespaces").Select(x => x.TrimEnd('.', '*')).Where(x => x.Length > 0).Distinct(StringComparer.Ordinal).ToList();
-            var packages = rule.Lines("Packages").Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            var projects = rule.Lines("Projects").Select(ProjectName).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var (namespaces, packages, projects) = Restricted(rule);
             if (namespaces.Count + packages.Count + projects.Count == 0)
             {
                 throw new ArgumentException("it restricts nothing. List the namespaces, packages or projects code here may not use");

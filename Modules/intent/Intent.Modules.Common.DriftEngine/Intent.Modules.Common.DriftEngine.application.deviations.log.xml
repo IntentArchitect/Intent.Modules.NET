@@ -2,15 +2,6 @@
 <deviationsLog>
   <files>
     <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#d07782de-f1dc-422f-8a46-3cf013ed9901</correlationId>
-      <path>FactoryExtensions/DriftEngineReporter.cs</path>
-      <count>6</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2026-11-16T15:31:46.2673771Z</updatedAt>
-      <deviationsHash>E59D893735470D2A05B125CAAA49F538A63BE205E3444C8F5A1EF2321BAAB201</deviationsHash>
-    </file>
-    <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#a522f599-129d-4f12-95ce-06cccfe8c011</correlationId>
       <path>Migrations/Migration_02_00_00_Pre_00.cs</path>
       <count>4</count>

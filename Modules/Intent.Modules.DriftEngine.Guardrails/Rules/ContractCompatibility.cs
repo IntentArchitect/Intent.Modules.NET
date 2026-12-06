@@ -45,6 +45,10 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
+        public string Guidance(PolicyRuleElement rule) =>
+            "The endpoints and messages served from here change only additively: a request may gain optional fields, a response or message any field. " +
+            "To change or remove one, add a new API version, or deprecate it first; preview versions may change freely.";
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
             var changeBase = context.Base!;
@@ -87,6 +91,16 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
             return violations;
         }
+
+        /// <summary>An endpoint as a finding names it: its verb and route, with its service's route prefix (<c>`GET api/orders/{}`</c>).</summary>
+        internal static string LabelOf(DesignerModel model, ModelNode endpoint) => EndpointShape.Of(model, endpoint).Label;
+
+        /// <summary>The model elements whose claims read code a rule covers, by id: the endpoints and messages served from its folder.</summary>
+        internal static IReadOnlySet<string> Served(RuleContext context, PolicyRuleElement rule) =>
+            context.Claims
+                .Where(x => x.Designer == ServicesDesigner && x.Reading?.At is { File.Length: > 0 } span && rule.Covers(span.File))
+                .Select(x => x.Element)
+                .ToHashSet(StringComparer.Ordinal);
 
         private static void Endpoint(DesignerModel now, DesignerModel then, ModelNode was, string anchor, string at, List<RuleViolation> violations)
         {

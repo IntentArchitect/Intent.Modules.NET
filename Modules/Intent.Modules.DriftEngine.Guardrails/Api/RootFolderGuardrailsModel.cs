@@ -49,5 +49,53 @@ namespace Intent.DriftEngine.Guardrails.Api
             .Select(x => new ContractCompatibilityModel(x))
             .ToList();
 
+        [IntentManaged(Mode.Fully)]
+        public IList<NamingAndPlacementModel> NamingAndPlacements => UnderlyingPackage.ChildElements
+            .GetElementsOfType(NamingAndPlacementModel.SpecializationTypeId)
+            .Select(x => new NamingAndPlacementModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<RequiredShapeModel> RequiredShapes => UnderlyingPackage.ChildElements
+            .GetElementsOfType(RequiredShapeModel.SpecializationTypeId)
+            .Select(x => new RequiredShapeModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<EndpointSecurityModel> EndpointSecurities => UnderlyingPackage.ChildElements
+            .GetElementsOfType(EndpointSecurityModel.SpecializationTypeId)
+            .Select(x => new EndpointSecurityModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<ReadOnlyQueriesModel> ReadOnlyQueries => UnderlyingPackage.ChildElements
+            .GetElementsOfType(ReadOnlyQueriesModel.SpecializationTypeId)
+            .Select(x => new ReadOnlyQueriesModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<AggregateBoundariesModel> AggregateBoundaries => UnderlyingPackage.ChildElements
+            .GetElementsOfType(AggregateBoundariesModel.SpecializationTypeId)
+            .Select(x => new AggregateBoundariesModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<SuppressionsNeedAReasonModel> SuppressionsNeedAReasons => UnderlyingPackage.ChildElements
+            .GetElementsOfType(SuppressionsNeedAReasonModel.SpecializationTypeId)
+            .Select(x => new SuppressionsNeedAReasonModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<NoPlaceholdersModel> NoPlaceholders => UnderlyingPackage.ChildElements
+            .GetElementsOfType(NoPlaceholdersModel.SpecializationTypeId)
+            .Select(x => new NoPlaceholdersModel(x))
+            .ToList();
+
+        [IntentManaged(Mode.Fully)]
+        public IList<NoSwallowedExceptionsModel> NoSwallowedExceptions => UnderlyingPackage.ChildElements
+            .GetElementsOfType(NoSwallowedExceptionsModel.SpecializationTypeId)
+            .Select(x => new NoSwallowedExceptionsModel(x))
+            .ToList();
+
     }
 }

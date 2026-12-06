@@ -123,6 +123,12 @@ public interface IOptInRule
     string? RuleType => null;
 
     /// <summary>
+    /// A module's own rule type as the architecture guidance file states it (<see cref="IPolicyRule.Guidance"/>): what must
+    /// be modelled, in a sentence. Null states it by its element's name alone. The stock rules are stated by Must Be Modelled.
+    /// </summary>
+    string? Guidance => null;
+
+    /// <summary>
     /// What it finds, in checked code (<see cref="CodeScope.Checks"/>). <see cref="RuleContext.IsLocated(TypeNode)"/> and its
     /// overloads say what the claims located.
     /// </summary>

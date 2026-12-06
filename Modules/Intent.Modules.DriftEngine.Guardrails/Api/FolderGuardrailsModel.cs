@@ -49,5 +49,50 @@ namespace Intent.DriftEngine.Guardrails.Api
             .Select(x => new ContractCompatibilityModel(x))
             .ToList();
 
+        public IList<SlicesModel> Slices => _element.ChildElements
+            .GetElementsOfType(SlicesModel.SpecializationTypeId)
+            .Select(x => new SlicesModel(x))
+            .ToList();
+
+        public IList<NamingAndPlacementModel> NamingAndPlacements => _element.ChildElements
+            .GetElementsOfType(NamingAndPlacementModel.SpecializationTypeId)
+            .Select(x => new NamingAndPlacementModel(x))
+            .ToList();
+
+        public IList<RequiredShapeModel> RequiredShapes => _element.ChildElements
+            .GetElementsOfType(RequiredShapeModel.SpecializationTypeId)
+            .Select(x => new RequiredShapeModel(x))
+            .ToList();
+
+        public IList<EndpointSecurityModel> EndpointSecurities => _element.ChildElements
+            .GetElementsOfType(EndpointSecurityModel.SpecializationTypeId)
+            .Select(x => new EndpointSecurityModel(x))
+            .ToList();
+
+        public IList<ReadOnlyQueriesModel> ReadOnlyQueries => _element.ChildElements
+            .GetElementsOfType(ReadOnlyQueriesModel.SpecializationTypeId)
+            .Select(x => new ReadOnlyQueriesModel(x))
+            .ToList();
+
+        public IList<AggregateBoundariesModel> AggregateBoundaries => _element.ChildElements
+            .GetElementsOfType(AggregateBoundariesModel.SpecializationTypeId)
+            .Select(x => new AggregateBoundariesModel(x))
+            .ToList();
+
+        public IList<SuppressionsNeedAReasonModel> SuppressionsNeedAReasons => _element.ChildElements
+            .GetElementsOfType(SuppressionsNeedAReasonModel.SpecializationTypeId)
+            .Select(x => new SuppressionsNeedAReasonModel(x))
+            .ToList();
+
+        public IList<NoPlaceholdersModel> NoPlaceholders => _element.ChildElements
+            .GetElementsOfType(NoPlaceholdersModel.SpecializationTypeId)
+            .Select(x => new NoPlaceholdersModel(x))
+            .ToList();
+
+        public IList<NoSwallowedExceptionsModel> NoSwallowedExceptions => _element.ChildElements
+            .GetElementsOfType(NoSwallowedExceptionsModel.SpecializationTypeId)
+            .Select(x => new NoSwallowedExceptionsModel(x))
+            .ToList();
+
     }
 }

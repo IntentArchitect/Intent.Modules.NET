@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Intent.Modules.Common.DriftEngine;
+using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
 using Intent.Modules.Common.DriftEngine.Stacks;
 using Intent.Modules.Common.DriftEngine.Tests.Harness;
@@ -43,6 +44,21 @@ internal static class GuardrailsRun
     /// <summary>The engine run over a folder's files as they are, with the Root Folder reading <c>src/**</c>.</summary>
     public static RunResult RunIn(string root, string elements, string associations = "")
     {
+        var packs = new[] { "intent.core" }.Select(Pack.Stock).OfType<Pack>().ToList();
+        return Common.DriftEngine.DriftEngine.Run(new DriftInput(FixtureModel.Build(CodebaseStructure(elements, associations)), root, packs, Extensions()));
+    }
+
+    /// <summary>The architecture guidance file of the <c>Shop</c> application, whose Root Folder holds the given elements.</summary>
+    public static string? Guidance(string elements, string associations = "") =>
+        ArchitectureGuidance.Write("Shop", FixtureModel.Build(CodebaseStructure(elements, associations)).GetValueOrDefault("Codebase Structure"),
+            new Dictionary<string, string>(), Extensions());
+
+    private static List<Common.DriftEngine.Extensions.IDriftExtension> Extensions() =>
+        StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new GuardrailsDriftExtension()).ToList();
+
+    /// <summary>A Codebase Structure whose Root Folder reads <c>src/**</c> and holds the given elements, with the given associations.</summary>
+    private static JsonNode CodebaseStructure(string elements, string associations)
+    {
         var model = JsonNode.Parse("""
             {
               "designers": {
@@ -57,9 +73,7 @@ internal static class GuardrailsRun
             """)!;
         model["designers"]!["Codebase Structure"]!["packages"]![0]!["elements"] = JsonNode.Parse($"[ {elements} ]");
         model["designers"]!["Codebase Structure"]!["associations"] = JsonNode.Parse($"[ {associations} ]");
-        var packs = new[] { "intent.core" }.Select(Pack.Stock).OfType<Pack>().ToList();
-        var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new GuardrailsDriftExtension()).ToList();
-        return Common.DriftEngine.DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions));
+        return model;
     }
 
     /// <summary>
@@ -90,6 +104,37 @@ internal static class GuardrailsRun
             MetadataFolder = metadataFolder,
             Solution = solution ?? []
         });
+    }
+
+    /// <summary>
+    /// The engine run over files written to a temporary folder, with designers besides the Codebase Structure given as fixture
+    /// JSON by name (<c>{ "Domain": { "packages": [...] }, "Services": {...} }</c>), their claims read by the stock readers.
+    /// </summary>
+    public static RunResult RunWithModel(string designers, string elements, params (string Path, string Source)[] files)
+    {
+        var root = Directory.CreateTempSubdirectory("guardrails-").FullName;
+        try
+        {
+            foreach (var (path, source) in files)
+            {
+                var file = Path.Combine(root, path);
+                Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+                File.WriteAllText(file, source);
+            }
+
+            var model = CodebaseStructure(elements, "");
+            foreach (var (name, designer) in JsonNode.Parse(designers)!.AsObject())
+            {
+                model["designers"]![name] = designer!.DeepClone();
+            }
+
+            var packs = new[] { "intent.core", "intent.domain", "intent.services" }.Select(Pack.Stock).OfType<Pack>().ToList();
+            return Common.DriftEngine.DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, StockExtensions.All.Append(new GuardrailsDriftExtension()).ToList()));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     /// <summary>Another application of the solution: its Services designer as fixture JSON, its code in <paramref name="outputFolder"/>.</summary>

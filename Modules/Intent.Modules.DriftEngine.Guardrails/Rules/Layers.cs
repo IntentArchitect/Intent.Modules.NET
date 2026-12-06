@@ -34,6 +34,19 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Guidance(PolicyRuleElement rule)
+        {
+            var allowed = (rule.Element.AssociatedElements ?? [])
+                .Where(x => x.Association is { SpecializationType: MayDependOn } association && IsTarget(association, x))
+                .Select(x => x.TypeReference?.Element?.Name)
+                .OfType<string>()
+                .OrderBy(x => x, StringComparer.Ordinal)
+                .ToList();
+            return allowed.Count == 0
+                ? "Its code may use only its own code and code in no Layer."
+                : $"Its code may use only its own code, {Prose.The(allowed, "Layer")} and code in no Layer. Ask the user before adding a May Depend On.";
+        }
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
             var layers = context.Rules(RuleTypeName);
@@ -47,9 +60,6 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             bool Mine(string path) => OwnerOf(path)?.Id == rule.Id;
 
             var allowed = Allowed(rule.Element);
-            var declaring = code.Files.SelectMany(x => x.Namespaces.Select(ns => (Namespace: ns, File: x.Path)))
-                .GroupBy(x => x.Namespace, StringComparer.Ordinal)
-                .ToDictionary(x => x.Key, x => x.Select(y => y.File).ToList(), StringComparer.Ordinal);
 
             // The Layer a use of these files breaks: none where they are its own, an allowed Layer's or no Layer's.
             PolicyRuleElement? Breaks(IEnumerable<string> files)
@@ -60,48 +70,11 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                     : reached.OrderBy(x => x.Name, StringComparer.Ordinal).First();
             }
 
-            var violations = new List<RuleViolation>();
             var files = rule.Files.Where(Mine).ToHashSet(StringComparer.Ordinal);
-            foreach (var file in code.Files.Where(x => files.Contains(x.Path)))
-            {
-                foreach (var import in file.Imports)
-                {
-                    if (Breaks(Reached(code, declaring, import)) is { } other)
-                    {
-                        violations.Add(new RuleViolation(import.At, $"{other.Name} {import.Target}", Message($"`{import.Text}`", rule, other)));
-                    }
-                }
-
-                var aliases = file.Imports.Where(x => x.Alias is not null).Select(x => x.Alias!).ToHashSet(StringComparer.Ordinal);
-                var imported = file.Imports.Select(x => x.Target).ToHashSet(StringComparer.Ordinal);
-                foreach (var reference in file.References)
-                {
-                    // A name an alias qualifies, or one qualified by a namespace the file imports, is the import's finding.
-                    var dot = reference.Text.IndexOf('.');
-                    if (dot < 0 || aliases.Contains(reference.Text[..dot]) || Namespace(declaring, reference.Text) is not { } ns || imported.Contains(ns))
-                    {
-                        continue;
-                    }
-
-                    if (Breaks(declaring[ns]) is { } other)
-                    {
-                        violations.Add(new RuleViolation(reference.At, $"{other.Name} {ns}", Message($"`{reference.Text}`", rule, other)));
-                    }
-                }
-            }
-
-            var packageFiles = code.Dependencies.Keys.Where(x => rule.Covers(x) && Mine(x)).OrderBy(x => x, StringComparer.Ordinal).ToList();
-            foreach (var packageFile in packageFiles)
-            {
-                foreach (var dependency in code.Dependencies[packageFile].Where(x => x.Kind == "project"))
-                {
-                    if (Breaks([dependency.Name]) is { } other)
-                    {
-                        violations.Add(new RuleViolation(dependency.At, $"{other.Name} {dependency.Name}",
-                            Message($"`{packageFile}`'s reference to the project `{dependency.Name}`", rule, other)));
-                    }
-                }
-            }
+            var packageFiles = code.Dependencies.Keys.Where(x => rule.Covers(x) && Mine(x)).ToList();
+            var violations = CodeUses.Of(code, files, packageFiles, Breaks)
+                .Select(x => new RuleViolation(x.At, $"{x.Other.Name} {x.Target}", Message(x.Written, rule, x.Other)))
+                .ToList();
 
             if (files.Count == 0 && packageFiles.Count == 0)
             {
@@ -122,45 +95,6 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         private static bool IsTarget(IAssociation association, IAssociationEnd end) =>
             ReferenceEquals(association.TargetEnd, end) || association.TargetEnd?.Id == end.Id && association.SourceEnd?.Id != end.Id;
-
-        /// <summary>
-        /// The in-scope files an import reaches: the file its module resolves to; the type it names; the files declaring the
-        /// namespace it imports, or, for a type the graph doesn't hold, the namespace it is in. None for a library's.
-        /// </summary>
-        private static IEnumerable<string> Reached(CodeGraph code, IReadOnlyDictionary<string, List<string>> declaring, ImportNode import)
-        {
-            if (import.File is { } file)
-            {
-                return [file];
-            }
-
-            if (code.TypeOf(import) is { } type)
-            {
-                return type.Files;
-            }
-
-            if (declaring.TryGetValue(import.Target, out var files))
-            {
-                return files;
-            }
-
-            var dot = import.Target.LastIndexOf('.');
-            return dot > 0 && !import.Wildcard && declaring.TryGetValue(import.Target[..dot], out var parent) ? parent : [];
-        }
-
-        /// <summary>The longest namespace some file declares that a name is written inside: <c>Shop.Infrastructure</c> for <c>Shop.Infrastructure.Context.Save</c>.</summary>
-        private static string? Namespace(IReadOnlyDictionary<string, List<string>> declaring, string text)
-        {
-            for (var end = text.LastIndexOf('.'); end > 0; end = text.LastIndexOf('.', end - 1))
-            {
-                if (declaring.ContainsKey(text[..end]))
-                {
-                    return text[..end];
-                }
-            }
-
-            return null;
-        }
 
         private static string Message(string written, PolicyRuleElement layer, PolicyRuleElement other) =>
             $"{written} uses the `{other.Name}` Layer's code, and the `{layer.Name}` Layer may not depend on `{other.Name}`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `{layer.Name}` to `{other.Name}` changes the architecture, so ask before adding one.";

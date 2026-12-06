@@ -2,7 +2,9 @@
 
 Rule types for the drift engine (Intent.Common.DriftEngine): conventions and architecture a team wants enforced in its code, beyond what the model states, checked on every Software Factory run and reported in the drift report like any drift. An agent running the Software Factory in its loop sees each finding, with the rule's reason and what to do instead, and fixes it.
 
-Each rule type is an element in the Codebase Structure designer: right-click the Root Folder, a Folder or a project and choose New Banned API, New Dependency Restriction, New Packages, New Protected Files or New Contract Compatibility, or, on a Folder or project, New Layer.
+Each rule type is an element in the Codebase Structure designer: right-click the Root Folder, a Folder or a project and choose New and the rule type. Layer and Slices are offered on a Folder or project only.
+
+Every active rule is also listed, with where it applies, why and what to do instead, in the architecture guidance file the drift engine writes for AI agents (`.agents/instructions/architecture-guidance-<application>.md`), so an agent follows the rules as it writes code.
 
 - **Where it sits is its scope.** A rule covers its folder or project and everything below it. Banned API, Dependency Restriction and Layer look at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
@@ -116,9 +118,51 @@ A field is compared by its name on the wire: its Serialization Settings' custom 
 
 To make a deliberate breaking change, accept its finding as a known violation; once merged, it leaves the list.
 
+## Slices
+
+For a vertical slice architecture: put it on the folder of the features (`Features`), and each folder directly under it is a slice. A slice's code may use only its own code and code in no slice: shared code outside the slices, and libraries. One slice using another's types, its commands and queries included, is a finding, read as a Layer's uses are (imports, qualified names and project references). A feature folder added later is a slice with nothing to set up. Code a slice deliberately shares is a Rule Exception with its reason.
+
+## Naming and Placement
+
+The types it picks are named like a pattern, live under given folders, or both. It picks types by **Types Named** (patterns such as `*Handler`), **Types Deriving From** (a base type or interface, directly or through their bases: `IRequestHandler`) and **Types Carrying** (an attribute, annotation or decorator: `RestController`); a type must match every one given. **Must Be Named** is the pattern its name must match, and **Must Live Under** globs, relative to the rule's folder, one of which its file must match.
+
+| Rule | Placed on | Settings |
+| --- | --- | --- |
+| Every request handler is a `*Handler` | Root Folder | Types Deriving From `IRequestHandler`, Must Be Named `*Handler` |
+| Controllers only in the API project | `src` | Types Named `*Controller`, Must Live Under `Shop.Api/**` |
+| A slice's handlers inside its feature | `src` | Types Deriving From `IRequestHandler`, Must Live Under `Features/*/**` |
+
+## Required Shape
+
+The types it picks (as Naming and Placement picks them) derive from every type in **Must Derive From**, directly or through their bases, and carry every attribute, annotation or decorator in **Must Carry**: every entity derives from `Entity`, every controller carries `ApiController`.
+
+## Endpoint Security
+
+Every endpoint served from the rule's folder states its security in the Services model: marked Secured, with its roles or policy, or Unsecured, on itself or a folder, service or package above it. The drift engine already holds each endpoint's security in the code to the model, so an endpoint the model leaves unmarked is the one whose security nothing checks. An endpoint is served from the folder its code is in.
+
+## Read-Only Queries
+
+A Query of the Services model never creates, changes or deletes an entity of the Domain model, in its handler or the code that handler calls, as the drift engine reads what code does to an entity for the Entity Action links: a `new` or an add, a delete or remove, an update or save, or a load then a change. A save alone isn't a write.
+
+## Aggregate Boundaries
+
+Aggregates refer to each other by id. The Domain model gives the aggregates: a class owned through a composite association is part of its owner's aggregate, and a class nothing owns is an aggregate's root. An entity whose code holds another aggregate's entity (a property or field of its type, or a collection of it) is a finding, whether the model draws the association or not, and so is a Domain Repository of a part rather than a root.
+
+## Suppressions Need a Reason
+
+Code that turns a check off says why: C#'s `#pragma warning disable` and `[SuppressMessage]`, Java's `@SuppressWarnings`, and the comments a tool reads as one (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `noqa`, `type: ignore`, `pylint: disable`, `NOSONAR`, `ReSharper disable`). A reason is the suppression's own justification (`Justification = "..."`, eslint's `-- ...`, the words after `@ts-expect-error` or a `noqa`'s codes), a comment after it on its line, or a comment on the line above. A `[SuppressMessage]` whose justification is `<Pending>` has none. Accept the suppressions already in the code as known violations to turn it on.
+
+## No Placeholders
+
+No unfinished work: a `TODO` or `FIXME` comment, a C# `NotImplementedException`, or a Python `NotImplementedError` outside an `@abstractmethod`. Text in a string is not a comment.
+
+## No Swallowed Exceptions
+
+No empty `catch` or `except`: one with no statement and no comment, so an exception is dropped without a word of why. Python's `pass` and `...` are no statement. A comment in the block, or after its closing brace on that line, says why dropping it is right. A catch-all that logs is not one.
+
 ## Languages
 
-The rules read what the drift engine's readers record, the same for every language it reads: C# (with Razor), Java, Python, and TypeScript and JavaScript (with Vue). A module that adds a language or an ecosystem's package files to the engine is covered by these rules once its reader records the same. Protected Files needs no reader, and Contract Compatibility compares the model, so it covers every HTTP framework whose code the engine checks against the model.
+The rules read what the drift engine's readers record, the same for every language it reads: C# (with Razor), Java, Python, and TypeScript and JavaScript (with Vue). A module that adds a language or an ecosystem's package files to the engine is covered by these rules once its reader records the same. Protected Files needs no reader, and Contract Compatibility and Endpoint Security compare the model, so they cover every HTTP framework whose code the engine checks against the model.
 
 ## Related Modules
 

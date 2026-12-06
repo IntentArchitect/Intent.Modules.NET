@@ -325,6 +325,9 @@ internal static class CSharpReader
         ImportsKnown = project is { AddsImports: false } && razor is null,
         BuildImports = project?.BuildImports ?? [],
         ReferencesOf = () => References(root, file, razor),
+        CommentsOf = () => Comments(root, file, razor),
+        CatchesOf = () => Catches(root, file, razor),
+        SuppressionsOf = () => Suppressions(root, file, razor),
         Namespaces = razor is { IsImports: true } ? [] : root.DescendantNodes().OfType<BaseNamespaceDeclarationSyntax>().Select(x => Namespace(x.Name)).Distinct().ToList(),
         ImportsFrom = razor?.ImportsFrom ?? [],
         Markup = razor?.Markup ?? [],
@@ -700,6 +703,80 @@ internal static class CSharpReader
     /// usings are imports and its namespace declarations declarations, so neither refers to anything; nor does what
     /// <c>nameof</c> names, or <c>var</c>. A Razor component's are only those written in its file, not the code its compiler adds.
     /// </summary>
+    /// <summary>Its comments, documentation comments included (<see cref="FileNode.Comments"/>); a Razor file's are its own code's.</summary>
+    private static IReadOnlyList<CommentNode> Comments(SyntaxNode root, string file, RazorFile? razor) =>
+        root.DescendantTrivia(descendIntoTrivia: true)
+            .Where(IsComment)
+            .Select(x => TriviaSpan(x, file, razor) is { } at ? new CommentNode(CodeComments.TextOf(x.ToFullString()), at) : null)
+            .OfType<CommentNode>()
+            .ToList();
+
+    private static bool IsComment(SyntaxTrivia trivia) => trivia.Kind() is SyntaxKind.SingleLineCommentTrivia or SyntaxKind.MultiLineCommentTrivia
+        or SyntaxKind.SingleLineDocumentationCommentTrivia or SyntaxKind.MultiLineDocumentationCommentTrivia;
+
+    /// <summary>Where trivia is written; in a Razor file, null unless its own code holds it.</summary>
+    private static Span? TriviaSpan(SyntaxTrivia trivia, string file, RazorFile? razor)
+    {
+        var lines = razor is null ? trivia.GetLocation().GetLineSpan() : trivia.GetLocation().GetMappedLineSpan();
+        if (razor is not null && (!lines.HasMappedPath || lines.Path != file))
+        {
+            return null;
+        }
+
+        // A documentation comment's trivia ends after its last line break.
+        var end = trivia.ToFullString().EndsWith('\n') && lines.EndLinePosition.Character == 0 && lines.EndLinePosition.Line > lines.StartLinePosition.Line
+            ? (Line: lines.EndLinePosition.Line, Column: 0)
+            : (Line: lines.EndLinePosition.Line + 1, Column: lines.EndLinePosition.Character + 1);
+        return new Span(file, lines.StartLinePosition.Line + 1, lines.StartLinePosition.Character + 1, end.Line, end.Column);
+    }
+
+    /// <summary>Its <c>catch</c> clauses (<see cref="FileNode.Catches"/>): empty when the block has no statement and no comment.</summary>
+    private static IReadOnlyList<CatchNode> Catches(SyntaxNode root, string file, RazorFile? razor) =>
+        root.DescendantNodes().OfType<CatchClauseSyntax>()
+            .Where(x => razor is null || razor.IsWritten(x))
+            .Select(x => new CatchNode(SpanOf(x, file), x.Declaration?.Type.ToString(),
+                x.Block.Statements.Count == 0 && !x.Block.DescendantTrivia(descendIntoTrivia: true).Any(IsComment)))
+            .ToList();
+
+    /// <summary>
+    /// What turns a check off in it (<see cref="FileNode.Suppressions"/>): each <c>#pragma warning disable</c>, each
+    /// <c>[SuppressMessage]</c> or <c>[UnconditionalSuppressMessage]</c> with its <c>Justification</c> as its reason, and the
+    /// comments a tool reads as one (<c>ReSharper disable</c>, <c>NOSONAR</c>).
+    /// </summary>
+    private static IReadOnlyList<SuppressionNode> Suppressions(SyntaxNode root, string file, RazorFile? razor)
+    {
+        var own = new List<SuppressionNode>();
+        foreach (var pragma in root.DescendantTrivia(descendIntoTrivia: true).Select(x => x.GetStructure()).OfType<PragmaWarningDirectiveTriviaSyntax>())
+        {
+            if (pragma.DisableOrRestoreKeyword.IsKind(SyntaxKind.DisableKeyword) && (razor is null || razor.IsWritten(pragma)))
+            {
+                var codes = string.Join(", ", pragma.ErrorCodes.Select(x => x.ToString().Trim()));
+                own.Add(new SuppressionNode(SpanOf(pragma, file), $"#pragma warning disable{(codes.Length == 0 ? "" : " " + codes)}", null));
+            }
+        }
+
+        foreach (var attribute in root.DescendantNodes().OfType<AttributeSyntax>())
+        {
+            var written = Whitespace.Replace(attribute.Name.ToString(), "");
+            var name = written[(Math.Max(written.LastIndexOf('.'), written.LastIndexOf(':')) + 1)..];
+            if (name is not ("SuppressMessage" or "SuppressMessageAttribute" or "UnconditionalSuppressMessage" or "UnconditionalSuppressMessageAttribute")
+                || razor is not null && !razor.IsWritten(attribute))
+            {
+                continue;
+            }
+
+            var arguments = attribute.ArgumentList?.Arguments ?? [];
+            var justification = arguments.FirstOrDefault(x => x.NameEquals?.Name.Identifier.Text == "Justification")?.Expression is LiteralExpressionSyntax literal
+                ? literal.Token.ValueText.Trim()
+                : null;
+            var positional = string.Join(", ", arguments.Where(x => x.NameEquals is null && x.NameColon is null).Select(x => x.ToString()));
+            own.Add(new SuppressionNode(SpanOf(attribute, file), $"[{name.Replace("Attribute", "")}({positional})]",
+                justification is null or "" or "<Pending>" ? null : justification));
+        }
+
+        return CodeComments.Suppressions(Comments(root, file, razor), own);
+    }
+
     private static IReadOnlyList<NameRefNode> References(SyntaxNode root, string file, RazorFile? razor)
     {
         var references = new List<NameRefNode>();

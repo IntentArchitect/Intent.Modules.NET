@@ -67,6 +67,9 @@ public sealed class RuleContext
     /// <summary>A claim of a designer on an element.</summary>
     public Claim? ClaimOn(string designer, IElement element, string kind) => _engine.ClaimOn(designer, element, kind);
 
+    /// <summary>What an element is a member of: its parent, or for an association end, the element at the other end.</summary>
+    public IElement? Owner(IElement element) => DriftEngine.Owner(element);
+
     /// <summary>The type an element's <c>type.exists</c> claim located, or null when none did.</summary>
     public TypeNode? TypeOf(string designer, IElement element) => _engine.TypeOf(designer, element);
 

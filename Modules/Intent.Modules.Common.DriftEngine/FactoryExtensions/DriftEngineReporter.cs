@@ -30,9 +30,17 @@ namespace Intent.Modules.Common.DriftEngine.FactoryExtensions
         [IntentManaged(Mode.Ignore)]
         public override int Order => 0;
 
-        /// <summary>Each run's registered extensions, by the run's event dispatcher, which is created for each run.</summary>
+        /// <summary>
+        /// Each run's registered extensions, by the run's event dispatcher, which is created for each run. Static, so the
+        /// architecture guidance template reads the rule types they bring.
+        /// </summary>
         [IntentManaged(Mode.Ignore)]
-        private readonly ConditionalWeakTable<IApplicationEventDispatcher, List<IDriftExtension>> _runs = new();
+        private static readonly ConditionalWeakTable<IApplicationEventDispatcher, List<IDriftExtension>> _runs = new();
+
+        /// <summary>The extensions the run on this dispatcher registered; none before the run starts.</summary>
+        [IntentManaged(Mode.Ignore)]
+        internal static IReadOnlyList<IDriftExtension> ExtensionsOf(IApplicationEventDispatcher dispatcher) =>
+            _runs.TryGetValue(dispatcher, out var extensions) ? extensions : new List<IDriftExtension>();
 
         /// <summary>Intent Architect's own Node.js, which runs TypeScript's parser.</summary>
         [IntentManaged(Mode.Ignore)]

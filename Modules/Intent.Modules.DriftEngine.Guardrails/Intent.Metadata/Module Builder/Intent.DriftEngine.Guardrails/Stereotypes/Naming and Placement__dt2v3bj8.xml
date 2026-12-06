@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="b15857b9-781f-4e79-80ea-aa2dadd2862d" version="3.1.0">
+  <name>Naming and Placement</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="558f85ac-881d-4ee0-9a94-8f17a1c5cf26">Naming and Placement</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="cb72c46f-ebcf-45a1-ac51-fc858c279763">
+      <hint>Pick the types named like these patterns, one per line, * matching any run of characters: *Handler. A type must match every Types setting given.</hint>
+      <name>Types Named</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. *Handler</placeholder>
+    </property>
+    <property id="7e6ba958-b959-45ed-b1d6-d0fb507b1963">
+      <hint>Pick the types deriving from or implementing one of these, directly or through their bases, one per line: IRequestHandler. A name without a dot matches the last part of what a type derives from.</hint>
+      <name>Types Deriving From</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. IRequestHandler</placeholder>
+    </property>
+    <property id="f5e3b65a-a3ae-4fb2-a23d-faa1d712ac87">
+      <hint>Pick the types carrying one of these attributes, annotations or decorators, one per line: ApiController.</hint>
+      <name>Types Carrying</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. ApiController</placeholder>
+    </property>
+    <property id="ae6533c1-2f24-437c-a3e5-9c1063292e87">
+      <hint>The pattern a picked type's name must match, * matching any run of characters: *Handler.</hint>
+      <name>Must Be Named</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. *Handler</placeholder>
+    </property>
+    <property id="7e9995f3-c929-4ab9-9ea5-e56510dd62ab">
+      <hint>Globs, relative to this folder, one of which a picked type's file must match, one per line: Features/*/**.</hint>
+      <name>Must Live Under</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+      <placeholder>e.g. Features/*/**</placeholder>
+    </property>
+    <property id="098015bc-433c-4466-84e3-295ebd5bf51b">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="9a1fcbfe-40bf-4459-8bbc-53d88a4b3a2d">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

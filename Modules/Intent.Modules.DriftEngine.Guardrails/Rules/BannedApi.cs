@@ -55,15 +55,26 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             }
         }
 
-        /// <summary>The APIs it bans, each as written without whitespace, <c>global::</c> or a trailing <c>()</c>.</summary>
-        private static IReadOnlyList<string> Apis(PolicyRuleElement rule)
+        public string? Guidance(PolicyRuleElement rule)
         {
-            var apis = rule.Lines("APIs")
+            var apis = Written(rule);
+            var instead = rule.Setting("Use Instead");
+            return apis.Count == 0 ? null : $"Don't use {Prose.List(Prose.Quoted(apis), "or")}{(instead is null ? "." : $"; use {Prose.Code(instead)} instead.")}";
+        }
+
+        /// <summary>The APIs it lists, each as written without whitespace, <c>global::</c> or a trailing <c>()</c>.</summary>
+        private static IReadOnlyList<string> Written(PolicyRuleElement rule) =>
+            rule.Lines("APIs")
                 .Select(x => Regex.Replace(x, @"\s+", ""))
                 .Select(x => x.StartsWith("global::", StringComparison.Ordinal) ? x["global::".Length..] : x)
                 .Select(x => x.EndsWith("()", StringComparison.Ordinal) ? x[..^2] : x)
                 .Distinct(StringComparer.Ordinal)
                 .ToList();
+
+        /// <summary>The APIs it bans (<see cref="Written"/>), checked.</summary>
+        private static IReadOnlyList<string> Apis(PolicyRuleElement rule)
+        {
+            var apis = Written(rule);
             if (apis.Count == 0)
             {
                 throw new ArgumentException("it bans nothing. List the types and members it bans in its APIs, fully qualified, one per line, such as System.DateTime.Now");
@@ -110,9 +121,6 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         }
 
         private static string Message(string text, string banned, string? instead) =>
-            $"`{text}` uses `{banned}`, which is banned here{(instead is null ? "." : $": use {Code(instead)} instead.")}";
-
-        /// <summary>What to use instead, in code quotes unless it reads as prose.</summary>
-        private static string Code(string instead) => instead.Contains(' ') ? instead : $"`{instead}`";
+            $"`{text}` uses `{banned}`, which is banned here{(instead is null ? "." : $": use {Prose.Code(instead)} instead.")}";
     }
 }
