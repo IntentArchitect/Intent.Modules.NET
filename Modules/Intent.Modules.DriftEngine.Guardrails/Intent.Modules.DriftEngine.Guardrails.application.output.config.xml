@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <outputFiles>
   <files>
+    <file relativePath="Api/AzureFunctionsProjectGuardrailsModel.cs" state="ignored" />
+    <file relativePath="Api/CSharpProjectGuardrailsModel.cs" state="ignored" />
+    <file relativePath="Api/JavaScriptProjectGuardrailsModel.cs" state="ignored" />
     <file relativePath="release-notes.md" state="ignored;once-off-generated" />
   </files>
 </outputFiles>

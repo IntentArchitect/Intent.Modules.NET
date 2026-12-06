@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="8b6a5e7d-fc72-445e-ad86-3b1ab62a2949" version="3.1.0">
+  <name>Contract Compatibility</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="894de388-8f0e-47d2-854b-71996c1b5381">Contract Compatibility</type>
+  </targetTypes>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>fca23985-a394-434f-803c-415c2efcc54c</parentFolderId>
+  <order>0</order>
+  <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
+  <packageName>Intent.DriftEngine.Guardrails</packageName>
+  <properties>
+    <property id="f3132cb7-32aa-442e-b008-bcfcffd6bc14">
+      <hint>Optional globs, relative to this folder, that narrow the rule within it. Blank means everything under the folder.</hint>
+      <name>Filter</name>
+      <type>string</type>
+      <controlType>textarea</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="63540174-61d4-44eb-9e1b-f870b5e79f42">
+      <hint>Why the rule exists, shown with its findings and in the AI instruction.</hint>
+      <name>Reason</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

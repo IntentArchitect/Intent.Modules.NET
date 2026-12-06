@@ -18,10 +18,24 @@ namespace Intent.DriftEngine.Guardrails.Api
                 .ToList();
         }
 
+        public static IList<ContractCompatibilityModel> GetContractCompatibilityModels(this IDesigner designer)
+        {
+            return designer.GetElementsOfType(ContractCompatibilityModel.SpecializationTypeId)
+                .Select(x => new ContractCompatibilityModel(x))
+                .ToList();
+        }
+
         public static IList<DependencyRestrictionModel> GetDependencyRestrictionModels(this IDesigner designer)
         {
             return designer.GetElementsOfType(DependencyRestrictionModel.SpecializationTypeId)
                 .Select(x => new DependencyRestrictionModel(x))
+                .ToList();
+        }
+
+        public static IList<LayerModel> GetLayerModels(this IDesigner designer)
+        {
+            return designer.GetElementsOfType(LayerModel.SpecializationTypeId)
+                .Select(x => new LayerModel(x))
                 .ToList();
         }
 

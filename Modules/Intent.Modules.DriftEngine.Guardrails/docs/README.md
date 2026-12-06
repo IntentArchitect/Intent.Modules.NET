@@ -1,10 +1,10 @@
 # Intent.DriftEngine.Guardrails
 
-Policy rule types for the drift engine (Intent.Common.DriftEngine): conventions a team wants enforced in its code, beyond what the model states, checked on every Software Factory run and reported in the drift report like any drift. An agent running the Software Factory in its loop sees each finding, with the rule's reason and what to do instead, and fixes it.
+Rule types for the drift engine (Intent.Common.DriftEngine): conventions and architecture a team wants enforced in its code, beyond what the model states, checked on every Software Factory run and reported in the drift report like any drift. An agent running the Software Factory in its loop sees each finding, with the rule's reason and what to do instead, and fixes it.
 
-Each rule type is an element in the Codebase Structure designer: right-click the Root Folder, a Folder or a project and choose New Banned API, New Dependency Restriction, New Packages or New Protected Files.
+Each rule type is an element in the Codebase Structure designer: right-click the Root Folder, a Folder or a project and choose New Banned API, New Dependency Restriction, New Packages, New Protected Files or New Contract Compatibility, or, on a Folder or project, New Layer.
 
-- **Where it sits is its scope.** A rule covers its folder or project and everything below it. Banned API and Dependency Restriction look at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
+- **Where it sits is its scope.** A rule covers its folder or project and everything below it. Banned API, Dependency Restriction and Layer look at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
 - **Reason**: why the rule exists, shown with each finding.
 - **Exceptions**: its Rule Exception children are code it mustn't report, by file glob, type name or `Type.Member`, each with a reason.
@@ -37,9 +37,23 @@ The namespaces, packages and projects code under the rule may not use, which kee
 
 A name the code uses unqualified through an import is the import's finding, not one per use. A rule that lists packages but covers no package file is a configuration error.
 
+## Layer
+
+The application's layers and which may use which. Put a Layer on the folder or project holding a layer's code (`Ordering.Domain`, `Ordering.Infrastructure`, an API project's `Application` folder), and from each Layer right-click New May Depend On to each Layer its code may use. The Layers and their arrows show in the Codebase Structure tree.
+
+A Layer's code may use its own Layer's code, the Layers it May Depend On, and code under no Layer: a library's, or code no Layer covers. It uses another Layer:
+
+- where an import reaches that Layer's code: the file a TypeScript or Python import resolves to, the type a type import names (`using static`, an alias, Java's single-type import), or the files that declare an imported namespace. A namespace its own Layer also declares is its own;
+- where a name is written qualified by a namespace another Layer declares, unless an import of that namespace already answers for it;
+- where its project's package file references a project in another Layer (`ProjectReference`, `workspace:`, a sibling Maven module).
+
+A file belongs to the deepest Layer covering it, so a Layer inside another owns its own files. A Layer whose folder holds no code the Drift Scope reads is a configuration error, as it checks nothing. A finding reads:
+
+> `using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one. Rule: `Domain` on `src/Ordering.Domain`.
+
 ## Changes since the default branch
 
-New Packages and Protected Files compare the workspace, uncommitted and untracked changes included, with where the branch left the default branch: the merge-base of HEAD and the branch `origin/HEAD` names, with no setting. Without git, without `origin/HEAD` (`git remote set-head origin --auto` sets it), or without that history (a shallow clone in CI), they don't run at all: no finding, and one line in the Software Factory log says why. A change the Software Factory has staged isn't on disk yet, so it never counts.
+New Packages, Protected Files and Contract Compatibility compare the workspace, uncommitted and untracked changes included, with where the branch left the default branch: the merge-base of HEAD and the branch `origin/HEAD` names, with no setting. Without git, without `origin/HEAD` (`git remote set-head origin --auto` sets it), or without that history (a shallow clone in CI), they don't run at all: no finding, and one line in the Software Factory log says why. A change the Software Factory has staged isn't on disk yet, so it never counts.
 
 To accept a one-off change, such as an approved package, accept its finding as a known violation. Once the branch is merged the change is no longer one, so the next run takes it off the list.
 
@@ -78,9 +92,33 @@ Files under the rule, narrowed by its Filter, that may change since the default 
 
 For migrations, put an Existing files frozen rule on the project with the Filter `Migrations/**` and `!Migrations/*ModelSnapshot.cs`, as EF Core rewrites the snapshot with every migration.
 
+## Contract Compatibility
+
+The HTTP endpoints and messages whose code is under the rule change only additively since the default branch, so a client or subscriber built against them keeps working. Put it on the project that serves the API (`Ordering.API`), or on the Root Folder for all of them.
+
+It covers the Services designer's endpoints (an operation, command or query with HTTP Settings) and messages whose code is under its folder: the code their drift claims read, or, for one gone from the model, the code it had there on the default branch. It compares them as modelled, the application's Intent metadata on the default branch against the model now. A change made in the code alone is already drift, so between them every HTTP framework the drift engine reads is covered.
+
+| Change | Breaks the contract |
+| --- | --- |
+| An endpoint removed, or its verb or route changed (parameter names and constraints aside) | Yes, unless every version it is removed from was marked deprecated (Version Settings' Is Deprecated) on the default branch |
+| A version dropped from an endpoint's Applicable Versions | Yes, unless that version was deprecated |
+| A request gains an optional (nullable) field, or a field becomes optional | No |
+| A request loses a field, gains a required one, or a field becomes required, changes type, or moves (route, query, header, body) | Yes |
+| A response gains a field, or a field becomes required | No |
+| A response loses a field, or a field changes type or becomes nullable | Yes |
+| Anything about an endpoint whose every version was a preview (`2.0-preview`, `3.0-beta`) | No |
+| A message gains a field | No |
+| A message loses a field, a field changes type or becomes nullable, or the message is removed | Only where a subscriber in the solution reads it |
+
+A field is compared by its name on the wire: its Serialization Settings' custom name, its query string or header name, or its name in its naming convention, without case. A message's subscribers are the solution's applications whose Services designer subscribes to it, and a subscriber reads the fields its own copy of the message has; one whose copy isn't found reads them all. A subscriber outside the solution isn't known. A finding names the endpoint or message, in the Services designer:
+
+> `POST api/orders` (CreateOrderCommand) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back. Rule: `Ordering API contract` on `src/Ordering.API` (Mobile clients call it).
+
+To make a deliberate breaking change, accept its finding as a known violation; once merged, it leaves the list.
+
 ## Languages
 
-The rules read what the drift engine's readers record, the same for every language it reads: C# (with Razor), Java, Python, and TypeScript and JavaScript (with Vue). A module that adds a language or an ecosystem's package files to the engine is covered by these rules once its reader records the same. Protected Files needs no reader.
+The rules read what the drift engine's readers record, the same for every language it reads: C# (with Razor), Java, Python, and TypeScript and JavaScript (with Vue). A module that adds a language or an ecosystem's package files to the engine is covered by these rules once its reader records the same. Protected Files needs no reader, and Contract Compatibility compares the model, so it covers every HTTP framework whose code the engine checks against the model.
 
 ## Related Modules
 

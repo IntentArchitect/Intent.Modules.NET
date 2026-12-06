@@ -50,7 +50,7 @@ public interface IPolicyRule
     bool IsFileRule => false;
 }
 
-/// <summary>Code that breaks a policy rule.</summary>
+/// <summary>Code, or a model element, that breaks a policy rule.</summary>
 /// <param name="At">Where, as the finding names it: the file and line.</param>
 /// <param name="Key">
 /// What the violation is, wherever it is: the banned API the code uses, the namespace it imports. The rule element's known
@@ -58,7 +58,30 @@ public interface IPolicyRule
 /// of a type reporting the same file, line and key, one finding stands.
 /// </param>
 /// <param name="Message">What breaks the rule, and what to do instead. The engine adds the rule's name and reason.</param>
-public sealed record RuleViolation(Span At, string Key, string Message);
+public sealed record RuleViolation(Span At, string Key, string Message)
+{
+    /// <summary>
+    /// A violation of the model rather than the code, as contract compatibility finds one (an endpoint removed since the
+    /// base): the element it is about, by id, which its finding names in place of a file. Make one with <see cref="Of"/>.
+    /// </summary>
+    public string? Element { get; init; }
+
+    /// <summary>The designer of <see cref="Element"/>, which its finding is reported under: <c>Services</c>.</summary>
+    public string? Designer { get; init; }
+
+    /// <summary>
+    /// The name of <see cref="Element"/>, or of what it was, by which a Rule Exception's entry excepts it, as an entry names a
+    /// type: <c>CreateOrderCommand</c>.
+    /// </summary>
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// A violation of the model: the designer and element it is about (by id; the nearest that is still there, for one that
+    /// is gone), the name an exception excepts it by, what it is wherever it is, and what to do.
+    /// </summary>
+    public static RuleViolation Of(string designer, string element, string name, string key, string message) =>
+        new(new Span("", 0), key, message) { Element = element, Designer = designer, Name = name };
+}
 
 /// <summary>A rule element as its policy rule sees it: its name and reason, where it is placed, the code it covers, and its settings.</summary>
 public sealed class PolicyRuleElement
@@ -89,6 +112,15 @@ public sealed class PolicyRuleElement
 
     /// <summary>Its settings: the stereotype named as its element type. Null when the element doesn't carry it.</summary>
     public IStereotype? Settings => _rule.Settings;
+
+    /// <summary>
+    /// The element itself, for what a rule type reads beyond its settings: its associations (a Layer's May Depend On), its
+    /// children. Its settings, Filter, Reason and exceptions are read for you.
+    /// </summary>
+    public IElement Element => _rule.Element!;
+
+    /// <summary>Its place among the rule elements in model order: of two of a type in one folder, the later is the deeper.</summary>
+    public int Order => _rule.Order;
 
     /// <summary>The rule covers a path: it is under the rule's folder, and the rule's Filter takes it. The scope isn't asked.</summary>
     public bool Covers(string path) => _rule.Covers(path);

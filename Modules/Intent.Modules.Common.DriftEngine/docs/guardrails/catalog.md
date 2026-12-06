@@ -33,7 +33,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule | Kind, reads | Notes | Status |
 |---|---|---|---|
-| Layers and May Depend On, on imports and project references | Design, C/C | The engine has `layer.populated` and `layer.dependencies` cases waiting for a reader | Planned (E) |
+| Layers and May Depend On, on imports, qualified names and project references | Design, C/C | Layer, a rule element on its folder or project, with May Depend On between Layers (decision 24). The engine's `layer.*` cases describe eShopCustom's house Layers | Built (E) |
 | A module or bounded context is reached only through its contracts or messages, never its internals, DbContext or tables | Design, C/C | Layers with module boundaries | Proposed |
 | No dependency cycles between modules or namespaces | Policy, C/C | | Proposed |
 | A library stays in its layer (EF Core, the Azure SDK and `HttpClient` only in Infrastructure; no framework packages in Domain) | Policy, C | Dependency Restriction filled in. 58 of the 184 rules in agent context files are this kind | Built (C, as Dependency Restriction) |
@@ -77,8 +77,8 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule | Kind, reads | Notes | Status |
 |---|---|---|---|
-| HTTP contracts change only additively | Design + Change, C/C | A published-contract mark on a Services package; plan decision 8 | Planned (E) |
-| Message contracts change only additively, knowing which fields each subscriber reads | Design + Change, C/C | The engine already reads each subscriber's own copy of a message | Planned (E) |
+| HTTP contracts change only additively | Change, M→C | Contract Compatibility, a rule element on the folder or project serving them; compares the Services model at the base with now (decisions 8, 25 and 27) | Built (E) |
+| Message contracts change only additively, knowing which fields each subscriber reads | Change, M→C | Contract Compatibility too: a removed field breaks only where a subscriber in the solution's own copy has it (decision 26) | Built (E) |
 | gRPC and a library's public API change only additively | Change, C | | Proposed |
 | An applied migration is never edited | Change, F | Protected Files, Existing files frozen, on the migrations folder | Built (D, as Protected Files) |
 | Destructive DDL flagged (drop, rename, NOT NULL with no default); the EF snapshot matches the entities (no missing migration) | Policy, C/C | | Proposed |

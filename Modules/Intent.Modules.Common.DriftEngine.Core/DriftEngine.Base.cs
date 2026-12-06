@@ -18,10 +18,104 @@ public sealed partial class DriftEngine
     internal string OutputFolder => _input.OutputFolder;
 
     /// <summary>The base; null when there is none (<see cref="BaseMissing"/> says why).</summary>
-    internal ChangeBase? Base => (_base ??= ChangeBase.Find(_input.OutputFolder, ReadFiles, _input.CancellationToken)).Base;
+    internal ChangeBase? Base => (_base ??= ChangeBase.Find(_input.OutputFolder, ReadFiles, _input.CancellationToken, _input.MetadataFolder)).Base;
 
     /// <summary>Why there is no base, once <see cref="Base"/> was asked for.</summary>
     internal string? BaseMissing => _base?.Missing;
+
+    private readonly Dictionary<string, DesignerModel> _models = new(StringComparer.Ordinal);
+
+    /// <summary>A designer's model now, as a design rule compares it with the base's (<see cref="ChangeBase.ModelOf"/>).</summary>
+    internal DesignerModel ModelOf(string designer) =>
+        _models.TryGetValue(designer, out var model) ? model : _models[designer] = DesignerModel.Of(_input.Designers.GetValueOrDefault(designer));
+
+    internal IReadOnlyList<SolutionApplication> Applications => _input.Solution;
+
+    private readonly Dictionary<(string Application, string Designer), DesignerModel> _otherModels = [];
+
+    private readonly Dictionary<(string Application, string Name), CodeGraph> _mentioning = [];
+
+    private readonly Dictionary<string, IReadOnlyList<string>> _otherFiles = new(StringComparer.Ordinal);
+
+    internal DesignerModel ModelOf(SolutionApplication application, string designer)
+    {
+        if (!_otherModels.TryGetValue((application.Id, designer), out var model))
+        {
+            IReadOnlyList<Intent.Metadata.Models.IPackage> packages;
+            try
+            {
+                packages = application.Designer(designer);
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                // An application whose designer can't be loaded says nothing of what it relies on.
+                packages = [];
+            }
+
+            _otherModels[(application.Id, designer)] = model = DesignerModel.Of(packages);
+        }
+
+        return model;
+    }
+
+    internal CodeGraph ReadMentioning(SolutionApplication application, string name)
+    {
+        if (_mentioning.TryGetValue((application.Id, name), out var known))
+        {
+            return known;
+        }
+
+        if (!_otherFiles.TryGetValue(application.Id, out var files))
+        {
+            files = Directory.Exists(application.OutputFolder) ? CodeOf(application) : [];
+            _otherFiles[application.Id] = files;
+        }
+
+        var mentioning = files.Where(x =>
+        {
+            try
+            {
+                return File.ReadAllText(Path.Combine(application.OutputFolder, x)).Contains(name, StringComparison.Ordinal);
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+        }).ToList();
+        return _mentioning[(application.Id, name)] = ReadFiles(application.OutputFolder, mentioning);
+    }
+
+    /// <summary>
+    /// Another application's own code, as a language reads it: what its Drift Scope checks; with no scope that checks any of
+    /// its files, its files less those this run's scope reads, as applications often share one output folder in a monorepo.
+    /// </summary>
+    private List<string> CodeOf(SolutionApplication application)
+    {
+        var files = Scope.ScopeModel.Walk(application.OutputFolder).Files.Select(x => x.Path).Where(x => LanguageOf(x) is not null).ToList();
+        IReadOnlyList<Intent.Metadata.Models.IPackage> structure;
+        try
+        {
+            structure = application.Designer(CodebaseStructure);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            structure = [];
+        }
+
+        var scope = Scope.ScopeModel.From(structure);
+        var checkedFiles = files.Where(x => scope.Decide(x).Checked).ToList();
+        if (checkedFiles.Count > 0)
+        {
+            return checkedFiles;
+        }
+
+        var own = Path.GetFullPath(_input.OutputFolder);
+        return files.Where(x =>
+        {
+            var relative = Path.GetRelativePath(own, Path.GetFullPath(Path.Combine(application.OutputFolder, x))).Replace('\\', '/');
+            return relative.StartsWith("../", StringComparison.Ordinal) || Path.IsPathRooted(relative) || !_codeScope.Includes(relative);
+        }).ToList();
+    }
 
     /// <summary>
     /// Files under a folder read by the languages, each by the first that reads its extension, and by the ecosystem that reads

@@ -32,6 +32,35 @@ public sealed class RuleContext
     /// </summary>
     public bool TypeMatches(ITypeReference model, TypeRefNode code) => _engine.TypeMatches(model, code);
 
+    /// <summary>
+    /// A designer's model now, in the shape <see cref="ChangeBase.ModelOf"/> gives it at the base, so a design rule compares
+    /// the two (guardrails plan, decision 25). Empty when the application hasn't the designer.
+    /// </summary>
+    public DesignerModel ModelOf(string designer) => _engine.ModelOf(designer);
+
+    /// <summary>
+    /// The solution's other applications (<see cref="DriftInput.Solution"/>): what a design rule reads for what they rely on in
+    /// this one, as the subscribers of a published message (guardrails plan, decision 26).
+    /// </summary>
+    public IReadOnlyList<SolutionApplication> Applications => _engine.Applications;
+
+    /// <summary>Another application's designer, as it is now; empty when it hasn't the designer.</summary>
+    public DesignerModel ModelOf(SolutionApplication application, string designer) => _engine.ModelOf(application, designer);
+
+    /// <summary>
+    /// Another application's files that mention a name, read by the languages as this run's code is, built-in exclusions
+    /// (<c>bin</c>, <c>obj</c>, <c>node_modules</c>) left out: where its own copy of a message this application publishes
+    /// is, without reading all its code.
+    /// </summary>
+    public CodeGraph ReadMentioning(SolutionApplication application, string name) => _engine.ReadMentioning(application, name);
+
+    /// <summary>
+    /// Every rule element of a type, in model order, whatever the policy rule now running: what a rule type whose elements
+    /// work together reads, as a Layer reads the other Layers to know whose code a file is.
+    /// </summary>
+    public IReadOnlyList<PolicyRuleElement> Rules(string ruleType) =>
+        _engine.RuleElements.Where(x => x.Type == ruleType).Select(x => new PolicyRuleElement(x, Scope)).ToList();
+
     /// <summary>A designer's elements at any depth, by the name packs give it; none when the application hasn't the designer.</summary>
     public IReadOnlyList<IElement> Elements(string designer) => _engine.Elements(designer);
 

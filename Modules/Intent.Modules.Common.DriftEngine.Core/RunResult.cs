@@ -255,6 +255,16 @@ public sealed record CodeLink(string Element, string File, int? Start = null, in
 public sealed record Timing(string What, double Milliseconds, int? Count = null);
 
 /// <summary>
+/// Another application of the solution, as a design rule reads it (guardrails plan, decision 26): its name, the folder its
+/// code is in, and its designers, loaded only when a rule asks for one (<see cref="Extensions.RuleContext.ModelOf(SolutionApplication, string)"/>).
+/// </summary>
+/// <param name="Id">Its id.</param>
+/// <param name="Name">Its name, as a finding names it: <c>eShop.Webhooks</c>.</param>
+/// <param name="OutputFolder">Its output folder, absolute.</param>
+/// <param name="Designer">A designer's packages that the application owns, by designer name; none when it hasn't the designer.</param>
+public sealed record SolutionApplication(string Id, string Name, string OutputFolder, Func<string, IReadOnlyList<IPackage>> Designer);
+
+/// <summary>
 /// One run's input: the application's designers as Intent model objects (decision 2), the folder holding its code, and
 /// the packs and extensions it uses.
 /// </summary>
@@ -301,6 +311,19 @@ public sealed record DriftInput(
     /// The folder holding the known violations lists, as findings name it for whoever adds to one: <c>intent/Ordering/known-violations</c>.
     /// </summary>
     public string KnownViolationsFolder { get; init; } = "known-violations";
+
+    /// <summary>
+    /// The application's Intent metadata folder (its <c>Intent.Metadata</c>, beside its <c>.application.config</c>), absolute:
+    /// where a design rule reads a designer's model as it was at the base (<see cref="Extensions.ChangeBase.ModelOf"/>). Null
+    /// when the host doesn't say, and no model is read at the base.
+    /// </summary>
+    public string? MetadataFolder { get; init; }
+
+    /// <summary>
+    /// The solution's other applications, which a design rule reads for what they rely on in this one: the subscribers of a
+    /// published message and their own copies of it (guardrails plan, decision 26). None when the host doesn't say.
+    /// </summary>
+    public IReadOnlyList<SolutionApplication> Solution { get; init; } = [];
 
     /// <summary>
     /// Stops the run, with an <see cref="OperationCanceledException"/>, at its next checkpoint once cancelled: each file a

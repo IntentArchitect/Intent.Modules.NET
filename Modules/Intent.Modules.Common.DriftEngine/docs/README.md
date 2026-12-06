@@ -129,5 +129,5 @@ The Software Factory log says what each run checked: how many claims, against ho
 ## Related Modules
 
 - Intent.Common.DriftReporting: the drift report the findings go to.
-- Intent.DriftEngine.Guardrails: policy rule types for the engine, such as Banned API and Dependency Restriction.
+- Intent.DriftEngine.Guardrails: rule types for the engine, such as Banned API, Dependency Restriction, Layers and Contract Compatibility.
 - Intent.Common.Drift: the recipe-based drift check this engine replaces. Updating it to 2.0 moves an application onto this engine; before that, both can run side by side.

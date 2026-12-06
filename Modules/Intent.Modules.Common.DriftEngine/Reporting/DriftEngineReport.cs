@@ -119,6 +119,17 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 }
             }
 
+            // The solution's other applications, whose designers are loaded only when a design rule asks: a published
+            // message's subscribers (guardrails plan, decision 26).
+            var designerIdsByName = designerIds.ToDictionary(x => x.Key, x => x.Value);
+            var solution = application.GetSolutionConfig().GetApplicationConfigs()
+                .Where(x => x.Id != config.Id)
+                .Select(other => new SolutionApplication(other.Id, other.Name, Path.GetFullPath(Path.Combine(other.DirectoryPath, other.OutputLocation)),
+                    designer => designerIdsByName.TryGetValue(designer, out var id)
+                        ? application.MetadataManager.GetDesigner(other.Id, id)?.Packages.Where(x => x.ApplicationId == other.Id).ToList() ?? new List<IPackage>()
+                        : new List<IPackage>()))
+                .ToList();
+
             var model = Stopwatch.GetElapsedTime(started);
             var knownFolder = Path.Combine(config.DirectoryPath, KnownViolationsFolder);
             RunResult result;
@@ -133,7 +144,9 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     KeepCode = true,
                     CancellationToken = CancellationToken.None,
                     KnownViolations = KnownViolations(knownFolder),
-                    KnownViolationsFolder = Shown(application, knownFolder)
+                    KnownViolationsFolder = Shown(application, knownFolder),
+                    MetadataFolder = Path.Combine(config.DirectoryPath, "Intent.Metadata"),
+                    Solution = solution
                 });
             }
             catch (Exception e)

@@ -163,6 +163,13 @@ public sealed partial class DriftEngine
                 }
 
                 findings.AddRange(UnreadStereotypes(designer, element, $"`{element.Name}`", new Anchor(Element: element.Id), reads, Covered));
+
+                // A rule element's links are its rule's to read, as a Layer reads its May Depend On to the Layers it may use.
+                if (designer == CodebaseStructure && _ruleTypes.Contains(element.SpecializationType))
+                {
+                    continue;
+                }
+
                 foreach (var end in Ends(element).Where(IsTargetEnd).DistinctBy(x => x.Id))
                 {
                     var association = end.Association!.SpecializationType;

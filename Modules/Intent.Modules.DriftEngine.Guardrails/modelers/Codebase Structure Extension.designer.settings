@@ -40,6 +40,14 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createElement order="-1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
       </contextMenuOptions>
       <creationOptions>
         <option order="-1" type="element">
@@ -74,6 +82,14 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </option>
+        <option order="-1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </option>
       </creationOptions>
       <scriptOptions />
       <typeOrder>
@@ -81,6 +97,7 @@
         <type order="-1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
         <type order="-1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
         <type order="-1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type order="-1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
       </typeOrder>
     </packageExtension>
   </packageExtensions>
@@ -90,6 +107,37 @@
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Banned API" ? "Banned API" : `Banned API: ${n}`;</displayFunction>
       <validateFunction>const s = element.getStereotype("Banned API"); if (!(s?.getProperty("APIs")?.getValue() ?? "").trim()) return "A Banned API rule needs at least one API to ban."; return null;</validateFunction>
+      <allowRename>true</allowRename>
+      <nameMustBeUnique>true</nameMustBeUnique>
+      <allowAbstract>false</allowAbstract>
+      <allowStatic>false</allowStatic>
+      <allowGenericTypes>false</allowGenericTypes>
+      <allowMapping>false</allowMapping>
+      <allowSorting>true</allowSorting>
+      <sortChildren>by-type-then-by-name</sortChildren>
+      <allowFindInView>false</allowFindInView>
+      <allowTypeReference>false</allowTypeReference>
+      <allowConvertToType p4:nil="true" xmlns:p4="http://www.w3.org/2001/XMLSchema-instance" />
+      <allowSetValue>false</allowSetValue>
+      <typeOrder>
+        <type order="0" type="Rule Exception" typeId="008d7312-54f2-4cd5-afe1-cb4cbdebe38c" />
+      </typeOrder>
+      <contextMenuOptions>
+        <createElement type="element">
+          <text>New Exception</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzI0MTBjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWEzNDEyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTkuNSAyMi41IDExIDExbTAtMTEtMTEgMTEiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+          <specializationType>Rule Exception</specializationType>
+          <specializationTypeId>008d7312-54f2-4cd5-afe1-cb4cbdebe38c</specializationTypeId>
+          <defaultName>Exception</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+      </contextMenuOptions>
+      <mappingSettings />
+    </elementSetting>
+    <elementSetting type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381">
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+      <saveAsOwnFile>true</saveAsOwnFile>
+      <displayFunction>const n = element.getName(); return !n || n === "Contract Compatibility" ? "Contract Compatibility" : `Contract Compatibility: ${n}`;</displayFunction>
       <allowRename>true</allowRename>
       <nameMustBeUnique>true</nameMustBeUnique>
       <allowAbstract>false</allowAbstract>
@@ -146,6 +194,47 @@
           <defaultName>Exception</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+      </contextMenuOptions>
+      <mappingSettings />
+    </elementSetting>
+    <elementSetting type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3">
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+      <saveAsOwnFile>true</saveAsOwnFile>
+      <displayFunction>const n = element.getName(); return !n || n === "Layer" ? "Layer" : `Layer: ${n}`;</displayFunction>
+      <validateFunction>if (element.getAssociations("May Depend On").some(a =&gt; a.typeReference?.getTypeId?.() === element.id)) return "A Layer may not depend on itself: its own code may always use its own code."; return null;</validateFunction>
+      <allowRename>true</allowRename>
+      <nameMustBeUnique>true</nameMustBeUnique>
+      <allowAbstract>false</allowAbstract>
+      <allowStatic>false</allowStatic>
+      <allowGenericTypes>false</allowGenericTypes>
+      <allowMapping>false</allowMapping>
+      <allowSorting>true</allowSorting>
+      <sortChildren>by-type-then-by-name</sortChildren>
+      <allowFindInView>false</allowFindInView>
+      <allowTypeReference>false</allowTypeReference>
+      <allowConvertToType p4:nil="true" xmlns:p4="http://www.w3.org/2001/XMLSchema-instance" />
+      <allowSetValue>false</allowSetValue>
+      <typeOrder>
+        <type order="0" type="Rule Exception" typeId="008d7312-54f2-4cd5-afe1-cb4cbdebe38c" />
+        <type order="1" type="Allowed Layer" typeId="2b6e4f4a-f54b-4957-b930-5ee8f7d810f5" />
+      </typeOrder>
+      <contextMenuOptions>
+        <createElement type="element">
+          <text>New Exception</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzI0MTBjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWEzNDEyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTkuNSAyMi41IDExIDExbTAtMTEtMTEgMTEiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+          <specializationType>Rule Exception</specializationType>
+          <specializationTypeId>008d7312-54f2-4cd5-afe1-cb4cbdebe38c</specializationTypeId>
+          <defaultName>Exception</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+        <createAssociation type="association">
+          <text>New May Depend On</text>
+          <icon type="UrlImagePath" source="./img/icons/uml/Association_256x.png" />
+          <specializationType>Allowed Layer</specializationType>
+          <specializationTypeId>2b6e4f4a-f54b-4957-b930-5ee8f7d810f5</specializationTypeId>
+          <defaultName>NewAllowedLayer</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createAssociation>
       </contextMenuOptions>
       <mappingSettings />
     </elementSetting>
@@ -248,12 +337,30 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createElement order="1" type="element">
+          <text>New Layer</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+          <specializationType>Layer</specializationType>
+          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
+          <defaultName>Layer</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+        <createElement order="1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
       </contextMenuOptions>
       <typeOrder>
         <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
         <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
         <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
         <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
@@ -291,12 +398,30 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createElement order="1" type="element">
+          <text>New Layer</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+          <specializationType>Layer</specializationType>
+          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
+          <defaultName>Layer</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+        <createElement order="1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
       </contextMenuOptions>
       <typeOrder>
         <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
         <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
         <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
         <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
@@ -334,12 +459,30 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createElement order="-1" type="element">
+          <text>New Layer</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+          <specializationType>Layer</specializationType>
+          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
+          <defaultName>Layer</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+        <createElement order="-1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
       </contextMenuOptions>
       <typeOrder>
         <type order="-1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
         <type order="-1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
         <type order="-1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
         <type order="-1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type order="-1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+        <type order="-1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
@@ -377,17 +520,75 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createElement order="1" type="element">
+          <text>New Layer</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+          <specializationType>Layer</specializationType>
+          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
+          <defaultName>Layer</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+        <createElement order="1" type="element">
+          <text>New Contract Compatibility</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Contract Compatibility</specializationType>
+          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
+          <defaultName>Contract Compatibility</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
       </contextMenuOptions>
       <typeOrder>
         <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
         <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
         <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
         <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
   </elementExtensions>
-  <associationSettings />
+  <associationSettings>
+    <associationSetting type="May Depend On" typeId="6e6c4b1a-3a48-462e-9da0-fba7f182c5c0">
+      <sourceEnd type="Dependent Layer" typeId="6728a5ba-8493-448b-89d5-51f7ce4bdff2">
+        <nameAccessibilityMode>hidden</nameAccessibilityMode>
+        <allowSorting>true</allowSorting>
+        <sortChildren p5:nil="true" xmlns:p5="http://www.w3.org/2001/XMLSchema-instance" />
+        <typeReferenceSetting>
+          <isRequired>true</isRequired>
+          <targetTypes>
+            <type type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+          </targetTypes>
+          <allowIsNavigable>true</allowIsNavigable>
+          <allowIsNullable>true</allowIsNullable>
+          <allowIsCollection>true</allowIsCollection>
+          <isNavigableDefault>false</isNavigableDefault>
+          <isNullableDefault>false</isNullableDefault>
+          <isCollectionDefault>false</isCollectionDefault>
+        </typeReferenceSetting>
+      </sourceEnd>
+      <targetEnd type="Allowed Layer" typeId="2b6e4f4a-f54b-4957-b930-5ee8f7d810f5">
+        <displayFunction>return [{ text: "[may depend on] ", cssClass: "keyword" }].concat(typeReference?.getType() ? [{ text: typeReference.getType().getName() }] : []);</displayFunction>
+        <nameAccessibilityMode>hidden</nameAccessibilityMode>
+        <nameMustBeUnique>false</nameMustBeUnique>
+        <allowSorting>true</allowSorting>
+        <sortChildren p5:nil="true" xmlns:p5="http://www.w3.org/2001/XMLSchema-instance" />
+        <typeReferenceSetting>
+          <isRequired>true</isRequired>
+          <targetTypes>
+            <type type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+          </targetTypes>
+          <allowIsNavigable>true</allowIsNavigable>
+          <allowIsNullable>true</allowIsNullable>
+          <allowIsCollection>true</allowIsCollection>
+          <isNavigableDefault>true</isNavigableDefault>
+          <isNullableDefault>false</isNullableDefault>
+          <isCollectionDefault>false</isCollectionDefault>
+        </typeReferenceSetting>
+      </targetEnd>
+      <macros />
+    </associationSetting>
+  </associationSettings>
   <associationExtensions />
   <mappingSettings />
   <mappableElementPackages />

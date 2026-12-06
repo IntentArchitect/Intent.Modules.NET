@@ -21,6 +21,9 @@ public sealed partial class DriftEngine
 {
     private RuleModel _rules = null!;
 
+    /// <summary>Every rule element of the Codebase Structure designer, in model order.</summary>
+    internal IReadOnlyList<RuleElement> RuleElements => _rules.Rules;
+
     private IReadOnlySet<string>? _ruleTypesCache;
 
     /// <summary>The element types that are rules: the engine's own Must Be Modelled, each module opt-in rule's own type, and each policy rule's.</summary>
@@ -420,10 +423,11 @@ public sealed partial class DriftEngine
         {
             var code = candidate.Code;
             var list = lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id);
+            // A design rule's violation of the model is about an element, not a place in the code.
             var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
                 $"{code.Message} {Because(candidate.Deciding)} Only when asked to accept it as a known violation, add `{KnownViolationList.Entry(candidate.Violation)}` to `{_input.KnownViolationsFolder}/{list}`.",
-                new Anchor(File: code.At.File, Line: code.At.Line),
-                Against: [.. code.Owner is null ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: candidate.Deciding.Id)]);
+                code.At.File.Length == 0 && code.Owner is not null ? new Anchor(Element: code.Owner) : new Anchor(File: code.At.File, Line: code.At.Line),
+                Against: [.. code.Owner is null || code.At.File.Length == 0 ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: candidate.Deciding.Id)]);
             (known.Contains(candidate) ? _knownFindings : findings).Add(finding);
         }
 
@@ -495,6 +499,15 @@ public sealed partial class DriftEngine
 
                 foreach (var violation in violations)
                 {
+                    // A violation of the model names its element, in its designer, and is known by its key; an exception names
+                    // it by the element's name, as it names a type.
+                    if (violation.Element is { } broken)
+                    {
+                        var model = new UnmodelledCode(violation.Designer, violation.At, violation.Name ?? violation.Key, violation.Message, Owner: broken, Type: violation.Name) { Key = violation.Key };
+                        found.Add(new Candidate(id, model, element, false, new KnownViolation(id, "", "", violation.Key)));
+                        continue;
+                    }
+
                     // A rule about files looks whatever the scope says (decision 3); a code rule's Context code is read, not checked.
                     var file = violation.At.File;
                     if (!element.Covers(file) || !rule.IsFileRule && _codeScope.Includes(file) && !_codeScope.Checks(file))

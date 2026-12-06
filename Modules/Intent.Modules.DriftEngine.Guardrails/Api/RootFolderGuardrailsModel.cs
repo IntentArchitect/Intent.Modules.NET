@@ -43,5 +43,11 @@ namespace Intent.DriftEngine.Guardrails.Api
             .Select(x => new ProtectedFilesModel(x))
             .ToList();
 
+        [IntentManaged(Mode.Fully)]
+        public IList<ContractCompatibilityModel> ContractCompatibilities => UnderlyingPackage.ChildElements
+            .GetElementsOfType(ContractCompatibilityModel.SpecializationTypeId)
+            .Select(x => new ContractCompatibilityModel(x))
+            .ToList();
+
     }
 }

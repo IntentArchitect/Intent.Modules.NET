@@ -15,7 +15,12 @@ internal static class GuardrailsRun
 {
     /// <param name="elements">The Root Folder's child elements, as JSON array items: rule elements, and folders holding them.</param>
     /// <param name="files">The code, by path relative to the output folder.</param>
-    public static RunResult Run(string elements, params (string Path, string Source)[] files)
+    public static RunResult Run(string elements, params (string Path, string Source)[] files) => Run(elements, "", files);
+
+    /// <param name="elements">The Root Folder's child elements, as JSON array items: rule elements, and folders holding them.</param>
+    /// <param name="associations">The designer's associations, as JSON array items: a Layer's May Depend On.</param>
+    /// <param name="files">The code, by path relative to the output folder.</param>
+    public static RunResult Run(string elements, string associations, params (string Path, string Source)[] files)
     {
         var root = Directory.CreateTempSubdirectory("guardrails-").FullName;
         try
@@ -27,7 +32,7 @@ internal static class GuardrailsRun
                 File.WriteAllText(file, source);
             }
 
-            return RunIn(root, elements);
+            return RunIn(root, elements, associations);
         }
         finally
         {
@@ -36,7 +41,7 @@ internal static class GuardrailsRun
     }
 
     /// <summary>The engine run over a folder's files as they are, with the Root Folder reading <c>src/**</c>.</summary>
-    public static RunResult RunIn(string root, string elements)
+    public static RunResult RunIn(string root, string elements, string associations = "")
     {
         var model = JsonNode.Parse("""
             {
@@ -51,9 +56,47 @@ internal static class GuardrailsRun
             }
             """)!;
         model["designers"]!["Codebase Structure"]!["packages"]![0]!["elements"] = JsonNode.Parse($"[ {elements} ]");
+        model["designers"]!["Codebase Structure"]!["associations"] = JsonNode.Parse($"[ {associations} ]");
         var packs = new[] { "intent.core" }.Select(Pack.Stock).OfType<Pack>().ToList();
         var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new GuardrailsDriftExtension()).ToList();
         return Common.DriftEngine.DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions));
+    }
+
+    /// <summary>
+    /// The engine run over a folder's files with a Services designer as well, given as fixture JSON (its <c>packages</c>), its
+    /// claims read from the code by the stock readers, and the application's Intent metadata in <paramref name="metadataFolder"/>,
+    /// where a rule reads the model at the base.
+    /// </summary>
+    public static RunResult RunWithServices(string root, JsonNode services, string metadataFolder, string elements = "", IReadOnlyList<SolutionApplication>? solution = null)
+    {
+        var model = JsonNode.Parse("""
+            {
+              "designers": {
+                "Codebase Structure": {
+                  "packages": [{
+                    "id": "root", "name": "Shop", "type": "Root Folder",
+                    "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } }
+                  }]
+                }
+              }
+            }
+            """)!;
+        model["designers"]!["Codebase Structure"]!["packages"]![0]!["elements"] = JsonNode.Parse($"[ {elements} ]");
+        model["designers"]!["Services"] = services.DeepClone();
+        var packs = new[] { "intent.core", "intent.services" }.Select(Pack.Stock).OfType<Pack>().ToList();
+        var extensions = StockExtensions.All.Append(new GuardrailsDriftExtension()).ToList();
+        return Common.DriftEngine.DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions)
+        {
+            MetadataFolder = metadataFolder,
+            Solution = solution ?? []
+        });
+    }
+
+    /// <summary>Another application of the solution: its Services designer as fixture JSON, its code in <paramref name="outputFolder"/>.</summary>
+    public static SolutionApplication Application(string id, string name, string outputFolder, JsonNode services)
+    {
+        var designers = FixtureModel.Build(JsonNode.Parse($$"""{ "designers": { "Services": {{services.ToJsonString()}} } }""")!);
+        return new SolutionApplication(id, name, outputFolder, designer => designers.GetValueOrDefault(designer) ?? []);
     }
 
     /// <summary>A rule element of a guardrails type with its settings, and its exceptions as children.</summary>

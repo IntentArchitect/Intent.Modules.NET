@@ -25,13 +25,16 @@ public sealed class ChangeBase : IDisposable
     private readonly Func<string, IReadOnlyList<string>, CodeGraph> _read;
     private readonly CancellationToken _cancellationToken;
     private readonly Dictionary<string, FileChange> _changes;
+    private readonly string? _metadata;
+    private readonly Dictionary<string, DesignerModel> _models = new(StringComparer.Ordinal);
     private string? _tree;
 
     private ChangeBase(string repository, string prefix, string reference, string commit, IReadOnlyList<FileChange> changes,
-        Func<string, IReadOnlyList<string>, CodeGraph> read, CancellationToken cancellationToken)
+        Func<string, IReadOnlyList<string>, CodeGraph> read, CancellationToken cancellationToken, string? metadata)
     {
         _repository = repository;
         _prefix = prefix;
+        _metadata = metadata;
         Ref = reference;
         Commit = commit;
         Changes = changes;
@@ -67,6 +70,46 @@ public sealed class ChangeBase : IDisposable
     {
         var tree = Tree();
         return _read(tree, paths.Distinct(StringComparer.Ordinal).Where(x => File.Exists(Path.Combine(tree, x))).OrderBy(x => x, StringComparer.Ordinal).ToList());
+    }
+
+    /// <summary>
+    /// A designer's model as the application's Intent metadata had it at the base (guardrails plan, decision 25): the
+    /// designer's folder under <c>Intent.Metadata</c>, read from the merge-base, so a design rule compares the model now with
+    /// the model there, as it compares the code. Empty when the repository held no metadata for the designer at the base, or
+    /// the run wasn't told where the application's metadata is (<see cref="DriftInput.MetadataFolder"/>).
+    /// </summary>
+    public DesignerModel ModelOf(string designer)
+    {
+        if (_models.TryGetValue(designer, out var known))
+        {
+            return known;
+        }
+
+        if (_metadata is null)
+        {
+            return _models[designer] = DesignerModel.Empty;
+        }
+
+        var folder = _metadata.Length == 0 ? designer : $"{_metadata}/{designer}";
+        var (ok, output, _) = Git.Run(_repository, _cancellationToken, "archive", "--format=tar", $"{Commit}:{folder}");
+        if (!ok)
+        {
+            return _models[designer] = DesignerModel.Empty;
+        }
+
+        var files = new List<(string, string)>();
+        using var archive = new MemoryStream(output);
+        using var reader = new TarReader(archive);
+        while (reader.GetNextEntry() is { } entry)
+        {
+            if (entry.EntryType is TarEntryType.RegularFile or TarEntryType.V7RegularFile && entry.DataStream is { } data)
+            {
+                using var text = new StreamReader(data, Encoding.UTF8);
+                files.Add((entry.Name, text.ReadToEnd()));
+            }
+        }
+
+        return _models[designer] = DesignerModel.Read(files);
     }
 
     /// <summary>The output folder's files at the base, extracted once into a temporary folder.</summary>
@@ -127,7 +170,8 @@ public sealed class ChangeBase : IDisposable
     /// <summary>
     /// The base for an output folder, or why there is none: no git repository, no <c>origin/HEAD</c>, or no merge-base.
     /// </summary>
-    internal static (ChangeBase? Base, string? Missing) Find(string outputFolder, Func<string, IReadOnlyList<string>, CodeGraph> read, CancellationToken cancellationToken)
+    internal static (ChangeBase? Base, string? Missing) Find(string outputFolder, Func<string, IReadOnlyList<string>, CodeGraph> read, CancellationToken cancellationToken,
+        string? metadataFolder = null)
     {
         var (inRepository, top, _) = Git.Run(outputFolder, cancellationToken, "rev-parse", "--show-toplevel");
         if (!inRepository)
@@ -195,7 +239,15 @@ public sealed class ChangeBase : IDisposable
             }
         }
 
-        return (new ChangeBase(repository, prefix, shown, commit, changes.OrderBy(x => x.Path, StringComparer.Ordinal).ToList(), read, cancellationToken), null);
+        // The metadata folder in repository terms; none when it is outside the repository.
+        string? metadata = null;
+        if (metadataFolder is not null)
+        {
+            var relative = Path.GetRelativePath(repository, Path.GetFullPath(metadataFolder)).Replace('\\', '/');
+            metadata = relative == "." ? "" : relative.StartsWith("../", StringComparison.Ordinal) || Path.IsPathRooted(relative) ? null : relative;
+        }
+
+        return (new ChangeBase(repository, prefix, shown, commit, changes.OrderBy(x => x.Path, StringComparer.Ordinal).ToList(), read, cancellationToken, metadata), null);
 
         // A repository path as the output folder's, or null for one outside it.
         string? Relative(string path) =>

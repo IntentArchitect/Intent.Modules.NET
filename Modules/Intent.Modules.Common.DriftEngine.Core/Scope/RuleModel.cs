@@ -46,6 +46,9 @@ internal sealed record RuleElement(string Id, string Name, string Type, string H
 {
     public IReadOnlyList<RuleException> Exceptions { get; init; } = [];
 
+    /// <summary>The element itself, for what a rule type reads beyond its settings, such as a Layer's May Depend On associations.</summary>
+    public IElement? Element { get; init; }
+
     /// <summary>Whether the rule covers a path: it is under the rule's folder, and the Filter, relative to that folder, takes it.</summary>
     public bool Covers(string path)
     {
@@ -161,6 +164,7 @@ internal sealed class RuleModel
             Values(settings, "What"),
             settings)
         {
+            Element = element,
             Exceptions = element.ChildElements
                 .Where(x => x.SpecializationType == RuleExceptionType)
                 .Select(x => (Element: x, Settings: x.Stereotypes.FirstOrDefault(s => s.Name == RuleExceptionType)))

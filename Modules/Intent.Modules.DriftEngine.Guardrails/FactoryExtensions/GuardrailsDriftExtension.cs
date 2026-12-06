@@ -29,7 +29,9 @@ namespace Intent.Modules.DriftEngine.Guardrails.FactoryExtensions
         public override IEnumerable<IPolicyRule> PolicyRules =>
         [
             new BannedApi(),
+            new ContractCompatibility(),
             new DependencyRestriction(),
+            new Layers(),
             new NewPackages(),
             new ProtectedFiles()
         ];
