@@ -63,17 +63,17 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             var violations = new List<RuleViolation>();
             foreach (var type in pick.In(context.Code, rule.Files.ToHashSet(StringComparer.Ordinal)))
             {
-                var why = pick.Why(context.Code, type);
+                var subject = pick.Subject(context.Code, type);
                 if (pattern is not null && !pattern.IsMatch(type.Name))
                 {
                     violations.Add(new RuleViolation(type.At, $"{type.Name} name",
-                        $"`{type.Name}` {why}, so its name must be like `{name}`: rename it."));
+                        $"{subject} must be named like `{name}`: rename it."));
                 }
 
                 if (places.Count > 0 && !TypePick.Under(rule, type.At.File, places))
                 {
                     violations.Add(new RuleViolation(type.At, $"{type.Name} place",
-                        $"`{type.Name}` {why}, so it must live under {Prose.List(Prose.Quoted(places), "or")}{(rule.Folder.Length == 0 ? "" : $" in `{rule.Folder}`")}, but it is in `{type.At.File}`: move it."));
+                        $"{subject} must live under {Prose.List(Prose.Quoted(places), "or")}{(rule.Folder.Length == 0 ? "" : $" in `{rule.Folder}`")}, but it is in `{type.At.File}`: move it."));
                 }
             }
 

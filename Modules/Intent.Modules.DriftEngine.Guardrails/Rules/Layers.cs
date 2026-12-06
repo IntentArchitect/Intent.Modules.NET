@@ -43,8 +43,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 .OrderBy(x => x, StringComparer.Ordinal)
                 .ToList();
             return allowed.Count == 0
-                ? "Its code may use only its own code and code in no Layer."
-                : $"Its code may use only its own code, {Prose.The(allowed, "Layer")} and code in no Layer. Ask the user before adding a May Depend On.";
+                ? "Code here may use only code in this Layer or in no Layer."
+                : $"Code here may use only code in this Layer, in {Prose.The(allowed, "Layer")} or in no Layer.";
         }
 
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)

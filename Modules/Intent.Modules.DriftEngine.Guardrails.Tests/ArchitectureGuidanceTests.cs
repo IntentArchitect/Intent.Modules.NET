@@ -63,21 +63,21 @@ public class ArchitectureGuidanceTests
               - Except `src/Legacy/**`: Being replaced.
             - **Approve new packages** (New Packages): Ask the user before adding a package or moving one to a new major version. Why: A person sees every new package.
 
+            ## `src/Shop.Api`
+
+            - **Public API** (Contract Compatibility): The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. To change or remove one, add a new API version, or deprecate it first; preview versions may change freely. Why: Clients upgrade on their own schedule.
+
             ## `src/Shop.Domain`
 
-            - **Domain** (Layer): Its code may use only its own code and code in no Layer.
-            - **No EF Core in the domain** (Dependency Restriction): Code here may not use the `Microsoft.EntityFrameworkCore` namespace or the `Microsoft.EntityFrameworkCore*` package: depend on an abstraction here instead. Why: Persistence belongs in Infrastructure.
+            - **Domain** (Layer): Code here may use only code in this Layer or in no Layer.
+            - **No EF Core in the domain** (Dependency Restriction): Code here may not use the `Microsoft.EntityFrameworkCore` namespace or the `Microsoft.EntityFrameworkCore*` package: depend on an abstraction defined here instead. Why: Persistence belongs in Infrastructure.
             - **Model the domain** (Must Be Modelled): Model all types and members here as you write them: code the model doesn't describe fails the run.
 
             ## `src/Shop.Infrastructure`
 
-            - **Infrastructure** (Layer): Its code may use only its own code, the `Domain` Layer and code in no Layer. Ask the user before adding a May Depend On.
+            - **Infrastructure** (Layer): Code here may use only code in this Layer, in the `Domain` Layer or in no Layer.
             - **Applied migrations** (Protected Files): Don't change, rename or delete files that exist on the default branch; add new files instead. Why: An applied migration has run on databases.
               - Only in `Migrations/**`, not in `Migrations/*ModelSnapshot.cs`.
-
-            ## `src/Shop.Api`
-
-            - **Public API** (Contract Compatibility): The endpoints and messages served from here change only additively: a request may gain optional fields, a response or message any field. To change or remove one, add a new API version, or deprecate it first; preview versions may change freely. Why: Clients upgrade on their own schedule.
 
             """.ReplaceLineEndings("\n"));
     }
@@ -99,11 +99,11 @@ public class ArchitectureGuidanceTests
 
         var guidance = Guidance(elements)!;
         guidance.ShouldContain("- **Handlers** (Naming and Placement): Types deriving from `IRequestHandler` are named like `*Handler` and live under `Features/*/**`.\n");
-        guidance.ShouldContain("- **Entities** (Required Shape): Types named `*` derive from `Entity` and carry `Table`.\n");
-        guidance.ShouldContain("- **Endpoint Security**: Every endpoint served from here is marked Secured or Unsecured in the Services model, on itself or a folder or service above it. Ask the user before marking one Unsecured.\n");
+        guidance.ShouldContain("- **Entities** (Required Shape): All types derive from `Entity` and carry `Table`.\n");
+        guidance.ShouldContain("- **Endpoint Security**: Mark every endpoint served from here Secured or Unsecured in the Services model, on itself or a folder or service above it. Ask the user before marking one Unsecured.\n");
         guidance.ShouldContain("- **Read-Only Queries**: Queries only read: a query's handler never creates, changes or deletes an entity; do that in a command.\n");
         guidance.ShouldContain("- **Aggregate Boundaries**: Aggregates refer to each other by id: an entity here holds no other aggregate's entity, and only an aggregate's root has a repository.\n");
-        guidance.ShouldContain("- **Suppressions Need a Reason**: Every suppression says why: in a comment after it or on the line above, or its own justification.\n");
+        guidance.ShouldContain("- **Suppressions Need a Reason**: Give every suppression a reason: a comment after it or on the line above, or its own justification.\n");
         guidance.ShouldContain("- **No Placeholders**: Leave no TODO or FIXME comments and no not-implemented throws: finish the work before you stop.\n");
         guidance.ShouldContain("- **No Swallowed Exceptions**: No empty catch blocks: handle, rethrow or log the exception, or say in the block why dropping it is right.\n");
         guidance.ShouldContain("## `src/Features`\n\n- **Slices**: Each folder here is a slice, whose code may use only its own code and code in no slice: put what slices share outside them.\n");

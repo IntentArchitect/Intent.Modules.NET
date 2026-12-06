@@ -39,7 +39,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 .Where(x => x.Item1.Count > 0)
                 .Select(x => Prose.The(x.Item1, x.Item2))
                 .ToList();
-            return parts.Count == 0 ? null : $"Code here may not use {Prose.List(parts, "or")}: depend on an abstraction here instead.";
+            return parts.Count == 0 ? null : $"Code here may not use {Prose.List(parts, "or")}: depend on an abstraction defined here instead.";
         }
 
         private static (List<string> Namespaces, List<string> Packages, List<string> Projects) Restricted(PolicyRuleElement rule) => (
@@ -70,12 +70,12 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                     if (dependency.Kind == "package" && packages.FirstOrDefault(x => Wildcard(x).IsMatch(dependency.Name)) is not null)
                     {
                         violations.Add(new RuleViolation(dependency.At, dependency.Name,
-                            $"`{projectFile}` references the package `{dependency.Name}`, which code here may not use: remove the reference, and depend on an abstraction here instead."));
+                            $"`{projectFile}` references the package `{dependency.Name}`, which code here may not use: remove the reference, and depend on an abstraction defined here instead."));
                     }
                     else if (dependency.Kind == "project" && projects.FirstOrDefault(x => string.Equals(x, ProjectName(dependency.Name), StringComparison.OrdinalIgnoreCase)) is { } project)
                     {
                         violations.Add(new RuleViolation(dependency.At, project,
-                            $"`{projectFile}` references the project `{project}`, which code here may not use: remove the reference, and depend on an abstraction here instead."));
+                            $"`{projectFile}` references the project `{project}`, which code here may not use: remove the reference, and depend on an abstraction defined here instead."));
                     }
                 }
             }
@@ -222,7 +222,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         private static string Message(string written, (string Namespace, string Key, string? Project) hit) =>
             hit.Project is null
-                ? $"{written} uses the namespace `{hit.Namespace}`, which code here may not use: move what needs it out of this folder, or depend on an abstraction here instead."
-                : $"{written} uses `{hit.Namespace}`, a namespace of the project `{hit.Project}`, which code here may not use: depend on an abstraction here instead.";
+                ? $"{written} uses the namespace `{hit.Namespace}`, which code here may not use: move what needs it out of this folder, or depend on an abstraction defined here instead."
+                : $"{written} uses `{hit.Namespace}`, a namespace of the project `{hit.Project}`, which code here may not use: depend on an abstraction defined here instead.";
     }
 }

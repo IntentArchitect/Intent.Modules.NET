@@ -24,7 +24,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public string RuleType => RuleTypeName;
 
         public string Guidance(PolicyRuleElement rule) =>
-            "Every suppression says why: in a comment after it or on the line above, or its own justification.";
+            "Give every suppression a reason: a comment after it or on the line above, or its own justification.";
 
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {

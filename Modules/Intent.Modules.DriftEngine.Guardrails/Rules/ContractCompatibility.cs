@@ -46,7 +46,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
         public string Guidance(PolicyRuleElement rule) =>
-            "The endpoints and messages served from here change only additively: a request may gain optional fields, a response or message any field. " +
+            "The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. " +
             "To change or remove one, add a new API version, or deprecate it first; preview versions may change freely.";
 
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)

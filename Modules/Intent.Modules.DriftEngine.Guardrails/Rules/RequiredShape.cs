@@ -61,17 +61,17 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             var violations = new List<RuleViolation>();
             foreach (var type in pick.In(context.Code, rule.Files.ToHashSet(StringComparer.Ordinal)))
             {
-                var why = pick.Why(context.Code, type);
+                var subject = pick.Subject(context.Code, type);
                 foreach (var missing in bases.Where(x => !TypePick.DerivesFrom(context.Code, type, [x])))
                 {
                     violations.Add(new RuleViolation(type.At, $"{type.Name} derives {missing}",
-                        $"`{type.Name}` {why}, so it must derive from `{missing}`, but it doesn't: derive it from `{missing}`."));
+                        $"{subject} must derive from `{missing}`, but it doesn't: derive it from `{missing}`."));
                 }
 
                 foreach (var missing in carries.Where(x => !TypePick.Carries(type, [x])))
                 {
                     violations.Add(new RuleViolation(type.At, $"{type.Name} carries {missing}",
-                        $"`{type.Name}` {why}, so it must carry `{missing}`, but it doesn't: add it."));
+                        $"{subject} must carry `{missing}`, but it doesn't: add it."));
                 }
             }
 

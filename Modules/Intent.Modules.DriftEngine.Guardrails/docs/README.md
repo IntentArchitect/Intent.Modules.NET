@@ -6,7 +6,7 @@ Each rule type is an element in the Codebase Structure designer: right-click the
 
 Every active rule is also listed, with where it applies, why and what to do instead, in the architecture guidance file the drift engine writes for AI agents (`.agents/instructions/architecture-guidance-<application>.md`), so an agent follows the rules as it writes code.
 
-- **Where it sits is its scope.** A rule covers its folder or project and everything below it. Banned API, Dependency Restriction and Layer look at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
+- **Where it sits is its scope.** A rule covers its folder or project and everything below it. A rule about code looks at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
 - **Reason**: why the rule exists, shown with each finding.
 - **Exceptions**: its Rule Exception children are code it mustn't report, by file glob, type name or `Type.Member`, each with a reason.
@@ -134,7 +134,7 @@ The types it picks are named like a pattern, live under given folders, or both. 
 
 ## Required Shape
 
-The types it picks (as Naming and Placement picks them) derive from every type in **Must Derive From**, directly or through their bases, and carry every attribute, annotation or decorator in **Must Carry**: every entity derives from `Entity`, every controller carries `ApiController`.
+The types it picks (as Naming and Placement picks them, Types Named `*` picking every type under it) derive from every type in **Must Derive From**, directly or through their bases, and carry every attribute, annotation or decorator in **Must Carry**: every entity derives from `Entity`, every controller carries `ApiController`.
 
 ## Endpoint Security
 

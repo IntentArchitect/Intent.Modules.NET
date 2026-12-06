@@ -23,7 +23,7 @@ public class TypeRulesTests
             ("src/App/CancelOrderProcessor.cs", "namespace App;\n\npublic class CancelOrderProcessor : MediatR.IRequestHandler<CancelOrder> { }\n"));
 
         Messages(result, "guardrails/namingAndPlacement").ShouldBe(
-            ["`CancelOrderProcessor` derives from `IRequestHandler`, so its name must be like `*Handler`: rename it."]);
+            ["`CancelOrderProcessor` derives from `IRequestHandler`, so it must be named like `*Handler`: rename it."]);
     }
 
     [Fact]
@@ -48,8 +48,8 @@ public class TypeRulesTests
 
         Messages(result, "guardrails/namingAndPlacement").ShouldBe(
         [
-            "`Order` derives from `BaseModel`, so its name must be like `*Dto`: rename it.",
-            "`Orders` carries `RestController`, so its name must be like `*Controller`: rename it."
+            "`Order` derives from `BaseModel`, so it must be named like `*Dto`: rename it.",
+            "`Orders` carries `RestController`, so it must be named like `*Controller`: rename it."
         ], ignoreOrder: true);
     }
 
@@ -70,7 +70,7 @@ public class TypeRulesTests
             ("src/Shop.Domain/Entities/Customer.cs", "namespace Shop.Domain.Entities;\n\npublic class Customer { }\n"));
 
         Messages(result, "guardrails/requiredShape").ShouldBe(
-            ["`Customer` is named like `*`, so it must derive from `Entity`, but it doesn't: derive it from `Entity`."]);
+            ["`Customer` must derive from `Entity`, but it doesn't: derive it from `Entity`."]);
     }
 
     [Fact]

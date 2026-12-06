@@ -60,7 +60,8 @@ public static class ArchitectureGuidance
 
             """);
 
-        foreach (var folder in rules.GroupBy(x => x.BasePath, StringComparer.OrdinalIgnoreCase))
+        // Everywhere first, then each folder after the one it is in, whatever order the tree gives them.
+        foreach (var folder in rules.GroupBy(x => x.BasePath, StringComparer.OrdinalIgnoreCase).OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
         {
             text.Append($"\n## {(folder.Key.Length == 0 ? "Everywhere" : $"`{folder.Key}`")}\n\n");
             foreach (var rule in folder)

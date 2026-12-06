@@ -43,14 +43,17 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public IEnumerable<TypeNode> In(CodeGraph code, IReadOnlySet<string> files) =>
             code.Types.Where(x => x.Kind != "module" && files.Contains(x.At.File) && Picks(code, x));
 
-        /// <summary>What it picks, as prose: "Types named `*Handler`", "Types deriving from `ControllerBase`".</summary>
+        /// <summary>
+        /// What it picks, as prose: "Types named `*Handler`", "Types deriving from `ControllerBase`", or "All types" when it
+        /// picks every type (Types Named <c>*</c>).
+        /// </summary>
         public string Describe(PolicyRuleElement rule)
         {
             var parts = new List<string>();
             var named = rule.Lines("Types Named");
             var deriving = rule.Lines("Types Deriving From");
             var carrying = rule.Lines("Types Carrying");
-            if (named.Count > 0)
+            if (named.Count > 0 && !named.Any(MatchesAll))
             {
                 parts.Add($"named {Prose.List(Prose.Quoted(named), "or")}");
             }
@@ -65,24 +68,24 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 parts.Add($"carrying {Prose.List(Prose.Quoted(carrying), "or")}");
             }
 
-            return $"Types {Prose.List(parts)}";
+            return parts.Count == 0 ? "All types" : $"Types {Prose.List(parts)}";
         }
 
-        /// <summary>Why the type is picked, as a finding says it: "is named like `*Handler`".</summary>
-        public string Why(CodeGraph code, TypeNode type)
+        /// <summary>
+        /// A finding's subject, with why the type is picked: "`X` derives from `IRequestHandler`, so it", "`X` is named like
+        /// `*Dto`, so it", or "`X`" alone when the rule picks every type.
+        /// </summary>
+        public string Subject(CodeGraph code, TypeNode type)
         {
-            if (_derivingFrom.FirstOrDefault(x => DerivesFrom(code, type, [x])) is { } based)
-            {
-                return $"derives from `{based}`";
-            }
-
-            if (_carrying.FirstOrDefault(x => Carries(type, [x])) is { } carried)
-            {
-                return $"carries `{carried}`";
-            }
-
-            return $"is named like {Prose.List(Prose.Quoted(Named), "or")}";
+            var why = _derivingFrom.FirstOrDefault(x => DerivesFrom(code, type, [x])) is { } based ? $"derives from `{based}`"
+                : _carrying.FirstOrDefault(x => Carries(type, [x])) is { } carried ? $"carries `{carried}`"
+                : Named.Count == 0 || Named.Any(MatchesAll) ? null
+                : $"is named like {Prose.List(Prose.Quoted(Named), "or")}";
+            return why is null ? $"`{type.Name}`" : $"`{type.Name}` {why}, so it";
         }
+
+        /// <summary>A name pattern every name matches: <c>*</c>.</summary>
+        private static bool MatchesAll(string pattern) => pattern.Trim().Trim('*').Length == 0;
 
         private bool Picks(CodeGraph code, TypeNode type) =>
             (_named.Count == 0 || _named.Any(x => x.IsMatch(type.Name)))
