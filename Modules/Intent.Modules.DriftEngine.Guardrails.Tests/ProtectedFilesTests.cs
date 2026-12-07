@@ -44,6 +44,9 @@ public class ProtectedFilesTests
             "`tools/ci.yml` is protected and must stay as it is at `origin/main`, but it was modified: revert the change.",
             "`tools/release.yml` was added since `origin/main`, and the files here are protected and must stay as they are: remove it."
         ]);
+        // Accepting a change is a decision, which reads as a decision log's entry of what the person did, with no branch.
+        findings[0].Message.ShouldContain("\"description\": \"Changed the protected file `tools/ci.yml`.\"");
+        findings[1].Message.ShouldContain("\"description\": \"Added `tools/release.yml` where files are protected.\"");
     }
 
     [Fact]

@@ -105,6 +105,12 @@ public sealed class RuleContext
     public ChangeBase? Base => _engine.Base;
 
     /// <summary>
+    /// The ecosystem whose package file this is, as its reader names it (<see cref="IPackageFiles.Name"/>): <c>NuGet</c> for a
+    /// <c>.csproj</c>, <c>npm</c> for a <c>package.json</c>; null for a file no package-file reader reads.
+    /// </summary>
+    public string? EcosystemOf(string file) => _engine.EcosystemOf(file);
+
+    /// <summary>
     /// Files under the output folder as they are now, read by the languages as the run reads the code, whatever the Drift
     /// Scope says: what a rule about files reads (<see cref="IPolicyRule.IsFileRule"/>), such as a project file the scope
     /// leaves out. A file no language reads, or that isn't there, adds nothing.

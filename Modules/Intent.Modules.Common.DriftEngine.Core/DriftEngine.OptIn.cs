@@ -450,8 +450,8 @@ public sealed partial class DriftEngine
             var code = candidate.Code;
             // What a person may accept is accepted as a decision, with who and when; anything else, only as a known violation.
             var accept = candidate.Decides
-                ? $"Only when the user accepts it, add `{DecisionList.Entry(DecisionOf(candidate))}` to `{_input.DecisionsFolder}/{KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id)}`."
-                : $"Only when asked to accept it as a known violation, add `{KnownViolationList.Entry(candidate.Violation)}` to `{_input.KnownViolationsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}`.";
+                ? $"Only when the user accepts it, add {Code(DecisionList.Entry(DecisionOf(candidate)))} to `{_input.DecisionsFolder}/{KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id)}`."
+                : $"Only when asked to accept it as a known violation, add {Code(KnownViolationList.Entry(candidate.Violation))} to `{_input.KnownViolationsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}`.";
             // A design rule's violation of the model is about an element, not a place in the code. Code is held against the model
             // element it belongs to, and only code with none against its rule: the message already names the rule.
             var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
@@ -582,6 +582,24 @@ public sealed partial class DriftEngine
         }
 
         return candidates;
+    }
+
+    /// <summary>
+    /// A list's line as one inline code span, to be copied as it is: fenced by a run of backticks longer than any in it, padded
+    /// with a space where it holds one, as CommonMark reads a code span. A decision's description quotes code in backticks of
+    /// its own, which would otherwise end a single-backtick span and leave the rest to be escaped as Markdown.
+    /// </summary>
+    private static string Code(string text)
+    {
+        var (longest, run) = (0, 0);
+        foreach (var c in text)
+        {
+            run = c == '`' ? run + 1 : 0;
+            longest = Math.Max(longest, run);
+        }
+
+        var fence = new string('`', longest + 1);
+        return longest == 0 ? $"{fence}{text}{fence}" : $"{fence} {text} {fence}";
     }
 
     /// <summary>The rule a finding answers to, and why it exists when its Reason says.</summary>

@@ -115,8 +115,8 @@ public class ContractCompatibilityTests
         // Its code is gone too: the base's code says it was the API's.
         var finding = Run(now, deleted: "src/Ordering.API/Application/Commands/CreateOrderCommand.cs").Of(Rule).ShouldHaveSingleItem();
         finding.Message.ShouldStartWith("`POST api/orders` (CreateOrderCommand) was there at `origin/main` and is gone, so a client calling it breaks.");
-        // Accepting the break is a decision, which says what happened without what to do about it.
-        finding.Message.ShouldContain("\"key\": \"removed POST api/orders\", \"description\": \"`POST api/orders` (CreateOrderCommand) was there at `origin/main` and is gone, so a client calling it breaks.\", \"by\": ");
+        // Accepting the break is a decision, which says what the person did, as a decision log reads, with no branch.
+        finding.Message.ShouldContain("\"key\": \"removed POST api/orders\", \"description\": \"Removed the endpoint `POST api/orders` (CreateOrderCommand).\", \"by\": ");
         // The endpoint is gone, so the finding names the package it was in.
         finding.Subject.Element.ShouldBe("api");
 

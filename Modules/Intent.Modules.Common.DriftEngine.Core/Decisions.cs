@@ -11,7 +11,7 @@ namespace Intent.Modules.Common.DriftEngine;
 /// <param name="Rule">The finding's rule: <c>guardrails/newPackages</c>.</param>
 /// <param name="File">Its file, relative to the output folder; empty for a finding about a model element.</param>
 /// <param name="Key">What the rule names it by (<see cref="Extensions.RuleViolation.Key"/>): the package, the contract change.</param>
-/// <param name="Description">What happened, for a person reading the list (<see cref="Extensions.RuleViolation.Description"/>).</param>
+/// <param name="Description">What the person did, as a decision log reads (<see cref="Extensions.RuleViolation.Description"/>).</param>
 /// <param name="By">Who accepted it.</param>
 /// <param name="At">When, as a date: <c>2026-12-07</c>.</param>
 public sealed record Decision(string Rule, string File, string Key, string Description, string By, string At);
@@ -23,7 +23,7 @@ public sealed record Decision(string Rule, string File, string Key, string Descr
 /// <code>
 /// {
 ///   "decisions": [
-///     { "rule": "guardrails/newPackages", "file": "src/Shop.Api/Shop.Api.csproj", "key": "Serilog", "description": "`src/Shop.Api/Shop.Api.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.", "by": "Jane Smith", "at": "2026-12-07" }
+///     { "rule": "guardrails/newPackages", "file": "src/Shop.Api/Shop.Api.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`.", "by": "Jane Smith", "at": "2026-12-07" }
 ///   ]
 /// }
 /// </code>

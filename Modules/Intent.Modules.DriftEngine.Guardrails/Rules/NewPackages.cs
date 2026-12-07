@@ -53,10 +53,10 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 throw new ArgumentException("it covers no package file (a project file, package.json, pom.xml, build.gradle, requirements.txt, pyproject.toml), where packages are declared. Put it on a project, or a folder holding projects");
             }
 
-            return IsAllowlist(rule) ? NotAllowed(rule, files, all) : Changed(context.Base!, rule, files, all);
+            return IsAllowlist(rule) ? NotAllowed(context, rule, files, all) : Changed(context, rule, files, all);
         }
 
-        private static IEnumerable<RuleViolation> NotAllowed(PolicyRuleElement rule, IReadOnlyList<string> files, IReadOnlyDictionary<string, IReadOnlyList<DependencyNode>> now)
+        private static IEnumerable<RuleViolation> NotAllowed(RuleContext context, PolicyRuleElement rule, IReadOnlyList<string> files, IReadOnlyDictionary<string, IReadOnlyList<DependencyNode>> now)
         {
             var allowed = rule.Lines("Allowed").Select(Wildcard).ToList();
             if (allowed.Count == 0)
@@ -69,15 +69,16 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 foreach (var package in now[file].Where(x => x.Kind == "package" && !allowed.Any(a => a.IsMatch(x.Name))))
                 {
                     yield return Violation(package.At, package.Name,
-                        $"`{file}` references the package `{package.Name}`, which isn't on the rule's allowlist",
-                        "use an allowed package, or ask the user whether to add this one to the list or accept it here");
+                        $"`{file}` references the package `{package.Name}`, which isn't on the rule's allowlist: use an allowed package, or ask the user whether to add this one to the list or accept it here.",
+                        $"Used the {Package(context, file)} `{package.Name}` in `{file}`, though it isn't on the allowlist.");
                 }
             }
         }
 
-        private static IEnumerable<RuleViolation> Changed(ChangeBase changeBase, PolicyRuleElement rule, IReadOnlyList<string> files,
+        private static IEnumerable<RuleViolation> Changed(RuleContext context, PolicyRuleElement rule, IReadOnlyList<string> files,
             IReadOnlyDictionary<string, IReadOnlyList<DependencyNode>> now)
         {
+            var changeBase = context.Base!;
             var majors = string.Equals(rule.Setting("Major Upgrades"), "true", StringComparison.OrdinalIgnoreCase);
 
             // Every package file the base had, so a dependency on another project reads as one there too: those there now that
@@ -95,25 +96,31 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 {
                     if (!before.TryGetValue(package.Name, out var was))
                     {
+                        var version = package.Version is null ? "" : $" {package.Version}";
                         yield return Violation(package.At, package.Name,
-                            $"`{file}` adds the package `{package.Name}`{(package.Version is null ? "" : $" {package.Version}")} since `{changeBase.Ref}`",
-                            "a new package needs a person to accept it: ask the user, or remove it", ", and ");
+                            $"`{file}` adds the package `{package.Name}`{version} since `{changeBase.Ref}`, and a new package needs a person to accept it: ask the user, or remove it.",
+                            $"Added the {Package(context, file)} `{package.Name}`{version} to `{file}`.");
                     }
                     else if (majors && Major(package.Version) is { } major && Major(was.Version) is { } wasMajor && major > wasMajor)
                     {
                         yield return Violation(package.At, $"{package.Name} {major}",
-                            $"`{file}` upgrades the package `{package.Name}` from {was.Version} to {package.Version} since `{changeBase.Ref}`, a new major version",
-                            $"which needs a person to accept it: ask the user, or keep version {wasMajor}", ", ");
+                            $"`{file}` upgrades the package `{package.Name}` from {was.Version} to {package.Version} since `{changeBase.Ref}`, a new major version, which needs a person to accept it: ask the user, or keep version {wasMajor}.",
+                            $"Upgraded the {Package(context, file)} `{package.Name}` from {was.Version} to {package.Version} in `{file}`.");
                     }
                 }
             }
         }
 
         /// <summary>
-        /// A violation whose message is what happened, then what to do, and whose decision records what happened alone.
+        /// A violation: its message for whoever fixes it, and, for the decision list once the user accepts it, what the person did,
+        /// as a log of decisions reads ("Added the NuGet package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`."), with no
+        /// branch or base, which only say how the run found it.
         /// </summary>
-        private static RuleViolation Violation(Common.DriftEngine.Span at, string key, string happened, string fix, string joint = ": ") =>
-            new(at, key, $"{happened}{joint}{fix}.") { Description = $"{happened}." };
+        private static RuleViolation Violation(Common.DriftEngine.Span at, string key, string message, string description) =>
+            new(at, key, message) { Description = description };
+
+        /// <summary>A package as its ecosystem names it: "NuGet package", "npm package"; "package" for a file no reader names.</summary>
+        private static string Package(RuleContext context, string file) => context.EcosystemOf(file) is { } ecosystem ? $"{ecosystem} package" : "package";
 
         private static bool IsAllowlist(PolicyRuleElement rule) => string.Equals(rule.Setting("Mode"), "Allowlist", StringComparison.OrdinalIgnoreCase);
 

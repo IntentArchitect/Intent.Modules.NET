@@ -57,26 +57,29 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             {
                 var covered = rule.Covers(change.Path);
                 var fromCovered = change.From is not null && rule.Covers(change.From);
-                // What happened, which a decision accepting it records, and what to do about it.
-                (string Happened, string Fix)? broken = (protection, change.Kind) switch
+                // The message, for whoever fixes it; and what the person did, which a decision accepting it records as a log of
+                // decisions reads, with no branch or base, which only say how the run found it.
+                (string Message, string Did)? broken = (protection, change.Kind) switch
                 {
-                    (Unchanged, "renamed") when covered || fromCovered => ($"`{change.From}` is protected and must stay as it is at {at}, but it was renamed to `{change.Path}`", "rename it back"),
-                    (Unchanged, "added") when covered => ($"`{change.Path}` was added since {at}, and the files here are protected and must stay as they are", "remove it"),
-                    (Unchanged, "deleted") when covered => ($"`{change.Path}` is protected and must stay as it is at {at}, but it was deleted", "restore it"),
-                    (Unchanged, _) when covered => ($"`{change.Path}` is protected and must stay as it is at {at}, but it was modified", "revert the change"),
-                    (ExistingFilesFrozen, "modified") when covered => ($"`{change.Path}` existed at {at} and is frozen, but it was modified", "revert it, and make the change in a new file instead"),
-                    (ExistingFilesFrozen, "deleted") when covered => ($"`{change.Path}` existed at {at} and is frozen, but it was deleted", "restore it"),
-                    (ExistingFilesFrozen, "renamed") when fromCovered => ($"`{change.From}` existed at {at} and is frozen, but it was renamed to `{change.Path}`", "rename it back"),
-                    (NoDelete, "deleted") when covered => ($"`{change.Path}` was deleted since {at}, and files here may not be deleted", "restore it"),
-                    (NoDelete, "renamed") when fromCovered && !covered => ($"`{change.From}` was moved out to `{change.Path}` since {at}, and files here may not be deleted", "move it back"),
+                    (Unchanged, "renamed") when covered || fromCovered => ($"`{change.From}` is protected and must stay as it is at {at}, but it was renamed to `{change.Path}`: rename it back.", $"Renamed the protected file `{change.From}` to `{change.Path}`."),
+                    (Unchanged, "added") when covered => ($"`{change.Path}` was added since {at}, and the files here are protected and must stay as they are: remove it.", $"Added `{change.Path}` where files are protected."),
+                    (Unchanged, "deleted") when covered => ($"`{change.Path}` is protected and must stay as it is at {at}, but it was deleted: restore it.", $"Deleted the protected file `{change.Path}`."),
+                    (Unchanged, _) when covered => ($"`{change.Path}` is protected and must stay as it is at {at}, but it was modified: revert the change.", $"Changed the protected file `{change.Path}`."),
+                    (ExistingFilesFrozen, "modified") when covered => ($"`{change.Path}` existed at {at} and is frozen, but it was modified: revert it, and make the change in a new file instead.", $"Changed `{change.Path}`, which is frozen."),
+                    (ExistingFilesFrozen, "deleted") when covered => ($"`{change.Path}` existed at {at} and is frozen, but it was deleted: restore it.", $"Deleted `{change.Path}`, which is frozen."),
+                    (ExistingFilesFrozen, "renamed") when fromCovered => ($"`{change.From}` existed at {at} and is frozen, but it was renamed to `{change.Path}`: rename it back.", $"Renamed `{change.From}`, which is frozen, to `{change.Path}`."),
+                    (NoDelete, "deleted") when covered => ($"`{change.Path}` was deleted since {at}, and files here may not be deleted: restore it.", $"Deleted `{change.Path}`, where files may not be deleted."),
+                    (NoDelete, "renamed") when fromCovered && !covered => ($"`{change.From}` was moved out to `{change.Path}` since {at}, and files here may not be deleted: move it back.", $"Moved `{change.From}` out to `{change.Path}`, where files may not be deleted."),
                     _ => null
                 };
                 if (broken is { } found)
                 {
                     // Reported where the protected file is, or was when it moved out of the rule's folder; keyed by the file it was.
                     var place = covered ? change.Path : change.From!;
-                    violations.Add(new RuleViolation(new Span(place, 1), change.Kind == "renamed" && change.From is not null ? change.From : change.Path,
-                        $"{found.Happened}: {found.Fix}.") { Description = $"{found.Happened}." });
+                    violations.Add(new RuleViolation(new Span(place, 1), change.Kind == "renamed" && change.From is not null ? change.From : change.Path, found.Message)
+                    {
+                        Description = found.Did
+                    });
                 }
             }
 

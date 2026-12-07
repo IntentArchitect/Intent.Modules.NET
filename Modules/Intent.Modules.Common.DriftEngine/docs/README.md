@@ -63,12 +63,12 @@ A violation on the list isn't reported; a new one is. A violation is known by it
 
 ### Decisions
 
-Some rules report what a person may simply accept: a package that isn't on the allowlist, a new package, a change that breaks an API contract, a change to a protected file. Accepting one is an architectural decision, not a violation, so it goes on the rule's **decision list**, with who accepted it and when. Each rule has one committed file in `decisions/` beside the application's `.application.config`, named as its known violations list is: `intent/Ordering/decisions/Approve new packages__1a2b3c4d.json`. These rules' findings end with the line that would hold the decision, saying what happened and already giving your git user name and today's date, for when you tell the AI you accept it.
+Some rules report what a person may simply accept: a package that isn't on the allowlist, a new package, a change that breaks an API contract, a change to a protected file. Accepting one is an architectural decision, not a violation, so it goes on the rule's **decision list**, with who accepted it and when. Each rule has one committed file in `decisions/` beside the application's `.application.config`, named as its known violations list is: `intent/Ordering/decisions/Approve new packages__1a2b3c4d.json`. These rules' findings end with the line that would hold the decision, for when you tell the AI you accept it: what was done, as an entry in a decision log reads, with your git user name and today's date, so the lists can be read as a record of who decided what, and when.
 
 ```json
 {
   "decisions": [
-    { "rule": "guardrails/newPackages", "file": "src/Ordering.Api/Ordering.Api.csproj", "key": "Serilog", "description": "`src/Ordering.Api/Ordering.Api.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.", "by": "Jane Smith", "at": "2026-12-07" }
+    { "rule": "guardrails/newPackages", "file": "src/Ordering.Api/Ordering.Api.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Ordering.Api/Ordering.Api.csproj`.", "by": "Jane Smith", "at": "2026-12-07" }
   ]
 }
 ```

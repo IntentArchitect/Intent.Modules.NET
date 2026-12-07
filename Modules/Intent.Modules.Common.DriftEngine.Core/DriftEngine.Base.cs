@@ -156,6 +156,9 @@ public sealed partial class DriftEngine
     /// can't be read is reported only where the scope reads it, and a language doesn't read it too (a <c>.csproj</c> is C#'s,
     /// which reports it); elsewhere it is no file of the check's, and adds nothing.
     /// </summary>
+    /// <summary>The ecosystem whose reader reads a package file (<see cref="IPackageFiles.Name"/>); null for none.</summary>
+    internal string? EcosystemOf(string file) => _packageFiles.FirstOrDefault(x => x.Reader.Reads(file)).Reader?.Name;
+
     private void ReadPackageFiles()
     {
         var candidates = _files.Select(x => x.Path).Where(x => _packageFiles.Any(p => p.Reader.Reads(x))).ToList();

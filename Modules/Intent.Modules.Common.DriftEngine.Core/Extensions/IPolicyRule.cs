@@ -91,9 +91,10 @@ public sealed record RuleViolation(Span At, string Key, string Message)
     public string? Name { get; init; }
 
     /// <summary>
-    /// What happened, in a sentence a person reads in the rule element's decision list once the user accepts it, without what
-    /// to do about it: "`src/Shop.Api/Shop.Api.csproj` adds the package `Serilog` 4.0.0 since `origin/main`." Null records
-    /// <see cref="Message"/>. Only a rule that is <see cref="IPolicyRule.AcceptedByDecision"/> needs one.
+    /// What the person did, as the rule element's decision list records it once the user accepts it, read as a log of who did
+    /// what when: "Added the NuGet package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`." Never what to do, and never the
+    /// branch or base the run compared with, which only say how the run found it. Null records <see cref="Message"/>. Only a rule
+    /// that is <see cref="IPolicyRule.AcceptedByDecision"/> needs one.
     /// </summary>
     public string? Description { get; init; }
 

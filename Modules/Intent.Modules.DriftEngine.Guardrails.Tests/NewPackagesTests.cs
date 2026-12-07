@@ -40,11 +40,12 @@ public class NewPackagesTests
         finding.Message.ShouldStartWith(
             "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it. Rule: `Packages` on `src/Domain` (A person checks every package).");
         // Accepting it is the user's decision, recorded with who and when; never a known violation.
-        // The decision says what happened, for whoever reads the list, without what to do about it.
+        // The decision says what the person did, as a decision log reads, with no branch: the base only says how the run found it.
+        // Its description quotes code, so the line is one code span fenced by two backticks, which the description's own don't end.
         finding.Message.ShouldContain(
-            "Only when the user accepts it, add `{ \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
-            "\"description\": \"`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.\", \"by\": \"");
-        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }}` to `decisions/Packages__packages.json`.");
+            "Only when the user accepts it, add `` { \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
+            "\"description\": \"Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.\", \"by\": \"");
+        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }} `` to `decisions/Packages__packages.json`.");
         finding.Message.ShouldNotContain("known violation");
     }
 
@@ -71,7 +72,7 @@ public class NewPackagesTests
         var decisions = new Dictionary<string, string>
         {
             ["Packages__packages.json"] = """
-                { "decisions": [ { "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "key": "Serilog", "description": "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.", "by": "Jane Smith", "at": "2026-12-07" } ] }
+                { "decisions": [ { "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.", "by": "Jane Smith", "at": "2026-12-07" } ] }
                 """
         };
         var result = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>()) with { Decisions = decisions });
@@ -94,7 +95,7 @@ public class NewPackagesTests
             ("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Polly\" Version=\"8.4.0\" />")));
         var line = result.Of(Rule).ShouldHaveSingleItem().Message;
         line.ShouldContain("use an allowed package, or ask the user whether to add this one to the list or accept it here.");
-        line.ShouldContain("Only when the user accepts it, add `{ \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
+        line.ShouldContain("Only when the user accepts it, add `` { \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
     }
 
     [Fact]
