@@ -30,7 +30,7 @@ namespace Intent.Modules.AspNetCore.Scalar.FactoryExtensions
             {
                 if (template == null)
                 {
-                    return;
+                    continue;
                 }
 
                 var @class = template.CSharpFile.Classes.First();
@@ -38,7 +38,7 @@ namespace Intent.Modules.AspNetCore.Scalar.FactoryExtensions
                 var configureOpenApiOptionsBlock = GetConfigureOpenApiOptionsBlock(@class);
                 if (configureOpenApiOptionsBlock == null)
                 {
-                    return;
+                    continue;
                 }
 
                 configureOpenApiOptionsBlock.AddStatement($@"options.AddOperationTransformer(new {template.GetHideRouteParametersFromBodyOperationTransformerName()}());", stmt => stmt.SeparatedFromPrevious());

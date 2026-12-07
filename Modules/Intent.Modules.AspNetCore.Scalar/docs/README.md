@@ -106,6 +106,12 @@ Update these values to match your identity provider configuration.
 }
 ```
 
+### Multiple ASP.NET Core hosts
+
+An application can have more than one ASP.NET Core host project (`Microsoft.NET.Sdk.Web`). Each host that should expose Scalar needs its own `Intent.AspNetCore.Scalar.OpenApiConfiguration` Template Output in the Codebase Structure designer, along with the transformer outputs it uses. That host is then configured from its own output: `ConfigureOpenApi`, `MapOpenApi`, `MapScalarApiReference`, `UseHttpQueryOpenApi` where needed, and its own `scalar/v1` launch URL. A host without that Template Output is left unchanged and a warning is logged.
+
+Model the hosts' project references with Dependencies. Without them, Intent Architect treats every project as visible to every other, and an application with several hosts cannot tell which host's templates belong together.
+
 ### Migration from Intent.AspNetCore.Swashbuckle
 
 Ensure that you set your launch URL's in your `launchsettings.json` to `scalar/v1`
