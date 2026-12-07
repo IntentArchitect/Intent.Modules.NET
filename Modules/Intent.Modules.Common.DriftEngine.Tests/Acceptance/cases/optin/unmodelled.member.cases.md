@@ -2354,6 +2354,105 @@ public record WishlistItemDto(
 }
 ```
 
+## java-record-component-of-a-query-result
+
+A Pipelinr query returns a list of `ProductResponse`, a record a Spring MVC controller hands back as its body. `sku` isn't a DTO-Field of `ProductResponse`.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc", "intent.pipelinr"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Web",
+        "elements": [
+          { "id": "product-response", "type": "DTO", "name": "ProductResponse",
+            "children": [
+              { "id": "product-response-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } },
+              { "id": "product-response-name", "type": "DTO-Field", "name": "Name", "typeRef": { "type": "string" } }
+            ] },
+          { "id": "get-products", "type": "Query", "name": "GetProductsQuery", "typeRef": { "type": "product-response", "collection": true } },
+          { "id": "get-products-controller", "type": "Service", "name": "GetProductsController",
+            "children": [
+              { "id": "get-products-op", "type": "Operation", "name": "GetProducts", "typeRef": { "type": "product-response", "collection": true },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products" }, "Unsecured": {} } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "get-products-invokes", "type": "Perform Invocation", "source": { "element": "get-products-op" }, "target": { "element": "get-products" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Members", "Interactions", "Exposed types", "Values"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/web/features/catalog/getproducts/ProductResponse.java
+package com.shop.web.features.catalog.getproducts;
+
+import java.util.UUID;
+
+public record ProductResponse(UUID id, String name, String sku) {
+}
+```
+
+```java file src/main/java/com/shop/web/features/catalog/getproducts/GetProductsQuery.java
+package com.shop.web.features.catalog.getproducts;
+
+import an.awesome.pipelinr.Command;
+
+import java.util.List;
+
+public record GetProductsQuery() implements Command<List<ProductResponse>> {
+}
+```
+
+```java file src/main/java/com/shop/web/features/catalog/getproducts/GetProductsController.java
+package com.shop.web.features.catalog.getproducts;
+
+import an.awesome.pipelinr.Pipeline;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class GetProductsController {
+    private final Pipeline pipeline;
+
+    public GetProductsController(Pipeline pipeline) {
+        this.pipeline = pipeline;
+    }
+
+    @GetMapping("/api/products")
+    @PreAuthorize("permitAll()")
+    public List<ProductResponse> getProducts() {
+        return pipeline.send(new GetProductsQuery());
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/main/java/com/shop/web/features/catalog/getproducts/ProductResponse.java:5", "messageContains": "sku" }
+  ]
+}
+```
+
 ## java-storefront
 
 The Java spike's storefront: a Front End Contract is an exported interface, and a Proxy the object of its methods (`export const api = { ... }`). The house pack gives the spike's own designer vocabulary, and says what each element type can state. `price` isn't a Field of `ProductDto` (unmodelled Contract properties), and `getProducts` isn't an Operation of `Api` (unmodelled Proxy methods). The modelled ones are located: TypeScript names a method in camel case.

@@ -880,3 +880,97 @@ public class Order {
   ]
 }
 ```
+
+## jpa-unidirectional-join-column-not-reported-when-opted-in
+
+`Order.lines` is a unidirectional `@OneToMany` whose `@JoinColumn` puts `order_id` on the line's table, and `OrderLine` maps no field to it. The code states no foreign key field, so with `optin/unmodelled.value` on there is nothing the model leaves unset: a key the model can only state as an attribute isn't reported when the code has none.
+
+```json case
+{ "phase": 4, "kinds": ["relationship.foreignKey"], "cases": ["optin/unmodelled.value"], "requirements": ["R4", "R49"], "packs": ["intent.core", "intent.domain", "intent.java", "intent.jpa"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": { "Name": "orders" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-line", "type": "Class", "name": "OrderLine",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-line-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-line-quantity", "type": "Attribute", "name": "Quantity", "typeRef": { "type": "int" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-lines", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-line", "name": "Lines", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/domain/Order.java
+package com.shop.domain;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "orders")
+public class Order {
+    @Id
+    private UUID id;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "order_id", nullable = false)
+    private List<OrderLine> lines = new ArrayList<>();
+}
+```
+
+```java file src/main/java/com/shop/domain/OrderLine.java
+package com.shop.domain;
+
+import jakarta.persistence.*;
+import java.util.UUID;
+
+@Entity
+public class OrderLine {
+    @Id
+    private UUID id;
+
+    private int quantity;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "relationship.foreignKey", "element": "order-lines", "absent": true }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.value", "count": 0 },
+    { "rule": "claim/relationship.foreignKey", "count": 0 }
+  ]
+}
+```

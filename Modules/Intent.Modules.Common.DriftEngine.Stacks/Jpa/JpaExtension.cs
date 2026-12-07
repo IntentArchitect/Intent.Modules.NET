@@ -127,8 +127,9 @@ internal sealed partial class JpaClaims : IClaimReader
     private static ClaimReading Value(string? value, Span at) => value is null ? ClaimReading.Absent(at) : ClaimReading.Stated(value, at);
 
     /// <summary>
-    /// The <c>@Id</c> or <c>@EmbeddedId</c> fields, by the names of the attributes they are; a key field no attribute is
-    /// keeps its own name, so it can't match.
+    /// The <c>@Id</c> or <c>@EmbeddedId</c> fields, by the names of the attributes they are, the class's own or a base
+    /// class's (a <c>@MappedSuperclass</c>'s <c>id</c> is its base's <c>Id</c>); a key field no attribute is keeps its own name,
+    /// so it can't match.
     /// </summary>
     private static ClaimReading Key(ClaimContext context)
     {
@@ -139,7 +140,7 @@ internal sealed partial class JpaClaims : IClaimReader
             return ClaimReading.Absent(type.At);
         }
 
-        var names = Attributes(context.Element).Select(x => (Element: x, Member: context.MemberOf(x))).Where(x => x.Member is not null).ToList();
+        var names = Ancestry(context.Element).SelectMany(Attributes).Select(x => (Element: x, Member: context.MemberOf(x))).Where(x => x.Member is not null).ToList();
         return ClaimReading.Stated(string.Join(", ", keys.Select(k => names.FirstOrDefault(x => x.Member == k).Element?.Name ?? k.Name)), keys[0].At);
     }
 
@@ -341,4 +342,17 @@ internal sealed partial class JpaClaims : IClaimReader
 
     private static IEnumerable<IElement> Attributes(IElement owner) =>
         owner.ChildElements.Where(x => x.SpecializationType == "Attribute");
+
+    /// <summary>The class, then the classes it derives from through Generalization, nearest first.</summary>
+    private static IEnumerable<IElement> Ancestry(IElement element)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        for (var current = element; current is not null && seen.Add(current.Id);
+             current = current.AssociatedElements.FirstOrDefault(x => x.Association is { SpecializationType: "Generalization" } association
+                                                                      && (ReferenceEquals(association.TargetEnd, x) || association.TargetEnd?.Id == x.Id && association.SourceEnd?.Id != x.Id))
+                 ?.TypeReference?.Element as IElement)
+        {
+            yield return current;
+        }
+    }
 }

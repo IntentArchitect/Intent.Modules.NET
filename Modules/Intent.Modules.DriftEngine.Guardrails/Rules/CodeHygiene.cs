@@ -39,8 +39,10 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
     /// <summary>
     /// No Placeholders: no unfinished work left in the code. A <c>TODO</c> or <c>FIXME</c> comment, in any language
-    /// (<see cref="FileNode.Comments"/>), and a not-implemented throw: C#'s <c>System.NotImplementedException</c>, and Python's
-    /// <c>NotImplementedError</c> outside an <c>@abstractmethod</c>, where raising it is how an abstract method is written.
+    /// (<see cref="FileNode.Comments"/>), and a not-implemented throw: C#'s <c>System.NotImplementedException</c>, Java's
+    /// Apache Commons Lang <c>NotImplementedException</c> (Java has none of its own, and <c>UnsupportedOperationException</c>
+    /// is how a read-only collection refuses a change), and Python's <c>NotImplementedError</c> outside an
+    /// <c>@abstractmethod</c>, where raising it is how an abstract method is written.
     /// </summary>
     public sealed class NoPlaceholders : IPolicyRule
     {
@@ -48,7 +50,11 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         private static readonly Regex Marker = new(@"^(TODO|FIXME)\b", RegexOptions.CultureInvariant);
 
-        private static readonly string[] NotImplemented = ["System.NotImplementedException", "builtins.NotImplementedError"];
+        private static readonly string[] NotImplemented =
+        [
+            "System.NotImplementedException", "org.apache.commons.lang3.NotImplementedException", "org.apache.commons.lang.NotImplementedException",
+            "builtins.NotImplementedError"
+        ];
 
         public string Id => "guardrails/noPlaceholders";
 

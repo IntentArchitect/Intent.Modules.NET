@@ -110,6 +110,21 @@ public class CodeHygieneTests
                     def close(self):
                         raise NotImplementedError()  # FIXME: release the file
                 """),
+            ("src/java/Importer.java", """
+                package shop.jobs;
+
+                import org.apache.commons.lang3.NotImplementedException;
+
+                public class Importer {
+                    public void run() {
+                        throw new NotImplementedException("later");
+                    }
+
+                    public void stop() {
+                        throw new UnsupportedOperationException("read-only");
+                    }
+                }
+                """),
             ("src/web/load.ts", """
                 // FIXME: retry on failure
                 export function load(): string {
@@ -120,6 +135,7 @@ public class CodeHygieneTests
         Places(result, "guardrails/noPlaceholders").ShouldBe(
         [
             "src/Shop/Archive.cs:7", "src/Shop/Archive.cs:8", "src/Shop/Archive.cs:12",
+            "src/java/Importer.java:7",
             "src/jobs/exporter.py:10", "src/jobs/exporter.py:10",
             "src/web/load.ts:1"
         ]);

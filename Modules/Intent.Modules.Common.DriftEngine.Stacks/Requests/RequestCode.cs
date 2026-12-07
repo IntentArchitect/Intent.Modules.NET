@@ -13,8 +13,9 @@ internal sealed record Bound(TypeRefNode Type, TypeNode From, IReadOnlyList<Boun
     /// <summary>A library's type of the name, as a request framework's are: the code doesn't declare it.</summary>
     public bool IsLibrary(CodeGraph code, string name) => Type.Name == name && code.TypeFor(Type, From) is null;
 
-    /// <summary>MediatR's and Mediator's nothing: no result, or their <c>Unit</c>.</summary>
-    public static bool IsNothing(CodeGraph code, Bound? bound) => bound is null || bound.Arguments.Count == 0 && bound.IsLibrary(code, "Unit");
+    /// <summary>A marker framework's nothing: no result, MediatR's and Mediator's <c>Unit</c>, or Pipelinr's <c>Voidy</c>.</summary>
+    public static bool IsNothing(CodeGraph code, Bound? bound) =>
+        bound is null || bound.Arguments.Count == 0 && (bound.IsLibrary(code, "Unit") || bound.IsLibrary(code, "Voidy"));
 }
 
 /// <summary>A request as a marker framework's code states it: what it returns (null for nothing), and the interface that says so.</summary>
@@ -126,20 +127,36 @@ internal sealed class MarkerFramework
         ["IQuery"] = ["IQueryHandler"]
     });
 
+    /// <summary>
+    /// Pipelinr (Java, package <c>an.awesome.pipelinr</c>): <c>Command&lt;R&gt;</c>, handled by <c>Command.Handler&lt;C, R&gt;</c>, the
+    /// nested interface written through the <c>Command</c> the file imports; a <c>Voidy</c> result is none.
+    /// </summary>
+    public static readonly MarkerFramework Pipelinr = new("Pipelinr", "an.awesome.pipelinr", false, new Dictionary<string, string[]>
+    {
+        ["Command"] = ["Command.Handler"]
+    }, "Voidy");
+
     /// <summary>Every marker framework, so a framework without one (Wolverine) leaves their requests to them.</summary>
-    public static IReadOnlyList<MarkerFramework> All { get; } = [MediatR, Mediator];
+    public static IReadOnlyList<MarkerFramework> All { get; } = [MediatR, Mediator, Pipelinr];
 
     private readonly IReadOnlyDictionary<string, string[]> _handlers;
     private readonly HashSet<string> _handlerTypes;
 
-    private MarkerFramework(string name, string ns, bool isDefault, IReadOnlyDictionary<string, string[]> handlers)
+    private readonly string? _nothing;
+
+    /// <param name="nothing">The type a handler of a request that returns nothing writes as its result, when it writes one: Pipelinr's <c>Voidy</c>.</param>
+    private MarkerFramework(string name, string ns, bool isDefault, IReadOnlyDictionary<string, string[]> handlers, string? nothing = null)
     {
         Name = name;
         Namespace = ns;
         IsDefault = isDefault;
+        _nothing = nothing;
         _handlers = handlers;
-        _handlerTypes = handlers.Values.SelectMany(x => x).ToHashSet(StringComparer.Ordinal);
+        _handlerTypes = handlers.Values.SelectMany(x => x).Select(Last).ToHashSet(StringComparer.Ordinal);
     }
+
+    /// <summary>A handler interface's own name, as a type reference names it: <c>Handler</c> for Pipelinr's <c>Command.Handler</c>.</summary>
+    private static string Last(string name) => name[(name.LastIndexOf('.') + 1)..];
 
     /// <summary>As a finding names it.</summary>
     public string Name { get; }
@@ -154,8 +171,9 @@ internal sealed class MarkerFramework
     public bool IsDefault { get; }
 
     /// <summary>
-    /// The interface is this framework's: qualified with its namespace, or written in code that imports it. Code that imports no
-    /// marker framework's namespace writes the default framework's.
+    /// The interface is this framework's: qualified with its namespace or with a type of it the file imports by name (Java's
+    /// <c>Command.Handler</c> under <c>import an.awesome.pipelinr.Command</c>), or written in code that imports the namespace or
+    /// one of its types. Code that imports no marker framework's namespace writes the default framework's.
     /// </summary>
     private bool Owns(CodeGraph code, Bound bound)
     {
@@ -165,13 +183,19 @@ internal sealed class MarkerFramework
         if (qualified != name && qualified.EndsWith("." + name, StringComparison.Ordinal))
         {
             var qualifier = qualified[..^(name.Length + 1)];
-            var aliased = files.SelectMany(code.ImportsOf).FirstOrDefault(x => x.Alias == qualifier)?.Target;
-            return (aliased ?? qualifier) == Namespace;
+            var aliased = files.SelectMany(code.ImportsOf).FirstOrDefault(x => x.Alias == qualifier)?.Target ?? qualifier;
+            return aliased == Namespace || aliased.StartsWith(Namespace + ".", StringComparison.Ordinal)
+                || files.SelectMany(code.ImportsOf).Any(x => x is { Static: false, Alias: null } && x.Target == $"{Namespace}.{qualifier}");
         }
 
-        var imported = All.Where(f => files.Any(x => code.Reaches(x, f.Namespace))).ToList();
+        var imported = All.Where(f => files.Any(x => code.Reaches(x, f.Namespace) || f.ImportsTypeOf(code, x))).ToList();
         return imported.Count > 0 ? imported.Contains(this) : IsDefault;
     }
+
+    /// <summary>The file imports one of the framework's types by name, as Java's single-type imports do.</summary>
+    private bool ImportsTypeOf(CodeGraph code, FileNode file) =>
+        code.ImportsOf(file).Any(x => x is { Static: false, Alias: null } && x.Target.StartsWith(Namespace + ".", StringComparison.Ordinal)
+                                      && !x.Target[(Namespace.Length + 1)..].Contains('.'));
 
     /// <summary>
     /// The request interfaces of this framework the type implements, each with its result; none when it isn't this framework's
@@ -184,7 +208,7 @@ internal sealed class MarkerFramework
             .ToList();
 
     /// <summary>A handler of this framework can handle a request through the interface: <c>ICommandHandler</c> handles <c>ICommand</c>.</summary>
-    public bool Handles(Handler handler, Request request) => _handlers[request.Interface.Type.Name].Contains(handler.Interface.Type.Name);
+    public bool Handles(Handler handler, Request request) => _handlers[request.Interface.Type.Name].Select(Last).Contains(handler.Interface.Type.Name);
 
     /// <summary>
     /// The classes that implement one of this framework's handlers for the request, the type it names (resolved, else by its
@@ -227,7 +251,9 @@ internal sealed class MarkerFramework
     /// for none; Mediator's <c>ICommandHandler&lt;X, R&gt;</c> for an <c>ICommand&lt;R&gt;</c>.
     /// </summary>
     public string HandlerFor(TypeNode type, Request request) =>
-        request.Result is null ? $"{_handlers[request.Interface.Type.Name][0]}<{type.Name}>" : $"{_handlers[request.Interface.Type.Name][0]}<{type.Name}, {request.Result.Type.Text}>";
+        request.Result is not null ? $"{_handlers[request.Interface.Type.Name][0]}<{type.Name}, {request.Result.Type.Text}>"
+        : _nothing is not null ? $"{_handlers[request.Interface.Type.Name][0]}<{type.Name}, {_nothing}>"
+        : $"{_handlers[request.Interface.Type.Name][0]}<{type.Name}>";
 
     /// <summary>Every marker framework's handlers in the code, each by the request it handles.</summary>
     private sealed class HandlerIndexes : Dictionary<MarkerFramework, HandlerIndex>;

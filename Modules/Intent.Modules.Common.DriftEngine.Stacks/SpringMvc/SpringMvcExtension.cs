@@ -99,6 +99,10 @@ internal sealed class SpringMvcClaims : IClaimReader
         "operation.status", "endpoint.exists", "security", "security.roles", "security.policy", "parameter.type", "parameter.nullable", "parameter.default"
     };
 
+    /// <summary>The HTTP claims a Command or Query states in its Http Settings, read from the handler that dispatches it.</summary>
+    private static readonly HashSet<string> RequestKinds =
+        ["endpoint.exists", "operation.verb", "operation.route", "operation.status", "security", "security.roles", "security.policy", "parameter.source", "parameter.name"];
+
     public ClaimReading? Read(ClaimContext context)
     {
         // No Spring MVC in the code: the claim is another framework's to read, or can't be verified.
@@ -107,6 +111,83 @@ internal sealed class SpringMvcClaims : IClaimReader
             return null;
         }
 
+        // A Command or Query is served by the controller handler that dispatches it, as over ASP.NET Core.
+        if (RequestKinds.Contains(context.Kind) && context.Claim.Designer == "Services" && AspNetCore.DispatchedRequests.RequestOf(context.Element) is { } request)
+        {
+            return Request(context, spring, request);
+        }
+
+        return Handler(context, spring);
+    }
+
+    /// <summary>
+    /// A Command's or Query's HTTP claim, or one on a field of it, read from the controller handler that dispatches the request:
+    /// a mapped method passing one to a call, as it hands it to the request's handler (<c>placeOrder.handle(command)</c>,
+    /// <c>getOrder.handle(new GetOrderQuery(id))</c>). Of several, the one named for it (<c>placeOrder</c> for
+    /// <c>PlaceOrderCommand</c>). The route is the controller's <c>@RequestMapping</c> joined with the handler's, as a
+    /// request's Http Settings give the whole of it; a field binds as the handler's parameter of its name, or its
+    /// <c>@RequestBody</c> when it takes the request whole. The request's own type stays what its fields and result are read
+    /// from. Left to ASP.NET Core when no Spring handler dispatches it and the code has ASP.NET Core too.
+    /// </summary>
+    private static ClaimReading? Request(ClaimContext context, SpringMvcCode spring, IElement element)
+    {
+        var what = element.SpecializationType.ToLowerInvariant();
+        if (context.TypeOf(element) is not { } request)
+        {
+            return ClaimReading.CantVerify("unresolved", $"`{element.Name}`'s own type isn't in the code, so the handler that dispatches it can't be found.");
+        }
+
+        var dispatchers = spring.Controllers.Where(x => x != request)
+            .SelectMany(controller => controller.Members
+                .Where(x => x is { Kind: "method", IsStatic: false } && Mapped(x) && AspNetCore.DispatchedRequests.Dispatches(context.Code, controller, x, request))
+                .Select(x => (Owner: controller, Handler: x)))
+            .ToList();
+        if (dispatchers.Count == 0 && context.Code.Get<AspNetCore.AspNetCoreCode>() is not null)
+        {
+            return null;
+        }
+
+        var named = dispatchers.Count == 1 ? dispatchers : dispatchers.Where(x => AspNetCore.DispatchedRequests.NamedFor(x.Handler.Name, element, request)).ToList();
+        if (named is not [var (owner, handler)])
+        {
+            if (dispatchers.Count > 1)
+            {
+                return ClaimReading.CantVerify("ambiguous",
+                    $"{dispatchers.Count} handlers dispatch `{request.Name}`, and none is named for it: {string.Join(", ", dispatchers.Select(x => $"`{x.Owner.Name}.{x.Handler.Name}`"))}.",
+                    dispatchers[0].Handler.At, dispatchers.Select(x => x.Handler.At).ToList());
+            }
+
+            return context.Kind == "endpoint.exists"
+                ? ClaimReading.Compared("absent", request.At, context.Expected == "absent",
+                    $"`{element.Name}` isn't in the code as an endpoint: no Spring controller handler dispatches `{request.Name}`. The model states it in the {what}'s Http Settings. Add a mapped handler that passes it on, or remove its Http Settings.")
+                : ClaimReading.CantVerify("unresolved", $"No Spring controller handler dispatches `{request.Name}`, so the code doesn't say how the {what} is served.", request.At);
+        }
+
+        switch (context.Kind)
+        {
+            case "endpoint.exists":
+                return ClaimReading.Found(handler);
+            case "operation.route":
+            {
+                var paths = SpringRoutes.Of(owner, handler).Select(x => x.Path.TrimStart('/')).Distinct(StringComparer.Ordinal).ToList();
+                var at = handler.Attributes.FirstOrDefault(x => Verbs.ContainsKey(x.Name) || x.Name == "RequestMapping")?.At ?? handler.At;
+                return paths is [var path]
+                    ? ClaimReading.Stated(path, at)
+                    : ClaimReading.CantVerify("unreadable", $"`{owner.Name}.{handler.Name}` is mapped to {string.Join(", ", paths.Select(x => $"`/{x}`"))}, not one route.", at);
+            }
+            case "security" or "security.roles" or "security.policy":
+                return Reading(context.Kind, Decide(owner, handler, spring));
+            default:
+                return Handler(context, spring, handler);
+        }
+    }
+
+    /// <summary>
+    /// A claim read from the controller and handler its Service and Operation located, or from <paramref name="handler"/>, the
+    /// one that dispatches a request.
+    /// </summary>
+    private static ClaimReading? Handler(ClaimContext context, SpringMvcCode spring, MemberNode? handler = null)
+    {
         switch (context.Kind)
         {
             case "type.exists":
@@ -121,7 +202,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             }
             case "operation.verb":
             {
-                var member = context.Member!;
+                var member = handler ?? context.Member!;
                 if (member.Attributes.FirstOrDefault(x => Verbs.ContainsKey(x.Name)) is { } verb)
                 {
                     return ClaimReading.Stated(Verbs[verb.Name], verb.At);
@@ -141,7 +222,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             case "operation.route":
             {
                 // The handler's own path; the controller's @RequestMapping is service.route.
-                var member = context.Member!;
+                var member = handler ?? context.Member!;
                 var mapping = member.Attributes.FirstOrDefault(x => Verbs.ContainsKey(x.Name) || x.Name == "RequestMapping");
                 return Value(mapping is null ? null : Path(mapping), mapping?.At ?? member.At);
             }
@@ -149,7 +230,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             {
                 // Only a binding annotation states a source; Spring's inference for an unannotated parameter isn't read. A
                 // request body is one per handler, whatever its Java name.
-                var member = context.Member!;
+                var member = handler ?? context.Member!;
                 var parameter = member.Parameters.FirstOrDefault(x => string.Equals(x.Name, context.Element.Name, StringComparison.OrdinalIgnoreCase))
                                 ?? (context.Expected == "From Body" ? member.Parameters.FirstOrDefault(x => Binding(x) == "RequestBody") : null);
                 var binding = parameter?.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name));
@@ -159,7 +240,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             {
                 // The name @RequestHeader or @RequestParam gives, as its name, value or first argument; without one Spring binds
                 // by the parameter's own name, which the code doesn't state (decision 4).
-                var member = context.Member!;
+                var member = handler ?? context.Member!;
                 var parameter = member.Parameters.FirstOrDefault(x => string.Equals(x.Name, context.Element.Name, StringComparison.OrdinalIgnoreCase));
                 var binding = parameter?.Attributes.FirstOrDefault(x => BindingSources.ContainsKey(x.Name));
                 if (binding is null || (binding.Values.FirstOrDefault(x => x.Name is "name" or "value") ?? binding.Values.FirstOrDefault(x => x.Name is null)) is not { } name)
@@ -177,7 +258,7 @@ internal sealed class SpringMvcClaims : IClaimReader
             case "operation.status":
             {
                 // @ResponseStatus(HttpStatus.CREATED) sets the status whatever the handler returns.
-                var member = context.Member!;
+                var member = handler ?? context.Member!;
                 var annotation = member.Attributes.FirstOrDefault(x => x.Name == "ResponseStatus");
                 var named = annotation?.Values.FirstOrDefault(x => x.Name is "value" or "code" or null)?.Text ?? annotation?.Arguments.FirstOrDefault();
                 (int, Span)? stated = Http.SuccessStatus.StatusOf(named) is { } status ? (status, annotation!.At) : null;

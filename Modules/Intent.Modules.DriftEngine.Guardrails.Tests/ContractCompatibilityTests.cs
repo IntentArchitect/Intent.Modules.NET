@@ -232,6 +232,105 @@ public class ContractCompatibilityTests
         }
     }
 
+    /// <summary>The rule on a Spring API module's folder.</summary>
+    private static readonly string OnJavaApi = GuardrailsRun.Folder("src/shop-api",
+        GuardrailsRun.Rule("contracts", "Contract Compatibility", "Shop API contract", new Dictionary<string, string>()));
+
+    /// <summary>A Spring controller serving <c>POST /api/orders</c>, taking a PlaceOrderRequest and returning an OrderDto.</summary>
+    private static readonly (string, string)[] JavaCode =
+    [
+        ("src/shop-api/src/main/java/com/shop/api/OrdersController.java", """
+            package com.shop.api;
+
+            import java.math.BigDecimal;
+            import java.util.UUID;
+
+            import org.springframework.web.bind.annotation.PostMapping;
+            import org.springframework.web.bind.annotation.RequestBody;
+            import org.springframework.web.bind.annotation.RestController;
+
+            @RestController
+            public class OrdersController {
+                @PostMapping("/api/orders")
+                public OrderDto placeOrder(@RequestBody PlaceOrderRequest request) {
+                    return new OrderDto(UUID.randomUUID(), BigDecimal.ZERO);
+                }
+            }
+            """),
+        ("src/shop-api/src/main/java/com/shop/api/PlaceOrderRequest.java",
+            "package com.shop.api;\n\nimport java.util.UUID;\n\npublic record PlaceOrderRequest(UUID customerId, String cardNumber) {\n}\n"),
+        ("src/shop-api/src/main/java/com/shop/api/OrderDto.java",
+            "package com.shop.api;\n\nimport java.math.BigDecimal;\nimport java.util.UUID;\n\npublic record OrderDto(UUID id, BigDecimal total) {\n}\n")
+    ];
+
+    /// <summary>The Spring API's model: OrdersController's PlaceOrder takes a PlaceOrderRequest body and returns an OrderDto.</summary>
+    private static JsonNode JavaBase() => JsonNode.Parse("""
+        {
+          "packages": [{
+            "id": "api", "name": "shop-api", "type": "Services Package",
+            "elements": [
+              { "id": "order-dto", "type": "DTO", "name": "OrderDto", "children": [
+                { "id": "order-dto-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } },
+                { "id": "order-dto-total", "type": "DTO-Field", "name": "Total", "typeRef": { "type": "decimal" } } ] },
+              { "id": "place-order-request", "type": "DTO", "name": "PlaceOrderRequest", "children": [
+                { "id": "request-customer", "type": "DTO-Field", "name": "CustomerId", "typeRef": { "type": "guid" } },
+                { "id": "request-card", "type": "DTO-Field", "name": "CardNumber", "typeRef": { "type": "string" } } ] },
+              { "id": "orders", "type": "Service", "name": "OrdersController", "children": [
+                { "id": "place-order", "type": "Operation", "name": "PlaceOrder", "typeRef": { "element": "order-dto" },
+                  "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "api/orders" } },
+                  "children": [ { "id": "place-order-request-body", "type": "Parameter", "name": "request", "typeRef": { "element": "place-order-request" } } ] } ] }
+            ]
+          }]
+        }
+        """)!;
+
+    [Fact]
+    public void A_Spring_endpoint_served_under_the_rules_folder_losing_a_request_or_response_field_breaks_it()
+    {
+        var now = JavaBase();
+        var request = Element(now, "place-order-request")["children"]!.AsArray();
+        request.Remove(request.Single(x => x!["id"]!.GetValue<string>() == "request-card"));
+        var dto = Element(now, "order-dto")["children"]!.AsArray();
+        dto.Remove(dto.Single(x => x!["id"]!.GetValue<string>() == "order-dto-total"));
+
+        Run(now, JavaBase(), rule: OnJavaApi, code: JavaCode).Of(Rule).Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ShouldBe(
+        [
+            "`POST api/orders` (PlaceOrder) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back.",
+            "`POST api/orders` (PlaceOrder)'s response has no `Total` now, which it had at `origin/main`, so a client reading it breaks. Put it back."
+        ], ignoreOrder: true);
+
+        // Served from another module, it isn't the rule's.
+        var elsewhere = GuardrailsRun.Folder("src/shop-admin", GuardrailsRun.Rule("admin", "Contract Compatibility", "Admin contract", new Dictionary<string, string>()));
+        Run(now, JavaBase(), rule: elsewhere, code: JavaCode).Of(Rule).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void A_Java_subscribers_copy_of_a_message_says_which_fields_it_reads()
+    {
+        var now = Messages();
+        var fields = Element(now, "order-started")["children"]!.AsArray();
+        fields.Remove(fields.Single(x => x!["id"]!.GetValue<string>() == "order-started-buyer"));
+        Element(now, "order-started-order")["typeRef"] = JsonNode.Parse("""{ "type": "string" }""");
+
+        var subscribers = Directory.CreateTempSubdirectory("guardrails-subscribers-").FullName;
+        try
+        {
+            // Its record reads the UserId and BuyerName, not the OrderId.
+            var output = Path.Combine(subscribers, "notifications");
+            Directory.CreateDirectory(Path.Combine(output, "src", "main", "java", "com", "shop", "notifications"));
+            File.WriteAllText(Path.Combine(output, "src", "main", "java", "com", "shop", "notifications", "OrderStartedIntegrationEvent.java"),
+                "package com.shop.notifications;\n\npublic record OrderStartedIntegrationEvent(String userId, String buyerName) {\n}\n");
+            var notifications = GuardrailsRun.Application("notifications", "shop-notifications", output, Subscription("notifications"));
+
+            Run(now, Messages(), [notifications]).Of(Rule).ShouldHaveSingleItem().Message.ShouldStartWith(
+                "`OrderStartedIntegrationEvent` has no `BuyerName` now, which it had at `origin/main`, and `shop-notifications` reads it, so its handling breaks.");
+        }
+        finally
+        {
+            Directory.Delete(subscribers, recursive: true);
+        }
+    }
+
     /// <summary>A subscriber of OrderStartedIntegrationEvent whose code holds its own copy with these members.</summary>
     private static SolutionApplication Subscriber(string folder, string id, string name, string members)
     {
@@ -262,9 +361,10 @@ public class ContractCompatibilityTests
     /// repository whose base holds the code and <paramref name="then"/>'s metadata, less a file since deleted.
     /// </summary>
     private static RunResult Run(JsonNode now, JsonNode? then = null, IReadOnlyList<SolutionApplication>? solution = null, string? deleted = null, string? rule = null,
-        (string, string)? extra = null)
+        (string, string)? extra = null, (string, string)[]? code = null)
     {
-        using var repository = new GitRepository(extra is { } more ? [.. Code, more] : Code);
+        code ??= Code;
+        using var repository = new GitRepository(extra is { } more ? [.. code, more] : code);
         MetadataFiles.Write(Path.Combine(repository.Root, MetadataFolder, "Services"), then ?? Base());
         repository.Git("add", ".");
         repository.Git("commit", "-q", "-m", "contract");

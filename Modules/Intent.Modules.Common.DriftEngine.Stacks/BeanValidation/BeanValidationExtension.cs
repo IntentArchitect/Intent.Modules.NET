@@ -8,7 +8,8 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.BeanValidation;
 
 /// <summary>
 /// How Java's Bean Validation (Jakarta Validation, and <c>javax.validation</c> before it) states a Domain attribute's
-/// constraints (<see cref="ConstraintsExtension"/>): the constraint annotations on the field the attribute's
+/// constraints (<see cref="ConstraintsExtension"/>) and a Services field's Validations stereotype (the <c>validation.*</c>
+/// kinds FluentValidation states in C#): the constraint annotations on the field or record component the element's
 /// <c>member.exists</c> located, with Hibernate Validator's own <c>@URL</c>, <c>@Length</c> and <c>@Range</c>, since Bean
 /// Validation has no URL constraint of its own. It adds no claims of its own, and leaves JPA's reading of a field's
 /// annotations (<c>@Column(nullable, length)</c>) to <c>intent.jpa</c>.
@@ -37,7 +38,26 @@ internal sealed class BeanValidationClaims : IClaimReader
 
     private const string Hibernate = "org.hibernate.validator.constraints";
 
-    public IReadOnlyCollection<string> Kinds => Constraint.Kinds;
+    /// <summary>
+    /// A Services field's Validations, as the constraint each annotates: a request's field carries <c>@Size</c>, <c>@Min</c>,
+    /// <c>@Email</c> and <c>@Pattern</c> as an entity's does. Min and Max are the bound whether it excludes its value or not,
+    /// as FluentValidation's reading takes <c>GreaterThan(0)</c>'s 0, so <c>@Positive</c> is a Min of 0.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string> Validations = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["validation.minLength"] = Constraint.MinLength,
+        ["validation.maxLength"] = Constraint.MaxLength,
+        ["validation.min"] = Constraint.MinValue,
+        ["validation.max"] = Constraint.MaxValue,
+        ["validation.email"] = Constraint.Email,
+        ["validation.pattern"] = Constraint.Pattern,
+        ["validation.patternMessage"] = Constraint.PatternMessage
+    };
+
+    /// <summary>A field's Validations Not Empty: FluentValidation's <c>NotEmpty()</c>, which rejects null and an empty value.</summary>
+    private const string NotEmpty = "validation.notEmpty";
+
+    public IReadOnlyCollection<string> Kinds => [.. Constraint.Kinds, .. Validations.Keys, NotEmpty];
 
     public ClaimReading? Read(ClaimContext context)
     {
@@ -61,8 +81,15 @@ internal sealed class BeanValidationClaims : IClaimReader
 
         var owner = Constraint.Declaring(context, member);
         var collection = context.Element.TypeReference?.IsCollection == true;
-        switch (context.Kind)
+        switch (Validations.GetValueOrDefault(context.Kind, context.Kind))
         {
+            case NotEmpty:
+            {
+                // @NotBlank or @NotEmpty; a value that is neither text nor a collection has no empty form, so @NotNull is its
+                // NotEmpty, as FluentValidation's rejects a default Guid.
+                var text = context.Element.TypeReference is { IsCollection: false, Element.Name: "string" };
+                return Marker(member, Standards("NotBlank", "NotEmpty") ?? (text || collection ? null : Standards("NotNull")));
+            }
             case Constraint.Required:
                 return Marker(member, Standards("NotNull", "NotBlank", "NotEmpty"));
             case Constraint.Email:

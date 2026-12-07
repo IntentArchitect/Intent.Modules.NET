@@ -52,6 +52,33 @@ public class SlicesTests
     }
 
     [Fact]
+    public void A_Java_slice_importing_or_naming_another_slices_class_is_a_finding_and_shared_code_is_free()
+    {
+        var result = Run(On("src/main/java/com/shop/features"),
+            ("src/main/java/com/shop/features/orders/PlaceOrder.java", "package com.shop.features.orders;\n\npublic class PlaceOrder {\n}\n"),
+            ("src/main/java/com/shop/features/basket/AddItem.java", """
+                package com.shop.features.basket;
+
+                import com.shop.features.orders.PlaceOrder;
+                import com.shop.shared.Clock;
+
+                public class AddItem {
+                    private final Clock clock = new Clock();
+
+                    private PlaceOrder order;
+                }
+                """),
+            ("src/main/java/com/shop/features/basket/Checkout.java",
+                "package com.shop.features.basket;\n\npublic class Checkout {\n    private com.shop.features.orders.PlaceOrder order;\n}\n"),
+            ("src/main/java/com/shop/shared/Clock.java", "package com.shop.shared;\n\npublic class Clock {\n}\n"));
+
+        var findings = result.Of(RuleId);
+        findings.Select(x => $"{x.Subject.File}:{x.Subject.Line}").ShouldBe(
+            ["src/main/java/com/shop/features/basket/AddItem.java:3", "src/main/java/com/shop/features/basket/Checkout.java:4"]);
+        findings[0].Message.ShouldStartWith("`import com.shop.features.orders.PlaceOrder;` in the `basket` slice uses the `orders` slice's code");
+    }
+
+    [Fact]
     public void A_rule_with_no_folders_of_code_under_it_has_no_slices()
     {
         var result = Run(On("src/Features"), ("src/Features/Readme.cs", "namespace Shop.Features;\n\npublic class Readme { }\n"));

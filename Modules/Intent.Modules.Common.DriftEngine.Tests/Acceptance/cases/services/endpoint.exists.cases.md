@@ -640,6 +640,233 @@ public class ProductsController : ControllerBase
 }
 ```
 
+## java-command-and-query-dispatched-by-controller-handlers
+
+Over Spring MVC, a Command and a Query with Http Settings are served by the controller handler that passes one to a call, as it hands it to the request's handler class. Their HTTP claims are read from that handler: the verb, the whole route (the controller's `@RequestMapping` joined with the handler's), its security and its status, and a field's binding from the handler's parameter of its name, or its `@RequestBody` when it takes the request whole.
+
+```json case
+{ "phase": 4, "kinds": ["endpoint.exists", "operation.verb", "operation.route", "operation.status", "security", "security.roles", "parameter.source"], "requirements": ["R2", "R10", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shop-application",
+        "elements": [
+          { "id": "security-configuration", "type": "Security Configuration", "name": "Security Configuration",
+            "children": [
+              { "id": "admin-role", "type": "Role", "name": "Admin" },
+              { "id": "product-role", "type": "Role", "name": "Product" }
+            ] },
+          { "id": "activate-product", "type": "Command", "name": "ActivateProductCommand",
+            "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "api/products/{id}/activate" }, "Secured": { "Security Roles": [{ "ref": "admin-role" }, { "ref": "product-role" }] } },
+            "children": [
+              { "id": "activate-product-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Parameter Settings": { "Source": "From Route" } } }
+            ] },
+          { "id": "create-product", "type": "Command", "name": "CreateProductCommand", "typeRef": { "type": "guid" },
+            "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "api/products", "Success Response Code": "201" }, "Unsecured": { } },
+            "children": [
+              { "id": "create-product-name", "type": "DTO-Field", "name": "Name", "typeRef": { "type": "string" }, "stereotypes": { "Parameter Settings": { "Source": "From Body" } } }
+            ] },
+          { "id": "get-product", "type": "Query", "name": "GetProductByIdQuery", "typeRef": { "type": "string" },
+            "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products/{id}" } },
+            "children": [
+              { "id": "get-product-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/application/products/ActivateProductCommand.java
+package com.shop.application.products;
+
+import java.util.UUID;
+
+public record ActivateProductCommand(UUID id) {
+}
+```
+
+```java file src/main/java/com/shop/application/products/CreateProductCommand.java
+package com.shop.application.products;
+
+public record CreateProductCommand(String name) {
+}
+```
+
+```java file src/main/java/com/shop/application/products/GetProductByIdQuery.java
+package com.shop.application.products;
+
+import java.util.UUID;
+
+public record GetProductByIdQuery(UUID id) {
+}
+```
+
+```java file src/main/java/com/shop/application/products/ProductHandlers.java
+package com.shop.application.products;
+
+import java.util.UUID;
+
+public class ProductHandlers {
+    public void handle(ActivateProductCommand command) {
+    }
+
+    public UUID handle(CreateProductCommand command) {
+        return UUID.randomUUID();
+    }
+
+    public String handle(GetProductByIdQuery query) {
+        return query.id().toString();
+    }
+}
+```
+
+```java file src/main/java/com/shop/api/ProductsController.java
+package com.shop.api;
+
+import com.shop.application.products.ActivateProductCommand;
+import com.shop.application.products.CreateProductCommand;
+import com.shop.application.products.GetProductByIdQuery;
+import com.shop.application.products.ProductHandlers;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductsController {
+    private final ProductHandlers products;
+
+    public ProductsController(ProductHandlers products) {
+        this.products = products;
+    }
+
+    @PutMapping("/{id}/activate")
+    @PreAuthorize("hasAnyRole('Admin', 'Product')")
+    public void activateProduct(@PathVariable UUID id) {
+        products.handle(new ActivateProductCommand(id));
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("permitAll()")
+    public UUID createProduct(@RequestBody CreateProductCommand command) {
+        return products.handle(command);
+    }
+
+    @GetMapping("/{id}")
+    public String getProductById(@PathVariable UUID id) {
+        return products.handle(new GetProductByIdQuery(id));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "endpoint.exists", "element": "activate-product", "outcome": "verified" },
+    { "kind": "operation.verb", "element": "activate-product", "outcome": "verified", "expected": "PUT", "actual": "PUT", "at": "src/main/java/com/shop/api/ProductsController.java:29" },
+    { "kind": "operation.route", "element": "activate-product", "outcome": "verified", "expected": "api/products/{id}/activate", "actual": "api/products/{id}/activate", "at": "src/main/java/com/shop/api/ProductsController.java:29" },
+    { "kind": "security", "element": "activate-product", "outcome": "verified", "expected": "Secured", "actual": "Secured", "at": "src/main/java/com/shop/api/ProductsController.java:30" },
+    { "kind": "security.roles", "element": "activate-product", "outcome": "verified", "expected": "Admin, Product", "actual": "Admin, Product" },
+    { "kind": "parameter.source", "element": "activate-product-id", "outcome": "verified", "expected": "From Route", "actual": "From Route", "at": "src/main/java/com/shop/api/ProductsController.java:31" },
+    { "kind": "endpoint.exists", "element": "create-product", "outcome": "verified" },
+    { "kind": "operation.verb", "element": "create-product", "outcome": "verified", "expected": "POST", "actual": "POST" },
+    { "kind": "operation.route", "element": "create-product", "outcome": "verified", "expected": "api/products", "actual": "api/products" },
+    { "kind": "operation.status", "element": "create-product", "outcome": "verified" },
+    { "kind": "security", "element": "create-product", "outcome": "verified", "expected": "Unsecured", "actual": "Unsecured" },
+    { "kind": "parameter.source", "element": "create-product-name", "outcome": "verified", "expected": "From Body", "actual": "From Body", "at": "src/main/java/com/shop/api/ProductsController.java:38" },
+    { "kind": "endpoint.exists", "element": "get-product", "outcome": "verified" },
+    { "kind": "operation.verb", "element": "get-product", "outcome": "verified", "expected": "GET", "actual": "GET" },
+    { "kind": "operation.route", "element": "get-product", "outcome": "verified", "expected": "api/products/{id}", "actual": "api/products/{id}" },
+    { "kind": "security", "element": "get-product", "outcome": "verified", "expected": "None", "actual": "None" }
+  ],
+  "findings": [
+    { "rule": "claim/endpoint.exists", "count": 0 },
+    { "rule": "claim/operation.route", "count": 0 },
+    { "rule": "claim/parameter.source", "count": 0 },
+    { "rule": "engine/noVocabulary", "count": 0 }
+  ]
+}
+```
+
+## java-command-not-dispatched
+
+A Command with Http Settings that no Spring controller handler passes on isn't an endpoint in the code.
+
+```json case
+{ "phase": 4, "base": "java-command-and-query-dispatched-by-controller-handlers", "kinds": ["endpoint.exists"], "requirements": ["R8", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
+```
+
+```java file src/main/java/com/shop/api/ProductsController.java
+package com.shop.api;
+
+import com.shop.application.products.CreateProductCommand;
+import com.shop.application.products.GetProductByIdQuery;
+import com.shop.application.products.ProductHandlers;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductsController {
+    private final ProductHandlers products;
+
+    public ProductsController(ProductHandlers products) {
+        this.products = products;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("permitAll()")
+    public UUID createProduct(@RequestBody CreateProductCommand command) {
+        return products.handle(command);
+    }
+
+    @GetMapping("/{id}")
+    public String getProductById(@PathVariable UUID id) {
+        return products.handle(new GetProductByIdQuery(id));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "endpoint.exists", "element": "activate-product", "outcome": "contradicted", "expected": "present", "actual": "absent",
+      "at": "src/main/java/com/shop/application/products/ActivateProductCommand.java:5" },
+    { "kind": "endpoint.exists", "element": "create-product", "outcome": "verified" }
+  ]
+}
+```
+
 ## command-route-under-its-controllers-route
 
 The controller has a route of its own and the action's template is relative to it. The Command's Route is the whole route, so the two are read together.

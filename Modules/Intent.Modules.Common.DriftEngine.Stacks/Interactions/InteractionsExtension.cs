@@ -412,8 +412,9 @@ internal sealed class EntityActionReader : IClaimReader
             return ClaimReading.CantVerify("notFound", $"No method of the code is {Reach.Describe(context, source)}, so what it {verb} can't be read.");
         }
 
-        // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus.
-        var operation = target.SpecializationType == "Operation" ? target.Name : null;
+        // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus, by the
+        // name its method has in the code (Java's cancel for Cancel).
+        var operation = target.SpecializationType == "Operation" ? Reach.Located<MemberNode>(context, target, "member.exists")?.Name ?? target.Name : null;
         var (created, deleted, updated, queried, called, loadedWithOwner, owners) = Act(reach, entity, operation, reached);
         var at = operation is not null ? called : context.Kind switch
         {

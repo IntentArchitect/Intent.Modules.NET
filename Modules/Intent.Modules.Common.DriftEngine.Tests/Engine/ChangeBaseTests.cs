@@ -82,6 +82,26 @@ public class ChangeBaseTests
     }
 
     [Fact]
+    public void An_output_folder_added_since_the_base_held_no_files_there()
+    {
+        using var repository = Repository();
+        // An application added on the branch: its output folder doesn't exist at the base.
+        repository.Write("apps/Shop/src/App/App.csproj", Project);
+        repository.Write("apps/Shop/src/App/Order.cs", "class Order { }");
+
+        var (found, missing) = Find(Path.Combine(repository.Root, "apps", "Shop"));
+        missing.ShouldBeNull();
+        using var changeBase = found.ShouldNotBeNull();
+        changeBase.Changes.ShouldBe(
+        [
+            new FileChange("src/App/App.csproj", "added"),
+            new FileChange("src/App/Order.cs", "added")
+        ]);
+        changeBase.Text("src/App/Order.cs").ShouldBeNull();
+        changeBase.Read(["src/App/App.csproj"]).Dependencies.ShouldBeEmpty();
+    }
+
+    [Fact]
     public void Without_origin_HEAD_there_is_no_base()
     {
         using var repository = Repository(remote: false);

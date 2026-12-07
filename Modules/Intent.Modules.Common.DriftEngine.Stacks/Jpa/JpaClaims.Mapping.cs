@@ -180,6 +180,13 @@ internal sealed partial class JpaClaims
             .ToList();
         if (keys.Count == 0)
         {
+            // No field is the key, so the join column alone states it (relationship.joinColumn): asked by unmodelled.value,
+            // where the model states no Foreign Key attribute either, the code states none.
+            if (key.Attributes.Count == 0)
+            {
+                return ClaimReading.Absent(joinColumn.At);
+            }
+
             return ClaimReading.Compared("none", joinColumn.At, false,
                 $"`{dependent.Name}` foreign key: model `{context.Expected}`, code none. No field of `{dependent.Name}` is mapped to its join column `{column}`. " +
                 $"Map the foreign key's field to `{column}` (`@Column(name = \"{column}\")`), or change the model's Foreign Key.");

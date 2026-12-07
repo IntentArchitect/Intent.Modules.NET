@@ -156,7 +156,7 @@ Code that turns a check off says why: C#'s `#pragma warning disable` and `[Suppr
 
 ## No Placeholders
 
-No unfinished work: a `TODO` or `FIXME` comment, a C# `NotImplementedException`, or a Python `NotImplementedError` outside an `@abstractmethod`. Text in a string is not a comment.
+No unfinished work: a `TODO` or `FIXME` comment, a C# `NotImplementedException`, Apache Commons Lang's `NotImplementedException` in Java, or a Python `NotImplementedError` outside an `@abstractmethod`. Java's `UnsupportedOperationException` isn't one: a read-only collection throws it by design. Text in a string is not a comment.
 
 ## No Swallowed Exceptions
 

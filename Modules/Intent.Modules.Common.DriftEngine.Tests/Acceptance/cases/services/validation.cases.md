@@ -478,3 +478,130 @@ public static class RegisterUserCommandRules
   ]
 }
 ```
+
+## java-bean-validation-verified
+
+In Java, a request's fields carry their validations as Bean Validation annotations on the record's components, which a Pipelinr middleware or Spring checks: `@NotBlank` is Not Empty, `@Size(max)` Max Length, `@Email` Email Address, `@Pattern` the Regular Expression and its message, and `@Min`/`@Max` the bounds. `@NotNull` is Not Empty for a value with no empty form, a `UUID` here, and `@Positive` is a Min of 0, the bound FluentValidation's `GreaterThan(0)` states too.
+
+```json case
+{ "phase": 4, "kinds": ["validation.notEmpty", "validation.maxLength", "validation.email", "validation.pattern", "validation.patternMessage", "validation.min", "validation.max"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.beanvalidation", "intent.fluentvalidation"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shop-application",
+        "elements": [
+          { "id": "create-customer", "type": "Command", "name": "CreateCustomerCommand",
+            "children": [
+              { "id": "create-customer-first-name", "type": "DTO-Field", "name": "FirstName", "typeRef": { "type": "string" },
+                "stereotypes": { "Validations": { "Not Empty": true, "Max Length": 100 } } },
+              { "id": "create-customer-email", "type": "DTO-Field", "name": "Email", "typeRef": { "type": "string" },
+                "stereotypes": { "Validations": { "Max Length": 256, "Email Address": true } } },
+              { "id": "create-customer-country-code", "type": "DTO-Field", "name": "CountryCode", "typeRef": { "type": "string" },
+                "stereotypes": { "Validations": { "Regular Expression": "^[A-Z]{2}$", "Regular Expression Message": "Use a two-letter code" } } },
+              { "id": "create-customer-quantity", "type": "DTO-Field", "name": "Quantity", "typeRef": { "type": "int" },
+                "stereotypes": { "Validations": { "Min": "1", "Max": "100" } } },
+              { "id": "create-customer-referrer", "type": "DTO-Field", "name": "ReferrerId", "typeRef": { "type": "guid" },
+                "stereotypes": { "Validations": { "Not Empty": true } } },
+              { "id": "create-customer-credit", "type": "DTO-Field", "name": "Credit", "typeRef": { "type": "decimal" },
+                "stereotypes": { "Validations": { "Min": "0" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/application/customers/CreateCustomerCommand.java
+package com.shop.application.customers;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.util.UUID;
+
+public record CreateCustomerCommand(
+        @NotBlank @Size(max = 100) String firstName,
+        @Email @Size(max = 256) String email,
+        @Pattern(regexp = "^[A-Z]{2}$", message = "Use a two-letter code") String countryCode,
+        @Min(1) @Max(100) int quantity,
+        @NotNull UUID referrerId,
+        @Positive BigDecimal credit) {
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "validation.notEmpty", "element": "create-customer-first-name", "outcome": "verified", "expected": "true", "actual": "true", "at": "src/main/java/com/shop/application/customers/CreateCustomerCommand.java:16" },
+    { "kind": "validation.maxLength", "element": "create-customer-first-name", "outcome": "verified", "expected": "100", "actual": "100" },
+    { "kind": "validation.maxLength", "element": "create-customer-email", "outcome": "verified", "expected": "256", "actual": "256" },
+    { "kind": "validation.email", "element": "create-customer-email", "outcome": "verified", "expected": "true", "actual": "true", "at": "src/main/java/com/shop/application/customers/CreateCustomerCommand.java:17" },
+    { "kind": "validation.pattern", "element": "create-customer-country-code", "outcome": "verified", "expected": "^[A-Z]{2}$", "actual": "^[A-Z]{2}$" },
+    { "kind": "validation.patternMessage", "element": "create-customer-country-code", "outcome": "verified", "expected": "Use a two-letter code", "actual": "Use a two-letter code" },
+    { "kind": "validation.min", "element": "create-customer-quantity", "outcome": "verified", "expected": "1", "actual": "1" },
+    { "kind": "validation.max", "element": "create-customer-quantity", "outcome": "verified", "expected": "100", "actual": "100" },
+    { "kind": "validation.notEmpty", "element": "create-customer-referrer", "outcome": "verified", "expected": "true", "actual": "true" },
+    { "kind": "validation.min", "element": "create-customer-credit", "outcome": "verified", "expected": "0", "actual": "0" }
+  ],
+  "findings": [
+    { "rule": "engine/noRule", "count": 0 }
+  ]
+}
+```
+
+## java-bean-validation-contradicted
+
+`firstName`'s `@Size` allows 50 characters where the model says 100, and `email` has lost its `@Email`.
+
+```json case
+{ "phase": 4, "base": "java-bean-validation-verified", "kinds": ["validation.maxLength", "validation.email"], "requirements": ["R1", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.beanvalidation", "intent.fluentvalidation"], "language": "java" }
+```
+
+```java file src/main/java/com/shop/application/customers/CreateCustomerCommand.java
+package com.shop.application.customers;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.util.UUID;
+
+public record CreateCustomerCommand(
+        @NotBlank @Size(max = 50) String firstName,
+        @Size(max = 256) String email,
+        @Pattern(regexp = "^[A-Z]{2}$", message = "Use a two-letter code") String countryCode,
+        @Min(1) @Max(100) int quantity,
+        @NotNull UUID referrerId,
+        @Positive BigDecimal credit) {
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "validation.maxLength", "element": "create-customer-first-name", "outcome": "contradicted", "expected": "100", "actual": "50" },
+    { "kind": "validation.email", "element": "create-customer-email", "outcome": "contradicted", "expected": "true", "actual": "false" }
+  ]
+}
+```

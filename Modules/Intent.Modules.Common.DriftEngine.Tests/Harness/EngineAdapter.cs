@@ -61,7 +61,7 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
 
     private static readonly IReadOnlySet<string> Frameworks = new HashSet<string>(StringComparer.Ordinal)
     {
-        "intent.efcore", "intent.aspnetcore", "intent.jpa", "intent.springmvc", "intent.mediatr", "intent.mediator", "intent.wolverine", "intent.nservicebus"
+        "intent.efcore", "intent.aspnetcore", "intent.jpa", "intent.springmvc", "intent.mediatr", "intent.mediator", "intent.pipelinr", "intent.wolverine", "intent.nservicebus"
     };
 
     public JsonNode Run(EngineInput input)

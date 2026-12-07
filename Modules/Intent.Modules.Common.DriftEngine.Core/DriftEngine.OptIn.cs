@@ -118,8 +118,13 @@ public sealed partial class DriftEngine
         return new LocatedCode(types, members, files, spans.ToLookup(x => x.File, StringComparer.Ordinal));
     }
 
+    /// <summary>
+    /// The reading lies within the code: on its lines, and within its columns where both give them, so the reading of one of
+    /// several record components written on a line doesn't locate the others.
+    /// </summary>
     internal static bool Inside(Span outer, Span inner) =>
-        outer.File == inner.File && inner.Line >= outer.Line && inner.Line <= (outer.EndLine ?? outer.Line);
+        outer.File == inner.File && inner.Line >= outer.Line && inner.Line <= (outer.EndLine ?? outer.Line) &&
+        (outer.Column is null || inner.Column is null || outer.Contains(inner));
 
     /// <summary>The first claim that located each type, by the claims' order, as of when <see cref="_types"/> had this many.</summary>
     private (int Count, Dictionary<TypeNode, Claim> Claims)? _claimsOf;

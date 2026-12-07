@@ -719,3 +719,116 @@ app.Run();
   ]
 }
 ```
+
+## pipelinr-verified
+
+Over Pipelinr, Java's MediatR: `PlaceOrderCommand` implements `Command<UUID>` and `PlaceOrderCommandHandler` implements `Command.Handler<PlaceOrderCommand, UUID>`, the nested interface written through the `Command` the file imports. `CancelOrderCommand` returns nothing, as `Command<Voidy>`, and its handler is `Command.Handler<CancelOrderCommand, Voidy>`.
+
+```json case
+{ "phase": "later", "kinds": ["request.handler"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.pipelinr"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shop-application",
+        "elements": [
+          { "id": "place-order", "type": "Command", "name": "PlaceOrderCommand", "typeRef": { "type": "guid" },
+            "children": [ { "id": "place-order-customer", "type": "DTO-Field", "name": "CustomerId", "typeRef": { "type": "guid" } } ] },
+          { "id": "cancel-order", "type": "Command", "name": "CancelOrderCommand",
+            "children": [ { "id": "cancel-order-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } } ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/application/orders/PlaceOrderCommand.java
+package com.shop.application.orders;
+
+import an.awesome.pipelinr.Command;
+
+import java.util.UUID;
+
+public record PlaceOrderCommand(UUID customerId) implements Command<UUID> {
+}
+```
+
+```java file src/main/java/com/shop/application/orders/PlaceOrderCommandHandler.java
+package com.shop.application.orders;
+
+import an.awesome.pipelinr.Command;
+
+import java.util.UUID;
+
+public class PlaceOrderCommandHandler implements Command.Handler<PlaceOrderCommand, UUID> {
+    @Override
+    public UUID handle(PlaceOrderCommand command) {
+        return UUID.randomUUID();
+    }
+}
+```
+
+```java file src/main/java/com/shop/application/orders/CancelOrderCommand.java
+package com.shop.application.orders;
+
+import an.awesome.pipelinr.Command;
+import an.awesome.pipelinr.Voidy;
+
+import java.util.UUID;
+
+public record CancelOrderCommand(UUID id) implements Command<Voidy> {
+}
+```
+
+```java file src/main/java/com/shop/application/orders/CancelOrderCommandHandler.java
+package com.shop.application.orders;
+
+import an.awesome.pipelinr.Command;
+import an.awesome.pipelinr.Voidy;
+
+public class CancelOrderCommandHandler implements Command.Handler<CancelOrderCommand, Voidy> {
+    @Override
+    public Voidy handle(CancelOrderCommand command) {
+        return new Voidy();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "request.handler", "element": "place-order", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/main/java/com/shop/application/orders/PlaceOrderCommandHandler.java:7" },
+    { "kind": "request.handler", "element": "cancel-order", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/main/java/com/shop/application/orders/CancelOrderCommandHandler.java:6" }
+  ]
+}
+```
+
+## pipelinr-no-handler-contradicted
+
+`CancelOrderCommand`'s handler is gone, so Pipelinr would throw when it is sent; the finding names the handler interface as Java writes it.
+
+```json case
+{ "phase": "later", "base": "pipelinr-verified", "without": ["src/main/java/com/shop/application/orders/CancelOrderCommandHandler.java"], "kinds": ["request.handler"], "requirements": ["R8", "R33"], "packs": ["intent.core", "intent.services", "intent.java", "intent.pipelinr"], "language": "java" }
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "request.handler", "element": "cancel-order", "outcome": "contradicted", "expected": "present", "actual": "absent" },
+    { "kind": "request.handler", "element": "place-order", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/request.handler", "severity": "error", "subject": "cancel-order", "messageContains": "no class implements `Command.Handler<CancelOrderCommand, Voidy>`" }
+  ]
+}
+```

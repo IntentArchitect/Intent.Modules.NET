@@ -121,6 +121,12 @@ public sealed class ChangeBase : IDisposable
         }
 
         var tree = Directory.CreateTempSubdirectory("driftengine-base-").FullName;
+        // An output folder the base doesn't have, an application added since, held no files there.
+        if (_prefix.Length > 0 && !Git.Run(_repository, _cancellationToken, "cat-file", "-e", $"{Commit}:{_prefix}").Ok)
+        {
+            return _tree = tree;
+        }
+
         var (ok, output, error) = Git.Run(_repository, _cancellationToken, "archive", "--format=tar", _prefix.Length == 0 ? Commit : $"{Commit}:{_prefix}");
         if (!ok)
         {

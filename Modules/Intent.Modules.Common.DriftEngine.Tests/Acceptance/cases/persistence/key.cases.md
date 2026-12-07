@@ -344,6 +344,81 @@ public class Order {
 }
 ```
 
+## java-inherited-from-a-mapped-superclass
+
+The key is the `@Id` field of a `@MappedSuperclass` base, `BaseEntity.id`, and the model states it on the base class it derives from, as `Id`: the Java profile's naming maps it back through the base, so the reading is `Id` for `Product`.
+
+```json case
+{ "phase": 4, "kinds": ["key"], "requirements": ["R2", "R33", "R42"], "packs": ["intent.core", "intent.domain", "intent.java", "intent.jpa"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "base-entity", "type": "Class", "name": "BaseEntity",
+            "children": [
+              { "id": "base-entity-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "product", "type": "Class", "name": "Product",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "product-name", "type": "Attribute", "name": "Name", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "product-base", "type": "Generalization", "source": { "element": "product" }, "target": { "element": "base-entity" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/domain/BaseEntity.java
+package com.shop.domain;
+
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import java.util.UUID;
+
+@MappedSuperclass
+public abstract class BaseEntity {
+    @Id
+    private UUID id = UUID.randomUUID();
+
+    public UUID getId() {
+        return id;
+    }
+}
+```
+
+```java file src/main/java/com/shop/domain/Product.java
+package com.shop.domain;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class Product extends BaseEntity {
+    private String name;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "key", "element": "product", "outcome": "verified", "expected": "Id", "actual": "Id" }
+  ]
+}
+```
+
 ## keyless-verified
 
 A Table with no Primary Key attribute states that it has no key, `none`, as a database-first model of a keyless table or view does. The code says so with `HasNoKey()` in its inline configuration, the shape `Scaffold-DbContext` writes.

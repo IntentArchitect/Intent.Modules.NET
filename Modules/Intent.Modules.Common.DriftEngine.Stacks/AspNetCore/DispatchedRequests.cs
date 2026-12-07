@@ -102,13 +102,22 @@ internal static class DispatchedRequests
             return only;
         }
 
+        return dispatchers.Where(x => NamedFor(x.Handler.Name, element, request) || x.Endpoint?.Handler is { } named && NamedFor(named, element, request))
+            .ToList() is [var one] ? one : null;
+    }
+
+    /// <summary>
+    /// A handler's name is the request's, without case and without its <c>Command</c> or <c>Query</c> suffix or the handler's
+    /// <c>Async</c> one: <c>ActivateProduct</c>, <c>activateProduct</c> or <c>ActivateProductAsync</c> for <c>ActivateProductCommand</c>.
+    /// </summary>
+    public static bool NamedFor(string handler, IElement element, TypeNode request)
+    {
         var names = new[] { element.Name, request.Name }.SelectMany(x => Suffixes.Where(s => x.EndsWith(s, StringComparison.Ordinal) && x.Length > s.Length).Select(s => x[..^s.Length]).Append(x))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return dispatchers.Where(x => names.Contains(x.Handler.Name) || names.Contains(x.Endpoint?.Handler ?? "") || x.Handler.Name.EndsWith("Async", StringComparison.Ordinal) && names.Contains(x.Handler.Name[..^"Async".Length]))
-            .ToList() is [var named] ? named : null;
+        return names.Contains(handler) || handler.EndsWith("Async", StringComparison.Ordinal) && names.Contains(handler[..^"Async".Length]);
     }
 
     /// <summary>The handler passes the request to a call: an argument the code says is one.</summary>
-    private static bool Dispatches(CodeGraph code, TypeNode owner, MemberNode handler, TypeNode request) =>
+    public static bool Dispatches(CodeGraph code, TypeNode owner, MemberNode handler, TypeNode request) =>
         handler.Calls.Any(call => call.Arguments.Any(argument => argument.Types.Any(type => ReferenceEquals(code.TypeFor(type, owner), request))));
 }

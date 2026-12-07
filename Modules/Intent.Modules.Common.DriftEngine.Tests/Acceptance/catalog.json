@@ -1133,6 +1133,7 @@
     "intent.jpa",
     "intent.mediatr",
     "intent.mediator",
+    "intent.pipelinr",
     "intent.wolverine",
     "intent.blazor",
     "intent.typescript",

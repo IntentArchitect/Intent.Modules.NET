@@ -21,6 +21,7 @@ using Intent.Modules.Common.DriftEngine.Stacks.Jinja;
 using Intent.Modules.Common.DriftEngine.Stacks.Jpa;
 using Intent.Modules.Common.DriftEngine.Stacks.Maui;
 using Intent.Modules.Common.DriftEngine.Stacks.Mediator;
+using Intent.Modules.Common.DriftEngine.Stacks.Pipelinr;
 using Intent.Modules.Common.DriftEngine.Stacks.MediatR;
 using Intent.Modules.Common.DriftEngine.Stacks.Messaging;
 using Intent.Modules.Common.DriftEngine.Stacks.Mvc;
@@ -82,6 +83,7 @@ public static class StockExtensions
         new CqrsExtension(),
         new MediatRExtension(),
         new MediatorExtension(),
+        new PipelinrExtension(),
         new WolverineExtension(),
         new MessagingExtension(),
         new InteractionsExtension(),
