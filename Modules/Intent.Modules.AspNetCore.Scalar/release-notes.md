@@ -1,3 +1,9 @@
+### Version 1.1.1
+
+- Fixed: Applications with more than one ASP.NET Core host project no longer stop the Software Factory with "More than one instance of template ... was found". Each host that has its own `Intent.AspNetCore.Scalar.OpenApiConfiguration` Template Output is configured from that output, including its `UseHttpQueryOpenApi` call and its `scalar/v1` launch URL. A host without one is skipped and a warning is logged.
+- Improvement: The `scalar/v1` launch URL is now set only in the `launchSettings.json` of the host project that exposes Scalar. `Intent.AspNetCore.Docker` does not yet receive launch URLs set this way, so new projects' Docker launch profiles no longer open `scalar/v1`. `Intent.AspNetCore.Swashbuckle` has the same limitation with `swagger`.
+- Improvement: Requires `Intent.Common` 3.11.0 and `Intent.Common.CSharp` 3.10.10 or later.
+
 ### Version 1.1.0
 
 - New Feature: On .NET 10, `QUERY` operations appear in the OpenAPI document, which is served as OpenAPI 3.2 so Scalar can show and send them.
