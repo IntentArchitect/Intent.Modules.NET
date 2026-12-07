@@ -148,11 +148,12 @@ public sealed record Finding(
 /// </summary>
 /// <param name="Kind">
 /// <see cref="AddLink"/>, <see cref="RemoveLink"/>, <see cref="AddAttribute"/>, <see cref="RemoveElement"/>,
-/// <see cref="SetStereotype"/> or <see cref="RemoveException"/>.
+/// <see cref="SetStereotype"/>, <see cref="SetNullable"/> or <see cref="RemoveException"/>.
 /// </param>
 /// <param name="Element">
 /// The element changed: a link's source (an operation, constructor, command or a handler's subscription end), the target end of
-/// a link to remove, the class an attribute is added to, the element a stereotype goes on, or the Rule Exception an entry is removed from.
+/// a link to remove, the class an attribute is added to, the element a stereotype goes on, the element whose type's
+/// nullability changes, or the Rule Exception an entry is removed from.
 /// </param>
 public sealed record ModelCorrection(string Kind, string Element)
 {
@@ -177,6 +178,13 @@ public sealed record ModelCorrection(string Kind, string Element)
     /// <summary>Apply <see cref="Stereotype"/> to the element, if it hasn't it, and set each of <see cref="Properties"/>.</summary>
     public const string SetStereotype = "setStereotype";
 
+    /// <summary>
+    /// Make <see cref="ModelCorrection.Element"/>'s type nullable, or not, as <see cref="IsNullable"/> says: an attribute,
+    /// property or parameter whose nullability the code settles, such as an entity's reference-typed property that nothing
+    /// makes required outside a nullable context.
+    /// </summary>
+    public const string SetNullable = "setNullable";
+
     /// <summary>Remove <see cref="Entry"/> from the Rule Exception <see cref="ModelCorrection.Element"/>'s Match, which it matches nothing.</summary>
     public const string RemoveException = "removeException";
 
@@ -197,6 +205,9 @@ public sealed record ModelCorrection(string Kind, string Element)
 
     /// <summary>For <see cref="SetStereotype"/>: each property's name and the value the code states.</summary>
     public IReadOnlyDictionary<string, string>? Properties { get; init; }
+
+    /// <summary>For <see cref="SetNullable"/>: whether the element's type is nullable, as the code has it.</summary>
+    public bool? IsNullable { get; init; }
 
     /// <summary>For <see cref="RemoveException"/>: the row's number, counting from 1.</summary>
     public int? Row { get; init; }

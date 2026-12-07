@@ -22,9 +22,10 @@ Update Intent.Common.Drift to 2.0 in the Module Manager. The update installs Int
   - It removes a link the code never bears out, such as a message the code creates but never sends.
   - It removes an attribute of a persisted class for a property EF doesn't map (`[NotMapped]`, `Ignore`), which no attribute of a persisted class can describe, unless something else in the model refers to it.
   - It gives an action the model leaves without Http Settings the verb and route the code states, and sets the Route of an unrouted Web API 2 action to the conventional route it is served on.
+  - It makes an attribute, property or parameter nullable or not as the code has it, such as an entity's reference-typed property that nothing makes required outside a nullable context, which EF maps as a nullable column.
   - It removes the converted exceptions that match nothing on the engine.
 
-  Each correction is one line in the install's output, with the engine finding behind it. Links it adds aren't drawn on any diagram. If the engine can't run, the move still completes, and the first run reports what it would have corrected.
+  Each correction is one line in the install's output, with the engine finding behind it. Links it adds aren't drawn on any diagram. A finding it can't correct is listed in the install's output as a warning, so the drift the first run reports on the unchanged code is known to be the move's. If the engine can't run, the move still completes, and the first run reports what it would have corrected.
 - **Deletes** the recipe files and the old per-machine baselines in `.cache/guardrails/<application>/`.
 
 Every file it rewrites and every row it writes is listed in the install's output. The migration changes code outside Change Review, so review it with `git diff` before committing.

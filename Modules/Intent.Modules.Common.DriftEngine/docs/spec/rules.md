@@ -119,7 +119,7 @@ By principle 1, code the model doesn't mention is never drift. A team that wants
 - **Filter**: optional glob lines relative to its folder, read as a scope row's Glob: blank takes everything below the folder, and a `!` line leaves code out. A rule has no off switch; code it shouldn't cover is a `!` line (user decision, 2026-12-04).
 - **Reason**: why the rule exists, shown with its findings (`Rule: Ordering.Domain on src/Ordering.Domain (reason)`).
 
-Each finding can be excepted, with a reason ([R49](requirements.md)), by a Rule Exception under the rule. `scope/unread` is always on and takes no exception: an in-scope file no reader reads ([code-reader.md](code-reader.md#claimed-files)) is read by a house rule, or taken out of the Drift Scope with a reason.
+Each finding can be excepted, with a reason ([R49](requirements.md)), by a Rule Exception under the rule. `scope/unread` is always on and takes no exception: an in-scope file a framework the code uses could read, which no reader reads ([code-reader.md](code-reader.md#claimed-files)), is read by a house rule, or taken out of the Drift Scope with a reason.
 
 | Rule                     | Reports                                                                                                                      | Replaces                                 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |

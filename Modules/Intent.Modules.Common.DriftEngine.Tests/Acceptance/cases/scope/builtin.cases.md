@@ -326,7 +326,7 @@ Row 2 tries to bring an `obj` folder in. The built-in exclusion still wins, so t
 
 ## hidden-files-nothing-reads-arent-unread
 
-A .NET application's whole folder is in scope. Its `.gitignore` and `.editorconfig` are hidden files no language reads: a tool's configuration, as a hidden folder is, so they aren't `scope/unread`. Its migrations folder's `README.md` is unread, and the finding says no installed language reads `.md` files: Vue's Markdown components are read only where a Vite config says so, and nothing in this application does, so that reader isn't named.
+A .NET application's whole folder is in scope. Its `.gitignore` and `.editorconfig` are hidden files no language reads: a tool's configuration, as a hidden folder is, so they aren't `scope/unread`. Nor are its migrations folder's `README.md`, its `deploy.ps1` or its `schema.sql`: no installed language reads such files, so nothing a designer states could be read from them, and they can't drift. Vue's Markdown components are read only where a Vite config says so, and nothing in this application does, so that reader doesn't make the README one it could read. From migrated applications whose whole folder came into scope and whose SQL and PowerShell scripts, config files, images and DLLs were each reported as unread.
 
 ```json case
 { "phase": 1, "cases": ["scope/builtin"], "requirements": ["R22"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
@@ -372,22 +372,28 @@ root = true
 # Migrations
 ```
 
+```text file scripts/deploy.ps1
+Write-Host "Deploying"
+```
+
+```text file database/schema.sql
+create table Orders (Id int primary key);
+```
+
 ```json expect
 {
   "claims": [
     { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" }
   ],
   "findings": [
-    { "rule": "scope/unread", "subject": ".gitignore:1", "count": 0 },
-    { "rule": "scope/unread", "subject": "src/.editorconfig:1", "count": 0 },
-    { "rule": "scope/unread", "severity": "error", "subject": "src/Infrastructure/Migrations/README.md:1", "messageContains": "no installed language reads `.md` files" }
+    { "rule": "scope/unread", "count": 0 }
   ]
 }
 ```
 
 ## tool-files-and-package-files-arent-unread
 
-A .NET application's whole folder is in scope, and Visual Studio has written what it writes beside a web project: its launch profiles, a Development settings file, a request scratch file and a Dockerfile. Each is a file .NET's or Docker's own tools read, which no designer states, so none is `scope/unread`, and none needs a Drift Scope Out row. Nor is the solution's central package versions file: NuGet's package files are read for the packages each declares. A README is still unread: no tool owns it, and it may describe anything.
+A .NET application's whole folder is in scope, and Visual Studio has written what it writes beside a web project: its launch profiles, a Development settings file, a request scratch file and a Dockerfile. Each is a file .NET's or Docker's own tools read, which no designer states, so none is `scope/unread`, and none needs a Drift Scope Out row. Nor is the solution's central package versions file: NuGet's package files are read for the packages each declares. Nor is its README: no framework the application uses reads `.md` files, so nothing a designer states could be read from it.
 
 ```json case
 { "phase": 1, "cases": ["scope/builtin"], "requirements": ["R22"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
@@ -463,7 +469,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0
     { "rule": "scope/unread", "subject": "src/Shop.Api/Shop.Api.http:1", "count": 0 },
     { "rule": "scope/unread", "subject": "src/Shop.Api/Dockerfile:1", "count": 0 },
     { "rule": "scope/unread", "subject": "Directory.Packages.props:1", "count": 0 },
-    { "rule": "scope/unread", "severity": "error", "subject": "README.md:1", "messageContains": "no installed language reads `.md` files" }
+    { "rule": "scope/unread", "subject": "README.md:1", "count": 0 }
   ]
 }
 ```

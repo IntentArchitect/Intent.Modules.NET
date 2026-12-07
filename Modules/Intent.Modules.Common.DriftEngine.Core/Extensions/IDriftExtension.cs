@@ -210,7 +210,8 @@ public interface ILanguage
 /// gives each file to one framework: the strongest evidence wins; on equal evidence, the one whose syntax the file is
 /// written in (<see cref="WrittenIn"/>); then the higher <see cref="Priority"/>; then the extension registered last, as a
 /// module's language replaces a stock one. It then reads its own files and the ones it was given in one
-/// <see cref="ILanguage.Read"/>. An in-scope file nothing reads is a <c>scope/unread</c> finding.
+/// <see cref="ILanguage.Read"/>. An in-scope file it may claim (<see cref="MayClaim"/>), where it has claimed others this run,
+/// that nothing reads is a <c>scope/unread</c> finding; a file of a kind no language reads isn't.
 /// </para>
 /// </summary>
 public interface IClaimingLanguage : ILanguage

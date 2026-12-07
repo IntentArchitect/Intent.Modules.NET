@@ -859,3 +859,178 @@ public class OrdersController : ControllerBase
   ]
 }
 ```
+
+## served-operation-called-by-several-actions
+
+Two actions of the controller call `FindOrderById`, a route each, and neither is named for it: the endpoint is there, so `endpoint.exists` verifies, and its route, verb and security can't be told from one action, so they can't be verified, with both actions' places named. From a migrated Web API 2 application whose overloaded actions each call one application service method, reported as "has no action that calls" it.
+
+```json case
+{ "phase": 4, "base": "application-service-served-by-its-controller", "kinds": ["operation.route", "endpoint.exists"], "requirements": ["R2", "R14"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```csharp file src/Api/Controllers/OrdersController.cs
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Interfaces;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/orders")]
+[Authorize]
+public class OrdersController : ControllerBase
+{
+    private readonly IOrdersService _appService;
+
+    public OrdersController(IOrdersService appService)
+    {
+        _appService = appService;
+    }
+
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    public async Task<ActionResult<Guid>> CreateOrder(string name, CancellationToken cancellationToken = default)
+    {
+        var result = await _appService.CreateOrder(name, cancellationToken);
+        return Created(string.Empty, result);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<string>> GetById([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _appService.FindOrderById(id, cancellationToken));
+    }
+
+    [HttpGet("legacy/{id}")]
+    public async Task<ActionResult<string>> GetByIdLegacy([FromRoute] Guid id, CancellationToken cancellationToken = default)
+    {
+        return Ok(await _appService.FindOrderById(id, cancellationToken));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "endpoint.exists", "element": "find-order-by-id", "outcome": "verified", "at": "src/Api/Controllers/OrdersController.cs:27" },
+    { "kind": "operation.route", "element": "find-order-by-id", "outcome": "cantVerify", "reason": "ambiguous" },
+    { "kind": "operation.verb", "element": "find-order-by-id", "outcome": "cantVerify", "reason": "ambiguous" },
+    { "kind": "endpoint.exists", "element": "create-order", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.route", "severity": "error", "subject": "find-order-by-id", "messageContains": "2 places in the in-scope code state it, at src/Api/Controllers/OrdersController.cs:27, src/Api/Controllers/OrdersController.cs:33" },
+    { "rule": "claim/endpoint.exists", "count": 0 }
+  ]
+}
+```
+
+## in-process-service-beside-its-modelled-controller-states-nothing
+
+The controller is modelled as a Service of its own, `OrdersController` with Http Settings, and the business class its actions call, `OrdersLogic`, as another Service with none: the model serves only the controller over HTTP. `OrdersLogic` is no endpoint, so it isn't read at the controller that calls it: the gRPC stack's security claim on its Operations, which no HTTP setting exposes, is blocked as any in-process Service's is, with no finding. From migrated Web API 2 applications whose 19 in-process services read "security can't be verified: the controller that serves it has no action that calls" a method no action calls, and "model `None`, code `Secured`" for one an `[Authorize]` action does.
+
+```json case
+{ "phase": 4, "kinds": ["security", "endpoint.exists"], "requirements": ["R2", "R14"], "packs": ["intent.core", "intent.services", "intent.grpc", "intent.aspnetcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "orders-controller", "type": "Service", "name": "OrdersController",
+            "stereotypes": { "Http Service Settings": { "Route": "api/orders" }, "Secured": {} },
+            "children": [
+              { "id": "get-order", "type": "Operation", "name": "GetOrder", "typeRef": { "type": "string" },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "{id}" } },
+                "children": [
+                  { "id": "get-order-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] },
+          { "id": "orders-logic", "type": "Service", "name": "OrdersLogic",
+            "children": [
+              { "id": "logic-get-order", "type": "Operation", "name": "GetOrder", "typeRef": { "type": "string" },
+                "children": [
+                  { "id": "logic-get-order-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] },
+              { "id": "logic-recalculate", "type": "Operation", "name": "Recalculate",
+                "children": [
+                  { "id": "logic-recalculate-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/OrdersLogic.cs
+#nullable enable
+namespace Shop.Application;
+
+public interface IOrdersLogic
+{
+    Task<string> GetOrder(Guid id);
+    Task Recalculate(Guid id);
+}
+
+public class OrdersLogic : IOrdersLogic
+{
+    public async Task<string> GetOrder(Guid id) => id.ToString();
+
+    public async Task Recalculate(Guid id)
+    {
+    }
+}
+```
+
+```csharp file src/Api/Controllers/OrdersController.cs
+#nullable enable
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shop.Application;
+
+namespace Shop.Api.Controllers;
+
+[ApiController]
+[Route("api/orders")]
+[Authorize]
+public class OrdersController : ControllerBase
+{
+    private readonly IOrdersLogic _logic;
+
+    public OrdersController(IOrdersLogic logic)
+    {
+        _logic = logic;
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<string>> GetOrder([FromRoute] Guid id)
+    {
+        return Ok(await _logic.GetOrder(id));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "security", "element": "get-order", "outcome": "verified", "expected": "Secured", "actual": "Secured" },
+    { "kind": "endpoint.exists", "element": "get-order", "outcome": "verified" },
+    { "kind": "security", "element": "logic-get-order", "outcome": "cantVerify", "reason": "blocked" },
+    { "kind": "security", "element": "logic-recalculate", "outcome": "cantVerify", "reason": "blocked" },
+    { "kind": "endpoint.exists", "element": "logic-get-order", "absent": true },
+    { "kind": "member.exists", "element": "logic-recalculate", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/security", "count": 0 }
+  ],
+  "noOtherFindings": true
+}
+```

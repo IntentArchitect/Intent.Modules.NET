@@ -108,8 +108,9 @@ The first Software Factory run after the migration shows these as findings, for 
 ## The migration's output
 
 1. Rows on the first Codebase Structure package's Root Folder: a Drift Scope with the `**` In row, the Context rows, the Out rows for projects v1 never read and for code that copies modelled types, and the Context row for modelled types only that code declares, and a Drift Check with the opt-in rows and exceptions.
-2. The model corrections the engine's reading settles.
+2. The model corrections the engine's reading settles, a member's nullability included.
 3. A line in the install's output for each row, each correction with the finding behind it, each note (an `own` entry dropped for an exception naming its finding, a recipe file that won't parse), and each contract file it released.
+4. A warning in the install's output for each error the engine still reports on the moved model, which no correction settled, or a line saying it reports none. A model clean under v1 should leave none: each is the move's or the engine's to fix.
 
 The facts no stock reader reads aren't listed: they are `noRule` findings on the first run.
 

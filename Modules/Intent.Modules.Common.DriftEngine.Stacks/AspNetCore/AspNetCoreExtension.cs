@@ -366,13 +366,18 @@ internal sealed class AspNetCoreClaims : IClaimReader
     }
 
     /// <summary>
-    /// The claim read against the controller that serves its Service (<see cref="ServedServices"/>), when the Service's own type
-    /// is neither a controller nor a Minimal API router; or, for an Operation that controller has no action for, its reading:
-    /// the endpoint is missing. Null when the claim is read where its Service located.
+    /// The claim read against the controller that serves its Service (<see cref="ServedServices"/>), when the model serves the
+    /// Service over HTTP and its own type is neither a controller nor a Minimal API router; or, for an Operation that
+    /// controller has no one action for, its reading: the endpoint is missing, or several actions serve it. Null when the
+    /// claim is read where its Service located: a Service the model doesn't serve over HTTP, and an Operation's claim other
+    /// than <c>endpoint.exists</c> where the Operation has no Http Settings. A business class a separately modelled controller
+    /// calls (an <c>OrdersLogic</c> Service beside an <c>OrdersController</c> Service) is no endpoint, and the gRPC stack's
+    /// security claim on its Operations is that stack's to read, not the calling action's.
     /// </summary>
     private static (ClaimContext? Context, ClaimReading? Reading)? Served(ClaimContext context)
     {
-        if (context.Claim.Designer != "Services" || ServedServices.ServiceOf(context) is not { } service || context.TypeOf(service) is not { } type
+        if (context.Claim.Designer != "Services" || ServedServices.ServiceOf(context) is not { } service || !ServedServices.ServesHttp(context.Model, service)
+            || context.TypeOf(service) is not { } type
             || IsController(context.Code, type)
             || context.Code.Get<MinimalApiModel>() is { } minimal && (minimal.Routers.Contains(type.Name) || minimal.Endpoints.Any(x => x.Router == type.Name))
             || ServedServices.ControllerOf(context.Code, type) is not { } controller)
@@ -386,11 +391,29 @@ internal sealed class AspNetCoreClaims : IClaimReader
             "Parameter" => context.Element.ParentElement,
             _ => null
         };
+        if (operation is not null && context.Kind != "endpoint.exists" && !context.Model.HasStereotype(operation, "Http Settings"))
+        {
+            return null;
+        }
+
         MemberNode? action = null;
         if (operation is not null)
         {
             var method = context.MemberOf(operation);
             action = ServedServices.ActionOf(context.Code, controller, type, method, operation.Name);
+            if (action is null && method is not null && ServedServices.Calling(context.Code, controller, type, method) is { Count: > 1 } several)
+            {
+                // Overloaded actions (two Web API 2 routes of one action name) each calling the method: the endpoint is there,
+                // and which one the Operation is can't be told when none is named for it.
+                var names = string.Join(", ", several.Select(x => $"`{x.Name}`"));
+                return (null, context.Kind == "endpoint.exists"
+                    ? ClaimReading.Compared("present", several[0].At, context.Expected != "absent",
+                        $"`{service.Name}.{operation.Name}` is served by {several.Count} actions of `{controller.Name}` ({names}), and the Operation has no Http Settings, so the model says it isn't an endpoint. Give it Http Settings, or stop calling `{type.Name}.{method.Name}` from those actions.")
+                    : ClaimReading.CantVerify("ambiguous",
+                        $"{several.Count} actions of `{controller.Name}`, the controller that serves `{service.Name}`, call `{type.Name}.{method.Name}` ({names}), and none is named `{operation.Name}`.",
+                        several[0].At, several.Select(x => x.At).ToList()));
+            }
+
             if (action is null)
             {
                 var what = method is null ? $"is named `{operation.Name}`" : $"calls `{type.Name}.{method.Name}`";
