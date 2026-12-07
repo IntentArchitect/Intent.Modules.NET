@@ -10,7 +10,7 @@ Every active rule is also listed, with where it applies, why and what to do inst
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
 - **Reason**: why the rule exists, shown with each finding.
 - **Exceptions**: its Rule Exception children are code it mustn't report, by file glob, type name or `Type.Member`, each with a reason.
-- **Known violations**: to turn a rule on over code that already breaks it, accept its findings onto its known violations list (`intent/<Application>/known-violations/`), as the drift engine documents.
+- **Known violations**: to turn a rule on over code that already breaks it, accept its findings onto its known violations list (`intent/<Application>/KnownViolations/`), as the drift engine documents.
 
 Each finding is an error.
 

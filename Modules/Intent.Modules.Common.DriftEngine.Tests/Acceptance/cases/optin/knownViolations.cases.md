@@ -1,6 +1,6 @@
 # optin/knownViolations
 
-A rule element's known violations list (rules.md, "Known violations"; guardrails plan, decision 6): the violations the code had when the rule was turned on, committed beside the application's `.application.config` in `known-violations/`, one file per rule named for it (`Domain__domainru.json` for the rule `Domain` whose id starts `domain-ru`). The rule doesn't report what its list holds. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never by its line; one the code moved is recognised by its rule and key in the same file, then in any file. A violation fixed leaves the list, and the run gives the list's new text for the host to stage; a list grows only by hand, from the entry each finding gives (R61).
+A rule element's known violations list (rules.md, "Known violations"; guardrails plan, decision 6): the violations the code had when the rule was turned on, committed beside the application's `.application.config` in `KnownViolations/`, one file per rule named for it (`Domain__domainru.json` for the rule `Domain` whose id starts `domain-ru`). The rule doesn't report what its list holds. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never by its line; one the code moved is recognised by its rule and key in the same file, then in any file. A violation fixed leaves the list, and the run gives the list's new text for the host to stage; a list grows only by hand, from the entry each finding gives (R61).
 
 Each case's Must Be Modelled rule `Domain` chooses Types and Interactions on the Root Folder. `Buyer` isn't modelled, and `Order.Start` raises `OrderStartedDomainEvent` with no Domain Event Origin: two violations, both on the list.
 
@@ -126,7 +126,7 @@ public class PaymentMethod : Entity
 {
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/BuyerAggregate/PaymentMethod.cs:3",
-      "messageContains": "Only when asked to accept it as a known violation, add `{ \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Domain/BuyerAggregate/PaymentMethod.cs\", \"member\": \"PaymentMethod\", \"key\": \"PaymentMethod\" }` to `known-violations/Domain__domainru.json`." },
+      "messageContains": "Only when asked to accept it as a known violation, add `{ \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Domain/BuyerAggregate/PaymentMethod.cs\", \"member\": \"PaymentMethod\", \"key\": \"PaymentMethod\" }` to `KnownViolations/Domain__domainru.json`." },
     { "rule": "optin/unmodelled.type", "subject": "src/Domain/BuyerAggregate/Buyer.cs:3", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 }
   ],
@@ -147,7 +147,7 @@ public class PaymentMethod : Entity
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 },
-    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 1 held in 1 list, 1 fixed and 0 moved, so `known-violations/Domain__domainru.json` changes." }
+    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 1 held in 1 list, 1 fixed and 0 moved, so `KnownViolations/Domain__domainru.json` changes." }
   ],
   "knownViolations": {
     "Domain__domainru.json": [
@@ -280,7 +280,7 @@ A second list ends with a short id no rule element's id starts with: its rule wa
 ```json expect
 {
   "findings": [
-    { "rule": "config/knownViolations", "severity": "error", "messageContains": "The known violations list `known-violations/Removed__0a1b2c3d.json` is no rule element's" },
+    { "rule": "config/knownViolations", "severity": "error", "messageContains": "The known violations list `KnownViolations/Removed__0a1b2c3d.json` is no rule element's" },
     { "rule": "optin/unmodelled.type", "count": 0 }
   ],
   "knownViolations": { "Domain__domainru.json": null, "Removed__0a1b2c3d.json": null }

@@ -319,9 +319,9 @@ public sealed record DriftInput(
     public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
 
     /// <summary>
-    /// The folder holding the known violations lists, as findings name it for whoever adds to one: <c>intent/Ordering/known-violations</c>.
+    /// The folder holding the known violations lists, as findings name it for whoever adds to one: <c>intent/Ordering/KnownViolations</c>.
     /// </summary>
-    public string KnownViolationsFolder { get; init; } = "known-violations";
+    public string KnownViolationsFolder { get; init; } = "KnownViolations";
 
     /// <summary>
     /// The rule elements' decision lists, by file name, with their text (<see cref="DecisionList"/>): what a rule found that a
@@ -330,8 +330,8 @@ public sealed record DriftInput(
     /// </summary>
     public IReadOnlyDictionary<string, string> Decisions { get; init; } = new Dictionary<string, string>();
 
-    /// <summary>The folder holding the decision lists, as findings name it for whoever adds to one: <c>intent/Ordering/decisions</c>.</summary>
-    public string DecisionsFolder { get; init; } = "decisions";
+    /// <summary>The folder holding the decision lists, as findings name it for whoever adds to one: <c>intent/Ordering/Decisions</c>.</summary>
+    public string DecisionsFolder { get; init; } = "Decisions";
 
     /// <summary>
     /// Who a finding's decision line says accepted it, for whoever adds it once the user does. Null for the git user the

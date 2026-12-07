@@ -71,7 +71,7 @@ public class PolicyRuleTests
         var now = findings.Single(x => x.Subject.File == "src/Domain/Order.cs" && x.Subject.Line == 11);
         now.Message.ShouldStartWith("`DateTime.Now` is `System.DateTime.Now`, which is banned. Rule: `No Now` (Use TimeProvider). Only when asked to accept it as a known violation, add ");
         now.Message.ShouldEndWith(
-            "add `{ \"rule\": \"house/bannedName\", \"file\": \"src/Domain/Order.cs\", \"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\" }` to `known-violations/No Now__bannedno.json`.");
+            "add `{ \"rule\": \"house/bannedName\", \"file\": \"src/Domain/Order.cs\", \"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\" }` to `KnownViolations/No Now__bannedno.json`.");
         now.Against!.ShouldContain(x => x.Element == "banned-now");
         findings.Single(x => x.Subject.Line == 12).Against!.ShouldContain(x => x.Element == "console");
     }

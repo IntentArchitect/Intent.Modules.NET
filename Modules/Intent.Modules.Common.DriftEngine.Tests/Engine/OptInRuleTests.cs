@@ -66,7 +66,7 @@ public class OptInRuleTests
         // violations list would hold it on.
         findings.ShouldAllBe(x => x.Message.Contains("Rule: `Handlers` (Every handler is designed). Only when asked to accept it as a known violation, add "));
         findings[0].Message.ShouldEndWith(
-            "add `{ \"rule\": \"optin/house.handler\", \"file\": \"src/Domain/LegacyHandler.cs\", \"member\": \"LegacyHandler\", \"key\": \"LegacyHandler\" }` to `known-violations/Handlers__handlers.json`.");
+            "add `{ \"rule\": \"optin/house.handler\", \"file\": \"src/Domain/LegacyHandler.cs\", \"member\": \"LegacyHandler\", \"key\": \"LegacyHandler\" }` to `KnownViolations/Handlers__handlers.json`.");
         findings.ShouldAllBe(x => x.Against!.Any(a => a.Element == "handlers"));
     }
 

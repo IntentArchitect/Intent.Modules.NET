@@ -45,7 +45,7 @@ public class NewPackagesTests
         finding.Message.ShouldContain(
             "Only when the user accepts it, add `` { \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
             "\"description\": \"Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.\", \"by\": \"");
-        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }} `` to `decisions/Packages__packages.json`.");
+        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }} `` to `Decisions/Packages__packages.json`.");
         finding.Message.ShouldNotContain("known violation");
     }
 

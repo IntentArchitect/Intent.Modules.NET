@@ -55,7 +55,7 @@ public class ArchitectureGuidanceTests
 
             Every Software Factory run checks these rules and fails on a break, naming the rule. Follow them as you write code. Each heading is a folder, and a rule covers it and everything in it.
 
-            If a rule stops a change you need, ask the user. Never add a rule exception or a known violation, or change a rule, yourself.
+            If a rule stops a change you need, ask the user; never add a rule exception, a known violation or a decision, or change a rule, yourself. Each rule's known violations and decisions are JSON lists in `KnownViolations/` (`{ "violations": [ … ] }`) and `Decisions/` (`{ "decisions": [ … ] }`), one file per rule. When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the entry to add and its file. Add just that entry, creating the file if it's missing; any JSON layout is fine.
 
             ## Everywhere
 

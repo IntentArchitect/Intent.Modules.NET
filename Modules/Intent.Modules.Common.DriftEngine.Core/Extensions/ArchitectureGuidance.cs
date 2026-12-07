@@ -21,9 +21,11 @@ public static class ArchitectureGuidance
     /// The application's output folder as a reader finds it, from the folder holding the solution's <c>intent</c> folder:
     /// <c>CleanArchitecture</c>. Empty or null when the rules' paths are already from there.
     /// </param>
+    /// <param name="knownViolationsFolder">The known violations lists' folder, as findings name it (<see cref="DriftInput.KnownViolationsFolder"/>).</param>
+    /// <param name="decisionsFolder">The decision lists' folder, as findings name it (<see cref="DriftInput.DecisionsFolder"/>).</param>
     /// <returns>The file's Markdown, or null when the application has no rule elements.</returns>
     public static string? Write(string application, IReadOnlyList<IPackage>? codebaseStructure, IReadOnlyDictionary<string, string> folderPaths,
-        IEnumerable<IDriftExtension> extensions, string? outputFolder = null)
+        IEnumerable<IDriftExtension> extensions, string? outputFolder = null, string knownViolationsFolder = "KnownViolations", string decisionsFolder = "Decisions")
     {
         var all = extensions.ToList();
         var policyRules = new Dictionary<string, IPolicyRule>(StringComparer.Ordinal);
@@ -56,9 +58,11 @@ public static class ArchitectureGuidance
 
             Every Software Factory run checks these rules and fails on a break, naming the rule. Follow them as you write code. Each heading is a folder{(string.IsNullOrEmpty(outputFolder) ? "" : $" under `{outputFolder.TrimEnd('/')}/`")}, and a rule covers it and everything in it.
 
-            If a rule stops a change you need, ask the user. Never add a rule exception or a known violation, or change a rule, yourself.
-
             """);
+        text.Append("\nIf a rule stops a change you need, ask the user; never add a rule exception, a known violation or a decision, or change a rule, yourself. " +
+            $"Each rule's known violations and decisions are JSON lists in `{knownViolationsFolder}/` (`{{ \"violations\": [ … ] }}`) and `{decisionsFolder}/` (`{{ \"decisions\": [ … ] }}`), one file per rule. " +
+            "When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the entry to add and its file. " +
+            "Add just that entry, creating the file if it's missing; any JSON layout is fine.\n");
 
         // Everywhere first, then each folder after the one it is in, whatever order the tree gives them.
         foreach (var folder in rules.GroupBy(x => x.BasePath, StringComparer.OrdinalIgnoreCase).OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))

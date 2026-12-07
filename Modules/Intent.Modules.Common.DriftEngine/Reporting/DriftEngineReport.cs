@@ -69,13 +69,13 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
         /// one per rule (guardrails plan, decision 6). It is committed: the Intent folder's <c>.intent</c>, where the drift
         /// report goes, is git-ignored.
         /// </summary>
-        private const string KnownViolationsFolder = "known-violations";
+        private const string KnownViolationsFolder = "KnownViolations";
 
         /// <summary>
         /// The folder beside the application's <c>.application.config</c> that holds its rule elements' decision lists: what a
         /// person accepted that a rule reports, with who and when. It is committed, and a run only reads it.
         /// </summary>
-        private const string DecisionsFolder = "decisions";
+        private const string DecisionsFolder = "Decisions";
 
         /// <summary>Each list's text, by its file name; none when the folder doesn't exist.</summary>
         private static IReadOnlyDictionary<string, string> Lists(string folder) =>
@@ -85,7 +85,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
 
         /// <summary>
         /// The folder as findings name it, from the folder holding the solution's <c>.isln</c>, as the drift report's path is
-        /// given (<c>intent/Ordering/known-violations</c>): the same on every machine.
+        /// given (<c>intent/Ordering/KnownViolations</c>): the same on every machine.
         /// </summary>
         internal static string Shown(string solutionRoot, string folder)
         {
@@ -94,6 +94,12 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             var shown = Path.GetRelativePath(parent, Path.GetFullPath(folder)).Replace('\\', '/');
             return shown == "." ? "" : shown;
         }
+
+        /// <summary>The application's known violations lists' folder, absolute.</summary>
+        internal static string KnownViolationsFolderOf(IApplicationConfig config) => Path.Combine(config.DirectoryPath, KnownViolationsFolder);
+
+        /// <summary>The application's decision lists' folder, absolute.</summary>
+        internal static string DecisionsFolderOf(IApplicationConfig config) => Path.Combine(config.DirectoryPath, DecisionsFolder);
 
         /// <summary>The application's output folder, absolute.</summary>
         internal static string OutputFolder(IApplicationConfig config) => Path.GetFullPath(Path.Combine(config.DirectoryPath, config.OutputLocation));
@@ -160,8 +166,8 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 .ToList();
 
             var model = Stopwatch.GetElapsedTime(started);
-            var knownFolder = Path.Combine(config.DirectoryPath, KnownViolationsFolder);
-            var decisionsFolder = Path.Combine(config.DirectoryPath, DecisionsFolder);
+            var knownFolder = KnownViolationsFolderOf(config);
+            var decisionsFolder = DecisionsFolderOf(config);
             RunResult result;
             try
             {
