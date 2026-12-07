@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="894de388-8f0e-47d2-854b-71996c1b5381" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>The HTTP endpoints and messages whose code is under here change only additively since the default branch, so clients and subscribers built against them keep working.</comment>
   <name>Contract Compatibility</name>
   <display>Contract Compatibility</display>
   <sort-children>by-type-then-manually</sort-children>

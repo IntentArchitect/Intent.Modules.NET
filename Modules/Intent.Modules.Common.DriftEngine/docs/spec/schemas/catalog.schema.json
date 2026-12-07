@@ -22,7 +22,7 @@
     },
     "scope": { "$ref": "#/$defs/names" },
     "engine": { "$ref": "#/$defs/names" },
-    "optIn": { "type": "array", "items": { "type": "string", "pattern": "^unmodelled\\.[a-z]+$" }, "uniqueItems": true },
+    "optIn": { "type": "array", "items": { "type": "string", "pattern": "^unmodelled\\.[a-z][A-Za-z]*$" }, "uniqueItems": true },
     "packs": {
       "type": "array",
       "description": "The stock packs the plan ships (packs.md, Stock packs); a case may name these or its inline packs",

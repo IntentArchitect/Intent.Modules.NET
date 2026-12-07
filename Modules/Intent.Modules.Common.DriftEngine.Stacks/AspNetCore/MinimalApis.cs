@@ -2,6 +2,7 @@ using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Stacks.CSharp;
+using Intent.Modules.Common.DriftEngine.Stacks.Requests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -941,10 +942,14 @@ internal sealed class MinimalApiClaims : IClaimReader
             return ClaimReading.CantVerify("unresolved", $"The lambda that handles {endpoint.Verb} {endpoint.Template} doesn't write its return type, and its body isn't read.", endpoint.At);
         }
 
+        // A value's type as the code gives it, else as the request a mediator's Send dispatches gives its result.
+        var router = context.Code.Types.FirstOrDefault(x => x.Name == endpoint.Router);
+        TypeRefNode? Typed(ValueNode value) => TypeOf(body, value, 0) ?? (router is null ? null : SentResult(context.Code, router, value.Call ?? Outermost(body, value.At)));
+
         var returned = new List<TypeRefNode?>();
         foreach (var value in body.Returns)
         {
-            var outcome = Returned(body, value);
+            var outcome = Returned(value, Typed, body);
             if (!outcome.Read)
             {
                 return ClaimReading.CantVerify("unresolved",
@@ -975,7 +980,7 @@ internal sealed class MinimalApiClaims : IClaimReader
     /// <param name="Type">The success body's type; null for none.</param>
     private readonly record struct Outcome(bool Read, bool Error, TypeRefNode? Type);
 
-    private static Outcome Returned(FunctionNode body, ValueNode value)
+    private static Outcome Returned(ValueNode value, Func<ValueNode, TypeRefNode?> typed, FunctionNode body)
     {
         if ((value.Call ?? Outermost(body, value.At)) is { Receiver: "Results" or "TypedResults" } result)
         {
@@ -992,10 +997,32 @@ internal sealed class MinimalApiClaims : IClaimReader
                 "CreatedAtRoute" or "AcceptedAtRoute" => result.Arguments.Count > 2 ? result.Arguments[2] : null,
                 _ => null
             };
-            return payload is null ? new Outcome(true, false, null) : TypeOf(body, payload, 0) is { } type ? new Outcome(true, false, type) : default;
+            return payload is null ? new Outcome(true, false, null) : typed(payload) is { } type ? new Outcome(true, false, type) : default;
         }
 
-        return TypeOf(body, value, 0) is { } plain ? new Outcome(true, false, plain) : default;
+        return typed(value) is { } plain ? new Outcome(true, false, plain) : default;
+    }
+
+    /// <summary>
+    /// What a mediator's <c>Send</c> returns: the result of the request it is given, as the request's type states it
+    /// (<c>sender.Send(command)</c> of a <c>CreateProductCommand : IRequest&lt;Guid&gt;</c> is <c>Guid</c>), for MediatR's and
+    /// Mediator's requests (<see cref="MarkerFramework"/>). Null for any other call, and for a request with no result, which
+    /// gives no body.
+    /// </summary>
+    private static TypeRefNode? SentResult(CodeGraph code, TypeNode from, CallNode? call)
+    {
+        if (call is not { Name: "Send" })
+        {
+            return null;
+        }
+
+        var results = call.Arguments.SelectMany(x => x.Types)
+            .Select(x => code.TypeFor(x, from))
+            .OfType<TypeNode>()
+            .SelectMany(request => MarkerFramework.All.SelectMany(framework => framework.Requests(code, request)))
+            .Select(x => x.Result?.Type)
+            .ToList();
+        return results is [{ } only] ? only : null;
     }
 
     /// <summary>A value's type: as the code gives it, through what a local is given, or as the query it is gives it.</summary>

@@ -454,6 +454,8 @@ public sealed partial class DriftEngine
             }
 
             reads.Elements.Add(RuleModel.RuleExceptionType);
+            // The element a place holds its rules in states nothing itself: the engine reads its rules as placed on that place.
+            reads.Elements.Add(RuleModel.GuardrailsType);
         }
 
         // hasStereotype reads presence alone, recorded as the empty property; it reads none of the stereotype's values.

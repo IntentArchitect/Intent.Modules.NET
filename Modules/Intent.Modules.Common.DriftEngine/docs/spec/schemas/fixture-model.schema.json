@@ -15,6 +15,11 @@
       "description": "Each designer's packages another application owns, which this application's designers reference: read for what they say and linked to, never claimed on.",
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/designer" }
+    },
+    "stereotypesDefined": {
+      "description": "The stereotypes each designer's installed modules define, by designer name, as Intent gives them: unmodelled.value asks only for a value a defined stereotype could state. Without it every stereotype is defined.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
     }
   },
   "$defs": {

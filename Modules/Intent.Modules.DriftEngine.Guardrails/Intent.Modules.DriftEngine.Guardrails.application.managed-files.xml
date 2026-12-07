@@ -4,18 +4,15 @@
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Api/AggregateBoundariesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/AggregateBoundariesModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/AzureFunctionsProjectGuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/BannedAPIModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/BannedAPIModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/CSharpProjectGuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/ContractCompatibilityModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/ContractCompatibilityModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/DependencyRestrictionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/DependencyRestrictionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/EndpointSecurityModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/EndpointSecurityModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/FolderGuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/JavaScriptProjectGuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/GuardrailsRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/LayerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/LayerModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/MayDependOnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
@@ -34,7 +31,6 @@
   <file path="Api/ReadOnlyQueriesModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/RequiredShapeModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/RequiredShapeModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/RootFolderGuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
   <file path="Api/SlicesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/SlicesModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/SuppressionsNeedAReasonModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />

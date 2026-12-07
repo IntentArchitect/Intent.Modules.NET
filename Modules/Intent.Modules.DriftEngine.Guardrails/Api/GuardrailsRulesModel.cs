@@ -2,97 +2,93 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
-using Intent.Modelers.CodebaseStructure.Api;
 using Intent.Modules.Common;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
-[assembly: IntentTemplate("Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel", Version = "1.0")]
+[assembly: IntentTemplate("Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel", Version = "1.0")]
 
 namespace Intent.DriftEngine.Guardrails.Api
 {
-    [IntentManaged(Mode.Merge)]
-    public class RootFolderGuardrailsModel : RootFolderModel
+    [IntentManaged(Mode.Fully, Signature = Mode.Fully)]
+    public class GuardrailsRulesModel : GuardrailsModel
     {
-        [IntentManaged(Mode.Ignore)]
-        public RootFolderGuardrailsModel(IPackage package) : base(package)
+        [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
+        public GuardrailsRulesModel(IElement element) : base(element)
         {
         }
 
-        [IntentManaged(Mode.Fully)]
-        public IList<BannedAPIModel> BannedAPIs => UnderlyingPackage.ChildElements
+        public IList<BannedAPIModel> BannedAPIs => _element.ChildElements
             .GetElementsOfType(BannedAPIModel.SpecializationTypeId)
             .Select(x => new BannedAPIModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<DependencyRestrictionModel> DependencyRestrictions => UnderlyingPackage.ChildElements
+        public IList<DependencyRestrictionModel> DependencyRestrictions => _element.ChildElements
             .GetElementsOfType(DependencyRestrictionModel.SpecializationTypeId)
             .Select(x => new DependencyRestrictionModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<NewPackagesModel> Packages => UnderlyingPackage.ChildElements
+        public IList<NewPackagesModel> Packages => _element.ChildElements
             .GetElementsOfType(NewPackagesModel.SpecializationTypeId)
             .Select(x => new NewPackagesModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<ProtectedFilesModel> ProtectedFiles => UnderlyingPackage.ChildElements
+        public IList<ProtectedFilesModel> ProtectedFiles => _element.ChildElements
             .GetElementsOfType(ProtectedFilesModel.SpecializationTypeId)
             .Select(x => new ProtectedFilesModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<ContractCompatibilityModel> ContractCompatibilities => UnderlyingPackage.ChildElements
+        public IList<LayerModel> Layers => _element.ChildElements
+            .GetElementsOfType(LayerModel.SpecializationTypeId)
+            .Select(x => new LayerModel(x))
+            .ToList();
+
+        public IList<ContractCompatibilityModel> ContractCompatibilities => _element.ChildElements
             .GetElementsOfType(ContractCompatibilityModel.SpecializationTypeId)
             .Select(x => new ContractCompatibilityModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<NamingAndPlacementModel> NamingAndPlacements => UnderlyingPackage.ChildElements
+        public IList<SlicesModel> Slices => _element.ChildElements
+            .GetElementsOfType(SlicesModel.SpecializationTypeId)
+            .Select(x => new SlicesModel(x))
+            .ToList();
+
+        public IList<NamingAndPlacementModel> NamingAndPlacements => _element.ChildElements
             .GetElementsOfType(NamingAndPlacementModel.SpecializationTypeId)
             .Select(x => new NamingAndPlacementModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<RequiredShapeModel> RequiredShapes => UnderlyingPackage.ChildElements
+        public IList<RequiredShapeModel> RequiredShapes => _element.ChildElements
             .GetElementsOfType(RequiredShapeModel.SpecializationTypeId)
             .Select(x => new RequiredShapeModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<EndpointSecurityModel> EndpointSecurities => UnderlyingPackage.ChildElements
+        public IList<EndpointSecurityModel> EndpointSecurities => _element.ChildElements
             .GetElementsOfType(EndpointSecurityModel.SpecializationTypeId)
             .Select(x => new EndpointSecurityModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<ReadOnlyQueriesModel> ReadOnlyQueries => UnderlyingPackage.ChildElements
+        public IList<ReadOnlyQueriesModel> ReadOnlyQueries => _element.ChildElements
             .GetElementsOfType(ReadOnlyQueriesModel.SpecializationTypeId)
             .Select(x => new ReadOnlyQueriesModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<AggregateBoundariesModel> AggregateBoundaries => UnderlyingPackage.ChildElements
+        public IList<AggregateBoundariesModel> AggregateBoundaries => _element.ChildElements
             .GetElementsOfType(AggregateBoundariesModel.SpecializationTypeId)
             .Select(x => new AggregateBoundariesModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<SuppressionsNeedAReasonModel> SuppressionsNeedAReasons => UnderlyingPackage.ChildElements
+        public IList<SuppressionsNeedAReasonModel> SuppressionsNeedAReasons => _element.ChildElements
             .GetElementsOfType(SuppressionsNeedAReasonModel.SpecializationTypeId)
             .Select(x => new SuppressionsNeedAReasonModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<NoPlaceholdersModel> NoPlaceholders => UnderlyingPackage.ChildElements
+        public IList<NoPlaceholdersModel> NoPlaceholders => _element.ChildElements
             .GetElementsOfType(NoPlaceholdersModel.SpecializationTypeId)
             .Select(x => new NoPlaceholdersModel(x))
             .ToList();
 
-        [IntentManaged(Mode.Fully)]
-        public IList<NoSwallowedExceptionsModel> NoSwallowedExceptions => UnderlyingPackage.ChildElements
+        public IList<NoSwallowedExceptionsModel> NoSwallowedExceptions => _element.ChildElements
             .GetElementsOfType(NoSwallowedExceptionsModel.SpecializationTypeId)
             .Select(x => new NoSwallowedExceptionsModel(x))
             .ToList();

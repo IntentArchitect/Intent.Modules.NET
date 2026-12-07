@@ -26,6 +26,9 @@ public sealed class AngularExtension : IDriftExtension
 
     // Asked from the end: dialogs before the shared links, which read a Show Dialog as a tag.
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new AngularLinks(), new AngularDialogs(), new AngularComponents(), new AngularInputs(), new AngularRegions()];
+
+    /// <summary>The Angular CLI's workspace and its dev server's proxy settings.</summary>
+    public IEnumerable<string> ToolFiles => ["**/angular.json", "**/proxy.conf.json"];
 }
 
 /// <summary>A route guard as a route lists it: its name, and a guard factory's arguments (<c>roleGuard(ROLES.ADMIN)</c>).</summary>

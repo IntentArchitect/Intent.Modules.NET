@@ -405,21 +405,109 @@ internal sealed partial class EfCoreClaims : IClaimReader
     private static ClaimReading Value(string? value, Span at) => value is null ? ClaimReading.Absent(at) : ClaimReading.Stated(value, at);
 
     /// <summary>
-    /// An EF Core shadow property: the entity's configuration declares <c>Property&lt;int&gt;("BuyerId")</c> and its class has
-    /// no member by that name. It is the entity's member as EF Core sees it, typed by the call, so the claims on it read
-    /// that. Anything else is left to the engine's own rule.
+    /// An EF Core shadow property: the entity's configuration declares <c>Property&lt;int&gt;("BuyerId")</c>, or a relationship
+    /// names it as its foreign key by string (<see cref="ShadowForeignKey"/>), and its class has no member by that name. It is
+    /// the entity's member as EF Core sees it, typed as EF Core types it, so the claims on it read that. Anything else is left
+    /// to the engine's own rule.
     /// </summary>
     private static ClaimReading? Shadow(ClaimContext context, EfCoreModel model)
     {
         if (context.Element is IAssociationEnd || context.Owner(context.Element) is not { } owner || context.TypeOf(owner) is not { } type
-            || context.Code.MembersOf(type).Any(x => x.Name == context.Element.Name)
-            || EntityOf(context, model, type) is not { } entity || !entity.Declared.TryGetValue(context.Element.Name, out var declared))
+            || context.Code.MembersOf(type).Any(x => x.Name == context.Element.Name))
         {
             return null;
         }
 
-        return ClaimReading.Found(new MemberNode { Name = context.Element.Name, Kind = "property", Type = declared.Type, At = declared.At });
+        if (EntityOf(context, model, type) is { } entity && entity.Declared.TryGetValue(context.Element.Name, out var declared))
+        {
+            return ClaimReading.Found(new MemberNode { Name = context.Element.Name, Kind = "property", Type = declared.Type, At = declared.At });
+        }
+
+        return ShadowForeignKey(context, model, type, context.Element.Name) is { } key ? ClaimReading.Found(key) : null;
     }
+
+    /// <summary>
+    /// The shadow property EF Core adds for a foreign key a relationship names by string, on a dependent with no member of that
+    /// name: the principal's <c>HasMany(o =&gt; o.Lines).WithOne().HasForeignKey("OrderId")</c>, the dependent's
+    /// <c>HasOne(l =&gt; l.Order).WithMany().HasForeignKey("OrderId")</c>, a one-to-one's <c>HasForeignKey&lt;OrderLine&gt;("OrderId")</c>,
+    /// or an owned type's <c>WithOwner().HasForeignKey("OrderId")</c>. EF Core types it as the principal's key, nullable unless
+    /// the relationship <c>IsRequired()</c> or the dependent is owned. Null when no relationship names it.
+    /// </summary>
+    private static MemberNode? ShadowForeignKey(ClaimContext context, EfCoreModel model, TypeNode dependent, string name)
+    {
+        TypeNode? Named(string? type) => type is null ? null : context.Code.Types.FirstOrDefault(x => x.Name == type);
+
+        // The type a navigation leads to: a reference's own, a collection's item.
+        string? Target(TypeNode from, FluentCall call)
+        {
+            if (call.Selected is not [var navigation])
+            {
+                return call.TypeArguments.FirstOrDefault()?.Name;
+            }
+
+            return context.Code.MembersOf(from).FirstOrDefault(x => x.Name == navigation)?.Type is { } held
+                ? held.IsArray || held.Arguments.Count == 1 && held.Name != dependent.Name ? held.Arguments.FirstOrDefault()?.Name ?? held.Name : held.Name
+                : null;
+        }
+
+        foreach (var config in model.Entities.Values)
+        {
+            if (Named(config.Entity) is not { } configured)
+            {
+                continue;
+            }
+
+            foreach (var chain in config.Chains)
+            {
+                if (chain.LastOrDefault(x => x.Name == "HasForeignKey") is not { Selected: [var selected] } foreignKey || selected != name)
+                {
+                    continue;
+                }
+
+                // Which side is the dependent: a HasMany's far end, a HasOne...WithMany's own entity, a one-to-one's named
+                // type, an owned type's own entity.
+                var first = chain[0];
+                var with = chain.FirstOrDefault(x => x.Name is "WithOne" or "WithMany");
+                var (dependentName, principal) = first.Name switch
+                {
+                    "WithOwner" => (config.Entity, Named(config.Owners.FirstOrDefault())),
+                    "HasMany" => (Target(configured, first), configured),
+                    "HasOne" when with?.Name == "WithMany" => (config.Entity, Named(Target(configured, first))),
+                    "HasOne" => foreignKey.TypeArguments is [var type] ? (type.Name, type.Name == config.Entity ? Named(Target(configured, first)) : configured) : (null, null),
+                    _ => (null, null)
+                };
+                if (dependentName != dependent.Name || principal is null)
+                {
+                    continue;
+                }
+
+                var keyName = EntityOf(context, model, principal)?.Calls.LastOrDefault(x => x.Name == "HasKey")?.Selected is [var single] ? single : "Id";
+                var required = first.Name == "WithOwner" || chain.LastOrDefault(x => x.Name == "IsRequired") is { } isRequired && isRequired.Arguments is not ["false"];
+                var keyType = context.Code.MembersOf(principal).FirstOrDefault(x => x.Kind == "property" && x.Name == keyName)?.Type;
+                return new MemberNode { Name = name, Kind = "property", Type = keyType is null ? null : Nullability(keyType, !required), At = foreignKey.At };
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>A type as EF Core makes a shadow foreign key of it: nullable or not, whatever the key's own type says.</summary>
+    private static TypeRefNode Nullability(TypeRefNode type, bool nullable) => new()
+    {
+        Text = nullable ? (type.Text.EndsWith('?') ? type.Text : type.Text + "?") : type.Text.TrimEnd('?'),
+        Name = type.Name,
+        QualifiedName = type.QualifiedName,
+        Arguments = type.Arguments,
+        IsArray = type.IsArray,
+        NullableMarked = nullable,
+        Nullable = nullable ? "true" : "false",
+        IsPredefinedValueType = type.IsPredefinedValueType,
+        Union = type.Union,
+        Literal = type.Literal,
+        IsAnonymous = type.IsAnonymous,
+        Members = type.Members,
+        Language = type.Language
+    };
 
     /// <summary>
     /// Whether EF Core maps the class: a DbContext in scope names it (a <c>DbSet</c>, <c>Entity&lt;T&gt;</c>, or applying its

@@ -384,3 +384,86 @@ root = true
   ]
 }
 ```
+
+## tool-files-and-package-files-arent-unread
+
+A .NET application's whole folder is in scope, and Visual Studio has written what it writes beside a web project: its launch profiles, a Development settings file, a request scratch file and a Dockerfile. Each is a file .NET's or Docker's own tools read, which no designer states, so none is `scope/unread`, and none needs a Drift Scope Out row. Nor is the solution's central package versions file: NuGet's package files are read for the packages each declares. A README is still unread: no tool owns it, and it may describe anything.
+
+```json case
+{ "phase": 1, "cases": ["scope/builtin"], "requirements": ["R22"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "**/*", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+}
+```
+
+```json file src/Shop.Api/Properties/launchSettings.json
+{
+  "profiles": {
+    "Shop.Api": { "commandName": "Project", "applicationUrl": "https://localhost:5001" }
+  }
+}
+```
+
+```json file src/Shop.Api/appsettings.Development.json
+{ "Logging": { "LogLevel": { "Default": "Information" } } }
+```
+
+```text file src/Shop.Api/Shop.Api.http
+GET https://localhost:5001/orders
+```
+
+```text file src/Shop.Api/Dockerfile
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+```
+
+```xml file Directory.Packages.props
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
+```
+
+```markdown file README.md
+# Shop
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" }
+  ],
+  "findings": [
+    { "rule": "scope/unread", "subject": "src/Shop.Api/Properties/launchSettings.json:1", "count": 0 },
+    { "rule": "scope/unread", "subject": "src/Shop.Api/appsettings.Development.json:1", "count": 0 },
+    { "rule": "scope/unread", "subject": "src/Shop.Api/Shop.Api.http:1", "count": 0 },
+    { "rule": "scope/unread", "subject": "src/Shop.Api/Dockerfile:1", "count": 0 },
+    { "rule": "scope/unread", "subject": "Directory.Packages.props:1", "count": 0 },
+    { "rule": "scope/unread", "severity": "error", "subject": "README.md:1", "messageContains": "no installed language reads `.md` files" }
+  ]
+}
+```

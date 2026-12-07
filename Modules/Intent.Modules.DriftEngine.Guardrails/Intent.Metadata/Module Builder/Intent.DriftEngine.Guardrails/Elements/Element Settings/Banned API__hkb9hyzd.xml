@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="668620e1-5dd6-473a-b89a-1f4402a0b77d" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>Code under here never uses the listed types or members, and uses what Use Instead names.</comment>
   <name>Banned API</name>
   <display>Banned API</display>
   <sort-children>by-type-then-manually</sort-children>

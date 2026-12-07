@@ -89,7 +89,13 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
             .Distinct()
             .ToList();
         var designers = FixtureModel.Build(input.Model, out var references);
-        var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions) { References = references, KnownViolations = input.KnownViolations });
+        // A model may say which stereotypes each designer's modules define, as Intent does; without it every one is.
+        var defined = (input.Model["stereotypesDefined"] as JsonObject)?.ToDictionary(x => x.Key,
+            x => (IReadOnlySet<string>)x.Value!.AsArray().Select(name => name!.GetValue<string>()).ToHashSet(StringComparer.Ordinal));
+        var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions)
+        {
+            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined
+        });
         return JsonSerializer.SerializeToNode(result, Options)!;
     }
 

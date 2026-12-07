@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="1c186abb-5e74-4f84-baba-827bbb30f13d" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>Code under here must be described by the model: each kind chosen in What that the code has and the model doesn't state is reported.</comment>
   <name>Must Be Modelled</name>
   <display>Must Be Modelled</display>
   <sort-children>by-type-then-manually</sort-children>

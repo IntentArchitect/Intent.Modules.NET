@@ -18,6 +18,13 @@ public sealed class SpringMvcExtension : IDriftExtension
     public IEnumerable<ICodeReader> Readers { get; } = [new SpringMvcDetector()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new SpringMvcClaims()];
+
+    /// <summary>Spring Boot's application and bootstrap settings, in properties and YAML.</summary>
+    public IEnumerable<string> ToolFiles =>
+    [
+        "**/application.properties", "**/application-*.properties", "**/application.yml", "**/application-*.yml",
+        "**/application.yaml", "**/application-*.yaml", "**/bootstrap.properties", "**/bootstrap.yml", "**/bootstrap.yaml"
+    ];
 }
 
 /// <summary>Spring MVC is in the code: its controllers, the classes annotated <c>@RestController</c> or <c>@Controller</c>.</summary>

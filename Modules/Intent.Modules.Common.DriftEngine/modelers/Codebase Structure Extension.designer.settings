@@ -9,6 +9,52 @@
       <requiredPackages />
       <contextMenuOptions>
         <createElement order="-1" type="element">
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
+        </createElement>
+      </contextMenuOptions>
+      <creationOptions>
+        <option order="-1" type="element">
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
+        </option>
+      </creationOptions>
+      <scriptOptions />
+      <typeOrder>
+        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
+      </typeOrder>
+    </packageExtension>
+  </packageExtensions>
+  <elementSettings>
+    <elementSetting type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698">
+      <comment>The rules for the code under the folder or project that holds it: each rule inside covers that folder and everything below it.</comment>
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+      <saveAsOwnFile>true</saveAsOwnFile>
+      <allowRename>false</allowRename>
+      <nameMustBeUnique>false</nameMustBeUnique>
+      <allowAbstract>false</allowAbstract>
+      <allowStatic>false</allowStatic>
+      <allowGenericTypes>false</allowGenericTypes>
+      <allowMapping>false</allowMapping>
+      <allowSorting>true</allowSorting>
+      <sortChildren>by-type-then-by-name</sortChildren>
+      <allowFindInView>false</allowFindInView>
+      <allowTypeReference>false</allowTypeReference>
+      <allowConvertToType p4:nil="true" xmlns:p4="http://www.w3.org/2001/XMLSchema-instance" />
+      <allowSetValue>false</allowSetValue>
+      <typeOrder>
+        <type order="0" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+      </typeOrder>
+      <contextMenuOptions>
+        <createElement type="element">
           <text>New Must Be Modelled</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
           <specializationType>Must Be Modelled</specializationType>
@@ -17,24 +63,10 @@
           <allowMultiple>true</allowMultiple>
         </createElement>
       </contextMenuOptions>
-      <creationOptions>
-        <option order="-1" type="element">
-          <text>New Must Be Modelled</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>Must Be Modelled</specializationType>
-          <specializationTypeId>1c186abb-5e74-4f84-baba-827bbb30f13d</specializationTypeId>
-          <defaultName>Must Be Modelled</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-      </creationOptions>
-      <scriptOptions />
-      <typeOrder>
-        <type order="-1" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
-      </typeOrder>
-    </packageExtension>
-  </packageExtensions>
-  <elementSettings>
+      <mappingSettings />
+    </elementSetting>
     <elementSetting type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d">
+      <comment>Code under here must be described by the model: each kind chosen in What that the code has and the model doesn't state is reported.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Must Be Modelled" ? "Must Be Modelled" : `Must Be Modelled: ${n}`;</displayFunction>
@@ -66,6 +98,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Rule Exception" typeId="008d7312-54f2-4cd5-afe1-cb4cbdebe38c">
+      <comment>Code its rule doesn't report: the files, types or members Match names, for the reason given.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzI0MTBjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWEzNDEyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTkuNSAyMi41IDExIDExbTAtMTEtMTEgMTEiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const s = element.getStereotype("Rule Exception"); const m = (s?.getProperty("Match")?.getValue() ?? "").split("\n").map(x =&gt; x.trim()).filter(x =&gt; x &amp;&amp; !x.startsWith("#")); return m.length ? `Exception: ${m.join(", ")}` : "Exception";</displayFunction>
@@ -88,13 +121,13 @@
   <elementExtensions>
     <elementExtension type="Azure Functions Project" typeId="73e51385-5e20-4e2c-aa0b-6eb2dc8de52e">
       <contextMenuOptions>
-        <createElement order="1" type="element">
-          <text>New Must Be Modelled</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>Must Be Modelled</specializationType>
-          <specializationTypeId>1c186abb-5e74-4f84-baba-827bbb30f13d</specializationTypeId>
-          <defaultName>Must Be Modelled</defaultName>
-          <allowMultiple>true</allowMultiple>
+        <createElement order="-1" type="element">
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
         </createElement>
         <createAssociation order="0" type="association">
           <text>Project Reference</text>
@@ -107,20 +140,20 @@
         </createAssociation>
       </contextMenuOptions>
       <typeOrder>
-        <type order="1" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
         <type order="0" type="Project Reference Target End" typeId="dea99762-17e6-41f7-acb5-6b3c28969e3d" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
     <elementExtension type="C# Project (.NET)" typeId="8e9e6693-2888-4f48-a0d6-0f163baab740">
       <contextMenuOptions>
-        <createElement order="1" type="element">
-          <text>New Must Be Modelled</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>Must Be Modelled</specializationType>
-          <specializationTypeId>1c186abb-5e74-4f84-baba-827bbb30f13d</specializationTypeId>
-          <defaultName>Must Be Modelled</defaultName>
-          <allowMultiple>true</allowMultiple>
+        <createElement order="-1" type="element">
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
         </createElement>
         <createAssociation order="0" type="association">
           <text>Project Reference</text>
@@ -133,7 +166,7 @@
         </createAssociation>
       </contextMenuOptions>
       <typeOrder>
-        <type order="1" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
         <type order="0" type="Project Reference Target End" typeId="dea99762-17e6-41f7-acb5-6b3c28969e3d" />
       </typeOrder>
       <mappingSettings />
@@ -141,32 +174,32 @@
     <elementExtension type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
       <contextMenuOptions>
         <createElement order="-1" type="element">
-          <text>New Must Be Modelled</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>Must Be Modelled</specializationType>
-          <specializationTypeId>1c186abb-5e74-4f84-baba-827bbb30f13d</specializationTypeId>
-          <defaultName>Must Be Modelled</defaultName>
-          <allowMultiple>true</allowMultiple>
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
         </createElement>
       </contextMenuOptions>
       <typeOrder>
-        <type order="-1" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
     <elementExtension type="JavaScript Project" typeId="69af0b31-9d69-4b5a-a6a2-fc9314f11d92">
       <contextMenuOptions>
-        <createElement order="1" type="element">
-          <text>New Must Be Modelled</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0ibTE3LjUgMjUgNC40IDQuNCA4LjYtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTggMTYuNWgxNCIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>Must Be Modelled</specializationType>
-          <specializationTypeId>1c186abb-5e74-4f84-baba-827bbb30f13d</specializationTypeId>
-          <defaultName>Must Be Modelled</defaultName>
-          <allowMultiple>true</allowMultiple>
+        <createElement order="-1" type="element">
+          <text>New Guardrails</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
+          <specializationType>Guardrails</specializationType>
+          <specializationTypeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</specializationTypeId>
+          <defaultName>Guardrails</defaultName>
+          <allowMultiple>false</allowMultiple>
         </createElement>
       </contextMenuOptions>
       <typeOrder>
-        <type order="1" type="Must Be Modelled" typeId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>

@@ -211,7 +211,8 @@ public sealed partial class DriftEngine
             {
                 foreach (var entry in pack.Vocabulary(designer))
                 {
-                    if (entry["kind"]?.GetValue<string>() is not { } kind || !_kinds.TryGetValue(kind, out var definition) || definition.Stated != "whenSet" || entry["each"] is not null)
+                    if (entry["kind"]?.GetValue<string>() is not { } kind || !_kinds.TryGetValue(kind, out var definition) || definition.Stated != "whenSet" || entry["each"] is not null
+                        || !Statable(designer, entry))
                     {
                         continue;
                     }
@@ -272,6 +273,28 @@ public sealed partial class DriftEngine
                 $"`{name}` {definition.Label}: the code states `{value}`, which the model leaves unset; it would state it in {probe.SourceText}. Model it, or add an exception with a reason to its rule.",
                 element.Id, type));
         }
+    }
+
+    /// <summary>The stereotypes an expression reads: <c>stereotype('Validations')['Not Empty']</c>, <c>hasStereotype('Table')</c>, <c>enclosing('Schema')</c>.</summary>
+    private static readonly System.Text.RegularExpressions.Regex StereotypeRead =
+        new(@"\b(?:stereotype|hasStereotype|enclosing)\(\s*'([^']+)'", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// Whether the model could state what a vocabulary entry claims: the designer defines every stereotype its value and
+    /// <c>where</c> read (<see cref="DriftInput.StereotypesDefined"/>). A Validations Not Empty can't be stated in a Services
+    /// designer no installed module gives Validations, so <c>unmodelled.value</c> doesn't ask for it. Always, when the host
+    /// doesn't say what the designer defines.
+    /// </summary>
+    private bool Statable(string designer, JsonNode entry)
+    {
+        if (_input.StereotypesDefined?.GetValueOrDefault(designer) is not { } names)
+        {
+            return true;
+        }
+
+        return new[] { entry["value"], entry["for"]?["where"] }.OfType<JsonValue>()
+            .SelectMany(x => StereotypeRead.Matches(x.GetValue<string>()).Select(m => m.Groups[1].Value))
+            .All(names.Contains);
     }
 
     /// <summary>A claim as the vocabulary entry would state it, with no value: null when what it waits on isn't claimed, as it then reads nothing.</summary>
@@ -348,8 +371,10 @@ public sealed partial class DriftEngine
         foreach (var (id, (extension, rule)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
             _input.CancellationToken.ThrowIfCancellationRequested();
-            // A stock rule is turned on by its choice in a Must Be Modelled rule's What; a module's own by an element of its type.
-            (string Type, Func<RuleElement, bool> Chooses)? turnedOn = WhatChoices.TryGetValue(id, out var choice)
+            // A stock rule is turned on by its choice in a Must Be Modelled rule's What, as is a module's that names one; a module's
+            // own by an element of its type.
+            var choice = WhatChoices.GetValueOrDefault(id) ?? rule.What;
+            (string Type, Func<RuleElement, bool> Chooses)? turnedOn = choice is not null
                 ? (RuleModel.MustBeModelled, x => x.What.Contains(choice, StringComparer.Ordinal))
                 : rule.RuleType is { } own ? (own, _ => true) : null;
             if (turnedOn is not { } on)
@@ -419,15 +444,20 @@ public sealed partial class DriftEngine
 
         // A violation another finding reports at its place is still the rule's, so its list keeps it.
         var known = MatchKnown(candidates, lists, failed, findings);
+        known.UnionWith(MatchDecisions(candidates, DecisionLists(findings), findings));
         foreach (var candidate in candidates.Where(x => !x.Placed))
         {
             var code = candidate.Code;
-            var list = lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id);
-            // A design rule's violation of the model is about an element, not a place in the code.
+            // What a person may accept is accepted as a decision, with who and when; anything else, only as a known violation.
+            var accept = candidate.Decides
+                ? $"Only when the user accepts it, add `{DecisionList.Entry(DecisionOf(candidate))}` to `{_input.DecisionsFolder}/{KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id)}`."
+                : $"Only when asked to accept it as a known violation, add `{KnownViolationList.Entry(candidate.Violation)}` to `{_input.KnownViolationsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}`.";
+            // A design rule's violation of the model is about an element, not a place in the code. Code is held against the model
+            // element it belongs to, and only code with none against its rule: the message already names the rule.
             var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
-                $"{code.Message} {Because(candidate.Deciding)} Only when asked to accept it as a known violation, add `{KnownViolationList.Entry(candidate.Violation)}` to `{_input.KnownViolationsFolder}/{list}`.",
+                $"{code.Message} {Because(candidate.Deciding)} {accept}",
                 code.At.File.Length == 0 && code.Owner is not null ? new Anchor(Element: code.Owner) : new Anchor(File: code.At.File, Line: code.At.Line),
-                Against: [.. code.Owner is null || code.At.File.Length == 0 ? [] : new[] { new Anchor(Element: code.Owner) }, new Anchor(Element: candidate.Deciding.Id)]);
+                Against: [code.Owner is not null && code.At.File.Length > 0 ? new Anchor(Element: code.Owner) : new Anchor(Element: candidate.Deciding.Id)]);
             (known.Contains(candidate) ? _knownFindings : findings).Add(finding);
         }
 
@@ -504,7 +534,7 @@ public sealed partial class DriftEngine
                     if (violation.Element is { } broken)
                     {
                         var model = new UnmodelledCode(violation.Designer, violation.At, violation.Name ?? violation.Key, violation.Message, Owner: broken, Type: violation.Name) { Key = violation.Key };
-                        found.Add(new Candidate(id, model, element, false, new KnownViolation(id, "", "", violation.Key)));
+                        found.Add(new Candidate(id, model, element, false, new KnownViolation(id, "", "", violation.Key), rule.AcceptedByDecision, violation.Description ?? violation.Message));
                         continue;
                     }
 
@@ -519,7 +549,7 @@ public sealed partial class DriftEngine
                     var member = MemberAt(violation.At);
                     var code = new UnmodelledCode(null, violation.At, member.Length > 0 ? member : file, violation.Message,
                         Type: member.Length > 0 ? member.Split('.')[0] : null) { Key = violation.Key };
-                    found.Add(new Candidate(id, code, element, false, new KnownViolation(id, file, member, violation.Key)));
+                    found.Add(new Candidate(id, code, element, false, new KnownViolation(id, file, member, violation.Key), rule.AcceptedByDecision, violation.Description ?? violation.Message));
                 }
             }
 
@@ -567,18 +597,22 @@ public sealed partial class DriftEngine
     /// <c>scope/unread</c>: each checked file no language reads, by its extension or a framework's claim (code-reader.md,
     /// Claimed files), as nothing in it is checked. The AI sees it and builds a house rule that reads it; code that isn't to
     /// be checked is taken out of the Drift Scope with a reason. A Context row's code is read, not checked. A hidden file (a
-    /// name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one.
+    /// name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one; nor is a file a stack names as its
+    /// tools' (<see cref="IDriftExtension.ToolFiles"/>), nor a package file, which an ecosystem reads
+    /// (<see cref="IDriftExtension.PackageFiles"/>).
     /// </summary>
     private List<Finding> UnreadFiles()
     {
         var findings = new List<Finding>();
+        var tools = _extensions.SelectMany(x => x.ToolFiles).Distinct(StringComparer.OrdinalIgnoreCase).Select(x => new GlobPattern(x)).ToList();
+        bool Known(string path) => tools.Any(x => x.IsMatch(path)) || _packageFiles.Any(x => x.Reader.Reads(path));
         // Only a framework the code uses, whose language claimed a file this run, is named as reading some files of the kind: a
         // .NET application's README.md isn't left unread by Vue's Markdown reader, which reads none of its files.
         var claiming = _claimed.Values.Select(x => x.Language).ToHashSet(StringComparer.Ordinal);
         var claimers = _languages.Select(x => x.Language).OfType<IClaimingLanguage>().Where(x => claiming.Contains(x.Name)).ToList();
         // A hidden file no language reads is a tool's configuration, as a hidden folder is (.gitignore, .editorconfig, .env), and
         // no designer states anything of it; one a language reads is code like any other (Nitro's dept/.post.ts).
-        foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null && !Path.GetFileName(x.Path).StartsWith('.'))
+        foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null && !Path.GetFileName(x.Path).StartsWith('.') && !Known(x.Path))
                      .Select(x => x.Path).OrderBy(x => x, StringComparer.Ordinal))
         {
             var extension = Path.GetExtension(path) is { Length: > 0 } written ? $"`{written}` files" : "files like it";

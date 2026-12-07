@@ -2,7 +2,7 @@
 
 Rule types for the drift engine (Intent.Common.DriftEngine): conventions and architecture a team wants enforced in its code, beyond what the model states, checked on every Software Factory run and reported in the drift report like any drift. An agent running the Software Factory in its loop sees each finding, with the rule's reason and what to do instead, and fixes it.
 
-Each rule type is an element in the Codebase Structure designer: right-click the Root Folder, a Folder or a project and choose New and the rule type. Layer and Slices are offered on a Folder or project only.
+Each rule type is an element in the Codebase Structure designer, in the one **Guardrails** element that holds a place's rules: right-click the Root Folder, a Folder or a project, choose New Guardrails, then on the Guardrails element New and the rule type. A rule covers the folder or project holding its Guardrails element. Layer and Slices are offered in a Folder's or project's Guardrails only.
 
 Every active rule is also listed, with where it applies, why and what to do instead, in the architecture guidance file the drift engine writes for AI agents (`.agents/instructions/architecture-guidance-<application>.md`), so an agent follows the rules as it writes code.
 
@@ -57,7 +57,7 @@ A file belongs to the deepest Layer covering it, so a Layer inside another owns 
 
 New Packages, Protected Files and Contract Compatibility compare the workspace, uncommitted and untracked changes included, with where the branch left the default branch: the merge-base of HEAD and the branch `origin/HEAD` names, with no setting. Without git, without `origin/HEAD` (`git remote set-head origin --auto` sets it), or without that history (a shallow clone in CI), they don't run at all: no finding, and one line in the Software Factory log says why. A change the Software Factory has staged isn't on disk yet, so it never counts.
 
-To accept a one-off change, such as an approved package, accept its finding as a known violation. Once the branch is merged the change is no longer one, so the next run takes it off the list.
+When the user accepts what one of these rules reports (a package, a contract change, a change to a protected file), it goes on the rule's decision list, with who accepted it and when, and isn't reported again. The list is only ever added to, so it stays as the record of what was decided. A package not on an allowlist is accepted the same way. See the drift engine's Decisions.
 
 ## New Packages
 
@@ -80,7 +80,7 @@ The package files it reads:
 
 Only packages someone writes count: a lock file's indirect packages, tools and build plugins aren't read. A dependency on another project in the folder (`ProjectReference`, `workspace:`, a sibling Maven module, `project(':core')`, an editable path) is a project, not a package. A package file git ignores, such as a `dist/` copy of a `package.json`, is build output and isn't read.
 
-> `src/Ordering.Domain/Ordering.Domain.csproj` adds the package `Newtonsoft.Json` 13.0.3 since `origin/main`, and a new package needs a person's approval: remove it, or have it approved.
+> `src/Ordering.Domain/Ordering.Domain.csproj` adds the package `Newtonsoft.Json` 13.0.3 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it.
 
 ## Protected Files
 
@@ -126,11 +126,13 @@ For a vertical slice architecture: put it on the folder of the features (`Featur
 
 The types it picks are named like a pattern, live under given folders, or both. It picks types by **Types Named** (patterns such as `*Handler`), **Types Deriving From** (a base type or interface, directly or through their bases: `IRequestHandler`) and **Types Carrying** (an attribute, annotation or decorator: `RestController`); a type must match every one given. **Must Be Named** is the pattern its name must match, and **Must Live Under** globs, relative to the rule's folder, one of which its file must match.
 
-| Rule | Placed on | Settings |
+Put the rule in the Guardrails of the folder or project holding the code it is about, so a reader finds it where it applies. It checks only the code below it: to keep controllers out of the application project, give that project its own rule, such as a Dependency Restriction on `Microsoft.AspNetCore.Mvc`.
+
+| Rule | In the Guardrails of | Settings |
 | --- | --- | --- |
-| Every request handler is a `*Handler` | Root Folder | Types Deriving From `IRequestHandler`, Must Be Named `*Handler` |
-| Controllers only in the API project | `src` | Types Named `*Controller`, Must Live Under `Shop.Api/**` |
-| A slice's handlers inside its feature | `src` | Types Deriving From `IRequestHandler`, Must Live Under `Features/*/**` |
+| Every request handler is a `*Handler` | `Shop.Application` | Types Deriving From `IRequestHandler`, Must Be Named `*Handler` |
+| Controllers live in the API's Controllers folder | `Shop.Api` | Types Deriving From `ControllerBase`, Must Live Under `Controllers/**` |
+| A slice's handlers inside its feature | `Shop.Web` | Types Deriving From `IRequestHandler`, Must Live Under `Features/*/**` |
 
 ## Required Shape
 
@@ -138,7 +140,7 @@ The types it picks (as Naming and Placement picks them, Types Named `*` picking 
 
 ## Endpoint Security
 
-Every endpoint served from the rule's folder states its security in the Services model: marked Secured, with its roles or policy, or Unsecured, on itself or a folder, service or package above it. The drift engine already holds each endpoint's security in the code to the model, so an endpoint the model leaves unmarked is the one whose security nothing checks. An endpoint is served from the folder its code is in.
+Every endpoint served from the rule's folder states its security in the Services model: marked Secured, with its roles or policy, or Unsecured, on itself or a folder, service or package above it. The drift engine already holds each endpoint's security in the code to the model, an unmarked endpoint's included, so `[AllowAnonymous]` on an endpoint the model leaves unmarked is drift. What it can't catch is an endpoint marked nowhere whose code says nothing either: the two agree, though nobody decided who may call it. This rule asks for the decision. An endpoint is served from the folder its code is in.
 
 ## Read-Only Queries
 

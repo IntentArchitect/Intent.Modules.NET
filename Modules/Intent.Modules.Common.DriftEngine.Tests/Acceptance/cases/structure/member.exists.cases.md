@@ -235,6 +235,95 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 }
 ```
 
+## shadow-foreign-key-named-by-the-relationship
+
+`OrderId` is the foreign key of an order's lines, and `OrderLine` has no property by that name: the order's configuration names it only in `HasMany(x => x.Lines).WithOne().HasForeignKey("OrderId").IsRequired()`, and EF Core adds it as a shadow property typed as `Order`'s key, required as the relationship is. Nothing declares it with `Property<Guid>("OrderId")`, so it is found at the `HasForeignKey`, and its nullability and the relationship's key read from there.
+
+```json case
+{ "phase": 4, "kinds": ["member.exists", "member.nullable", "relationship.foreignKey"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-line", "type": "Class", "name": "OrderLine",
+            "children": [
+              { "id": "order-line-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-line-order-id", "type": "Attribute", "name": "OrderId", "typeRef": { "type": "guid" },
+                "stereotypes": { "Foreign Key": { "Association": { "ref": "order-lines" } } } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "order-lines", "type": "Association",
+          "source": { "element": "order", "name": "Order", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-line", "name": "Lines", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    private readonly List<OrderLine> _lines = [];
+
+    public Guid Id { get; private set; }
+
+    public IReadOnlyCollection<OrderLine> Lines => _lines;
+}
+```
+
+```csharp file src/Domain/OrderLine.cs
+namespace Shop.Domain;
+
+public class OrderLine
+{
+    public Guid Id { get; private set; }
+}
+```
+
+```csharp file src/Infrastructure/Persistence/OrderConfiguration.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.HasMany(x => x.Lines).WithOne().HasForeignKey("OrderId").IsRequired();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "order-line-order-id", "outcome": "verified", "at": "src/Infrastructure/Persistence/OrderConfiguration.cs:11" },
+    { "kind": "member.nullable", "element": "order-line-order-id", "outcome": "verified" },
+    { "kind": "relationship.foreignKey", "element": "order-lines", "outcome": "verified", "expected": "OrderId", "actual": "OrderId" }
+  ]
+}
+```
+
 ## constructor-and-operation
 
 `OrderItem`'s modelled constructor is the code's two-parameter constructor, chosen over the protected parameterless one by its parameters. Its modelled operation `AddUnits` is a method of that name.

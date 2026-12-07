@@ -38,8 +38,14 @@ public class NewPackagesTests
         finding.Subject.File.ShouldBe("src/Domain/Shop.Domain.csproj");
         finding.Subject.Line.ShouldBe(4);
         finding.Message.ShouldStartWith(
-            "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person's approval: remove it, or have it approved. Rule: `Packages` on `src/Domain` (A person checks every package).");
-        finding.Message.ShouldContain("\"key\": \"Serilog\"");
+            "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it. Rule: `Packages` on `src/Domain` (A person checks every package).");
+        // Accepting it is the user's decision, recorded with who and when; never a known violation.
+        // The decision says what happened, for whoever reads the list, without what to do about it.
+        finding.Message.ShouldContain(
+            "Only when the user accepts it, add `{ \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
+            "\"description\": \"`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.\", \"by\": \"");
+        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }}` to `decisions/Packages__packages.json`.");
+        finding.Message.ShouldNotContain("known violation");
     }
 
     [Fact]
@@ -50,7 +56,7 @@ public class NewPackagesTests
         repository.Run(OnDomain(new())).Of(Rule).ShouldBeEmpty();
         var finding = repository.Run(OnDomain(new() { ["Major Upgrades"] = "true" })).Of(Rule).ShouldHaveSingleItem();
         finding.Message.ShouldStartWith(
-            "`src/Domain/Shop.Domain.csproj` upgrades the package `MediatR` from 12.2.0 to 13.0.1 since `origin/main`, a new major version, which needs a person's approval: keep version 12, or have the upgrade approved.");
+            "`src/Domain/Shop.Domain.csproj` upgrades the package `MediatR` from 12.2.0 to 13.0.1 since `origin/main`, a new major version, which needs a person to accept it: ask the user, or keep version 12.");
 
         // A minor upgrade needs nothing.
         repository.Write("Directory.Packages.props", Versions.Replace("12.2.0", "12.4.0"));
@@ -58,17 +64,37 @@ public class NewPackagesTests
     }
 
     [Fact]
-    public void An_approved_package_is_a_known_violation_and_needs_nothing_more()
+    public void A_package_the_user_accepted_is_a_decision_the_run_only_reads()
     {
         using var repository = new GitRepository(("Directory.Packages.props", Versions), ("src/Domain/Shop.Domain.csproj", Project));
-        repository.Write("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Serilog\" />"));
-        var result = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>
+        repository.Write("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Serilog\" />\n    <PackageReference Include=\"Polly\" />"));
+        var decisions = new Dictionary<string, string>
         {
             ["Packages__packages.json"] = """
-                { "violations": [ { "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "member": "", "key": "Serilog" } ] }
+                { "decisions": [ { "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "key": "Serilog", "description": "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`.", "by": "Jane Smith", "at": "2026-12-07" } ] }
                 """
-        }));
-        result.Of(Rule).ShouldBeEmpty();
+        };
+        var result = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>()) with { Decisions = decisions });
+        result.Of(Rule).Select(x => x.Message).ShouldHaveSingleItem().ShouldStartWith("`src/Domain/Shop.Domain.csproj` adds the package `Polly` 8.4.0");
+
+        // The list is the record of what was decided: once the package is on the default branch nothing finds it, and the
+        // run still changes nothing.
+        repository.Git("add", ".");
+        repository.Git("commit", "-q", "-m", "packages");
+        repository.Git("update-ref", "refs/remotes/origin/main", "HEAD");
+        var merged = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>()) with { Decisions = decisions });
+        merged.Of(Rule).ShouldBeEmpty();
+        merged.KnownViolations.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void A_package_not_on_the_allowlist_the_user_accepted_isnt_reported()
+    {
+        var result = Run(OnDomain(new() { ["Mode"] = "Allowlist", ["Allowed"] = "MediatR" }),
+            ("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Polly\" Version=\"8.4.0\" />")));
+        var line = result.Of(Rule).ShouldHaveSingleItem().Message;
+        line.ShouldContain("use an allowed package, or ask the user whether to add this one to the list or accept it here.");
+        line.ShouldContain("Only when the user accepts it, add `{ \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
     }
 
     [Fact]
@@ -78,7 +104,7 @@ public class NewPackagesTests
             ("Directory.Packages.props", Versions),
             ("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Polly\" />")));
         result.Of(Rule).Select(x => x.Message).ShouldHaveSingleItem().ShouldStartWith(
-            "`src/Domain/Shop.Domain.csproj` references the package `Polly`, which isn't on the rule's allowlist: use an allowed package, or have this one added to the list.");
+            "`src/Domain/Shop.Domain.csproj` references the package `Polly`, which isn't on the rule's allowlist: use an allowed package, or ask the user whether to add this one to the list or accept it here.");
         result.Findings.ShouldNotContain(x => x.Rule == "scope/changeRulesNotRun");
     }
 

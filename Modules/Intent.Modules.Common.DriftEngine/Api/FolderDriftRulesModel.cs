@@ -19,10 +19,10 @@ namespace Intent.Common.DriftEngine.Api
         {
         }
 
-        public IList<MustBeModelledModel> MustBeModelleds => _element.ChildElements
-            .GetElementsOfType(MustBeModelledModel.SpecializationTypeId)
-            .Select(x => new MustBeModelledModel(x))
-            .ToList();
+        public GuardrailsModel Guardrails => _element.ChildElements
+            .GetElementsOfType(GuardrailsModel.SpecializationTypeId)
+            .Select(x => new GuardrailsModel(x))
+            .SingleOrDefault();
 
     }
 }

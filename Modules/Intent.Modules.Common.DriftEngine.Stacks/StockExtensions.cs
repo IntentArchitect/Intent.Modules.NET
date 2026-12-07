@@ -6,6 +6,7 @@ using Intent.Modules.Common.DriftEngine.Stacks.AspNetCore;
 using Intent.Modules.Common.DriftEngine.Stacks.BeanValidation;
 using Intent.Modules.Common.DriftEngine.Stacks.Blazor;
 using Intent.Modules.Common.DriftEngine.Stacks.Constraints;
+using Intent.Modules.Common.DriftEngine.Stacks.Containers;
 using Intent.Modules.Common.DriftEngine.Stacks.Cqrs;
 using Intent.Modules.Common.DriftEngine.Stacks.CSharp;
 using Intent.Modules.Common.DriftEngine.Stacks.DataAnnotations;
@@ -101,7 +102,8 @@ public static class StockExtensions
         new AngularExtension(),
         new ProxiesExtension(),
         new SignalRExtension(),
-        new DependencyInjectionExtension()
+        new DependencyInjectionExtension(),
+        new ContainersExtension()
     ];
 
     /// <summary>A stock extension by its id, or null.</summary>

@@ -71,8 +71,14 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
         /// </summary>
         private const string KnownViolationsFolder = "known-violations";
 
+        /// <summary>
+        /// The folder beside the application's <c>.application.config</c> that holds its rule elements' decision lists: what a
+        /// person accepted that a rule reports, with who and when. It is committed, and a run only reads it.
+        /// </summary>
+        private const string DecisionsFolder = "decisions";
+
         /// <summary>Each list's text, by its file name; none when the folder doesn't exist.</summary>
-        private static IReadOnlyDictionary<string, string> KnownViolations(string folder) =>
+        private static IReadOnlyDictionary<string, string> Lists(string folder) =>
             Directory.Exists(folder)
                 ? Directory.EnumerateFiles(folder, "*.json").ToDictionary(x => Path.GetFileName(x), x => File.ReadAllText(x), StringComparer.OrdinalIgnoreCase)
                 : new Dictionary<string, string>();
@@ -107,6 +113,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             var output = OutputFolder(config);
             var designers = new Dictionary<string, IReadOnlyList<IPackage>>();
             var references = new Dictionary<string, IReadOnlyList<IPackage>>();
+            var stereotypesDefined = new Dictionary<string, IReadOnlySet<string>>();
             var all = StockExtensions.With(node).Concat(extensions).ToList();
 
             // A module's own designer is read under the name its extension gives it. Packages another application owns are
@@ -114,8 +121,21 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             var designerIds = DesignerIds.Concat(all.SelectMany(x => x.Designers)).GroupBy(x => x.Key).Select(x => x.Last());
             foreach (var (name, id) in designerIds)
             {
-                var loaded = application.MetadataManager.GetDesigner(config.Id, id)?.Packages.ToList() ?? new List<IPackage>();
+                var designer = application.MetadataManager.GetDesigner(config.Id, id);
+                var loaded = designer?.Packages.ToList() ?? new List<IPackage>();
                 var packages = loaded.Where(x => x.ApplicationId == config.Id).ToList();
+                // What its installed modules let the model state: unmodelled.value asks only for a stereotype the designer has. The
+                // SDK's StereotypeDefinitions leaves out every external package, which is where installed modules define theirs, so
+                // those are read from the module packages its packages reference. One applied to an element is defined whatever
+                // the lists say, and a designer whose lists hold none is left unknown, so a list that misses some never silences the rule.
+                var defined = (designer?.StereotypeDefinitions ?? Enumerable.Empty<IStereotypeDefinition>()).Select(x => x.Name)
+                    .Concat(ModuleStereotypes(loaded, config, application.GetSolutionConfig().SolutionRootLocation))
+                    .ToHashSet(StringComparer.Ordinal);
+                if (defined.Count > 0)
+                {
+                    defined.UnionWith(designer!.Elements.SelectMany(x => x.Stereotypes).Select(x => x.Name));
+                    stereotypesDefined[name] = defined;
+                }
                 if (packages.Count > 0)
                 {
                     designers[name] = packages;
@@ -141,6 +161,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
 
             var model = Stopwatch.GetElapsedTime(started);
             var knownFolder = Path.Combine(config.DirectoryPath, KnownViolationsFolder);
+            var decisionsFolder = Path.Combine(config.DirectoryPath, DecisionsFolder);
             RunResult result;
             try
             {
@@ -152,10 +173,13 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     FolderPaths = FolderPaths(application.OutputTargets, output),
                     KeepCode = true,
                     CancellationToken = CancellationToken.None,
-                    KnownViolations = KnownViolations(knownFolder),
+                    KnownViolations = Lists(knownFolder),
                     KnownViolationsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, knownFolder),
+                    Decisions = Lists(decisionsFolder),
+                    DecisionsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, decisionsFolder),
                     MetadataFolder = Path.Combine(config.DirectoryPath, "Intent.Metadata"),
-                    Solution = solution
+                    Solution = solution,
+                    StereotypesDefined = stereotypesDefined
                 });
             }
             catch (Exception e)
@@ -246,6 +270,78 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 {
                     Rule = finding.Rule
                 });
+            }
+        }
+
+        /// <summary>
+        /// The stereotypes the external packages a designer's packages reference define: an installed module's package keeps each
+        /// definition in its own file under <c>Stereotypes</c>, or inline in its <c>.pkg.config</c>. A reference to a module's
+        /// package carries no file location, so it is found in the solution's module cache, in the folder of the version the
+        /// application has installed (<c>.cache/modules/&lt;id&gt;.&lt;version&gt;/packages</c>), by its package id. A package that
+        /// can't be found or read defines nothing, so the designer stays unknown rather than missing what it defines.
+        /// </summary>
+        private static IEnumerable<string> ModuleStereotypes(IEnumerable<IPackage> packages, IApplicationConfig config, string solutionFolder)
+        {
+            var installed = config.Modules.GroupBy(x => x.ModuleId, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First().Version, StringComparer.OrdinalIgnoreCase);
+            var files = packages.SelectMany(x => x.PackageReferences ?? Enumerable.Empty<IPackageReference>())
+                .Where(x => x.IsExternal)
+                .Select(x => !string.IsNullOrEmpty(x.FileLocation) && File.Exists(x.FileLocation) ? Path.GetFullPath(x.FileLocation) : CachedPackage(x))
+                .OfType<string>()
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .SelectMany(file =>
+                {
+                    var folder = Path.Combine(Path.GetDirectoryName(file)!, "Stereotypes");
+                    return Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*.xml").Prepend(file) : new[] { file };
+                });
+            foreach (var file in files)
+            {
+                System.Xml.Linq.XDocument document;
+                try
+                {
+                    document = System.Xml.Linq.XDocument.Load(file);
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Xml.XmlException)
+                {
+                    continue;
+                }
+
+                foreach (var definition in document.Descendants("stereotypeDefinition"))
+                {
+                    if (((string)definition.Element("name") ?? (string)definition.Attribute("name")) is { Length: > 0 } name)
+                    {
+                        yield return name;
+                    }
+                }
+            }
+
+            string CachedPackage(IPackageReference reference)
+            {
+                if (string.IsNullOrEmpty(reference.Module) || !installed.TryGetValue(reference.Module, out var version))
+                {
+                    return null;
+                }
+
+                var root = Path.Combine(solutionFolder, ".cache", "modules", $"{reference.Module}.{version}", "packages");
+                if (!Directory.Exists(root))
+                {
+                    return null;
+                }
+
+                foreach (var file in Directory.EnumerateFiles(root, "*.pkg.config", System.IO.SearchOption.AllDirectories))
+                {
+                    try
+                    {
+                        if (string.Equals((string)System.Xml.Linq.XDocument.Load(file).Root?.Attribute("id"), reference.PackageId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return file;
+                        }
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Xml.XmlException)
+                    {
+                    }
+                }
+
+                return null;
             }
         }
 

@@ -19,7 +19,7 @@
     "cases": {
       "type": "array",
       "description": "Scope, engine and opt-in cases this case shows, as scope/<case>, engine/<case> or optin/<rule>",
-      "items": { "type": "string", "pattern": "^(scope|engine)/[a-z][A-Za-z]*$|^optin/unmodelled\\.[a-z]+$" },
+      "items": { "type": "string", "pattern": "^(scope|engine)/[a-z][A-Za-z]*$|^optin/unmodelled\\.[a-z][A-Za-z]*$" },
       "uniqueItems": true
     },
     "traces": { "type": "array", "items": { "type": "string", "pattern": "^(ESC|JAV)-(DOM|SVC|FE|ARC)-[0-9]{2}$" }, "uniqueItems": true },

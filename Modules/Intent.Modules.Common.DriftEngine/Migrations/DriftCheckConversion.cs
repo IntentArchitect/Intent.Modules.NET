@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using Intent.Common.DriftEngine.Api;
 using Intent.Modules.Common.DriftEngine.Scope;
 using Intent.Modules.Common.Types.Api;
 using Intent.Persistence.V2;
@@ -15,9 +16,9 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
     /// Common.Drift 2.0's move onto the engine, gets the findings it got before:
     /// <list type="bullet">
     /// <item>Each line of an Opt-in Rules row's Glob is a path: its rule goes on the most specific Codebase Structure element
-    /// that path names, a project or a folder, found by name, with any folder the model lacks added. It is named for that
-    /// element and chooses the row's rule in its What; rows on one element with one Filter are one rule. What follows the
-    /// path (<c>**/*.cs</c>) is its Filter.</item>
+    /// that path names, a project or a folder, found by name, with any folder the model lacks added. It goes in that element's
+    /// Guardrails element, added if it has none, and chooses the row's rule in its What; rows on one element with one Filter
+    /// are one rule. What follows the path (<c>**/*.cs</c>) is its Filter.</item>
     /// <item>A <c>!</c> line is a <c>!</c> line in the Filter of the rule above it: <c>!src/Ordering.Domain/Events/**</c> under
     /// <c>src/Ordering.Domain/**</c> is <c>!Events/**</c> in the Ordering.Domain rule's Filter.</item>
     /// <item>An Exceptions row becomes a Rule Exception under the rule whose folder holds the code it names: where a type is
@@ -214,10 +215,13 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
             var rules = new List<PlacedRule>();
             foreach (var (node, filter, chosen) in placements)
             {
-                var siblings = node.Element == null ? TopLevel(package) : Children(package, node.Element);
-                var name = Unique(node.Element?.Name ?? MustBeModelled.Name, new HashSet<string>(siblings.Select(x => x.Name).Where(x => x != null), StringComparer.OrdinalIgnoreCase));
+                // A place holds its rules in its one Guardrails element, so a rule is named for what it is, not for the place.
+                var places = node.Element == null ? TopLevel(package) : Children(package, node.Element);
+                var holder = places.FirstOrDefault(x => x.SpecializationTypeId == GuardrailsModel.SpecializationTypeId)
+                             ?? AddElement(package, GuardrailsModel.SpecializationTypeId, GuardrailsModel.SpecializationType, GuardrailsModel.SpecializationType, node.Element?.Id ?? package.Id);
+                var name = Unique(MustBeModelled.Name, new HashSet<string>(Children(package, holder).Select(x => x.Name).Where(x => x != null), StringComparer.OrdinalIgnoreCase));
                 var choices = WhatChoices.Where(x => chosen.Contains(x.Rule)).Select(x => x.Choice).ToArray();
-                var element = AddElement(package, MustBeModelled.TypeId, MustBeModelled.Name, name, node.Element?.Id ?? package.Id);
+                var element = AddElement(package, MustBeModelled.TypeId, MustBeModelled.Name, name, holder.Id);
                 AddStereotype(element.Stereotypes, MustBeModelled.DefinitionId, MustBeModelled.Name,
                     (MustBeModelled.What, "What", JsonSerializer.Serialize(choices, DisplayOptions)),
                     (MustBeModelled.Filter, "Filter", filter.Length == 0 ? null : filter));
@@ -350,9 +354,10 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
         private static List<IElementPersistable> Children(IPackageModelPersistable package, IElementPersistable element) =>
             element.ChildElements.Concat(package.Classes.Where(x => string.Equals(x.ParentFolderId, element.Id, StringComparison.OrdinalIgnoreCase))).ToList();
 
-        /// <summary>An element a path can pass through: not a rule or an exception.</summary>
+        /// <summary>An element a path can pass through: not a rule, an exception or the Guardrails element holding them.</summary>
         private static bool IsStructure(IElementPersistable element) =>
-            element.SpecializationTypeId != MustBeModelled.TypeId && element.SpecializationTypeId != RuleException.TypeId;
+            element.SpecializationTypeId != MustBeModelled.TypeId && element.SpecializationTypeId != RuleException.TypeId
+            && element.SpecializationTypeId != GuardrailsModel.SpecializationTypeId;
 
         private static IElementPersistable AddFolder(IPackageModelPersistable package, string name, string parentId, ICollection<string> log, string path)
         {

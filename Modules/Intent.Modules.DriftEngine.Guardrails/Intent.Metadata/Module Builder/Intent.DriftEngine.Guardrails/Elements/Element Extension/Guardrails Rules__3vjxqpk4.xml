@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<class id="3c283fab-ba6e-4d6c-88e3-3ef4131140f5" type="Element Extension" typeId="e3c7b1ca-f080-45c1-b56f-8d44226c8e20">
-  <name>C# Project Guardrails</name>
-  <display>C# Project Guardrails: C# Project (.NET)</display>
+<class id="4236cc37-4c2e-4e32-9b54-cdfa4bbfd7eb" type="Element Extension" typeId="e3c7b1ca-f080-45c1-b56f-8d44226c8e20">
+  <comment>The rule types a Guardrails element offers: each rule covers the folder or project holding the Guardrails element.</comment>
+  <name>Guardrails Rules</name>
+  <display>Guardrails Rules: Guardrails</display>
   <sort-children>by-type-then-manually</sort-children>
-  <typeReference id="a9bafce0-4393-480f-8917-80686195928e">
-    <typeId>8e9e6693-2888-4f48-a0d6-0f163baab740</typeId>
-    <typeName>C# Project (.NET)</typeName>
-    <typePackageName>Intent.VisualStudio.Projects</typePackageName>
-    <typePackageId>a0636ab7-d3a1-430b-9609-11a18aa3cc7f</typePackageId>
+  <typeReference id="edb36052-29e7-4e20-b4a7-e45740499d83">
+    <typeId>c666d9bb-47d1-4c1f-b2d4-305df7bf2698</typeId>
+    <typeName>Guardrails</typeName>
+    <typePackageName>Intent.Common.DriftEngine</typePackageName>
+    <typePackageId>b4107910-4d30-42b3-a453-ccbfda74f7cc</typePackageId>
   </typeReference>
   <parentFolderId>1aa15a8e-3d76-4227-933b-2ebd144d8b70</parentFolderId>
   <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
@@ -39,24 +40,24 @@
     </stereotype>
   </stereotypes>
   <children>
-    <element id="c84ae4a8-f2c1-4693-98ef-f42c02dadf1d" type="Context Menu" typeId="d45e383d-90ba-4b64-aca7-34ca100cea21">
+    <element id="c32d64b3-5cad-4cec-bc73-02635dd476d0" type="Context Menu" typeId="d45e383d-90ba-4b64-aca7-34ca100cea21">
       <name>[context menu]</name>
       <display>[context menu]</display>
       <sort-children>manually</sort-children>
-      <parentFolderId>3c283fab-ba6e-4d6c-88e3-3ef4131140f5</parentFolderId>
+      <parentFolderId>4236cc37-4c2e-4e32-9b54-cdfa4bbfd7eb</parentFolderId>
       <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
       <packageName>Intent.DriftEngine.Guardrails</packageName>
       <children>
-        <element id="9d43a49b-7299-4591-9552-78d48b5cd7fd" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="8758d9d7-c7b6-4dc3-90c5-7fd83fe97fe2" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Banned API</name>
           <display>New Banned API: Banned API</display>
-          <typeReference id="76e7f889-3946-427d-ba90-743d4c1abb89">
+          <typeReference id="6e86daac-bf5f-40b7-b5a7-0e711817d3f0">
             <typeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</typeId>
             <typeName>Banned API</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -71,7 +72,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -79,16 +80,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="bc924e54-300a-4eff-9df2-1923f5198a0d" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="d3771f2b-aa1a-4309-91bf-836f10e67ce3" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Dependency Restriction</name>
           <display>New Dependency Restriction: Dependency Restriction</display>
-          <typeReference id="40127e70-4a4f-46f3-8fbe-1c4e20939869">
+          <typeReference id="3623adf6-57a6-492b-80d7-712639bcd061">
             <typeId>552c9bf5-adc5-4e38-80d3-3914974b099a</typeId>
             <typeName>Dependency Restriction</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -103,7 +104,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -111,16 +112,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="5d64569a-43cd-4ac4-a053-533536d7d174" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="371e7c4c-655f-460f-8992-93104b989e75" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Packages</name>
           <display>New Packages: New Packages</display>
-          <typeReference id="68747d8b-5005-4c3e-8729-2bae2ae895e4">
+          <typeReference id="d50efa3e-9291-445e-bc1b-8f6262237218">
             <typeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</typeId>
             <typeName>New Packages</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -135,7 +136,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -143,16 +144,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="3b872fe4-9380-49de-8898-4cb51d0ecee9" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="b5c3a5c5-2af7-46c1-9feb-f78c3ae7f544" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Protected Files</name>
           <display>New Protected Files: Protected Files</display>
-          <typeReference id="1788615f-cd2a-4ff0-acd9-2e6aeaf333a8">
+          <typeReference id="fd9d0c75-d6f0-4d21-8cc1-fd590d5fe9e0">
             <typeId>8604140c-a00d-4036-a2bc-de3bb833c562</typeId>
             <typeName>Protected Files</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -167,7 +168,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -175,16 +176,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="7402049e-6063-4f12-b947-85a8bde5b2b0" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="83c9abac-2ca7-41fd-a50d-69e464242e9f" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Layer</name>
           <display>New Layer: Layer</display>
-          <typeReference id="4e33f87a-7e58-46f7-aae8-ea9ceb5fb79c">
+          <typeReference id="7b2214dd-3b95-4d5a-b994-c345e80f9f18">
             <typeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</typeId>
             <typeName>Layer</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -198,8 +199,8 @@
                 <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="Layer" />
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" value="const p = element.getParent(); return !!p &amp;&amp; p.id !== element.getPackage().id;" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -207,16 +208,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="92535508-b7ea-4afc-a289-5fcb50196e5e" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="30624497-1e0f-437d-8c58-61f9dc94c8c0" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Contract Compatibility</name>
           <display>New Contract Compatibility: Contract Compatibility</display>
-          <typeReference id="12ab8abe-40dc-43ff-9122-40d59d6d8913">
+          <typeReference id="d70da72c-c15d-41f8-affa-312e812ad771">
             <typeId>894de388-8f0e-47d2-854b-71996c1b5381</typeId>
             <typeName>Contract Compatibility</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -231,7 +232,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -239,16 +240,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="2abfe738-969b-4cfc-ae19-121446d1cd88" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="74d7366b-05c9-4c97-969f-2b456113bdd1" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Slices</name>
           <display>New Slices: Slices</display>
-          <typeReference id="0759386a-faa9-4e97-9915-96f6f00ac904">
+          <typeReference id="a0724402-e623-4a62-b9f7-e59eebc362be">
             <typeId>03af1b57-ff73-41fc-8387-7d9bc9ad581b</typeId>
             <typeName>Slices</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -262,8 +263,8 @@
                 <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="Slices" />
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" value="const p = element.getParent(); return !!p &amp;&amp; p.id !== element.getPackage().id;" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -271,16 +272,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="0a51cfb4-ad1a-4794-86a6-99919ea2826b" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="67f5c67c-d612-48d8-b145-be59107fa733" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Naming and Placement</name>
           <display>New Naming and Placement: Naming and Placement</display>
-          <typeReference id="f06de223-23f0-4142-8cbe-6c2d943017c5">
+          <typeReference id="9a992061-d1ca-4ba2-91cf-f8f2c698f8bf">
             <typeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</typeId>
             <typeName>Naming and Placement</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -295,7 +296,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -303,16 +304,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="7f32abb7-eed9-4800-aeea-5a1bfebcb7c3" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="a3f53029-1f37-4d0b-ac8b-54d9d3981f7f" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Required Shape</name>
           <display>New Required Shape: Required Shape</display>
-          <typeReference id="f20beab8-a796-43d7-8157-82b2d74a4147">
+          <typeReference id="d4541a59-5f5f-4fdf-ac82-1865beb9598a">
             <typeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</typeId>
             <typeName>Required Shape</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -327,7 +328,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -335,16 +336,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="609b34e2-dcbe-4956-9ee9-3b3331673f4d" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="c2ddd2ae-b939-4e47-bc6e-041af2c1a44e" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Endpoint Security</name>
           <display>New Endpoint Security: Endpoint Security</display>
-          <typeReference id="70002ba9-e121-4377-99f6-ed0845837578">
+          <typeReference id="a093e1d8-d64a-4a15-9dad-6d902ff53fd4">
             <typeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</typeId>
             <typeName>Endpoint Security</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -359,7 +360,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -367,16 +368,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="9a890a42-7a08-41db-b90e-af6b311e4fa9" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="0ed98feb-e0e8-43fb-a06f-c616655e3ac6" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Read-Only Queries</name>
           <display>New Read-Only Queries: Read-Only Queries</display>
-          <typeReference id="608073c2-820d-45de-87c0-bdd874c756ef">
+          <typeReference id="abbff5e8-ac2d-4173-afbb-0352a6cbeb0e">
             <typeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</typeId>
             <typeName>Read-Only Queries</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -391,7 +392,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -399,16 +400,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="48f78eae-c471-452c-8fa1-a9b64271cb1d" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="168ad936-c607-4035-9fa6-faf21d49efaa" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Aggregate Boundaries</name>
           <display>New Aggregate Boundaries: Aggregate Boundaries</display>
-          <typeReference id="8fb9d31b-a3fe-4755-a5fe-5f7af45b3abe">
+          <typeReference id="135fe5cc-e049-479e-8e95-d1617b67bf0f">
             <typeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</typeId>
             <typeName>Aggregate Boundaries</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -423,7 +424,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -431,16 +432,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="65dbcec7-35e8-4954-a211-d9507579364f" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="159d1d1d-f2f3-49d3-805e-74baff81e52b" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New Suppressions Need a Reason</name>
           <display>New Suppressions Need a Reason: Suppressions Need a Reason</display>
-          <typeReference id="4f6be54d-38c2-4af8-b8cf-5340025ce7d9">
+          <typeReference id="49116668-6f18-4f58-bcd4-01af1b9932ab">
             <typeId>9673d241-ad22-4cbb-8c03-7acbc628441d</typeId>
             <typeName>Suppressions Need a Reason</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -455,7 +456,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -463,16 +464,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="f9614556-206f-4c49-b6bb-dc9b3c190fd6" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="4b45d450-0893-45ec-91e7-c2e0baf7b7c6" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New No Placeholders</name>
           <display>New No Placeholders: No Placeholders</display>
-          <typeReference id="9774ec88-941c-45b0-92db-f43c10064fbd">
+          <typeReference id="dc64e581-02cb-4cb0-acfe-9cef5ab4bdd3">
             <typeId>29184e2b-be29-4659-b167-f470403da952</typeId>
             <typeName>No Placeholders</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -487,7 +488,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
@@ -495,16 +496,16 @@
             </stereotype>
           </stereotypes>
         </element>
-        <element id="16ef8634-8983-4aa3-a40f-726c7bc7d12c" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+        <element id="b2b6a2a4-b351-4297-b6a6-73f3e1236304" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
           <name>New No Swallowed Exceptions</name>
           <display>New No Swallowed Exceptions: No Swallowed Exceptions</display>
-          <typeReference id="01b7bac9-c191-4f20-8e55-f3945a1b64d4">
+          <typeReference id="f75b9044-4974-4928-856e-3f3e832343c3">
             <typeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</typeId>
             <typeName>No Swallowed Exceptions</typeName>
             <typePackageName>Intent.DriftEngine.Guardrails</typePackageName>
             <typePackageId>fca23985-a394-434f-803c-415c2efcc54c</typePackageId>
           </typeReference>
-          <parentFolderId>c84ae4a8-f2c1-4693-98ef-f42c02dadf1d</parentFolderId>
+          <parentFolderId>c32d64b3-5cad-4cec-bc73-02635dd476d0</parentFolderId>
           <packageId>fca23985-a394-434f-803c-415c2efcc54c</packageId>
           <packageName>Intent.DriftEngine.Guardrails</packageName>
           <stereotypes>
@@ -519,7 +520,7 @@
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
                 <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" value="1" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />

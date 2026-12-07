@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>Each package a project under here takes on since the default branch needs a person's approval, or must be on the Allowed list.</comment>
   <name>New Packages</name>
   <display>New Packages</display>
   <sort-children>by-type-then-manually</sort-children>

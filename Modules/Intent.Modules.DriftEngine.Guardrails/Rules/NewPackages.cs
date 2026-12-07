@@ -13,10 +13,10 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
     /// defence against an invented package name. It reads every package file the rule covers, whichever ecosystem: NuGet's,
     /// npm's, Maven's and Gradle's, PyPI's (<see cref="IPackageFiles"/>), so on the Root Folder it covers every project.
     /// Needs approval, a change rule, reports each package a package file declares now and didn't at the base (a renamed file's
-    /// by its old path), and with Major Upgrades each whose major version rose; approving one is accepting it as a known
-    /// violation, which leaves the list once the change is merged (plan decision 20). Allowlist, a policy that needs no base,
-    /// reports each package not on its list. Only what someone writes counts: a lock file's packages, tools and build plugins
-    /// aren't read (user, 2026-12-05).
+    /// by its old path), and with Major Upgrades each whose major version rose. Allowlist, a policy that needs no base,
+    /// reports each package not on its list. A person accepting either is a decision, recorded in the rule's decision list
+    /// with who and when, which stays (user, 2026-12-07). Only what someone writes counts: a lock file's packages, tools and
+    /// build plugins aren't read (user, 2026-12-05).
     /// </summary>
     public sealed class NewPackages : IPolicyRule
     {
@@ -29,6 +29,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public bool IsFileRule => true;
 
         public bool NeedsBase(PolicyRuleElement rule) => !IsAllowlist(rule);
+
+        public bool AcceptedByDecision => true;
 
         public string? Guidance(PolicyRuleElement rule)
         {
@@ -66,8 +68,9 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             {
                 foreach (var package in now[file].Where(x => x.Kind == "package" && !allowed.Any(a => a.IsMatch(x.Name))))
                 {
-                    yield return new RuleViolation(package.At, package.Name,
-                        $"`{file}` references the package `{package.Name}`, which isn't on the rule's allowlist: use an allowed package, or have this one added to the list.");
+                    yield return Violation(package.At, package.Name,
+                        $"`{file}` references the package `{package.Name}`, which isn't on the rule's allowlist",
+                        "use an allowed package, or ask the user whether to add this one to the list or accept it here");
                 }
             }
         }
@@ -92,17 +95,25 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 {
                     if (!before.TryGetValue(package.Name, out var was))
                     {
-                        yield return new RuleViolation(package.At, package.Name,
-                            $"`{file}` adds the package `{package.Name}`{(package.Version is null ? "" : $" {package.Version}")} since `{changeBase.Ref}`, and a new package needs a person's approval: remove it, or have it approved.");
+                        yield return Violation(package.At, package.Name,
+                            $"`{file}` adds the package `{package.Name}`{(package.Version is null ? "" : $" {package.Version}")} since `{changeBase.Ref}`",
+                            "a new package needs a person to accept it: ask the user, or remove it", ", and ");
                     }
                     else if (majors && Major(package.Version) is { } major && Major(was.Version) is { } wasMajor && major > wasMajor)
                     {
-                        yield return new RuleViolation(package.At, $"{package.Name} {major}",
-                            $"`{file}` upgrades the package `{package.Name}` from {was.Version} to {package.Version} since `{changeBase.Ref}`, a new major version, which needs a person's approval: keep version {wasMajor}, or have the upgrade approved.");
+                        yield return Violation(package.At, $"{package.Name} {major}",
+                            $"`{file}` upgrades the package `{package.Name}` from {was.Version} to {package.Version} since `{changeBase.Ref}`, a new major version",
+                            $"which needs a person to accept it: ask the user, or keep version {wasMajor}", ", ");
                     }
                 }
             }
         }
+
+        /// <summary>
+        /// A violation whose message is what happened, then what to do, and whose decision records what happened alone.
+        /// </summary>
+        private static RuleViolation Violation(Common.DriftEngine.Span at, string key, string happened, string fix, string joint = ": ") =>
+            new(at, key, $"{happened}{joint}{fix}.") { Description = $"{happened}." };
 
         private static bool IsAllowlist(PolicyRuleElement rule) => string.Equals(rule.Setting("Mode"), "Allowlist", StringComparison.OrdinalIgnoreCase);
 

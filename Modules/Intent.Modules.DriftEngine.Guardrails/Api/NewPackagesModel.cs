@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -12,7 +11,7 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.DriftEngine.Guardrails.Api
 {
     [IntentManaged(Mode.Fully, Signature = Mode.Fully)]
-    public class NewPackagesModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IHasFolder
+    public class NewPackagesModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper
     {
         public const string SpecializationType = "New Packages";
         public const string SpecializationTypeId = "2fc47175-c3f6-4c9b-8c78-05eea6094ce5";
@@ -26,7 +25,6 @@ namespace Intent.DriftEngine.Guardrails.Api
                 throw new Exception($"Cannot create a '{GetType().Name}' from element with specialization type '{element.SpecializationType}'. Must be of type '{SpecializationType}'");
             }
             _element = element;
-            Folder = _element.ParentElement?.SpecializationTypeId == FolderModel.SpecializationTypeId ? new FolderModel(_element.ParentElement) : null;
         }
 
         public string Id => _element.Id;
@@ -36,8 +34,6 @@ namespace Intent.DriftEngine.Guardrails.Api
         public string Comment => _element.Comment;
 
         public IEnumerable<IStereotype> Stereotypes => _element.Stereotypes;
-
-        public FolderModel Folder { get; }
 
         public IElement InternalElement => _element;
 

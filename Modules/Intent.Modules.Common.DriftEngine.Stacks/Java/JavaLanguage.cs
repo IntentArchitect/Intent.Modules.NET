@@ -20,6 +20,14 @@ public sealed class JavaExtension : IDriftExtension
 
     public IEnumerable<IPackageFiles> PackageFiles => [new MavenPackages(), new GradlePackages()];
 
+    /// <summary>What Gradle, Maven and their wrappers write and read, Lombok's settings, and the logging frameworks' settings.</summary>
+    public IEnumerable<string> ToolFiles =>
+    [
+        "**/gradlew", "**/gradlew.bat", "**/gradle/wrapper/**", "**/gradle.properties", "**/settings.gradle", "**/settings.gradle.kts",
+        "**/gradle/libs.versions.toml", "**/mvnw", "**/mvnw.cmd",
+        "**/lombok.config", "**/logback.xml", "**/logback-*.xml", "**/log4j2.xml", "**/log4j2-*.xml"
+    ];
+
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(JavaLanguage.LanguageName)];
 }
 

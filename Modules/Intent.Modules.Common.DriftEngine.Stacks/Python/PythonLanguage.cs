@@ -19,6 +19,13 @@ public sealed class PythonExtension : IDriftExtension
 
     public IEnumerable<IPackageFiles> PackageFiles => [new PythonPackages()];
 
+    /// <summary>The package managers' lock files, the test runner's, type checker's and linters' settings, and Alembic's.</summary>
+    public IEnumerable<string> ToolFiles =>
+    [
+        "**/poetry.lock", "**/uv.lock", "**/Pipfile.lock", "**/pdm.lock",
+        "**/tox.ini", "**/pytest.ini", "**/mypy.ini", "**/ruff.toml", "**/MANIFEST.in", "**/py.typed", "**/alembic.ini"
+    ];
+
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(PythonLanguage.LanguageName)];
 }
 

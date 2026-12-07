@@ -45,6 +45,9 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
+        /// <summary>A break the user accepts is a decision, recorded with who and when (user, 2026-12-07).</summary>
+        public bool AcceptedByDecision => true;
+
         public string Guidance(PolicyRuleElement rule) =>
             "The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. " +
             "To change or remove one, add a new API version, or deprecate it first; preview versions may change freely.";
@@ -113,7 +116,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             var current = now.Find(was.Id) is { } found && found.Has(HttpSettings) ? found : null;
             var after = current is null ? null : EndpointShape.Of(now, current);
             var moved = after is null || after.Verb != before.Verb || after.Route != before.Route;
-            void Report(string key, string message) => violations.Add(RuleViolation.Of(ServicesDesigner, anchor, was.Name, key, message));
+            void Report(string key, string happened, string fix) => violations.Add(Break(anchor, was.Name, key, happened, fix));
 
             IEnumerable<Version> versions = before.Versions.Count == 0 ? new[] { Version.None } : before.Versions.Where(x => !x.Preview);
             foreach (var version in versions)
@@ -126,7 +129,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 var label = version == Version.None ? before.Label : $"{before.Label} (version {version.Name})";
                 var where = after is null ? "is gone" : $"is now `{after.Verb} {after.Shown}`" + (moved ? "" : $" without version {version.Name}");
                 Report($"removed {before.Verb} {before.Route}{(version == Version.None ? "" : " v" + version.Key)}",
-                    $"{label} ({was.Name}) was there at `{at}` and {where}, so a client calling it breaks. Put it back; to retire it, mark its version deprecated first and remove it once that has shipped.");
+                    $"{label} ({was.Name}) was there at `{at}` and {where}, so a client calling it breaks.",
+                    "Put it back; to retire it, mark its version deprecated first and remove it once that has shipped.");
             }
 
             if (moved)
@@ -140,7 +144,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             {
                 if (!after!.Request.TryGetValue(field, out var neu))
                 {
-                    Report($"{key} request {field} removed", $"{name} no longer takes `{old.Wire}` ({old.Source}), which it took at `{at}`, so a client sending it breaks. Put it back.");
+                    Report($"{key} request {field} removed", $"{name} no longer takes `{old.Wire}` ({old.Source}), which it took at `{at}`, so a client sending it breaks.", "Put it back.");
                     continue;
                 }
 
@@ -149,7 +153,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
             foreach (var (field, added) in after!.Request.Where(x => !before.Request.ContainsKey(x.Key) && x.Value.Required))
             {
-                Report($"{key} request {field} required", $"{name} now requires `{added.Wire}` ({added.Source}), so a client that doesn't send it breaks. Make it optional (nullable).");
+                Report($"{key} request {field} required", $"{name} now requires `{added.Wire}` ({added.Source}), so a client that doesn't send it breaks.", "Make it optional (nullable).");
             }
 
             if (before.Response is { } response)
@@ -162,36 +166,36 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         /// A field or value as it was and as it is: what may change depends on the direction (decision 8). A request may gain
         /// optional fields, and a field may become optional; a response may gain any field, and a field may become required.
         /// </summary>
-        private static void Compare(Field old, Field neu, bool request, string key, string what, string at, Action<string, string> report)
+        private static void Compare(Field old, Field neu, bool request, string key, string what, string at, Action<string, string, string> report)
         {
-            void Break(string change, string message) => report($"{key} {change}", $"{what} {message}");
+            void Break(string change, string happened, string fix) => report($"{key} {change}", $"{what} {happened}", fix);
 
             if (request && old.Source != neu.Source)
             {
-                Break("source", $"is sent in the {neu.Source} now, and in the {old.Source} at `{at}`, so a client sending it as before breaks. Send it where it was.");
+                Break("source", $"is sent in the {neu.Source} now, and in the {old.Source} at `{at}`, so a client sending it as before breaks.", "Send it where it was.");
                 return;
             }
 
             if (old.Type.Describe() != neu.Type.Describe())
             {
-                Break("type", $"is `{neu.Type.Describe()}` now, and was `{old.Type.Describe()}` at `{at}`, so a client using it as before breaks. Keep its type, and add a new field for the new one.");
+                Break("type", $"is `{neu.Type.Describe()}` now, and was `{old.Type.Describe()}` at `{at}`, so a client using it as before breaks.", "Keep its type, and add a new field for the new one.");
                 return;
             }
 
             if (request && !old.Required && neu.Required)
             {
-                Break("required", $"is required now, and was optional at `{at}`, so a client that doesn't send it breaks. Keep it optional (nullable).");
+                Break("required", $"is required now, and was optional at `{at}`, so a client that doesn't send it breaks.", "Keep it optional (nullable).");
             }
             else if (!request && old.Required && !neu.Required)
             {
-                Break("nullable", $"may be null now, and never was at `{at}`, so a client reading it as before breaks. Keep it required.");
+                Break("nullable", $"may be null now, and never was at `{at}`, so a client reading it as before breaks.", "Keep it required.");
             }
 
             foreach (var (name, field) in old.Type.Fields)
             {
                 if (!neu.Type.Fields.TryGetValue(name, out var now))
                 {
-                    Break($"{name} removed", $"has no `{field.Wire}` now, which it had at `{at}`, so a client {(request ? "sending" : "reading")} it breaks. Put it back.");
+                    Break($"{name} removed", $"has no `{field.Wire}` now, which it had at `{at}`, so a client {(request ? "sending" : "reading")} it breaks.", "Put it back.");
                     continue;
                 }
 
@@ -202,15 +206,22 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             {
                 foreach (var (name, field) in neu.Type.Fields.Where(x => !old.Type.Fields.ContainsKey(x.Key) && x.Value.Required))
                 {
-                    Break($"{name} required", $"requires `{field.Wire}` now, so a client that doesn't send it breaks. Make it optional (nullable).");
+                    Break($"{name} required", $"requires `{field.Wire}` now, so a client that doesn't send it breaks.", "Make it optional (nullable).");
                 }
 
                 foreach (var literal in old.Type.Literals.Where(x => !neu.Type.Literals.Contains(x)))
                 {
-                    Break($"{literal} removed", $"no longer takes `{literal}`, so a client sending it breaks. Put the value back.");
+                    Break($"{literal} removed", $"no longer takes `{literal}`, so a client sending it breaks.", "Put the value back.");
                 }
             }
         }
+
+        /// <summary>
+        /// A break of a contract, as a violation of its model element: its message is what happened then what to do, and a
+        /// decision accepting it records what happened alone.
+        /// </summary>
+        private static RuleViolation Break(string anchor, string name, string key, string happened, string fix) =>
+            RuleViolation.Of(ServicesDesigner, anchor, name, key, $"{happened} {fix}") with { Description = happened };
 
         /// <summary>
         /// A message (decision 26): a removed or changed field breaks it only where a subscriber in the solution reads it, which
@@ -228,11 +239,12 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 return;
             }
 
-            void Report(string key, string message) => violations.Add(RuleViolation.Of(ServicesDesigner, anchor, was.Name, key, message));
+            void Report(string key, string happened, string fix) => violations.Add(Break(anchor, was.Name, key, happened, fix));
             if (now.Find(was.Id) is not { } current)
             {
                 Report($"removed message {was.Name}",
-                    $"`{was.Name}` was there at `{at}` and is gone, and {Names(subscribers)} {(subscribers.Count == 1 ? "subscribes" : "subscribe")} to it, so {(subscribers.Count == 1 ? "its" : "their")} handling breaks. Put it back, or take the subscriptions out first.");
+                    $"`{was.Name}` was there at `{at}` and is gone, and {Names(subscribers)} {(subscribers.Count == 1 ? "subscribes" : "subscribe")} to it, so {(subscribers.Count == 1 ? "its" : "their")} handling breaks.",
+                    "Put it back, or take the subscriptions out first.");
                 return;
             }
 
@@ -240,7 +252,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                 $"message {was.Name}", $"`{was.Name}`", subscribers, at, Report);
         }
 
-        private static void Message(Shape old, Shape neu, string key, string what, IReadOnlyList<Subscriber> subscribers, string at, Action<string, string> report)
+        private static void Message(Shape old, Shape neu, string key, string what, IReadOnlyList<Subscriber> subscribers, string at, Action<string, string, string> report)
         {
             foreach (var (name, field) in old.Fields)
             {
@@ -250,7 +262,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                     if (readers.Count > 0)
                     {
                         report($"{key} {name} removed",
-                            $"{what} has no `{field.Wire}` now, which it had at `{at}`, and {Names(readers)} {(readers.Count == 1 ? "reads" : "read")} it, so {(readers.Count == 1 ? "its" : "their")} handling breaks. Put it back, or take it out of {(readers.Count == 1 ? "that subscriber's copy" : "those subscribers' copies")} first.");
+                            $"{what} has no `{field.Wire}` now, which it had at `{at}`, and {Names(readers)} {(readers.Count == 1 ? "reads" : "read")} it, so {(readers.Count == 1 ? "its" : "their")} handling breaks.",
+                            $"Put it back, or take it out of {(readers.Count == 1 ? "that subscriber's copy" : "those subscribers' copies")} first.");
                     }
 
                     continue;
@@ -262,7 +275,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
                     {
                         var change = field.Type.Describe() != now.Type.Describe() ? $"is `{now.Type.Describe()}` now, and was `{field.Type.Describe()}`" : "may be null now, and never was";
                         report($"{key} {name} changed",
-                            $"{what}'s `{field.Wire}` {change} at `{at}`, and {Names(readers)} {(readers.Count == 1 ? "reads" : "read")} it, so {(readers.Count == 1 ? "its" : "their")} handling breaks. Keep it as it was, and add a new field for the new one.");
+                            $"{what}'s `{field.Wire}` {change} at `{at}`, and {Names(readers)} {(readers.Count == 1 ? "reads" : "read")} it, so {(readers.Count == 1 ? "its" : "their")} handling breaks.",
+                            "Keep it as it was, and add a new field for the new one.");
                     }
 
                     continue;

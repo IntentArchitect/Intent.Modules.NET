@@ -4,239 +4,7 @@
   <name>Codebase Structure Extension</name>
   <designerReferences />
   <packageSettings />
-  <packageExtensions>
-    <packageExtension type="Root Folder" typeId="07e7b690-a59d-4b72-8440-4308a121d32c">
-      <requiredPackages />
-      <contextMenuOptions>
-        <createElement order="-1" type="element">
-          <text>New Banned API</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
-          <specializationType>Banned API</specializationType>
-          <specializationTypeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</specializationTypeId>
-          <defaultName>Banned API</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Dependency Restriction</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Dependency Restriction</specializationType>
-          <specializationTypeId>552c9bf5-adc5-4e38-80d3-3914974b099a</specializationTypeId>
-          <defaultName>Dependency Restriction</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Packages</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>New Packages</specializationType>
-          <specializationTypeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</specializationTypeId>
-          <defaultName>New Packages</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Protected Files</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
-          <specializationType>Protected Files</specializationType>
-          <specializationTypeId>8604140c-a00d-4036-a2bc-de3bb833c562</specializationTypeId>
-          <defaultName>Protected Files</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Contract Compatibility</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Contract Compatibility</specializationType>
-          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
-          <defaultName>Contract Compatibility</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Naming and Placement</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
-          <specializationType>Naming and Placement</specializationType>
-          <specializationTypeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</specializationTypeId>
-          <defaultName>Naming and Placement</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Required Shape</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
-          <specializationType>Required Shape</specializationType>
-          <specializationTypeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</specializationTypeId>
-          <defaultName>Required Shape</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Endpoint Security</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Endpoint Security</specializationType>
-          <specializationTypeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</specializationTypeId>
-          <defaultName>Endpoint Security</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Read-Only Queries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Read-Only Queries</specializationType>
-          <specializationTypeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</specializationTypeId>
-          <defaultName>Read-Only Queries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Aggregate Boundaries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Aggregate Boundaries</specializationType>
-          <specializationTypeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</specializationTypeId>
-          <defaultName>Aggregate Boundaries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Suppressions Need a Reason</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>Suppressions Need a Reason</specializationType>
-          <specializationTypeId>9673d241-ad22-4cbb-8c03-7acbc628441d</specializationTypeId>
-          <defaultName>Suppressions Need a Reason</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New No Placeholders</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
-          <specializationType>No Placeholders</specializationType>
-          <specializationTypeId>29184e2b-be29-4659-b167-f470403da952</specializationTypeId>
-          <defaultName>No Placeholders</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New No Swallowed Exceptions</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>No Swallowed Exceptions</specializationType>
-          <specializationTypeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</specializationTypeId>
-          <defaultName>No Swallowed Exceptions</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-      </contextMenuOptions>
-      <creationOptions>
-        <option order="-1" type="element">
-          <text>New Banned API</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
-          <specializationType>Banned API</specializationType>
-          <specializationTypeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</specializationTypeId>
-          <defaultName>Banned API</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Dependency Restriction</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Dependency Restriction</specializationType>
-          <specializationTypeId>552c9bf5-adc5-4e38-80d3-3914974b099a</specializationTypeId>
-          <defaultName>Dependency Restriction</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Packages</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>New Packages</specializationType>
-          <specializationTypeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</specializationTypeId>
-          <defaultName>New Packages</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Protected Files</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
-          <specializationType>Protected Files</specializationType>
-          <specializationTypeId>8604140c-a00d-4036-a2bc-de3bb833c562</specializationTypeId>
-          <defaultName>Protected Files</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Contract Compatibility</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Contract Compatibility</specializationType>
-          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
-          <defaultName>Contract Compatibility</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Naming and Placement</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
-          <specializationType>Naming and Placement</specializationType>
-          <specializationTypeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</specializationTypeId>
-          <defaultName>Naming and Placement</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Required Shape</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
-          <specializationType>Required Shape</specializationType>
-          <specializationTypeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</specializationTypeId>
-          <defaultName>Required Shape</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Endpoint Security</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Endpoint Security</specializationType>
-          <specializationTypeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</specializationTypeId>
-          <defaultName>Endpoint Security</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Read-Only Queries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Read-Only Queries</specializationType>
-          <specializationTypeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</specializationTypeId>
-          <defaultName>Read-Only Queries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Aggregate Boundaries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Aggregate Boundaries</specializationType>
-          <specializationTypeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</specializationTypeId>
-          <defaultName>Aggregate Boundaries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New Suppressions Need a Reason</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>Suppressions Need a Reason</specializationType>
-          <specializationTypeId>9673d241-ad22-4cbb-8c03-7acbc628441d</specializationTypeId>
-          <defaultName>Suppressions Need a Reason</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New No Placeholders</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
-          <specializationType>No Placeholders</specializationType>
-          <specializationTypeId>29184e2b-be29-4659-b167-f470403da952</specializationTypeId>
-          <defaultName>No Placeholders</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-        <option order="-1" type="element">
-          <text>New No Swallowed Exceptions</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>No Swallowed Exceptions</specializationType>
-          <specializationTypeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</specializationTypeId>
-          <defaultName>No Swallowed Exceptions</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </option>
-      </creationOptions>
-      <scriptOptions />
-      <typeOrder>
-        <type order="-1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
-        <type order="-1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
-        <type order="-1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
-        <type order="-1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
-        <type order="-1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
-        <type order="-1" type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
-        <type order="-1" type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
-        <type order="-1" type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
-        <type order="-1" type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
-        <type order="-1" type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
-        <type order="-1" type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
-        <type order="-1" type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
-        <type order="-1" type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
-      </typeOrder>
-    </packageExtension>
-  </packageExtensions>
+  <packageExtensions />
   <elementSettings>
     <elementSetting type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61">
       <comment>Aggregates refer to each other by id: no entity holds another aggregate's entity, and only an aggregate's root has a repository.</comment>
@@ -271,6 +39,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d">
+      <comment>Code under here never uses the listed types or members, and uses what Use Instead names.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Banned API" ? "Banned API" : `Banned API: ${n}`;</displayFunction>
@@ -303,6 +72,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381">
+      <comment>The HTTP endpoints and messages whose code is under here change only additively since the default branch, so clients and subscribers built against them keep working.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Contract Compatibility" ? "Contract Compatibility" : `Contract Compatibility: ${n}`;</displayFunction>
@@ -334,6 +104,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a">
+      <comment>Code under here never uses the listed namespaces, packages or projects.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Dependency Restriction" ? "Dependency Restriction" : `Dependency Restriction: ${n}`;</displayFunction>
@@ -398,6 +169,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3">
+      <comment>The code under here is one layer: it may use its own code, the Layers it May Depend On, and code in no Layer.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Layer" ? "Layer" : `Layer: ${n}`;</displayFunction>
@@ -471,6 +243,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5">
+      <comment>Each package a project under here takes on since the default branch needs a person's approval, or must be on the Allowed list.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "New Packages" ? "New Packages" : `New Packages: ${n}`;</displayFunction>
@@ -567,6 +340,7 @@
       <mappingSettings />
     </elementSetting>
     <elementSetting type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562">
+      <comment>Files under here, narrowed by the Filter, change since the default branch only as Protection allows.</comment>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const n = element.getName(); return !n || n === "Protected Files" ? "Protected Files" : `Protected Files: ${n}`;</displayFunction>
@@ -727,9 +501,9 @@
     </elementSetting>
   </elementSettings>
   <elementExtensions>
-    <elementExtension type="Azure Functions Project" typeId="73e51385-5e20-4e2c-aa0b-6eb2dc8de52e">
+    <elementExtension type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698">
       <contextMenuOptions>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Banned API</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
           <specializationType>Banned API</specializationType>
@@ -737,7 +511,7 @@
           <defaultName>Banned API</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Dependency Restriction</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
           <specializationType>Dependency Restriction</specializationType>
@@ -745,7 +519,7 @@
           <defaultName>Dependency Restriction</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Packages</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
           <specializationType>New Packages</specializationType>
@@ -753,7 +527,7 @@
           <defaultName>New Packages</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Protected Files</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
           <specializationType>Protected Files</specializationType>
@@ -761,15 +535,16 @@
           <defaultName>Protected Files</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Layer</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+          <isOptionVisibleFunction>const p = element.getParent(); return !!p &amp;&amp; p.id !== element.getPackage().id;</isOptionVisibleFunction>
           <specializationType>Layer</specializationType>
           <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
           <defaultName>Layer</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Contract Compatibility</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
           <specializationType>Contract Compatibility</specializationType>
@@ -777,15 +552,16 @@
           <defaultName>Contract Compatibility</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Slices</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMi4xIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMS4yIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
+          <isOptionVisibleFunction>const p = element.getParent(); return !!p &amp;&amp; p.id !== element.getPackage().id;</isOptionVisibleFunction>
           <specializationType>Slices</specializationType>
           <specializationTypeId>03af1b57-ff73-41fc-8387-7d9bc9ad581b</specializationTypeId>
           <defaultName>Slices</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Naming and Placement</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
           <specializationType>Naming and Placement</specializationType>
@@ -793,7 +569,7 @@
           <defaultName>Naming and Placement</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Required Shape</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
           <specializationType>Required Shape</specializationType>
@@ -801,7 +577,7 @@
           <defaultName>Required Shape</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Endpoint Security</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
           <specializationType>Endpoint Security</specializationType>
@@ -809,7 +585,7 @@
           <defaultName>Endpoint Security</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Read-Only Queries</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
           <specializationType>Read-Only Queries</specializationType>
@@ -817,7 +593,7 @@
           <defaultName>Read-Only Queries</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Aggregate Boundaries</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
           <specializationType>Aggregate Boundaries</specializationType>
@@ -825,7 +601,7 @@
           <defaultName>Aggregate Boundaries</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New Suppressions Need a Reason</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
           <specializationType>Suppressions Need a Reason</specializationType>
@@ -833,7 +609,7 @@
           <defaultName>Suppressions Need a Reason</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New No Placeholders</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
           <specializationType>No Placeholders</specializationType>
@@ -841,7 +617,7 @@
           <defaultName>No Placeholders</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
-        <createElement order="1" type="element">
+        <createElement type="element">
           <text>New No Swallowed Exceptions</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
           <specializationType>No Swallowed Exceptions</specializationType>
@@ -851,453 +627,28 @@
         </createElement>
       </contextMenuOptions>
       <typeOrder>
-        <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
-        <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
-        <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
-        <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
-        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
-        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
-        <type order="1" type="Slices" typeId="03af1b57-ff73-41fc-8387-7d9bc9ad581b" />
-        <type order="1" type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
-        <type order="1" type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
-        <type order="1" type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
-        <type order="1" type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
-        <type order="1" type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
-        <type order="1" type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
-        <type order="1" type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
-        <type order="1" type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
-      </typeOrder>
-      <mappingSettings />
-    </elementExtension>
-    <elementExtension type="C# Project (.NET)" typeId="8e9e6693-2888-4f48-a0d6-0f163baab740">
-      <contextMenuOptions>
-        <createElement order="1" type="element">
-          <text>New Banned API</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
-          <specializationType>Banned API</specializationType>
-          <specializationTypeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</specializationTypeId>
-          <defaultName>Banned API</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Dependency Restriction</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Dependency Restriction</specializationType>
-          <specializationTypeId>552c9bf5-adc5-4e38-80d3-3914974b099a</specializationTypeId>
-          <defaultName>Dependency Restriction</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Packages</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>New Packages</specializationType>
-          <specializationTypeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</specializationTypeId>
-          <defaultName>New Packages</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Protected Files</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
-          <specializationType>Protected Files</specializationType>
-          <specializationTypeId>8604140c-a00d-4036-a2bc-de3bb833c562</specializationTypeId>
-          <defaultName>Protected Files</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Layer</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
-          <specializationType>Layer</specializationType>
-          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
-          <defaultName>Layer</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Contract Compatibility</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Contract Compatibility</specializationType>
-          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
-          <defaultName>Contract Compatibility</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Slices</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMi4xIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMS4yIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Slices</specializationType>
-          <specializationTypeId>03af1b57-ff73-41fc-8387-7d9bc9ad581b</specializationTypeId>
-          <defaultName>Slices</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Naming and Placement</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
-          <specializationType>Naming and Placement</specializationType>
-          <specializationTypeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</specializationTypeId>
-          <defaultName>Naming and Placement</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Required Shape</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
-          <specializationType>Required Shape</specializationType>
-          <specializationTypeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</specializationTypeId>
-          <defaultName>Required Shape</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Endpoint Security</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Endpoint Security</specializationType>
-          <specializationTypeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</specializationTypeId>
-          <defaultName>Endpoint Security</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Read-Only Queries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Read-Only Queries</specializationType>
-          <specializationTypeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</specializationTypeId>
-          <defaultName>Read-Only Queries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Aggregate Boundaries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Aggregate Boundaries</specializationType>
-          <specializationTypeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</specializationTypeId>
-          <defaultName>Aggregate Boundaries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Suppressions Need a Reason</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>Suppressions Need a Reason</specializationType>
-          <specializationTypeId>9673d241-ad22-4cbb-8c03-7acbc628441d</specializationTypeId>
-          <defaultName>Suppressions Need a Reason</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New No Placeholders</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
-          <specializationType>No Placeholders</specializationType>
-          <specializationTypeId>29184e2b-be29-4659-b167-f470403da952</specializationTypeId>
-          <defaultName>No Placeholders</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New No Swallowed Exceptions</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>No Swallowed Exceptions</specializationType>
-          <specializationTypeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</specializationTypeId>
-          <defaultName>No Swallowed Exceptions</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-      </contextMenuOptions>
-      <typeOrder>
-        <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
-        <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
-        <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
-        <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
-        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
-        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
-        <type order="1" type="Slices" typeId="03af1b57-ff73-41fc-8387-7d9bc9ad581b" />
-        <type order="1" type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
-        <type order="1" type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
-        <type order="1" type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
-        <type order="1" type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
-        <type order="1" type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
-        <type order="1" type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
-        <type order="1" type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
-        <type order="1" type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
-      </typeOrder>
-      <mappingSettings />
-    </elementExtension>
-    <elementExtension type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
-      <contextMenuOptions>
-        <createElement order="-1" type="element">
-          <text>New Banned API</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
-          <specializationType>Banned API</specializationType>
-          <specializationTypeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</specializationTypeId>
-          <defaultName>Banned API</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Dependency Restriction</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Dependency Restriction</specializationType>
-          <specializationTypeId>552c9bf5-adc5-4e38-80d3-3914974b099a</specializationTypeId>
-          <defaultName>Dependency Restriction</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Packages</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>New Packages</specializationType>
-          <specializationTypeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</specializationTypeId>
-          <defaultName>New Packages</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Protected Files</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
-          <specializationType>Protected Files</specializationType>
-          <specializationTypeId>8604140c-a00d-4036-a2bc-de3bb833c562</specializationTypeId>
-          <defaultName>Protected Files</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Layer</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
-          <specializationType>Layer</specializationType>
-          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
-          <defaultName>Layer</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Contract Compatibility</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Contract Compatibility</specializationType>
-          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
-          <defaultName>Contract Compatibility</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Slices</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMi4xIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMS4yIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Slices</specializationType>
-          <specializationTypeId>03af1b57-ff73-41fc-8387-7d9bc9ad581b</specializationTypeId>
-          <defaultName>Slices</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Naming and Placement</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
-          <specializationType>Naming and Placement</specializationType>
-          <specializationTypeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</specializationTypeId>
-          <defaultName>Naming and Placement</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Required Shape</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
-          <specializationType>Required Shape</specializationType>
-          <specializationTypeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</specializationTypeId>
-          <defaultName>Required Shape</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Endpoint Security</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Endpoint Security</specializationType>
-          <specializationTypeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</specializationTypeId>
-          <defaultName>Endpoint Security</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Read-Only Queries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Read-Only Queries</specializationType>
-          <specializationTypeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</specializationTypeId>
-          <defaultName>Read-Only Queries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Aggregate Boundaries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Aggregate Boundaries</specializationType>
-          <specializationTypeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</specializationTypeId>
-          <defaultName>Aggregate Boundaries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New Suppressions Need a Reason</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>Suppressions Need a Reason</specializationType>
-          <specializationTypeId>9673d241-ad22-4cbb-8c03-7acbc628441d</specializationTypeId>
-          <defaultName>Suppressions Need a Reason</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New No Placeholders</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
-          <specializationType>No Placeholders</specializationType>
-          <specializationTypeId>29184e2b-be29-4659-b167-f470403da952</specializationTypeId>
-          <defaultName>No Placeholders</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="-1" type="element">
-          <text>New No Swallowed Exceptions</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>No Swallowed Exceptions</specializationType>
-          <specializationTypeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</specializationTypeId>
-          <defaultName>No Swallowed Exceptions</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-      </contextMenuOptions>
-      <typeOrder>
-        <type order="-1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
-        <type order="-1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
-        <type order="-1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
-        <type order="-1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
-        <type order="-1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
-        <type order="-1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
-        <type order="-1" type="Slices" typeId="03af1b57-ff73-41fc-8387-7d9bc9ad581b" />
-        <type order="-1" type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
-        <type order="-1" type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
-        <type order="-1" type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
-        <type order="-1" type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
-        <type order="-1" type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
-        <type order="-1" type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
-        <type order="-1" type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
-        <type order="-1" type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
-      </typeOrder>
-      <mappingSettings />
-    </elementExtension>
-    <elementExtension type="JavaScript Project" typeId="69af0b31-9d69-4b5a-a6a2-fc9314f11d92">
-      <contextMenuOptions>
-        <createElement order="1" type="element">
-          <text>New Banned API</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjYiIHI9IjYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjxwYXRoIGQ9Ik0yMC4zMyAyMy45MyAyOS42NyAzMy4yNyIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMuNCIvPjwvc3ZnPgo=" />
-          <specializationType>Banned API</specializationType>
-          <specializationTypeId>668620e1-5dd6-473a-b89a-1f4402a0b77d</specializationTypeId>
-          <defaultName>Banned API</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Dependency Restriction</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcgMjguNWg3IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTIxIDI0LjUgNCA0LTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMSAyMi41djEyIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Dependency Restriction</specializationType>
-          <specializationTypeId>552c9bf5-adc5-4e38-80d3-3914974b099a</specializationTypeId>
-          <defaultName>Dependency Restriction</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Packages</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSIxOC41IiB5PSIyMiIgd2lkdGg9IjEzIiBoZWlnaHQ9IjEyLjUiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI1IDIydjUuNSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-          <specializationType>New Packages</specializationType>
-          <specializationTypeId>2fc47175-c3f6-4c9b-8c78-05eea6094ce5</specializationTypeId>
-          <defaultName>New Packages</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Protected Files</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjEgMjd2LTIuNWE0IDQgMCAwIDEgOCAwVjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjE4LjUiIHk9IjI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSI4LjUiIHJ4PSIxLjgiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4K" />
-          <specializationType>Protected Files</specializationType>
-          <specializationTypeId>8604140c-a00d-4036-a2bc-de3bb833c562</specializationTypeId>
-          <defaultName>Protected Files</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Layer</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMSAzOSAxOC41IDI1IDI2IDExIDE4LjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDI1LjUgMjUgMzMgMzkgMjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMyLjUgMjUgNDAgMzkgMzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
-          <specializationType>Layer</specializationType>
-          <specializationTypeId>428787f4-7bb5-4910-bb4e-2d4d4e9c97f3</specializationTypeId>
-          <defaultName>Layer</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Contract Compatibility</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjIuNXYxMU0xOS41IDI4aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
-          <specializationType>Contract Compatibility</specializationType>
-          <specializationTypeId>894de388-8f0e-47d2-854b-71996c1b5381</specializationTypeId>
-          <defaultName>Contract Compatibility</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Slices</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMi4xIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIzMS4yIiB5PSIxMyIgd2lkdGg9IjUuOCIgaGVpZ2h0PSIyNCIgcng9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Slices</specializationType>
-          <specializationTypeId>03af1b57-ff73-41fc-8387-7d9bc9ad581b</specializationTypeId>
-          <defaultName>Slices</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Naming and Placement</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMzUuNXMtNi02LjItNi0xMC41YTYgNiAwIDAgMSAxMiAwYzAgNC4zLTYgMTAuNS02IDEwLjVaIiBmaWxsPSIjMzczMGEzIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMi4yIiBmaWxsPSIjZmZmIi8+PC9zdmc+" />
-          <specializationType>Naming and Placement</specializationType>
-          <specializationTypeId>558f85ac-881d-4ee0-9a94-8f17a1c5cf26</specializationTypeId>
-          <defaultName>Naming and Placement</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Required Shape</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJsNS42IDMuMjV2Ni41TDI1IDM1bC01LjYtMy4yNXYtNi41WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzczMGEzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" />
-          <specializationType>Required Shape</specializationType>
-          <specializationTypeId>e4362c9d-53f7-4d1c-a6c5-fb6442f871c3</specializationTypeId>
-          <defaultName>Required Shape</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Endpoint Security</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjEuNWw2LjUgMi41djQuNWMwIDQtMi44IDYuNi02LjUgOC0zLjctMS40LTYuNS00LTYuNS04VjI0WiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Endpoint Security</specializationType>
-          <specializationTypeId>8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5</specializationTypeId>
-          <defaultName>Endpoint Security</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Read-Only Queries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYuNSAyOC41czMuMi01LjUgOC41LTUuNSA4LjUgNS41IDguNSA1LjUtMy4yIDUuNS04LjUgNS41LTguNS01LjUtOC41LTUuNVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzM3MzBhMyIvPjwvc3ZnPg==" />
-          <specializationType>Read-Only Queries</specializationType>
-          <specializationTypeId>1bab7c65-139b-4a6d-8538-5c500e1ae3ee</specializationTypeId>
-          <defaultName>Read-Only Queries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Aggregate Boundaries</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjUiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI1IiByPSIyIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIyNSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNiIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iMjUiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" />
-          <specializationType>Aggregate Boundaries</specializationType>
-          <specializationTypeId>7de5fc51-aba6-46cc-9e3d-93f789009e61</specializationTypeId>
-          <defaultName>Aggregate Boundaries</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New Suppressions Need a Reason</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTggMjIuNWgxNGExLjUgMS41IDAgMCAxIDEuNSAxLjV2N2ExLjUgMS41IDAgMCAxLTEuNSAxLjVoLThsLTQgMy41di0zLjVIMThhMS41IDEuNSAwIDAgMS0xLjUtMS41di03YTEuNSAxLjUgMCAwIDEgMS41LTEuNVoiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>Suppressions Need a Reason</specializationType>
-          <specializationTypeId>9673d241-ad22-4cbb-8c03-7acbc628441d</specializationTypeId>
-          <defaultName>Suppressions Need a Reason</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New No Placeholders</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMTguNSAyOC41IDQuNSA0LjUgOC41LTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" />
-          <specializationType>No Placeholders</specializationType>
-          <specializationTypeId>29184e2b-be29-4659-b167-f470403da952</specializationTypeId>
-          <defaultName>No Placeholders</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-        <createElement order="1" type="element">
-          <text>New No Swallowed Exceptions</text>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEzIiB5PSIxMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDE2LjVoMTQiIHN0cm9rZT0iIzM3MzBhMyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgMjJ2Ny41IiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjM0IiByPSIyLjEiIGZpbGw9IiMzNzMwYTMiLz48L3N2Zz4=" />
-          <specializationType>No Swallowed Exceptions</specializationType>
-          <specializationTypeId>8a63e8c4-6ccd-43af-b4e3-c648ef8e83db</specializationTypeId>
-          <defaultName>No Swallowed Exceptions</defaultName>
-          <allowMultiple>true</allowMultiple>
-        </createElement>
-      </contextMenuOptions>
-      <typeOrder>
-        <type order="1" type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
-        <type order="1" type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
-        <type order="1" type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
-        <type order="1" type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
-        <type order="1" type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
-        <type order="1" type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
-        <type order="1" type="Slices" typeId="03af1b57-ff73-41fc-8387-7d9bc9ad581b" />
-        <type order="1" type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
-        <type order="1" type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
-        <type order="1" type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
-        <type order="1" type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
-        <type order="1" type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
-        <type order="1" type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
-        <type order="1" type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
-        <type order="1" type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
+        <type type="Banned API" typeId="668620e1-5dd6-473a-b89a-1f4402a0b77d" />
+        <type type="Dependency Restriction" typeId="552c9bf5-adc5-4e38-80d3-3914974b099a" />
+        <type type="New Packages" typeId="2fc47175-c3f6-4c9b-8c78-05eea6094ce5" />
+        <type type="Protected Files" typeId="8604140c-a00d-4036-a2bc-de3bb833c562" />
+        <type type="Layer" typeId="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" />
+        <type type="Contract Compatibility" typeId="894de388-8f0e-47d2-854b-71996c1b5381" />
+        <type type="Slices" typeId="03af1b57-ff73-41fc-8387-7d9bc9ad581b" />
+        <type type="Naming and Placement" typeId="558f85ac-881d-4ee0-9a94-8f17a1c5cf26" />
+        <type type="Required Shape" typeId="e4362c9d-53f7-4d1c-a6c5-fb6442f871c3" />
+        <type type="Endpoint Security" typeId="8ddff5fa-c4a8-4f9c-8c84-d3d4960b43b5" />
+        <type type="Read-Only Queries" typeId="1bab7c65-139b-4a6d-8538-5c500e1ae3ee" />
+        <type type="Aggregate Boundaries" typeId="7de5fc51-aba6-46cc-9e3d-93f789009e61" />
+        <type type="Suppressions Need a Reason" typeId="9673d241-ad22-4cbb-8c03-7acbc628441d" />
+        <type type="No Placeholders" typeId="29184e2b-be29-4659-b167-f470403da952" />
+        <type type="No Swallowed Exceptions" typeId="8a63e8c4-6ccd-43af-b4e3-c648ef8e83db" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
   </elementExtensions>
   <associationSettings>
     <associationSetting type="May Depend On" typeId="6e6c4b1a-3a48-462e-9da0-fba7f182c5c0">
+      <comment>This Layer's code may use the code of the Layer it points to.</comment>
       <sourceEnd type="Dependent Layer" typeId="6728a5ba-8493-448b-89d5-51f7ce4bdff2">
         <nameAccessibilityMode>hidden</nameAccessibilityMode>
         <allowSorting>true</allowSorting>

@@ -43,6 +43,14 @@ public interface IDriftExtension
     /// </summary>
     IEnumerable<IPackageFiles> PackageFiles => [];
 
+    /// <summary>
+    /// The files its ecosystem's own tools write and read, which state nothing a designer models, as globs from the output
+    /// folder that the Drift Scope's matcher takes (<c>**/Properties/launchSettings.json</c>): an IDE's launch profiles, a
+    /// framework's settings, a package manager's lock file. Nothing reads them, and they aren't <c>scope/unread</c>, wherever
+    /// a stack's tools put them.
+    /// </summary>
+    IEnumerable<string> ToolFiles => [];
+
     /// <summary>Readers run over the in-scope code once the language readers have built the graph.</summary>
     IEnumerable<ICodeReader> Readers => [];
 
@@ -121,6 +129,13 @@ public interface IOptInRule
     /// Rule Exceptions. Null for the engine's stock rules, which Must Be Modelled's What turns on.
     /// </summary>
     string? RuleType => null;
+
+    /// <summary>
+    /// The choice in a Must Be Modelled rule's What that turns the rule on, as it turns the engine's own rules of that kind on:
+    /// <c>Interactions</c> for a module's rule that finds interactions its designer's links could state. Null for a rule its
+    /// <see cref="RuleType"/> turns on, and for the engine's own, which know their choice.
+    /// </summary>
+    string? What => null;
 
     /// <summary>
     /// A module's own rule type as the architecture guidance file states it (<see cref="IPolicyRule.Guidance"/>): what must

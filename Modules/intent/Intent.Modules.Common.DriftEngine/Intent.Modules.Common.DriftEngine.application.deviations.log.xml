@@ -2,6 +2,15 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#d07782de-f1dc-422f-8a46-3cf013ed9901</correlationId>
+      <path>FactoryExtensions/DriftEngineReporter.cs</path>
+      <count>7</count>
+      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
+      <updatedAt>2026-12-06T17:25:26.7115954Z</updatedAt>
+      <deviationsHash>8217E7A9C24A61BAFEB7A06EA70DC8766EE98BCB2678AF618715A288CA4F0DA1</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#a522f599-129d-4f12-95ce-06cccfe8c011</correlationId>
       <path>Migrations/Migration_02_00_00_Pre_00.cs</path>
       <count>4</count>
@@ -9,6 +18,15 @@
       <updatedByDisplayName>Joel Turner</updatedByDisplayName>
       <updatedAt>2026-12-04T18:07:19.8771115Z</updatedAt>
       <deviationsHash>0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#367ff4d0-8634-4c9b-9988-972c269c5b06</correlationId>
+      <path>Templates/ArchitectureGuidance/ArchitectureGuidanceTemplatePartial.cs</path>
+      <count>4</count>
+      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
+      <updatedAt>2026-12-06T17:25:26.7119007Z</updatedAt>
+      <deviationsHash>EE1DCFA951278008C3A5BCF37D50291AD5DAE4BAD924766BE89B70C0D24ED4E3</deviationsHash>
     </file>
   </files>
 </deviationsLog>

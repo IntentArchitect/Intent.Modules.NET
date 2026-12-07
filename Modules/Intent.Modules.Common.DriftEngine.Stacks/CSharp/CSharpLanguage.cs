@@ -21,6 +21,22 @@ public sealed class CSharpExtension : IDriftExtension
 
     public IEnumerable<IPackageFiles> PackageFiles => [new NuGetPackages()];
 
+    /// <summary>
+    /// What .NET's SDK, MSBuild, Visual Studio and the hosting model write and read: launch profiles, publish profiles and
+    /// connected services, app and host settings, solution and MSBuild files, the SDK's and NuGet's settings and lock file,
+    /// test and analyzer settings, resources, and a project's request scratch file.
+    /// </summary>
+    public IEnumerable<string> ToolFiles =>
+    [
+        "**/Properties/launchSettings.json", "**/Properties/PublishProfiles/**", "**/Properties/serviceDependencies*.json",
+        "**/Properties/ServiceDependencies/**", "**/Properties/*.settings",
+        "**/appsettings.json", "**/appsettings.*.json", "**/host.json", "**/local.settings.json", "**/web.config", "**/app.config",
+        "**/libman.json",
+        "**/*.sln", "**/*.slnx", "**/*.slnf", "**/*.props", "**/*.targets",
+        "**/global.json", "**/nuget.config", "**/packages.lock.json", "**/dotnet-tools.json",
+        "**/*.runsettings", "**/*.ruleset", "**/stylecop.json", "**/*.resx", "**/*.http"
+    ];
+
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(Id)];
 }
 

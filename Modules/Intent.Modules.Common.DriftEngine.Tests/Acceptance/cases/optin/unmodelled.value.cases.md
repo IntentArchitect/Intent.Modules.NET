@@ -183,6 +183,56 @@ The model sets both values. Each is a claim now, verified where the code states 
 }
 ```
 
+## stereotype-not-installed
+
+The same code as "on", with the rule on, in an application whose modules define the Table stereotype but no Text Constraints, as Intent says of each designer. The max length can't be stated in this model, so it isn't asked for; the table name can, so it still is. A Services field's FluentValidation `NotEmpty()` is the same when no installed module gives the Services designer Validations.
+
+```json case
+{ "phase": 4, "base": "on", "kinds": ["table.name", "column.maxLength"], "cases": ["optin/unmodelled.value"], "requirements": ["R4", "R49"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-description", "type": "Attribute", "name": "Description", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Values"] } } }
+        ] }]
+    }
+  },
+  "stereotypesDefined": {
+    "Domain": ["Table", "Primary Key", "Foreign Key"],
+    "Codebase Structure": ["Drift Scope", "Must Be Modelled"]
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.value", "severity": "error", "subject": "src/Infrastructure/Persistence/OrderConfiguration.cs:11", "messageContains": "Orders" },
+    { "rule": "optin/unmodelled.value", "count": 1 }
+  ]
+}
+```
+
 ## convention-is-silence
 
 The rule is on, but the configuration states neither value: EF Core would name the table after the `DbSet` and leave the column unbounded, by convention. A convention is silence, not a value the code states (decision 4), so there is nothing to report.

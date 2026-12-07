@@ -9,8 +9,9 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
     /// Endpoint Security: every endpoint served from the rule's folder states its security in the Services model, marked
     /// <c>Secured</c> (with its roles or policy) or <c>Unsecured</c>, on itself or a folder, service or package above it. It
     /// reads the model, as Contract Compatibility does (guardrails plan, decision 25): the stacks hold each endpoint's security
-    /// in the code to the model (ASP.NET Core, MVC, Minimal APIs, gRPC, Spring), so an endpoint the model leaves unmarked is the
-    /// one whose security nothing checks. An endpoint is served from the folder where its claims read its code.
+    /// in the code to the model (ASP.NET Core, MVC, Minimal APIs, gRPC, Spring), an unmarked one's included, so what they can't
+    /// catch is an endpoint marked nowhere whose code says nothing either, whose security nobody decided. An endpoint is served
+    /// from the folder where its claims read its code.
     /// </summary>
     public sealed class EndpointSecurity : IPolicyRule
     {

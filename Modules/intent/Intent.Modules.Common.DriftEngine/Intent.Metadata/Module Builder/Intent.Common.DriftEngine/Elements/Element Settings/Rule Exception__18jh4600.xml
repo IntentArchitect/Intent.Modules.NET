@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="008d7312-54f2-4cd5-afe1-cb4cbdebe38c" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>Code its rule doesn't report: the files, types or members Match names, for the reason given.</comment>
   <name>Rule Exception</name>
   <display>Rule Exception</display>
   <parentFolderId>c7c5255f-74ba-4e57-9714-2630dba555d9</parentFolderId>

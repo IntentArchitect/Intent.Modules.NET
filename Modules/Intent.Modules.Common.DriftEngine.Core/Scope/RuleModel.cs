@@ -78,6 +78,12 @@ internal sealed class RuleModel
     /// <summary>A rule element's child: code the rule must not report.</summary>
     public const string RuleExceptionType = "Rule Exception";
 
+    /// <summary>
+    /// The one element a Root Folder, Folder or project holds its rules in, so the tree shows one row per place: a rule in it is
+    /// placed on what holds it.
+    /// </summary>
+    public const string GuardrailsType = "Guardrails";
+
     /// <summary>1.x's stereotype for the opt-in rules, which rule elements replaced in 2.0.</summary>
     public const string DriftCheck = "Drift Check";
 
@@ -134,6 +140,16 @@ internal sealed class RuleModel
         if (ruleTypes.Contains(element.SpecializationType))
         {
             rules.Add(Rule(element, host, parentPath, rules.Count));
+            return;
+        }
+
+        if (element.SpecializationType == GuardrailsType)
+        {
+            foreach (var child in element.ChildElements)
+            {
+                Visit(rules, driftChecks, child, host, parentPath, ruleTypes, folderPaths);
+            }
+
             return;
         }
 

@@ -968,6 +968,82 @@ public class CancelOrderCommandValidator : AbstractValidator<CancelOrderCommand>
 }
 ```
 
+## validator-of-a-modelled-command
+
+A modelled command's FluentValidation validator is the command's code: its rules are what the command's fields state, in their Validations when the model sets any, so no element of its own describes it. Here the model sets none, as in an application with no FluentValidation module, and the validator still isn't asked for. The handler is located by the command's `request.handler` claim.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.mediatr", "intent.fluentvalidation"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "create-product-command", "type": "Command", "name": "CreateProductCommand", "typeRef": { "type": "guid" },
+            "children": [
+              { "id": "create-product-command-name", "type": "DTO-Field", "name": "Name", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Shop.Application/Catalog/CreateProductCommand.cs
+using MediatR;
+
+namespace Shop.Application.Catalog;
+
+public record CreateProductCommand(string Name) : IRequest<Guid>;
+```
+
+```csharp file src/Shop.Application/Catalog/CreateProductCommandHandler.cs
+using MediatR;
+
+namespace Shop.Application.Catalog;
+
+public sealed class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Guid>
+{
+    public Task<Guid> Handle(CreateProductCommand request, CancellationToken cancellationToken) => Task.FromResult(Guid.NewGuid());
+}
+```
+
+```csharp file src/Shop.Application/Catalog/CreateProductCommandValidator.cs
+using FluentValidation;
+
+namespace Shop.Application.Catalog;
+
+public sealed class CreateProductCommandValidator : AbstractValidator<CreateProductCommand>
+{
+    public CreateProductCommandValidator()
+    {
+        RuleFor(x => x.Name).NotEmpty().MaximumLength(200);
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "count": 0 }
+  ]
+}
+```
+
 ## integration-event
 
 An `IntegrationEvent` subclass that no Message describes (`services.message.unmodelled`). The house pack gives the Eventing designer's Message a `type.exists` claim and a convention, so `OrderStartedIntegrationEvent` is located and `OrderStatusChangedToPaidIntegrationEvent` is reported.
@@ -1961,6 +2037,55 @@ public class OrderService
       "messageContains": "`OrderStartedDomainEvent` isn't in the model. Model it in the Domain designer" },
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Application/OrderService.cs:3",
       "messageContains": "`OrderService` isn't in the model. Model it, or add an exception" }
+  ]
+}
+```
+
+## in-a-guardrails-group
+
+The same code, with the Must Be Modelled rule in the Guardrails element of the `src/Domain` folder rather than on the Root Folder. A rule in a Guardrails element is placed on what holds it, so it covers `src/Domain` and reports the domain event there, names its folder as `src/Domain`, not the group's, and leaves `OrderService` in `src/Application` alone.
+
+```json case
+{ "phase": 2, "base": "folder-beside-modelled-folders", "cases": ["optin/unmodelled.type", "engine/noVocabulary"], "requirements": ["R49", "R6"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "src", "type": "Folder", "name": "src", "children": [
+            { "id": "domain-folder", "type": "Folder", "name": "Domain", "children": [
+              { "id": "guardrails", "type": "Guardrails", "name": "Guardrails", "children": [
+                { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+              ] }
+            ] }
+          ] }
+        ] }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Events/OrderStartedDomainEvent.cs:3",
+      "messageContains": "Rule: `Must Be Modelled` on `src/Domain`." },
+    { "rule": "optin/unmodelled.type", "subject": "src/Application/OrderService.cs:3", "count": 0, "note": "Outside the folder holding the group" },
+    { "rule": "engine/noVocabulary", "subject": "guardrails", "count": 0, "note": "The Guardrails element states nothing itself; its rules are the engine's" }
   ]
 }
 ```

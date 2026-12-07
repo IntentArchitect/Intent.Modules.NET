@@ -95,20 +95,25 @@ public class DriftCheckConversionTests : IDisposable
         Rules(Under(package, null)).ShouldBeEmpty();
 
         var domain = Rules(Under(package, projects["Ordering.Domain"])).ShouldHaveSingleItem();
-        domain.Name.ShouldBe("Ordering.Domain");
+        domain.Name.ShouldBe("Must Be Modelled");
+        // A place holds its rules in one Guardrails element.
+        var group = package.Classes.Single(x => x.Id == domain.ParentFolderId);
+        group.SpecializationTypeId.ShouldBe(GuardrailsModel.SpecializationTypeId);
+        group.Name.ShouldBe("Guardrails");
+        group.ParentFolderId.ShouldBe(projects["Ordering.Domain"].Id);
         What(domain).ShouldBe(["Types", "Members", "Values", "Indexes"]);
 
         // A folder left out is a `!` line in the Filter of the rule above it: no rule of its own, and no folder added for it.
         Value(domain, Ids.MustBeModelled.Filter).ShouldBe("**\n!Events/**");
         Under(package, projects["Ordering.Domain"]).ShouldHaveSingleItem();
 
-        Rules(Under(package, projects["Ordering.Infrastructure"])).ShouldHaveSingleItem().Name.ShouldBe("Ordering.Infrastructure");
+        Rules(Under(package, projects["Ordering.Infrastructure"])).ShouldHaveSingleItem().Name.ShouldBe("Must Be Modelled");
 
         // Only the folders the model lacks are added on the way: a project is found under its solution folder.
         var application = Child(package, projects["Ordering.API"], "Application");
         application.SpecializationTypeId.ShouldBe(FolderModel.SpecializationTypeId);
         var queries = Child(package, application, "Queries");
-        Rules(Under(package, queries)).ShouldHaveSingleItem().Name.ShouldBe("Queries");
+        Rules(Under(package, queries)).ShouldHaveSingleItem().Name.ShouldBe("Must Be Modelled");
         Rules(Under(package, projects["Ordering.API"])).ShouldBeEmpty();
         log.Where(x => x.StartsWith("Added the Folder ")).ShouldBe(
         [
@@ -313,9 +318,14 @@ public class DriftCheckConversionTests : IDisposable
     private static List<IElementPersistable> Rules(IEnumerable<IElementPersistable> children) =>
         children.Where(x => x.SpecializationTypeId == Ids.MustBeModelled.TypeId).ToList();
 
-    /// <summary>The package's elements filed under an element by its id, or directly in the Root Folder for null.</summary>
+    /// <summary>
+    /// The package's elements filed under an element by its id, or directly in the Root Folder for null, with the rules in a
+    /// Guardrails element there in its place.
+    /// </summary>
     private static List<IElementPersistable> Under(IPackageModelPersistable package, IElementPersistable? parent) =>
-        package.Classes.Where(x => x.ParentFolderId == (parent?.Id ?? package.Id)).ToList();
+        package.Classes.Where(x => x.ParentFolderId == (parent?.Id ?? package.Id))
+            .SelectMany(x => x.SpecializationTypeId == GuardrailsModel.SpecializationTypeId ? package.Classes.Where(c => c.ParentFolderId == x.Id) : [x])
+            .ToList();
 
     private static IElementPersistable Child(IPackageModelPersistable package, IElementPersistable parent, string name) => Under(package, parent).Single(x => x.Name == name);
 

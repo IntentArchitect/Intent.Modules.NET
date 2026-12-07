@@ -23,11 +23,34 @@ public sealed class FluentValidationExtension : IDriftExtension
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new FieldValidations(), new EntityConstraints()];
 
+    public IEnumerable<ICodeReader> Readers { get; } = [new ValidatorsStatedByOwner()];
+
     // An expression the model writes as the code would (an Equal's value, a predicate), compared without its whitespace.
     public IEnumerable<IValueComparer> Comparers { get; } =
     [
         new ValueComparer("intent.fluentvalidation/expression", (expected, actual) => Whitespace.Replace(expected, "") == Whitespace.Replace(actual, ""))
     ];
+}
+
+/// <summary>
+/// A validator is the code of the type it validates (<see cref="CodeGraph.StatedByOwner"/>): a command's
+/// <c>AbstractValidator&lt;CreateProductCommand&gt;</c> holds what the command's fields state (their Validations), so
+/// <c>unmodelled.type</c> doesn't ask for an element of its own, whether or not the model sets any validation. The validated
+/// type is asked for in its own right.
+/// </summary>
+internal sealed class ValidatorsStatedByOwner : ICodeReader
+{
+    public void Read(CodeGraph graph)
+    {
+        foreach (var type in graph.Types.Where(x => x.Kind is "class" or "record"))
+        {
+            if (type.BaseTypes.FirstOrDefault(x => x is { Name: "AbstractValidator", Arguments.Count: 1 }) is { } validator
+                && graph.TypeFor(validator.Arguments[0], type) is { } validated && validated != type)
+            {
+                graph.StatedByOwner.TryAdd(type, $"it is `{validated.Name}`'s validator, which `{validated.Name}`'s fields state");
+            }
+        }
+    }
 }
 
 /// <summary>One <c>RuleFor</c> or <c>RuleForEach</c> of a validator: the member it selects and what is chained on it, in order.</summary>

@@ -50,6 +50,13 @@ public interface IPolicyRule
     bool IsFileRule => false;
 
     /// <summary>
+    /// What the rule reports is something a person may accept, as a package not on the allowlist, a new package or a change
+    /// that breaks a contract is: a finding is accepted in the rule element's decision list (<see cref="DecisionList"/>), with
+    /// who accepted it and when, and stays accepted. Its findings give the decision line in place of the known violation one.
+    /// </summary>
+    bool AcceptedByDecision => false;
+
+    /// <summary>
     /// The rule as the architecture guidance file states it to an agent (guardrails plan, decision 29): one or two short
     /// sentences, from its settings, saying what code here must or must not do and what to do instead, such as "Don't use
     /// `System.DateTime.Now`; use `TimeProvider` instead." The file adds its name, reason, Filter and exceptions, so leave
@@ -82,6 +89,13 @@ public sealed record RuleViolation(Span At, string Key, string Message)
     /// type: <c>CreateOrderCommand</c>.
     /// </summary>
     public string? Name { get; init; }
+
+    /// <summary>
+    /// What happened, in a sentence a person reads in the rule element's decision list once the user accepts it, without what
+    /// to do about it: "`src/Shop.Api/Shop.Api.csproj` adds the package `Serilog` 4.0.0 since `origin/main`." Null records
+    /// <see cref="Message"/>. Only a rule that is <see cref="IPolicyRule.AcceptedByDecision"/> needs one.
+    /// </summary>
+    public string? Description { get; init; }
 
     /// <summary>
     /// A violation of the model: the designer and element it is about (by id; the nearest that is still there, for one that

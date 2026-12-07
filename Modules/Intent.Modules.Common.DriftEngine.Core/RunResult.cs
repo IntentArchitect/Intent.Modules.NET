@@ -313,6 +313,25 @@ public sealed record DriftInput(
     public string KnownViolationsFolder { get; init; } = "known-violations";
 
     /// <summary>
+    /// The rule elements' decision lists, by file name, with their text (<see cref="DecisionList"/>): what a rule found that a
+    /// person accepted, which it doesn't report. A list is its rule element's as a known violations list is, by the <c>__</c>
+    /// and first eight characters of the element's id that end its name. A run only reads them.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> Decisions { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>The folder holding the decision lists, as findings name it for whoever adds to one: <c>intent/Ordering/decisions</c>.</summary>
+    public string DecisionsFolder { get; init; } = "decisions";
+
+    /// <summary>
+    /// Who a finding's decision line says accepted it, for whoever adds it once the user does. Null for the git user the
+    /// output folder's repository names, else the operating system's.
+    /// </summary>
+    public string? DecidedBy { get; init; }
+
+    /// <summary>The date a finding's decision line gives. Null for today's.</summary>
+    public DateOnly? Today { get; init; }
+
+    /// <summary>
     /// The application's Intent metadata folder (its <c>Intent.Metadata</c>, beside its <c>.application.config</c>), absolute:
     /// where a design rule reads a designer's model as it was at the base (<see cref="Extensions.ChangeBase.ModelOf"/>). Null
     /// when the host doesn't say, and no model is read at the base.
@@ -324,6 +343,14 @@ public sealed record DriftInput(
     /// published message and their own copies of it (guardrails plan, decision 26). None when the host doesn't say.
     /// </summary>
     public IReadOnlyList<SolutionApplication> Solution { get; init; } = [];
+
+    /// <summary>
+    /// The stereotypes each designer's installed modules define, by designer name: what the model could state. A value the
+    /// model leaves unset is asked for (<c>unmodelled.value</c>) only where the designer defines the stereotype that would
+    /// state it, so a Validations Not Empty isn't asked of a Services designer no installed module gives Validations. A designer
+    /// it doesn't name, or all of them when null, is taken to define every stereotype a vocabulary names.
+    /// </summary>
+    public IReadOnlyDictionary<string, IReadOnlySet<string>>? StereotypesDefined { get; init; }
 
     /// <summary>
     /// Stops the run, with an <see cref="OperationCanceledException"/>, at its next checkpoint once cancelled: each file a

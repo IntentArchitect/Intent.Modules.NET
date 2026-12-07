@@ -22,6 +22,14 @@ public sealed class TypeScriptExtension(INodeRunner? node = null) : IDriftExtens
 
     public IEnumerable<IPackageFiles> PackageFiles => [new NpmPackages()];
 
+    /// <summary>The compiler's settings and what npm, Yarn, pnpm, Bun and the monorepo tools write and read.</summary>
+    public IEnumerable<string> ToolFiles =>
+    [
+        "**/tsconfig.json", "**/tsconfig.*.json", "**/jsconfig.json",
+        "**/package-lock.json", "**/npm-shrinkwrap.json", "**/yarn.lock", "**/pnpm-lock.yaml", "**/pnpm-workspace.yaml", "**/bun.lock", "**/bun.lockb",
+        "**/babel.config.json", "**/turbo.json", "**/nx.json", "**/lerna.json"
+    ];
+
     public IEnumerable<Pack> Packs => [StockExtensions.LoadPack(TypeScriptLanguage.LanguageName)];
 }
 

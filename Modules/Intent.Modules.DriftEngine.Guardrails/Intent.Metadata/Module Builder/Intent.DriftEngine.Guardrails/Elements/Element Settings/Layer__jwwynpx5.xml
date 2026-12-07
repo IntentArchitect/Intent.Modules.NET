@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="428787f4-7bb5-4910-bb4e-2d4d4e9c97f3" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>The code under here is one layer: it may use its own code, the Layers it May Depend On, and code in no Layer.</comment>
   <name>Layer</name>
   <display>Layer</display>
   <sort-children>by-type-then-manually</sort-children>

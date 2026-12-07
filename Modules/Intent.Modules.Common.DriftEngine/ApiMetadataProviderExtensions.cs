@@ -11,6 +11,13 @@ namespace Intent.Common.DriftEngine.Api
 {
     public static class ApiMetadataProviderExtensions
     {
+        public static IList<GuardrailsModel> GetGuardrailsModels(this IDesigner designer)
+        {
+            return designer.GetElementsOfType(GuardrailsModel.SpecializationTypeId)
+                .Select(x => new GuardrailsModel(x))
+                .ToList();
+        }
+
         public static IList<MustBeModelledModel> GetMustBeModelledModels(this IDesigner designer)
         {
             return designer.GetElementsOfType(MustBeModelledModel.SpecializationTypeId)

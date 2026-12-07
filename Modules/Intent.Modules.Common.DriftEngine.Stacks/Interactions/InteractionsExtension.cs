@@ -17,6 +17,111 @@ public sealed class InteractionsExtension : IDriftExtension
     public string Id => "intent.interactions";
 
     public IEnumerable<IClaimReader> ClaimReaders => [new InvocationReader(), new EntityActionReader()];
+
+    public IEnumerable<IOptInRule> OptInRules => [new UnmodelledEntityActions()];
+}
+
+/// <summary>
+/// <c>unmodelled.entityAction</c>, turned on by Must Be Modelled's Interactions: what a Services Command, Query or Operation's
+/// code does to a Domain class that no Entity Action of it states, read as the links are (<see cref="EntityActionReader"/>), in
+/// any language (user decision, 2026-12-06). A create, update or delete is always asked for. A query only when reading is the
+/// whole job: the code changes no class and the model states no other interaction of the element, so a lookup made on the way
+/// to a change isn't drawn and the diagram stays readable; it is then one finding naming what is read. What the Domain's own
+/// classes and services do in their methods is the domain's behaviour, not the element's interaction, so code reached inside
+/// them isn't read: a command calling <c>order.AddLine(...)</c> updates the order, and the line the order creates is its own.
+/// Code that creates a class and saves it creates it: its save isn't asked for as an update.
+/// </summary>
+internal sealed class UnmodelledEntityActions : IOptInRule
+{
+    private const string Designer = "Services";
+
+    private static readonly IReadOnlyDictionary<string, string> Links = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["creates"] = "Create Entity Action",
+        ["updates"] = "Update Entity Action",
+        ["deletes"] = "Delete Entity Action"
+    };
+
+    public string Id => "unmodelled.entityAction";
+
+    public string? What => "Interactions";
+
+    public IEnumerable<UnmodelledCode> Find(RuleContext context)
+    {
+        var entities = context.Model.Elements("Domain", "Class").ToList();
+        if (entities.Count == 0)
+        {
+            yield break;
+        }
+
+        var reach = ReachContext.Of(context, Designer);
+        foreach (var source in context.Model.Elements(Designer).Where(x => x.SpecializationType is "Command" or "Query" or "Operation"))
+        {
+            var reached = Reach.From(reach, source, out var own);
+            if (own == 0)
+            {
+                continue;
+            }
+
+            var application = reached.Where(x => context.ElementOf(x.Type) is not ("Domain", _)).ToList();
+            var writes = new List<(IElement Entity, string Action, Span At)>();
+            var reads = new List<(IElement Entity, Span At)>();
+            foreach (var entity in entities)
+            {
+                // Saving what it has just created is the create (JPA's save(order) after new Order(...)), not an update.
+                var acts = EntityActionReader.Act(reach, entity, null, application);
+                writes.AddRange(new[] { ("creates", acts.Created), ("updates", acts.Created is null ? acts.Updated : null), ("deletes", acts.Deleted) }
+                    .Where(x => x.Item2 is not null)
+                    .Select(x => (entity, x.Item1, x.Item2!)));
+                if (acts.Queried is { } queried)
+                {
+                    reads.Add((entity, queried));
+                }
+            }
+
+            var links = LinksOf(source);
+            foreach (var (entity, action, at) in writes.Where(x => !links.Any(l => l.Link == Links[x.Action] && Targets(l.Target, x.Entity))))
+            {
+                var (name, type) = Where(application, at, source);
+                yield return new UnmodelledCode(Designer, at, name,
+                    $"`{source.Name}` {action} `{entity.Name}` in the code, but no {Links[action]} of it states it. Model one, or add an exception with a reason to its rule.",
+                    source.Id, type)
+                {
+                    Key = $"{source.Name} {action} {entity.Name}"
+                };
+            }
+
+            if (writes.Count == 0 && reads.Count > 0 && links.Count == 0)
+            {
+                var (name, type) = Where(application, reads[0].At, source);
+                var read = string.Join(", ", reads.Select(x => $"`{x.Entity.Name}`"));
+                yield return new UnmodelledCode(Designer, reads[0].At, name,
+                    $"`{source.Name}` only reads, querying {read}, but no Query Entity Action of it states what it reads. Model one to what it is for, or add an exception with a reason to its rule.",
+                    source.Id, type)
+                {
+                    Key = $"{source.Name} queries"
+                };
+            }
+        }
+    }
+
+    /// <summary>The element's links in the model: each association it is the source of, with its type and target.</summary>
+    private static List<(string Link, IElement Target)> LinksOf(IElement source) =>
+        (source.AssociatedElements ?? [])
+            .Where(end => end.Association is { } association && association.TargetEnd?.Id == end.Id && association.SourceEnd?.TypeReference?.Element?.Id == source.Id)
+            .Select(end => (end.Association.SpecializationType, end.TypeReference?.Element as IElement))
+            .Where(x => x.Item2 is not null)
+            .Select(x => (x.SpecializationType, x.Item2!))
+            .ToList();
+
+    /// <summary>A link acts on the entity: it targets the class, or one of its operations or constructors.</summary>
+    private static bool Targets(IElement target, IElement entity) => target.Id == entity.Id || target.ParentElement?.Id == entity.Id;
+
+    /// <summary>What an exception names the code by, <c>Type.Member</c> of the reached method holding it, and its type; else the element's name.</summary>
+    private static (string Name, string? Type) Where(IReadOnlyList<(TypeNode Type, MemberNode Member)> reached, Span at, IElement source) =>
+        reached.FirstOrDefault(x => x.Member.At.File == at.File && x.Member.At.Contains(at)) is { Type: not null } holder
+            ? ($"{holder.Type.Name}.{holder.Member.Name}", holder.Type.Name)
+            : (source.Name, null);
 }
 
 /// <summary>

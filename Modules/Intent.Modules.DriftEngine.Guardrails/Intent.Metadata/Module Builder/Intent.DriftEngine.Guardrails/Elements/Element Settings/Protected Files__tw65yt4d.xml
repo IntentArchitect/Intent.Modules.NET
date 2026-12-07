@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="8604140c-a00d-4036-a2bc-de3bb833c562" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
+  <comment>Files under here, narrowed by the Filter, change since the default branch only as Protection allows.</comment>
   <name>Protected Files</name>
   <display>Protected Files</display>
   <sort-children>by-type-then-manually</sort-children>

@@ -16,9 +16,13 @@ public sealed partial class DriftEngine
 
     /// <summary>What an opt-in rule found where a rule element turned it on, that no exception excepts.</summary>
     /// <param name="Placed">Another finding already reports its place (<see cref="OptIn"/>), so it isn't reported again.</param>
-    private sealed record Candidate(string Rule, UnmodelledCode Code, RuleElement Deciding, bool Placed, KnownViolation Violation);
+    /// <param name="Decides">Its rule's findings are accepted as decisions (<see cref="IPolicyRule.AcceptedByDecision"/>).</param>
+    /// <param name="Description">What happened, as a decision accepting it records it (<see cref="RuleViolation.Description"/>).</param>
+    private sealed record Candidate(string Rule, UnmodelledCode Code, RuleElement Deciding, bool Placed, KnownViolation Violation, bool Decides = false, string? Description = null);
 
-    /// <summary>The findings known violations kept out of the report: not verified code, so never linked as verified.</summary>
+    /// <summary>
+    /// The findings known violations and decisions kept out of the report: not verified code, so never linked as verified.
+    /// </summary>
     private readonly List<Finding> _knownFindings = [];
 
     /// <summary>Each list this run changed, by its file name, with its new text.</summary>

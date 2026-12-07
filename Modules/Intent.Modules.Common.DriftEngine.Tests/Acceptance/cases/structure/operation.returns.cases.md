@@ -550,6 +550,87 @@ public static class OrdersApi
 }
 ```
 
+## minimal-api-lambda-sends-a-request
+
+A vertical slice's endpoint class maps a lambda that writes no return type and returns `Results.Ok(await sender.Send(...))`. What MediatR's `Send` returns is the result the request's type states, `CreateProductCommand : IRequest<Guid>` a `Guid` and `GetProductsQuery : IRequest<IReadOnlyList<ProductResponse>>` a list of `ProductResponse`, so each lambda's success body is read from there, whether the request is a parameter or a creation.
+
+```json case
+{ "phase": 4, "kinds": ["operation.returns"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.mediatr"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Web",
+        "elements": [
+          { "id": "product-response", "type": "DTO", "name": "ProductResponse",
+            "children": [
+              { "id": "product-response-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } }
+            ] },
+          { "id": "create-product-endpoint", "type": "Service", "name": "CreateProductEndpoint",
+            "children": [
+              { "id": "create-product", "type": "Operation", "name": "CreateProduct", "typeRef": { "type": "guid" },
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "api/products" } } }
+            ] },
+          { "id": "get-products-endpoint", "type": "Service", "name": "GetProductsEndpoint",
+            "children": [
+              { "id": "get-products", "type": "Operation", "name": "GetProducts", "typeRef": { "element": "product-response", "collection": true },
+                "stereotypes": { "Http Settings": { "Verb": "GET", "Route": "api/products" } } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Shop.Web/Features/Catalog/CreateProduct.cs
+using MediatR;
+
+namespace Shop.Web.Features.Catalog;
+
+public record CreateProductCommand(string Name) : IRequest<Guid>;
+
+public sealed class CreateProductEndpoint
+{
+    public void Map(IEndpointRouteBuilder app) =>
+        app.MapPost("/api/products", async (CreateProductCommand command, ISender sender, CancellationToken cancellationToken) =>
+            Results.Ok(await sender.Send(command, cancellationToken)));
+}
+```
+
+```csharp file src/Shop.Web/Features/Catalog/GetProducts.cs
+using MediatR;
+
+namespace Shop.Web.Features.Catalog;
+
+public record GetProductsQuery : IRequest<IReadOnlyList<ProductResponse>>;
+
+public record ProductResponse(Guid Id);
+
+public sealed class GetProductsEndpoint
+{
+    public void Map(IEndpointRouteBuilder app) =>
+        app.MapGet("/api/products", async (ISender sender, CancellationToken cancellationToken) =>
+            Results.Ok(await sender.Send(new GetProductsQuery(), cancellationToken)));
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "create-product", "outcome": "verified", "expected": "guid", "actual": "Guid" },
+    { "kind": "operation.returns", "element": "get-products", "outcome": "verified", "actual": "IReadOnlyList<ProductResponse>" }
+  ]
+}
+```
+
 ## services-endpoint-results-contradicted
 
 `GetOrderAsync` now succeeds with `Ok<OrderSummary>`, not the modelled `Order`: contradicted, `services.operation.return` in eShopCustom's terms.
