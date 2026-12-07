@@ -36,6 +36,12 @@ namespace Intent.Modules.Common.DriftEngine.Api
         /// </summary>
         public virtual IEnumerable<IPackageFiles> PackageFiles => Enumerable.Empty<IPackageFiles>();
 
+        /// <summary>
+        /// The files its ecosystem's own tools write and read, as globs from the output folder (<c>**/house.settings.json</c>),
+        /// which state nothing a designer models and so aren't <c>scope/unread</c>: a house build tool's settings, say.
+        /// </summary>
+        public virtual IEnumerable<string> ToolFiles => Enumerable.Empty<string>();
+
         public virtual IEnumerable<ICodeReader> Readers => Enumerable.Empty<ICodeReader>();
 
         public virtual IEnumerable<IClaimReader> ClaimReaders => Enumerable.Empty<IClaimReader>();
