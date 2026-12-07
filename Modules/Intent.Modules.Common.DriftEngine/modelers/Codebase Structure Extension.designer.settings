@@ -129,7 +129,7 @@
           <defaultName>Guardrails</defaultName>
           <allowMultiple>false</allowMultiple>
         </createElement>
-        <createAssociation order="0" type="association">
+        <createAssociation order="-2" type="association">
           <text>Project Reference</text>
           <icon type="FontAwesome" source="fa-link" />
           <isOptionVisibleFunction>return false;</isOptionVisibleFunction>
@@ -141,13 +141,13 @@
       </contextMenuOptions>
       <typeOrder>
         <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
-        <type order="0" type="Project Reference Target End" typeId="dea99762-17e6-41f7-acb5-6b3c28969e3d" />
+        <type order="-2" type="Project Reference Target End" typeId="dea99762-17e6-41f7-acb5-6b3c28969e3d" />
       </typeOrder>
       <mappingSettings />
     </elementExtension>
     <elementExtension type="C# Project (.NET)" typeId="8e9e6693-2888-4f48-a0d6-0f163baab740">
       <contextMenuOptions>
-        <createElement order="-1" type="element">
+        <createElement order="1" type="element">
           <text>New Guardrails</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzczMGEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNSAxMC41IDM3IDE1djljMCA3LjQtNSAxMi42LTEyIDE1LjZDMTggMzYuNiAxMyAzMS40IDEzIDI0di05eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOS41IDIxLjVoMTFNMTkuNSAyOC41aDExIiBzdHJva2U9IiMzNzMwYTMiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" />
           <specializationType>Guardrails</specializationType>
@@ -166,7 +166,7 @@
         </createAssociation>
       </contextMenuOptions>
       <typeOrder>
-        <type order="-1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
+        <type order="1" type="Guardrails" typeId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
         <type order="0" type="Project Reference Target End" typeId="dea99762-17e6-41f7-acb5-6b3c28969e3d" />
       </typeOrder>
       <mappingSettings />
