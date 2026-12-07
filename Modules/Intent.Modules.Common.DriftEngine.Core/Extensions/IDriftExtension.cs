@@ -132,8 +132,10 @@ public interface IOptInRule
 
     /// <summary>
     /// The choice in a Must Be Modelled rule's What that turns the rule on, as it turns the engine's own rules of that kind on:
-    /// <c>Interactions</c> for a module's rule that finds interactions its designer's links could state. Null for a rule its
-    /// <see cref="RuleType"/> turns on, and for the engine's own, which know their choice.
+    /// <c>Interactions</c> for a module's rule that finds interactions its designer's links could state, <c>Members</c> for one
+    /// that finds parts of a modelled element its element type could state (an index, an endpoint, a region). Null for a rule
+    /// its <see cref="RuleType"/> turns on, for the engine's own, which know their choice, and for a rule taking another's id
+    /// over, which keeps that rule's choice.
     /// </summary>
     string? What => null;
 

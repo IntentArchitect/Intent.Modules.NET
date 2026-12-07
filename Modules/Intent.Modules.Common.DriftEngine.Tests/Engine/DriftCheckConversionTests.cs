@@ -43,7 +43,10 @@ public class DriftCheckConversionTests : IDisposable
     [Fact]
     public void Its_choices_are_the_engines()
     {
-        Ids.WhatChoices.ToDictionary(x => x.Rule, x => x.Choice).ShouldBe(DriftEngine.WhatChoices);
+        // The engine's own rules by their choice; an index, an endpoint and a region joined Members.
+        Ids.WhatChoices.Where(x => DriftEngine.WhatChoices.ContainsKey(x.Rule)).ToDictionary(x => x.Rule, x => x.Choice).ShouldBe(DriftEngine.WhatChoices);
+        Ids.WhatChoices.Where(x => !DriftEngine.WhatChoices.ContainsKey(x.Rule)).Select(x => (x.Rule, x.Choice))
+            .ShouldBe([("optin/unmodelled.index", "Members"), ("optin/unmodelled.endpoint", "Members"), ("optin/unmodelled.region", "Members")]);
     }
 
     [Fact]
@@ -101,7 +104,8 @@ public class DriftCheckConversionTests : IDisposable
         group.SpecializationTypeId.ShouldBe(GuardrailsModel.SpecializationTypeId);
         group.Name.ShouldBe("Guardrails");
         group.ParentFolderId.ShouldBe(projects["Ordering.Domain"].Id);
-        What(domain).ShouldBe(["Types", "Members", "Values", "Indexes"]);
+        // Indexes are Members.
+        What(domain).ShouldBe(["Types", "Members", "Values"]);
 
         // A folder left out is a `!` line in the Filter of the rule above it: no rule of its own, and no folder added for it.
         Value(domain, Ids.MustBeModelled.Filter).ShouldBe("**\n!Events/**");

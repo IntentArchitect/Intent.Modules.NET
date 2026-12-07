@@ -493,6 +493,41 @@ public class PythonWebTests
     }
 
     [Fact]
+    public void An_index_the_model_states_is_read_from_table_args_and_every_other_index_is_unmodelled()
+    {
+        // A composite Index in __table_args__ the model states with two Index stereotypes sharing a UniqueKey; a UniqueConstraint
+        // there, an index=True column and a module-level Index on the class's attributes that it doesn't.
+        var code = new Dictionary<string, string>(Code);
+        code["app/models.py"] = code["app/models.py"]
+            .Replace("from sqlalchemy import Date, Enum, ForeignKey, String, Text", "from sqlalchemy import Date, Enum, ForeignKey, Index, String, Text, UniqueConstraint")
+            .Replace("""
+                    __tablename__ = "orders"
+                """, """
+                    __tablename__ = "orders"
+                    __table_args__ = (Index("ix_orders_status_ship_by", "status", "ship_by"), UniqueConstraint("notes", name="uq_orders_notes"))
+                """)
+            .Replace("ship_by: Mapped[date | None] = mapped_column(Date)", "ship_by: Mapped[date | None] = mapped_column(Date, index=True)")
+            + "\n\nIndex(\"ix_orders_customer_status\", Order.customer_id, Order.status)\n";
+        var model = Model
+            .Replace("""{ "id": "order-status-attribute", "type": "Attribute", "name": "status", "typeRef": { "element": "order-status" } }""",
+                """{ "id": "order-status-attribute", "type": "Attribute", "name": "status", "typeRef": { "element": "order-status" }, "stereotypes": { "Index": { "UniqueKey": "ix_orders_status_ship_by", "Order": 1 } } }""")
+            .Replace("""
+                "stereotypes": { "Column": { "Type": "Date" } } }
+                """.Trim(), """
+                "stereotypes": { "Column": { "Type": "Date" }, "Index": { "UniqueKey": "ix_orders_status_ship_by", "Order": 2 } } }
+                """.Trim());
+
+        var result = Run(code, model);
+
+        var composite = result.Claims.Where(x => x.Element == "order" && x.Discriminator == "ix_orders_status_ship_by").ToList();
+        composite.Select(x => x.Kind).ShouldBe(["index.columns", "index.unique"], ignoreOrder: true, Describe(result));
+        composite.ShouldAllBe(x => x.Outcome == "verified", Describe(result));
+        var errors = Errors(result);
+        errors.ShouldAllBe(x => x.Rule == "optin/unmodelled.index", Describe(result));
+        errors.Select(x => x.Message.Split('`')[1]).ShouldBe(["uq_orders_notes", "Order(ship_by)", "ix_orders_customer_status"], ignoreOrder: true, Describe(result));
+    }
+
+    [Fact]
     public void A_form_sending_a_method_its_route_doesnt_answer_names_both()
     {
         var code = new Dictionary<string, string>(Code);

@@ -90,8 +90,9 @@ public static class ArchitectureGuidance
     /// <summary>What the Must Be Modelled rule's What chooses, as one sentence; null when it chooses nothing.</summary>
     private static string? MustBeModelled(RuleElement rule)
     {
+        // Members is every part a modelled element can state, which an agent wouldn't guess of an index or an endpoint.
         var what = rule.What.Where(x => DriftEngine.WhatChoices.Values.Contains(x, StringComparer.Ordinal))
-            .Select(x => x.ToLowerInvariant())
+            .Select(x => x == "Members" ? "members (indexes, endpoints and regions included)" : x.ToLowerInvariant())
             .ToList();
         return what.Count == 0 ? null : $"Model all {List(what)} here as you write them: code the model doesn't describe fails the run.";
     }

@@ -16,8 +16,6 @@ public sealed class EfCoreExtension : IDriftExtension
     public IEnumerable<ICodeReader> Readers { get; } = [new EfCoreReader()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new EfCoreClaims()];
-
-    public IEnumerable<IOptInRule> OptInRules { get; } = [new UnmodelledIndexes()];
 }
 
 internal sealed partial class EfCoreClaims : IClaimReader

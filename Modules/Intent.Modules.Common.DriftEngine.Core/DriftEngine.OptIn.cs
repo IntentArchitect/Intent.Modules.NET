@@ -34,7 +34,11 @@ public sealed partial class DriftEngine
         .Append(RuleModel.MustBeModelled)
         .ToHashSet(StringComparer.Ordinal);
 
-    /// <summary>Each opt-in rule's choice in a Must Be Modelled rule's What. A rule with none is never turned on.</summary>
+    /// <summary>
+    /// The engine's own opt-in rules' choices in a Must Be Modelled rule's What, each a kind of code any designer and language
+    /// has. A stack's rule joins one with <see cref="IOptInRule.What"/> (an EF Core index, a Minimal API endpoint and a Razor
+    /// component's region are Members). A rule with no choice and no rule type is never turned on.
+    /// </summary>
     internal static readonly IReadOnlyDictionary<string, string> WhatChoices = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["optin/unmodelled.file"] = "Files",
@@ -42,10 +46,7 @@ public sealed partial class DriftEngine
         ["optin/unmodelled.member"] = "Members",
         ["optin/unmodelled.interaction"] = "Interactions",
         ["optin/unmodelled.exposed"] = "Exposed types",
-        ["optin/unmodelled.value"] = "Values",
-        ["optin/unmodelled.index"] = "Indexes",
-        ["optin/unmodelled.endpoint"] = "Endpoints",
-        ["optin/unmodelled.region"] = "Regions"
+        ["optin/unmodelled.value"] = "Values"
     };
     private LocatedCode? _locatedCode;
 
@@ -354,10 +355,11 @@ public sealed partial class DriftEngine
         var places = reported.Where(x => x.Category == "ModelCode" && x.Subject is { File: not null, Line: not null })
             .Select(x => (x.Subject.File!, x.Subject.Line!.Value))
             .ToHashSet();
+        // A rule that takes another's id over keeps the choice that turned it on, unless it names its own.
         var rules = StockOptInRules.All.Select(x => (Extension: "intent.core", Rule: x))
             .Concat(_extensions.SelectMany(x => x.OptInRules.Select(r => (Extension: x.Id, Rule: r))))
             .GroupBy(x => $"optin/{x.Rule.Id}")
-            .ToDictionary(x => x.Key, x => x.Last());
+            .ToDictionary(x => x.Key, x => (x.Last().Extension, x.Last().Rule, What: x.Select(r => r.Rule.What).LastOrDefault(w => w is not null)));
         var findings = RuleFindings();
         var lists = KnownLists(findings);
         var context = new RuleContext(this, _graph, _codeScope, _claims);
@@ -368,12 +370,12 @@ public sealed partial class DriftEngine
         // The rules that threw, whose known violations this run says nothing of.
         var failed = new HashSet<string>(StringComparer.Ordinal);
         var candidates = new List<Candidate>();
-        foreach (var (id, (extension, rule)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
+        foreach (var (id, (extension, rule, what)) in rules.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
             _input.CancellationToken.ThrowIfCancellationRequested();
             // A stock rule is turned on by its choice in a Must Be Modelled rule's What, as is a module's that names one; a module's
             // own by an element of its type.
-            var choice = WhatChoices.GetValueOrDefault(id) ?? rule.What;
+            var choice = WhatChoices.GetValueOrDefault(id) ?? what;
             (string Type, Func<RuleElement, bool> Chooses)? turnedOn = choice is not null
                 ? (RuleModel.MustBeModelled, x => x.What.Contains(choice, StringComparer.Ordinal))
                 : rule.RuleType is { } own ? (own, _ => true) : null;

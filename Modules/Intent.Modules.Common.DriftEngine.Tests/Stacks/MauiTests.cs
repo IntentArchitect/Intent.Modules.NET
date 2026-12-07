@@ -474,7 +474,7 @@ public class MauiTests
     [Fact]
     public void The_views_and_shell_markup_are_located_and_what_a_view_cant_state_is_never_asked_for()
     {
-        const string optIn = """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files", "Members", "Regions"] } } } ]""";
+        const string optIn = """, "elements": [ { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types", "Files", "Members"] } } } ]""";
         var result = Run(Model(optIn: optIn), Code);
 
         // The modelled views' markup and code (BadgeView's static TextProperty included), the Shell's items, and the app's own

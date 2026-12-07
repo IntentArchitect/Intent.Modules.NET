@@ -21,6 +21,9 @@ public sealed class RelationalExtension : IDriftExtension
 
     public IEnumerable<IClaimSource> ClaimSources { get; } = [new AttributeIndexes(), new ForeignKeys(), new Multiplicities(), new JoinColumns(), new Navigabilities()];
 
+    /// <summary>One rule for every framework's indexes: rules of one id replace each other, so each framework doesn't bring its own.</summary>
+    public IEnumerable<IOptInRule> OptInRules { get; } = [new UnmodelledIndexes()];
+
     // AttributeIndexes reads the Index stereotype, and a Foreign Key's Column Name, and ForeignKeys its Association, in code
     // rather than vocabulary. Multiplicities and Navigabilities read an unnavigated association end, which no vocabulary
     // selects; JoinColumns an end's Foreign Key Column Name.

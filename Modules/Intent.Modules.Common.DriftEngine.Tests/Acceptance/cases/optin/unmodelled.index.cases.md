@@ -1,6 +1,6 @@
 # optin/unmodelled.index
 
-The EF Core extension's opt-in rule that reports an index the configuration declares, a `HasIndex` in checked code, that no index claim located: one no Index element or Index stereotype describes (rules.md, "Opt-in must be modelled rules"). Common.Drift's `own` entry for indexes caught these. It is off until a Must Be Modelled rule chooses Indexes; an index is named by its database name, else by its entity and columns.
+The relational opt-in rule that reports an index the code declares in checked code that no index claim read: one no Index element or Index stereotype describes (rules.md, "Opt-in must be modelled rules"), whatever maps it, EF Core's `HasIndex`, JPA's `@Index`, `@UniqueConstraint` and `@Column(unique = true)`, or SQLAlchemy's `Index(...)`, `UniqueConstraint(...)` and `index=True` (those are `PythonWebTests`'). Common.Drift's `own` entry for indexes caught these. An index is a part of its class, so it is off until a Must Be Modelled rule chooses Members; an index is named by its database name, else by its entity and columns.
 
 ## on
 
@@ -35,7 +35,7 @@ The EF Core extension's opt-in rule that reports an index the configuration decl
           "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
         },
         "elements": [
-          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Indexes"] } } }
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
         ] }]
     }
   }
@@ -88,7 +88,7 @@ public class BuyerConfiguration : IEntityTypeConfiguration<Buyer>
 
 ## off-by-default
 
-The same model and code with no Must Be Modelled rule choosing Indexes: nothing is reported.
+The same model and code with no Must Be Modelled rule choosing Members: nothing is reported.
 
 ```json case
 { "phase": 4, "base": "on", "kinds": ["index.columns"], "cases": ["optin/unmodelled.index"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.efcore"], "language": "csharp" }
@@ -125,6 +125,97 @@ The same model and code with no Must Be Modelled rule choosing Indexes: nothing 
 {
   "findings": [
     { "rule": "optin/unmodelled.index", "count": 0 }
+  ]
+}
+```
+
+## java-on
+
+A JPA entity's indexes: `ix_orders_customer` in `@Table(indexes)` is modelled, as the Index stereotype's UniqueKey on `CustomerId`, and read by its claims. `ix_orders_placed` beside it, the `@UniqueConstraint` `uq_orders_reference` and `email`'s `@Column(unique = true)` aren't modelled: each is reported where it is declared, a column's unique constraint by its entity and column.
+
+```json case
+{ "phase": 4, "kinds": ["index.columns"], "cases": ["optin/unmodelled.index"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.java", "intent.jpa"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": { "Name": "orders" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } },
+              { "id": "order-customer-id", "type": "Attribute", "name": "CustomerId", "typeRef": { "type": "guid" },
+                "stereotypes": { "Index": { "UniqueKey": "ix_orders_customer", "Order": 1, "IsUnique": false } } },
+              { "id": "order-placed-at", "type": "Attribute", "name": "PlacedAt", "typeRef": { "type": "datetime" } },
+              { "id": "order-reference", "type": "Attribute", "name": "Reference", "typeRef": { "type": "string" } },
+              { "id": "order-email", "type": "Attribute", "name": "Email", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/domain/Order.java
+package com.shop.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "orders",
+    indexes = {
+        @Index(name = "ix_orders_customer", columnList = "customer_id"),
+        @Index(name = "ix_orders_placed", columnList = "placed_at")
+    },
+    uniqueConstraints = @UniqueConstraint(name = "uq_orders_reference", columnNames = "reference"))
+public class Order {
+    @Id
+    private UUID id;
+
+    @Column(name = "customer_id", nullable = false)
+    private UUID customerId;
+
+    @Column(name = "placed_at")
+    private Instant placedAt;
+
+    private String reference;
+
+    @Column(unique = true)
+    private String email;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "index.columns", "element": "order", "key": "ix_orders_customer", "outcome": "verified",
+      "expected": "CustomerId", "actual": "CustomerId", "at": "src/main/java/com/shop/domain/Order.java:15" }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.index", "severity": "error", "subject": "src/main/java/com/shop/domain/Order.java:16",
+      "messageContains": "The index `ix_orders_placed` on `Order` isn't in the model." },
+    { "rule": "optin/unmodelled.index", "severity": "error", "subject": "src/main/java/com/shop/domain/Order.java:18", "messageContains": "`uq_orders_reference`" },
+    { "rule": "optin/unmodelled.index", "severity": "error", "subject": "src/main/java/com/shop/domain/Order.java:31", "messageContains": "`Order(email)`" },
+    { "rule": "optin/unmodelled.index", "subject": "src/main/java/com/shop/domain/Order.java:15", "count": 0, "note": "Modelled, so read by its claims" }
   ]
 }
 ```

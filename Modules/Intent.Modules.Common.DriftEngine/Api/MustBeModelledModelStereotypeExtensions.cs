@@ -88,12 +88,6 @@ namespace Intent.Common.DriftEngine.Api
                             return WhatOptionsEnum.ExposedTypes;
                         case "Values":
                             return WhatOptionsEnum.Values;
-                        case "Indexes":
-                            return WhatOptionsEnum.Indexes;
-                        case "Endpoints":
-                            return WhatOptionsEnum.Endpoints;
-                        case "Regions":
-                            return WhatOptionsEnum.Regions;
                         default:
                             throw new ArgumentOutOfRangeException();
                     }
@@ -123,18 +117,6 @@ namespace Intent.Common.DriftEngine.Api
                 {
                     return Value == "Values";
                 }
-                public bool IsIndexes()
-                {
-                    return Value == "Indexes";
-                }
-                public bool IsEndpoints()
-                {
-                    return Value == "Endpoints";
-                }
-                public bool IsRegions()
-                {
-                    return Value == "Regions";
-                }
             }
 
             public enum WhatOptionsEnum
@@ -144,10 +126,7 @@ namespace Intent.Common.DriftEngine.Api
                 Members,
                 Interactions,
                 ExposedTypes,
-                Values,
-                Indexes,
-                Endpoints,
-                Regions
+                Values
             }
         }
 

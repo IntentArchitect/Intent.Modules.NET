@@ -115,7 +115,7 @@ The rules a plug-in must follow:
 
 By principle 1, code the model doesn't mention is never drift. A team that wants some kind of code always modelled adds a **Must Be Modelled** rule element to the Codebase Structure designer, on the Root Folder, a Folder or a project (guardrails plan, decisions 1 to 5). Where it sits is its scope: it covers that folder and everything below it, within the code the Drift Scope reads ([scope.md](scope.md#rule-elements)). Of the rules covering a file, the deepest decides, and of two on one folder, the later in model order. Its settings are its stereotype's:
 
-- **What**: the rules it turns on, one choice per `unmodelled.*` rule below (Files, Types, Members, Interactions, Exposed types, Values, Indexes, Endpoints, Regions).
+- **What**: the rules it turns on, one choice per kind of code any designer and language has (Files, Types, Members, Interactions, Exposed types, Values). A stack's rule joins a kind with `IOptInRule.What`: `unmodelled.index`, `unmodelled.endpoint` and `unmodelled.region` find parts of a modelled element, so Members turns them on, as Interactions turns on `unmodelled.entityAction`. A rule that takes another's id over keeps its choice.
 - **Filter**: optional glob lines relative to its folder, read as a scope row's Glob: blank takes everything below the folder, and a `!` line leaves code out. A rule has no off switch; code it shouldn't cover is a `!` line (user decision, 2026-12-04).
 - **Reason**: why the rule exists, shown with its findings (`Rule: Ordering.Domain on src/Ordering.Domain (reason)`).
 
@@ -130,7 +130,7 @@ Each finding can be excepted, with a reason ([R49](requirements.md)), by a Rule 
 | `unmodelled.exposed`     | An in-scope type an endpoint exposes (a request or response type) that no element describes                                  | eShopCustom Services' exposure check     |
 | `unmodelled.file`        | An in-scope file in which no claim located anything                                                                          | eShopCustom's Strict scope mode          |
 | `unmodelled.value`       | An explicit value the code states for a `whenSet` kind that the model leaves unset (a `ToTable` with no modelled table name) | decision 6                               |
-| `unmodelled.index`       | An index the EF Core configuration declares (`HasIndex`) that no Index element or Index stereotype describes                  | Common.Drift's `own` entry for indexes   |
+| `unmodelled.index`       | An index the code declares (EF Core's `HasIndex`; JPA's `@Index`, `@UniqueConstraint`, `@Column(unique = true)`; SQLAlchemy's `Index(...)`, `UniqueConstraint(...)`, `index=True`, `unique=True`) that no Index element or Index stereotype describes | Common.Drift's `own` entry for indexes   |
 | `unmodelled.endpoint`    | A Minimal API endpoint, a lambda or a method group, that no Operation's `endpoint.exists` located                             | Common.Drift's `own` entry for endpoints |
 | `unmodelled.region`      | A named placement point of a located component with more than one (a Blazor `<SectionOutlet>` or `RenderFragment` parameter, an MVC view's `RenderSection`, a .NET MAUI Shell's item) that no Region of its element names | an eShop house rule                      |
 

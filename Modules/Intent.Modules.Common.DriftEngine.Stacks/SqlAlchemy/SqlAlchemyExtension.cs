@@ -40,6 +40,12 @@ internal sealed class SqlColumn(MemberNode member, CallNode? call)
 
     public string? Flag(string name) => Call?.Arguments.FirstOrDefault(x => x.Name == name)?.Literal?.Value;
 
+    /// <summary>Where a keyword argument is given: <c>index=True</c>'s place.</summary>
+    public Span? FlagAt(string name) => Call?.Arguments.FirstOrDefault(x => x.Name == name)?.At;
+
+    /// <summary>Its column's name: the name <c>mapped_column("customer_id", ...)</c> gives it, else the attribute's.</summary>
+    public string ColumnName => Positional.FirstOrDefault()?.Literal is { Kind: "string", Value: { } column } ? column : Name;
+
     public bool PrimaryKey => Flag("primary_key") == "true";
 
     public bool Unique => Flag("unique") == "true";
@@ -85,13 +91,25 @@ internal sealed class SqlColumn(MemberNode member, CallNode? call)
     }
 }
 
-/// <summary>A declarative class: its table, columns and relationships.</summary>
+/// <summary>A declarative class: its table, columns, relationships and indexes.</summary>
 internal sealed record SqlEntity(TypeNode Type, MemberNode? TableName, List<SqlColumn> Columns, List<(MemberNode Member, CallNode Call)> Relationships)
 {
     public string? Table => TableName?.Value?.Literal?.Value;
 
+    /// <summary>
+    /// Its indexes and unique constraints: <c>mapped_column(index=True)</c> or <c>unique=True</c>, an <c>Index(...)</c> or
+    /// <c>UniqueConstraint(...)</c> in its <c>__table_args__</c>, and an <c>Index(...)</c> at a module's top level on its columns.
+    /// </summary>
+    public List<SqlIndex> Indexes { get; } = [];
+
     public SqlColumn? Column(string name) => Columns.FirstOrDefault(x => x.Name == name);
+
+    /// <summary>The attribute a column is: by its column's name, else by the attribute's own.</summary>
+    public string AttributeOf(string column) => (Columns.FirstOrDefault(x => x.ColumnName == column) ?? Column(column))?.Name ?? column;
 }
+
+/// <summary>An index or unique constraint, its columns as the code writes them.</summary>
+internal sealed record SqlIndex(string? Name, IReadOnlyList<string> Columns, bool Unique, Span At);
 
 /// <summary>The SQLAlchemy declarative mapping the code states, read once per run.</summary>
 internal sealed class SqlAlchemySite
@@ -142,11 +160,64 @@ internal sealed class SqlAlchemySite
                 }
             }
 
-            site.Entities[type] = new SqlEntity(type, tableName, columns, relationships);
+            var entity = site.Entities[type] = new SqlEntity(type, tableName, columns, relationships);
+            entity.Indexes.AddRange(columns.Where(x => x.Index || x.Unique)
+                .Select(x => new SqlIndex(null, [x.ColumnName], x.Unique, x.FlagAt(x.Unique ? "unique" : "index") ?? x.At)));
+            if (type.Members.FirstOrDefault(x => x.Name == "__table_args__")?.Value is { } args)
+            {
+                // A tuple of constraints, its last item perhaps a dict of options.
+                foreach (var item in args.Items.Count > 0 ? args.Items : [args])
+                {
+                    if (item.Creations.FirstOrDefault(x => x.Type.Name is "Index" or "UniqueConstraint") is { } creation && IndexOf(creation) is { } index)
+                    {
+                        entity.Indexes.Add(index);
+                    }
+                }
+            }
+        }
+
+        // Index("ix_orders_customer", Order.customer_id) at a module's top level is on the class its columns name.
+        foreach (var file in graph.Files.Where(x => files.Contains(x.Path)))
+        {
+            foreach (var creation in file.TopLevel?.Creations.Where(x => x.Type.Name == "Index") ?? [])
+            {
+                var on = creation.Arguments.Where(x => x.Name is null).Skip(1).Select(x => x.Text).FirstOrDefault(IsPath)?.Split('.')[0];
+                if (site.Entities.Values.FirstOrDefault(x => x.Type.Name == on) is { } entity && IndexOf(creation) is { } index)
+                {
+                    entity.Indexes.Add(index);
+                }
+            }
         }
 
         return site.Entities.Count == 0 ? null : site;
     }
+
+    /// <summary>The indexes every declarative class declares, for <see cref="Relational.UnmodelledIndexes"/>.</summary>
+    public IEnumerable<Relational.DeclaredIndex> DeclaredIndexes() =>
+        Entities.Values.SelectMany(e => e.Indexes.Select(x => new Relational.DeclaredIndex(e.Type, e.Type.Name, x.Name, x.Columns, x.At)));
+
+    /// <summary>
+    /// <c>Index("ix_name", "customer_id", unique=True)</c>, its columns a column's name or an attribute
+    /// (<c>Order.customer_id</c>, <c>Order.__table__.c.customer_id</c>); <c>UniqueConstraint("a", "b", name="uq_name")</c>.
+    /// An expression column (<c>func.lower(Order.email)</c>) names no column, and is left out.
+    /// </summary>
+    private static SqlIndex? IndexOf(CreationNode creation)
+    {
+        var positional = creation.Arguments.Where(x => x.Name is null).ToList();
+        string? Named(string name) => creation.Arguments.FirstOrDefault(x => x.Name == name)?.Literal?.Value;
+        static string? ColumnOf(ValueNode value) =>
+            value.Literal is { Kind: "string", Value: { } column } ? column : value.Literal is null && IsPath(value.Text) ? value.Text.Split('.')[^1] : null;
+
+        var index = creation.Type.Name == "Index";
+        var columns = positional.Skip(index ? 1 : 0).Select(ColumnOf).OfType<string>().ToList();
+        return columns.Count == 0 ? null
+            : index ? new SqlIndex(positional[0].Literal?.Value, columns, Named("unique") == "true", creation.At)
+            : new SqlIndex(Named("name"), columns, true, creation.At);
+    }
+
+    /// <summary>A dotted name: <c>Order.customer_id</c>.</summary>
+    private static bool IsPath(string? text) =>
+        !string.IsNullOrEmpty(text) && text.Split('.').All(x => x.Length > 0 && (char.IsLetter(x[0]) || x[0] == '_') && x.All(c => char.IsLetterOrDigit(c) || c == '_'));
 }
 
 internal sealed class SqlAlchemyReader : ICodeReader
@@ -195,7 +266,8 @@ internal sealed class MappedTypes : IMemberRefiner
 
 /// <summary>
 /// The Domain's persistence as a declarative class states it: that it is mapped, its table and key, each attribute's column,
-/// SQL type, text type and length, its single-column indexes and unique constraints (<c>index=True</c>, <c>unique=True</c>),
+/// SQL type, text type and length, its indexes and unique constraints (<c>index=True</c>, <c>unique=True</c>, <c>Index(...)</c> and
+/// <c>UniqueConstraint(...)</c> in <c>__table_args__</c> or at a module's top level),
 /// and each relationship's foreign key and navigability.
 /// </summary>
 internal sealed class SqlAlchemyClaims : IClaimReader
@@ -206,7 +278,7 @@ internal sealed class SqlAlchemyClaims : IClaimReader
 
     public IReadOnlyCollection<string> Kinds { get; } =
     [
-        "entity.persisted", "table.name", "table.kind", "key", "index.columns", "index.unique",
+        "entity.persisted", "table.name", "table.kind", "key", "index.columns", "index.unique", "index.name",
         "column.mapped", "column.type", "column.textType", "column.maxLength", "relationship.foreignKey", "relationship.navigable"
     ];
 
@@ -223,6 +295,8 @@ internal sealed class SqlAlchemyClaims : IClaimReader
                 return Relationship(context, site);
             case "column.mapped" or "column.type" or "column.textType" or "column.maxLength":
                 return Column(context, site);
+            case "index.columns" or "index.unique" or "index.name":
+                return Index(context, site);
         }
 
         if (context.Type is not { } type || !site.Entities.TryGetValue(type, out var entity))
@@ -244,20 +318,45 @@ internal sealed class SqlAlchemyClaims : IClaimReader
                 return keys.Count == 0 ? ClaimReading.Absent(type.At) : ClaimReading.Stated(string.Join(", ", keys.Select(x => x.Name)), keys[0].At);
             }
             default:
-            {
-                // mapped_column(index=True) is a single-column index, unique=True a single-column unique constraint.
-                var column = entity.Column(context.Claim.Discriminator ?? context.Expected ?? "");
-                if (column is null || !(column.Index || column.Unique))
-                {
-                    // No such index, which index.columns reports; without one nothing is unique.
-                    return context.Kind == "index.columns"
-                        ? ClaimReading.Absent(column?.At ?? type.At)
-                        : ClaimReading.CantVerify("unresolved", $"`{type.Name}` has no index on `{context.Claim.Discriminator ?? context.Expected}` to read its uniqueness from.", column?.At ?? type.At);
-                }
-
-                return context.Kind == "index.columns" ? ClaimReading.Stated(column.Name, column.At) : ClaimReading.Stated(column.Unique ? "true" : "false", column.At);
-            }
+                return null;
         }
+    }
+
+    /// <summary>
+    /// An index the model states on an attribute (its Index stereotype) or as an Index element, against the class's
+    /// (<see cref="SqlEntity.Indexes"/>), found by its name, else by its columns, each mapped back to its attribute.
+    /// </summary>
+    private static ClaimReading? Index(ClaimContext context, SqlAlchemySite site)
+    {
+        // The Index stereotypes' index is a claim on the class itself; an Index element is in its class.
+        var element = context.Element;
+        var stated = context.ExpectedValue as Relational.ModelIndex;
+        var owner = stated is null ? context.Owner(element) : element;
+        if (owner is null || context.TypeOf(owner) is not { } type || !site.Entities.TryGetValue(type, out var entity))
+        {
+            return null;
+        }
+
+        var expected = stated is null ? context.ClaimOn(element, "index.columns")?.Expected : string.Join(", ", stated.Columns);
+        var name = stated is null ? element.SpecializationType == "Index" ? element.Name : null : stated.Name;
+        var declared = entity.Indexes.Select(x => (Index: x, Columns: string.Join(", ", x.Columns.Select(entity.AttributeOf)))).ToList();
+        var found = declared.FirstOrDefault(x => name is not null && x.Index.Name == name).Index
+                    ?? declared.FirstOrDefault(x => expected is not null && x.Columns == expected).Index;
+        if (found is null)
+        {
+            // No such index, which index.columns reports; without one nothing is unique or named.
+            var column = entity.Column(expected ?? "");
+            return context.Kind == "index.columns"
+                ? ClaimReading.Absent(column?.At ?? type.At)
+                : ClaimReading.CantVerify("unresolved", $"`{type.Name}` has no index on `{expected}` to read its {(context.Kind == "index.unique" ? "uniqueness" : "name")} from.", column?.At ?? type.At);
+        }
+
+        return context.Kind switch
+        {
+            "index.columns" => ClaimReading.Stated(string.Join(", ", found.Columns.Select(entity.AttributeOf)), found.At),
+            "index.unique" => ClaimReading.Stated(found.Unique ? "true" : "false", found.At),
+            _ => found.Name is { } indexName ? ClaimReading.Stated(indexName, found.At) : ClaimReading.Absent(found.At)
+        };
     }
 
     private static ClaimReading? Column(ClaimContext context, SqlAlchemySite site)

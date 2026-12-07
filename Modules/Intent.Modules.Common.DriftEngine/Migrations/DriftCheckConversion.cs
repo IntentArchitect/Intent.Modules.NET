@@ -47,7 +47,8 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
 
         /// <summary>
         /// The opt-in rules a Must Be Modelled rule chooses, by their rule id, in the order its What offers them (the engine's
-        /// <c>DriftEngine.WhatChoices</c>, which <c>DriftCheckConversionTests</c> checks this against).
+        /// <c>DriftEngine.WhatChoices</c>, which <c>DriftCheckConversionTests</c> checks this against). An index, an endpoint
+        /// and a region are parts of a modelled element, so Members turns their rules on.
         /// </summary>
         public static readonly IReadOnlyList<(string Rule, string Choice)> WhatChoices = new[]
         {
@@ -57,9 +58,9 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
             ("optin/unmodelled.interaction", "Interactions"),
             ("optin/unmodelled.exposed", "Exposed types"),
             ("optin/unmodelled.value", "Values"),
-            ("optin/unmodelled.index", "Indexes"),
-            ("optin/unmodelled.endpoint", "Endpoints"),
-            ("optin/unmodelled.region", "Regions")
+            ("optin/unmodelled.index", "Members"),
+            ("optin/unmodelled.endpoint", "Members"),
+            ("optin/unmodelled.region", "Members")
         };
 
         /// <summary>1.x's Drift Check stereotype and its rows, whose definitions 2.0 removed.</summary>
@@ -220,7 +221,7 @@ namespace Intent.Modules.Common.DriftEngine.Migrations
                 var holder = places.FirstOrDefault(x => x.SpecializationTypeId == GuardrailsModel.SpecializationTypeId)
                              ?? AddElement(package, GuardrailsModel.SpecializationTypeId, GuardrailsModel.SpecializationType, GuardrailsModel.SpecializationType, node.Element?.Id ?? package.Id);
                 var name = Unique(MustBeModelled.Name, new HashSet<string>(Children(package, holder).Select(x => x.Name).Where(x => x != null), StringComparer.OrdinalIgnoreCase));
-                var choices = WhatChoices.Where(x => chosen.Contains(x.Rule)).Select(x => x.Choice).ToArray();
+                var choices = WhatChoices.Where(x => chosen.Contains(x.Rule)).Select(x => x.Choice).Distinct().ToArray();
                 var element = AddElement(package, MustBeModelled.TypeId, MustBeModelled.Name, name, holder.Id);
                 AddStereotype(element.Stereotypes, MustBeModelled.DefinitionId, MustBeModelled.Name,
                     (MustBeModelled.What, "What", JsonSerializer.Serialize(choices, DisplayOptions)),

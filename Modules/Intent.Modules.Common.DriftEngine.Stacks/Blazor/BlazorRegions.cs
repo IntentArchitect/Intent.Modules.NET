@@ -86,6 +86,9 @@ internal sealed class UnmodelledRegions : IOptInRule
 {
     public string Id => "unmodelled.region";
 
+    /// <summary>A region is a part of the component it is in, so Members turns the rule on.</summary>
+    public string? What => "Members";
+
     public IEnumerable<UnmodelledCode> Find(RuleContext context)
     {
         var mvc = Mvc.MvcSite.Of(context.Code);

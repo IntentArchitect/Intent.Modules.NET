@@ -27,7 +27,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 | Protected Files | Globs, each Unchanged, Existing files frozen (new ones allowed) or No delete | Change, F | Built (D) |
 | Required Shape | Types matching X must derive from, implement or carry Y | Policy, C | Built (H); a rule type of its own (decision 32) |
 | Naming and Placement | Types deriving from X are named `*Y` and live under Z | Policy, C | Built (H) |
-| Must Be Modelled | What: Files, Types, Members, Interactions, Exposed types, Values, Indexes, Endpoints, Regions | Policy, M→C (engine) | Built (A) |
+| Must Be Modelled | What: Files, Types, Members (indexes, endpoints and regions too), Interactions, Exposed types, Values | Policy, M→C (engine) | Built (A) |
 
 ## Boundaries and dependencies
 

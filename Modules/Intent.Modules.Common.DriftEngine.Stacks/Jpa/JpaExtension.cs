@@ -160,27 +160,12 @@ internal sealed partial class JpaClaims : IClaimReader
         string AttributeOf(string column) =>
             attributes.FirstOrDefault(x => ColumnName(x.Member!) == column || string.Equals(x.Member!.Name, column, StringComparison.OrdinalIgnoreCase)).Name ?? column;
 
-        var table = type.Attributes.FirstOrDefault(x => x.Name == "Table");
-        var declared = new List<(string? Name, IReadOnlyList<string> Columns, bool Unique, Span At)>();
-        foreach (var index in Nested(table, "indexes"))
-        {
-            var columns = (index.Named.GetValueOrDefault("columnList") ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                .Select(x => AttributeOf(x.Split(' ')[0])).ToList();
-            declared.Add((index.Named.GetValueOrDefault("name"), columns, index.Named.GetValueOrDefault("unique") == "true", index.At));
-        }
-
-        foreach (var constraint in Nested(table, "uniqueConstraints"))
-        {
-            var names = constraint.Values.FirstOrDefault(x => x.Name == "columnNames") is { } list
-                ? list.Items.Count > 0 ? list.Items.Select(x => x.Literal ?? x.Text) : [list.Literal ?? list.Text]
-                : [];
-            declared.Add((constraint.Named.GetValueOrDefault("name"), names.Select(AttributeOf).ToList(), true, constraint.At));
-        }
-
-        declared.AddRange(attributes
-            .Select(x => (x.Name, Column: x.Member!.Attributes.FirstOrDefault(a => a.Name == "Column" && a.Named.GetValueOrDefault("unique") == "true")))
-            .Where(x => x.Column is not null)
-            .Select(x => ((string?)null, (IReadOnlyList<string>)[x.Name], true, x.Column!.At)));
+        // A unique field's column is its attribute; the others' columns map back by name.
+        var declared = Declared(type)
+            .Select(x => (x.Name, Columns: (IReadOnlyList<string>)(x.Field is { } field
+                ? [attributes.FirstOrDefault(a => a.Member == field).Name ?? AttributeOf(x.Columns[0])]
+                : x.Columns.Select(AttributeOf).ToList()), x.Unique, x.At))
+            .ToList();
 
         var expected = stated is null ? context.ClaimOn(element, "index.columns")?.Expected : string.Join(", ", stated.Columns);
         var name = stated is null ? element.SpecializationType == "Index" ? element.Name : null : stated.Name;
@@ -306,6 +291,43 @@ internal sealed partial class JpaClaims : IClaimReader
                 ? ClaimReading.Stated("Auto-generated", generated.At)
                 : ClaimReading.Absent(member.At)
         };
+    }
+
+    /// <summary>
+    /// The indexes each JPA entity declares, for <see cref="Relational.UnmodelledIndexes"/>, its columns as written: an
+    /// <c>@Index</c> in <c>@Table(indexes)</c>, a <c>@UniqueConstraint</c> in <c>@Table(uniqueConstraints)</c>, a field's
+    /// <c>@Column(unique = true)</c>.
+    /// </summary>
+    internal static IEnumerable<Relational.DeclaredIndex> Indexes(CodeGraph code) =>
+        code.Get<JpaCode>()?.Mapped
+            .SelectMany(type => Declared(type).Select(x => new Relational.DeclaredIndex(type, type.Name, x.Name, x.Columns, x.At))) ?? [];
+
+    /// <summary>An entity's indexes, their columns as written; a unique column's field with it.</summary>
+    private static IEnumerable<(string? Name, IReadOnlyList<string> Columns, bool Unique, Span At, MemberNode? Field)> Declared(TypeNode type)
+    {
+        var table = type.Attributes.FirstOrDefault(x => x.Name == "Table");
+        foreach (var index in Nested(table, "indexes"))
+        {
+            var columns = (index.Named.GetValueOrDefault("columnList") ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                .Select(x => x.Split(' ')[0]).ToList();
+            yield return (index.Named.GetValueOrDefault("name"), columns, index.Named.GetValueOrDefault("unique") == "true", index.At, null);
+        }
+
+        foreach (var constraint in Nested(table, "uniqueConstraints"))
+        {
+            var names = constraint.Values.FirstOrDefault(x => x.Name == "columnNames") is { } list
+                ? list.Items.Count > 0 ? list.Items.Select(x => x.Literal ?? x.Text) : [list.Literal ?? list.Text]
+                : [];
+            yield return (constraint.Named.GetValueOrDefault("name"), names.ToList(), true, constraint.At, null);
+        }
+
+        foreach (var member in type.Members)
+        {
+            if (member.Attributes.FirstOrDefault(a => a.Name == "Column" && a.Named.GetValueOrDefault("unique") == "true") is { } column)
+            {
+                yield return (null, [ColumnName(member) ?? member.Name], true, column.At, member);
+            }
+        }
     }
 
     private static string? ColumnName(MemberNode member) =>

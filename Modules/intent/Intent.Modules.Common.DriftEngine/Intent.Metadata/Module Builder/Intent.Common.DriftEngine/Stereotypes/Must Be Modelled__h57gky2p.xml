@@ -20,7 +20,7 @@
   <packageName>Intent.Common.DriftEngine</packageName>
   <properties>
     <property id="aef70bc2-4294-4f9a-a586-424f89ee75b8">
-      <hint>What in this folder's code must be described by the model.</hint>
+      <hint>What in this folder's code must be described by the model. Members is every part a modelled element can state, such as a property, an operation, an endpoint, an index or a region.</hint>
       <name>What</name>
       <type>string</type>
       <controlType>multi-select</controlType>
@@ -32,9 +32,6 @@
         <option>Interactions</option>
         <option>Exposed types</option>
         <option>Values</option>
-        <option>Indexes</option>
-        <option>Endpoints</option>
-        <option>Regions</option>
       </valueOptions>
     </property>
     <property id="4060c106-a4ec-431a-a1c7-dc49dd074109">

@@ -71,7 +71,7 @@ public class ArchitectureGuidanceTests
 
             - **Domain** (Layer): Code here may use only code in this Layer or in no Layer.
             - **No EF Core in the domain** (Dependency Restriction): Code here may not use the `Microsoft.EntityFrameworkCore` namespace or the `Microsoft.EntityFrameworkCore*` package: depend on an abstraction defined here instead. Why: Persistence belongs in Infrastructure.
-            - **Model the domain** (Must Be Modelled): Model all types and members here as you write them: code the model doesn't describe fails the run.
+            - **Model the domain** (Must Be Modelled): Model all types and members (indexes, endpoints and regions included) here as you write them: code the model doesn't describe fails the run.
 
             ## `src/Shop.Infrastructure`
 

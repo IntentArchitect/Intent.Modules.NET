@@ -16,6 +16,9 @@ internal sealed class UnmodelledEndpoints : IOptInRule
 
     public string Id => "unmodelled.endpoint";
 
+    /// <summary>An endpoint is an Operation of its service, as a controller's action is, so Members turns the rule on.</summary>
+    public string? What => "Members";
+
     public IEnumerable<UnmodelledCode> Find(RuleContext context)
     {
         foreach (var endpoint in context.Code.Get<MinimalApiModel>()?.Endpoints ?? [])
