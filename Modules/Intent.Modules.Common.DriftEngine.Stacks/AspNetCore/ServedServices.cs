@@ -67,18 +67,35 @@ internal static class ServedServices
 
     /// <summary>
     /// The controller's action that serves an Operation: the one that calls the service's method, else, of several that do or
-    /// none, its action of the Operation's name. Null when it has none.
+    /// none, its action of the Operation's name. Null when it has none, or when several call the method and none has its name
+    /// (<see cref="Calling"/> says which).
     /// </summary>
     public static MemberNode? ActionOf(CodeGraph code, TypeNode controller, TypeNode service, MemberNode? method, string operation)
     {
         var actions = controller.Members.Where(x => x.Kind == "method").ToList();
-        if (method is not null && actions.Where(x => Delegates(code, controller, x, Contracts(code, service), method)).ToList() is { Count: > 0 } calling)
+        if (method is not null && Calling(code, controller, service, method) is { Count: > 0 } calling)
         {
             return calling is [var only] ? only : calling.FirstOrDefault(x => x.Name == operation);
         }
 
         return actions.Where(x => x.Name == operation).ToList() is [var named] ? named : null;
     }
+
+    /// <summary>The controller's actions that call the service's method, on its class or one of its contracts, in declaration order.</summary>
+    public static IReadOnlyList<MemberNode> Calling(CodeGraph code, TypeNode controller, TypeNode service, MemberNode method)
+    {
+        var contracts = Contracts(code, service);
+        return controller.Members.Where(x => x.Kind == "method" && Delegates(code, controller, x, contracts, method)).ToList();
+    }
+
+    /// <summary>
+    /// The model serves the Service over HTTP: its Http Service Settings, or an Operation's Http Settings. Only then is it read
+    /// at a controller; one without either, such as a business class a separately modelled controller calls, states nothing
+    /// about endpoints (as <c>Endpoints</c> claims none of it).
+    /// </summary>
+    public static bool ServesHttp(ModelContext model, IElement service) =>
+        model.HasStereotype(service, "Http Service Settings")
+        || service.ChildElements.Any(x => x.SpecializationType == "Operation" && model.HasStereotype(x, "Http Settings"));
 
     /// <summary>The service's class and the in-scope types it derives from or implements.</summary>
     private static HashSet<TypeNode> Contracts(CodeGraph code, TypeNode service) =>

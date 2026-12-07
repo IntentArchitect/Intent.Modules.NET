@@ -9,7 +9,8 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Engine;
 /// <summary>
 /// A file of an extension several frameworks share goes to the one whose code claims it (code-reader.md, Claimed files): the
 /// strongest evidence, then the one whose syntax the file is written in, then the higher priority, then the extension
-/// registered last. A file nothing reads is a <c>scope/unread</c> finding, which the Drift Check's exceptions take.
+/// registered last. A file a framework could claim, which nothing reads, is a <c>scope/unread</c> finding, which the Drift
+/// Check's exceptions take; one of a kind no reader could read isn't.
 /// </summary>
 public class ClaimedFileTests
 {
@@ -53,16 +54,41 @@ public class ClaimedFileTests
     }
 
     [Fact]
-    public void An_exception_takes_an_unread_file_and_one_that_matches_nothing_is_stale()
+    public void A_file_no_installed_reader_could_read_is_not_unread()
     {
-        var result = Run(new Dictionary<string, string> { ["web/site.css"] = "body {}" }, exceptions: """
-            , "Drift Check": { "Exceptions": [
-                { "Rule": "scope/unread", "Match": "web/**/*.css", "Reason": "Stylesheets" },
-                { "Rule": "scope/unread", "Match": "web/**/*.svg", "Reason": "Images" } ] }
-            """);
+        var a = new Framework("alpha", priority: 0, syntax: "{%", ("web/page.html", ClaimEvidence.Named));
+
+        var result = Run(new Dictionary<string, string>
+        {
+            ["web/page.html"] = "<p>{% if x %}</p>",
+            ["web/schema.sql"] = "create table orders (id int);",
+            ["web/deploy.ps1"] = "Write-Host deploy",
+            ["web/logo.png"] = "png",
+            ["web/README"] = "no extension"
+        }, a);
 
         result.Findings.ShouldNotContain(x => x.Rule == "scope/unread");
-        result.Findings.Single(x => x.Rule == "optin/staleException").Message.ShouldContain("web/**/*.svg");
+    }
+
+    [Fact]
+    public void An_exception_takes_an_unread_file_and_one_that_matches_nothing_is_stale()
+    {
+        var a = new Framework("alpha", priority: 0, syntax: "{%", ("web/page.html", ClaimEvidence.Named));
+
+        var result = Run(new Dictionary<string, string>
+        {
+            ["web/page.html"] = "<p>{% if x %}</p>",
+            ["web/help.html"] = "<p>static</p>",
+            ["web/site.css"] = "body {}"
+        }, exceptions: """
+            , "Drift Check": { "Exceptions": [
+                { "Rule": "scope/unread", "Match": "web/help.html", "Reason": "A static page the site serves as it is" },
+                { "Rule": "scope/unread", "Match": "web/**/*.css", "Reason": "Stylesheets" } ] }
+            """, a);
+
+        result.Findings.ShouldNotContain(x => x.Rule == "scope/unread");
+        // No reader could read a stylesheet, so nothing reports one and its exception excepts nothing.
+        result.Findings.Single(x => x.Rule == "optin/staleException").Message.ShouldContain("web/**/*.css");
         result.Findings.ShouldNotContain(x => x.Rule == "config/unknownRule");
     }
 

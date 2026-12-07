@@ -460,7 +460,7 @@ public class BuyerConfiguration : IEntityTypeConfiguration<Buyer>
   ],
   "findings": [
     { "rule": "claim/member.nullable", "severity": "error", "subject": "buyer-name",
-      "messageContains": "`Buyer.Name` is required in the model, but EF Core maps its column as nullable: nothing configures `IsRequired()` or `[Required]` for it" },
+      "messageContains": "`Buyer.Name` is required in the model, but EF maps its column as nullable: nothing configures `IsRequired()` or `[Required]` for it" },
     { "rule": "claim/member.nullable", "subject": "buyer-email", "count": 0 }
   ]
 }
@@ -494,7 +494,7 @@ public class Buyer
   "findings": [
     { "rule": "claim/member.exists", "severity": "error", "subject": "buyer-name", "messageContains": "isn't in the code" },
     { "rule": "claim/member.nullable", "severity": "error", "subject": "buyer-name",
-      "messageContains": "`Buyer.Name` is required in the model, but EF Core maps its column as nullable" }
+      "messageContains": "`Buyer.Name` is required in the model, but EF maps its column as nullable" }
   ]
 }
 ```

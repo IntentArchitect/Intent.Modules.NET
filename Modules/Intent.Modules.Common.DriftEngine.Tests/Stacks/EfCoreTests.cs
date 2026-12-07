@@ -152,6 +152,92 @@ public class EfCoreTests
         KeyFinding(result, "line").Corrections.ShouldBeEmpty();
     }
 
+    /// <summary>
+    /// Outside a nullable context EF settles an entity property's nullability: a reference type nothing makes required is a
+    /// nullable column, and <c>[Required]</c> makes one required. Where the model says otherwise, the correction makes the
+    /// attribute's type nullable or not. A migrated EF6 application modelled an optional <c>Uri Url</c> as required, which v1
+    /// never compared, so the move left the application with that finding.
+    /// </summary>
+    [Fact]
+    public void A_nullability_ef_settles_is_corrected_on_the_attribute()
+    {
+        var model = JsonNode.Parse("""
+            {
+              "designers": {
+                "Domain": {
+                  "packages": [{
+                    "id": "domain", "name": "Apps.Domain",
+                    "elements": [
+                      { "id": "app", "type": "Class", "name": "App",
+                        "stereotypes": { "Table": {} },
+                        "children": [
+                          { "id": "app-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "int" }, "stereotypes": { "Primary Key": {} } },
+                          { "id": "app-url", "type": "Attribute", "name": "Url", "typeRef": { "type": "string" } },
+                          { "id": "app-name", "type": "Attribute", "name": "Name", "typeRef": { "type": "string", "nullable": true } }
+                        ] }
+                    ]
+                  }]
+                },
+                "Codebase Structure": {
+                  "packages": [{ "id": "root", "name": "Apps", "type": "Root Folder",
+                    "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+                }
+              }
+            }
+            """)!;
+        var code = new Dictionary<string, string>
+        {
+            ["src/Apps.csproj"] = """
+                <Project Sdk="Microsoft.NET.Sdk">
+                  <PropertyGroup>
+                    <TargetFramework>net8.0</TargetFramework>
+                    <Nullable>disable</Nullable>
+                  </PropertyGroup>
+                </Project>
+                """,
+            ["src/Domain/App.cs"] = """
+                using System.ComponentModel.DataAnnotations;
+
+                namespace Apps.Domain;
+
+                public class App
+                {
+                    public int Id { get; set; }
+
+                    [MaxLength]
+                    public string Url { get; set; }
+
+                    [Required]
+                    public string Name { get; set; }
+                }
+                """,
+            ["src/Data/AppsContext.cs"] = """
+                using Microsoft.EntityFrameworkCore;
+                using Apps.Domain;
+
+                namespace Apps.Data;
+
+                public class AppsContext : DbContext
+                {
+                    public DbSet<App> Apps { get; set; }
+
+                    protected override void OnModelCreating(ModelBuilder modelBuilder)
+                    {
+                        modelBuilder.Entity<App>().ToTable("Apps");
+                    }
+                }
+                """
+        };
+
+        var result = Run(model, code);
+
+        NullableFinding(result, "app-url").Corrections.ShouldBe([new ModelCorrection(ModelCorrection.SetNullable, "app-url") { IsNullable = true }]);
+        NullableFinding(result, "app-name").Corrections.ShouldBe([new ModelCorrection(ModelCorrection.SetNullable, "app-name") { IsNullable = false }]);
+    }
+
+    private static Finding NullableFinding(RunResult result, string element) =>
+        result.Findings.Single(x => x.Rule == "claim/member.nullable" && x.Subject.Element == element);
+
     private static Finding KeyFinding(RunResult result, string element) =>
         result.Findings.Single(x => x.Rule == "claim/key" && x.Subject.Element == element);
 

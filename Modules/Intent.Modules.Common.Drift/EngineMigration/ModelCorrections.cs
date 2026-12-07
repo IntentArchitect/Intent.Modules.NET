@@ -38,6 +38,8 @@ namespace Intent.Modules.Common.Drift.EngineMigration
         public static void Apply(ApplicationPersistable application, string outputFolder, string moduleCache, bool tidyExceptions, ICollection<string> log)
         {
             var attempted = new HashSet<string>(StringComparer.Ordinal);
+            var applied = new HashSet<string>(StringComparer.Ordinal);
+            IReadOnlyList<EngineFinding> findings = Array.Empty<EngineFinding>();
             for (var pass = 1; pass <= MostPasses; pass++)
             {
                 var model = PersistedModel.Read(application, EngineIds.DesignerNames, moduleCache);
@@ -47,6 +49,7 @@ namespace Intent.Modules.Common.Drift.EngineMigration
                 {
                     References = model.References
                 });
+                findings = result.Findings;
 
                 var corrections = result.Findings
                     .Where(x => x.Severity != "info")
@@ -57,20 +60,51 @@ namespace Intent.Modules.Common.Drift.EngineMigration
 
                 // The model first, then its exceptions, judged on the finished model: what the engine locates still moves while
                 // links are added. A pass whose model changes all fail leaves this run's reading of the exceptions current.
-                if (Correct(application, model, corrections.Where(x => x.Correction.Kind != ModelCorrection.RemoveException), attempted, log) > 0)
+                if (Correct(application, model, corrections.Where(x => x.Correction.Kind != ModelCorrection.RemoveException), attempted, applied, log) > 0)
                 {
                     continue;
                 }
 
                 // From the last row up: a row left empty is removed, which would renumber the rows after it.
-                Correct(application, model, corrections.Where(x => x.Correction.Kind == ModelCorrection.RemoveException).OrderByDescending(x => x.Correction.Row), attempted, log);
+                Correct(application, model, corrections.Where(x => x.Correction.Kind == ModelCorrection.RemoveException).OrderByDescending(x => x.Correction.Row), attempted, applied, log);
+                break;
+            }
+
+            Leftovers(findings, applied, log);
+        }
+
+        /// <summary>
+        /// Says what the last engine run still reports on the unchanged code that no correction settled, so a developer knows the
+        /// first Software Factory run's drift is the move's, not a change of theirs: a v1-clean model should be clean, so each is
+        /// the move's or the engine's to fix. A warning, not a failure: a failure here would fail the module's install, and a
+        /// claim's finding can't be excepted, only corrected.
+        /// </summary>
+        private static void Leftovers(IReadOnlyList<EngineFinding> findings, ISet<string> applied, ICollection<string> log)
+        {
+            var left = findings.Where(x => x.Severity == "error" && !(x.Corrections.Count > 0 && x.Corrections.All(c => applied.Contains(Key(c))))).ToList();
+            if (left.Count == 0)
+            {
+                log.Add("The drift engine reports nothing on the moved model.");
                 return;
+            }
+
+            log.Add($"Warning: the drift engine still reports {left.Count} finding{(left.Count == 1 ? "" : "s")} on the moved model that the move couldn't correct, so the first Software Factory run reports {(left.Count == 1 ? "it" : "them")} as drift though the code hasn't changed:");
+            foreach (var finding in left.Take(MostListed))
+            {
+                log.Add($"Warning: {finding.Area}: {finding.Message}");
+            }
+
+            if (left.Count > MostListed)
+            {
+                log.Add($"Warning: and {left.Count - MostListed} more, in the drift report.");
             }
         }
 
+        private const int MostListed = 50;
+
         /// <returns>How many corrections changed the model.</returns>
         private static int Correct(ApplicationPersistable application, PersistedModel model, IEnumerable<(EngineFinding Finding, ModelCorrection Correction)> corrections,
-            ISet<string> attempted, ICollection<string> log)
+            ISet<string> attempted, ISet<string> applied, ICollection<string> log)
         {
             var changed = 0;
             foreach (var (finding, correction) in corrections)
@@ -83,6 +117,7 @@ namespace Intent.Modules.Common.Drift.EngineMigration
                 if (Apply(application, model, correction) is { } done)
                 {
                     changed++;
+                    applied.Add(Key(correction));
                     log.Add($"{done}, as the code does. The drift engine read: {finding.Message}");
                 }
                 else
@@ -106,9 +141,34 @@ namespace Intent.Modules.Common.Drift.EngineMigration
             ModelCorrection.AddAttribute => AddAttribute(model, correction),
             ModelCorrection.RemoveElement => RemoveElement(model, correction),
             ModelCorrection.SetStereotype => SetStereotype(model, correction),
+            ModelCorrection.SetNullable => SetNullable(model, correction),
             ModelCorrection.RemoveException => RemoveException(model, correction),
             _ => null
         };
+
+        /// <summary>
+        /// Makes the element's type nullable, or not, as the code has it: a migrated EF6 application modelled an entity's optional
+        /// <c>Uri Url</c>, which nothing makes required outside a nullable context, as required, and v1 never compared it. Already
+        /// as the code has it, it is reported done.
+        /// </summary>
+        private static string SetNullable(PersistedModel model, ModelCorrection correction)
+        {
+            if (model.Element(correction.Element) is not { TypeReference: { } type } element || correction.IsNullable is not { } nullable)
+            {
+                return null;
+            }
+
+            var owner = ParentName(model, element);
+            var name = $"{(owner == null ? "" : owner + ".")}{element.Name}";
+            var state = nullable ? "nullable" : "not nullable";
+            if (type.IsNullable == nullable)
+            {
+                return $"Found {name} already {state}";
+            }
+
+            type.IsNullable = nullable;
+            return $"Made {name} {state}";
+        }
 
         /// <summary>
         /// A link like the application's other links of its type, which say its association and end types and their traits, from

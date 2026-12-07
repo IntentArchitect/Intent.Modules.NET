@@ -978,9 +978,9 @@ internal sealed partial class EfCoreClaims : IClaimReader
 
         var configuration = ConfigurationOf(entity);
         return ClaimReading.Compared("true", same ? member!.At : configuration, same,
-            $"`{ownerElement.Name}.{context.Element.Name}` is required in the model, but EF Core maps its column as nullable: nothing configures "
+            $"`{ownerElement.Name}.{context.Element.Name}` is required in the model, but EF maps its column as nullable: nothing configures "
             + $"`IsRequired()` or `[Required]` for it, and with nullable reference types off its `{member?.Type?.Text ?? context.Element.TypeReference?.Element?.Name}` type can't make it required. "
-            + $"Add `.IsRequired()` to `{type.Name}`'s EF Core configuration, or `[Required]` to the property.");
+            + $"Add `.IsRequired()` to `{type.Name}`'s EF configuration, or `[Required]` to the property.");
     }
 
     /// <summary>

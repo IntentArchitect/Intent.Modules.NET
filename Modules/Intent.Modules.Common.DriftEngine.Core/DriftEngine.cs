@@ -419,7 +419,7 @@ public sealed partial class DriftEngine
 
         // Each language reads its in-scope files by their extension; then the frameworks' languages claim, from what the code
         // read so far says, the files of an extension several share (code-reader.md, Claimed files), and read them with their
-        // own. A file nothing reads is a scope/unread finding.
+        // own. A file a framework could have claimed, and nothing reads, is a scope/unread finding.
         var failures = _extensionFailures.Count;
         var read = new Dictionary<string, int>();
         foreach (var (extension, language) in _languages.Where(x => x.Language is not IClaimingLanguage))
@@ -2801,9 +2801,21 @@ public sealed partial class DriftEngine
 
         return new Finding($"claim/{claim.Kind}", claim.Area, "ModelCode", "error", message, new Anchor(Element: claim.Element), [claim.Kind])
         {
-            Corrections = claim.Outcome == "contradicted" ? reading.Corrections : []
+            Corrections = claim.Outcome == "contradicted" ? [.. reading.Corrections, .. NullabilityCorrections(claim, reading)] : []
         };
     }
+
+    /// <summary>
+    /// The model's nullability made the code's (<see cref="ModelCorrection.SetNullable"/>), for a contradicted
+    /// <c>member.nullable</c> whichever reader settles it: the type's own annotation in a nullable context, or a framework's
+    /// rule where the type can't say, as EF's for an entity's reference-typed property nothing makes required. An association
+    /// end's nullability is its multiplicity, which this doesn't correct.
+    /// </summary>
+    private static IEnumerable<ModelCorrection> NullabilityCorrections(Claim claim, Reading reading) =>
+        claim.Kind == "member.nullable" && claim.Source is not IAssociationEnd && claim.Source.TypeReference is not null
+        && reading is { From: "code" or "default", Value: "true" or "false" } && reading.Corrections.All(x => x.Kind != ModelCorrection.SetNullable)
+            ? [new ModelCorrection(ModelCorrection.SetNullable, claim.Element) { IsNullable = reading.Value == "true" }]
+            : [];
 
     /// <summary>
     /// The multiplicity a navigation's code states, when that is all a <c>member.type</c> or <c>member.nullable</c> claim on its

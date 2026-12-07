@@ -381,17 +381,20 @@ public sealed partial class DriftEngine
     internal const string UnreadRule = "scope/unread";
 
     /// <summary>
-    /// <c>scope/unread</c>: each checked file no language reads, by its extension or a framework's claim (code-reader.md,
-    /// Claimed files), as nothing in it is checked. The AI sees it and builds a house rule that reads it; code that isn't to
-    /// be checked is taken out of the Drift Scope, or excepted with a reason. A Context row's code is read, not checked. A
-    /// hidden file (a name starting with <c>.</c>) nothing reads is a tool's configuration, and isn't one.
+    /// <c>scope/unread</c>: each checked file a framework the code uses reads only where its code names the file, and no code
+    /// does (code-reader.md, Claimed files), as nothing in it is checked: an <c>.html</c> file no Angular component, Jinja
+    /// render or Spring handler names. The AI sees it and builds a house rule that reads it; code that isn't to be checked is
+    /// taken out of the Drift Scope, or excepted with a reason. A file of a kind no installed language reads at all (a SQL or
+    /// PowerShell script, a config file, an image, a DLL) isn't one: no reader could take what a designer states from it, so
+    /// it can't drift. A Context row's code is read, not checked. A hidden file (a name starting with <c>.</c>) nothing reads
+    /// is a tool's configuration, and isn't one either.
     /// </summary>
     private List<Finding> UnreadFiles()
     {
         var findings = new List<Finding>();
         var matched = new HashSet<(ExceptionRow, string)>();
-        // Only a framework the code uses, whose language claimed a file this run, is named as reading some files of the kind: a
-        // .NET application's README.md isn't left unread by Vue's Markdown reader, which reads none of its files.
+        // Only a framework the code uses, whose language claimed a file this run, reads some files of the kind: a .NET
+        // application's README.md isn't left unread by Vue's Markdown reader, which reads none of its files.
         var claiming = _claimed.Values.Select(x => x.Language).ToHashSet(StringComparer.Ordinal);
         var claimers = _languages.Select(x => x.Language).OfType<IClaimingLanguage>().Where(x => claiming.Contains(x.Name)).ToList();
         // A hidden file no language reads is a tool's configuration, as a hidden folder is (.gitignore, .editorconfig, .env), and
@@ -399,6 +402,12 @@ public sealed partial class DriftEngine
         foreach (var path in _files.Where(x => _codeScope.Checks(x.Path) && LanguageOf(x.Path) is null && !Path.GetFileName(x.Path).StartsWith('.'))
                      .Select(x => x.Path).OrderBy(x => x, StringComparer.Ordinal))
         {
+            var could = claimers.Where(x => x.MayClaim(path)).Select(x => x.Title).Distinct().Order(StringComparer.Ordinal).ToList();
+            if (could.Count == 0)
+            {
+                continue;
+            }
+
             if (_check.Exceptions.LastOrDefault(x => x.Rule == UnreadRule && x.Matches(path, path, null)) is { } exception)
             {
                 matched.Add((exception, exception.MatchOf(path, path, null)!));
@@ -406,10 +415,7 @@ public sealed partial class DriftEngine
             }
 
             var extension = Path.GetExtension(path) is { Length: > 0 } written ? $"`{written}` files" : "files like it";
-            var could = claimers.Where(x => x.MayClaim(path)).Select(x => x.Title).Distinct().Order(StringComparer.Ordinal).ToList();
-            var why = could.Count > 0
-                ? $"the {string.Join(" and ", could)} {(could.Count == 1 ? "reader reads" : "readers read")} {extension} only where their code names one or a folder they declare holds it, and no code does for this one"
-                : $"no installed language reads {extension}";
+            var why = $"the {string.Join(" and ", could)} {(could.Count == 1 ? "reader reads" : "readers read")} {extension} only where their code names one or a folder they declare holds it, and no code does for this one";
             findings.Add(new Finding(UnreadRule, ScopeArea, "Code", "error",
                 $"Nothing reads `{path}`: {why}, so nothing in it is checked. Build a house rule that reads it, take it out of the Drift Scope with a reason, or add an exception with a reason to the Root Folder's Drift Check.",
                 new Anchor(File: path, Line: 1)));
