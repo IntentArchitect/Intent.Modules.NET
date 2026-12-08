@@ -4,8 +4,10 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.FluentValidation.Settings;
 using Intent.Modules.Application.Wolverine.Templates.CommandModels;
+using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Constants;
 using Intent.Modules.FluentValidation.Shared;
@@ -43,6 +45,15 @@ namespace Intent.Modules.Application.Wolverine.FluentValidation.Templates.Comman
         {
             FulfillsRole(TemplateRoles.Application.Validation.Command);
             FulfillsRole("Application.Validation");
+            GenericRequestValidators.AddTypeSources(this, model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator(this, model.InternalElement, TemplateId, CommandModelsTemplate.TemplateId);
+        }
+
+        // A generic Command's validator (IdentifiedCommandValidator<T, R>) declares the Command's generic parameters, with
+        // no constraints on Wolverine, and validates the open type.
+        protected override string ConfigureGenericParameters(CSharpClass @class, string toValidateTypeName)
+        {
+            return GenericRequestValidators.ConfigureGenericParameters(this, @class, Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.Wolverine);
         }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Application.Mediator.FluentValidation</id>
-  <version>1.0.2-pre.0</version>
+  <version>1.1.0-pre.0</version>
   <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
   <summary>FluentValidation support for Mediator command and query handlers.</summary>
   <description>FluentValidation support for Mediator command and query handlers.</description>
@@ -58,13 +58,13 @@
   <moduleSettings></moduleSettings>
   <dependencies>
     <dependency id="Intent.Application.FluentValidation" version="3.12.2" />
-    <dependency id="Intent.Application.Mediator" version="1.0.0" />
+    <dependency id="Intent.Application.Mediator" version="1.2.0-pre.0" />
     <dependency id="Intent.Common" version="3.11.2" />
     <dependency id="Intent.Common.CSharp" version="3.10.10" />
     <dependency id="Intent.Common.Types" version="3.4.0" />
     <dependency id="Intent.Modelers.Domain" version="3.13.2" />
-    <dependency id="Intent.Modelers.Services" version="4.0.16" />
-    <dependency id="Intent.Modelers.Services.CQRS" version="6.0.8" />
+    <dependency id="Intent.Modelers.Services" version="4.1.0-pre.2" />
+    <dependency id="Intent.Modelers.Services.CQRS" version="6.1.0-pre.2" />
     <dependency id="Intent.OutputManager.RoslynWeaver" version="4.5.1" />
   </dependencies>
   <files>

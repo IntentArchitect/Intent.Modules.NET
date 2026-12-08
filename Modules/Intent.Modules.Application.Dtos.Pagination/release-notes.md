@@ -1,3 +1,7 @@
+### Version 4.2.3
+
+- Fixed: The Software Factory stopped with "Failed to find type-reference element" when a Query or Service Operation returned one of its own generic type parameters (for example `IdentifiedQuery<T, R>` returning `R`). Checking whether any request returns `CursorPagedResult` now skips such return types instead of loading them.
+
 ### Version 4.2.2
 
 - Improvement: Added default Template Classification and Priorities.

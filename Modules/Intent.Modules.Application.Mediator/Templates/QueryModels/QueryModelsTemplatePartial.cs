@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.Mediator.Templates.QueryHandler;
 using Intent.Modules.Application.Mediator.Templates.QueryHandlerSkill;
 using Intent.Modules.Common;
@@ -40,6 +41,14 @@ namespace Intent.Modules.Application.Mediator.Templates.QueryModels
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
 
+            var closedUse = CqrsGenericRequestHelpers.GetClosedUse(model.InternalElement);
+            if (closedUse != null)
+            {
+                // The base request and its type arguments are Queries or Commands
+                AddTypeSource(TemplateId);
+                AddTypeSource(CommandModels.CommandModelsTemplate.TemplateId);
+            }
+
             CSharpFile = new CSharpFile(this.GetCqrsNamespace(), this.GetCqrsFolderPath())
                 .AddUsing("System")
                 .AddClass(Model.Name, @class =>
@@ -47,10 +56,31 @@ namespace Intent.Modules.Application.Mediator.Templates.QueryModels
                     @class.RepresentsModel(model);
                     @class.TryAddXmlDocComments(Model.InternalElement);
                     CqrsModelTemplateHelpers.AddAuthorization(this, @class, Model.InternalElement, "Query");
-                    @class.ImplementsInterface($"{UseType("Mediator.IQuery")}<{GetTypeName(Model.TypeReference)}>");
+                    if (Model.InternalElement.IsAbstract)
+                    {
+                        @class.Abstract();
+                    }
+
+                    if (closedUse != null)
+                    {
+                        // A closed use subclasses its generic base, and is the type the source generator routes
+                        @class.WithBaseType(GetTypeName(closedUse.BaseTypeReference));
+                    }
+
+                    // A generic Query carries no Mediator interface: the source generator would register its pipeline
+                    // behaviours for the open type, which doesn't compile (see CONTEXT.md). Its closed uses carry it.
+                    CqrsGenericRequestHelpers.AddGenericParameters(this, @class, Model.InternalElement, CqrsGenericConstraintRules.Mediator);
+                    if (!Model.InternalElement.GenericTypes.Any())
+                    {
+                        @class.ImplementsInterface($"{UseType("Mediator.IQuery")}<{CqrsGenericRequestHelpers.GetResponseTypeName(this, Model.InternalElement)}>");
+                    }
 
                     @class.AddConstructor();
                     var ctor = @class.Constructors.First();
+                    if (closedUse != null)
+                    {
+                        CqrsGenericRequestHelpers.AddBaseConstructorParameters(this, ctor, closedUse);
+                    }
 
                     // get the last property which has no value. All items occurring before this cannot have a default value set in the constructor
                     var lastNonNullable = Model.Properties.LastOrDefault(p => string.IsNullOrEmpty(p.Value))?.InternalElement.Order ?? 0;

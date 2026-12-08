@@ -1,3 +1,8 @@
+### Version 1.2.0
+
+- New Feature: Generic Commands and Queries get a generic validator with the request's generic parameters, and a closed use's validator includes it, closed over the use's type arguments, so the base request's rules run when the closed use is invoked.
+- Fixed: The module now declares its dependency on `Intent.Application.Wolverine` (1.3.0 or later), whose Command and Query types its validators validate.
+
 ### Version 1.1.1
 
 - Fixed: Command and query validators with nested DTO properties no longer generate a redundant null-forgiving operator (`!`) on `GetValidator<T>()` that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

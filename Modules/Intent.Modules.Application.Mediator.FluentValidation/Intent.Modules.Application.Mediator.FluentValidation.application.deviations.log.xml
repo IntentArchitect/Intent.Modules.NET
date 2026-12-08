@@ -32,19 +32,19 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#a288ffaf-91c1-478e-9b9a-a227cc71f370</correlationId>
       <path>Templates/CommandValidator/CommandValidatorTemplatePartial.cs</path>
       <count>4</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-29T13:37:25.6053854Z</updatedAt>
-      <deviationsHash>0EE26D2D32AA3D795D58AE6E076FB53A66861FF3385D8A5D7F8CAA7C35E98817</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:04.2252493Z</updatedAt>
+      <deviationsHash>1A2F7B3331DE5D77E0D08829394FBFC8D74CEE9E4DDA010C9AC19E574EAF085D</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#6c2ba0d0-cb18-4bbb-88a4-344b8737362c</correlationId>
       <path>Templates/QueryValidator/QueryValidatorTemplatePartial.cs</path>
       <count>4</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-29T13:37:25.605401Z</updatedAt>
-      <deviationsHash>4114916D74588C71D28014A5F7C94E0F46801EA4582E6E32AFD969E91A077435</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:04.2252577Z</updatedAt>
+      <deviationsHash>73CC67D6868A617D9A4C8ACD60D060DC5AFC6311D1C9E2A073B70DCAD3514F78</deviationsHash>
     </file>
   </files>
 </deviationsLog>

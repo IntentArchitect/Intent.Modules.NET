@@ -4,8 +4,10 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.FluentValidation.Settings;
 using Intent.Modules.Application.Mediator.Templates.QueryModels;
+using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Constants;
 using Intent.Modules.FluentValidation.Shared;
@@ -45,6 +47,15 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.QueryVa
         {
             FulfillsRole(TemplateRoles.Application.Validation.Query);
             FulfillsRole("Application.Validation");
+            GenericRequestValidators.AddTypeSources(this, model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator(this, model.InternalElement, TemplateId, QueryModelsTemplate.TemplateId);
+        }
+
+        // A generic Query's validator (IdentifiedQueryValidator<T, R>) declares the Query's generic parameters and
+        // Mediator constraints, and validates the open type.
+        protected override string ConfigureGenericParameters(CSharpClass @class, string toValidateTypeName)
+        {
+            return GenericRequestValidators.ConfigureGenericParameters(this, @class, Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.Mediator);
         }
 
         // With the setting on, CombineWithModelsExtension builds the validator into the query's own file.
@@ -56,6 +67,8 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.QueryVa
         public static void Configure(CSharpTemplateBase<QueryModel> queryTemplate)
         {
             queryTemplate.AddNugetDependency(NugetPackages.FluentValidation(queryTemplate.OutputTarget));
+            GenericRequestValidators.AddTypeSources(queryTemplate, queryTemplate.Model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator((ICSharpFileBuilderTemplate)queryTemplate, queryTemplate.Model.InternalElement, TemplateId, QueryModelsTemplate.TemplateId);
             queryTemplate.ConfigureForValidation(
                 dtoModel: new DTOModel(queryTemplate.Model.InternalElement),
                 toValidateTemplateId: QueryModelsTemplate.TemplateId,
@@ -66,7 +79,9 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.QueryVa
                 uniqueConstraintValidationEnabled: queryTemplate.ExecutionContext.Settings.GetFluentValidationApplicationLayer().UniqueConstraintValidation().IsDefaultEnabled(),
                 repositoryInjectionEnabled: true,
                 customValidationEnabled: true,
-                associationedElements: null);
+                associationedElements: null,
+                configureGenericParameters: (@class, toValidateTypeName) => GenericRequestValidators.ConfigureGenericParameters(
+                    queryTemplate, @class, queryTemplate.Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.Mediator));
         }
     }
 }

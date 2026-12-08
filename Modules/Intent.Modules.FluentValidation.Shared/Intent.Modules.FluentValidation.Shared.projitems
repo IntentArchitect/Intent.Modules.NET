@@ -21,4 +21,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)ValidationRulesExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)RuleSpaces.cs" />
   </ItemGroup>
+  <!-- Generic Commands and Queries: needs Intent.Modules.Application.Cqrs.Shared, which sets IntentCqrsSharedImported.
+       Projects importing only this shared project (Intent.Modules.Application.FluentValidation.Dtos) don't compile it. -->
+  <ItemGroup Condition="'$(IntentCqrsSharedImported)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)GenericRequestValidators.cs" />
+  </ItemGroup>
 </Project>

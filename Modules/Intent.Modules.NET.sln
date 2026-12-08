@@ -198,6 +198,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Blazor.HttpC
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Intent.Modules.FluentValidation.Shared", "Intent.Modules.FluentValidation.Shared\Intent.Modules.FluentValidation.Shared.shproj", "{573B0AB5-858F-482B-A8B0-E9C2305EAC67}"
 EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Intent.Modules.Application.Cqrs.Shared", "Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.shproj", "{94A2650F-6964-47E9-B430-0994A8C1829F}"
+EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Intent.Modules.Application.Shared", "Intent.Modules.Application.Shared\Intent.Modules.Application.Shared.shproj", "{D2273A64-721E-4A48-AFF5-2058000D55BA}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Entities.BasicAuditing", "Intent.Modules.Entities.BasicAuditing\Intent.Modules.Entities.BasicAuditing.csproj", "{E8FC2C42-6FC9-4A68-8F84-79CEA0EA9CAB}"
@@ -1307,6 +1309,7 @@ Global
 		{98A21C3B-18C5-4D9C-8E22-94A186541490} = {5F9FE51C-33D0-4FDE-81AF-20FD12C6AF27}
 		{153F48C5-96FA-437D-AC88-F17033966D4C} = {5F9FE51C-33D0-4FDE-81AF-20FD12C6AF27}
 		{573B0AB5-858F-482B-A8B0-E9C2305EAC67} = {F24A3FC4-85CD-4089-9C1C-0A9DA1900B86}
+		{94A2650F-6964-47E9-B430-0994A8C1829F} = {F24A3FC4-85CD-4089-9C1C-0A9DA1900B86}
 		{D2273A64-721E-4A48-AFF5-2058000D55BA} = {F24A3FC4-85CD-4089-9C1C-0A9DA1900B86}
 		{E8FC2C42-6FC9-4A68-8F84-79CEA0EA9CAB} = {913878A9-02AF-4401-911B-BF8167179962}
 		{AD3459E5-44CE-4C5F-9BF8-8FD2BA15FC05} = {F24A3FC4-85CD-4089-9C1C-0A9DA1900B86}
@@ -1409,6 +1412,13 @@ Global
 		SolutionGuid = {A00AF88A-EA58-4AEA-B65F-92354533E2CA}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{2c954eeb-64a0-4c7e-b0df-8c5e148ef90b}*SharedItemsImports = 5
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{5462b515-987b-44d9-ae77-0ca608a7210f}*SharedItemsImports = 5
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{5f04e25f-4d08-42ac-b320-cb642fc302fc}*SharedItemsImports = 5
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{80081361-cc7d-430c-8861-8b2ac9d6e8a7}*SharedItemsImports = 5
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{94a2650f-6964-47e9-b430-0994a8c1829f}*SharedItemsImports = 13
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{a4a99b90-4769-4af6-9e58-a4f2791e5b08}*SharedItemsImports = 5
+		Intent.Modules.Application.Cqrs.Shared\Intent.Modules.Application.Cqrs.Shared.projitems*{f70df819-b1a1-460c-ad99-567cf48a1a99}*SharedItemsImports = 5
 		Intent.Modules.Integration.IaC.Shared.AzureServiceBus\Intent.Modules.Integration.IaC.Shared.AzureServiceBus.projitems*{04491902-fe7a-4907-8646-2c522c7ed621}*SharedItemsImports = 5
 		Intent.Modules.Enums.Shared\Intent.Modules.Enums.Shared.projitems*{04ce09b0-68c2-4c8b-921f-65eea14d3d58}*SharedItemsImports = 5
 		Intent.Modules.Eventing.Shared\Intent.Modules.Eventing.Shared.projitems*{04d0eafc-7cda-4428-bfe5-77d489eee5c5}*SharedItemsImports = 5

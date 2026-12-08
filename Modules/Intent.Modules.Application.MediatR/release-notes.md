@@ -1,3 +1,8 @@
+### Version 4.8.0
+
+- New Feature: Generic Commands and Queries and their closed uses. A generic request generates an open request and an abstract base handler, constrained by convention (`where T : IRequest<R>`) and carrying no MediatR interface; a Command or Query inheriting it with type arguments generates a MediatR request and a handler whose `Handle` starts as `return await base.Handle(...)` and, like any handler body, is yours to change. Several closed uses can share the same type arguments. Commands and Queries marked abstract generate abstract classes. Inheritance it can't generate yet (a base with no generic types, a partial close, a chain) and invoking a generic request itself show a designer warning, and the handler skills say to invoke a closed use.
+- Improvement: Installing alongside `Intent.Application.MediatR.FluentValidation` now requires 4.14.0 or later, which validates generic requests and their closed uses.
+
 ### Version 4.7.8
 
 - Improvement: Command and Query properties and return types typed with a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace, in the request and its handler.

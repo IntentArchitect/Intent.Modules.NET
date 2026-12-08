@@ -4,8 +4,10 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.FluentValidation.Settings;
 using Intent.Modules.Application.Mediator.Templates.CommandModels;
+using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Constants;
 using Intent.Modules.FluentValidation.Shared;
@@ -45,6 +47,15 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Command
         {
             FulfillsRole(TemplateRoles.Application.Validation.Command);
             FulfillsRole("Application.Validation");
+            GenericRequestValidators.AddTypeSources(this, model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator(this, model.InternalElement, TemplateId, CommandModelsTemplate.TemplateId);
+        }
+
+        // A generic Command's validator (IdentifiedCommandValidator<T, R>) declares the Command's generic parameters and
+        // Mediator constraints, and validates the open type.
+        protected override string ConfigureGenericParameters(CSharpClass @class, string toValidateTypeName)
+        {
+            return GenericRequestValidators.ConfigureGenericParameters(this, @class, Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.Mediator);
         }
 
         // With the setting on, CombineWithModelsExtension builds the validator into the command's own file.
@@ -56,6 +67,8 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Command
         public static void Configure(CSharpTemplateBase<CommandModel> commandTemplate)
         {
             commandTemplate.AddNugetDependency(NugetPackages.FluentValidation(commandTemplate.OutputTarget));
+            GenericRequestValidators.AddTypeSources(commandTemplate, commandTemplate.Model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator((ICSharpFileBuilderTemplate)commandTemplate, commandTemplate.Model.InternalElement, TemplateId, CommandModelsTemplate.TemplateId);
             commandTemplate.ConfigureForValidation(
                 dtoModel: new DTOModel(commandTemplate.Model.InternalElement),
                 toValidateTemplateId: CommandModelsTemplate.TemplateId,
@@ -66,7 +79,9 @@ namespace Intent.Modules.Application.Mediator.FluentValidation.Templates.Command
                 uniqueConstraintValidationEnabled: commandTemplate.ExecutionContext.Settings.GetFluentValidationApplicationLayer().UniqueConstraintValidation().IsDefaultEnabled(),
                 repositoryInjectionEnabled: true,
                 customValidationEnabled: true,
-                associationedElements: null);
+                associationedElements: null,
+                configureGenericParameters: (@class, toValidateTypeName) => GenericRequestValidators.ConfigureGenericParameters(
+                    commandTemplate, @class, commandTemplate.Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.Mediator));
         }
     }
 }

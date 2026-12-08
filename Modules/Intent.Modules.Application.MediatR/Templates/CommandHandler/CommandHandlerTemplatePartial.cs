@@ -7,6 +7,7 @@ using System.Threading;
 using Intent.AI;
 using Intent.Engine;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.DependencyInjection.MediatR;
 using Intent.Modules.Application.MediatR.Settings;
 using Intent.Modules.Application.MediatR.Templates.CommandHandlerSkill;
@@ -54,6 +55,14 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandHandler
             template.AddTypeSource(TemplateRoles.Application.Contracts.Enum);
             template.AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
             template.AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
+            var closedUse = CqrsGenericRequestHelpers.GetClosedUse(model.InternalElement);
+            if (closedUse != null)
+            {
+                // The closed use's type arguments are Commands or Queries
+                template.AddTypeSource(CommandModelsTemplate.TemplateId);
+                template.AddTypeSource(QueryModels.QueryModelsTemplate.TemplateId);
+            }
+
             template.CSharpFile
                 .AddUsing("System")
                 .AddUsing("System.Threading")
@@ -63,14 +72,49 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandHandler
                 {
                     @class.AddMetadata("handler", true);
                     @class.AddMetadata("model", model);
-                    @class.ImplementsInterface(GetRequestHandlerInterface(template, model));
+                    CqrsGenericRequestHelpers.AddGenericParameters(template, @class, model.InternalElement, CqrsGenericConstraintRules.MediatR);
+                    CqrsGenericRequestHelpers.MakeAbstractWhenGeneric(@class, model.InternalElement);
+                    if (closedUse != null)
+                    {
+                        // A closed use's handler is the open handler closed with its type arguments. The developer wires the
+                        // constructor's base(...) call and any abstract hooks the open handler declares.
+                        @class.WithBaseType(CqrsGenericRequestHelpers.GetClosedBaseHandlerName(template, closedUse, TemplateId));
+                    }
+
+                    // A generic Command's handler implements no MediatR interface: it is a base for its closed uses'
+                    // handlers, each of which handles its own closed use only (see CqrsGenericRequestHelpers.IsGeneric).
+                    if (!CqrsGenericRequestHelpers.IsGeneric(model.InternalElement))
+                    {
+                        @class.ImplementsInterface(GetRequestHandlerInterface(template, model));
+                    }
+
                     @class.AddAttribute("IntentManaged(Mode.Merge, Signature = Mode.Fully)");
-                    @class.AddConstructor(ctor => { ctor.AddAttribute(CSharpIntentManagedAttribute.Merge()); });
+                    @class.AddConstructor(ctor =>
+                    {
+                        ctor.AddAttribute(CSharpIntentManagedAttribute.Merge());
+                        CqrsGenericRequestHelpers.MakeProtectedWhenGeneric(ctor, model.InternalElement);
+                    });
                     @class.AddMethod(GetReturnType(template, model), "Handle", method =>
                     {
+                        if (closedUse != null)
+                        {
+                            // Starts by delegating to the open handler. The body is the developer's, like every other
+                            // handler's: it is where the closed use's own fields can be used before or after base.Handle.
+                            method.TryAddXmlDocComments(model.InternalElement);
+                            method.Async();
+                            method.AddAttribute(CSharpIntentManagedAttribute.Fully().WithBodyIgnored());
+                            method.AddParameter(GetCommandModelName(template, model), "request", p => p.RepresentsModel(model));
+                            method.AddParameter("CancellationToken", "cancellationToken");
+                            method.AddStatement(CqrsGenericRequestHelpers.GetResponseTypeName(template, model.InternalElement) != null
+                                ? "return await base.Handle(request, cancellationToken);"
+                                : "await base.Handle(request, cancellationToken);");
+                            return;
+                        }
+
                         method.RegisterAsProcessingHandlerForModel(model);
                         method.TryAddXmlDocComments(model.InternalElement);
                         method.Async();
+                        CqrsGenericRequestHelpers.MakeProtectedWhenGeneric(method, model.InternalElement);
                         method.AddAttribute(template.ExecutionContext.GetHandleMethodIntentManagedAttribute());
                         method.AddParameter(GetCommandModelName(template, model), "request", p => p.RepresentsModel(model));
                         method.AddParameter("CancellationToken", "cancellationToken");
@@ -89,8 +133,10 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandHandler
         {
             return new CSharpFileConfig(
                 className: $"{Model.Name}Handler",
-                @namespace: $"{this.GetNamespace(additionalFolders: Model.GetConceptName())}",
-                relativeLocation: $"{this.GetFolderPath(additionalFolders: Model.GetConceptName())}")
+                // Consolidation-aware, like the CSharpFile: with Commands consolidated this template writes nothing,
+                // but its type name still resolves (a closed use's base handler), and must name the command's namespace.
+                @namespace: $"{this.GetCommandNamespace()}",
+                relativeLocation: $"{this.GetCommandFolderPath()}")
                     .WithAISummary("MediatR Handler implementation for the " + Model.Name + " command.")
                     .WithAIContext(
                                 $"""
@@ -108,20 +154,22 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandHandler
 
         private static string GetRequestHandlerInterface(ICSharpTemplate template, CommandModel model)
         {
-            return model.TypeReference.Element != null
-                ? $"IRequestHandler<{GetCommandModelName(template, model)}, {template.GetTypeName(model.TypeReference)}>"
+            var responseType = CqrsGenericRequestHelpers.GetResponseTypeName(template, model.InternalElement);
+            return responseType != null
+                ? $"IRequestHandler<{GetCommandModelName(template, model)}, {responseType}>"
                 : $"IRequestHandler<{GetCommandModelName(template, model)}>";
         }
 
         private static string GetCommandModelName(ICSharpTemplate template, CommandModel model)
         {
-            return template.GetTypeName(CommandModelsTemplate.TemplateId, model);
+            return template.GetTypeName(CommandModelsTemplate.TemplateId, model) + CqrsGenericRequestHelpers.GetGenericTypeParameterList(model.InternalElement);
         }
 
         private static string GetReturnType(ICSharpTemplate template, CommandModel model)
         {
-            return model.TypeReference.Element != null
-                ? $"Task<{template.GetTypeName(model.TypeReference)}>"
+            var responseType = CqrsGenericRequestHelpers.GetResponseTypeName(template, model.InternalElement);
+            return responseType != null
+                ? $"Task<{responseType}>"
                 : "Task";
         }
 

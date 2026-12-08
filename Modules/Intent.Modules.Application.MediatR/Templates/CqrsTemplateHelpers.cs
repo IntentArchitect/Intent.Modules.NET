@@ -14,6 +14,8 @@ using static Intent.Modules.Constants.TemplateRoles.Blazor.Client;
 
 namespace Intent.Modules.Application.MediatR.Templates;
 
+// Generic Commands and Queries and their closed uses: Intent.Modules.Application.Cqrs.Shared (CqrsGenericRequestHelpers),
+// shared with the Mediator and Wolverine modules and the three FluentValidation modules.
 internal static class CqrsTemplateHelpers
 {
     public static string GetCommandFolderPath(this CSharpTemplateBase<CommandModel> template)

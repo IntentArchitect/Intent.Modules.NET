@@ -121,6 +121,8 @@ in `Spike/MediatorSpike/DECISIONS.md`).
 - **Intent.Modelers.Domain.Events 4.4.7** — `DomainEventModel`, `DomainEventHandlerModel`, `HandledDomainEvents()`,
   `GetDomainEventHandlerModels()`, `GetDomainEventModels()`. Written against 4.4.7.
 - **Intent.Modelers.Services 4.0.16** — the `Services(application)` metadata accessor used by the handler registrations.
+  The `.csproj` compiles against 4.0.17 since 2026-12-07, only so it restores beside the core's raised references
+  (NU1605 otherwise); nothing here uses a newer API, so the module's version and `.imodspec` floor did not move.
 - **Intent.MediatR.DomainEvents and Intent.Application.Wolverine.DomainEvents** — alternatives, not companions. Each
   generates its own `DomainEventService` for the same `IDomainEventService`, so they are not meant to be installed with
   this module. Migration from MediatR is covered in the plan's migration callout and in the README.

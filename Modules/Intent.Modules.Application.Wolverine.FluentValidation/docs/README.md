@@ -56,6 +56,10 @@ public class GetOrderByIdQueryValidator : AbstractValidator<GetOrderByIdQuery>
 }
 ```
 
+## Generic Commands and Queries
+
+A generic Command or Query (see `Intent.Application.Wolverine`) gets a generic validator, `IdentifiedCommandValidator<T, R> : AbstractValidator<IdentifiedCommand<T, R>>`, with the request's generic parameters (unconstrained, as on the request). FluentValidation's assembly scan never registers an open generic validator, so it runs only through a closed use: each closed use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>())`, so invoking `ShipOrderIdentifiedCommand` runs the base request's rules (for example `Id` not empty) before its own.
+
 ## Repository Injection and Unique Constraint Validation
 
 When the application settings enable unique constraint validation, the validator constructor receives the relevant repository and generates async uniqueness rules:

@@ -32,47 +32,37 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#499883b5-ee38-4e92-8c12-436eef8b2c0d</correlationId>
       <path>Templates/CommandValidator/CommandValidatorTemplatePartial.cs</path>
       <count>4</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-07-31T22:21:12.3821506Z</updatedAt>
-      <deviationsHash>7993E112B729BF2C5D7E2C66F30E3897D4E67BDB746C41BAF4E872EDB1A92EAC</deviationsHash>
-      <fileHash>9A7E44A6C1A2F30DA6A175BBEE3BF69E98C2466D48C03B0FB8C2A2916D83953E</fileHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:18.5594423Z</updatedAt>
+      <deviationsHash>679EA96D1F8166AEC1BA0968808B11653FD7449815012BB4A8FDCA30154F6D77</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TemplateRegistration.Custom#499883b5-ee38-4e92-8c12-436eef8b2c0d</correlationId>
       <path>Templates/CommandValidator/CommandValidatorTemplateRegistration.cs</path>
-      <count>1</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2024-08-19T10:32:32.6499071Z</updatedAt>
-      <approvedByAccountName>joel.turner@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>Joel Turner</approvedByDisplayName>
-      <approvedAt>2024-08-20T11:59:40.0796312Z</approvedAt>
-      <deviationsHash>95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B</deviationsHash>
-      <fileHash>BE52225E0865D2D72C4D3446A09B74F63BA257AACEFCB8AF86258DCDF5AE6AFB</fileHash>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:18.5595086Z</updatedAt>
+      <deviationsHash>99590F945F264E70113CCACBFD5A8D78541E580F9A19CA9C60CB2EBF58217799</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#2a07c7a7-23a6-4f1b-8f6b-328726764628</correlationId>
       <path>Templates/QueryValidator/QueryValidatorTemplatePartial.cs</path>
       <count>4</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-07-31T22:21:12.3822093Z</updatedAt>
-      <deviationsHash>6F88B82959670C857FC6E4C86374C00D0D2AB8ED5C22FFDBAB1B88621B5A30F2</deviationsHash>
-      <fileHash>57243ABBC03CF52CDCE4DA30CA0B12B4EA53D1E74D957402F6EE01B24A9DE670</fileHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:18.5594572Z</updatedAt>
+      <deviationsHash>6011416F3DB6BF86F1396785054CEE2DEA1D2FBB9A9DFA360C58C0618704DDD6</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TemplateRegistration.Custom#2a07c7a7-23a6-4f1b-8f6b-328726764628</correlationId>
       <path>Templates/QueryValidator/QueryValidatorTemplateRegistration.cs</path>
-      <count>1</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2024-08-19T10:32:32.6499151Z</updatedAt>
-      <approvedByAccountName>joel.turner@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>Joel Turner</approvedByDisplayName>
-      <approvedAt>2024-08-20T11:59:40.0826022Z</approvedAt>
-      <deviationsHash>95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B</deviationsHash>
-      <fileHash>F35C20E6D20991EFE8115647CC6C4E8956E58C8415ED0BB21F366CC49E9D411F</fileHash>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:18.5595179Z</updatedAt>
+      <deviationsHash>A5D31DAF2744FBAB13250DBCDC57683A01F4D27D47C60D3C9A8B7F9891ABE075</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.TemplateExtensions#470928ca-276e-4c4b-ab15-515706317913</correlationId>

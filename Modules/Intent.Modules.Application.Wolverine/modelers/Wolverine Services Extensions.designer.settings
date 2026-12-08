@@ -8,7 +8,26 @@
   <elementSettings />
   <elementExtensions>
     <elementExtension type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9">
-      <validateFunctionOverride>// The generated constructor gives a default value only to the trailing properties that all have one,
+      <validateFunctionOverride>// Inheritance between requests generates only a closed use: a non-generic request inheriting a generic one with type
+// arguments, one level deep. Intent.Modelers.Services.CQRS validates what holds for every stack; these are what
+// Wolverine can't generate yet.
+const isBaseEnd = x =&gt; x.specialization == "Generalization Target End" || (x.specialization == "Generalization" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+const kind = element.specialization;
+const bases = element.getAssociations("Generalization").filter(isBaseEnd);
+const base = bases.length == 1 ? bases[0].typeReference.getType() : null;
+if (base != null &amp;&amp; base.specialization == kind) {
+    const hasGenerics = x =&gt; (x.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").length &gt; 0;
+    if (!hasGenerics(base)) {
+        return { text: "Wolverine only supports inheriting a generic " + kind + ", to declare a closed use of it. " + base.getName() + " has no generic types.", type: "warning" };
+    }
+    if (hasGenerics(element)) {
+        return { text: "Wolverine doesn't support a " + kind + " that inherits " + base.getName() + " and declares generic types of its own. Remove its generic types to make it a closed use of " + base.getName() + ".", type: "warning" };
+    }
+    if (base.getAssociations("Generalization").some(isBaseEnd)) {
+        return { text: "Wolverine doesn't support chained inheritance: " + base.getName() + " already inherits from another " + kind + ".", type: "warning" };
+    }
+}
+// The generated constructor gives a default value only to the trailing properties that all have one,
 // so a property without a default after one that has one silently loses that default.
 let defaultValueDetected = false;
 for (const child of element.getChildren("DTO-Field")) {
@@ -24,11 +43,40 @@ for (const child of element.getChildren("DTO-Field")) {
         };
     }
 }
+// Only a generic request's closed uses have a handler Wolverine discovers: the open handler's Handle is protected. So
+// invoking an open generic request, even with its type arguments set on the invocation, models a send that can never be
+// routed. A closed use can.
+const isInvocationEnd = x =&gt; x.specialization == "Perform Invocation Target End" || (x.specialization == "Perform Invocation" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+for (const invocation of element.getAssociations("Perform Invocation").filter(isInvocationEnd)) {
+    const target = invocation.typeReference.getType();
+    if (target != null &amp;&amp; (target.specialization == "Command" || target.specialization == "Query") &amp;&amp; (target.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").length &gt; 0) {
+        return { text: "Wolverine can't send " + (invocation.typeReference.display || target.getName()) + ": it only dispatches non-generic messages. Invoke a closed use of " + target.getName() + " instead.", type: "warning" };
+    }
+}
 return "";</validateFunctionOverride>
       <mappingSettings />
     </elementExtension>
     <elementExtension type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0">
-      <validateFunctionOverride>// The generated constructor gives a default value only to the trailing properties that all have one,
+      <validateFunctionOverride>// Inheritance between requests generates only a closed use: a non-generic request inheriting a generic one with type
+// arguments, one level deep. Intent.Modelers.Services.CQRS validates what holds for every stack; these are what
+// Wolverine can't generate yet.
+const isBaseEnd = x =&gt; x.specialization == "Generalization Target End" || (x.specialization == "Generalization" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+const kind = element.specialization;
+const bases = element.getAssociations("Generalization").filter(isBaseEnd);
+const base = bases.length == 1 ? bases[0].typeReference.getType() : null;
+if (base != null &amp;&amp; base.specialization == kind) {
+    const hasGenerics = x =&gt; (x.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").length &gt; 0;
+    if (!hasGenerics(base)) {
+        return { text: "Wolverine only supports inheriting a generic " + kind + ", to declare a closed use of it. " + base.getName() + " has no generic types.", type: "warning" };
+    }
+    if (hasGenerics(element)) {
+        return { text: "Wolverine doesn't support a " + kind + " that inherits " + base.getName() + " and declares generic types of its own. Remove its generic types to make it a closed use of " + base.getName() + ".", type: "warning" };
+    }
+    if (base.getAssociations("Generalization").some(isBaseEnd)) {
+        return { text: "Wolverine doesn't support chained inheritance: " + base.getName() + " already inherits from another " + kind + ".", type: "warning" };
+    }
+}
+// The generated constructor gives a default value only to the trailing properties that all have one,
 // so a property without a default after one that has one silently loses that default.
 let defaultValueDetected = false;
 for (const child of element.getChildren("DTO-Field")) {
@@ -42,6 +90,16 @@ for (const child of element.getChildren("DTO-Field")) {
             text: "Property [" + child.getName() + "] without a default value must precede properties with default values",
             type: "warning"
         };
+    }
+}
+// Only a generic request's closed uses have a handler Wolverine discovers: the open handler's Handle is protected. So
+// invoking an open generic request, even with its type arguments set on the invocation, models a send that can never be
+// routed. A closed use can.
+const isInvocationEnd = x =&gt; x.specialization == "Perform Invocation Target End" || (x.specialization == "Perform Invocation" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+for (const invocation of element.getAssociations("Perform Invocation").filter(isInvocationEnd)) {
+    const target = invocation.typeReference.getType();
+    if (target != null &amp;&amp; (target.specialization == "Command" || target.specialization == "Query") &amp;&amp; (target.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").length &gt; 0) {
+        return { text: "Wolverine can't send " + (invocation.typeReference.display || target.getName()) + ": it only dispatches non-generic messages. Invoke a closed use of " + target.getName() + " instead.", type: "warning" };
     }
 }
 return "";</validateFunctionOverride>

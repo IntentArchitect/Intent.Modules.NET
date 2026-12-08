@@ -50,7 +50,7 @@ public class SendOnMediatorInteractionStrategy : IInteractionStrategy
         var statements = new List<CSharpStatement>();
         statements.Add(new CSharpAssignmentStatement(new CSharpVariableDeclaration(requestName),
             csharpMapping.GenerateCreationStatement(interaction.Mappings.Single())).WithSemicolon().SeparatedFromPrevious());
-        var response = interaction.TypeReference.Element?.TypeReference?.Element;
+        var response = GetResponseElement(interaction);
         var mediatorSendCall = new CSharpInvocationStatement("await _mediator.Send").AddArgument(requestName);
         if (method.Parameters.Any(x => x.Type == "CancellationToken"))
         {
@@ -88,6 +88,37 @@ public class SendOnMediatorInteractionStrategy : IInteractionStrategy
         }
 
         method.AddStatements(ExecutionPhases.BusinessLogic, statements);
+    }
+
+    /// <summary>
+    /// The element the invoked request returns, or <c>null</c> when it returns nothing. A generic request can return one
+    /// of its own generic parameters (<c>IdentifiedCommand&lt;T, R&gt; : R</c>). Intent can't load an element's type
+    /// reference to its own generic parameter, and reading its <see cref="ITypeReference.Element"/> throws "Failed to
+    /// find type-reference element", which stops the Software Factory. So that case is matched by id, as
+    /// <c>CqrsGenericRequestHelpers.GetResponseTypeName</c> does, and resolved from the type arguments the invocation
+    /// closes the request with (<c>R</c> becomes <c>bool</c>).
+    /// </summary>
+    private static ICanBeReferencedType? GetResponseElement(IAssociationEnd interaction)
+    {
+        if (interaction.TypeReference.Element is not IElement request)
+        {
+            return null;
+        }
+
+        var responseReference = request.TypeReference;
+        if (responseReference == null || string.IsNullOrEmpty(responseReference.ElementId))
+        {
+            return null;
+        }
+
+        var genericTypeIndex = request.GenericTypes.ToList().FindIndex(x => x.Id == responseReference.ElementId);
+        if (genericTypeIndex < 0)
+        {
+            return responseReference.Element;
+        }
+
+        var typeArguments = interaction.TypeReference.GenericTypeParameters.ToList();
+        return genericTypeIndex < typeArguments.Count ? typeArguments[genericTypeIndex].Element : null;
     }
 }
 

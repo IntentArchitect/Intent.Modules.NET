@@ -4,9 +4,11 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.FluentValidation.Settings;
 using Intent.Modules.Application.MediatR.Settings;
 using Intent.Modules.Application.MediatR.Templates.CommandModels;
+using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Constants;
 using Intent.Modules.FluentValidation.Shared;
@@ -45,10 +47,18 @@ namespace Intent.Modules.Application.MediatR.FluentValidation.Templates.CommandV
                     : new[] { model.GetConceptName() })
         {
             FulfillsRole(TemplateRoles.Application.Validation.Command);
+            GenericRequestValidators.AddTypeSources(this, model.InternalElement);
+            GenericRequestValidators.IncludeClosedBaseValidator(this, model.InternalElement, TemplateId, CommandModelsTemplate.TemplateId);
+        }
+
+        protected override string ConfigureGenericParameters(CSharpClass @class, string toValidateTypeName)
+        {
+            return GenericRequestValidators.ConfigureGenericParameters(this, @class, Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.MediatR);
         }
 
         public static void Configure(CSharpTemplateBase<CommandModel> template, IEnumerable<IAssociationEnd> associationedElements)
         {
+            GenericRequestValidators.IncludeClosedBaseValidator((ICSharpFileBuilderTemplate)template, template.Model.InternalElement, TemplateId, CommandModelsTemplate.TemplateId);
             template.ConfigureForValidation(
                 dtoModel: new DTOModel(template.Model.InternalElement),
                 toValidateTemplateId: CommandModelsTemplate.TemplateId,
@@ -59,7 +69,8 @@ namespace Intent.Modules.Application.MediatR.FluentValidation.Templates.CommandV
                 uniqueConstraintValidationEnabled: template.ExecutionContext.Settings.GetFluentValidationApplicationLayer().UniqueConstraintValidation().IsDefaultEnabled(),
                 repositoryInjectionEnabled: true,
                 customValidationEnabled: true,
-                associationedElements: associationedElements);
+                associationedElements: associationedElements,
+                configureGenericParameters: (@class, toValidateTypeName) => GenericRequestValidators.ConfigureGenericParameters(template, @class, template.Model.InternalElement, toValidateTypeName, CqrsGenericConstraintRules.MediatR));
         }
 
         public override bool CanRunTemplate()

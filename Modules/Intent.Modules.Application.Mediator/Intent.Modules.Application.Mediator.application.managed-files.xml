@@ -7,7 +7,7 @@
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
   <file path="Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplatePartial.cs" deviationsHash="CC7260046D04A9DF1036A35566195E4B99D84DE0C0A45C426D6528554A485989" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/AuthorizationBehaviour/AuthorizationBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/CommandHandler/CommandHandlerTemplatePartial.cs" deviationsHash="8228EAF5744DD92D54557DA7168A6ADD341E6ACCF1CF9C4F6797E53D716F0508" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/CommandHandler/CommandHandlerTemplatePartial.cs" deviationsHash="6BD0A8FD5576FA36E54AAD4785B516FF43DF63933EDEFFCD27EAEEAEF335B8EB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/CommandHandler/CommandHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/CommandHandlerSkill/CommandHandlerSkillTemplatePartial.cs" deviationsHash="9980972AA78830782631B87D441E156D7C3D26891C1EA985EEA4ACB63CD43900" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/CommandHandlerSkill/CommandHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
@@ -25,7 +25,7 @@
   <file path="Templates/MessageBusPublishBehaviour/MessageBusPublishBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="Templates/PerformanceBehaviour/PerformanceBehaviourTemplatePartial.cs" deviationsHash="798C913468E8B9309C545EF21F57B1D545C5131379395F07DFD658D02BB04DB7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/PerformanceBehaviour/PerformanceBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/QueryHandler/QueryHandlerTemplatePartial.cs" deviationsHash="6AD8F4A9FEFDBA587E7BE61C95B4BA7248F941F7FFABF2A0D2BED9D96C162EF8" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/QueryHandler/QueryHandlerTemplatePartial.cs" deviationsHash="5003B3FCECA6A6B1B211438D3538D4A2918D7AD0610C1062F18C1C991D352969" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/QueryHandler/QueryHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/QueryHandlerSkill/QueryHandlerSkillTemplatePartial.cs" deviationsHash="A7ADF3D33FC37B9914B5CE6C54F4ED9218597577F5C74A46300FDFB0A74FA3A8" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/QueryHandlerSkill/QueryHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />

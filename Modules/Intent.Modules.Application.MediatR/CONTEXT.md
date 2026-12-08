@@ -225,8 +225,156 @@ Shared by the handler-skill family: this module, `Intent.Application.Mediator`,
 
 ---
 
+## Generic Commands and Queries (4.8.0)
+
+A Command or Query can declare generic type parameters (`Intent.Modelers.Services.CQRS` 6.1.0). The motivating case is
+eShop's idempotency wrapper, `IdentifiedCommand<T, R> : IRequest<R>`. The request and handler templates emit the
+parameters, and refer to the request as `Name<T, R>` inside the handler.
+
+- **Constraint by convention.** A generic parameter that types a single-valued property of the request is the wrapped
+  request, so it is constrained `where T : IRequest<R>` (or `IRequest` when void). Every other parameter, collection-typed
+  ones included, is left unconstrained (`CqrsGenericRequestHelpers.AddGenericParameters` with
+  `CqrsGenericConstraintRules.MediatR`). Nothing about constraints is modelled.
+- **The generic-request code lives in the shared source project `Intent.Modules.Application.Cqrs.Shared`** (user
+  decision 2026-12-04, plan `intent/.plans/2026-12-04-cqrs-generics-mediator-wolverine.mdx` in Intent.Modules). MediatR,
+  Mediator, Wolverine and their three FluentValidation modules compile the same helpers, each passing its own constraint
+  rule, so a satellite emits exactly the constraint its core emits. `CqrsTemplateHelpers` keeps only the non-generic
+  helpers. The move was proven behaviour-neutral: `Tests/CleanArchitecture.Comprehensive`, `Tests/CleanArchitecture.SingleFiles`
+  and `scratch/CqrsGenerics/GenericCqrs.Fresh` regenerated with 0 changes, apart from an unused `using MediatR;` no longer
+  emitted on a generic validator whose generic parameters need no constraint (the constraint rule is now resolved only
+  when a parameter uses it; never published).
+- **The handler templates' `DefineFileConfig` follows the consolidate setting** (`GetCommandNamespace` /
+  `GetQueryNamespace`, as their `CSharpFile` already did). With Commands and Queries consolidated, a handler template
+  writes no file but its type name still resolves, and a closed use's handler names its base handler through it
+  (`GetClosedBaseHandlerName`). The old config always added the concept sub-namespace, so a consolidated closed use got
+  a `using …GenericRequests.Identified;` for a namespace that doesn't exist (CS0234). Found modelling the case set in
+  `Tests/CleanArchitecture.SingleFiles` (2026-12-07). For separate files the helpers return what the old config did,
+  and `Tests/CleanArchitecture.Comprehensive`, `Tests/CleanArchitecture.SingleFiles` and `GenericCqrs.Fresh`
+  regenerated with no other change.
+- **A base of the other kind is not a closed use.** `GetClosedUse` ignores a Query inheriting a Command (or the reverse),
+  which `Intent.Modelers.Services.CQRS` reports as an error. Treating it as a closed use looked the base's handler up
+  under the wrong template id and stopped the Software Factory run with "Could not find template from dependency".
+- **The open handler is emitted `abstract`, and each closed use subclasses it** (developer decision, 2026-12-03). The
+  class stays `Merge, Signature = Fully`, so hand-added abstract hooks (`CreateResultForDuplicateRequest`) survive. Its
+  constructor and `Handle` are `protected` (2026-12-08): only closed uses' handlers construct it and call
+  `base.Handle`.
+- **Only closed uses carry MediatR interfaces** (developer decision 2026-12-08, the shape Mediator already had). The open
+  request has no `IRequest<R>` or marker interface and the open handler no `IRequestHandler<,>`; each closed use's
+  request adds `IRequest<R>` and the marker, and its handler `IRequestHandler<ClosedUse, R>`.
+  - Why: with the open handler implementing `IRequestHandler<IdentifiedCommand<T, R>, R>`, every closed use's handler
+    inherited `IRequestHandler<IdentifiedCommand<ShipOrderCommand, bool>, bool>`. Two closed uses with the same type
+    arguments then both claimed one request type, and `AddMediatR` threw `AmbiguousMatchException` at startup
+    (MediatR 12.5.0 `ServiceRegistrar.ConnectImplementationsToTypesClosing` breaks the tie with
+    `Type.GetInterface("IRequestHandler`2")`, which throws for a class implementing it twice). Had MediatR picked one,
+    the other closed use's handler would have been silently dropped for that type. Found in `Tests/CqrsGenerics.MediatR`.
+  - Consequence: sending the generic request itself (`IdentifiedCommand<ShipOrderCommand, bool>`) no longer compiles,
+    where it used to route, unvalidated, to whichever closed handler held those arguments. A hand-written subclass of the
+    open handler with no closed request of its own (the eShop "brownfield" shape) no longer handles anything; it needs a
+    modelled closed use. Generic requests had never been published, so no consumer relied on either.
+  - Rejected: a designer warning on a second closed use with the same type arguments, which flagged the shape instead
+    of making it work.
+- **`cfg.RegisterGenericHandlers = true` is deliberately not emitted.** Measured on MediatR 12.5.0 and 14.3.0:
+  - It only closes a generic handler whose every type parameter is constrained. `RetryCommand<T> where T : IRequest`
+    resolved.
+  - `IdentifiedCommand<T, R>` never did, because `R` is unconstrained. This held even with `R` an application DTO, and
+    whether or not a closed use existed.
+  - So it can't serve the `<T, R>` shape the feature exists for. It would also scan every type combination at startup.
+  - Rejected: emitting it from `Intent.Application.DependencyInjection.MediatR` whenever a generic request exists (the
+    original plan).
+- **`CqrsGenericRequests` is the public API for other modules** (4.8.0). A type that refers to an open generic request
+  must restate its generic parameters and constraints, or it doesn't compile (CS0314). The FluentValidation validator
+  for `IdentifiedCommand<T, R>` is the first such type. This module owns the constraint convention, so it exposes the
+  convention rather than have each consumer repeat it:
+  - `AddGenericParameters` (the parameters with the request's constraints);
+  - `GetGenericTypeParameterList`;
+  - `GetClosedBase`;
+  - `GetClosedTypeArguments`.
+
+  The public methods wrap the internal shared helpers. Rejected:
+  - copying the constraints from the request's built class at build time, because the constraint text carries no usings;
+  - duplicating the convention in each FluentValidation module, because it would drift from this module.
+  Since the shared project, `Intent.Application.MediatR.FluentValidation` compiles the helpers itself and no longer calls
+  this API; it stays public for other modules. The interoperability entry that installs
+  `Intent.Application.MediatR.FluentValidation` is 4.14.0-pre.0, the first that validates generic requests: an older
+  satellite emits a non-generic validator for `IdentifiedCommand<T, R>`, which doesn't compile.
+- **A modelled closed use generates its request and handler** (greenfield, developer decisions 2026-12-03). The model
+  side is a Command or Query inheriting a generic one with type arguments; see `Intent.Modelers.Services.CQRS`'
+  `CONTEXT.md`. `CqrsGenericRequestHelpers.GetClosedUse` finds the Generalization's base end.
+  - Request: `ShipOrderIdentifiedCommand : IdentifiedCommand<ShipOrderCommand, bool>, IRequest<bool>, ICommand`. Its
+    constructor takes the base's fields first, with the generic parameters closed by the arguments
+    (`AddBaseConstructorParameters`), and forwards them to `base(...)`. The arguments are matched to the base's generic
+    types by position, which is how the designer stores them.
+  - Handler: `ShipOrderIdentifiedCommandHandler : IdentifiedCommandHandler<ShipOrderCommand, bool>,
+    IRequestHandler<ShipOrderIdentifiedCommand, bool>`, with an `async` `Handle` that starts as
+    `return await base.Handle(request, cancellationToken);` (`await base.Handle(...)` for a void Command). It was
+    generated without `async` until 2026-12-08, and since the signature is fully managed, a developer who added `async`
+    to await something before `base.Handle` lost it on the next run. It is `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]`, like
+    every other handler body (developer decision 2026-12-07, after a review of the MediatR example app). A closed use can
+    declare fields of its own (`RequestedBy`), and its `Handle` is the only code that sees the closed type, so the body
+    has to be the developer's. It was first fully managed, which left those fields reachable only by casting inside the
+    open handler. Rejected: a `protected virtual` handle on the open handler for the closed handler to override, which
+    still receives the base type. The CRUD modules never take over a closed handler's body: they only implement handlers
+    registered through `RegisterAsProcessingHandlerForModel`, which the closed handler doesn't call, so it is always
+    `Body = Mode.Ignore` rather than `GetHandleMethodIntentManagedAttribute()`. The same holds for Mediator and Wolverine.
+    The constructor is Merge mode and generated parameterless, so the
+    developer wires `base(...)` and any abstract hook overrides. The template can't know what the hand-written open
+    handler's constructor takes. Until the developer wires it, the project doesn't compile when the open handler's
+    constructor takes parameters. That is accepted, like any handler stub.
+  - Rejected: an independent stub per closed use (the shared logic wouldn't be reused), and composition (injecting the
+    open handler). The open handler is abstract, so it can't be resolved from DI.
+  - The request and handler templates add the Command and Query model templates as type sources only when the request
+    is a closed use. So the output for every other request is unchanged.
+  - Proven before templating: a hand-written reference in the scratch app ran through MediatR's ordinary scan (closed
+    send returned the inner result; the same id took the duplicate path). The generated output matched the reference,
+    except for the developer-wired constructor. A Software Factory rerun left the developer's constructor and override
+    untouched.
+  - An abstract request (Allow Abstract) is emitted `abstract`.
+  - Validation of inherited fields is `Intent.Application.MediatR.FluentValidation`'s: the closed use's validator
+    includes the generic base's validator. See that module's `CONTEXT.md`.
+- **Exposure and the other hosts are not generic-aware** (deferred). A generic request with HTTP settings produces
+  broken code, as a generic Service Operation does today. A closed use is non-generic and resolves by name everywhere,
+  but a host that maps fields into its constructor sees only the closed use's own fields, not the inherited ones.
+- **Invocations of generic requests are written by the agent, not generated** (developer decision 2026-12-08: mapping is
+  legacy, and AI writes handler bodies). Measured at runtime in `Tests/CqrsGenerics.MediatR`
+  (`scratch/Spikes/CqrsGenericsMediatRCheck`) and the `CqrsGeneric.Invocations` scratch app
+  (`scratch/Spikes/MediatRInvocationsCheck`), each running its real `AddApplication()` pipeline against handlers written
+  per the skill: the closed use runs its own `Handle` and the included base validator, for a Command, a void Command, a
+  collection and a Query, and two closed uses with the same type arguments each run their own handler.
+  - An invocation without a mapping never reaches `SendOnMediatorInteractionStrategy` (`IsMatch` needs exactly one
+    mapping), so the Software Factory completes and the handler body is the agent's. The `mediatr-command-handler` and
+    `mediatr-query-handler` skills say how: send the closed use, filling the inherited fields; never the generic request
+    itself, which isn't a MediatR request (see "Only closed uses carry MediatR interfaces"). They also say to forward
+    a dependency added to the open handler's constructor through every closed handler's constructor.
+  - A Command or Query that invokes a generic request itself, with or without type arguments, shows a designer warning
+    from the Command and Query Element Extensions: "MediatR can't send IdentifiedCommand<ShipOrderCommand, bool>: it
+    only dispatches non-generic messages. Invoke a closed use of IdentifiedCommand instead." (Mediator's approved text,
+    reused with the name changed, developer decision 2026-12-08.)
+  - A mapped invocation of a closed use generates and compiles: `new ShipOrderIdentifiedCommand(command: default,
+    id: default, requestedBy: …)`, because the mapping can only reach the closed use's own fields. Not a crash, but the
+    inherited fields are always `default`.
+  - A mapped invocation of an open generic can't be modelled today: Intent's mapping model can't build a generic target
+    (the Invocation Mapping dialog fails with `__treeViewId`; a scripted `mapEnd` throws and leaves the designer unusable
+    until its unsaved changes are discarded). Reported for the Intent client.
+  - The strategy still resolves the invoked request's response without `.Element` (`GetResponseElement`: matched by id
+    against the request's generic types, then taken from the invocation's type arguments), so the Software Factory
+    doesn't stop once such a mapping can be created. Rejected: emitting `// TODO` plus `throw` for every generic
+    invocation. The invocation already carries the type arguments, so a mapped one can be generated once the client
+    allows it.
+
 ## Gotchas / footguns
 
+- **Never read a request's response type through `TypeReference.Element`** (4.8.0, generic Commands and Queries).
+  A Command or Query can return one of its own generic parameters (`IdentifiedCommand<T, R> : R`). Intent can't load an
+  element's type reference to its own generic parameter: reading `TypeReference.Element` throws
+  `ElementException: Failed to find type-reference element`, and the Software Factory run stops. A Service Operation
+  returning its own `T` fails the same way, and the drift engine records it as known
+  (`operation.returns.cases.md`, "generic-operation-returns-its-type-parameter-unloadable"). Members typed with the
+  parent's generic parameter (`Command : T`) load fine. So every response-type read in the request and handler
+  templates goes through `CqrsTemplateHelpers.GetResponseTypeName`. It matches `TypeReference.ElementId` against the
+  request's own `GenericTypes` ids and only falls back to `GetTypeName(typeReference)` for any other type, so the
+  output for non-generic requests is unchanged. A new read of the response type must use the helper too.
+  `SendOnMediatorInteractionStrategy` follows the same rule through `GetResponseElement` (see "Invocations of generic
+  requests" above).
 - **Type-source order decides collection types in `CommandModels` / `QueryModels`** (found 2026-12-01). A type
   source keeps the collection formatter that was the default when it was added, so sources added before
   `SetDefaultCollectionFormatter(List)` print collections as `IEnumerable<T>`, while the handler template prints
@@ -278,6 +426,23 @@ Shared by the handler-skill family: this module, `Intent.Application.Mediator`,
 self-assembles based on what else is installed.
 
 ---
+
+## Designer validation: inheritance this module can't generate yet
+
+- **The Command and Query Element Extensions warn about inheritance the templates can't generate yet**
+  (developer decision 2026-12-08): a base with no generic types, a request that inherits a generic one but declares
+  generic types of its own, and a chain. The checks run before the default-value check below, in the same Validate
+  Function, because a function returns one message. They're warnings, not errors (developer decision): the modeller
+  can still generate and hand-write the unsupported part. The messages name MediatR, so the modeller can tell an
+  implementation limit from a modelling error.
+- **Why here and not in `Intent.Modelers.Services.CQRS`.** Each shape is valid C#; it's blocked only because the
+  templates read just the direct base (`GetClosedUse`, `AddBaseConstructorParameters`) and hosts, interactions and
+  validators don't map inherited fields. The CQRS designer keeps only what holds for every stack (one base, same
+  kind, every type argument set, a matching return type). Rejected: one shared metadata module for the three
+  dispatchers (none exists, and `Intent.Modules.Application.Cqrs.Shared` is source-only).
+- **`Intent.Application.Mediator` and `Intent.Application.Wolverine` carry the same checks**, each naming itself.
+  Keep the three scripts identical apart from the name. When a dispatcher starts generating one of these shapes,
+  remove its check there only.
 
 ## Designer validation: default value order on Commands and Queries
 

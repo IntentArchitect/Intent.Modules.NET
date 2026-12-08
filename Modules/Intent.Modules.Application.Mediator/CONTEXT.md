@@ -142,6 +142,53 @@ The design source is `intent/.plans/2026-10-13-mediator-dispatch-modules.mdx` (d
     (it would only exist with that module installed).
   - Changing the setting in an application with written handlers moves the handler classes to other files, and the
     merge does not carry a body across. Same as MediatR; documented in the README rather than migrated.
+- **Generic Commands and Queries carry the Mediator interfaces on their closed uses, never on the open types**
+  (`1.2.0-pre.0`, user decision 2026-12-07, plan `intent/.plans/2026-12-04-cqrs-generics-mediator-wolverine.mdx` in
+  Intent.Modules, callout `w-mediator-closed`). The open request is `IdentifiedCommand<T, R> where T : ICommand<R>`
+  with no Mediator interface, and the open handler is a plain `abstract IdentifiedCommandHandler<T, R>` with
+  `ValueTask<R> Handle(IdentifiedCommand<T, R> request, CancellationToken)`. A closed use adds the interfaces itself:
+  `ShipOrderIdentifiedCommand : IdentifiedCommand<ShipOrderCommand, bool>, ICommand<bool>` and
+  `ShipOrderIdentifiedCommandHandler : IdentifiedCommandHandler<ShipOrderCommand, bool>, ICommandHandler<ShipOrderIdentifiedCommand, bool>`,
+  whose `Handle` delegates to `base.Handle`. Spikes on `Mediator.SourceGenerator` 3.0.2, scratch consoles in the
+  Intent.Modules worktree (`scratch/Spikes`):
+  - **Open types with the Mediator interfaces break the build of any application with pipeline behaviours**
+    (`OpenOnly`, 2026-12-07). The generator registers every behaviour for every message, including the open one, and
+    writes `IPipelineBehavior<IdentifiedCommand<T, R>, R>` with unbound `T` and `R` (CS0246). Every generated
+    application configures at least four behaviours (see "An empty pipeline is legal, but no longer arises"). The first
+    spike (2026-12-02) configured no behaviours, so it saw only the `MSG0003` / `MSG0005` warnings and recorded the
+    opposite decision; that entry is superseded by this one.
+  - **Interfaces on the closed types only** (`MediatorClosedOnly`) builds with 0 warnings, with two behaviours
+    configured. Each send runs the closed `Handle` once, the open `Handle` once and the inner handler once. The
+    pipeline runs on the closed message, then on the inner request the open handler sends. The duplicate path works.
+    The void (`RetryCommand<T> where T : ICommand`, closed use `: ICommand`) and Query (`IQuery<R>`) variants pass too.
+  - The generator routes only non-generic message types: a constructed `IdentifiedCommand<X, R>` is never dispatchable.
+    Since the open request carries no Mediator interface, a typed `Send` of it doesn't compile, and `Send((object)…)`
+    fails with `InvalidMessageException` ("Tried to send/publish invalid message type to Mediator", measured 2026-12-08
+    in `scratch/Spikes/CqrsGenericsMediatorCheck`; the 2026-12-02 spike's `MissingMessageHandlerException` was for an
+    open type that still carried the interface). So a closed use is always a non-generic message subclass. MediatR and
+    Wolverine moved to this same shape on 2026-12-08 (see their `CONTEXT.md`).
+  - Rejected: subclassing a closed handler from an open handler that implements `ICommandHandler<IdentifiedCommand<T, R>, R>`
+    (the shape the parent plan assumed). The open interface is what breaks the build. Also rejected: leaving generics
+    off Mediator, which lets a modelled generic request break the application's build.
+  - **Templating.** The helpers come from the shared `Intent.Modules.Application.Cqrs.Shared` source project
+    (`CqrsGenericRequestHelpers` with `CqrsGenericConstraintRules.Mediator`), shared with MediatR, Wolverine and the
+    three validation modules. The open request gets its generic parameters and the constraint but no interface; the open
+    handler is `abstract` with no handler interface, and its constructor and `Handle` are `protected` (2026-12-08); a
+    closed use gets its generic base, its own `ICommand<R>` / `IQuery<R>`, a forwarding constructor, and a handler whose
+    `async` `Handle` starts as `return await base.Handle(...)` and is `Body = Mode.Ignore`, like every other handler
+    body, so the closed use's own fields can be used there (developer decision 2026-12-07; the reasoning and the
+    rejected alternative are in `Intent.Application.MediatR`'s `CONTEXT.md`). It was generated without `async` until
+    2026-12-08; with the signature fully managed, a developer who added `async` lost it on the next run. The consolidated `Configure` path builds the same handler into the request's file. Every return-type read
+    goes through `GetResponseTypeName`, never `TypeReference.Element`. Commands and Queries marked abstract generate
+    abstract classes.
+  - **Verified** in `Tests/TestMediator.Publisher` (separate files) and `Tests/TestMediator.Consolidated` (consolidated)
+    with the same case set (`IdentifiedCommand<T, R>`, `IdentifiedQuery<T, R>`, void `RetryCommand<T>`, collection
+    `BatchCommand<T>`, a closed-use Command with its own field, a closed-use Query): both build with no source-generator
+    errors or warnings, rerun with 0 changes, and their integration tests send both closed uses through the pipeline.
+    Publisher needed `Intent.Application.Dtos.Pagination` 4.2.3-pre.0, which stops reading a generic Query's own-generic
+    return type through `.Element`.
+  - The interoperability entry that installs `Intent.Application.Mediator.FluentValidation` is `1.1.0-pre.0`, the first
+    that validates generic requests (see "imodspec interoperability" below for the older pins).
 
 ## Invariants & Constraints
 
@@ -176,6 +223,26 @@ The design source is `intent/.plans/2026-10-13-mediator-dispatch-modules.mdx` (d
   C# or designer-settings reference to them exists. To stop shipping them, uninstall them from the module application
   (never edit `modules.config` by hand). `Intent.Modelers.Services.EventInteractions` **is** needed: the
   `Mediator Services Extensions` designer settings extend its Integration Event Handler element type.
+- **The Command and Query element extensions also warn about inheritance the templates can't generate yet**
+  (developer decision 2026-12-08): a base with no generic types, a request that inherits a generic one but declares
+  generic types of its own, and a chain. Warnings, naming Mediator, from the extensions' Validate Function, which
+  Intent runs as well as the CQRS designer's own. `Intent.Application.MediatR` and `Intent.Application.Wolverine`
+  carry the same checks; the reasoning and the rejected alternatives are in MediatR's `CONTEXT.md`.
+- **They also warn when a Command or Query invokes an open generic request** (developer decision 2026-12-08, wording
+  approved): "Mediator can't send IdentifiedCommand<ShipOrderCommand, bool>: it only dispatches non-generic messages.
+  Invoke a closed use of IdentifiedCommand instead." The generic request isn't a Mediator message (see the spike entry
+  above), so such an invocation models a send that can't run, even with its type arguments set. MediatR and Wolverine
+  carry the same warning since they moved to the closed-only shape (2026-12-08). The check runs after the inheritance
+  checks. Verified in `Tests/TestMediator.Publisher` and `Tests/CqrsGenerics.Mediator`: the open-generic invocation
+  showed the warning, a closed-use invocation none.
+  - Not covered: an Integration Event Handler's invocations. They hang off its subscription association end, which an
+    element extension can't see. The `mediator-integration-event-handler` skill is the only guard there.
+- **The `mediator-command-handler` and `mediator-query-handler` skills tell the agent to send the closed use** of a
+  generic request (filling the inherited fields) and never the constructed generic, for the same reason, and to
+  forward a dependency added to the open handler's constructor through every closed handler's constructor. Runtime
+  check (2026-12-08, `Tests/CqrsGenerics.Mediator`, `scratch/Spikes/CqrsGenericsMediatorCheck` on the app's real
+  `AddApplication`/`AddInfrastructure`): closed uses of a Command, void Command, collection and Query each run their own
+  `Handle` and the included base validator, and two closed uses with the same type arguments each run their own handler.
 - **Settings and designer rules are the only AI guidance the model carries.** The element extensions on Command
   and Query hold `AI Settings` rules (G22); the skills carry the same rule from the other side. An agent that edits
   the model without reading the element's rules misses it — accepted, documented in the README. Integration Event

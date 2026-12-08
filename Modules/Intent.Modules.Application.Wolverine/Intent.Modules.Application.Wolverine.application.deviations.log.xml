@@ -14,10 +14,10 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#f6fee47f-5cd1-48b2-96f5-4f34ce653fa9</correlationId>
       <path>FactoryExtensions/WolverineRegistrationFactoryExtension.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-02T13:56:02.4122295Z</updatedAt>
-      <deviationsHash>696FD719D233C3A6458ED1A98F7D84B432276EC1DD86B5852123405F344376CD</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:07.060398Z</updatedAt>
+      <deviationsHash>9E32E8B2F4327D8A14BD9C085C6ADA3BA1E1713B189CA224A465749B531E49DA</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#c92d8653-0047-4b7f-aa25-3c0b7dc89a79</correlationId>
@@ -25,17 +25,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-10-13T13:04:09.7855567Z</updatedAt>
-      <deviationsHash>DD7E41C08213869557E4D6C39A2D97372CADCFC18DFC8550B4D7A61DD8311530</deviationsHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#dfeead3b-e32e-49b0-a60d-25fa20fdc9ec</correlationId>
-      <path>Templates/CommandHandlerSkill/CommandHandlerSkillTemplatePartial.cs</path>
-      <count>1</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-10-13T13:04:09.7856383Z</updatedAt>
-      <deviationsHash>BA3ECE7E0435688E417025D3A2CE756EFDC1D9A2C4E512B71F7B64DCF8320F0D</deviationsHash>
+      <updatedAt>2026-12-07T11:16:07.0604234Z</updatedAt>
+      <deviationsHash>B2CC408D71B36BCE29DE67F334FE477C07C85E4ECC66178B3EF34EB4AA6EB1AF</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#3ed89991-75f8-4681-b740-5f77f0ebd49a</correlationId>
@@ -52,17 +43,8 @@
       <count>1</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-10-13T13:04:09.785602Z</updatedAt>
+      <updatedAt>2026-12-07T11:16:07.0604557Z</updatedAt>
       <deviationsHash>966FB1B75B6BD01BE8A89648B9BD9EC55935971953D77B43AB51DB289E755AAD</deviationsHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#e148a054-80a4-4224-8221-8d1de944e82d</correlationId>
-      <path>Templates/QueryHandlerSkill/QueryHandlerSkillTemplatePartial.cs</path>
-      <count>1</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-10-13T13:04:09.7856529Z</updatedAt>
-      <deviationsHash>F54E6F0B079DC4E383C538BD07E9AF270D98A57798F6C76C9A4627B69CC366F4</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#6b27b8cb-ae1b-422a-a359-5a5bdc537ef1</correlationId>

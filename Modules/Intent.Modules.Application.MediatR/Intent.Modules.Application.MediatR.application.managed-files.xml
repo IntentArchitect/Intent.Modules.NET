@@ -7,7 +7,7 @@
   <file path="Migrations/Migration_04_03_00_Pre_00.cs" deviationsHash="E1DD3C75EF5F4500997A5EFF8F35EA819F81488D8C5A5A9B2282428EA968DB35" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
   <file path="Templates/CommandHandler/CommandHandlerDecorator.cs" deviationsHash="294041696F45EE480AE787B5A9D5DF85CE1E61EF04BB9C43DBC99127FB263923" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" />
-  <file path="Templates/CommandHandler/CommandHandlerTemplatePartial.cs" deviationsHash="D32F95C16368630EACFF6208C388E3193216DF315E9E60DEA23B8AB31EC8CA0B" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/CommandHandler/CommandHandlerTemplatePartial.cs" deviationsHash="C894ADF5480783BFF768A31ADC2A9CE2B609C83047C99762E56F354D53C85F69" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/CommandHandler/CommandHandlerTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/CommandHandlerSkill/CommandHandlerSkillTemplatePartial.cs" deviationsHash="8CE50CD3BBCBF8D2E83EC8FCCD087B8785BA85BA825FF6D79E931B3569079A5E" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/CommandHandlerSkill/CommandHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
@@ -16,7 +16,7 @@
   <file path="Templates/CommandModels/CommandModelsTemplatePartial.cs" deviationsHash="932F700146F4DA5DA1DA141160146E5D26420BFC1B9800C69FC4ED0331E8B6FB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/CommandModels/CommandModelsTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/QueryHandler/QueryHandlerDecorator.cs" deviationsHash="AE755A8214AB2CB238093A8E9897BCFD1D6DECBC6FD5C98C6D6D05A49918B318" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" />
-  <file path="Templates/QueryHandler/QueryHandlerTemplatePartial.cs" deviationsHash="92B5F58582C699E167AB9D12E10813670EDA1580B87189479BA72896DDDE73AE" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/QueryHandler/QueryHandlerTemplatePartial.cs" deviationsHash="41C38EC6DC88E6412B042311E2121F5DEEC34FD54E1D8F62CABBB7FA5D4C273A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/QueryHandler/QueryHandlerTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/QueryHandlerSkill/QueryHandlerSkillTemplatePartial.cs" deviationsHash="A22B0C936251D2BB86FFB93822846F7AC5EF856BB98C46168D6265A261D38A06" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/QueryHandlerSkill/QueryHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />

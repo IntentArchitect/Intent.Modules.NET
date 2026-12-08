@@ -4,6 +4,7 @@ using System.Linq;
 using System.Xml.Linq;
 using Intent.Engine;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.Wolverine.Templates;
 using Intent.Modules.Application.Wolverine.Templates.CommandInterface;
 using Intent.Modules.Common;
@@ -37,6 +38,14 @@ namespace Intent.Modules.Application.Wolverine.Templates.CommandModels
             AddTypeSource("Application.Contracts.Client.Dto");
             AddTypeSource("Application.Contracts.Client.Enum");
 
+            var closedUse = CqrsGenericRequestHelpers.GetClosedUse(model.InternalElement);
+            if (closedUse != null)
+            {
+                // The base request and its type arguments are Commands or Queries
+                AddTypeSource(TemplateId);
+                AddTypeSource(QueryModels.QueryModelsTemplate.TemplateId);
+            }
+
             CSharpFile = new CSharpFile(this.GetNamespace(additionalFolders: Model.GetConceptName()), this.GetFolderPath(additionalFolders: Model.GetConceptName()))
                 .AddUsing("System")
                 .AddClass(Model.Name, @class =>
@@ -44,10 +53,29 @@ namespace Intent.Modules.Application.Wolverine.Templates.CommandModels
                     @class.RepresentsModel(model);
                     @class.TryAddXmlDocComments(Model.InternalElement);
                     CqrsTemplateHelpers.AddAuthorization(this, @class, Model.InternalElement);
-                    @class.ImplementsInterface(this.GetCommandInterfaceName());
+                    if (Model.InternalElement.IsAbstract)
+                    {
+                        @class.Abstract();
+                    }
+
+                    if (closedUse != null)
+                    {
+                        // A closed use inherits the marker interface from its generic base
+                        @class.WithBaseType(GetTypeName(closedUse.BaseTypeReference));
+                    }
+                    else
+                    {
+                        // A generic Command gets no constraints: IMessageBus.InvokeAsync<R>(object) takes any message
+                        CqrsGenericRequestHelpers.AddGenericParameters(this, @class, Model.InternalElement, CqrsGenericConstraintRules.Wolverine);
+                        @class.ImplementsInterface(this.GetCommandInterfaceName());
+                    }
 
                     @class.AddConstructor();
                     var ctor = @class.Constructors.First();
+                    if (closedUse != null)
+                    {
+                        CqrsGenericRequestHelpers.AddBaseConstructorParameters(this, ctor, closedUse);
+                    }
 
                     // get the last property which has no value. All items occurring before this cannot have a default value set in the constructor
                     var lastNonNullable = Model.Properties.LastOrDefault(p => string.IsNullOrEmpty(p.Value))?.InternalElement.Order ?? 0;

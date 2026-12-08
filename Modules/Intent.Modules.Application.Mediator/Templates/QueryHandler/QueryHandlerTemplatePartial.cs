@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Intent.Engine;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.Mediator.Templates.QueryHandlerSkill;
 using Intent.Modules.Application.Mediator.Templates.QueryModels;
 using Intent.Modules.Common;
@@ -45,22 +47,59 @@ namespace Intent.Modules.Application.Mediator.Templates.QueryHandler
             template.AddTypeSource("Application.Contract.Enum");
             template.AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
             template.AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
+            var closedUse = CqrsGenericRequestHelpers.GetClosedUse(model.InternalElement);
+            if (closedUse != null)
+            {
+                // The closed use's type arguments are Queries or Commands
+                template.AddTypeSource(CommandModels.CommandModelsTemplate.TemplateId);
+            }
 
             ((ICSharpFileBuilderTemplate)template).CSharpFile
                 .AddUsing("System")
                 .AddClass($"{model.Name}Handler", @class =>
                 {
-                    var requestType = template.GetTypeName(QueryModelsTemplate.TemplateId, model);
+                    var requestType = template.GetTypeName(QueryModelsTemplate.TemplateId, model) +
+                                      CqrsGenericRequestHelpers.GetGenericTypeParameterList(model.InternalElement);
+                    var responseType = CqrsGenericRequestHelpers.GetResponseTypeName(template, model.InternalElement);
 
                     @class.AddAttribute(CSharpIntentManagedAttribute.Merge().WithSignatureFully());
-                    @class.ImplementsInterface($"{template.UseType("Mediator.IQueryHandler")}<{requestType}, {template.GetTypeName(model.TypeReference)}>");
+                    CqrsGenericRequestHelpers.AddGenericParameters(template, @class, model.InternalElement, CqrsGenericConstraintRules.Mediator);
+                    CqrsGenericRequestHelpers.MakeAbstractWhenGeneric(@class, model.InternalElement);
+                    if (closedUse != null)
+                    {
+                        // A closed use's handler is the open handler closed with its type arguments. The developer wires the
+                        // constructor's base(...) call and any abstract hooks the open handler declares.
+                        @class.WithBaseType(CqrsGenericRequestHelpers.GetClosedBaseHandlerName(template, closedUse, TemplateId));
+                    }
+
+                    // A generic Query's handler is a plain abstract class: the source generator can't route an open
+                    // message, and a handler interface on it breaks the build (see CONTEXT.md). Its closed uses route.
+                    if (!model.InternalElement.GenericTypes.Any())
+                    {
+                        @class.ImplementsInterface($"{template.UseType("Mediator.IQueryHandler")}<{requestType}, {responseType}>");
+                    }
+
                     @class.AddConstructor(ctor =>
                     {
                         ctor.AddAttribute(CSharpIntentManagedAttribute.Merge());
+                        CqrsGenericRequestHelpers.MakeProtectedWhenGeneric(ctor, model.InternalElement);
                     });
-                    @class.AddMethod($"{template.UseType("System.Threading.Tasks.ValueTask")}<{template.GetTypeName(model.TypeReference)}>", "Handle", method =>
+                    @class.AddMethod($"{template.UseType("System.Threading.Tasks.ValueTask")}<{responseType}>", "Handle", method =>
                     {
+                        if (closedUse != null)
+                        {
+                            // Starts by delegating to the open handler. The body is the developer's, like every other
+                            // handler's: it is where the closed use's own fields can be used before or after base.Handle.
+                            method.Async(asValueTask: true);
+                            method.AddAttribute(CSharpIntentManagedAttribute.Fully().WithBodyIgnored());
+                            method.AddParameter(requestType, "request");
+                            method.AddParameter(template.UseType("System.Threading.CancellationToken"), "cancellationToken");
+                            method.AddStatement("return await base.Handle(request, cancellationToken);");
+                            return;
+                        }
+
                         method.Async(asValueTask: true);
+                        CqrsGenericRequestHelpers.MakeProtectedWhenGeneric(method, model.InternalElement);
                         method.AddAttribute(CSharpIntentManagedAttribute.Fully().WithBodyMerge());
                         method.AddParameter(requestType, "request");
                         method.AddParameter(template.UseType("System.Threading.CancellationToken"), "cancellationToken");

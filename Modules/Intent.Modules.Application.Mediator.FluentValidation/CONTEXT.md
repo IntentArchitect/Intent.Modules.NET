@@ -64,6 +64,23 @@ G1, G5, D20, D21).
     `PrivateAssets=All`, where only inlined constants are safe (see Invariants). The ids must match the core's
     `Settings/ModuleSettingsExtensions.cs`; a missing group (an older core) reads as off.
 
+- **Generic Commands and Queries get a generic validator, and a closed use's validator includes it** (`1.1.0-pre.0`,
+  plan `intent/.plans/2026-12-04-cqrs-generics-mediator-wolverine.mdx` in Intent.Modules). Same shape as
+  `Intent.Application.MediatR.FluentValidation` 4.14.0: `IdentifiedCommandValidator<T, R>` validates the open type with
+  the core's constraints (`CqrsGenericConstraintRules.Mediator`: `ICommand<R>` / `ICommand` / `IQuery<R>`), and a closed
+  use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>())`. The Mediator
+  `ValidationBehaviour` only asks for the sent type's validators, and the source generator only dispatches the closed
+  use, so the base's rules run only through that include. Covered on both paths: the consolidated `Configure` passes
+  `configureGenericParameters` and includes the base validator from the base request's own file.
+  - **The code is shared source, not the core's API.** `GenericRequestValidators` (in
+    `Intent.Modules.FluentValidation.Shared`) and `CqrsGenericRequestHelpers` (in `Intent.Modules.Application.Cqrs.Shared`)
+    are compiled into this module. That keeps "Reference the core by constants, not types" true: the only core references
+    are still the `CommandModels` / `QueryModels` template id constants.
+  - Registrations are unfiltered (a validator per Command and Query), so no "closed use with no rules of its own" filter
+    is needed, unlike MediatR's.
+  - Proven in `Tests/TestMediator.Publisher` (separate files) and `Tests/TestMediator.Consolidated` (consolidated): an
+    empty `Id` on `ShipOrderIdentifiedCommand` is rejected through the generated pipeline, by the included base validator.
+
 ## Invariants & Constraints
 
 - **Reference the core by constants, not types.** The core project is referenced with `PrivateAssets=All`, so only
@@ -91,7 +108,10 @@ G1, G5, D20, D21).
 
 ## Module Interactions
 
-- **Intent.Application.Mediator** - declared at `1.0.0-pre.3`, the first core with the Mediator Settings group whose
+- **Intent.Application.Mediator** - declared at `1.2.0-pre.0` (since `1.1.0-pre.0`), the first core that generates generic
+  requests and closed uses: with an older core a generic request is emitted non-generic, and this module's
+  `IdentifiedCommandValidator<T, R>` would not compile against it. The core's interoperability installs this module at
+  `1.1.0-pre.0` for the same reason. Before that the floor was `1.0.0-pre.3`, the first core with the Mediator Settings group whose
   consolidate switch this module follows (`pre.1` was the first with the Infrastructure `ValidationBehaviour` role this
   module fills); never pair this module with an older core. Supplies the pipeline list, `CommandModels` /
   `QueryModels` templates and `UnhandledExceptionBehaviour`. Its imodspec interoperability installs this module when

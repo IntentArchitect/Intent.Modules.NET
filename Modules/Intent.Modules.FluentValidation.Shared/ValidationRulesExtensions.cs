@@ -74,7 +74,8 @@ internal static class ValidationRulesExtensions
         bool uniqueConstraintValidationEnabled,
         bool repositoryInjectionEnabled,
         bool customValidationEnabled,
-        IEnumerable<IAssociationEnd>? associationedElements)
+        IEnumerable<IAssociationEnd>? associationedElements,
+        Func<CSharpClass, string, string>? configureGenericParameters = null)
     {
         var associationedElementsList = associationedElements?.ToList();
 
@@ -83,6 +84,13 @@ internal static class ValidationRulesExtensions
             .AddClass($"{dtoModel.Name}Validator", @class =>
             {
                 var toValidateTypeName = template.GetTypeName(toValidateTemplateId, dtoModel);
+
+                // A generic request's validator (IdentifiedCommandValidator<T, R>) declares the request's generic
+                // parameters and constraints, and validates the open type, IdentifiedCommand<T, R>.
+                if (configureGenericParameters != null)
+                {
+                    toValidateTypeName = configureGenericParameters(@class, toValidateTypeName);
+                }
 
                 @class.AddMetadata("validator", true);
                 @class.WithBaseType($"AbstractValidator<{toValidateTypeName}>");

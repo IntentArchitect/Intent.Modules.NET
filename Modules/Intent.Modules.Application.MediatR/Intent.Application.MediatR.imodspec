@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Application.MediatR</id>
-  <version>4.7.8-pre.0</version>
+  <version>4.8.0-pre.0</version>
   <supportedClientVersions>[5.1.0-a, 6.0.0-a)</supportedClientVersions>
   <summary>Provides the MediatR middleware</summary>
   <description>Provides the MediatR middleware</description>
@@ -85,8 +85,8 @@
     <dependency id="Intent.Metadata.Security" version="1.0.0" />
     <dependency id="Intent.Metadata.WebApi" version="4.5.5" />
     <dependency id="Intent.Modelers.Domain" version="3.4.4" />
-    <dependency id="Intent.Modelers.Services" version="4.0.0" />
-    <dependency id="Intent.Modelers.Services.CQRS" version="6.0.9" />
+    <dependency id="Intent.Modelers.Services" version="4.1.0-pre.2" />
+    <dependency id="Intent.Modelers.Services.CQRS" version="6.1.0-pre.2" />
     <dependency id="Intent.OutputManager.RoslynWeaver" version="4.9.10" />
   </dependencies>
   <interoperability>
@@ -118,7 +118,7 @@
     </detect>
     <detect id="Intent.Application.MediatR.FluentValidation">
       <install>
-        <package id="Intent.Application.MediatR.FluentValidation" version="4.10.0" />
+        <package id="Intent.Application.MediatR.FluentValidation" version="4.14.0-pre.0" />
       </install>
     </detect>
     <detect id="Intent.MediatR.DomainEvents">
