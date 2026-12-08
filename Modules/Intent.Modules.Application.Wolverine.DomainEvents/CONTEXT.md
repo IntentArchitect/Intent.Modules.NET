@@ -71,6 +71,7 @@ If the MediatR skill template's structure changes (e.g. new sections added upstr
 | `Intent.Modelers.Domain.Events` | Designer package. Provides the domain event element types the templates read. |
 | `Intent.DomainEvents` | Declared dependency. `DomainEventService` implements the interface its `DomainEventServiceInterface` template generates (looked up by role). See the decision above. |
 | `Intent.Application.Wolverine` | Sibling module. `DomainEventService` depends on `IMessageBus` which is registered by the core Wolverine module. |
+| `Intent.Modelers.Services` | The `.csproj` compiles against 4.0.17 since 2026-12-08, only so it restores beside the Wolverine core's raised reference (NU1605 otherwise). Nothing here uses a newer API, so the module's version and `.imodspec` floor did not move. |
 
 ---
 

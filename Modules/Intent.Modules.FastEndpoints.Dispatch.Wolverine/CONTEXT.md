@@ -50,6 +50,7 @@ If a developer installs both, they will get a broken SF output. Consider adding 
 |---|---|
 | `Intent.FastEndpoints` | Provides the `EndpointTemplate` that this extension hooks. |
 | `Intent.Application.Wolverine` | Provides the `IMessageBus` abstraction used in generated dispatch code. |
+| `Intent.Modelers.Services.CQRS` | The `.csproj` compiles against 6.1.0-pre.2 since 2026-12-08, only so it restores beside the Wolverine core's raised reference (NU1605 otherwise). Nothing here uses a newer API, so the module's version and `.imodspec` floor did not move. |
 | `Intent.FastEndpoints.Dispatch.MediatR` | Mutually exclusive — install one or the other, not both. |
 
 ---
