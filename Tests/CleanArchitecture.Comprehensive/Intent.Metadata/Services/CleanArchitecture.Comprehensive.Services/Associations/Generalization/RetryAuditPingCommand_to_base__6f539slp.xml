@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="ab9ff55c-1b55-43a8-9d67-4fdd3dacf2a5">
+  <sourceEnd id="0829dab0-c8ee-47a5-88d0-7faf484198fa" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+    <display>: RetryAuditPingCommand</display>
+    <order>0</order>
+    <typeReference id="47131017-c406-474b-8f1f-698240633569">
+      <typeId>ba26894c-d102-4275-9b9e-45e744620b94</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.Comprehensive.Services</typePackageName>
+      <typePackageId>67511d9d-7243-42f6-a28c-6c3475a97892</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="ab9ff55c-1b55-43a8-9d67-4fdd3dacf2a5" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+    <name>base</name>
+    <display>extends RetryCommand&lt;AuditPingCommand&gt;</display>
+    <order>0</order>
+    <typeReference id="f8bd3c0e-94f3-462b-8acd-8aac7a8ad941">
+      <typeId>2885c707-7462-424b-baa4-4077404cf3a8</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.Comprehensive.Services</typePackageName>
+      <typePackageId>67511d9d-7243-42f6-a28c-6c3475a97892</typePackageId>
+      <stereotypes />
+      <genericTypeParameters>
+        <genericTypeParameter id="f319ff76-566a-4f1e-b4ba-ae36c2a0859e">
+          <typeId>1e3a5071-cd78-495a-b079-18d0887a308b</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>0d069a07-a7d7-4e8e-8e98-c2c34f04c062</genericTypeId>
+          <typePackageName>CleanArchitecture.Comprehensive.Services</typePackageName>
+          <typePackageId>67511d9d-7243-42f6-a28c-6c3475a97892</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+      </genericTypeParameters>
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Generalization</associationType>
+  <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+  <stereotypes />
+</association>

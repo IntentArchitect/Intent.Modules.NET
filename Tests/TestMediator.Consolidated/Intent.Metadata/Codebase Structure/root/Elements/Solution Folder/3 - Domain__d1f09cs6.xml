@@ -3,7 +3,7 @@
   <name>3 - Domain</name>
   <display>3 - Domain</display>
   <externalReference>9bb4214b-c7f4-4a07-ba31-0c8d9d826541</externalReference>
-  <order>2</order>
+  <sort-children>by-type-then-by-name</sort-children>
   <parentFolderId>ce5693e7-c3eb-4624-95fd-38464057f3b9</parentFolderId>
   <packageId>14caf2d6-418f-43fd-8ba8-b5624aa9e0b9</packageId>
   <packageName>root</packageName>

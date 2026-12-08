@@ -400,4 +400,100 @@ public class PublisherScenarios
             RecordingUnitOfWork.FailSecondSave = false;
         }
     }
+
+    // Generic Commands and Queries: the source generator routes only the closed use (a non-generic subclass carrying
+    // the Mediator interface); its handler delegates to the abstract open handler, which sends the wrapped request.
+    [Fact]
+    public async Task ClosedUseCommand_SentThroughISender_RunsTheOpenHandlerAndTheWrappedCommand()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var result = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.ShipOrderIdentified.ShipOrderIdentifiedCommand(
+            new TestMediator.Publisher.Application.GenericRequests.ShipOrder.ShipOrderCommand(7), Guid.NewGuid(), "tester"));
+
+        Assert.True(result);
+    }
+
+    [Fact]
+    public async Task ClosedUseQuery_SentThroughISender_RunsTheOpenHandlerAndTheWrappedQuery()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var result = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.GetOrderNameIdentified.GetOrderNameIdentifiedQuery(
+            new TestMediator.Publisher.Application.GenericRequests.GetOrderName.GetOrderNameQuery(7), Guid.NewGuid()));
+
+        Assert.Equal("Order 7", result);
+    }
+
+    // The closed use's validator includes the generic base validator, so the base's "Id not empty" rule runs in the pipeline.
+    [Fact]
+    public async Task ClosedUseCommand_WithAnEmptyId_IsRejectedByTheIncludedBaseValidator()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var exception = await Assert.ThrowsAsync<FluentValidation.ValidationException>(async () => await sender.Send(
+            new TestMediator.Publisher.Application.GenericRequests.ShipOrderIdentified.ShipOrderIdentifiedCommand(
+                new TestMediator.Publisher.Application.GenericRequests.ShipOrder.ShipOrderCommand(7), Guid.Empty, "tester")));
+
+        Assert.Contains(exception.Errors, e => e.PropertyName == "Id");
+    }
+
+    // Two closed uses of BatchCommand<int>: each is a message of its own with its own handler, so sharing the type
+    // arguments neither clashes in registration nor runs the other's handler.
+    [Fact]
+    public async Task TwoClosedUsesWithTheSameTypeArguments_EachRunItsOwnHandler()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var imported = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.ImportOrderNumbers.ImportOrderNumbersCommand(
+            new List<int> { 1, 2, 3 }));
+        var urgent = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.UrgentImportOrderNumbers.UrgentImportOrderNumbersCommand(
+            new List<int> { 4, 5 }, priority: 1));
+
+        Assert.Equal(3, imported);
+        Assert.Equal(2, urgent);
+    }
+
+    // The closed use's own Handle runs before the shared open handler and can use the closed use's own fields.
+    [Fact]
+    public async Task ClosedUse_OwnHandleRejectsItsOwnField_BeforeTheOpenHandlerRuns()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () => await sender.Send(
+            new TestMediator.Publisher.Application.GenericRequests.UrgentImportOrderNumbers.UrgentImportOrderNumbersCommand(
+                new List<int> { 1 }, priority: 0)));
+
+        Assert.Equal("Priority must be positive.", exception.Message);
+    }
+
+    [Fact]
+    public async Task VoidClosedUse_SentThroughISender_RunsTheOpenHandlerAndTheWrappedCommand()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var result = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.RetryAuditPing.RetryAuditPingCommand(
+            new TestMediator.Publisher.Application.GenericRequests.AuditPing.AuditPingCommand("ping"), attempts: 2));
+
+        Assert.Equal(Unit.Value, result);
+    }
+
+    // A command that invokes a closed use: its handler sends the closed use through ISender (written per the skill).
+    [Fact]
+    public async Task CommandInvokingAClosedUse_SendsTheClosedUseThroughThePipeline()
+    {
+        using var scope = _fixture.Publisher.Services.CreateScope();
+        var sender = scope.ServiceProvider.GetRequiredService<ISender>();
+
+        var result = await sender.Send(new TestMediator.Publisher.Application.GenericRequests.ShipOrderOnce.ShipOrderOnceCommand(
+            7, Guid.NewGuid(), "tester"));
+
+        Assert.True(result);
+    }
 }

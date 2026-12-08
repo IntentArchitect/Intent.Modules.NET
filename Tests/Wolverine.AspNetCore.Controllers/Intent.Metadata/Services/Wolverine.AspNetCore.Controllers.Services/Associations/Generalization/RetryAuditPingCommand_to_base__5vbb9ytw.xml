@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="9cffa254-683e-4d0c-84b3-9e93a5c0ef72">
+  <sourceEnd id="0f67aa3f-eaaf-472d-affd-ca3a1bb3d620" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+    <display>: RetryAuditPingCommand</display>
+    <order>0</order>
+    <typeReference id="5672a5e0-0619-4345-b2cf-7c33176e7205">
+      <typeId>e6c071f2-46a4-47a8-bbbd-f209badc56dd</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+      <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="9cffa254-683e-4d0c-84b3-9e93a5c0ef72" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+    <name>base</name>
+    <display>extends RetryCommand&lt;AuditPingCommand&gt;</display>
+    <order>0</order>
+    <typeReference id="933b65a2-aab7-46e2-a7c6-5aceb9620616">
+      <typeId>6007df8e-127e-4e82-ab04-e54d7fe7edda</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+      <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+      <stereotypes />
+      <genericTypeParameters>
+        <genericTypeParameter id="fe831009-bce2-41d7-9389-4269150cddc2">
+          <typeId>f54410f1-ecc5-4893-bb0b-5fb24a8725f0</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>2bb3fc70-b2b3-4659-84bc-3fcb2e24f15b</genericTypeId>
+          <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+          <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+      </genericTypeParameters>
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Generalization</associationType>
+  <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+  <stereotypes />
+</association>

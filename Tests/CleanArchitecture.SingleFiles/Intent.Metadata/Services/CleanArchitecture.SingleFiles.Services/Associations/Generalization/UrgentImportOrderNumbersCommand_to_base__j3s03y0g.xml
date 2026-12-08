@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="d49944e9-54c3-4480-9621-7eb32af7bde8">
+  <sourceEnd id="ae6587f8-a645-4371-b9ef-fdfb084275dd" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+    <display>: UrgentImportOrderNumbersCommand</display>
+    <order>0</order>
+    <typeReference id="38ee414b-ec3a-4a55-bfb5-0fd4b3dd5780">
+      <typeId>6b3fa755-9bfa-4837-94eb-0956cfd17fac</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.SingleFiles.Services</typePackageName>
+      <typePackageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="d49944e9-54c3-4480-9621-7eb32af7bde8" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+    <name>base</name>
+    <display>extends BatchCommand&lt;int&gt;</display>
+    <order>1</order>
+    <typeReference id="2e0c1999-0d8a-4717-9857-dd2198ab3488">
+      <typeId>c31210d8-ecf0-4ae6-939c-7843b0ed9f36</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.SingleFiles.Services</typePackageName>
+      <typePackageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</typePackageId>
+      <stereotypes />
+      <genericTypeParameters>
+        <genericTypeParameter id="7432ced3-7de7-4004-8a38-b7862f14bf73">
+          <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>16405ac1-1207-4571-bd5d-b4aed0d02864</genericTypeId>
+          <typePackageName>Intent.Common.Types</typePackageName>
+          <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+      </genericTypeParameters>
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Generalization</associationType>
+  <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+  <stereotypes />
+</association>

@@ -3,7 +3,7 @@
   <name>1 - Api</name>
   <display>1 - Api</display>
   <externalReference>2b76d8c9-dd09-40ff-9955-8ab74ee9512a</externalReference>
-  <order>0</order>
+  <sort-children>by-type-then-by-name</sort-children>
   <parentFolderId>ce5693e7-c3eb-4624-95fd-38464057f3b9</parentFolderId>
   <packageId>14caf2d6-418f-43fd-8ba8-b5624aa9e0b9</packageId>
   <packageName>root</packageName>

@@ -53,6 +53,78 @@
       <fileHash>09CEF5A7E68254A8311D6BD21812D3B82C9BB0C7160C40B6894B256206CE2933</fileHash>
     </file>
     <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#f54410f1-ecc5-4893-bb0b-5fb24a8725f0</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4063113Z</updatedAt>
+      <deviationsHash>273F052DAAFEF0901F5860657701181CC790693A24E19829C729B4DFA571B1B6</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#1989399b-40f2-4e0b-919e-a2ed6559907f</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/Batch/BatchCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4063178Z</updatedAt>
+      <deviationsHash>D557FDED7C829E23A90ADFBCF0B4BA9849F2252C364B4FDFEA8711ED1B6A5B92</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.QueryHandler#67f434dd-b350-4593-b3e3-8ca0f691e735</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4064303Z</updatedAt>
+      <deviationsHash>02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#de6e2a81-fea5-4403-a7a8-94bf640e5f34</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4063326Z</updatedAt>
+      <deviationsHash>84DD180969390A9A9B96BA128801EE8CB9720A7B5214B44763CBAD0613DA5492</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.QueryHandler#60d613c2-58be-4614-9c50-2cc5b47042c3</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4064438Z</updatedAt>
+      <deviationsHash>73205A6057E217D2A128FB8B1DD38498E5F9041AB18819B3145F719E31B3B6B9</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#6007df8e-127e-4e82-ab04-e54d7fe7edda</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/Retry/RetryCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4063423Z</updatedAt>
+      <deviationsHash>099C9D2CCC98C5EF5DFFE9BBF98F5878E000734E2A250122534B45E75359D443</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#eea664b0-c991-41db-b6c0-d206923a8efb</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:12:44.4063462Z</updatedAt>
+      <deviationsHash>00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Wolverine.CommandHandler#876a7b46-3f48-4346-9a66-6273cdcb0a50</correlationId>
+      <path>Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-08T14:01:14.8961331Z</updatedAt>
+      <deviationsHash>596BE095F0B523630C4AF7693EBCFEB7458CCF1E2138D1E013F42CF3394B3AA6</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.Application.Wolverine.QueryHandler#7ae0cb57-5f55-4359-b76a-5268533d0599</correlationId>
       <path>Wolverine.AspNetCore.Controllers.Application/Orders/GetOrderStatistics/GetOrderStatisticsQueryHandler.cs</path>
       <count>3</count>

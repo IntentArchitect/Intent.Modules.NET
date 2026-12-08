@@ -21,6 +21,9 @@
   <targetEnd id="941466e0-88eb-4462-a0b4-8dadb2edd060" type="Publish Integration Event Target End" typeId="6feb1511-849a-4aa3-85eb-d0c736ac1fec">
     <display>[publish] EfInvoiceUpdated</display>
     <order>2</order>
+    <traits>
+      <trait id="d00a2ab0-9a23-4192-b8bb-166798fc7dba" name="[Processing Action]" />
+    </traits>
     <typeReference id="723e2200-e7e0-4218-93c4-4d444a7df848">
       <typeId>e0796af3-4276-4bbf-a97b-f4f9052e0874</typeId>
       <isNavigable>true</isNavigable>

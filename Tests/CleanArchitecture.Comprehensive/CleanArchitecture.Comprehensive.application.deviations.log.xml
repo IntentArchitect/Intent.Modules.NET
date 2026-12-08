@@ -11,6 +11,69 @@
       <deviationsHash>D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#1e3a5071-cd78-495a-b079-18d0887a308b</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.8712763Z</updatedAt>
+      <deviationsHash>273F052DAAFEF0901F5860657701181CC790693A24E19829C729B4DFA571B1B6</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#5141b336-f2ea-430a-ad5a-d5089c375a70</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/Batch/BatchCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.8712837Z</updatedAt>
+      <deviationsHash>71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#bfc41a79-5339-45cd-a385-149671fa3b9f</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.8729929Z</updatedAt>
+      <deviationsHash>02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#4265bff5-3566-4fa3-a328-a1519ac67daf</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.8716567Z</updatedAt>
+      <deviationsHash>EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#8aefc50b-5f11-4bdd-9a3b-c6305504ccc5</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.8730273Z</updatedAt>
+      <deviationsHash>4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#2885c707-7462-424b-baa4-4077404cf3a8</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/Retry/RetryCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.871699Z</updatedAt>
+      <deviationsHash>3A1AF4B0878EC7375F322A43A80606D18ED43B5891C6CFDB8615F11D14ECEC51</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#5325b7b5-cfc4-49c7-8676-99fbdbc6945e</correlationId>
+      <path>CleanArchitecture.Comprehensive.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:39:26.871711Z</updatedAt>
+      <deviationsHash>00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.Application.ServiceImplementations.ServiceImplementation#0e993a94-e4d2-4617-9dc8-416a97cdada0</correlationId>
       <path>CleanArchitecture.Comprehensive.Application/Implementation/Comments/CommentTestService.cs</path>
       <count>1</count>

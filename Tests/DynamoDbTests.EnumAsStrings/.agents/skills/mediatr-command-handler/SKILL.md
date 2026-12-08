@@ -2,7 +2,7 @@
 name: mediatr-command-handler
 description: Implements business logic in MediatR command handler Handle methods. MUST load before creating or editing any command handler e.g. *CommandHandler.cs.
 template-id: Intent.Application.MediatR.CommandHandlerSkillTemplate
-contentHash: B03D9771D4A8BBE8EA883E0A37928CDF7BA4D2CAB1D9D954DCF426A4592FF2AF
+contentHash: 435DAB65146BF9AC06F1745D06CF06090AB6F8A8DD3C79896F15F6E0B7A8D0C7
 ---
 # MediatR Command Handler
 
@@ -23,6 +23,19 @@ Fill in the `Handle` method of an existing command handler. Its signature is gen
 - Pass the `cancellationToken` to every async call.
 - Private helper methods in the handler are fine when they make the flow easier to read.
 - Before finishing, review your code against every rule in this skill, the sections below included.
+
+## Invoking a generic Command or Query
+
+When the handler invokes a generic Command or Query (one that declares generic types), or a closed use of one (a Command or Query that inherits a generic one with type arguments):
+
+- Send the closed use, such as `ShipOrderIdentifiedCommand`, through `ISender` like any request. Its constructor takes the inherited fields first, then its own; fill them all.
+- Never send the generic request itself, even with the type arguments the invocation carries (`IdentifiedCommand<ShipOrderCommand, bool>`). It isn't a MediatR request, so it doesn't compile. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Command and its closed uses
+
+- A generic Command's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public ShipOrderIdentifiedCommandHandler(ISender sender) : base(sender)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call.
 
 ## Mapping (AutoMapper)
 

@@ -44,6 +44,45 @@
   <file path="Wolverine.AspNetCore.Controllers.Application/EventHandlers/GlobalDomainEventHandler.cs" deviationsHash="0741077AA1D9EAD77A4D211927CC0BC946E2E3C264D5135CE13702262E22B5CB" templateId="Intent.Application.Wolverine.DomainEvents.DefaultDomainEventHandler" />
   <file path="Wolverine.AspNetCore.Controllers.Application/EventHandlers/OrderPlacedDomainEventHandler.cs" deviationsHash="7DC0421E2CE4C8B0646C99D21C01ED4AAADBC444162BC8B8B1A83C12C2883891" templateId="Intent.Application.Wolverine.DomainEvents.DefaultDomainEventHandler" />
   <file path="Wolverine.AspNetCore.Controllers.Application/EventHandlers/ProductChangedDomainEventHandler.cs" deviationsHash="9AE9993FC687346397965334CEB801043E02B61E629DA3FFD60715538999B1F5" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/AuditPing/AuditPingCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs" deviationsHash="273F052DAAFEF0901F5860657701181CC790693A24E19829C729B4DFA571B1B6" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/AuditPing/AuditPingCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Batch/BatchCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Batch/BatchCommandHandler.cs" deviationsHash="D557FDED7C829E23A90ADFBCF0B4BA9849F2252C364B4FDFEA8711ED1B6A5B92" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Batch/BatchCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderName/GetOrderNameQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs" deviationsHash="02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF" templateId="Intent.Application.Wolverine.QueryHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderName/GetOrderNameQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs" deviationsHash="84DD180969390A9A9B96BA128801EE8CB9720A7B5214B44763CBAD0613DA5492" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs" deviationsHash="73205A6057E217D2A128FB8B1DD38498E5F9041AB18819B3145F719E31B3B6B9" templateId="Intent.Application.Wolverine.QueryHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Identified/IdentifiedQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Retry/RetryCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Retry/RetryCommandHandler.cs" deviationsHash="099C9D2CCC98C5EF5DFFE9BBF98F5878E000734E2A250122534B45E75359D443" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/Retry/RetryCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrder/ShipOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs" deviationsHash="00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrder/ShipOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandHandler.cs" deviationsHash="596BE095F0B523630C4AF7693EBCFEB7458CCF1E2138D1E013F42CF3394B3AA6" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
+  <file path="Wolverine.AspNetCore.Controllers.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
   <file path="Wolverine.AspNetCore.Controllers.Application/Mappings/Orders/OrderDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
   <file path="Wolverine.AspNetCore.Controllers.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
   <file path="Wolverine.AspNetCore.Controllers.Application/New/NewCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />

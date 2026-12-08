@@ -5,7 +5,7 @@
     <order>0</order>
     <typeReference id="4efc5921-eed7-4071-806b-1051e1385e3f">
       <typeId>f25ec1bf-8932-47a3-844c-0c19f0b6dc4a</typeId>
-      <isNavigable>true</isNavigable>
+      <isNavigable>false</isNavigable>
       <isNullable>false</isNullable>
       <isCollection>false</isCollection>
       <isRequired>true</isRequired>

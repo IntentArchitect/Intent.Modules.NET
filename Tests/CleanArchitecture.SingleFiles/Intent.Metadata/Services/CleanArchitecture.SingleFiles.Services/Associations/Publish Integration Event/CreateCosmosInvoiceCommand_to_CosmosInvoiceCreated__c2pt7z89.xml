@@ -21,6 +21,9 @@
   <targetEnd id="6c2b6ca0-729d-488b-ae22-0b248cc1aefa" type="Publish Integration Event Target End" typeId="6feb1511-849a-4aa3-85eb-d0c736ac1fec">
     <display>[publish] CosmosInvoiceCreated</display>
     <order>1</order>
+    <traits>
+      <trait id="d00a2ab0-9a23-4192-b8bb-166798fc7dba" name="[Processing Action]" />
+    </traits>
     <typeReference id="8e5f76ff-2076-4f64-af8a-0317a23f79a2">
       <typeId>0816829f-fd3a-4d13-8cc5-d756de507ad9</typeId>
       <isNavigable>true</isNavigable>

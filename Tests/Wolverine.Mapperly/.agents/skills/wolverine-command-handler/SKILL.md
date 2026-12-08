@@ -2,7 +2,7 @@
 name: wolverine-command-handler
 description: Implements business logic in Wolverine command handler Handle methods. MUST load before creating or editing any command handler e.g. *CommandHandler.cs.
 template-id: Intent.Application.Wolverine.CommandHandlerSkillTemplate
-contentHash: B212AD941BE96CE1B5945F81CDAA3AFADA2819AE944C3EBD8FBF4F7AF8929B67
+contentHash: EA60D239A87057C6F30758E2031054414B607BFC19B6887CB5599213DE560E25
 ---
 # Wolverine Command Handler
 
@@ -24,6 +24,19 @@ Fill in the `Handle` method of an existing command handler. Its signature is gen
 - Pass the `cancellationToken` to every async call.
 - Private helper methods in the handler are fine when they make the flow easier to read.
 - Before finishing, review your code against every rule in this skill, the sections below included.
+
+## Invoking a generic Command or Query
+
+When the handler invokes a generic Command or Query (one that declares generic types), or a closed use of one (a Command or Query that inherits a generic one with type arguments):
+
+- Invoke the closed use, such as `ShipOrderIdentifiedCommand`, on the message bus like any request (`InvokeAsync<bool>`). Its constructor takes the inherited fields first, then its own; fill them all.
+- Never invoke the generic request itself, even with the type arguments the invocation carries (`IdentifiedCommand<ShipOrderCommand, bool>`). No handler handles it, so the invocation fails at runtime with `IndeterminateRoutesException`. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Command and its closed uses
+
+- A generic Command's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`, which Wolverine doesn't discover. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public ShipOrderIdentifiedCommandHandler(IMessageBus bus) : base(bus)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call. Keep it `public`: it is the method Wolverine routes the closed use to.
 
 ## Persistence (EF Core)
 

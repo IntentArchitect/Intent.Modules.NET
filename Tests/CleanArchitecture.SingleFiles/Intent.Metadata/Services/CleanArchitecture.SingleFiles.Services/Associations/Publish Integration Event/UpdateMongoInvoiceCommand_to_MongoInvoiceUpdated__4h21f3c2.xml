@@ -21,6 +21,9 @@
   <targetEnd id="dd98e840-617a-4b09-92ff-987062c937c1" type="Publish Integration Event Target End" typeId="6feb1511-849a-4aa3-85eb-d0c736ac1fec">
     <display>[publish] MongoInvoiceUpdated</display>
     <order>2</order>
+    <traits>
+      <trait id="d00a2ab0-9a23-4192-b8bb-166798fc7dba" name="[Processing Action]" />
+    </traits>
     <typeReference id="a6896f31-c0e6-4c8b-8aa7-40c4f93bd783">
       <typeId>e05fe85c-cbb1-47b6-b8aa-68a9cfbb530f</typeId>
       <isNavigable>true</isNavigable>

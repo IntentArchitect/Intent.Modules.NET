@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="f9a8d963-0ed9-4a16-9f12-21ef2c2ffc86">
+  <sourceEnd id="2d74216b-75de-419a-b205-30d7e853e701" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+    <display>: GetOrderNameIdentifiedQuery</display>
+    <order>0</order>
+    <typeReference id="d244cdbe-8e88-4a66-9ae7-e3066aea87c2">
+      <typeId>9cb5bb4e-8795-4c50-a7c1-e928c41a00be</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.SingleFiles.Services</typePackageName>
+      <typePackageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="f9a8d963-0ed9-4a16-9f12-21ef2c2ffc86" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+    <name>base</name>
+    <display>extends IdentifiedQuery&lt;GetOrderNameQuery, string&gt;</display>
+    <order>0</order>
+    <typeReference id="ed51aa92-4446-4805-894a-f7713c6fb78f">
+      <typeId>a06f8999-8a44-4763-8a77-6420a33b70b9</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>CleanArchitecture.SingleFiles.Services</typePackageName>
+      <typePackageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</typePackageId>
+      <stereotypes />
+      <genericTypeParameters>
+        <genericTypeParameter id="e1d601bf-704a-4970-b98e-55eca969449b">
+          <typeId>e23ad3c1-8098-478f-8a1a-e84ef3f1e491</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>3fa24fee-d62e-44ab-a411-67afd0e059e9</genericTypeId>
+          <typePackageName>CleanArchitecture.SingleFiles.Services</typePackageName>
+          <typePackageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+        <genericTypeParameter id="0eb992d7-75e7-49ce-9988-3ce82f035c61">
+          <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>11a4c050-03e5-4f6e-84ac-41ef2471908b</genericTypeId>
+          <typePackageName>Intent.Common.Types</typePackageName>
+          <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+      </genericTypeParameters>
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Generalization</associationType>
+  <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+  <stereotypes />
+</association>

@@ -3,7 +3,7 @@
   <name>4 - Infrastructure</name>
   <display>4 - Infrastructure</display>
   <externalReference>03755119-cb3c-4cca-a0d0-532c2b817667</externalReference>
-  <order>3</order>
+  <sort-children>by-type-then-by-name</sort-children>
   <parentFolderId>ce5693e7-c3eb-4624-95fd-38464057f3b9</parentFolderId>
   <packageId>14caf2d6-418f-43fd-8ba8-b5624aa9e0b9</packageId>
   <packageName>root</packageName>
