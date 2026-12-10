@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
@@ -317,9 +318,12 @@ public sealed partial class DriftEngine
             }
 
             List<UnmodelledCode> found;
+            Step($"running opt-in rule `{id}`");
+            var started = Stopwatch.GetTimestamp();
             try
             {
                 found = rule.Find(context).ToList();
+                _timings.Add(new Timing(id, Stopwatch.GetElapsedTime(started).TotalMilliseconds, found.Count));
             }
             catch (ArgumentException e)
             {

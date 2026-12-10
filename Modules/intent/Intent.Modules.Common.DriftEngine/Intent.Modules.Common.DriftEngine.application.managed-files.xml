@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="8b22dae3-4a19-4ceb-bfee-9b85b8622381">
-  <file path="../.gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path="../.gitignore" templateId="acb92375-21a1-490b-bc6a-5799b55e8938" />
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/RootFolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="FactoryExtensions/DriftEngineReporter.cs" deviationsHash="E59D893735470D2A05B125CAAA49F538A63BE205E3444C8F5A1EF2321BAAB201" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="4d95d53a-8855-4f35-aa82-e312643f5c5f" />
+  <file path="Api/RootFolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="07e7b690-a59d-4b72-8440-4308a121d32c" />
+  <file path="FactoryExtensions/DriftEngineReporter.cs" deviationsHash="E59D893735470D2A05B125CAAA49F538A63BE205E3444C8F5A1EF2321BAAB201" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d07782de-f1dc-422f-8a46-3cf013ed9901" />
   <file path="Intent.Common.DriftEngine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d45d7958-a4a0-4711-9e14-718e84d04a36" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

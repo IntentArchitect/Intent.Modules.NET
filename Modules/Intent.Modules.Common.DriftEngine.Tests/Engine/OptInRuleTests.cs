@@ -55,6 +55,19 @@ public class OptInRuleTests
     }
 
     [Fact]
+    public void A_run_tells_its_host_each_step_as_it_starts_each_opt_in_rule_by_name_and_times_the_rule()
+    {
+        var steps = new List<string>();
+        var result = Run("""{ "Opt-in Rules": [ { "Rule": "optin/house.handler" } ] }""", steps.Add, []);
+        steps.ShouldBe([
+            "reading the code", $"reading {result.Claims.Count} claims", "running the rules", "running opt-in rule `optin/house.handler`", "finding unread code",
+            "linking elements to their code"
+        ]);
+        // Its count is what the rule found, before Context code and exceptions are left out: the Api handler too.
+        result.Timings.ShouldContain(x => x.What == "optin/house.handler" && x.Count == 3);
+    }
+
+    [Fact]
     public void Turned_on_it_reports_checked_code_and_not_Context_code()
     {
         var result = Run("""{ "Opt-in Rules": [ { "Rule": "optin/house.handler" } ] }""");
@@ -137,7 +150,9 @@ public class OptInRuleTests
         replaced.Message.ShouldBe("The house.override extension's rule `house/handlerSuffix` replaces the house extension's, which doesn't run.");
     }
 
-    private static RunResult Run(string? check, params IDriftExtension[] later)
+    private static RunResult Run(string? check, params IDriftExtension[] later) => Run(check, null, later);
+
+    private static RunResult Run(string? check, Action<string>? progress, IDriftExtension[] later)
     {
         var stereotypes = new JsonObject
         {
@@ -183,7 +198,7 @@ public class OptInRuleTests
             string[] stock = ["intent.core", "intent.domain"];
             var packs = stock.Select(Pack.Stock).OfType<Pack>().ToList();
             var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new HouseExtension()).Concat(later).ToList();
-            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions));
+            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { Progress = progress });
         }
         finally
         {
