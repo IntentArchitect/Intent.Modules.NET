@@ -19,7 +19,7 @@
   <file path="Intent.Common.DriftEngine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplatePartial.cs" deviationsHash="EE1DCFA951278008C3A5BCF37D50291AD5DAE4BAD924766BE89B70C0D24ED4E3" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
+  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplatePartial.cs" deviationsHash="28A40EE8A2941240BC234ADD2397AC6DD5EE37FCC6FEBB62BDE98D0E46926694" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="modelers/Codebase Structure Extension.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />

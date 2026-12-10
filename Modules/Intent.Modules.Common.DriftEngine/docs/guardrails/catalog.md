@@ -110,7 +110,7 @@ Most of a team's own rules are one of these, filled in. They are the Guardrails 
 
 | Rule | Kind, reads | Notes | Status |
 |---|---|---|---|
-| The AI instruction lists the active rules with where they apply, why and the alternative | Engine | The architecture guidance file (decision 29). Can't go stale, since every line is enforced. 18% of the dependency rules in agent context files were broken the day they were written | Built (F) |
+| The AI instruction lists the active rules with where they apply and the alternative | Engine | The architecture guidance file (decision 29). Can't go stale, since every line is enforced. 18% of the dependency rules in agent context files were broken the day they were written | Built (F) |
 | Agent context files (AGENTS.md, skills) and ADRs checked against the code: paths exist, stated dependency rules hold | Policy, C/C + F | | Proposed |
 | Every path has a CODEOWNERS owner; health checks, OpenTelemetry and structured logging are configured | Policy, F and C | | Proposed |
 

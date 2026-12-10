@@ -4,12 +4,12 @@ namespace Intent.Modules.DriftEngine.Guardrails.Tests;
 
 /// <summary>
 /// The architecture guidance file (guardrails plan, decision 29): every rule element under the folder it covers, each in one
-/// line saying what it asks of the code, why, where its Filter narrows it and what its exceptions leave out.
+/// line saying what it asks of the code, and nothing else of it: no Reason, Filter or exceptions.
 /// </summary>
 public class ArchitectureGuidanceTests
 {
     [Fact]
-    public void Every_rule_is_stated_under_its_folder_with_its_reason_filter_and_exceptions()
+    public void Every_rule_is_stated_under_its_folder_without_its_reason_filter_or_exceptions()
     {
         var elements = string.Join(", ",
             Rule("clock", "Banned API", "No DateTime.Now", new Dictionary<string, string>
@@ -47,37 +47,35 @@ public class ArchitectureGuidanceTests
 
         Guidance(elements, associations).ShouldBe("""
             ---
-            description: The architecture rules of the Shop application's code, where each applies and why. Every Software Factory run enforces them; read them before writing or changing its code.
+            description: The architecture rules of the Shop application's code and where each applies. Every Software Factory run enforces them; read them before writing or changing its code.
             alwaysApply: true
             ---
 
             # Architecture guidance: Shop
 
-            Every Software Factory run checks these rules and fails on a break, naming the rule. Follow them as you write code. Each heading is a folder, and a rule covers it and everything in it.
+            Every Software Factory run checks these rules and fails on a break, naming the rule. Follow them as you write code. Each heading is a folder, and its rules apply to the code in it.
 
             If a rule stops a change you need, ask the user; never add a rule exception, a known violation or a decision, or change a rule, yourself. Each rule's known violations and decisions are JSON lists in `KnownViolations/` (`{ "violations": [ … ] }`) and `Decisions/` (`{ "decisions": [ … ] }`), one file per rule. When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the entry to add and its file. Add just that entry, creating the file if it's missing; any JSON layout is fine.
 
             ## Everywhere
 
-            - **No DateTime.Now** (Banned API): Don't use `System.DateTime.Now` or `System.DateTime.UtcNow`; use `TimeProvider` instead. Why: Time must be testable.
-              - Except `src/Legacy/**`: Being replaced.
-            - **Approve new packages** (New Packages): Ask the user before adding a package or moving one to a new major version. Why: A person sees every new package.
+            - **No DateTime.Now** (Banned API): Don't use `System.DateTime.Now` or `System.DateTime.UtcNow`; use `TimeProvider` instead.
+            - **Approve new packages** (New Packages): Ask the user before adding a package or moving one to a new major version.
 
             ## `src/Shop.Api`
 
-            - **Public API** (Contract Compatibility): The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. To change or remove one, add a new API version, or deprecate it first; preview versions may change freely. Why: Clients upgrade on their own schedule.
+            - **Public API** (Contract Compatibility): The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. To change or remove one, add a new API version, or deprecate it first; preview versions may change freely.
 
             ## `src/Shop.Domain`
 
             - **Domain** (Layer): Code here may use only code in this Layer or in no Layer.
-            - **No EF Core in the domain** (Dependency Restriction): Code here may not use the `Microsoft.EntityFrameworkCore` namespace or the `Microsoft.EntityFrameworkCore*` package: depend on an abstraction defined here instead. Why: Persistence belongs in Infrastructure.
+            - **No EF Core in the domain** (Dependency Restriction): Code here may not use the `Microsoft.EntityFrameworkCore` namespace or the `Microsoft.EntityFrameworkCore*` package: depend on an abstraction defined here instead.
             - **Model the domain** (Must Be Modelled): Model all types and members (indexes, endpoints and regions included) here as you write them: code the model doesn't describe fails the run.
 
             ## `src/Shop.Infrastructure`
 
             - **Infrastructure** (Layer): Code here may use only code in this Layer, in the `Domain` Layer or in no Layer.
-            - **Applied migrations** (Protected Files): Don't change, rename or delete files that exist on the default branch; add new files instead. Why: An applied migration has run on databases.
-              - Only in `Migrations/**`, not in `Migrations/*ModelSnapshot.cs`.
+            - **Applied migrations** (Protected Files): Don't change, rename or delete files that exist on the default branch; add new files instead.
 
             """.ReplaceLineEndings("\n"));
     }
