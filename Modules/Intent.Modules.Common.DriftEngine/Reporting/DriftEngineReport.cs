@@ -84,7 +84,9 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 {
                     References = references,
                     KeepCode = true,
-                    CancellationToken = CancellationToken.None
+                    CancellationToken = CancellationToken.None,
+                    // Each step as it starts, so a long run shows in the log what it is on.
+                    Progress = step => Logging.Log.Info($"Drift engine: {step}")
                 });
             }
             catch (Exception e)

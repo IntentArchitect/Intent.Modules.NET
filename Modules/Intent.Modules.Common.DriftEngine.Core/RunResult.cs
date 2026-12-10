@@ -291,4 +291,11 @@ public sealed record DriftInput(
     /// language reads, each code reader, each claim, rule and opt-in rule, and before the links. A cancelled read isn't kept.
     /// </summary>
     public CancellationToken CancellationToken { get; init; }
+
+    /// <summary>
+    /// Told what the run starts on as it starts it, for a host to show while the run is going: reading the code, reading the
+    /// claims, the rules, each opt-in rule, and linking. The Software Factory writes each to its log, so a long run shows the
+    /// step it is on.
+    /// </summary>
+    public Action<string>? Progress { get; init; }
 }
