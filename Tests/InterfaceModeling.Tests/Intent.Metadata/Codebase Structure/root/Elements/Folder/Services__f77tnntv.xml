@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7fe57bbf-031c-4277-8082-7aec77cad026" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Services</name>
+  <display>Services</display>
+  <parentFolderId>7a17d5f3-ea8c-4a66-ab76-c9081f0615fa</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="31b3a833-7299-4de2-ab98-a12a6b9cd779" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Server.ScopedExecutorInterfaceTemplate</name>
+      <display>Intent.Blazor.Templates.Server.ScopedExecutorInterfaceTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>7fe57bbf-031c-4277-8082-7aec77cad026</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="2b540658-81ae-4e1b-ab3f-955e61b243fd" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Server.ScopedExecutorTemplate</name>
+      <display>Intent.Blazor.Templates.Server.ScopedExecutorTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>7fe57bbf-031c-4277-8082-7aec77cad026</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="6838a57c-6ba0-4a69-ae63-96b778574da7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Server.ScopedMediatorInterfaceTemplate</name>
+      <display>Intent.Blazor.Templates.Server.ScopedMediatorInterfaceTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>7fe57bbf-031c-4277-8082-7aec77cad026</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="e4a16ca7-9bdd-4ad3-b5c7-1929315c1f19" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Server.ScopedMediatorTemplate</name>
+      <display>Intent.Blazor.Templates.Server.ScopedMediatorTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>7fe57bbf-031c-4277-8082-7aec77cad026</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

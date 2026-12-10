@@ -254,5 +254,6 @@
     <application id="5311cab8-33e1-4f7b-a09b-6a41623db2ca" name="EntityFrameworkCore.Postgres.EF11" solutionFolder="Data Access/Entity Framework" relativePath="EntityFrameworkCore.Postgres.EF11/EntityFrameworkCore.Postgres.EF11.application.config" />
     <application id="dd6b3688-d56b-41dc-af72-c5c4a7532e51" name="AzureFunctions.Isolated.AppInsights" solutionFolder="Azure Functions" relativePath="AzureFunctions.Isolated.AppInsights/AzureFunctions.Isolated.AppInsights.application.config" />
     <application id="05f0f210-1338-4f62-801a-48598f0dc2d0" name="WolverineEventing.OpenTelemetry" relativePath="WolverineEventing.OpenTelemetry/WolverineEventing.OpenTelemetry.application.config" />
+    <application id="92b06655-3734-447c-882b-b563e6c277c4" name="InterfaceModeling.Tests" relativePath="InterfaceModeling.Tests/InterfaceModeling.Tests.application.config" />
   </applications>
 </solution>

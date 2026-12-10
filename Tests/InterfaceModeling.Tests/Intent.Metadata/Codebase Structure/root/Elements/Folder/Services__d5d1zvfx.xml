@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="652625b0-73ea-4d57-a60f-7b2a102272f7" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Services</name>
+  <display>Services</display>
+  <parentFolderId>c1b0189a-df7c-45be-9e1f-8e1711949041</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="bbd12e5c-5717-439d-ba6f-d21a276acaca" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Common.ThemeServiceTemplate</name>
+      <display>Intent.Blazor.Templates.Common.ThemeServiceTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>652625b0-73ea-4d57-a60f-7b2a102272f7</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e7a471de-5944-41ee-8215-eacd0a67b45b" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Validation</name>
+  <display>Validation</display>
+  <parentFolderId>e0058049-5d68-4eba-8523-5b5de8657e82</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="43e37254-e690-46f5-bdfb-416a4c4a8559" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Components.MudBlazor.FluentValidationProviderExtensions</name>
+      <display>Intent.Blazor.Components.MudBlazor.FluentValidationProviderExtensions</display>
+      <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+      <parentFolderId>e7a471de-5944-41ee-8215-eacd0a67b45b</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

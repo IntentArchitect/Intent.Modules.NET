@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="9fedb9c0-1592-4f24-b423-62c5c2921469" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Sider</name>
+  <display>Sider</display>
+  <externalReference>3abb8e62-1ef0-41ff-8a0a-fb4333322e31</externalReference>
+  <order>2</order>
+  <parentFolderId>7a3d3521-6a14-4e55-82c7-f97cb8041832</parentFolderId>
+  <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+  <packageName>InterfaceModeling.Tests.UI</packageName>
+</class>

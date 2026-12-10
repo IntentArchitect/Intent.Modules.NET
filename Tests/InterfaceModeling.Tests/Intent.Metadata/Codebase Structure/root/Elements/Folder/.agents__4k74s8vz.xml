@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e842eb41-410d-47a0-91dd-93b587d49d5b" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>.agents</name>
+  <display>.agents</display>
+  <externalReference>1059339e-9933-42c6-a6df-45ffa16f019b</externalReference>
+  <order>1</order>
+  <parentFolderId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="66fd9e66-42c7-4ef9-a778-b68e009272b9" name="Folder Options">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
+      <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
+      <properties>
+        <property name="96df2fa6-7361-4e43-9acf-dbcea23b650a" display="Namespace Provider" value="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="a75c4c67-15a9-4882-8804-f97aebbfa973" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>instructions</name>
+      <display>instructions</display>
+      <externalReference>e2b7b82c-c5b4-442b-96fa-cd8cbc591944</externalReference>
+      <parentFolderId>e842eb41-410d-47a0-91dd-93b587d49d5b</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="66fd9e66-42c7-4ef9-a778-b68e009272b9" name="Folder Options">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
+          <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
+          <properties>
+            <property name="96df2fa6-7361-4e43-9acf-dbcea23b650a" display="Namespace Provider" value="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="d7b300f1-bc36-4a1c-b1db-ba56ed9cc3aa" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Instructions</name>
+          <display>AI.Context.Instructions</display>
+          <externalReference>77f04434-b753-4414-a229-277c3b5ea8e8</externalReference>
+          <parentFolderId>a75c4c67-15a9-4882-8804-f97aebbfa973</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="7af0844b-5e4f-48d8-882c-c7c08378d45b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorGeneralInstructionsTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorGeneralInstructionsTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>a75c4c67-15a9-4882-8804-f97aebbfa973</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="f92bbc1b-38c7-4d5b-a58a-a02a776a5ba0" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.UIModellingInstructionsTemplate</name>
+          <display>Intent.Blazor.Templates.AI.UIModellingInstructionsTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>a75c4c67-15a9-4882-8804-f97aebbfa973</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="0d637b22-1acc-40aa-92f9-4d01a71d6b9d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.BlazorMudBlazorGeneralInstructionsTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.BlazorMudBlazorGeneralInstructionsTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>a75c4c67-15a9-4882-8804-f97aebbfa973</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="1a44eeb1-5fa3-4dab-bcaa-321adbd1e651" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>skills</name>
+      <display>skills</display>
+      <externalReference>bb7f3758-6f78-495a-ba3d-3bf2491809b6</externalReference>
+      <parentFolderId>e842eb41-410d-47a0-91dd-93b587d49d5b</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="66fd9e66-42c7-4ef9-a778-b68e009272b9" name="Folder Options">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
+          <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
+          <properties>
+            <property name="96df2fa6-7361-4e43-9acf-dbcea23b650a" display="Namespace Provider" value="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="7699f251-597b-4bec-afe5-77148b8a86ed" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Skills</name>
+          <display>AI.Context.Skills</display>
+          <externalReference>245d4dc1-a41f-43b4-a968-7548a2c67249</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="d0a72ff8-3b20-4012-8e86-1a6f16095d05" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Application.FluentValidation.CustomValidationSkillTemplate</name>
+          <display>Intent.Application.FluentValidation.CustomValidationSkillTemplate</display>
+          <externalReference>Intent.Application.FluentValidation</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="43d97626-8dde-4398-913e-fe7bbe3790c7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Entities.DomainEntitySkill</name>
+          <display>Intent.Entities.DomainEntitySkill</display>
+          <externalReference>Intent.Entities</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="5e10d7a9-b1ef-4ad1-8505-62a5ee3a19ef" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Application.MediatR.CommandHandlerSkillTemplate</name>
+          <display>Intent.Application.MediatR.CommandHandlerSkillTemplate</display>
+          <externalReference>Intent.Application.MediatR</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1622409d-f74b-4e13-8912-97c75eec3c8d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Application.MediatR.QueryHandlerSkillTemplate</name>
+          <display>Intent.Application.MediatR.QueryHandlerSkillTemplate</display>
+          <externalReference>Intent.Application.MediatR</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="5f97f046-47ce-40bb-84e5-cea1290a980f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorAppMenuSkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorAppMenuSkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="676410ab-425f-45b5-96f0-1de7999f22b5" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorDialogAddingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorDialogAddingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="d6c617a7-6550-4750-a8e7-a1ecb7eaa84e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorDialogEditingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorDialogEditingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1b26fb81-6428-44ae-89e0-01a593251ec7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorPageAddingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorPageAddingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1858bb03-041d-4800-a870-82f407dc14c0" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorPageEditingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorPageEditingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="20485d8f-3b2f-46e6-9608-c01dafdadf73" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorPageSearchEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorPageSearchEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="fdf26f1d-b0c3-4ef7-8884-9e392c1e1482" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorPageViewEntitySkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorPageViewEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="27a26cb5-961c-4c84-8982-9014fdbd2ad4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="d024e5ce-b37f-40f7-9b55-7d562ec1ba71" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Templates.AI.BlazorUxThemeSyncSkillTemplate</name>
+          <display>Intent.Blazor.Templates.AI.BlazorUxThemeSyncSkillTemplate</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="736cd885-1aa4-4121-a97f-4cd5545b3cd7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="99772e44-cef9-4502-b2b4-d6cc4fbf7457" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="570011ac-021c-4d0f-bd4e-2bb774fb7314" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="5b3e4fc2-b866-48b4-aa62-c19cee61d913" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="53da0c77-d9ff-4a8d-a00d-8ccc746afa23" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="b577428b-07dc-4333-88bf-221bca2e7047" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="22b03b9a-112a-4a1d-8492-2b610b008f8f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorSkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Templates.Templates.StaticContentTemplateRegistrations.BlazorSkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="8f01c06f-3226-4493-a7f1-42cef8070615" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorAppMenuSkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorAppMenuSkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="dacec2f9-5e59-4092-972a-7f23228be39b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorDialogAddingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorDialogAddingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="88993ccf-dd5a-4817-99a5-5271ee4fdc91" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorDialogEditingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorDialogEditingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="54fdd111-34a0-450e-bf80-0505ba9ce673" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorPageAddingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorPageAddingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="7f16106c-1378-4283-8eae-d57b6139ae2c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorPageEditingEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorPageEditingEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="88febd0a-c029-4005-8ca8-055178a7e31d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorPageSearchEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorPageSearchEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1618bec4-8a8d-46e5-af21-f3c86c0257a8" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorPageViewEntitySkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorPageViewEntitySkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="2f148b85-1ffc-4840-bb20-e6608d252ef7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate</name>
+          <display>Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="06b5c66a-2f3e-481d-ae4e-9db0f88118ce" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="5e30673e-4c3e-4b6b-9bb9-792b2a8be325" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1aff40d1-292b-483e-a6fe-7a07d59c5d42" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="d3496ae2-d878-4899-9beb-b9d2b056b519" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="54290c57-1c52-41c0-82a6-73a85cd7c8bf" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="6e351ad8-a4b4-4965-bdab-443775b72da6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="8a96419e-5595-4a4c-b490-14628d8df8af" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Blazor.Components.MudBlazor</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="207b62fd-3afb-41dd-a7d6-1c6a530911c6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate</name>
+          <display>Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate</display>
+          <externalReference>Intent.EntityFrameworkCore.Repositories</externalReference>
+          <parentFolderId>1a44eeb1-5fa3-4dab-bcaa-321adbd1e651</parentFolderId>
+          <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+          <packageName>root</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="68274cfc-73c4-4511-9905-a3aa200ddf94" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+      <name>AI.Context</name>
+      <display>AI.Context</display>
+      <externalReference>15f30d43-80fb-463d-b3df-e33bc18e3db0</externalReference>
+      <parentFolderId>e842eb41-410d-47a0-91dd-93b587d49d5b</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="7ef01a6b-c3c8-41af-a074-9c6bc9e65131" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.AI.DefaultDesignMdTemplate</name>
+      <display>Intent.Blazor.Templates.AI.DefaultDesignMdTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <parentFolderId>e842eb41-410d-47a0-91dd-93b587d49d5b</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

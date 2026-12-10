@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="79873126-8a0b-4c87-b854-6b5545224b6d" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Eventing</name>
+  <display>Eventing</display>
+  <parentFolderId>7a17d5f3-ea8c-4a66-ab76-c9081f0615fa</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="75ce7e1d-531f-4fc1-8a54-54210397063f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.CompositeMessageBus</name>
+      <display>Intent.Eventing.Contracts.CompositeMessageBus</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c8e377a2-503c-457b-9e05-6c18fa45d3fb" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.MessageBrokerRegistry</name>
+      <display>Intent.Eventing.Contracts.MessageBrokerRegistry</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="e9d56b2a-bba4-4861-afbe-9ef69e8cefd2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.MessageBrokerResolver</name>
+      <display>Intent.Eventing.Contracts.MessageBrokerResolver</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="de36477e-5c12-4917-8d4a-96f7b6d6b38f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.FinbuckleConsumingFilter</name>
+      <display>Intent.Eventing.MassTransit.FinbuckleConsumingFilter</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="03540dc2-daec-4866-a2c7-43df2d85ae66" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.FinbuckleMessageHeaderStrategy</name>
+      <display>Intent.Eventing.MassTransit.FinbuckleMessageHeaderStrategy</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="6f24e895-943b-4cad-b057-15734611ba71" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.FinbucklePublishingFilter</name>
+      <display>Intent.Eventing.MassTransit.FinbucklePublishingFilter</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="03a594b3-ebc8-4912-b5a9-7df21a3640c1" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.FinbuckleSendingFilter</name>
+      <display>Intent.Eventing.MassTransit.FinbuckleSendingFilter</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="4738a8b7-eef3-47ef-ab87-da0c4258c98d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.IntegrationEventConsumer</name>
+      <display>Intent.Eventing.MassTransit.IntegrationEventConsumer</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="81b79bc9-0820-43b2-9143-d1f3bee19acf" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.MassTransit.MassTransitMessageBus</name>
+      <display>Intent.Eventing.MassTransit.MassTransitMessageBus</display>
+      <externalReference>Intent.Eventing.MassTransit</externalReference>
+      <parentFolderId>79873126-8a0b-4c87-b854-6b5545224b6d</parentFolderId>
+      <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

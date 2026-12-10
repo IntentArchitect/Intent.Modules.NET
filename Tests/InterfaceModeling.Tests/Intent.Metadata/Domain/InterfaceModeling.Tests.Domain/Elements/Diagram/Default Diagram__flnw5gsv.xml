@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d78cd0c4-395a-4c58-a770-b3126a350478" type="Diagram" typeId="4d66fecd-e9b8-436f-aa50-c59040ad0879">
+  <name>Default Diagram</name>
+  <display>Default Diagram</display>
+  <externalReference>342420d1-973d-4dd0-9c54-32caf2e79c83</externalReference>
+  <parentFolderId>0691401a-cff1-466e-b205-50eeea0e15f7</parentFolderId>
+  <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+  <packageName>InterfaceModeling.Tests.Domain</packageName>
+  <diagram>
+    <targetPackageId>d78cd0c4-395a-4c58-a770-b3126a350478</targetPackageId>
+  </diagram>
+</class>

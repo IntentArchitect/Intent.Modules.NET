@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="da95555b-c655-49e6-a493-e7fad4809118" type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
+  <name>Customer</name>
+  <display>Customer</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>e392ba79-51f2-4c9a-8686-bf6719b70e59</parentFolderId>
+  <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+  <packageName>InterfaceModeling.Tests.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
+  <children>
+    <element id="5df9e800-28fa-4cb9-9651-547383de9e4e" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>TenantId</name>
+      <display>TenantId: string</display>
+      <typeReference id="79466c15-f3d5-4c41-86fa-73b9aaa8b766">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="interface-member-id" value="84ca5e5f-a732-4442-b3aa-3fe37e6a4097" />
+        <entry key="interface-id" value="30a3350b-d67d-4d20-9c1e-300e3231b6e4" />
+      </metadata>
+    </element>
+    <element id="265593e9-21a6-49d7-9fa1-c0116ac82f49" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Name</name>
+      <display>Name: string</display>
+      <typeReference id="7bd946c3-063a-485e-93b3-584f01f2193a">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="interface-member-id" value="02beb1db-181d-4705-bff4-d2438f89896b" />
+        <entry key="interface-id" value="e6cc361e-2477-4569-aec3-c2a9b125aa24" />
+      </metadata>
+    </element>
+    <element id="96316f4c-24ca-4612-833a-f24d5227b7bc" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>CreatedDate</name>
+      <display>CreatedDate: datetime</display>
+      <typeReference id="43dfa2ed-ed0f-4fc8-8c61-1e595b2ba6ce">
+        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeName>datetime</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="0a559b0d-d7dc-4e48-9373-1e075db0c39e" />
+        <entry key="interface-id" value="eadbb853-8f2c-49a0-b223-cbdd9f948ec1" />
+      </metadata>
+    </element>
+    <element id="a9c4fb6f-bbec-4c46-b9be-994d80f0313b" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>CreatedBy</name>
+      <display>CreatedBy: string</display>
+      <typeReference id="f0683475-fa84-4fff-a873-abbf1dc89044">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="interface-member-id" value="ce4845ae-43f8-48eb-af14-8b4668c573ae" />
+        <entry key="interface-id" value="eadbb853-8f2c-49a0-b223-cbdd9f948ec1" />
+      </metadata>
+    </element>
+    <element id="a32742d5-e0df-4064-b3fd-a4a877b6dd7b" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="13508965-0c25-4205-b709-42356f829292">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b99aac21-9ca4-467f-a3a6-046255a9eed6" name="Primary Key">
+          <definitionPackageName>Intent.Metadata.RDBMS</definitionPackageName>
+          <definitionPackageId>AF8F3810-745C-42A2-93C8-798860DC45B1</definitionPackageId>
+          <properties>
+            <property name="a7a5e921-18b9-43b4-8078-b4ac4e5dae6f" display="Data source" value="Default" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="is-managed-key" value="true" />
+      </metadata>
+    </element>
+    <element id="cc340a51-6405-4111-9622-bf9dc50c5f95" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Email</name>
+      <display>Email: string</display>
+      <typeReference id="7c93dd6a-2d5d-42bb-9dff-020b894ac200">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>da95555b-c655-49e6-a493-e7fad4809118</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <association id="1ed76189-2734-42ed-abb7-a462d8639046">
+      <sourceEnd id="3a302a7b-46f1-4491-969b-e2f74b83a790" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: Customer</display>
+        <typeReference id="5a0da293-ad12-409b-bc6c-5c8ae27b6807">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="1ed76189-2734-42ed-abb7-a462d8639046" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements IAuditable</display>
+        <typeReference id="71e2453e-9d5c-4cf9-b2fa-2a5e01f65a9a">
+          <typeId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</typeId>
+          <typeName>IAuditable</typeName>
+          <typePackageName>InterfaceModeling.Tests.Domain</typePackageName>
+          <typePackageId>0691401a-cff1-466e-b205-50eeea0e15f7</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+    <association id="15c90810-b54e-451e-a87a-ca0b9d099661">
+      <sourceEnd id="e8aefa93-8e0e-42b6-81f0-c707fb5901dc" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: Customer</display>
+        <typeReference id="93192ab3-f362-41c0-9ff8-b84c94f63d5f">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="15c90810-b54e-451e-a87a-ca0b9d099661" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements INamed</display>
+        <typeReference id="8d3b884e-83e6-457f-8d24-55160d7b72ea">
+          <typeId>e6cc361e-2477-4569-aec3-c2a9b125aa24</typeId>
+          <typeName>INamed</typeName>
+          <typePackageName>InterfaceModeling.Tests.Domain</typePackageName>
+          <typePackageId>0691401a-cff1-466e-b205-50eeea0e15f7</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+    <association id="cbf815ef-68c2-4ecf-9aa4-446f7ef394a3">
+      <sourceEnd id="b894ec5c-1cd8-4ee9-9619-68909f79da52" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: Customer</display>
+        <typeReference id="efce350a-8b65-4f00-9b99-a51f09531def">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="cbf815ef-68c2-4ecf-9aa4-446f7ef394a3" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements IHasTenant</display>
+        <typeReference id="e6c6eca3-72f6-4ae3-bc86-333e22c054f9">
+          <typeId>30a3350b-d67d-4d20-9c1e-300e3231b6e4</typeId>
+          <typeName>IHasTenant</typeName>
+          <typePackageName>InterfaceModeling.Tests.Domain</typePackageName>
+          <typePackageId>0691401a-cff1-466e-b205-50eeea0e15f7</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+    <association id="61ab66c5-f903-4baa-8e67-8c66e44448d5">
+      <sourceEnd id="76ae7fd6-f678-403e-8669-a5e59e14b732" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: Customer</display>
+        <typeReference id="8e916b4c-29b2-4d40-b681-fb87f84a021b">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="61ab66c5-f903-4baa-8e67-8c66e44448d5" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements ICustomerContact</display>
+        <typeReference id="2390b1c3-2329-43a8-bb0f-f5f681bd78b6">
+          <typeId>c2b2367c-28d1-4870-bebb-8ecc497da8ff</typeId>
+          <typeName>ICustomerContact</typeName>
+          <typePackageName>InterfaceModeling.Tests.Services</typePackageName>
+          <typePackageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+  </children>
+</class>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings version="3.1.1">
+  <id>cc43c7fb-a5e1-406b-834a-dc20566702f1</id>
+  <name>Types.Net User Interface Extensions</name>
+  <designerReferences />
+  <packageSettings />
+  <packageExtensions />
+  <elementSettings />
+  <elementExtensions>
+    <elementExtension type="Component" typeId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b">
+      <validateFunctionOverride>// Intent.Types.Net: implementer validation. Duplicate members, then copies that are out of step with their interfaces.
+// The IFS_* keys and IFS_COPY_AS mirror the "Interface Sync" script in Intent.Modelers.Types: keep them identical.
+// A validate function cannot call script-library functions, so the helpers are repeated here.
+var IFS_KEY = "interface-member-id";      // id of the interface member a copy came from
+var IFS_FROM = "interface-id";            // id of the interface that declared it
+var IFS_SKIPPED = "interface-skipped-stereotypes"; // definition ids of stereotypes the copy's kind cannot hold (Q10)
+var IFS_MEMBER_KINDS = ["Attribute", "DTO-Field", "Property", "Eventing DTO-Field", "Operation", "Component Operation"];
+var IFS_OP_KINDS = ["Operation", "Component Operation"];
+var IFS_COPY_AS = { "Class": { "Attribute": "Attribute", "Operation": "Operation" },
+  "DTO": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" }, "Command": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" },
+  "Query": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" },
+  "Component": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property", "Operation": "Component Operation" },
+  "Contract": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
+  "Message": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
+  "Eventing DTO": { "Property": "Eventing DTO-Field", "Attribute": "Eventing DTO-Field", "DTO-Field": "Eventing DTO-Field" } };
+function ifsIsOp(x) { return IFS_OP_KINDS.indexOf(x.specialization) &gt;= 0; }
+function ifsKids(el) { return el.getChildren().filter(function (c) { return IFS_MEMBER_KINDS.indexOf(c.specialization) &gt;= 0; }); }
+function ifsTk(x) { return x.typeReference ? (x.typeReference.typeId || "") : ""; }
+function ifsTypeKey(x) { var t = x.typeReference; return t ? (t.typeId || "") + "|" + !!t.isCollection + "|" + !!t.isNullable : ""; }
+
+// 1. Duplicate members: the generated type can hold only one member per name (per signature for operations).
+var groups = {};
+ifsKids(element).forEach(function (c) {
+  var k = ifsIsOp(c) ? "op:" + c.getName() + "(" + c.getChildren("Parameter").map(ifsTk).join(",") + ")" : "member:" + c.getName();
+  (groups[k] = groups[k] || []).push(c); });
+var dupKeys = Object.keys(groups).filter(function (k) { return groups[k].length &gt; 1; });
+if (dupKeys.length) {
+  var g = groups[dupKeys[0]];
+  var from = g.map(function (c) { var id = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var i = id ? lookup(id) : null; return i ? i.getName() : element.getName(); });
+  return { type: "warning", text: element.getName() + " has " + g.length + " members named \"" + g[0].getName() + "\" (from " + from.join(", ") + "). The generated code can hold only one: delete or rename the others." };
+}
+
+// 2. Stale copies, read through the Implements references, so it works when the interface lives in another designer.
+function ifsKindFor(impl, m) { var h = IFS_COPY_AS[impl.specialization]; return h ? (h[m.specialization] || null) : m.specialization; }
+function ifsOut(el) { return el.getAssociations("Implements").filter(function (a) { return a.isTargetEnd(); }).map(function (a) { return lookup(a.typeReference.typeId); }).filter(function (x) { return !!x; }); }
+function ifsRequired(impl) { var req = {}; var seen = {};
+  function walk(i) { if (!i || seen[i.id] || i.specialization !== "Interface") return; seen[i.id] = true;
+    ifsKids(i).forEach(function (m) { if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
+  ifsOut(impl).forEach(walk); return { req: req, implemented: seen }; }
+function ifsParams(x) { return x.getChildren("Parameter"); }
+function ifsSig(x) { var k = ifsTypeKey(x); if (!ifsIsOp(x)) return k; return k + "(" + ifsParams(x).map(function (p) { return p.getName() + ":" + ifsTypeKey(p); }).join(",") + ")"; }
+function ifsVal(v) { return v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : v); }
+// Stereotypes and their values the source has and the copy lacks or differs on. A stereotype listed in the copy's
+// skipped list is one its kind cannot hold, so it is never reported (Q10).
+function ifsStereoDiff(s, d, label, skip, w) {
+  s.getStereotypes().forEach(function (st) { if (skip.indexOf(st.definitionId) &gt;= 0) return;
+    if (!d.hasStereotype(st.definitionId)) { w.push(label + "stereotype " + st.name); return; }
+    var ds = d.getStereotype(st.definitionId);
+    st.getProperties().forEach(function (p) { if (!ds.hasProperty(p.getName())) return;
+      if (String(ifsVal(ds.getProperty(p.getName()).value)) !== String(ifsVal(p.value))) w.push(label + st.name + "." + p.getName()); }); }); }
+function ifsDiff(s, d) { var w = [];
+  if (d.getName() !== s.getName()) w.push("name is now \"" + s.getName() + "\"");
+  if (s.typeReference &amp;&amp; d.typeReference &amp;&amp; ifsTypeKey(s) !== ifsTypeKey(d)) {
+    if ((s.typeReference.typeId || "") !== (d.typeReference.typeId || "")) w.push("type");
+    if (!!s.typeReference.isCollection !== !!d.typeReference.isCollection) w.push("collection");
+    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable"); }
+  var skip = d.hasMetadata(IFS_SKIPPED) ? d.getMetadata(IFS_SKIPPED).split(",") : [];
+  ifsStereoDiff(s, d, "", skip, w);
+  if (ifsIsOp(s) &amp;&amp; ifsIsOp(d)) { var sp = ifsParams(s); var dp = ifsParams(d);
+    if (sp.length !== dp.length) w.push("parameters");
+    else for (var j = 0; j &lt; sp.length; j++) {
+      if (sp[j].getName() !== dp[j].getName() || ifsTypeKey(sp[j]) !== ifsTypeKey(dp[j])) { w.push("parameter " + sp[j].getName()); break; }
+      // Q9: parameter stereotypes are compared too.
+      ifsStereoDiff(sp[j], dp[j], "parameter " + sp[j].getName() + " ", skip, w); } }
+  return w; }
+function ifsStale(impl) { var out = [];
+  if (!impl || impl.specialization === "Interface" || (impl.isReference &amp;&amp; impl.isReference())) return out;
+  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var done = {}; var kids = ifsKids(impl);
+  kids.forEach(function (c) { if (!c.hasMetadata(IFS_KEY)) return; var key = c.getMetadata(IFS_KEY); var r = req[key];
+    if (r &amp;&amp; !done[key] &amp;&amp; ifsKindFor(impl, r.m) === c.specialization) { done[key] = true; var w = ifsDiff(r.m, c);
+      if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); return; }
+    if (r) { out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); return; }
+    var from = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var fi = from ? lookup(from) : null; var fn = fi ? "`" + fi.getName() + "`" : "its interface";
+    if (from &amp;&amp; implemented[from]) out.push("`" + c.getName() + "` was removed from " + fn); else out.push("`" + c.getName() + "` is no longer inherited from " + fn); });
+  Object.keys(req).forEach(function (key) { if (done[key]) return; var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
+    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === kind &amp;&amp; x.getName() === r.m.getName(); })[0];
+    if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) return;     // a clash the sync leaves alone, so syncing cannot fix it
+    out.push("`" + r.m.getName() + "` from `" + r.i.getName() + "` is not on " + impl.getName() + " yet"); });
+  return out; }
+var ifsStaleList = ifsStale(element);
+if (ifsStaleList.length) return { type: "warning", text: element.getName() + " is out of date with its interfaces: " + ifsStaleList.join("; ") + ". Use \"Sync Members from Interfaces\" to bring it up to date." };
+return null;
+</validateFunctionOverride>
+      <mappingSettings />
+    </elementExtension>
+    <elementExtension type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+      <validateFunctionOverride>// Intent.Types.Net: implementer validation. Duplicate members, then copies that are out of step with their interfaces.
+// The IFS_* keys and IFS_COPY_AS mirror the "Interface Sync" script in Intent.Modelers.Types: keep them identical.
+// A validate function cannot call script-library functions, so the helpers are repeated here.
+var IFS_KEY = "interface-member-id";      // id of the interface member a copy came from
+var IFS_FROM = "interface-id";            // id of the interface that declared it
+var IFS_SKIPPED = "interface-skipped-stereotypes"; // definition ids of stereotypes the copy's kind cannot hold (Q10)
+var IFS_MEMBER_KINDS = ["Attribute", "DTO-Field", "Property", "Eventing DTO-Field", "Operation", "Component Operation"];
+var IFS_OP_KINDS = ["Operation", "Component Operation"];
+var IFS_COPY_AS = { "Class": { "Attribute": "Attribute", "Operation": "Operation" },
+  "DTO": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" }, "Command": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" },
+  "Query": { "DTO-Field": "DTO-Field", "Attribute": "DTO-Field" },
+  "Component": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property", "Operation": "Component Operation" },
+  "Contract": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
+  "Message": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
+  "Eventing DTO": { "Property": "Eventing DTO-Field", "Attribute": "Eventing DTO-Field", "DTO-Field": "Eventing DTO-Field" } };
+function ifsIsOp(x) { return IFS_OP_KINDS.indexOf(x.specialization) &gt;= 0; }
+function ifsKids(el) { return el.getChildren().filter(function (c) { return IFS_MEMBER_KINDS.indexOf(c.specialization) &gt;= 0; }); }
+function ifsTk(x) { return x.typeReference ? (x.typeReference.typeId || "") : ""; }
+function ifsTypeKey(x) { var t = x.typeReference; return t ? (t.typeId || "") + "|" + !!t.isCollection + "|" + !!t.isNullable : ""; }
+
+// 1. Duplicate members: the generated type can hold only one member per name (per signature for operations).
+var groups = {};
+ifsKids(element).forEach(function (c) {
+  var k = ifsIsOp(c) ? "op:" + c.getName() + "(" + c.getChildren("Parameter").map(ifsTk).join(",") + ")" : "member:" + c.getName();
+  (groups[k] = groups[k] || []).push(c); });
+var dupKeys = Object.keys(groups).filter(function (k) { return groups[k].length &gt; 1; });
+if (dupKeys.length) {
+  var g = groups[dupKeys[0]];
+  var from = g.map(function (c) { var id = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var i = id ? lookup(id) : null; return i ? i.getName() : element.getName(); });
+  return { type: "warning", text: element.getName() + " has " + g.length + " members named \"" + g[0].getName() + "\" (from " + from.join(", ") + "). The generated code can hold only one: delete or rename the others." };
+}
+
+// 2. Stale copies, read through the Implements references, so it works when the interface lives in another designer.
+function ifsKindFor(impl, m) { var h = IFS_COPY_AS[impl.specialization]; return h ? (h[m.specialization] || null) : m.specialization; }
+function ifsOut(el) { return el.getAssociations("Implements").filter(function (a) { return a.isTargetEnd(); }).map(function (a) { return lookup(a.typeReference.typeId); }).filter(function (x) { return !!x; }); }
+function ifsRequired(impl) { var req = {}; var seen = {};
+  function walk(i) { if (!i || seen[i.id] || i.specialization !== "Interface") return; seen[i.id] = true;
+    ifsKids(i).forEach(function (m) { if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
+  ifsOut(impl).forEach(walk); return { req: req, implemented: seen }; }
+function ifsParams(x) { return x.getChildren("Parameter"); }
+function ifsSig(x) { var k = ifsTypeKey(x); if (!ifsIsOp(x)) return k; return k + "(" + ifsParams(x).map(function (p) { return p.getName() + ":" + ifsTypeKey(p); }).join(",") + ")"; }
+function ifsVal(v) { return v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : v); }
+// Stereotypes and their values the source has and the copy lacks or differs on. A stereotype listed in the copy's
+// skipped list is one its kind cannot hold, so it is never reported (Q10).
+function ifsStereoDiff(s, d, label, skip, w) {
+  s.getStereotypes().forEach(function (st) { if (skip.indexOf(st.definitionId) &gt;= 0) return;
+    if (!d.hasStereotype(st.definitionId)) { w.push(label + "stereotype " + st.name); return; }
+    var ds = d.getStereotype(st.definitionId);
+    st.getProperties().forEach(function (p) { if (!ds.hasProperty(p.getName())) return;
+      if (String(ifsVal(ds.getProperty(p.getName()).value)) !== String(ifsVal(p.value))) w.push(label + st.name + "." + p.getName()); }); }); }
+function ifsDiff(s, d) { var w = [];
+  if (d.getName() !== s.getName()) w.push("name is now \"" + s.getName() + "\"");
+  if (s.typeReference &amp;&amp; d.typeReference &amp;&amp; ifsTypeKey(s) !== ifsTypeKey(d)) {
+    if ((s.typeReference.typeId || "") !== (d.typeReference.typeId || "")) w.push("type");
+    if (!!s.typeReference.isCollection !== !!d.typeReference.isCollection) w.push("collection");
+    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable"); }
+  var skip = d.hasMetadata(IFS_SKIPPED) ? d.getMetadata(IFS_SKIPPED).split(",") : [];
+  ifsStereoDiff(s, d, "", skip, w);
+  if (ifsIsOp(s) &amp;&amp; ifsIsOp(d)) { var sp = ifsParams(s); var dp = ifsParams(d);
+    if (sp.length !== dp.length) w.push("parameters");
+    else for (var j = 0; j &lt; sp.length; j++) {
+      if (sp[j].getName() !== dp[j].getName() || ifsTypeKey(sp[j]) !== ifsTypeKey(dp[j])) { w.push("parameter " + sp[j].getName()); break; }
+      // Q9: parameter stereotypes are compared too.
+      ifsStereoDiff(sp[j], dp[j], "parameter " + sp[j].getName() + " ", skip, w); } }
+  return w; }
+function ifsStale(impl) { var out = [];
+  if (!impl || impl.specialization === "Interface" || (impl.isReference &amp;&amp; impl.isReference())) return out;
+  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var done = {}; var kids = ifsKids(impl);
+  kids.forEach(function (c) { if (!c.hasMetadata(IFS_KEY)) return; var key = c.getMetadata(IFS_KEY); var r = req[key];
+    if (r &amp;&amp; !done[key] &amp;&amp; ifsKindFor(impl, r.m) === c.specialization) { done[key] = true; var w = ifsDiff(r.m, c);
+      if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); return; }
+    if (r) { out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); return; }
+    var from = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var fi = from ? lookup(from) : null; var fn = fi ? "`" + fi.getName() + "`" : "its interface";
+    if (from &amp;&amp; implemented[from]) out.push("`" + c.getName() + "` was removed from " + fn); else out.push("`" + c.getName() + "` is no longer inherited from " + fn); });
+  Object.keys(req).forEach(function (key) { if (done[key]) return; var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
+    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === kind &amp;&amp; x.getName() === r.m.getName(); })[0];
+    if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) return;     // a clash the sync leaves alone, so syncing cannot fix it
+    out.push("`" + r.m.getName() + "` from `" + r.i.getName() + "` is not on " + impl.getName() + " yet"); });
+  return out; }
+var ifsStaleList = ifsStale(element);
+if (ifsStaleList.length) return { type: "warning", text: element.getName() + " is out of date with its interfaces: " + ifsStaleList.join("; ") + ". Use \"Sync Members from Interfaces\" to bring it up to date." };
+return null;
+</validateFunctionOverride>
+      <mappingSettings />
+    </elementExtension>
+    <elementExtension type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
+      <validateFunctionOverride>// Intent.Types.Net: an Interface marked as an existing C# interface (the "C#" stereotype) is not generated.
+// Its implementers reference it by the stereotype's Type and Namespace, so a blank namespace leaves them without a using.
+var CSHARP = "30c5995e-17ab-4cc7-8881-3e9561ab06fe";
+if (!element.hasStereotype(CSHARP)) { return ""; }
+var st = element.getStereotype(CSHARP);
+var ns = st.hasProperty("Namespace") ? String(st.getProperty("Namespace").value || "").trim() : "";
+var type = st.hasProperty("Type") ? String(st.getProperty("Type").value || "") : "";
+if (ns || type.split("&lt;")[0].indexOf(".") &gt;= 0) { return ""; }
+return { type: "warning", text: element.getName() + " is an existing C# interface, so no code is generated for it, but its C# Namespace is blank. Set the namespace the interface lives in, so the types that implement it get the right using." };</validateFunctionOverride>
+      <contextMenuOptions>
+        <runScript group="1" type="run-script">
+          <text>Use Existing C# Interface</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTI1OWM0IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDJINmEyIDIgMCAwIDAtMiAydjE2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY3eiIvPjxwYXRoIGQ9Ik0xNCAydjRhMiAyIDAgMCAwIDIgMmg0Ii8+PHBhdGggZD0iTTEwIDEyLjUgOCAxNWwyIDIuNSIvPjxwYXRoIGQ9Im0xNCAxMi41IDIgMi41LTIgMi41Ii8+PC9zdmc+" />
+          <isOptionVisibleFunction>return !element.hasStereotype("30c5995e-17ab-4cc7-8881-3e9561ab06fe");</isOptionVisibleFunction>
+          <script>// The interface already exists in code: Intent.Types.Net generates no file for it, and implementers reference it
+// by the "C#" stereotype's Type (default: the element name) and Namespace. Remove the stereotype to generate it again.
+var CSHARP = "30c5995e-17ab-4cc7-8881-3e9561ab06fe";
+if (!element.hasStereotype(CSHARP)) { element.addStereotype(CSHARP); }</script>
+        </runScript>
+      </contextMenuOptions>
+      <typeOrder />
+      <mappingSettings />
+    </elementExtension>
+  </elementExtensions>
+  <associationSettings />
+  <associationExtensions />
+  <mappingSettings />
+  <mappableElementPackages />
+  <mappableElementPackageExtensions />
+  <scripts />
+</settings>

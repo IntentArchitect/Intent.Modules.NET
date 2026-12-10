@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="92b06655-3734-447c-882b-b563e6c277c4">
+  <file path=".agents/design.md" templateId="Intent.Blazor.Templates.AI.DefaultDesignMdTemplate" />
+  <file path=".agents/instructions/blazor-mudblazor-general.instructions.md" templateId="Intent.Blazor.Components.MudBlazor.BlazorMudBlazorGeneralInstructionsTemplate" />
+  <file path=".agents/instructions/ui-modeling-blazor.instructions.md" templateId="Intent.Blazor.Templates.AI.UIModellingInstructionsTemplate" />
+  <file path=".agents/skills/blazor-app-menu/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorAppMenuSkillTemplate" />
+  <file path=".agents/skills/blazor-app-menu/app-header-auth-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-app-menu/app-main-layout-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-app-menu/app-sider-auth-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-app-menu/app-sider-noauth-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-app-menu/app-user-menu-auth-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorSkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-dialog-adding-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorDialogAddingEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-dialog-adding-entity/add-entity-dialog-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-dialog-adding-entity/add-entity-dialog-sample.razor.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogAddingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-dialog-editing-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorDialogEditingEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-dialog-editing-entity/edit-entity-dialog-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-dialog-editing-entity/edit-entity-dialog-sample.razor.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorDialogEditingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-adding-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorPageAddingEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-page-adding-entity/add-entity-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-adding-entity/add-entity-sample.razor.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageAddingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-editing-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorPageEditingEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-page-editing-entity/edit-entity-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-editing-entity/edit-entity-sample.razor.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageEditingEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-search-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorPageSearchEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-page-search-entity/search-entity-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-search-entity/search-entity-sample.razor.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageSearchEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-view-entity/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorPageViewEntitySkillTemplate" />
+  <file path=".agents/skills/blazor-page-view-entity/view-entity-sample.cs" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/blazor-page-view-entity/view-entity-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration" />
+  <file path=".agents/skills/domain-entity/SKILL.md" templateId="Intent.Entities.DomainEntitySkill" />
+  <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
+  <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
+  <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
+  <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
+  <file path=".agents/skills/mudblazor-ux-theme-sync/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate" />
+  <file path=".agents/skills/updating-styling/SKILL.md" templateId="Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate" />
+  <file path=".gitignore" templateId="da99e432-12ef-4267-946e-67bcd472a8fa" />
+  <file path="InterfaceModeling.Tests.Api/Components/App.razor" templateId="Intent.Blazor.Templates.Server.AppRazorTemplate" />
+  <file path="InterfaceModeling.Tests.Api/Components/Customers/CustomerCard.razor" templateId="Intent.Blazor.Templates.Client.RazorComponentTemplate" elementId="d4cee3a5-d97c-42c6-8e9b-8ab18c901453" />
+  <file path="InterfaceModeling.Tests.Api/Components/Customers/CustomerCard.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorComponentCodeBehindTemplate" elementId="d4cee3a5-d97c-42c6-8e9b-8ab18c901453" />
+  <file path="InterfaceModeling.Tests.Api/Components/Customers/CustomerModel.cs" templateId="Intent.Blazor.Templates.Client.ModelDefinitionTemplate" elementId="4ede4910-d206-42e5-8638-20769c276563" />
+  <file path="InterfaceModeling.Tests.Api/Components/Customers/IPageInfo.cs" templateId="Intent.Types.Net.BlazorInterface" elementId="a0364d9f-6936-48e2-bb54-e5600f6cd189" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/AppBrand.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/AppBrand.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" elementId="7a3d3521-6a14-4e55-82c7-f97cb8041832" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" elementId="7a3d3521-6a14-4e55-82c7-f97cb8041832" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" elementId="72aa49c4-fb40-4e0a-a5f8-4f25bdf9100d" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" elementId="72aa49c4-fb40-4e0a-a5f8-4f25bdf9100d" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" elementId="9fedb9c0-1592-4f24-b423-62c5c2921469" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/MainLayoutSider.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderCodeBehindTemplate" elementId="9fedb9c0-1592-4f24-b423-62c5c2921469" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/ThemeToggle.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/ThemeToggle.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/UserMenu.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/UserMenu.razor.cs" templateId="Intent.Blazor.Templates.Common.UserMenuCodeBehindTemplate" />
+  <file path="InterfaceModeling.Tests.Api/Components/Layout/UserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" elementId="03440857-822d-4637-a42e-3017f81a7de7" />
+  <file path="InterfaceModeling.Tests.Api/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" elementId="03440857-822d-4637-a42e-3017f81a7de7" />
+  <file path="InterfaceModeling.Tests.Api/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" elementId="03440857-822d-4637-a42e-3017f81a7de7" />
+  <file path="InterfaceModeling.Tests.Api/Components/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
+  <file path="InterfaceModeling.Tests.Api/Components/Services/ThemeService.cs" templateId="Intent.Blazor.Templates.Common.ThemeServiceTemplate" />
+  <file path="InterfaceModeling.Tests.Api/Components/_Imports.razor" templateId="Intent.Blazor.Templates.Server.ServerImportsRazorTemplate" />
+  <file path="InterfaceModeling.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
+  <file path="InterfaceModeling.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
+  <file path="InterfaceModeling.Tests.Api/InterfaceModeling.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7669fdc1-2777-4a24-838b-176fe34d2407" />
+  <file path="InterfaceModeling.Tests.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
+  <file path="InterfaceModeling.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
+  <file path="InterfaceModeling.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
+  <file path="InterfaceModeling.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/nav-drawer.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/theme-storage.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStorageStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/user-menu.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/ux-base.css" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/ux-components.css" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/ux-mudblazor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Api/wwwroot/ux-tokens.css" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
+  <file path="InterfaceModeling.Tests.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/UnhandledExceptionBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnhandledExceptionBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Behaviours/UnitOfWorkBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnitOfWorkBehaviour" />
+  <file path="InterfaceModeling.Tests.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
+  <file path="InterfaceModeling.Tests.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Interfaces/ICurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserServiceInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
+  <file path="InterfaceModeling.Tests.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
+  <file path="InterfaceModeling.Tests.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
+  <file path="InterfaceModeling.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
+  <file path="InterfaceModeling.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5be7a3bb-8e67-4d0f-a215-72475097d6ee" />
+  <file path="InterfaceModeling.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" deviationsHash="1987677E1BAF891DF868DFE06789779FCFB228CC622F381108009E377B55C90F" templateId="Intent.Application.MediatR.CommandHandler" elementId="5be7a3bb-8e67-4d0f-a215-72475097d6ee" />
+  <file path="InterfaceModeling.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c8086738-a030-4faf-b785-3c466cec2317" />
+  <file path="InterfaceModeling.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="52f20480-8a9a-4c77-a1c3-e8d43bf2cdf8" />
+  <file path="InterfaceModeling.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="4F8E6155B4A6EAD88FF5B0FADE704E342FB1F821D62A24A88BF50927121C3385" templateId="Intent.Application.MediatR.QueryHandler" elementId="52f20480-8a9a-4c77-a1c3-e8d43bf2cdf8" />
+  <file path="InterfaceModeling.Tests.Application/Customers/ICustomerContact.cs" templateId="Intent.Types.Net.ApplicationInterface" elementId="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+  <file path="InterfaceModeling.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
+  <file path="InterfaceModeling.Tests.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5539a36d-976c-48a7-b4c0-a322965bc346" />
+  <file path="InterfaceModeling.Tests.Application/IntegrationEvents/CustomerSummaryDto.cs" templateId="Intent.Eventing.Contracts.IntegrationEventDto" elementId="bb40a3be-a7c0-41ec-b615-727adadcaeba" />
+  <file path="InterfaceModeling.Tests.Application/InterfaceModeling.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e6045b75-cbc9-472d-85da-28ec30200f95" />
+  <file path="InterfaceModeling.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
+  <file path="InterfaceModeling.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
+  <file path="InterfaceModeling.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
+  <file path="InterfaceModeling.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
+  <file path="InterfaceModeling.Tests.Domain/Customers/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="da95555b-c655-49e6-a493-e7fad4809118" />
+  <file path="InterfaceModeling.Tests.Domain/Customers/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="ca69bf03-0b5d-4fd6-a0b6-f36a4d98940e" />
+  <file path="InterfaceModeling.Tests.Domain/InterfaceModeling.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f5d65074-c360-4eba-9234-da4d46a013f6" />
+  <file path="InterfaceModeling.Tests.Domain/Repositories/Customers/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="da95555b-c655-49e6-a493-e7fad4809118" />
+  <file path="InterfaceModeling.Tests.Domain/Repositories/Customers/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ca69bf03-0b5d-4fd6-a0b6-f36a4d98940e" />
+  <file path="InterfaceModeling.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
+  <file path="InterfaceModeling.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
+  <file path="InterfaceModeling.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
+  <file path="InterfaceModeling.Tests.Domain/Services/Customers/ICustomerContact.cs" templateId="Intent.Types.Net.ApplicationInterface" elementId="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+  <file path="InterfaceModeling.Tests.Domain/Shared/IAuditable.cs" templateId="Intent.Types.Net.DomainInterface" elementId="eadbb853-8f2c-49a0-b223-cbdd9f948ec1" />
+  <file path="InterfaceModeling.Tests.Domain/Shared/INamed.cs" templateId="Intent.Types.Net.DomainInterface" elementId="e6cc361e-2477-4569-aec3-c2a9b125aa24" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
+  <file path="InterfaceModeling.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
+  <file path="InterfaceModeling.Tests.Infrastructure/InterfaceModeling.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7a17d5f3-ea8c-4a66-ab76-c9081f0615fa" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Persistence/Configurations/Customers/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="da95555b-c655-49e6-a493-e7fad4809118" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Persistence/Configurations/Customers/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ca69bf03-0b5d-4fd6-a0b6-f36a4d98940e" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Repositories/Customers/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="da95555b-c655-49e6-a493-e7fad4809118" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Repositories/Customers/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ca69bf03-0b5d-4fd6-a0b6-f36a4d98940e" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Services/IScopedExecutor.cs" templateId="Intent.Blazor.Templates.Server.ScopedExecutorInterfaceTemplate" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Services/IScopedMediator.cs" templateId="Intent.Blazor.Templates.Server.ScopedMediatorInterfaceTemplate" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Services/ScopedExecutor.cs" templateId="Intent.Blazor.Templates.Server.ScopedExecutorTemplate" />
+  <file path="InterfaceModeling.Tests.Infrastructure/Services/ScopedMediator.cs" templateId="Intent.Blazor.Templates.Server.ScopedMediatorTemplate" />
+  <file path="InterfaceModeling.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+</managedFiles>

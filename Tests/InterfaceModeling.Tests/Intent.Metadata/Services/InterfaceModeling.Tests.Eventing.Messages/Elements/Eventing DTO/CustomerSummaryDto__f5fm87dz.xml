@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bb40a3be-a7c0-41ec-b615-727adadcaeba" type="Eventing DTO" typeId="544f1d57-27ce-4985-a4ec-cc01568d72b0">
+  <name>CustomerSummaryDto</name>
+  <display>CustomerSummaryDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>dd57feba-6ed7-45df-ba7b-4865dff547ca</parentFolderId>
+  <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+  <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+  <children>
+    <element id="0953bdd2-f761-4f03-80c6-d2e80498bada" type="Eventing DTO-Field" typeId="93eea5d7-a6a6-4fb8-9c87-d2e4c913fbe7">
+      <name>Name</name>
+      <display>Name: string</display>
+      <typeReference id="9542b4f5-f486-4dc0-9dba-0cd4e3300c69">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>bb40a3be-a7c0-41ec-b615-727adadcaeba</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="02beb1db-181d-4705-bff4-d2438f89896b" />
+        <entry key="interface-id" value="e6cc361e-2477-4569-aec3-c2a9b125aa24" />
+        <entry key="interface-skipped-stereotypes" value="13649b19-4dfe-43ec-967f-0b85a5801dd6" />
+      </metadata>
+    </element>
+    <element id="320fed7c-fed5-4fe5-b79f-ebf61aacd45a" type="Eventing DTO-Field" typeId="93eea5d7-a6a6-4fb8-9c87-d2e4c913fbe7">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="66657e95-9539-4976-93c4-d497c6a84248">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>bb40a3be-a7c0-41ec-b615-727adadcaeba</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+    </element>
+    <association id="5ac01962-33e3-4a09-8a1e-f0c2b1cfe272">
+      <sourceEnd id="38024bbb-a271-4469-b777-1bfa8389ace8" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: CustomerSummaryDto</display>
+        <typeReference id="62e7f8b7-d9e0-4499-b643-1f1c43184484">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5ac01962-33e3-4a09-8a1e-f0c2b1cfe272" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements INamed</display>
+        <typeReference id="3fdcf14d-7145-4730-b544-b34d28e81159">
+          <typeId>e6cc361e-2477-4569-aec3-c2a9b125aa24</typeId>
+          <typeName>INamed</typeName>
+          <typePackageName>InterfaceModeling.Tests.Domain</typePackageName>
+          <typePackageId>0691401a-cff1-466e-b205-50eeea0e15f7</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+  </children>
+</class>

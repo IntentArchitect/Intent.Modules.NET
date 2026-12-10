@@ -458,6 +458,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.ApiGateway.O
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Common.DriftEngine", "Intent.Modules.Common.DriftEngine\Intent.Modules.Common.DriftEngine.csproj", "{D45D7958-A4A0-4711-9E14-718E84D04A36}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Types.Net", "Intent.Modules.Types.Net\Intent.Modules.Types.Net.csproj", "{B2456BBD-5B98-4DEC-AB5B-77B474919A72}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1212,6 +1214,10 @@ Global
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D45D7958-A4A0-4711-9E14-718E84D04A36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2456BBD-5B98-4DEC-AB5B-77B474919A72}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2456BBD-5B98-4DEC-AB5B-77B474919A72}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2456BBD-5B98-4DEC-AB5B-77B474919A72}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2456BBD-5B98-4DEC-AB5B-77B474919A72}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1407,6 +1413,7 @@ Global
 		{87A35126-D84F-4129-AD76-64947869EF0E} = {D7167906-0CB1-4C0F-817D-D207DFA7E983}
 		{90855A41-BBD5-4CAE-85B7-E4F81886EE9B} = {CAB5CB9C-88B3-4B54-B8D1-AB33D42872A7}
 		{BE8D551E-8663-4323-9961-105F6C47333A} = {F75494CA-24E5-4CF2-8123-55A41BC20BC6}
+		{B2456BBD-5B98-4DEC-AB5B-77B474919A72} = {913878A9-02AF-4401-911B-BF8167179962}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A00AF88A-EA58-4AEA-B65F-92354533E2CA}

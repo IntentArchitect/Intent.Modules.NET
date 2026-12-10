@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="30a3350b-d67d-4d20-9c1e-300e3231b6e4" type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
+  <name>IHasTenant</name>
+  <display>IHasTenant</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>a7ba7d3f-6402-4b91-9e4b-d569ba8f17eb</parentFolderId>
+  <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+  <packageName>InterfaceModeling.Tests.Domain</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="30c5995e-17ab-4cc7-8881-3e9561ab06fe" name="C#">
+      <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
+      <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
+      <properties>
+        <property name="67913852-1e61-4d9d-997e-cdfb7d9196fb" display="Type" />
+        <property name="8CCCD630-6AF9-41FA-8E5F-414860AD89BB" display="Namespace" value="InterfaceModeling.Tests.Shared" />
+        <property name="76668E7B-8FC2-4C14-B6AA-E36854E5E499" display="Is Primitive" value="false" />
+        <property name="0a577584-e2d4-4e5a-8649-296036a91575" display="Is Collection" value="false" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="84ca5e5f-a732-4442-b3aa-3fe37e6a4097" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>TenantId</name>
+      <display>TenantId: string</display>
+      <typeReference id="dc2118ac-e501-4d1e-95a1-16f59d2c93e9">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>30a3350b-d67d-4d20-9c1e-300e3231b6e4</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+  </children>
+</class>

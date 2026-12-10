@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<deviationsLog>
+  <files>
+    <file>
+      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#15ed78e0-cad4-49d8-8038-016f97c588f5</correlationId>
+      <path>FactoryExtensions/InterfaceImplementation.cs</path>
+      <count>1</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T11:19:09.3857728Z</updatedAt>
+      <deviationsHash>7F5A9B14877D4959231CB366E80896C996CF8377C998B90859DE5CBC134CF1DC</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8827983f-518d-44cc-bb15-112bdaca3d3f</correlationId>
+      <path>Templates/ApplicationInterface/ApplicationInterfaceTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T11:19:09.3857822Z</updatedAt>
+      <deviationsHash>47CBDFB15DCF8F9074555F5E1BE6E963ED38A74566683D8E70C52A1C7A59E37A</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#9cf11255-0585-4b95-8e1a-4d15ca2581d5</correlationId>
+      <path>Templates/BlazorInterface/BlazorInterfaceTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T11:19:09.3857864Z</updatedAt>
+      <deviationsHash>AD488042146D798A4F48FA039ACD918F8E57C09F6608254B934DE9ED3F08D057</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#888d1e90-7abe-4b33-b910-7e5af0f5f3d4</correlationId>
+      <path>Templates/DomainInterface/DomainInterfaceTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T11:19:09.3857957Z</updatedAt>
+      <deviationsHash>2BD99BE81E9A2AE22990A379846C50790CF553E4543C81651442B926C53F1438</deviationsHash>
+    </file>
+  </files>
+</deviationsLog>

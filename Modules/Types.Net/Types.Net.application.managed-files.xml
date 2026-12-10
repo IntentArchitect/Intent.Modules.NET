@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="38bbb8dd-ee7c-4910-8f61-9283f60038ba">
+  <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+  <file path=".gitignore" templateId="a5164e0c-7f9d-4d92-88b8-ccf6eb64efc9" />
+  <file path="FactoryExtensions/InterfaceImplementation.cs" deviationsHash="7F5A9B14877D4959231CB366E80896C996CF8377C998B90859DE5CBC134CF1DC" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="15ed78e0-cad4-49d8-8038-016f97c588f5" />
+  <file path="Intent.Modules.Types.Net.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b2456bbd-5b98-4dec-ab5b-77b474919a72" />
+  <file path="Intent.Types.Net.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
+  <file path="Templates/ApplicationInterface/ApplicationInterfaceTemplatePartial.cs" deviationsHash="47CBDFB15DCF8F9074555F5E1BE6E963ED38A74566683D8E70C52A1C7A59E37A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="8827983f-518d-44cc-bb15-112bdaca3d3f" />
+  <file path="Templates/ApplicationInterface/ApplicationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.Custom" elementId="8827983f-518d-44cc-bb15-112bdaca3d3f" />
+  <file path="Templates/BlazorInterface/BlazorInterfaceTemplatePartial.cs" deviationsHash="AD488042146D798A4F48FA039ACD918F8E57C09F6608254B934DE9ED3F08D057" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="9cf11255-0585-4b95-8e1a-4d15ca2581d5" />
+  <file path="Templates/BlazorInterface/BlazorInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.Custom" elementId="9cf11255-0585-4b95-8e1a-4d15ca2581d5" />
+  <file path="Templates/DomainInterface/DomainInterfaceTemplatePartial.cs" deviationsHash="2BD99BE81E9A2AE22990A379846C50790CF553E4543C81651442B926C53F1438" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="888d1e90-7abe-4b33-b910-7e5af0f5f3d4" />
+  <file path="Templates/DomainInterface/DomainInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.Custom" elementId="888d1e90-7abe-4b33-b910-7e5af0f5f3d4" />
+  <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
+  <file path="modelers/Types.Net Domain Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="81be86c1-e58b-452d-85bf-aed2e27e7287" />
+  <file path="modelers/Types.Net Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="cf56b105-0f79-499e-ba8b-f35a4606df40" />
+  <file path="modelers/Types.Net User Interface Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="cc43c7fb-a5e1-406b-834a-dc20566702f1" />
+</managedFiles>

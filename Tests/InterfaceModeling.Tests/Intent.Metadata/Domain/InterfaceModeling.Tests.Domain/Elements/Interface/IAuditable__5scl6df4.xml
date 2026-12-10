@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="eadbb853-8f2c-49a0-b223-cbdd9f948ec1" type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
+  <name>IAuditable</name>
+  <display>IAuditable</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>a7ba7d3f-6402-4b91-9e4b-d569ba8f17eb</parentFolderId>
+  <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+  <packageName>InterfaceModeling.Tests.Domain</packageName>
+  <children>
+    <element id="ce4845ae-43f8-48eb-af14-8b4668c573ae" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>CreatedBy</name>
+      <display>CreatedBy: string</display>
+      <typeReference id="54503953-5aed-484d-a7ce-4280c067ac9b">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="0a559b0d-d7dc-4e48-9373-1e075db0c39e" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>CreatedDate</name>
+      <display>CreatedDate: datetime</display>
+      <typeReference id="18a3daf7-d654-4658-90d8-df25b88351cb">
+        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeName>datetime</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+    </element>
+  </children>
+</class>
