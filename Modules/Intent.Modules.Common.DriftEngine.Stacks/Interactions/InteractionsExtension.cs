@@ -246,12 +246,12 @@ internal sealed class EntityActionReader : IClaimReader
         var facts = FactsOf(context, entity);
         // A link to an operation states that it is the way: ShipOrderCommand updates Order by calling SetShippedStatus.
         var operation = target.SpecializationType == "Operation" ? target.Name : null;
-        Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
+        Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null, held = null;
         foreach (var (type, member) in reached)
         {
             // Each action's first place is the first reached method's that has one, so what a method does is read once per
             // entity, however many operations reach it.
-            var acts = ActsOf(context.Code, facts, operation, type, member);
+            var acts = ActsOf(context.Code, RowOf(context.Code, operation, type, member), facts, operation, type, member);
             created ??= acts.Created;
             deleted ??= acts.Deleted;
             updated ??= acts.Updated;
@@ -259,16 +259,12 @@ internal sealed class EntityActionReader : IClaimReader
             changed ??= acts.Changed;
             called ??= acts.Called;
             loadedWithOwner ??= acts.LoadedWithOwner;
+            held ??= acts.Holds ? member.At : null;
         }
 
         // A read the calls don't show, as of a cast's local (var root = (IQueryable<CatalogItem>)services.Context.CatalogItems):
         // the method names a property of the code's own that holds the entity, a DbSet<CatalogItem>.
-        if (queried is null)
-        {
-            var members = MembersNamed(context.Code);
-            queried = reached.FirstOrDefault(x => AccessedNames(context.Code, x.Member)
-                .Any(name => members.TryGetValue(name, out var types) && types.Any(t => t.Arguments.Any(a => Reach.Over(a, r => r.Name == entity.Name))))).Member?.At;
-        }
+        queried ??= held;
 
         var owners = facts.Owners;
 
@@ -311,17 +307,24 @@ internal sealed class EntityActionReader : IClaimReader
     /// What a reading needs of the entity, whichever element's code it reads: the type its <c>type.exists</c> located, its
     /// modelled repositories, its parts by name, and its owners with their repositories (<see cref="Aggregate"/>).
     /// </summary>
+    /// <param name="Ordinal">The entity's place in the run's memo: its slot in each reached method's row (<see cref="Row"/>).</param>
+    /// <param name="Name">The entity's name, read once.</param>
     private sealed record EntityFacts(
         IElement Entity,
+        int Ordinal,
+        string Name,
         TypeNode? Located,
         IReadOnlyList<TypeNode> Repositories,
         IReadOnlySet<string> Parts,
         IReadOnlyList<(string Name, IReadOnlyList<TypeNode> Repositories)> Owners);
 
-    /// <summary>The first place in one method's code where it creates, deletes, updates, queries, changes or calls the entity.</summary>
-    private sealed record MethodActs(Span? Created, Span? Deleted, Span? Updated, Span? Queried, Span? Changed, Span? Called, Span? LoadedWithOwner)
+    /// <summary>
+    /// The first place in one method's code where it creates, deletes, updates, queries, changes or calls the entity, and whether
+    /// it names a property of the code's own that holds it (<see cref="HeldNames"/>).
+    /// </summary>
+    private sealed record MethodActs(Span? Created, Span? Deleted, Span? Updated, Span? Queried, Span? Changed, Span? Called, Span? LoadedWithOwner, bool Holds)
     {
-        public static readonly MethodActs None = new(null, null, null, null, null, null, null);
+        public static readonly MethodActs None = new(null, null, null, null, null, null, null, false);
     }
 
     /// <summary>
@@ -333,20 +336,26 @@ internal sealed class EntityActionReader : IClaimReader
     {
         public Dictionary<IElement, EntityFacts> Facts { get; } = new(ReferenceEqualityComparer.Instance);
 
-        public Dictionary<(MemberNode Member, TypeNode Type, IElement Entity, string? Operation), MethodActs> Acts { get; } = new(SameNodes.Instance);
+        public Dictionary<(MemberNode Member, TypeNode Type, string? Operation), Row> Rows { get; } = new(SameNodes.Instance);
     }
 
-    /// <summary>Compares the nodes and the element by reference, as the graph's nodes are compared; the operation by its name.</summary>
-    private sealed class SameNodes : IEqualityComparer<(MemberNode Member, TypeNode Type, IElement Entity, string? Operation)>
+    /// <summary>What one reached method does to each entity, in the slot of its <see cref="EntityFacts.Ordinal"/>, null until read.</summary>
+    private sealed class Row(int entities)
+    {
+        public MethodActs?[] Slots = new MethodActs?[Math.Max(8, entities)];
+    }
+
+    /// <summary>Compares the nodes by reference, as the graph's nodes are compared, and the operation by its name.</summary>
+    private sealed class SameNodes : IEqualityComparer<(MemberNode Member, TypeNode Type, string? Operation)>
     {
         public static readonly SameNodes Instance = new();
 
-        public bool Equals((MemberNode Member, TypeNode Type, IElement Entity, string? Operation) x, (MemberNode Member, TypeNode Type, IElement Entity, string? Operation) y) =>
-            ReferenceEquals(x.Member, y.Member) && ReferenceEquals(x.Type, y.Type) && ReferenceEquals(x.Entity, y.Entity) && string.Equals(x.Operation, y.Operation, StringComparison.Ordinal);
+        public bool Equals((MemberNode Member, TypeNode Type, string? Operation) x, (MemberNode Member, TypeNode Type, string? Operation) y) =>
+            ReferenceEquals(x.Member, y.Member) && ReferenceEquals(x.Type, y.Type) && string.Equals(x.Operation, y.Operation, StringComparison.Ordinal);
 
-        public int GetHashCode((MemberNode Member, TypeNode Type, IElement Entity, string? Operation) key) =>
+        public int GetHashCode((MemberNode Member, TypeNode Type, string? Operation) key) =>
             HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.Member), System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.Type),
-                System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.Entity), key.Operation is null ? 0 : StringComparer.Ordinal.GetHashCode(key.Operation));
+                key.Operation is null ? 0 : StringComparer.Ordinal.GetHashCode(key.Operation));
     }
 
     private static Memo MemoOf(CodeGraph code)
@@ -366,6 +375,8 @@ internal sealed class EntityActionReader : IClaimReader
         {
             memo.Facts[entity] = facts = new EntityFacts(
                 entity,
+                memo.Facts.Count,
+                entity.Name,
                 Reach.Located<TypeNode>(context, entity, "type.exists"),
                 Repositories(context, entity),
                 Aggregate(entity, towardsParts: true).Select(x => x.Name).ToHashSet(StringComparer.Ordinal),
@@ -375,30 +386,40 @@ internal sealed class EntityActionReader : IClaimReader
         return facts;
     }
 
-    /// <summary>What one method of the reached code does to the entity (<see cref="Scan"/>), read once per run.</summary>
-    /// <remarks>Keyed by the method, its type, the entity and the operation looked for, all a scan reads.</remarks>
-    private static MethodActs ActsOf(CodeGraph code, EntityFacts facts, string? operation, TypeNode type, MemberNode member)
+    /// <summary>The row of what one reached method, of its type, does to each entity, for the operation looked for: all a scan reads but the entity.</summary>
+    private static Row RowOf(CodeGraph code, string? operation, TypeNode type, MemberNode member)
     {
-        var known = MemoOf(code).Acts;
-        var key = (member, type, facts.Entity, operation);
-        if (!known.TryGetValue(key, out var acts))
+        var memo = MemoOf(code);
+        var key = (member, type, operation);
+        if (!memo.Rows.TryGetValue(key, out var row))
         {
-            known[key] = acts = Scan(code, facts, operation, type, member);
+            memo.Rows[key] = row = new Row(memo.Facts.Count);
         }
 
-        return acts;
+        return row;
+    }
+
+    /// <summary>What one method of the reached code does to the entity (<see cref="Scan"/>), read once per run.</summary>
+    private static MethodActs ActsOf(CodeGraph code, Row row, EntityFacts facts, string? operation, TypeNode type, MemberNode member)
+    {
+        if (facts.Ordinal >= row.Slots.Length)
+        {
+            Array.Resize(ref row.Slots, Math.Max(row.Slots.Length * 2, facts.Ordinal + 1));
+        }
+
+        return row.Slots[facts.Ordinal] ??= Scan(code, facts, operation, type, member);
     }
 
     /// <summary>Where one method of the reached code, of <paramref name="type"/>, first creates, deletes, updates, queries, changes or calls the entity.</summary>
     private static MethodActs Scan(CodeGraph code, EntityFacts facts, string? operation, TypeNode type, MemberNode member)
     {
-        var (entity, located, repositories, parts, owners) = (facts.Entity, facts.Located, facts.Repositories, facts.Parts, facts.Owners);
+        var (name, located, repositories, parts, owners) = (facts.Name, facts.Located, facts.Repositories, facts.Parts, facts.Owners);
         Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
 
         // By name: a DbSet<Order> read from a caller resolves Order in the caller's namespace, which may hold a query's own
         // Order.
-        bool IsEntity(TypeRefNode reference) => reference.Name == entity.Name
-                                               || code.TypeFor(reference, type) is { } resolved && (resolved == located || resolved.Name == entity.Name);
+        bool IsEntity(TypeRefNode reference) => reference.Name == name
+                                               || code.TypeFor(reference, type) is { } resolved && (resolved == located || resolved.Name == name);
 
         created ??= member.Creations.FirstOrDefault(x => IsEntity(x.Type))?.At;
         foreach (var call in WithLambdas(member.Calls))
@@ -409,7 +430,7 @@ internal sealed class EntityActionReader : IClaimReader
             }
 
             var words = Reach.Words(call.Name);
-            var touch = Accessing(code, call, type, IsEntity, entity.Name, repositories);
+            var touch = Accessing(code, call, type, IsEntity, name, repositories);
 
             // A part is loaded with its owner: any access of the owner's but a delete or a create of it.
             if (loadedWithOwner is null && !words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x))
@@ -471,9 +492,10 @@ internal sealed class EntityActionReader : IClaimReader
             }
         }
 
-        return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null
+        var holds = HeldNames(code, member).Contains(name);
+        return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null && !holds
             ? MethodActs.None
-            : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner);
+            : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner, holds);
     }
 
     /// <summary>A call's name read as a read of what it is made on: <c>GetTotal()</c>, <c>IsPaid()</c>, <c>ToDto()</c>.</summary>
@@ -655,27 +677,53 @@ internal sealed class EntityActionReader : IClaimReader
         return known.ByName;
     }
 
-    private sealed class AccessedMemberNames
+    private sealed class HeldTypeNames
     {
-        public Dictionary<MemberNode, IReadOnlyList<string>> Of { get; } = [];
+        public Dictionary<MemberNode, IReadOnlySet<string>> Of { get; } = [];
     }
 
     private static readonly System.Text.RegularExpressions.Regex AccessPattern = new(@"\.\s*([A-Za-z_]\w*)");
 
-    /// <summary>The names a method's text accesses as members (<c>.CatalogItems</c>), in the order written, found once per method.</summary>
-    private static IReadOnlyList<string> AccessedNames(CodeGraph code, MemberNode member)
+    /// <summary>
+    /// The type names a method's text reaches through the code's own properties and fields it accesses by name
+    /// (<c>.CatalogItems</c>): every name in their types' type arguments, at any depth (<c>CatalogItem</c> of a
+    /// <c>DbSet&lt;CatalogItem&gt;</c>). Found once per method.
+    /// </summary>
+    private static IReadOnlySet<string> HeldNames(CodeGraph code, MemberNode member)
     {
-        if (code.Get<AccessedMemberNames>() is not { } known)
+        if (code.Get<HeldTypeNames>() is not { } known)
         {
-            code.Set(known = new AccessedMemberNames());
+            code.Set(known = new HeldTypeNames());
         }
 
-        if (!known.Of.TryGetValue(member, out var names))
+        if (!known.Of.TryGetValue(member, out var held))
         {
-            known.Of[member] = names = AccessPattern.Matches(member.Text).Select(x => x.Groups[1].Value).ToList();
+            var members = MembersNamed(code);
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            void Add(TypeRefNode type)
+            {
+                names.Add(type.Name);
+                foreach (var argument in type.Arguments)
+                {
+                    Add(argument);
+                }
+            }
+
+            foreach (System.Text.RegularExpressions.Match access in AccessPattern.Matches(member.Text))
+            {
+                if (members.TryGetValue(access.Groups[1].Value, out var types))
+                {
+                    foreach (var argument in types.SelectMany(x => x.Arguments))
+                    {
+                        Add(argument);
+                    }
+                }
+            }
+
+            known.Of[member] = held = names;
         }
 
-        return names;
+        return held;
     }
 
     /// <summary>The types of the code's own properties and fields, by name, found once per run.</summary>
