@@ -161,8 +161,10 @@ public sealed partial class DriftEngine
         var findings = new List<Finding>();
         var run = Stopwatch.GetTimestamp();
         var cancellation = _input.CancellationToken;
+        Step("reading the code");
         Timed("code", ReadCode);
         Timed("claims.build", BuildClaims);
+        Step($"reading {_claims.Count} claims");
         Timed("claims.read", () =>
         {
             foreach (var claim in _claims)
@@ -197,8 +199,10 @@ public sealed partial class DriftEngine
                 .OrderBy(x => x.Key, StringComparer.Ordinal)
                 .Select(x => NotCheckedFinding(x.ToList(), x.Key)));
 
+            Step("running the rules");
             Timed("rules", () => findings.AddRange(Rules()));
             Timed("optin", () => findings.AddRange(OptIn(findings)));
+            Step("finding unread code");
             Timed("unread files", () => findings.AddRange(UnreadFiles()));
             Timed("unread", () => findings.AddRange(Unread()));
         }
@@ -214,6 +218,7 @@ public sealed partial class DriftEngine
         {
             cancellation.ThrowIfCancellationRequested();
             // A known violation isn't reported, and is no more verified code than one that is.
+            Step("linking elements to their code");
             Timed("links", () => links = Links([.. reported, .. _knownFindings]));
         }
 
@@ -230,6 +235,9 @@ public sealed partial class DriftEngine
 
     /// <summary>How long each part of the run took, for the log.</summary>
     private readonly List<Timing> _timings = [];
+
+    /// <summary>Tells the host what the run starts on (<see cref="DriftInput.Progress"/>).</summary>
+    private void Step(string what) => _input.Progress?.Invoke(what);
 
     private void Timed(string what, Action action, int? count = null)
     {

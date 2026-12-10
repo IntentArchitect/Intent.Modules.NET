@@ -56,6 +56,19 @@ public class OptInRuleTests
     }
 
     [Fact]
+    public void A_run_tells_its_host_each_step_as_it_starts_each_opt_in_rule_by_name_and_times_the_rule()
+    {
+        var steps = new List<string>();
+        var result = Run(HandlerRule(), new Dictionary<string, string>(), steps.Add, []);
+        steps.ShouldBe([
+            "reading the code", $"reading {result.Claims.Count} claims", "running the rules", "running opt-in rule `optin/house.handler`", "finding unread code",
+            "linking elements to their code"
+        ]);
+        // Its count is what the rule found, before Context code and exceptions are left out: the Api handler too.
+        result.Timings.ShouldContain(x => x.What == "optin/house.handler" && x.Count == 3);
+    }
+
+    [Fact]
     public void Turned_on_it_reports_checked_code_and_not_Context_code()
     {
         var result = Run(HandlerRule());
@@ -167,7 +180,10 @@ public class OptInRuleTests
 
     /// <param name="rules">The Root Folder's child elements, as JSON array items: rule elements and folders holding them.</param>
     /// <param name="folderPaths">Each element's folder as the host resolves it, by id (<see cref="DriftInput.FolderPaths"/>).</param>
-    private static RunResult Run(string? rules, IReadOnlyDictionary<string, string> folderPaths, params IDriftExtension[] later)
+    private static RunResult Run(string? rules, IReadOnlyDictionary<string, string> folderPaths, params IDriftExtension[] later) => Run(rules, folderPaths, null, later);
+
+    /// <param name="progress">Told each step of the run as it starts (<see cref="DriftInput.Progress"/>).</param>
+    private static RunResult Run(string? rules, IReadOnlyDictionary<string, string> folderPaths, Action<string>? progress, IDriftExtension[] later)
     {
         var stereotypes = new JsonObject
         {
@@ -213,7 +229,7 @@ public class OptInRuleTests
             string[] stock = ["intent.core", "intent.domain"];
             var packs = stock.Select(Pack.Stock).OfType<Pack>().ToList();
             var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new HouseExtension()).Concat(later).ToList();
-            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { FolderPaths = folderPaths });
+            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { FolderPaths = folderPaths, Progress = progress });
         }
         finally
         {

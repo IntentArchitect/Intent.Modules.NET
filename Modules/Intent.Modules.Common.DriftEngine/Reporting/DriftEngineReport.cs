@@ -179,6 +179,8 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     FolderPaths = FolderPaths(application.OutputTargets, output),
                     KeepCode = true,
                     CancellationToken = CancellationToken.None,
+                    // Each step as it starts, so a long run shows in the log what it is on.
+                    Progress = step => Logging.Log.Info($"Drift engine: {step}"),
                     KnownViolations = Lists(knownFolder),
                     KnownViolationsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, knownFolder),
                     Decisions = Lists(decisionsFolder),

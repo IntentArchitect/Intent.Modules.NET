@@ -1,5 +1,6 @@
 ### Version 2.0.0
 
+- Improvement: Entity Actions, and Must Be Modelled's Interactions, are read many times faster on a large codebase, and the Software Factory log names each step of a run as it starts, each opt-in rule by name, so a long run shows what it is on.
 - New Feature: Must Be Modelled rules replace the Drift Check stereotype. Each is an element in the Guardrails element of a Codebase Structure folder, project or Root Folder, covering the code below it, choosing which kinds of code must be modelled (files, types, members, interactions, exposed types, values), with its exceptions as child elements; updating converts an existing Drift Check, and severity overrides are gone.
 - Improvement: Unmodelled indexes are reported for JPA and SQLAlchemy as for EF Core, and SQLAlchemy's `Index(...)` and `UniqueConstraint(...)` are checked against the model's indexes.
 - Improvement: Java Commands and Queries are checked as C#'s are: their result and handler through Pipelinr, their fields' Validations against Bean Validation annotations, and their HTTP settings against the Spring MVC handler that dispatches them.
