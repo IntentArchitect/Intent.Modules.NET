@@ -1319,6 +1319,9 @@ public sealed class CodeGraph
     /// </summary>
     public IEnumerable<ImportNode> ImportsOf(FileNode file) => Index.ImportsOf(file);
 
+    /// <summary>The first file of the path, as a scan of <see cref="Files"/> finds it; null when no reader read one.</summary>
+    internal FileNode? FileAt(string path) => Index.FilesAt([path]).FirstOrDefault();
+
     /// <summary>
     /// Every markup element written in a type's files, depth first, in the order they are written: a Razor component's
     /// markup, a Vue component's template's; then the markup it writes in its own code (<see cref="TypeNode.Markup"/>, an

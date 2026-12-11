@@ -104,7 +104,7 @@ internal static class TypeScriptReader
             return null;
         }
 
-        var (parsed, failure) = TypeScriptWorker.Parse(configs.Select(x => (x, File.ReadAllText(Path.Combine(root, x)), ScriptKind(x))).ToList(), node);
+        var (parsed, failure) = TypeScriptWorker.Parse(configs.Select(x => (x, File.ReadAllText(Path.Combine(root, x)), ScriptKind(x))).ToList(), node, ParsedFiles.For(root, "vite"));
         if (failure is not null)
         {
             return null;
@@ -181,7 +181,7 @@ internal static class TypeScriptReader
             var inScope = files.ToHashSet(StringComparer.Ordinal);
             scripts.AddRange(viteConfigs.Where(x => !inScope.Contains(x)).Select(x => (x, File.ReadAllText(Path.Combine(_root, x)), ScriptKind(x))));
 
-            var (parsed, failure) = TypeScriptWorker.Parse(scripts, _node);
+            var (parsed, failure) = TypeScriptWorker.Parse(scripts, _node, ParsedFiles.For(_root, markdown ? "markdown" : "code"));
             if (failure is not null)
             {
                 foreach (var file in files)
@@ -319,10 +319,25 @@ internal static class TypeScriptReader
             // bodies, whose values can be the fields they give. JSX is markup read with the code it is written in, so its values
             // are that code's.
             var built = new Dictionary<Module, HashSet<TypeScriptNode>>();
+            // Each file's types in the graph's order, found once rather than with a pass over every type for each module.
+            var typesByFile = new Dictionary<string, List<TypeNode>>(StringComparer.Ordinal);
+            foreach (var type in _graph.Types)
+            {
+                foreach (var file in type.Files.Distinct(StringComparer.Ordinal))
+                {
+                    if (!typesByFile.TryGetValue(file, out var types))
+                    {
+                        typesByFile[file] = types = [];
+                    }
+
+                    types.Add(type);
+                }
+            }
+
             foreach (var module in added)
             {
                 built[module] = [];
-                foreach (var owner in _graph.Types.Where(x => x.Files.Contains(module.File.Path)))
+                foreach (var owner in typesByFile.GetValueOrDefault(module.File.Path) ?? [])
                 {
                     foreach (var member in owner.Members)
                     {

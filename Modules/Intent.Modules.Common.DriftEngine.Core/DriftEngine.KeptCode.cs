@@ -10,14 +10,13 @@ namespace Intent.Modules.Common.DriftEngine;
 /// What a read of the code produced, kept in this process for the next run over the same output folder
 /// (<see cref="DriftInput.KeepCode"/>): the Software Factory's process outlives a run, and runs again over code that often
 /// hasn't changed. It is reused whole or not at all, since one file's reading depends on the others (a call in one file
-/// reaches a method in another), and only when nothing the read depends on has changed (<see cref="ReadKey"/>).
+/// reaches a method in another), and only when nothing the read depends on has changed (<see cref="ReadKey"/>). The files'
+/// decisions aren't kept: each run decides them again, so what lies out of scope is always this run's.
 /// </summary>
+/// <param name="ExcludedTypes">The types a scope row excluded by name, each with the row's position among the scope's rows.</param>
 internal sealed record KeptRead(
     string Key,
-    ScopeModel Scope,
-    IReadOnlyList<(string Path, ScopeDecision Decision)> Files,
-    CodeScope CodeScope,
-    IReadOnlyList<(TypeNode Type, ScopeRow Row)> ExcludedTypes,
+    IReadOnlyList<(TypeNode Type, int Row)> ExcludedTypes,
     IReadOnlyDictionary<string, int> Read,
     CodeGraph Graph,
     IReadOnlyCollection<Type> Stored,
@@ -35,22 +34,23 @@ public sealed partial class DriftEngine
     private IReadOnlyCollection<Type> _stored = [];
 
     /// <summary>
-    /// Everything a read depends on, as one hash: every walked file's path, size and last-write time, the scope's rows, and
-    /// each language and code reader with its assembly's build. Any change to them means the code is read afresh.
+    /// Everything a read depends on, as one hash: the path, size and last-write time of each walked file the read can depend
+    /// on (<see cref="ReadDependsOn"/>), what the scope's rows decide by (not their reasons: each run reports its own rows),
+    /// and each language and code reader with its assembly's build. Any change to them means the code is read afresh.
     /// </summary>
-    private string ReadKey(WalkedFolder walked, ScopeModel scope)
+    private string ReadKey(WalkedFolder walked)
     {
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         void Add(string text) => hash.AppendData(Encoding.UTF8.GetBytes(text + "\n"));
 
-        foreach (var file in walked.Files)
+        foreach (var file in ReadDependsOn(walked))
         {
             Add($"file|{file.Path}|{file.Length}|{file.LastWrite.Ticks}");
         }
 
-        foreach (var row in scope.Rows)
+        foreach (var row in _scope.Rows)
         {
-            Add($"row|{row.Id}|{row.BasePath}|{string.Join(",", row.Globs.Select(x => x.Pattern))}|{string.Join(",", row.Types)}|{row.Scope}|{row.Reason}");
+            Add($"row|{row.Id}|{row.BasePath}|{string.Join(",", row.Globs.Select(x => x.Pattern))}|{string.Join(",", row.Types)}|{row.Scope}");
         }
 
         // A module rebuilt at the same version is another build, so each assembly is known by its build's id too.
@@ -69,6 +69,46 @@ public sealed partial class DriftEngine
         }
 
         return Convert.ToHexString(hash.GetHashAndReset());
+    }
+
+    /// <summary>
+    /// The walked files a read can depend on, in the walk's order: every in-scope file; every file no language reads, as
+    /// settings, project and package files are, wherever it is; and every file in a folder holding an in-scope file, or a
+    /// folder above one, where what governs a file sits when it is code (a Vite or Nuxt config, a Razor <c>_Imports.razor</c>).
+    /// A reader reads no other out-of-scope code, so a change to it, such as another application's code in the same output
+    /// folder, leaves the read as it is. The files' decisions are this run's (<see cref="ReadCode"/>).
+    /// </summary>
+    private IEnumerable<WalkedFile> ReadDependsOn(WalkedFolder walked)
+    {
+        static string FolderOf(string path)
+        {
+            var slash = path.LastIndexOf('/');
+            return slash >= 0 ? path[..slash] : "";
+        }
+
+        var governing = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (path, decision) in _files)
+        {
+            if (!decision.In)
+            {
+                continue;
+            }
+
+            // A folder already there has its folders above it there too.
+            for (var folder = FolderOf(path); governing.Add(folder) && folder.Length > 0; folder = FolderOf(folder))
+            {
+            }
+        }
+
+        // The walk and the decisions are in the same order.
+        for (var i = 0; i < walked.Files.Count; i++)
+        {
+            var file = walked.Files[i];
+            if (_files[i].Decision.In || !_languages.Any(x => x.Language.Reads(file.Path)) || governing.Contains(FolderOf(file.Path)))
+            {
+                yield return file;
+            }
+        }
     }
 
     /// <summary>
@@ -96,9 +136,16 @@ public sealed partial class DriftEngine
         }
 
         _graph.KeepOnly(_stored);
+        // A row is a record, so two of the same values are told apart by which they are.
+        var rows = new Dictionary<ScopeRow, int>(ReferenceEqualityComparer.Instance);
+        for (var position = 0; position < _scope.Rows.Count; position++)
+        {
+            rows[_scope.Rows[position]] = position;
+        }
+
         lock (Kept)
         {
-            Kept[Path.GetFullPath(_input.OutputFolder)] = new KeptRead(_readKey, _scope, _files.ToList(), _codeScope, _excludedTypes.ToList(), _readCounts, _graph, _stored, _claimed);
+            Kept[Path.GetFullPath(_input.OutputFolder)] = new KeptRead(_readKey, _excludedTypes.Select(x => (x.Type, rows[x.Row])).ToList(), _readCounts, _graph, _stored, _claimed);
         }
     }
 

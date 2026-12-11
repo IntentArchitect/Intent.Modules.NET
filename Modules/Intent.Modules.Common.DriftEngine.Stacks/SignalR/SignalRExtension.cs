@@ -68,10 +68,39 @@ internal static class HubClient
         }
     }
 
-    /// <summary>Every handler the TypeScript code registers on a <c>HubConnection</c>, with the client method it handles.</summary>
-    public static IEnumerable<(CallNode Call, string Method)> Handlers(CodeGraph code) =>
-        code.Types.Where(UiCode.IsTypeScript).SelectMany(x => x.Members).Select(x => x.Body).OfType<FunctionNode>().SelectMany(x => x.Calls)
-            .Select(x => (Call: x, Method: Handled(x))).Where(x => x.Method is not null).Select(x => (x.Call, x.Method!));
+    /// <summary>
+    /// The first handler the TypeScript code registers on a <c>HubConnection</c> for a client method, in the graph's order; null
+    /// when none is. The handlers are found once per run and kept on the graph (<see cref="Handlers"/>): finding them is a walk
+    /// of every body, and every <c>type.exists</c> claim of a name no type has asks.
+    /// </summary>
+    public static CallNode? HandlerOf(CodeGraph code, string? method)
+    {
+        if (method is null)
+        {
+            return null;
+        }
+
+        if (code.Get<Handlers>() is not { } handlers)
+        {
+            code.Set(handlers = new Handlers());
+            var bodies = code.Types.Where(UiCode.IsTypeScript).SelectMany(x => x.Members).Select(x => x.Body).OfType<FunctionNode>();
+            foreach (var call in bodies.SelectMany(x => x.Calls))
+            {
+                if (Handled(call) is { } handled)
+                {
+                    handlers.First.TryAdd(handled, call);
+                }
+            }
+        }
+
+        return handlers.First.GetValueOrDefault(method);
+    }
+
+    /// <summary>Every client method the TypeScript code handles, with the first call that registers a handler for it.</summary>
+    private sealed class Handlers
+    {
+        public Dictionary<string, CallNode> First { get; } = new(StringComparer.Ordinal);
+    }
 }
 
 /// <summary>
@@ -122,7 +151,7 @@ internal sealed class ClientMethods : IClaimReader
                 // A type of the name, or another reader's code, is the element's first: only a name nothing else declares is a handler's.
                 var next = context.ReadNext();
                 if (next is not null || context.Code.TypesNamed(context.Element.Name).Count > 0
-                    || HubClient.Handlers(context.Code).FirstOrDefault(x => x.Method == context.Element.Name) is not { Call: { } handler })
+                    || HubClient.HandlerOf(context.Code, context.Element.Name) is not { } handler)
                 {
                     return next;
                 }

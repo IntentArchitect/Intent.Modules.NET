@@ -409,22 +409,7 @@ public sealed partial class DriftEngine
         _scope = ScopeModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _input.FolderPaths);
         _rules = RuleModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _ruleTypes, _input.FolderPaths);
 
-        // The last run's read of this folder, when nothing it depends on has changed since: its scope, decisions, graph and
-        // what its readers stored, all of a piece. The rule elements are the model's, so they are this run's either way.
-        _readKey = _input.KeepCode ? ReadKey(walked, _scope) : null;
-        if (_readKey is not null && TakeKept(_readKey) is { } kept)
-        {
-            (_scope, _codeScope, _graph, _stored, _readCounts, _claimed) = (kept.Scope, kept.CodeScope, kept.Graph, kept.Stored, kept.Read, kept.Claimed);
-            _files.AddRange(kept.Files);
-            _excludedTypes.AddRange(kept.ExcludedTypes);
-            _graph.KeepOnly(_stored);
-            _timings.Add(new Timing("code files", Stopwatch.GetElapsedTime(walk).TotalMilliseconds, _files.Count));
-            _timings.Add(new Timing("code cached", 0, _readCounts.Values.Sum()));
-            Profiles();
-            _readDone = true;
-            return;
-        }
-
+        // Every file's decision is this run's, so what out-of-scope code holds (a file a claim's code may be in) is never stale.
         foreach (var file in walked.Files)
         {
             _files.Add((file.Path, _scope.Decide(file.Path)));
@@ -432,6 +417,22 @@ public sealed partial class DriftEngine
 
         _codeScope = new CodeScope(_files.Select(x => (x.Path, x.Decision)));
         _timings.Add(new Timing("code files", Stopwatch.GetElapsedTime(walk).TotalMilliseconds, _files.Count));
+
+        // The last run's read of this folder, when nothing it depends on has changed since (ReadKey): its graph and what its
+        // readers stored, all of a piece. The scope's rows are in the key, so the types a row excluded are this run's rows'.
+        // The rule elements are the model's, so they are this run's either way.
+        _readKey = _input.KeepCode ? ReadKey(walked) : null;
+        if (_readKey is not null && TakeKept(_readKey) is { } kept)
+        {
+            (_graph, _stored, _readCounts, _claimed) = (kept.Graph, kept.Stored, kept.Read, kept.Claimed);
+            _excludedTypes.AddRange(kept.ExcludedTypes.Select(x => (x.Type, _scope.Rows[x.Row])));
+            _graph.KeepOnly(_stored);
+            _timings.Add(new Timing("code cached", 0, _readCounts.Values.Sum()));
+            Profiles();
+            _readDone = true;
+            return;
+        }
+
         Timed("code packages", ReadPackageFiles);
 
         // Each language reads its in-scope files by their extension; then the frameworks' languages claim, from what the code
@@ -792,6 +793,7 @@ public sealed partial class DriftEngine
 
         _index[key] = claim;
         _claims.Add(claim);
+        _typeClaimsByName = null;
     }
 
     private Claim? FromSpec(string extension, ClaimSpec spec)
@@ -1675,9 +1677,7 @@ public sealed partial class DriftEngine
                 // leaves out, named for the claim's type as a configuration is (OrderConfiguration for Order).
                 var readers = _extensions.Where(x => x.ClaimReaders.Any(r => r.Kinds.Contains(claim.Kind))).Select(x => x.Id).ToList();
                 var stems = new[] { claim.Source, Owner(claim.Source) }.OfType<IElement>().Select(NameOf).Where(x => x.Length > 0).ToList();
-                var shadow = readers.Count == 0 ? default
-                    : _files.FirstOrDefault(x => !x.Decision.In && OwnCode(x) && LanguageOf(x.Path) is not null
-                                                 && stems.Any(stem => Path.GetFileName(x.Path).StartsWith(stem, StringComparison.Ordinal)));
+                var shadow = readers.Count == 0 ? default : ShadowStartingWith(stems);
                 if (shadow.Path is not null)
                 {
                     Cant(claim, "outOfScope", new Reading { ShadowFile = shadow.Path, ScopeRow = shadow.Decision.Row?.Id });
@@ -1706,7 +1706,7 @@ public sealed partial class DriftEngine
     /// </summary>
     private IEnumerable<MemberNode> Counterparts(MemberNode member)
     {
-        if (_graph.Types.FirstOrDefault(x => x.Members.Contains(member)) is not { } type)
+        if (OwnerOfMember(member) is not { } type)
         {
             return [];
         }
@@ -1873,8 +1873,7 @@ public sealed partial class DriftEngine
                 _types[claim] = candidates[0];
                 Verify(claim, new Reading { Value = "present", From = "code", At = candidates[0].At });
                 break;
-            case 0 when !_files.Any(x => !x.Decision.In && OwnCode(x) && names.Any(stem => IsNamedFor(x.Path, stem)))
-                         && LibraryUseOf(names, PlacedNamespaces(element)) is { } use:
+            case 0 when ShadowNamedFor(names).Path is null && LibraryUseOf(names, PlacedNamespaces(element)) is { } use:
                 // A type the code uses and doesn't declare is a library's it references, as a message from a contracts
                 // package is (IHandleMessages<Ping>): it exists, and what the model says of its shape can't be read. Not
                 // when a use can name the code's own types where the model places it: a deleted entity its configuration
@@ -1914,8 +1913,7 @@ public sealed partial class DriftEngine
         _locating.Add(claim);
         try
         {
-            foreach (var other in _claims.Where(x => x.Kind == "type.exists" && x != claim && !_locating.Contains(x)
-                                                     && string.Equals(x.Source?.Name, claim.Source.Name, StringComparison.Ordinal)).ToList())
+            foreach (var other in TypeClaimsNamed(claim.Source.Name).Where(x => x != claim && !_locating.Contains(x)).ToList())
             {
                 Evaluate(other);
                 if (_types.TryGetValue(other, out var type) && candidates.Contains(type))
@@ -2349,8 +2347,9 @@ public sealed partial class DriftEngine
         var tail = place.Concat(folders).TakeLast(2).ToList();
         return tail.Count == 0
             ? []
-            : _graph.Types.Select(x => x.Namespace)
-                .Where(x => x.Split('.') is { } segments && segments.Length >= tail.Count && segments.TakeLast(tail.Count).SequenceEqual(tail, StringComparer.OrdinalIgnoreCase))
+            : Namespaces()
+                .Where(x => x.Segments.Length >= tail.Count && x.Segments.TakeLast(tail.Count).SequenceEqual(tail, StringComparer.OrdinalIgnoreCase))
+                .Select(x => x.Namespace)
                 .ToHashSet(StringComparer.Ordinal);
     }
 
@@ -2365,31 +2364,22 @@ public sealed partial class DriftEngine
     /// </summary>
     private Span? LibraryUseOf(IReadOnlyCollection<string> names, IReadOnlySet<string> placed)
     {
-        IEnumerable<TypeRefNode> Named(TypeRefNode? type) =>
-            type is null ? [] : (names.Contains(type.Name) ? [type] : Enumerable.Empty<TypeRefNode>()).Concat(type.Arguments.SelectMany(Named));
-
-        IEnumerable<(TypeRefNode Type, IReadOnlyList<string> Files, Span At)> Uses(TypeNode type) =>
-            type.BaseTypes.SelectMany(Named).Select(x => (x, (IReadOnlyList<string>)type.Files, type.At))
-                .Concat(type.Members.SelectMany(member => Named(member.Type)
-                    .Concat(member.Parameters.SelectMany(p => Named(p.Type)))
-                    .Concat(member.Creations.SelectMany(c => Named(c.Type)))
-                    .Concat(member.Calls.SelectMany(c => c.TypeArguments.SelectMany(Named)))
-                    .Select(x => (x, (IReadOnlyList<string>)[member.At.File], member.At))));
-
+        // The uses of each name, in the order a walk of the graph meets them (TypeUses).
+        var uses = TypeUses();
         Span? first = null;
-        foreach (var (type, files, at) in _graph.Types.Where(x => MayUseLibrary(x.At.File)).SelectMany(Uses))
+        foreach (var use in names.Distinct(StringComparer.Ordinal).SelectMany(x => uses.GetValueOrDefault(x) ?? []).OrderBy(x => x.Order))
         {
             if (placed.Count == 0)
             {
-                return at;
+                return use.At;
             }
 
-            if (files.Any(file => CanName(file, type, placed)))
+            if (use.Files.Any(file => CanName(file, use.Type, placed)))
             {
                 return null;
             }
 
-            first ??= at;
+            first ??= use.At;
         }
 
         return first;
@@ -2405,7 +2395,7 @@ public sealed partial class DriftEngine
     /// </summary>
     private bool CanName(string path, TypeRefNode type, IReadOnlySet<string> namespaces)
     {
-        if (_graph.Files.FirstOrDefault(x => x.Path == path) is not { } file)
+        if (_graph.FileAt(path) is not { } file)
         {
             return true;
         }
@@ -2439,7 +2429,7 @@ public sealed partial class DriftEngine
     /// doesn't read (<see cref="ILanguage.LibrariesNeedImports"/>).
     /// </summary>
     private bool MayUseLibrary(string file) =>
-        LanguageOf(file) is not { LibrariesNeedImports: true } || _graph.Files.FirstOrDefault(x => x.Path == file) is not { } node || node.Imports.Any(x => x.File is null);
+        LanguageOf(file) is not { LibrariesNeedImports: true } || _graph.FileAt(file) is not { } node || node.Imports.Any(x => x.File is null);
 
     private void Missing(Claim claim, string fileStem, string searchedFor, Span? at = null) => Missing(claim, [fileStem], searchedFor, at);
 
@@ -2471,8 +2461,7 @@ public sealed partial class DriftEngine
     /// </param>
     private void Missing(Claim claim, IReadOnlyList<string> fileStems, string searchedFor, Span? at = null, TypeNode? owner = null)
     {
-        var shadow = owner is { IsPartial: false } ? default
-            : _files.FirstOrDefault(x => !x.Decision.In && OwnCode(x) && fileStems.Any(stem => IsNamedFor(x.Path, stem)));
+        var shadow = owner is { IsPartial: false } ? default : ShadowNamedFor(fileStems);
         if (shadow.Path is not null)
         {
             Cant(claim, "outOfScope", new Reading { ShadowFile = shadow.Path, ScopeRow = shadow.Decision.Row?.Id, Detail = searchedFor });
@@ -2480,7 +2469,7 @@ public sealed partial class DriftEngine
         }
 
         claim.Outcome = "contradicted";
-        claim.Reading = new Reading { Value = "absent", At = at, Searched = [searchedFor], Detail = $"{_files.Count(x => x.Decision.In && LanguageOf(x.Path) is not null)} in-scope files" };
+        claim.Reading = new Reading { Value = "absent", At = at, Searched = [searchedFor], Detail = $"{InScopeRead} in-scope files" };
     }
 
     /// <summary>How many of <paramref name="folders"/>' last names end <paramref name="ns"/>, compared case-insensitively.</summary>
@@ -2494,9 +2483,6 @@ public sealed partial class DriftEngine
 
         return count;
     }
-
-    /// <summary>A source file named for the type: one a language reads, whose name is the type's and an extension.</summary>
-    private bool IsNamedFor(string path, string stem) => Path.GetFileName(path).StartsWith(stem + ".", StringComparison.Ordinal) && LanguageOf(path) is not null;
 
     /// <summary>A rule's reading made the claim's outcome: a value read is compared by the kind's comparer.</summary>
     private void Apply(Claim claim, ClaimReading reading)

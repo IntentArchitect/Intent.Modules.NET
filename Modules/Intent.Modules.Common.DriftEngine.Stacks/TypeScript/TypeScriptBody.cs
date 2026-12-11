@@ -37,8 +37,11 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
 
     private readonly Dictionary<TypeScriptNode, FunctionNode> _lambdas = [];
 
-    /// <summary>Every node of the unit being read, for its locals.</summary>
+    /// <summary>Every node of the unit being read, for its locals; set through <see cref="Read"/>.</summary>
     private IReadOnlyList<TypeScriptNode> _inside = [];
+
+    /// <summary>The unit's names, found in one pass over <see cref="_inside"/> when one is first looked up (<see cref="Names"/>).</summary>
+    private UnitNames? _names;
 
     private readonly Dictionary<TypeScriptNode, IReadOnlyList<ParameterNode>> _lambdaParameters = [];
 
@@ -58,23 +61,107 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     public FunctionNode Function(TypeScriptNode function, IReadOnlyList<ParameterNode> parameters)
     {
         (_function, _functionParameters) = (function, parameters);
-        _inside = Inside(function).ToList();
+        Read(Inside(function));
         return Unit(function, parameters);
     }
 
     /// <summary>A field's, property's or module variable's initializer, as a value, read with the bodies so its names are followed.</summary>
     public ValueNode Initializer(TypeScriptNode initializer)
     {
-        _inside = Inside(initializer).Prepend(initializer).ToList();
+        Read(Inside(initializer, withItself: true));
         return Value(initializer);
     }
 
     /// <summary>What a module does when it loads: its top-level statements (a <c>&lt;script setup&gt;</c>'s, when its component is set up).</summary>
     public FunctionNode TopLevel(IReadOnlyList<TypeScriptNode> statements)
     {
-        _inside = statements.SelectMany(x => Inside(x).Prepend(x)).ToList();
+        var inside = new List<TypeScriptNode>();
+        foreach (var statement in statements)
+        {
+            inside.Add(statement);
+            AddInside(statement, inside);
+        }
+
+        Read(inside);
         return Build(_inside, [], [], false, module.File.Canonical(statements[0].Start, statements[^1].End), module.File.SpanOf(statements[0].Start, statements[^1].End));
     }
+
+    /// <summary>The unit to read: its nodes, whose names are found again when one is first looked up.</summary>
+    private void Read(IReadOnlyList<TypeScriptNode> inside) => (_inside, _names) = (inside, null);
+
+    /// <summary>
+    /// A unit's names, each in the unit's order (<see cref="_inside"/>): the variables and functions declared inside a function
+    /// (<see cref="Local"/>), what is written to each name (a plain <c>name = value</c>, or another change such as
+    /// <c>name += 1</c> or <c>name++</c>), and the object destructurings inside a function. Found once per unit, so a body isn't
+    /// walked again for each name it resolves, which made reading a large function or module quadratic in its size.
+    /// </summary>
+    private sealed class UnitNames
+    {
+        public Dictionary<string, List<TypeScriptNode>> Declared { get; } = new(StringComparer.Ordinal);
+
+        public Dictionary<string, List<TypeScriptNode>> Written { get; } = new(StringComparer.Ordinal);
+
+        public List<TypeScriptNode> Destructurings { get; } = [];
+    }
+
+    private UnitNames Names()
+    {
+        if (_names is not null)
+        {
+            return _names;
+        }
+
+        var names = new UnitNames();
+        static void Add(Dictionary<string, List<TypeScriptNode>> byName, string name, TypeScriptNode node)
+        {
+            if (!byName.TryGetValue(name, out var nodes))
+            {
+                byName[name] = nodes = [];
+            }
+
+            nodes.Add(node);
+        }
+
+        foreach (var node in _inside)
+        {
+            if (node.Kind is "VariableDeclaration" or "FunctionDeclaration" && node["name"] is { } declared && InFunction(node))
+            {
+                if (declared is { Kind: "Identifier", Value: { } name })
+                {
+                    Add(names.Declared, name, node);
+                }
+                else if (node.Is("VariableDeclaration") && declared.Is("ObjectBindingPattern") && node["initializer"] is not null)
+                {
+                    names.Destructurings.Add(node);
+                }
+            }
+
+            if (IsPlainAssignment(node, out var assigned))
+            {
+                Add(names.Written, assigned, node);
+            }
+            else if (Changed(node) is { Kind: "Identifier", Value: { } changed })
+            {
+                Add(names.Written, changed, node);
+            }
+        }
+
+        return _names = names;
+    }
+
+    /// <summary>A plain assignment to a name: <c>name = value</c>.</summary>
+    private static bool IsPlainAssignment(TypeScriptNode node, out string name)
+    {
+        name = node.Is("BinaryExpression") && node["operatorToken"]?.Kind == "EqualsToken" && node["left"] is { Kind: "Identifier", Value: { } left } ? left : "";
+        return name.Length > 0;
+    }
+
+    /// <summary>A node inside a function: a variable or function declared outside every function is the module's, not a local.</summary>
+    private static bool InFunction(TypeScriptNode node) => node.Ancestors().Any(a => Functions.Contains(a.Kind));
+
+    /// <summary>What is written to a name, in the unit's order, between two positions.</summary>
+    private IEnumerable<TypeScriptNode> Written(string name, int after, int before) =>
+        Names().Written.TryGetValue(name, out var written) ? written.Where(x => x.Start > after && x.Start < before) : [];
 
     /// <summary>
     /// The markup JSX writes in what was just read (a function, an initializer or the top-level code), as the shape Razor and
@@ -195,7 +282,7 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     /// <param name="function">A function, method, constructor or accessor, whose body is a block, or an arrow function's an expression.</param>
     private FunctionNode Unit(TypeScriptNode function, IReadOnlyList<ParameterNode> parameters)
     {
-        var inside = Inside(function).ToList();
+        var inside = Inside(function);
         var body = function["body"];
         IReadOnlyList<ValueNode> returns = body is null ? []
             : body.Is("Block") ? inside.Where(x => x.Is("ReturnStatement") && x["expression"] is not null && Owns(function, x)).Select(x => Value(x["expression"]!)).ToList()
@@ -311,16 +398,29 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
         return parameters;
     }
 
-    /// <summary>The nodes inside one, depth first; a decorator's aren't the code's.</summary>
-    private static IEnumerable<TypeScriptNode> Inside(TypeScriptNode node)
+    /// <summary>The nodes inside one, depth first, after it when <paramref name="withItself"/>; a decorator's aren't the code's.</summary>
+    private static List<TypeScriptNode> Inside(TypeScriptNode node, bool withItself = false)
     {
-        foreach (var child in node.Children.Where(x => !x.Is("Decorator")))
+        var inside = withItself ? new List<TypeScriptNode> { node } : [];
+        AddInside(node, inside);
+        return inside;
+    }
+
+    /// <summary>
+    /// Adds the nodes inside one to a list, depth first: a recursive iterator would pass each node up through one iterator per
+    /// level it is nested.
+    /// </summary>
+    private static void AddInside(TypeScriptNode node, List<TypeScriptNode> inside)
+    {
+        foreach (var child in node.Children)
         {
-            yield return child;
-            foreach (var nested in Inside(child))
+            if (child.Is("Decorator"))
             {
-                yield return nested;
+                continue;
             }
+
+            inside.Add(child);
+            AddInside(child, inside);
         }
     }
 
@@ -622,16 +722,9 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
                     values.Add(Value(initializer));
                 }
 
-                foreach (var node in _inside.Where(x => x.Start > local.Start && x.Start < bare.Start))
+                foreach (var node in Written(name, local.Start, bare.Start))
                 {
-                    if (node.Is("BinaryExpression") && node["operatorToken"]?.Kind == "EqualsToken" && node["left"] is { Kind: "Identifier" } left && left.Value == name)
-                    {
-                        values.Add(Value(node["right"]!));
-                    }
-                    else if (Changed(node) is { Kind: "Identifier" } changed && changed.Value == name)
-                    {
-                        values.Add(new ValueNode { Text = node.Canonical, At = node.Span });
-                    }
+                    values.Add(IsPlainAssignment(node, out _) ? Value(node["right"]!) : new ValueNode { Text = node.Canonical, At = node.Span });
                 }
 
                 return values;
@@ -862,10 +955,7 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
                 values.Add(initializer);
             }
 
-            values.AddRange(_inside
-                .Where(x => x.Is("BinaryExpression") && x["operatorToken"]?.Kind == "EqualsToken" && x["left"] is { Kind: "Identifier" } left && left.Value == name
-                            && x.Start > local.Start && x.Start < before)
-                .Select(x => x["right"]!));
+            values.AddRange(Written(name, local.Start, before).Where(x => IsPlainAssignment(x, out _)).Select(x => x["right"]!));
             var given = values.Select(x => TypesOf(x, x.Start, depth + 1)).ToList();
             (List<TypeRefNode> Types, bool Known) value = (given.SelectMany(x => x.Types).ToList(), given.Count > 0 && given.All(x => x.Known));
             return local["type"] is { } declared ? OrDeclared(value, declared) : value;
@@ -907,9 +997,15 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     /// </summary>
     private (TypeScriptNode From, IReadOnlyList<string> Path)? Destructured(string name, int before)
     {
-        foreach (var declaration in _inside.Where(x => x.Is("VariableDeclaration") && x.Start < before && x["name"] is { Kind: "ObjectBindingPattern" } && x["initializer"] is not null
-                                                       && x.Ancestors().Any(a => Functions.Contains(a.Kind))).Reverse())
+        var destructurings = Names().Destructurings;
+        for (var i = destructurings.Count - 1; i >= 0; i--)
         {
+            var declaration = destructurings[i];
+            if (declaration.Start >= before)
+            {
+                continue;
+            }
+
             if (BindingPath(declaration["name"]!, name, []) is { Count: > 0 } path)
             {
                 return (declaration["initializer"]!, path);
@@ -1024,9 +1120,23 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     /// A local the unit declares with the name: a variable before the position, or a function. A variable or function declared
     /// outside every function is the module's, not a local.
     /// </summary>
-    private TypeScriptNode? Local(string name, int before) =>
-        _inside.LastOrDefault(x => (x.Is("VariableDeclaration") && x.Start < before || x.Is("FunctionDeclaration")) && x["name"] is { Kind: "Identifier" } declared && declared.Value == name
-                                   && x.Ancestors().Any(a => Functions.Contains(a.Kind)));
+    private TypeScriptNode? Local(string name, int before)
+    {
+        if (!Names().Declared.TryGetValue(name, out var declared))
+        {
+            return null;
+        }
+
+        for (var i = declared.Count - 1; i >= 0; i--)
+        {
+            if (declared[i].Is("FunctionDeclaration") || declared[i].Start < before)
+            {
+                return declared[i];
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>The parameter with the name of the function a node is in, or of one around it.</summary>
     private static TypeScriptNode? Parameter(TypeScriptNode node, string name) =>

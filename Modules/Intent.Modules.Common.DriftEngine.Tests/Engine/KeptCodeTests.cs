@@ -109,6 +109,73 @@ public class KeptCodeTests
     }
 
     [Fact]
+    public void Out_of_scope_code_elsewhere_keeps_the_read_and_is_seen_as_it_is_now()
+    {
+        // Invoice isn't in the code, and legacy/ is out: a file of its name there is where its code is, not missing code.
+        var model = WithInvoice();
+        var files = new Dictionary<string, string>(Files) { ["legacy/Archive.cs"] = "namespace Shop.Legacy;\n\npublic class Archive\n{\n}\n" };
+        using var folder = new Folder(files);
+        folder.Run(model).Claims.Single(x => x.Kind == "type.exists" && x.Element == "invoice").Outcome.ShouldBe("contradicted");
+
+        folder.Write("legacy/Archive.cs", "namespace Shop.Legacy;\n\npublic class Archive\n{\n    public int Id { get; set; }\n}\n");
+        folder.Write("legacy/Invoice.cs", "namespace Shop.Legacy;\n\npublic class Invoice\n{\n}\n");
+        var second = folder.Run(model);
+        using var fresh = new Folder(new Dictionary<string, string>(files) { ["legacy/Invoice.cs"] = "namespace Shop.Legacy;\n\npublic class Invoice\n{\n}\n" });
+
+        Cached(second).ShouldBeTrue("Only out-of-scope code no reader reads changed.");
+        var invoice = second.Claims.Single(x => x.Kind == "type.exists" && x.Element == "invoice");
+        invoice.Reason.ShouldBe("outOfScope");
+        invoice.Reading!.ShadowFile.ShouldBe("legacy/Invoice.cs");
+        Json(second).ShouldBe(Json(fresh.Run(model, keep: false)));
+    }
+
+    [Fact]
+    public void Out_of_scope_code_beside_or_above_in_scope_code_is_read_afresh()
+    {
+        // What governs a file sits in its folder or one above it, as a Vite config or a Razor _Imports.razor does.
+        using var folder = new Folder(new Dictionary<string, string>(Files) { ["Tools.cs"] = "public static class Tools\n{\n}\n" });
+        folder.Run(WithInvoice());
+
+        folder.Write("Tools.cs", "public static class Tools\n{\n    public static int Version => 2;\n}\n");
+
+        Cached(folder.Run(WithInvoice())).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void A_settings_file_anywhere_is_read_afresh()
+    {
+        using var folder = new Folder(new Dictionary<string, string>(Files) { ["legacy/Directory.Build.props"] = "<Project />" });
+        folder.Run(WithInvoice());
+
+        folder.Write("legacy/Directory.Build.props", "<Project>\n  <PropertyGroup>\n    <Nullable>disable</Nullable>\n  </PropertyGroup>\n</Project>\n");
+
+        Cached(folder.Run(WithInvoice())).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void A_changed_reason_keeps_the_read_and_is_reported_as_it_is_now()
+    {
+        using var folder = new Folder(new Dictionary<string, string>(Files) { ["legacy/Archive.cs"] = "public class Archive\n{\n}\n" });
+        folder.Run(WithInvoice());
+
+        var second = folder.Run(WithInvoice("Kept for the audit trail"));
+
+        Cached(second).ShouldBeTrue("A row's reason decides no file.");
+        second.Findings.Single(x => x.Rule == "scope/coverage").Message.ShouldContain("Kept for the audit trail");
+    }
+
+    /// <summary>The model with an Invoice class the code doesn't have, and the legacy folder out of scope.</summary>
+    private static JsonNode WithInvoice(string reason = "Retired code")
+    {
+        var model = Model.DeepClone();
+        model["designers"]!["Domain"]!["packages"]![0]!["elements"]!.AsArray()
+            .Add(JsonNode.Parse("""{ "id": "invoice", "type": "Class", "name": "Invoice" }"""));
+        model["designers"]!["Codebase Structure"]!["packages"]![0]!["stereotypes"]!["Drift Scope"]!["Entries"]!.AsArray()
+            .Add(new JsonObject { ["Glob"] = "legacy/**", ["Scope"] = "Out", ["Reason"] = reason });
+        return model;
+    }
+
+    [Fact]
     public void A_kept_read_gives_another_model_what_a_fresh_read_gives_it()
     {
         var model = Model.DeepClone();

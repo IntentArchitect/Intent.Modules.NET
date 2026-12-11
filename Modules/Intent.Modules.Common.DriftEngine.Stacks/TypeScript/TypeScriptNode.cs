@@ -9,8 +9,12 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 /// </summary>
 public sealed class TypeScriptNode
 {
-    private readonly Dictionary<string, TypeScriptNode> _nodes = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, IReadOnlyList<TypeScriptNode>> _lists = new(StringComparer.Ordinal);
+    /// <summary>The flags of a node with none, shared: most nodes have none, and a large codebase has millions of nodes.</summary>
+    internal static readonly IReadOnlySet<string> NoFlags = new HashSet<string>();
+
+    // Made on the first property added: most nodes are leaves.
+    private Dictionary<string, TypeScriptNode>? _nodes;
+    private Dictionary<string, IReadOnlyList<TypeScriptNode>>? _lists;
     private List<TypeScriptNode>? _children;
 
     internal TypeScriptNode(TypeScriptFile file, string kind, int start, int end)
@@ -42,20 +46,22 @@ public sealed class TypeScriptNode
     public string? Declared { get; internal init; }
 
     /// <summary>Its properties that are <c>true</c>: <c>isTypeOnly</c> on an <c>import type</c>'s clause.</summary>
-    public IReadOnlySet<string> Flags { get; internal init; } = new HashSet<string>();
+    public IReadOnlySet<string> Flags { get; internal init; } = NoFlags;
 
     public TypeScriptNode? Parent { get; internal set; }
 
     public TypeScriptFile File { get; }
 
     /// <summary>The node a property holds: <c>node["name"]</c>; null when it holds none.</summary>
-    public TypeScriptNode? this[string property] => _nodes.GetValueOrDefault(property);
+    public TypeScriptNode? this[string property] => _nodes?.GetValueOrDefault(property);
 
     /// <summary>The nodes a list property holds: <c>node.List("members")</c>; empty when it holds none.</summary>
-    public IReadOnlyList<TypeScriptNode> List(string property) => _lists.GetValueOrDefault(property) ?? [];
+    public IReadOnlyList<TypeScriptNode> List(string property) => _lists?.GetValueOrDefault(property) ?? [];
 
     /// <summary>Every node it holds, in the order they are written.</summary>
-    public IReadOnlyList<TypeScriptNode> Children => _children ??= _nodes.Values.Concat(_lists.Values.SelectMany(x => x)).OrderBy(x => x.Start).ToList();
+    public IReadOnlyList<TypeScriptNode> Children => _children ??= _nodes is null && _lists is null
+        ? []
+        : (_nodes?.Values ?? Enumerable.Empty<TypeScriptNode>()).Concat(_lists?.Values.SelectMany(x => x) ?? []).OrderBy(x => x.Start).ToList();
 
     /// <summary>The nodes inside it, depth first, in the order they are written.</summary>
     public IEnumerable<TypeScriptNode> Descendants()
@@ -94,7 +100,7 @@ public sealed class TypeScriptNode
     internal void Add(string property, TypeScriptNode node)
     {
         node.Parent = this;
-        _nodes[property] = node;
+        (_nodes ??= new Dictionary<string, TypeScriptNode>(StringComparer.Ordinal))[property] = node;
     }
 
     internal void Add(string property, IReadOnlyList<TypeScriptNode> nodes)
@@ -104,7 +110,7 @@ public sealed class TypeScriptNode
             node.Parent = this;
         }
 
-        _lists[property] = nodes;
+        (_lists ??= new Dictionary<string, IReadOnlyList<TypeScriptNode>>(StringComparer.Ordinal))[property] = nodes;
     }
 
     public override string ToString() => $"{Kind} {Source}";

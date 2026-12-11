@@ -29,84 +29,240 @@ internal static class TypeScriptWorker
     /// </summary>
     private static readonly JsonDocumentOptions Response = new() { MaxDepth = 3 * TreeDepth + 8 };
 
+    /// <summary>
+    /// The least text, in characters, a batch of files is given to a Node.js process of its own: starting one and loading
+    /// TypeScript costs about what parsing a megabyte does, so a smaller codebase is parsed in one.
+    /// </summary>
+    private const int BatchText = 1024 * 1024;
+
+    /// <summary>How many Node.js processes parse at once, at most: one per core, up to eight.</summary>
+    private static int MaxBatches => Math.Clamp(Environment.ProcessorCount, 1, 8);
+
     /// <param name="files">Each file's path, the text to parse and how (<c>ts</c>, <c>tsx</c>, <c>js</c> or <c>jsx</c>).</param>
-    /// <returns>Each file the worker read; or, when it couldn't run, why.</returns>
-    public static (IReadOnlyList<TypeScriptFile> Files, string? Failure) Parse(IReadOnlyList<(string Path, string Text, string Kind)> files, INodeRunner node)
+    /// <param name="parsed">
+    /// The trees an earlier parse of these files gave, reused for each file whose text and kind haven't changed, and given this
+    /// parse's trees; null to parse every file.
+    /// </param>
+    /// <returns>Each file the worker read, in the order given; or, when it couldn't run, why.</returns>
+    /// <remarks>
+    /// Node.js parses on one thread, so a large codebase's files are split by size across several of its processes run at once,
+    /// each of whose trees is read as its process finishes. A file's tree depends on its text alone, so how the files are split
+    /// changes nothing read.
+    /// </remarks>
+    public static (IReadOnlyList<TypeScriptFile> Files, string? Failure) Parse(IReadOnlyList<(string Path, string Text, string Kind)> files, INodeRunner node, ParsedFiles? parsed = null)
     {
-        var work = Directory.CreateTempSubdirectory("intent-drift-ts-").FullName;
-        try
+        var read = new TypeScriptFile?[files.Count];
+        var unparsed = new List<int>();
+        for (var i = 0; i < files.Count; i++)
         {
-            var request = Path.Combine(work, "request.json");
-            var response = Path.Combine(work, "response.json");
-            File.WriteAllText(request, new JsonObject
+            if (parsed?.Find(files[i].Path, files[i].Text, files[i].Kind) is { } known)
             {
-                ["maxDepth"] = TreeDepth,
-                ["files"] =new JsonArray(files.Select(x => (JsonNode)new JsonObject { ["path"] = x.Path, ["text"] = x.Text, ["kind"] = x.Kind }).ToArray())
-            }.ToJsonString());
-
-            var run = node.Run(Path.Combine(Extract(), "ts-reader.js"), [request, response]);
-            if (run.ExitCode is null)
-            {
-                return ([], $"The TypeScript reader runs TypeScript's own parser on Node.js, which couldn't be started: {run.Errors.Trim()}");
+                read[i] = known;
             }
-
-            // The worker writes why it failed into the response, as a host may not pass on its error output.
-            using var document = File.Exists(response) ? JsonDocument.Parse(File.ReadAllBytes(response), Response) : null;
-            if (run.ExitCode is not 0 || document is null || document.RootElement.TryGetProperty("error", out _))
+            else
             {
-                var why = document?.RootElement.TryGetProperty("error", out var error) == true ? error.GetString() : run.Errors;
-                return ([], $"TypeScript's parser failed (exit code {run.ExitCode}): {why?.Trim()}");
+                unparsed.Add(i);
             }
+        }
 
-            var texts = files.ToDictionary(x => x.Path, x => x.Text, StringComparer.Ordinal);
-            var kinds = document.RootElement.GetProperty("kinds").EnumerateArray().Select(x => x.ValueKind == JsonValueKind.String ? x.GetString()! : "").ToArray();
-            var read = new List<TypeScriptFile>();
-            foreach (var file in document.RootElement.GetProperty("files").EnumerateArray())
+        if (unparsed.Count > 0)
+        {
+            var work = Directory.CreateTempSubdirectory("intent-drift-ts-").FullName;
+            try
             {
-                var path = file.GetProperty("path").GetString()!;
-                var text = texts[path];
-                if (file.TryGetProperty("error", out var error))
+                var script = Path.Combine(Extract(), "ts-reader.js");
+                var batches = Batches(unparsed, files);
+                var failures = new string?[batches.Count];
+                if (batches.Count == 1)
                 {
-                    read.Add(new TypeScriptFile(path, text, []) { Errors = [error.GetString()!] });
-                    continue;
+                    failures[0] = ParseBatch(0, batches[0], files, read, script, work, node);
+                }
+                else
+                {
+                    // Each process is waited on by a thread of its own, not the thread pool's.
+                    var running = batches.Select((batch, b) => Task.Factory.StartNew(() => failures[b] = ParseBatch(b, batch, files, read, script, work, node),
+                        CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)).ToArray();
+                    try
+                    {
+                        Task.WaitAll(running);
+                    }
+                    catch (AggregateException e) when (e.InnerExceptions.Count > 0)
+                    {
+                        System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerExceptions[0]).Throw();
+                    }
                 }
 
-                var positions = file.GetProperty("tokens").EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                var tokens = Enumerable.Range(0, positions.Length / 2).Select(i => (positions[2 * i], positions[2 * i + 1])).ToList();
-                var parsed = new TypeScriptFile(path, text, tokens)
+                if (failures.FirstOrDefault(x => x is not null) is { } failure)
                 {
-                    Errors = file.GetProperty("diagnostics").EnumerateArray()
-                        .Select(x => $"{x.GetProperty("m").GetString()} (line {LineOf(text, x.GetProperty("s").GetInt32())})")
-                        .ToList()
-                };
-                parsed.Root = Node(file.GetProperty("tree"), parsed, kinds);
-                read.Add(parsed);
+                    return ([], failure);
+                }
             }
+            finally
+            {
+                Directory.Delete(work, recursive: true);
+            }
+        }
 
-            return (read, null);
-        }
-        finally
-        {
-            Directory.Delete(work, recursive: true);
-        }
+        var trees = read.Select(x => x!).ToList();
+        parsed?.Keep(files, trees);
+        return (trees, null);
     }
 
+    /// <summary>
+    /// The files to parse, split into batches of about equal text, each in the order given: the largest file first into the
+    /// batch with the least text so far. One batch when the text is less than two batches' worth.
+    /// </summary>
+    private static List<List<int>> Batches(IReadOnlyList<int> unparsed, IReadOnlyList<(string Path, string Text, string Kind)> files)
+    {
+        var total = unparsed.Sum(i => (long)files[i].Text.Length);
+        var count = (int)Math.Clamp(total / BatchText, 1, MaxBatches);
+        if (count == 1)
+        {
+            return [unparsed.ToList()];
+        }
+
+        var batches = Enumerable.Range(0, count).Select(_ => (Files: new List<int>(), Text: 0L)).ToArray();
+        foreach (var i in unparsed.OrderByDescending(i => files[i].Text.Length).ThenBy(i => i))
+        {
+            var lightest = 0;
+            for (var b = 1; b < count; b++)
+            {
+                if (batches[b].Text < batches[lightest].Text)
+                {
+                    lightest = b;
+                }
+            }
+
+            batches[lightest].Files.Add(i);
+            batches[lightest].Text += files[i].Text.Length;
+        }
+
+        return batches.Where(x => x.Files.Count > 0).Select(x => x.Files.Order().ToList()).ToList();
+    }
+
+    /// <summary>Parses one batch in a Node.js process of its own, and reads each file's tree into <paramref name="read"/>.</summary>
+    /// <returns>Null when it parsed; otherwise why it couldn't.</returns>
+    private static string? ParseBatch(int batch, IReadOnlyList<int> indexes, IReadOnlyList<(string Path, string Text, string Kind)> files, TypeScriptFile?[] read,
+        string script, string work, INodeRunner node)
+    {
+        var request = Path.Combine(work, $"request-{batch}.json");
+        var response = Path.Combine(work, $"response-{batch}.json");
+        File.WriteAllText(request, new JsonObject
+        {
+            ["maxDepth"] = TreeDepth,
+            ["files"] = new JsonArray(indexes.Select(i => (JsonNode)new JsonObject { ["path"] = files[i].Path, ["text"] = files[i].Text, ["kind"] = files[i].Kind }).ToArray())
+        }.ToJsonString());
+
+        var run = node.Run(script, [request, response]);
+        if (run.ExitCode is null)
+        {
+            return $"The TypeScript reader runs TypeScript's own parser on Node.js, which couldn't be started: {run.Errors.Trim()}";
+        }
+
+        // The worker writes why it failed into the response, as a host may not pass on its error output.
+        using var document = File.Exists(response) ? JsonDocument.Parse(File.ReadAllBytes(response), Response) : null;
+        if (run.ExitCode is not 0 || document is null || document.RootElement.TryGetProperty("error", out _))
+        {
+            var why = document?.RootElement.TryGetProperty("error", out var error) == true ? error.GetString() : run.Errors;
+            return $"TypeScript's parser failed (exit code {run.ExitCode}): {why?.Trim()}";
+        }
+
+        var kinds = document.RootElement.GetProperty("kinds").EnumerateArray().Select(x => x.ValueKind == JsonValueKind.String ? x.GetString()! : "").ToArray();
+        // The worker answers each file in the order it was asked.
+        var position = 0;
+        foreach (var file in document.RootElement.GetProperty("files").EnumerateArray())
+        {
+            var i = indexes[position++];
+            var (path, text, _) = files[i];
+            if (file.GetProperty("path").GetString() != path)
+            {
+                throw new InvalidOperationException($"The TypeScript worker answered {file.GetProperty("path").GetString()} where {path} was asked.");
+            }
+
+            if (file.TryGetProperty("error", out var error))
+            {
+                read[i] = new TypeScriptFile(path, text, []) { Errors = [error.GetString()!] };
+                continue;
+            }
+
+            var positions = file.GetProperty("tokens");
+            var tokens = new List<(int Start, int End)>(positions.GetArrayLength() / 2);
+            using (var each = positions.EnumerateArray())
+            {
+                while (each.MoveNext())
+                {
+                    var start = each.Current.GetInt32();
+                    each.MoveNext();
+                    tokens.Add((start, each.Current.GetInt32()));
+                }
+            }
+
+            var parsed = new TypeScriptFile(path, text, tokens)
+            {
+                Errors = file.GetProperty("diagnostics").EnumerateArray()
+                    .Select(x => $"{x.GetProperty("m").GetString()} (line {LineOf(text, x.GetProperty("s").GetInt32())})")
+                    .ToList()
+            };
+            parsed.Root = Node(file.GetProperty("tree"), parsed, kinds);
+            read[i] = parsed;
+        }
+
+        return null;
+    }
+
+    /// <summary>A node and what it holds, each of its properties read in one pass over them.</summary>
     private static TypeScriptNode Node(JsonElement json, TypeScriptFile file, string[] kinds)
     {
-        var node = new TypeScriptNode(file, kinds[json.GetProperty("k").GetInt32()], json.GetProperty("s").GetInt32(), json.GetProperty("e").GetInt32())
+        var kind = "";
+        string? value = null, @operator = null, declared = null;
+        var (start, end) = (0, 0);
+        IReadOnlySet<string> flags = TypeScriptNode.NoFlags;
+        JsonElement children = default;
+        foreach (var property in json.EnumerateObject())
         {
-            Value = json.TryGetProperty("t", out var text) ? text.GetString() : null,
-            Operator = json.TryGetProperty("o", out var op) ? kinds[op.GetInt32()] : null,
-            Declared = json.TryGetProperty("d", out var declared) ? declared.GetString() : null,
-            Flags = json.TryGetProperty("b", out var flags) ? flags.EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal) : new HashSet<string>()
-        };
-        if (json.TryGetProperty("c", out var children))
+            switch (property.Name)
+            {
+                case "k":
+                    kind = kinds[property.Value.GetInt32()];
+                    break;
+                case "s":
+                    start = property.Value.GetInt32();
+                    break;
+                case "e":
+                    end = property.Value.GetInt32();
+                    break;
+                case "t":
+                    value = property.Value.GetString();
+                    break;
+                case "o":
+                    @operator = kinds[property.Value.GetInt32()];
+                    break;
+                case "d":
+                    declared = property.Value.GetString();
+                    break;
+                case "b":
+                    flags = property.Value.EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal);
+                    break;
+                case "c":
+                    children = property.Value;
+                    break;
+            }
+        }
+
+        var node = new TypeScriptNode(file, kind, start, end) { Value = value, Operator = @operator, Declared = declared, Flags = flags };
+        if (children.ValueKind == JsonValueKind.Object)
         {
             foreach (var property in children.EnumerateObject())
             {
                 if (property.Value.ValueKind == JsonValueKind.Array)
                 {
-                    node.Add(property.Name, property.Value.EnumerateArray().Select(x => Node(x, file, kinds)).ToList());
+                    var list = new List<TypeScriptNode>(property.Value.GetArrayLength());
+                    foreach (var item in property.Value.EnumerateArray())
+                    {
+                        list.Add(Node(item, file, kinds));
+                    }
+
+                    node.Add(property.Name, list);
                 }
                 else
                 {
@@ -177,4 +333,69 @@ internal static class TypeScriptWorker
     private static Stream Resource(string name) =>
         typeof(TypeScriptWorker).Assembly.GetManifestResourceStream(Resources + name)
         ?? throw new InvalidOperationException($"The TypeScript worker's {name} is missing from the stock extensions' resources.");
+}
+
+/// <summary>
+/// The trees a folder's last parse of one set of its files gave (its code, its Markdown components, its Vite configs), kept in
+/// this process for the next parse (<see cref="TypeScriptWorker.Parse"/>): the Software Factory's process outlives a run, and
+/// a file's tree depends on its text alone, so a file whose text hasn't changed isn't parsed again. What the read makes of the
+/// trees depends on every file, so the read itself is done again whenever the code changed. The last few folders' are kept,
+/// so a process that reads many folders, as the acceptance suite does, doesn't pile them up.
+/// </summary>
+internal sealed class ParsedFiles
+{
+    private const int Folders = 8;
+
+    private static readonly List<(string Key, ParsedFiles Files)> Recent = [];
+
+    private readonly object _lock = new();
+    private Dictionary<string, (string Kind, TypeScriptFile File)> _files = new(StringComparer.Ordinal);
+
+    /// <param name="root">The output folder.</param>
+    /// <param name="files">Which of its files: each set is kept apart, as each parse keeps only the trees it gave.</param>
+    public static ParsedFiles For(string root, string files)
+    {
+        var key = $"{Path.GetFullPath(root)}|{files}";
+        lock (Recent)
+        {
+            var at = Recent.FindIndex(x => string.Equals(x.Key, key, StringComparison.OrdinalIgnoreCase));
+            var parsed = at >= 0 ? Recent[at].Files : new ParsedFiles();
+            if (at >= 0)
+            {
+                Recent.RemoveAt(at);
+            }
+
+            Recent.Insert(0, (key, parsed));
+            if (Recent.Count > Folders)
+            {
+                Recent.RemoveRange(Folders, Recent.Count - Folders);
+            }
+
+            return parsed;
+        }
+    }
+
+    /// <summary>The file's tree from the last parse, when it was parsed from the same text the same way; otherwise null.</summary>
+    public TypeScriptFile? Find(string path, string text, string kind)
+    {
+        lock (_lock)
+        {
+            return _files.TryGetValue(path, out var known) && known.Kind == kind && string.Equals(known.File.Text, text, StringComparison.Ordinal) ? known.File : null;
+        }
+    }
+
+    /// <summary>Keeps this parse's trees in place of the last one's, so a file no longer parsed isn't held.</summary>
+    public void Keep(IReadOnlyList<(string Path, string Text, string Kind)> files, IReadOnlyList<TypeScriptFile> trees)
+    {
+        var kept = new Dictionary<string, (string Kind, TypeScriptFile File)>(files.Count, StringComparer.Ordinal);
+        for (var i = 0; i < files.Count; i++)
+        {
+            kept[files[i].Path] = (files[i].Kind, trees[i]);
+        }
+
+        lock (_lock)
+        {
+            _files = kept;
+        }
+    }
 }
