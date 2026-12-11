@@ -3047,3 +3047,59 @@ export class AuthenticationService {
   ]
 }
 ```
+
+## types-no-name-stands-for
+
+No designer can give a member a type no name stands for: C#'s tuple, written in place. `Queue.Dequeue` returns `(string? Item, int Remaining)` and `Queue.Split` takes one, so neither is asked for; `Queue.Peek`, returning a `string?`, is.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Work.Domain",
+        "elements": [
+          { "id": "queue", "type": "Class", "name": "Queue" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Work", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Queue.cs
+namespace Work.Domain;
+
+public class Queue
+{
+    public (string? Item, int Remaining) Dequeue() => (null, 0);
+
+    public void Split((int First, int Second) sizes)
+    {
+    }
+
+    public string? Peek() => null;
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/Domain/Queue.cs:11", "messageContains": "Peek" },
+    { "rule": "optin/unmodelled.member", "count": 1 }
+  ]
+}
+```

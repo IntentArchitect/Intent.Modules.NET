@@ -794,6 +794,7 @@ public sealed partial class DriftEngine
         _index[key] = claim;
         _claims.Add(claim);
         _typeClaimsByName = null;
+        _typedElements = null;
     }
 
     private Claim? FromSpec(string extension, ClaimSpec spec)
@@ -1464,7 +1465,7 @@ public sealed partial class DriftEngine
                     break;
                 }
 
-                var returns = Unwrapped(member);
+                var returns = Unwrapped(claim, member);
                 var actual = returns?.Text ?? "void";
                 Compare(claim, member.Type?.Text ?? "void", member.At, "code", claim.ExpectedValue is ITypeReference model
                     ? returns is not null && returns.Text != "void" && TypeMatches(model, returns)
@@ -1487,7 +1488,7 @@ public sealed partial class DriftEngine
                     break;
                 }
 
-                var returns = Unwrapped(member);
+                var returns = Unwrapped(claim, member);
                 if (returns?.Nullable is null or "unknown")
                 {
                     Cant(claim, "unresolved", new Reading { At = member.At, Value = "unknown", Detail = $"{member.At.File} doesn't state whether `{returns?.Text}` is nullable." });
@@ -1520,11 +1521,11 @@ public sealed partial class DriftEngine
                 // The modelled class the type derives from. A base the model doesn't have, such as a codebase's own Entity, is
                 // type.base's to state, so the code's is the first of its bases that is one of the designer's types.
                 var type = OwnType(claim);
-                var elements = Elements(claim.Designer).Where(x => ClaimOn(claim.Designer, x, "type.exists") is not null).ToList();
+                var (elements, byName) = TypedElements(claim.Designer);
                 var modelled = type.BaseTypes
                     .Select(x => _graph.TypeFor(x, type) is { } resolved
                         ? elements.FirstOrDefault(e => TypeOf(claim.Designer, e) == resolved)?.Name
-                        : elements.FirstOrDefault(e => e.Name == x.Name)?.Name)
+                        : byName.GetValueOrDefault(x.Name)?.Name)
                     .FirstOrDefault(x => x is not null);
                 var expected = claim.Expected.Length > 0 ? claim.Expected : null;
                 claim.Outcome = modelled == expected ? "verified" : "contradicted";
@@ -1589,7 +1590,9 @@ public sealed partial class DriftEngine
                 // parameter.type claim of its own (an HTTP endpoint's) has its type compared there, so a mismatch is one finding.
                 // A parameter whose code leaves its type out, where its language lets it (JavaScript's), matches on its name
                 // alone, and the signature is then not stated rather than verified, unless another declaration states the types.
-                (bool Same, bool Untyped) Matches(IReadOnlyList<ParameterNode> stated)
+                // A method inherited from a generic base takes what the owner binds the base's type parameters to.
+                var ownerType = OwnerType(claim);
+                (bool Same, bool Untyped) Matches(MemberNode declaration, IReadOnlyList<ParameterNode> stated)
                 {
                     if (stated.Count != model.Count)
                     {
@@ -1614,7 +1617,7 @@ public sealed partial class DriftEngine
                         {
                             untyped = true;
                         }
-                        else if (!TypeMatches(modelType, parameter.Type))
+                        else if (!TypeMatches(modelType, TypeParameters.Bind(_graph, ownerType, declaration, parameter.Type)))
                         {
                             return default;
                         }
@@ -1642,7 +1645,7 @@ public sealed partial class DriftEngine
                     {
                         foreach (var parameters in new[] { Stated(declaration), declaration.Parameters })
                         {
-                            var match = Matches(parameters);
+                            var match = Matches(declaration, parameters);
                             if (!match.Same)
                             {
                                 continue;
@@ -2146,7 +2149,9 @@ public sealed partial class DriftEngine
                     break;
                 }
 
-                Compare(claim, parameter.Type.Text, parameter.At, "code", TypeMatches(model, parameter.Type));
+                // A method inherited from a generic base takes what the owner binds the base's type parameters to.
+                var parameterType = TypeParameters.Bind(_graph, OwnerType(claim), member, parameter.Type);
+                Compare(claim, parameterType.Text, parameter.At, "code", TypeMatches(model, parameterType));
                 break;
             case "parameter.nullable":
                 if (_graph.UngovernedFiles.TryGetValue(parameter.At.File, out var project))
@@ -2268,13 +2273,29 @@ public sealed partial class DriftEngine
     }
 
     /// <summary>
+    /// The type the claim's member is a member of, as its owner element is located: an operation's or attribute's class, a
+    /// parameter's operation's class. Null when nothing located it.
+    /// </summary>
+    private TypeNode? OwnerType(Claim claim)
+    {
+        var owner = Owner(claim.Source);
+        if (claim.Kind.StartsWith("parameter.", StringComparison.Ordinal) && owner is IElement operation)
+        {
+            owner = Owner(operation);
+        }
+
+        return owner is IElement parent ? TypeOf(claim.Designer, parent) : null;
+    }
+
+    /// <summary>
     /// A return type without the profile's async wrapper (rules.md, Language profiles): <c>Task&lt;T&gt;</c> is <c>T</c>, and
     /// a <c>void</c> wrapper without its argument, <c>Task</c>, is null, as no result. So is a type the profile's <c>void</c>
-    /// names, Python's <c>-&gt; None</c>.
+    /// names, Python's <c>-&gt; None</c>. A method inherited from a generic base returns what the claim's owner binds the
+    /// base's type parameters to (<see cref="TypeParameters.Bind"/>).
     /// </summary>
-    private TypeRefNode? Unwrapped(MemberNode member)
+    private TypeRefNode? Unwrapped(Claim claim, MemberNode member)
     {
-        var type = member.Type;
+        var type = member.Type is { } stated ? TypeParameters.Bind(_graph, OwnerType(claim), member, stated) : null;
         if (type is not null && (ProfileOf(member)["void"] as JsonArray ?? []).Any(x => x?.GetValue<string>() == type.Text))
         {
             return null;
@@ -2707,7 +2728,10 @@ public sealed partial class DriftEngine
 
     /// <summary>
     /// The collection a type of the code's own is through its bases, its own or an in-scope base's: <c>CreditsCollection :
-    /// List&lt;Credit&gt;</c> is a <c>List&lt;Credit&gt;</c>. Null when the type isn't in scope or is no collection.
+    /// List&lt;Credit&gt;</c> is a <c>List&lt;Credit&gt;</c>, and a keyed one held by its key too. A generic one is it with the
+    /// arguments the type is given: <c>XmlSerializableDictionary&lt;string, Module&gt;</c>, deriving from
+    /// <c>Dictionary&lt;TKey, TValue&gt;</c>, is a <c>Dictionary&lt;string, Module&gt;</c>. Null when the type isn't in scope or is
+    /// no collection.
     /// </summary>
     private TypeRefNode? CollectionBase(TypeRefNode type, TypeNode from)
     {
@@ -2717,7 +2741,9 @@ public sealed partial class DriftEngine
         }
 
         var profile = ProfileOf(declared);
-        return new[] { declared }.Concat(_graph.Bases(declared)).SelectMany(x => x.BaseTypes).FirstOrDefault(x => TypeComparer.IsCollection(x, profile));
+        var found = new[] { declared }.Concat(_graph.Bases(declared)).SelectMany(x => x.BaseTypes)
+            .FirstOrDefault(x => TypeComparer.IsCollection(x, profile) || TypeComparer.IsKeyedCollection(x, profile));
+        return found is null ? null : TypeParameters.Substitute(found, declared.TypeParameters, type.Arguments);
     }
 
     internal Claim? ClaimOn(string designer, IElement element, string kind, string? discriminator = null) =>

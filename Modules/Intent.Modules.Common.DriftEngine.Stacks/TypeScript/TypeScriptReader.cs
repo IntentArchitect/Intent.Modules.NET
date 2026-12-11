@@ -919,7 +919,7 @@ internal static class TypeScriptReader
                 // As written, with what it takes: a callback prop's (file: Blob) => void hands its caller a Blob.
                 return new TypeRefNode
                 {
-                    Text = text, Name = text, QualifiedName = text, Nullable = stated, Language = TypeScriptLanguage.LanguageName, IsFunction = true,
+                    Text = text, Name = text, QualifiedName = text, Nullable = stated, Language = TypeScriptLanguage.LanguageName, IsFunction = true, Unnamed = true,
                     Parameters = type.List("parameters").Select(x => new TypeMemberNode(x["name"] is { } name ? NameOf(name) : "", x["type"] is { } typed ? TypeRef(typed, strict, defaults) : null)).ToList()
                 };
             case "TypeOperator" when type.Operator == "KeyOfKeyword":
@@ -935,8 +935,13 @@ internal static class TypeScriptReader
                 };
             default:
                 // A keyword (string, number, unknown, ...), or a type written in place: an object type, a function type, a
-                // tuple, a mapped or conditional type. Each is as written.
-                return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Nullable = text == "undefined" ? "true" : stated, Language = TypeScriptLanguage.LanguageName };
+                // tuple, a mapped or conditional type. Each is as written; one written in place has no name a designer can give.
+                return new TypeRefNode
+                {
+                    Text = text, Name = text, QualifiedName = text, Nullable = text == "undefined" ? "true" : stated, Language = TypeScriptLanguage.LanguageName,
+                    Unnamed = type.Kind is "TupleType" or "IntersectionType" or "TypeQuery" or "MappedType" or "ConditionalType" or "IndexedAccessType" or "ConstructorType"
+                        or "TemplateLiteralType"
+                };
         }
     }
 
@@ -1043,6 +1048,11 @@ internal static class TypeScriptReader
                         Statement(inner, statement.Declared == "global" ? ns : $"{ns}.{name}");
                     }
 
+                    return;
+                case "ModuleDeclaration" when statement["body"] is { Kind: "ModuleDeclaration" } nested && statement["name"]?.Value is { } outer:
+                    // namespace App.Events { ... } is namespace Events in namespace App: TypeScript gives the first name, with
+                    // the rest's declaration as its body.
+                    Statement(nested, $"{ns}.{outer}");
                     return;
                 case "FunctionDeclaration":
                     Function(statement);

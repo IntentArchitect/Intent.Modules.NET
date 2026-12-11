@@ -26,6 +26,7 @@
         "binary": ["byte[]"]
       },
       "collections": ["T[]", "List<T>", "Set<T>", "Collection<T>", "Iterable<T>", "ArrayList<T>", "LinkedList<T>", "HashSet<T>", "LinkedHashSet<T>", "SortedSet<T>", "TreeSet<T>"],
+      "keyedCollections": ["Map<K, T>", "HashMap<K, T>", "LinkedHashMap<K, T>", "TreeMap<K, T>", "SortedMap<K, T>", "ConcurrentHashMap<K, T>"],
       "async": [{ "wrapper": "CompletableFuture<T>" }, { "wrapper": "CompletionStage<T>" }],
       "nullable": {
         "wrappers": ["Optional<T>"],

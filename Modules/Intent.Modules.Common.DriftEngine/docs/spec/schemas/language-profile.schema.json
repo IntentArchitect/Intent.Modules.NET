@@ -15,6 +15,11 @@
       "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
     },
     "collections": { "type": "array", "items": { "type": "string", "pattern": "T" }, "description": "Forms meaning a collection of T: List<T>, T[]" },
+    "keyedCollections": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[^<]+<[^>]*\\bT\\b[^>]*>$" },
+      "description": "Forms holding many T by a key, which a collection of T in the model states, less precisely: Dictionary<K, T>. A collection the model states is matched by its values, and by their items when each value is a collection of them (Dictionary<K, List<T>>)."
+    },
     "async": {
       "type": "array",
       "items": {

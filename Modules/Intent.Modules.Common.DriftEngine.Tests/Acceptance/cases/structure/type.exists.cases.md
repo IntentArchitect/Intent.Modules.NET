@@ -1700,7 +1700,7 @@ public record Money
 {
   "claims": [
     { "kind": "type.exists", "element": "money", "outcome": "verified", "at": "src/Domain/Contracts/Money.cs:3" },
-    { "kind": "type.kind", "element": "money", "outcome": "verified", "expected": "class, record", "actual": "record" },
+    { "kind": "type.kind", "element": "money", "outcome": "verified", "expected": "class, record, struct", "actual": "record" },
     { "kind": "member.exists", "element": "money-amount", "outcome": "verified", "at": "src/Domain/Contracts/Money.cs:5" },
     { "kind": "member.type", "element": "money-amount", "outcome": "verified", "expected": "decimal", "actual": "decimal" },
     { "kind": "member.exists", "element": "money-currency", "outcome": "verified", "at": "src/Domain/Contracts/Money.cs:7" },

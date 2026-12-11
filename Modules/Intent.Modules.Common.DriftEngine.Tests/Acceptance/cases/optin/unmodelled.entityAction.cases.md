@@ -468,3 +468,498 @@ public class OrdersController {
   ]
 }
 ```
+
+## facade-calls-handlers
+
+An IPC-style facade whose operations call handler services' operations directly, each handler modelled with its own operation. What a handler does is its own operation's: `ShipOrderHandler.Handle`'s Update Entity Action states it, and `CancelOrderHandler.Handle`, which has none, is reported. The facade's operations aren't asked for either handler's update, `ShipOrder` with its Perform Invocation drawn and `CancelOrder` without. Nor is anything asked for what the repository's implementation does to save an order, which builds an `OrderRecord`, also a Domain class, and makes a new `Order` to load one: the repository's call is the handlers' data access, and how it is done is the repository's.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "order-record", "type": "Class", "name": "OrderRecord" },
+          { "id": "order-repository", "type": "Repository", "name": "IOrderRepository", "typeRef": { "element": "order" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "facade", "type": "Service", "name": "OrdersFacade",
+            "children": [
+              { "id": "facade-ship", "type": "Operation", "name": "ShipOrder",
+                "children": [ { "id": "facade-ship-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "guid" } } ] },
+              { "id": "facade-cancel", "type": "Operation", "name": "CancelOrder",
+                "children": [ { "id": "facade-cancel-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "guid" } } ] }
+            ] },
+          { "id": "ship-handler", "type": "Service", "name": "ShipOrderHandler",
+            "children": [
+              { "id": "ship-handle", "type": "Operation", "name": "Handle",
+                "children": [ { "id": "ship-handle-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "guid" } } ] }
+            ] },
+          { "id": "cancel-handler", "type": "Service", "name": "CancelOrderHandler",
+            "children": [
+              { "id": "cancel-handle", "type": "Operation", "name": "Handle",
+                "children": [ { "id": "cancel-handle-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "guid" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ship-invokes-handle", "type": "Perform Invocation",
+          "source": { "element": "facade-ship" }, "target": { "element": "ship-handle" } },
+        { "id": "ship-handle-updates-order", "type": "Update Entity Action",
+          "source": { "element": "ship-handle" }, "target": { "element": "order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public bool Shipped { get; private set; }
+
+    public bool Cancelled { get; private set; }
+
+    public void Ship() => Shipped = true;
+
+    public void Cancel() => Cancelled = true;
+}
+```
+
+```csharp file src/Domain/OrderRecord.cs
+namespace Shop.Domain;
+
+public class OrderRecord(Guid id, bool shipped)
+{
+    public Guid Id { get; } = id;
+
+    public bool Shipped { get; } = shipped;
+}
+```
+
+```csharp file src/Domain/IOrderRepository.cs
+namespace Shop.Domain;
+
+public interface IOrderRepository
+{
+    Order Get(Guid id);
+
+    void Save(Order order);
+}
+```
+
+```csharp file src/Infrastructure/FileOrderRepository.cs
+using Shop.Domain;
+
+namespace Shop.Infrastructure;
+
+public class FileOrderRepository : IOrderRepository
+{
+    private readonly Dictionary<Guid, OrderRecord> _records = [];
+
+    public Order Get(Guid id) => new Order { Id = id };
+
+    public void Save(Order order) => _records[order.Id] = new OrderRecord(order.Id, order.Shipped);
+}
+```
+
+```csharp file src/Application/ShipOrderHandler.cs
+using Shop.Domain;
+
+namespace Shop.Application;
+
+public class ShipOrderHandler(IOrderRepository orders)
+{
+    public void Handle(Guid orderId)
+    {
+        var order = orders.Get(orderId);
+        order.Ship();
+        orders.Save(order);
+    }
+}
+```
+
+```csharp file src/Application/CancelOrderHandler.cs
+using Shop.Domain;
+
+namespace Shop.Application;
+
+public class CancelOrderHandler(IOrderRepository orders)
+{
+    public void Handle(Guid orderId)
+    {
+        var order = orders.Get(orderId);
+        order.Cancel();
+        orders.Save(order);
+    }
+}
+```
+
+```csharp file src/Application/OrdersFacade.cs
+namespace Shop.Application;
+
+public class OrdersFacade(ShipOrderHandler ship, CancelOrderHandler cancel)
+{
+    public void ShipOrder(Guid orderId) => ship.Handle(orderId);
+
+    public void CancelOrder(Guid orderId) => cancel.Handle(orderId);
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/CancelOrderHandler.cs:11", "messageContains": "`Handle` updates `Order`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
+## untyped-receiver-of-a-shared-name
+
+A property set on a loop's item the code doesn't type is a Domain class's only when no other type of the code has a property of the name. `RetagCommand` sets `Path` on each item of a list of its own private `Target` type, read through a LINQ call the reader doesn't type; `Document` and `Folder` have a `Path` too, so neither is updated. `RenameCommand` sets `Title` on an item of a list of `Document`s loaded the same way, and only `Document` has a `Title`, so it updates the document.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Docs.Domain",
+        "elements": [
+          { "id": "document", "type": "Class", "name": "Document" },
+          { "id": "folder", "type": "Class", "name": "Folder" },
+          { "id": "document-repository", "type": "Repository", "name": "IDocumentRepository", "typeRef": { "element": "document" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Docs.Application",
+        "elements": [
+          { "id": "documents", "type": "Service", "name": "DocumentService",
+            "children": [
+              { "id": "retag", "type": "Operation", "name": "Retag",
+                "children": [ { "id": "retag-prefix", "type": "Parameter", "name": "prefix", "typeRef": { "type": "string" } } ] },
+              { "id": "rename", "type": "Operation", "name": "Rename",
+                "children": [ { "id": "rename-title", "type": "Parameter", "name": "title", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "retag-queries-document", "type": "Query Entity Action",
+          "source": { "element": "retag" }, "target": { "element": "document" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Docs", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Document.cs
+namespace Docs.Domain;
+
+public class Document
+{
+    public string Path { get; set; } = "";
+
+    public string Title { get; set; } = "";
+}
+```
+
+```csharp file src/Domain/Folder.cs
+namespace Docs.Domain;
+
+public class Folder
+{
+    public string Path { get; set; } = "";
+}
+```
+
+```csharp file src/Domain/IDocumentRepository.cs
+namespace Docs.Domain;
+
+public interface IDocumentRepository
+{
+    List<Document> List();
+}
+```
+
+```csharp file src/Application/DocumentService.cs
+using Docs.Domain;
+
+namespace Docs.Application;
+
+public class DocumentService(IDocumentRepository documents)
+{
+    private readonly List<Target> _targets = [];
+
+    public void Retag(string prefix)
+    {
+        _ = documents.List();
+        foreach (var target in _targets.Where(x => x.Path.Length > 0))
+        {
+            target.Path = prefix + target.Path;
+        }
+    }
+
+    public void Rename(string title)
+    {
+        foreach (var document in documents.List().Where(x => x.Title.Length == 0))
+        {
+            document.Title = title;
+        }
+    }
+
+    private sealed class Target
+    {
+        public string Path { get; set; } = "";
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/DocumentService.cs:22", "messageContains": "`Rename` updates `Document`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
+## in-memory-objects-arent-created
+
+An object made with `new` only exists in memory until data access is handed it (user decision, 2026-12-11). `Describe` builds an `Order` and an `Agent` and adds the agent to a list of its own, to describe them: it creates neither. `Place` builds an `Order` and adds it to the orders repository: it creates one, reported where it makes it.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "agent", "type": "Class", "name": "Agent" },
+          { "id": "order-repository", "type": "Repository", "name": "IOrderRepository", "typeRef": { "element": "order" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "orders", "type": "Service", "name": "OrderService",
+            "children": [
+              { "id": "describe", "type": "Operation", "name": "Describe", "typeRef": { "type": "string" },
+                "children": [ { "id": "describe-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } } ] },
+              { "id": "place", "type": "Operation", "name": "Place",
+                "children": [ { "id": "place-id", "type": "Parameter", "name": "id", "typeRef": { "type": "guid" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+}
+
+public class Agent(string name)
+{
+    public string Name { get; } = name;
+}
+
+public interface IOrderRepository
+{
+    void Add(Order order);
+}
+```
+
+```csharp file src/Application/OrderService.cs
+using Shop.Domain;
+
+namespace Shop.Application;
+
+public class OrderService(IOrderRepository orders)
+{
+    public string Describe(Guid id)
+    {
+        var agents = new List<Agent>();
+        agents.Add(new Agent("bot"));
+        var draft = new Order { Id = id };
+        return $"{draft.Id} {agents.Count}";
+    }
+
+    public void Place(Guid id)
+    {
+        var order = new Order { Id = id };
+        orders.Add(order);
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/OrderService.cs:17", "messageContains": "`Place` creates `Order`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
+## held-names-read-from-accesses-only
+
+A method that names a property of the code's own holding a Domain class reads it, as a cast of a context's `DbSet` does; the text doesn't say whose property it names, so only what every property of the name holds counts, and a call is no access. `Notify` calls a library's `Groups(id)` and reads `board.Items`, where `Board.Groups` holds `Group`s and both `Board.Items` and `Basket.Items` hold different things: it reads none of them. `Count` reads `board.Cards`, which only `Board` has, holding `Card`s: it only reads, and is reported for querying `Card`.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Boards.Domain",
+        "elements": [
+          { "id": "group", "type": "Class", "name": "Group" },
+          { "id": "card", "type": "Class", "name": "Card" },
+          { "id": "item", "type": "Class", "name": "Item" },
+          { "id": "line", "type": "Class", "name": "Line" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Boards.Application",
+        "elements": [
+          { "id": "notifier", "type": "Service", "name": "BoardNotifier",
+            "children": [
+              { "id": "notify", "type": "Operation", "name": "Notify",
+                "children": [ { "id": "notify-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] },
+              { "id": "count", "type": "Operation", "name": "Count", "typeRef": { "type": "int" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Boards", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Board.cs
+namespace Boards.Domain;
+
+public class Group { }
+
+public class Card { }
+
+public class Item { }
+
+public class Line { }
+
+public class Board
+{
+    public List<Group> Groups { get; } = [];
+
+    public List<Item> Items { get; } = [];
+
+    public List<Card> Cards { get; } = [];
+}
+
+public class Basket
+{
+    public List<Line> Items { get; } = [];
+}
+```
+
+```csharp file src/Application/BoardNotifier.cs
+using Boards.Domain;
+using Microsoft.AspNetCore.SignalR;
+
+namespace Boards.Application;
+
+public class BoardNotifier(IHubContext<BoardHub> hub, Board board)
+{
+    public async Task Notify(string id)
+    {
+        var size = board.Items.Count;
+        await hub.Clients.Groups(id).SendAsync("changed", size);
+    }
+
+    public int Count() => board.Cards.Count;
+}
+
+public class BoardHub : Hub { }
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/BoardNotifier.cs:14", "messageContains": "`Count` only reads, querying `Card`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```

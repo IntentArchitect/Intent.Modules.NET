@@ -137,3 +137,58 @@ public class Order
   ]
 }
 ```
+
+## constant
+
+A C# `const` is a static member, though the language forbids writing `static` on it: `Order.MaxLines`, modelled as a static Attribute, is verified, and `Order.Prefix`, modelled as not static, is contradicted.
+
+```json case
+{ "phase": 1, "kinds": ["member.static"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-max-lines", "type": "Attribute", "name": "MaxLines", "static": true, "typeRef": { "type": "int" } },
+              { "id": "order-prefix", "type": "Attribute", "name": "Prefix", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.Domain/Order.cs
+namespace eShop.Ordering.Domain;
+
+public class Order
+{
+    public const int MaxLines = 10;
+
+    public const string Prefix = "ORD-";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.static", "element": "order-max-lines", "outcome": "verified", "expected": "true", "actual": "true", "at": "src/Ordering.Domain/Order.cs:5" },
+    { "kind": "member.static", "element": "order-prefix", "outcome": "contradicted", "expected": "false", "actual": "true", "at": "src/Ordering.Domain/Order.cs:7" }
+  ],
+  "findings": [
+    { "rule": "claim/member.static", "severity": "error", "subject": "order-prefix" },
+    { "rule": "claim/member.static", "count": 1 }
+  ]
+}
+```

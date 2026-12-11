@@ -78,7 +78,7 @@
     "Services": {
       "designer": "Services",
       "types": {
-        "DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true },
+        "DTO": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": true },
         "Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
         "Query": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
         "Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
@@ -86,7 +86,7 @@
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
         "Message": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false, "suffixes": ["Event", "IntegrationEvent"] },
         "Integration Command": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false, "suffixes": ["Command", "IntegrationCommand"] },
-        "Eventing DTO": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true },
+        "Eventing DTO": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": true },
         "Integration Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false },
         "Domain Event Handler": { "typeKinds": ["class", "module"], "states": ["method"], "typeParameters": false }
       }

@@ -43,7 +43,8 @@ internal static class TypeComparer
 
         if (model.IsCollection)
         {
-            if (CollectionItem(code, profile) is not { } item)
+            // Many of a type held by a key, a Dictionary<string, Order>, is a collection of them, less precisely stated.
+            if ((CollectionItem(code, profile) ?? KeyedItem(code, profile)) is not { } item)
             {
                 return false;
             }
@@ -202,6 +203,36 @@ internal static class TypeComparer
 
         var wrappers = (profile["nullable"]?["wrappers"] as JsonArray)?.Select(x => x!.GetValue<string>().Split('<')[0]) ?? [];
         return wrappers.Contains(code.Name) && code.Arguments.Count == 1 ? code.Arguments[0] : code;
+    }
+
+    /// <summary>Whether the code type is one of the profile's keyed collection forms (<c>Dictionary&lt;K, T&gt;</c>), nullability aside.</summary>
+    public static bool IsKeyedCollection(TypeRefNode code, JsonNode profile) => KeyedItem(WithoutNullable(code, profile), profile) is not null;
+
+    /// <summary>
+    /// The item type, when the code type is one of the profile's keyed collection forms (<c>keyedCollections</c>): the values it
+    /// holds by their keys, <c>Order</c> of a <c>Dictionary&lt;string, Order&gt;</c>, and the items of each value when it is a
+    /// collection of them, <c>Order</c> of a <c>Dictionary&lt;string, List&lt;Order&gt;&gt;</c>.
+    /// </summary>
+    private static TypeRefNode? KeyedItem(TypeRefNode code, JsonNode profile)
+    {
+        foreach (var form in (profile["keyedCollections"] as JsonArray)?.Select(x => x!.GetValue<string>()) ?? [])
+        {
+            var open = form.IndexOf('<');
+            if (open <= 0 || form[..open] != code.Name)
+            {
+                continue;
+            }
+
+            var parameters = form[(open + 1)..^1].Split(',', StringSplitOptions.TrimEntries);
+            var at = Array.IndexOf(parameters, "T");
+            if (at >= 0 && parameters.Length == code.Arguments.Count)
+            {
+                var value = WithoutNullable(code.Arguments[at], profile);
+                return CollectionItem(value, profile) ?? value;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>The item type, when the code type is one of the profile's collection forms.</summary>

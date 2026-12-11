@@ -3375,6 +3375,44 @@ export const api = {
 }
 ```
 
+## typescript-proxy-operation-angularjs-promise
+
+The same proxy written for AngularJS, whose `$q` promise is `ng.IPromise<T>`: an async wrapper of the TypeScript profile, as `Promise<T>` is, so the methods return what the model states.
+
+```json case
+{ "phase": "later", "base": "typescript-proxy-operation", "kinds": ["operation.returns"], "requirements": ["R2", "R28", "R42"], "packs": ["intent.core", "intent.typescript", "house.storefront"], "language": "typescript" }
+```
+
+```typescript file src/api/client.ts
+import type { ProductDto } from './types';
+
+declare const $http: { get<T>(path: string): ng.IPromise<{ data: T }> };
+
+export const api = {
+    // GET /api/products/{id}
+    getProductById(id: string): ng.IPromise<ProductDto | null> {
+        return $http.get<ProductDto | null>(`/api/products/${encodeURIComponent(id)}`).then(x => x.data);
+    },
+
+    // GET /api/products
+    listProducts(): ng.IPromise<ProductDto[]> {
+        return $http.get<ProductDto[]>('/api/products').then(x => x.data);
+    },
+};
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "api-get-product-by-id", "outcome": "verified", "expected": "ProductDto?", "at": "src/api/client.ts:7" },
+    { "kind": "operation.returns", "element": "api-list-products", "outcome": "verified", "expected": "ProductDto[]", "at": "src/api/client.ts:12" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 }
+  ]
+}
+```
+
 ## typescript-proxy-operation-contradicted
 
 `listProducts` resolves to one `ProductDto`, against the model's collection: contradicted.
@@ -3868,6 +3906,78 @@ public record OrderDto(Guid Id);
   ],
   "findings": [
     { "rule": "claim/operation.returns", "severity": "error", "subject": "get-order" }
+  ]
+}
+```
+
+## inherited-from-a-generic-base
+
+A class inherits its static loader from a generic base it gives itself to: `SolutionFile : PersistableBase<SolutionFile>` inherits `IList<TConcrete> LoadFromDirectory(string path)`, which for it returns an `IList<SolutionFile>`, as the model's operation states. The base's type parameter is bound to the argument the class gives it, for what the method returns and for its parameters' types, as a member's own type is.
+
+```json case
+{ "phase": 1, "kinds": ["operation.returns", "operation.parameters"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Workspace.Domain",
+        "elements": [
+          { "id": "solution-file", "type": "Class", "name": "SolutionFile",
+            "children": [
+              { "id": "solution-file-load", "type": "Operation", "name": "LoadFromDirectory", "static": true,
+                "typeRef": { "element": "solution-file", "collection": true },
+                "children": [
+                  { "id": "solution-file-load-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } }
+                ] },
+              { "id": "solution-file-merge", "type": "Operation", "name": "Merge",
+                "children": [
+                  { "id": "solution-file-merge-other", "type": "Parameter", "name": "other", "typeRef": { "element": "solution-file" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Workspace", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Workspace.Domain/PersistableBase.cs
+namespace Workspace.Domain;
+
+public abstract class PersistableBase<TConcrete> where TConcrete : PersistableBase<TConcrete>
+{
+    public static IList<TConcrete> LoadFromDirectory(string path) => [];
+
+    public void Merge(TConcrete other)
+    {
+    }
+}
+```
+
+```csharp file src/Workspace.Domain/SolutionFile.cs
+namespace Workspace.Domain;
+
+public class SolutionFile : PersistableBase<SolutionFile>
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "solution-file-load", "outcome": "verified", "at": "src/Workspace.Domain/PersistableBase.cs:5" },
+    { "kind": "operation.parameters", "element": "solution-file-merge", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 },
+    { "rule": "claim/operation.parameters", "count": 0 }
   ]
 }
 ```

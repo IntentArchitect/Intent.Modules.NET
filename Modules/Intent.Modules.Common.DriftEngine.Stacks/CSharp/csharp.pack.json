@@ -26,6 +26,7 @@
         "binary": ["byte[]"]
       },
       "collections": ["T[]", "List<T>", "IList<T>", "ICollection<T>", "IEnumerable<T>", "IReadOnlyList<T>", "IReadOnlyCollection<T>", "HashSet<T>", "ISet<T>", "IReadOnlySet<T>", "IQueryable<T>"],
+      "keyedCollections": ["Dictionary<K, T>", "IDictionary<K, T>", "IReadOnlyDictionary<K, T>", "SortedDictionary<K, T>", "SortedList<K, T>", "ConcurrentDictionary<K, T>", "ImmutableDictionary<K, T>"],
       "async": [{ "wrapper": "Task<T>", "void": true }, { "wrapper": "ValueTask<T>", "void": true }],
       "injectedParameters": ["CancellationToken", "ServerCallContext"],
       "containerFetches": [

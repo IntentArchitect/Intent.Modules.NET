@@ -10,8 +10,10 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Real;
 /// <summary>
 /// Runs the structure checks over a real codebase: its model exported through Intent's query tool in the fixture format,
 /// and its code read in place. The model and results stay on this machine (a client's code is never committed).
-/// Set DRIFTENGINE_REAL_MODEL (the export), DRIFTENGINE_REAL_OUTPUT (the application's output folder) and
-/// DRIFTENGINE_REAL_IN (the In globs, comma separated); the summary is written beside the export.
+/// Set DRIFTENGINE_REAL_MODEL (the export) and DRIFTENGINE_REAL_OUTPUT (the application's output folder); the summary is
+/// written beside the export. An adopted application's export carries its own Codebase Structure, and its solution, solution
+/// folders' and projects' folders as <c>folderPaths</c>; one with none takes DRIFTENGINE_REAL_IN (the In globs, comma
+/// separated) for the Drift Scope its adoption would add.
 /// </summary>
 public class RealStructureRunTests
 {
@@ -21,22 +23,27 @@ public class RealStructureRunTests
         var modelPath = Environment.GetEnvironmentVariable("DRIFTENGINE_REAL_MODEL");
         var output = Environment.GetEnvironmentVariable("DRIFTENGINE_REAL_OUTPUT");
         var globs = Environment.GetEnvironmentVariable("DRIFTENGINE_REAL_IN");
-        if (modelPath is null || output is null || globs is null)
+        if (modelPath is null || output is null)
         {
-            Assert.Skip("Set DRIFTENGINE_REAL_MODEL, DRIFTENGINE_REAL_OUTPUT and DRIFTENGINE_REAL_IN to run over a real codebase.");
+            Assert.Skip("Set DRIFTENGINE_REAL_MODEL and DRIFTENGINE_REAL_OUTPUT (and DRIFTENGINE_REAL_IN for a model with no Codebase Structure) to run over a real codebase.");
         }
 
-        // The codebase has no Drift Scope yet; the In rows stand for the one its adoption would add.
         var model = JsonNode.Parse(File.ReadAllText(modelPath))!;
-        var entries = new JsonArray(globs.Split(',', StringSplitOptions.TrimEntries).Select(x => (JsonNode)new JsonObject { ["Glob"] = x, ["Scope"] = "In" }).ToArray());
-        model["designers"]!["Codebase Structure"] = JsonNode.Parse($$"""
-            { "packages": [{ "id": "root", "name": "Root", "type": "Root Folder", "stereotypes": { "Drift Scope": { "Entries": {{entries.ToJsonString()}} } } }] }
-            """);
+        if (globs is not null)
+        {
+            // The codebase has no Drift Scope yet; the In rows stand for the one its adoption would add.
+            var entries = new JsonArray(globs.Split(',', StringSplitOptions.TrimEntries).Select(x => (JsonNode)new JsonObject { ["Glob"] = x, ["Scope"] = "In" }).ToArray());
+            model["designers"]!["Codebase Structure"] = JsonNode.Parse($$"""
+                { "packages": [{ "id": "root", "name": "Root", "type": "Root Folder", "stereotypes": { "Drift Scope": { "Entries": {{entries.ToJsonString()}} } } }] }
+                """);
+        }
 
+        var folderPaths = model["folderPaths"]?.AsObject().ToDictionary(x => x.Key, x => x.Value!.GetValue<string>()) ?? new Dictionary<string, string>();
         var before = GitStatus(output);
         var watch = Stopwatch.StartNew();
-        // A codebase's house pack (DRIFTENGINE_REAL_HOUSE, a single-file pack) comes last, so its conventions win.
-        var packs = new[] { "intent.domain", "intent.services" }.Select(x => Pack.Stock(x)!).ToList();
+        // As the Software Factory runs it (DriftEngineReport.StockPacks). A codebase's house pack (DRIFTENGINE_REAL_HOUSE, a
+        // single-file pack) comes last, so its conventions win.
+        var packs = new[] { "intent.domain", "intent.services", "intent.ui" }.Select(x => Pack.Stock(x)!).ToList();
         if (Environment.GetEnvironmentVariable("DRIFTENGINE_REAL_HOUSE") is { Length: > 0 } house)
         {
             packs.Add(Pack.Parse(JsonNode.Parse(File.ReadAllText(house))!));
@@ -44,12 +51,14 @@ public class RealStructureRunTests
 
         // Every stock extension, as the Software Factory runs it: the engine reads no language itself. It keeps the read, so a
         // second run over the unchanged code reuses it, as the Software Factory's next run does.
-        var input = new DriftInput(FixtureModel.Build(model), output, packs, StockExtensions.All) { KeepCode = true };
+        var designers = FixtureModel.Build(model, out var references);
+        var input = new DriftInput(designers, output, packs, StockExtensions.All) { KeepCode = true, References = references, FolderPaths = folderPaths };
         DriftEngine.ForgetKeptCode(output);
         var result = DriftEngine.Run(input);
         watch.Stop();
+        // DRIFTENGINE_REAL_ONCE=1 leaves the second run out, for a quicker comparison of one change's first run.
         var again = Stopwatch.StartNew();
-        var second = DriftEngine.Run(input);
+        var second = Environment.GetEnvironmentVariable("DRIFTENGINE_REAL_ONCE") == "1" ? result : DriftEngine.Run(input);
         again.Stop();
         var kept = Memory();
         DriftEngine.ForgetKeptCode(output);

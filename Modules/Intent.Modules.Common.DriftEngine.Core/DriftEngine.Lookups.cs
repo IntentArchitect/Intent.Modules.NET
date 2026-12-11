@@ -1,3 +1,4 @@
+using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Scope;
 
@@ -187,6 +188,30 @@ public sealed partial class DriftEngine
 
     /// <summary>Stands for an element with no name, which no name equals.</summary>
     private const string NoName = "\0";
+
+    private Dictionary<string, (List<IElement> Elements, Dictionary<string, IElement> ByName)>? _typedElements;
+
+    /// <summary>
+    /// A designer's elements with a <c>type.exists</c> claim, in the model's order, and the first of each name; rebuilt after a
+    /// claim is added. A <c>type.generalization</c> claim looks its base up among them, which walked the whole model per claim.
+    /// </summary>
+    private (List<IElement> Elements, Dictionary<string, IElement> ByName) TypedElements(string designer)
+    {
+        _typedElements ??= new Dictionary<string, (List<IElement>, Dictionary<string, IElement>)>(StringComparer.Ordinal);
+        if (!_typedElements.TryGetValue(designer, out var typed))
+        {
+            var elements = Elements(designer).Where(x => ClaimOn(designer, x, "type.exists") is not null).ToList();
+            var byName = new Dictionary<string, IElement>(StringComparer.Ordinal);
+            foreach (var element in elements)
+            {
+                byName.TryAdd(element.Name, element);
+            }
+
+            _typedElements[designer] = typed = (elements, byName);
+        }
+
+        return typed;
+    }
 
     private Dictionary<MemberNode, TypeNode>? _ownerOfMember;
 

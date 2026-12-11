@@ -442,7 +442,8 @@ internal static class CSharpReader
                 case FieldDeclarationSyntax field:
                     foreach (var variable in field.Declaration.Variables)
                     {
-                        yield return (new MemberNode { Name = variable.Identifier.Text, Kind = "field", Type = TypeRef(field.Declaration.Type), IsStatic = field.Modifiers.Any(SyntaxKind.StaticKeyword), Attributes = AttributesOf(field.AttributeLists, file), Access = AccessOf(field.Modifiers, type), Modifiers = ModifiersOf(field.Modifiers), Value = ValueOf(variable.Initializer, file), At = SpanOf(field, file), TextOf = () => Canonical(field) }, variable.Initializer);
+                        // A constant is a static member, though C# forbids writing static on it.
+                        yield return (new MemberNode { Name = variable.Identifier.Text, Kind = "field", Type = TypeRef(field.Declaration.Type), IsStatic = field.Modifiers.Any(SyntaxKind.StaticKeyword) || field.Modifiers.Any(SyntaxKind.ConstKeyword), Attributes = AttributesOf(field.AttributeLists, file), Access = AccessOf(field.Modifiers, type), Modifiers = ModifiersOf(field.Modifiers), Value = ValueOf(variable.Initializer, file), At = SpanOf(field, file), TextOf = () => Canonical(field) }, variable.Initializer);
                     }
 
                     break;
@@ -637,6 +638,9 @@ internal static class CSharpReader
                 return new TypeRefNode { Text = text, Name = generic.Identifier.Text, QualifiedName = generic.Identifier.Text, Arguments = generic.TypeArgumentList.Arguments.Select(TypeRef).ToList(), Language = CSharpLanguage.LanguageName };
             case IdentifierNameSyntax identifier:
                 return new TypeRefNode { Text = text, Name = identifier.Identifier.Text, QualifiedName = identifier.Identifier.Text, Language = CSharpLanguage.LanguageName };
+            case TupleTypeSyntax:
+                // (ToolCallRef[]? Refs, string? Intention) names no type a designer can give a member.
+                return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Unnamed = true, Language = CSharpLanguage.LanguageName };
             default:
                 return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Language = CSharpLanguage.LanguageName };
         }

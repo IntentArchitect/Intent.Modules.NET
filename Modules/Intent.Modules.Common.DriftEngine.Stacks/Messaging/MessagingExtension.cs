@@ -187,7 +187,7 @@ internal sealed record CarriedType(IElement Type, IReadOnlyList<IAssociationEnd>
         var queue = new Queue<IElement>([message]);
         while (queue.TryDequeue(out var current))
         {
-            foreach (var type in Fields(current).Select(x => x.TypeReference.Element).OfType<IElement>().Where(x => Fields(x).Any()).DistinctBy(x => x.Id))
+            foreach (var type in Fields(current).Select(TypeOf).OfType<IElement>().Where(x => Fields(x).Any()).DistinctBy(x => x.Id))
             {
                 yield return (type, current);
                 if (seen.Add(type.Id))
@@ -198,8 +198,29 @@ internal sealed record CarriedType(IElement Type, IReadOnlyList<IAssociationEnd>
         }
     }
 
-    /// <summary>An element's fields: its children with a type.</summary>
-    public static IEnumerable<IElement> Fields(IElement element) => element.ChildElements.Where(x => x.TypeReference?.Element is not null);
+    /// <summary>An element's fields: its children with a type, one Intent can't load included (<see cref="Unloadable"/>).</summary>
+    public static IEnumerable<IElement> Fields(IElement element) => element.ChildElements.Where(x => Unloadable(x) || x.TypeReference?.Element is not null);
+
+    /// <summary>The element a field's type names; null for none, and for one Intent can't load (<see cref="Unloadable"/>).</summary>
+    public static IElement? TypeOf(IElement field) => Unloadable(field) ? null : field.TypeReference?.Element as IElement;
+
+    /// <summary>
+    /// Intent can't load the field's type: a type of a module this application doesn't install, as Intent.Common.CSharp's
+    /// <c>Dictionary&lt;TKey,TValue&gt;</c> typing another application's message field is to an application without it. The
+    /// field is still one of the element's, by its name, and its type isn't read, so the rest of the copies are checked.
+    /// </summary>
+    public static bool Unloadable(IElement field)
+    {
+        try
+        {
+            _ = field.TypeReference?.Element;
+            return false;
+        }
+        catch (Intent.Exceptions.ElementException)
+        {
+            return true;
+        }
+    }
 }
 
 /// <summary>
@@ -331,17 +352,21 @@ internal sealed class MessageCopyReader : IClaimReader
             return ClaimReading.CantVerify("blocked", $"`{handler.Name}` takes no type of the code named `{message.Name}`, so there is no copy to read.");
         }
 
-        var modelled = message.ChildElements.Where(x => x.TypeReference?.Element is not null)
+        var modelled = CarriedType.Fields(message)
             .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(x => x.Key, x => x.First().TypeReference, StringComparer.OrdinalIgnoreCase);
+            .ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
         var problems = new List<string>();
         foreach (var property in copy.Members.Where(x => x.Kind == "property" && x.Access == "public" && !x.IsStatic))
         {
-            if (!modelled.TryGetValue(property.Name, out var sent))
+            if (!modelled.TryGetValue(property.Name, out var field))
             {
                 problems.Add($"`{property.Name}` isn't one of its modelled properties");
             }
-            else if (property.Type is { } type && !context.TypeMatches(sent, type) && !(sent.Element is { SpecializationType: "Enum" } && NameOrNumber(type)))
+            else if (CarriedType.Unloadable(field))
+            {
+                continue;
+            }
+            else if (field.TypeReference is var sent && property.Type is { } type && !context.TypeMatches(sent, type) && !(sent.Element is { SpecializationType: "Enum" } && NameOrNumber(type)))
             {
                 problems.Add($"`{property.Name}` is `{type.Text}` in the copy and `{sent.Element!.Name}{(sent.IsCollection ? "[]" : "")}` in the model");
             }
@@ -378,7 +403,7 @@ internal sealed class MessageCopyReader : IClaimReader
             var queue = new Queue<(IElement Element, TypeNode Copy)>([(message, messageCopy)]);
             while (queue.TryDequeue(out var current))
             {
-                foreach (var next in CarriedType.Fields(current.Element).Select(x => x.TypeReference.Element).OfType<IElement>().Where(x => CarriedType.Fields(x).Any()).DistinctBy(x => x.Id))
+                foreach (var next in CarriedType.Fields(current.Element).Select(CarriedType.TypeOf).OfType<IElement>().Where(x => CarriedType.Fields(x).Any()).DistinctBy(x => x.Id))
                 {
                     foreach (var copy in Named(context.Code, current.Copy, next.Name))
                     {
@@ -401,7 +426,7 @@ internal sealed class MessageCopyReader : IClaimReader
             return ClaimReading.CantVerify("blocked", $"No copy of a message that carries `{type.Name}` names a type of the code called `{type.Name}`, so there is no copy to read.");
         }
 
-        var fields = CarriedType.Fields(type).GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First().TypeReference, StringComparer.OrdinalIgnoreCase);
+        var fields = CarriedType.Fields(type).GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
         var what = type.Package?.Name is { } owner ? $"the {type.SpecializationType} of `{owner}`" : $"the {type.SpecializationType}";
         var differences = new List<string>();
         foreach (var (copy, carrier) in copies)
@@ -409,11 +434,12 @@ internal sealed class MessageCopyReader : IClaimReader
             var problems = new List<string>();
             foreach (var property in Properties(context.Code, copy))
             {
-                if (!fields.TryGetValue(property.Name, out var field))
+                if (!fields.TryGetValue(property.Name, out var element))
                 {
                     problems.Add($"`{property.Name}` isn't one of its fields");
                 }
-                else if (property.Type is { } propertyType && !context.TypeMatches(field, propertyType) && !(field.Element is { SpecializationType: "Enum" } && NameOrNumber(propertyType)))
+                else if (!CarriedType.Unloadable(element) && element.TypeReference is var field
+                         && property.Type is { } propertyType && !context.TypeMatches(field, propertyType) && !(field.Element is { SpecializationType: "Enum" } && NameOrNumber(propertyType)))
                 {
                     problems.Add($"`{property.Name}` is `{propertyType.Text}` in the copy and `{field.Element!.Name}{(field.IsCollection ? "[]" : "")}` in the model");
                 }
@@ -878,7 +904,33 @@ internal static class MessageCode
     public static bool Makes(MemberNode member, Func<TypeRefNode, bool> isMessage) =>
         member.Kind == "method" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared));
 
-    private static TypeNode? Declaring(CodeGraph code, MemberNode member) => code.Types.FirstOrDefault(x => x.Members.Contains(member));
+    /// <summary>
+    /// Each member's type: the first in the graph whose members include it, by the record's equality as a list's
+    /// <c>Contains</c> finds it, found once per run rather than by scanning every type's members for each element.
+    /// </summary>
+    private sealed class DeclaringTypes
+    {
+        public required Dictionary<MemberNode, TypeNode> Of { get; init; }
+    }
+
+    private static TypeNode? Declaring(CodeGraph code, MemberNode member)
+    {
+        if (code.Get<DeclaringTypes>() is not { } known)
+        {
+            var of = new Dictionary<MemberNode, TypeNode>();
+            foreach (var type in code.Types)
+            {
+                foreach (var each in type.Members)
+                {
+                    of.TryAdd(each, type);
+                }
+            }
+
+            code.Set(known = new DeclaringTypes { Of = of });
+        }
+
+        return known.Of.GetValueOrDefault(member);
+    }
 
     public static string NotFound(ClaimContext context, IElement source, MessageLink link) => source is IAssociationEnd subscription
         ? $"No method takes `{subscription.TypeReference?.Element?.Name}`, so what `{context.Owner(subscription)?.Name}` {link.Verb} can't be read."
@@ -896,6 +948,45 @@ internal static class MessageCode
     /// <returns>Each raising call, the call in the member that leads to it, and the type whose method makes it.</returns>
     public static IEnumerable<(CallNode Root, CallNode Call, TypeNode In)> Raising(CodeGraph code, TypeNode type, MemberNode member, Func<TypeRefNode, bool> isMessage)
     {
+        foreach (var handing in Handings(code, type, member))
+        {
+            if (handing.Arguments.Any(a => a.Messages.Any(c => isMessage(c) && HandsOn(code, handing.In, handing.Member, handing.Call, a.Index, c))))
+            {
+                yield return (handing.Root, handing.Call, handing.In);
+            }
+        }
+    }
+
+    /// <summary>
+    /// A call in what a unit reaches that hands an argument which may be a message on (<see cref="MessagesOf"/>), with the
+    /// unit's own call that leads to it, the type and method it is in, and each such argument's place and the messages it may be.
+    /// </summary>
+    private sealed record Handing(CallNode Root, CallNode Call, TypeNode In, MemberNode Member, IReadOnlyList<(int Index, IReadOnlyList<TypeRefNode> Messages)> Arguments);
+
+    /// <summary>Each unit's <see cref="Handing"/>s, in the order <see cref="Raising"/> meets them, found once per run.</summary>
+    private sealed class HandingsOf
+    {
+        public Dictionary<(TypeNode Type, MemberNode Member), IReadOnlyList<Handing>> Of { get; } = [];
+    }
+
+    /// <summary>
+    /// What the method, and the code's own methods it calls in turn, hand on that may be a message, nearest first: the walk
+    /// and the types each argument may be are the same whatever message a link names, so they are worked out once per unit and
+    /// run, and each link only tests its message against them. A handler's code reached by a hundred links is walked once.
+    /// </summary>
+    private static IReadOnlyList<Handing> Handings(CodeGraph code, TypeNode type, MemberNode member)
+    {
+        if (code.Get<HandingsOf>() is not { } known)
+        {
+            code.Set(known = new HandingsOf());
+        }
+
+        if (known.Of.TryGetValue((type, member), out var found))
+        {
+            return found;
+        }
+
+        var handings = new List<Handing>();
         var seen = new HashSet<MemberNode> { member };
         var queue = new Queue<(TypeNode Type, MemberNode Member, CallNode? Root)>([(type, member, null)]);
         while (queue.TryDequeue(out var current))
@@ -904,9 +995,12 @@ internal static class MessageCode
             {
                 var root = current.Root ?? call;
                 var own = current.Root is null;
-                if (call.Arguments.Select((x, i) => (Value: x, Index: i)).Any(a => MessagesOf(code, current.Type, a.Value, own).Any(c => isMessage(c) && HandsOn(code, current.Type, current.Member, call, a.Index, c))))
+                var arguments = call.Arguments.Select((x, i) => (Index: i, Messages: (IReadOnlyList<TypeRefNode>)MessagesOf(code, current.Type, x, own).ToList()))
+                    .Where(x => x.Messages.Count > 0)
+                    .ToList();
+                if (arguments.Count > 0)
                 {
-                    yield return (root, call, current.Type);
+                    handings.Add(new Handing(root, call, current.Type, current.Member, arguments));
                 }
 
                 foreach (var body in Runs(code, current.Type, call).Where(x => seen.Add(x.Member)))
@@ -915,6 +1009,8 @@ internal static class MessageCode
                 }
             }
         }
+
+        return known.Of[(type, member)] = handings;
     }
 
     /// <summary>

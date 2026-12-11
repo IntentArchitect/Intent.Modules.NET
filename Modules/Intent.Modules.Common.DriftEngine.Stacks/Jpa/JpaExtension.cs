@@ -40,6 +40,9 @@ internal sealed class JpaDetector : ICodeReader
         if (mapped.Count > 0)
         {
             graph.Set(new JpaCode(mapped));
+            // JPA tracks what it maps: a child added to a loaded entity's cascading collection is persisted with it, and an
+            // orphan removed from one deleted.
+            graph.Tracked.UnionWith(mapped);
         }
     }
 }

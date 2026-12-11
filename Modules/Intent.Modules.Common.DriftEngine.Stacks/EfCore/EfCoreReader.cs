@@ -41,6 +41,29 @@ internal sealed class EfCoreReader : ICodeReader
         {
             graph.Set(model);
             Unmapped(graph, model);
+            Tracked(graph, model);
+        }
+    }
+
+    /// <summary>
+    /// What EF tracks (<see cref="CodeGraph.Tracked"/>): each entity a context or configuration maps, each owned type, and,
+    /// as EF discovers them, the types their navigations reach, so a new child added to a loaded order's items is inserted
+    /// with it.
+    /// </summary>
+    private static void Tracked(CodeGraph graph, EfCoreModel model)
+    {
+        var names = model.Entities.Keys.Concat(model.Owned.Keys).Concat(model.Contexts.Values.SelectMany(x => x.Entities)).ToHashSet(StringComparer.Ordinal);
+        var queue = new Queue<TypeNode>(graph.Types.Where(x => x.Kind is "class" or "record" && names.Contains(x.Name) && graph.Tracked.Add(x)));
+        while (queue.TryDequeue(out var type))
+        {
+            foreach (var member in graph.MembersOf(type).Where(x => x.Kind == "property" && x.Type is not null))
+            {
+                var held = member.Type!.IsArray || member.Type.Arguments.Count == 1 ? member.Type.Arguments[0] : member.Type;
+                if (graph.TypeFor(held, type) is { Kind: "class" or "record" } reached && graph.Tracked.Add(reached))
+                {
+                    queue.Enqueue(reached);
+                }
+            }
         }
     }
 

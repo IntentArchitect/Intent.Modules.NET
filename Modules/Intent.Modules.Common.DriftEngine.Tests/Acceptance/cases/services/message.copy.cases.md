@@ -136,6 +136,78 @@ public class OrderStatusChangedToPaidIntegrationEventHandler : IIntegrationEvent
 }
 ```
 
+## subscriber-copy-field-type-not-loaded
+
+The subscribed message's `Tags` field is typed with a type Intent can't load in this application: a library type whose module only the publishing application installs, as Intent.Common.CSharp's `Dictionary<TKey,TValue>`. The field is still one of the message's, by its name, and its type isn't read, so the copy, which has `Tags`, is checked as before and verified; the messaging extension no longer fails, and leaves no copy unchecked.
+
+```json case
+{ "phase": "later", "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Webhooks.API",
+        "elements": [
+          { "id": "paid-handler", "type": "Integration Event Handler", "name": "OrderStatusChangedToPaidIntegrationEventHandler" }
+        ]
+      }],
+      "associations": [
+        { "id": "handler-subscribes-paid", "type": "Subscribe Integration Event",
+          "source": { "element": "paid-handler" }, "target": { "element": "status-changed-to-paid" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Webhooks", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "ordering-eventing", "name": "Ordering.Eventing", "type": "Eventing Package",
+        "elements": [
+          { "id": "status-changed-to-paid", "type": "Message", "name": "OrderStatusChangedToPaidIntegrationEvent",
+            "children": [
+              { "id": "status-changed-to-paid-order-id", "type": "Property", "name": "OrderId", "typeRef": { "type": "int" } },
+              { "id": "status-changed-to-paid-tags", "type": "Property", "name": "Tags", "typeRef": { "type": "Dictionary", "unloadable": true } }
+            ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEvent.cs
+namespace Webhooks.API.IntegrationEvents;
+
+public record OrderStatusChangedToPaidIntegrationEvent(int OrderId, Dictionary<string, string> Tags) : IntegrationEvent;
+```
+
+```csharp file src/Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEventHandler.cs
+namespace Webhooks.API.IntegrationEvents;
+
+public class OrderStatusChangedToPaidIntegrationEventHandler : IIntegrationEventHandler<OrderStatusChangedToPaidIntegrationEvent>
+{
+    public Task Handle(OrderStatusChangedToPaidIntegrationEvent @event) => Task.CompletedTask;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "handler-subscribes-paid", "outcome": "verified",
+      "at": "src/Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEvent.cs:3" }
+  ],
+  "findings": [
+    { "rule": "config/pluginFailed", "count": 0 }
+  ]
+}
+```
+
 ## subscriber-copy-beside-own-messages
 
 Ordering owns and models `OrderStartedIntegrationEvent`, and subscribes to OrderProcessor's `GracePeriodConfirmedIntegrationEvent`, which a referenced package models, through its own copy of the name. Both derive from `IntegrationEvent`, so the copy is a member of the family Ordering's own message teaches, and it is the referenced message: it isn't reported as a message the diagram doesn't show. The adapted code is eShop's `Ordering.API`.

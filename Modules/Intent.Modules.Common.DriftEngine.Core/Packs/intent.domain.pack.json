@@ -66,7 +66,7 @@
         "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": false },
         "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"], "typeParameters": false },
         "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
-        "Data Contract": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": true }
+        "Data Contract": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": true }
       }
     }
   }

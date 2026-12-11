@@ -61,6 +61,14 @@ public sealed class TypeRefNode
     public bool IsFunction { get; init; }
 
     /// <summary>
+    /// A type written in place that no name stands for, so no designer can give a member it: C#'s tuple
+    /// <c>(Guid Id, string Name)</c>, and TypeScript's function type, tuple, intersection, <c>typeof x</c>, and mapped,
+    /// conditional and indexed types. An object type written in place isn't one (<see cref="IsAnonymous"/>): a modelled type
+    /// of its shape states it.
+    /// </summary>
+    public bool Unnamed { get; init; }
+
+    /// <summary>
     /// The language it is written in, as its reader says: it is compared under that language's profile, so one run reads
     /// several languages. Null: the run's primary language.
     /// </summary>
@@ -1273,6 +1281,14 @@ public sealed class CodeGraph
     /// it isn't drift (user, 2026-11-14).
     /// </summary>
     public Dictionary<MemberNode, string> Unmodellable { get; } = [];
+
+    /// <summary>
+    /// The types a framework writes back as its unit of work commits, by tracking what is loaded: an object-relational mapper's
+    /// entities and owned types (EF Core's, JPA's). A new object added to, or set on, one's navigation is inserted with it, and
+    /// one removed from it deleted, so a reading of what code does to them counts those as creates and deletes. Elsewhere a
+    /// new object, or a list it is added to, is only in memory until data access is handed it. A framework's reader adds them.
+    /// </summary>
+    public HashSet<TypeNode> Tracked { get; } = [];
 
     /// <summary>
     /// The members a framework's reader knows a link states, not a member, each with the link's name: a Blazor component's

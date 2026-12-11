@@ -282,7 +282,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             Field = sourced ? FieldRead(bare, before) : null,
             // An awaited call's value is what the call gives once awaited: await factory.MakeAsync(id) is MakeAsync's, and so is
             // await factory.MakeAsync(id).ConfigureAwait(false).
-            Call = sourced && (bare is AwaitExpressionSyntax awaited ? Bare(Configured(awaited.Expression)) : bare) is InvocationExpressionSyntax invocation ? Call(invocation) : null,
+            Call = sourced && Invoked(bare is AwaitExpressionSyntax awaited ? Bare(Configured(awaited.Expression)) : bare) is { } invocation ? Call(invocation) : null,
             Trimmed = sourced ? Trimmed(bare, before) : null,
             Local = sourced && bare is IdentifierNameSyntax read ? LocalName(read, before) : null,
             IndexedOf = sourced && bare is ElementAccessExpressionSyntax { ArgumentList.Arguments: [var index] } element
@@ -538,6 +538,18 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             : awaited;
 
     /// <summary>What a value is under its parentheses, casts, <c>as</c> and <c>!</c>, none of which change its text.</summary>
+    /// <summary>
+    /// The call a value is the result of: the invocation itself, or the one a <c>?.</c> chain ends in, whose result the chain is
+    /// when what it starts from isn't null (<c>dto.Types?.Select(x =&gt; new TeamWorkItemType(x.Id)).ToList()</c> is
+    /// <c>ToList</c>'s).
+    /// </summary>
+    private static InvocationExpressionSyntax? Invoked(ExpressionSyntax expression) => expression switch
+    {
+        InvocationExpressionSyntax invocation => invocation,
+        ConditionalAccessExpressionSyntax conditional => Invoked(conditional.WhenNotNull),
+        _ => null
+    };
+
     private static ExpressionSyntax Bare(ExpressionSyntax expression) => expression switch
     {
         ParenthesizedExpressionSyntax parenthesized => Bare(parenthesized.Expression),

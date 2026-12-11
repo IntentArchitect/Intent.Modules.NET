@@ -269,10 +269,10 @@ public final class OrderStatus {
 
 ## data-contract-as-struct
 
-A Data Contract is a class or a record. `Money` is a `struct`: found, and reported as the wrong kind (R11, R41).
+A Data Contract is a class, a record or a struct (user decision, 2026-12-11), as a DTO and an Eventing DTO are. `Money` is a `struct`, so its kind is verified.
 
 ```json case
-{ "phase": 1, "kinds": ["type.exists", "type.kind"], "requirements": ["R11", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+{ "phase": 1, "kinds": ["type.exists", "type.kind"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
 ```
 
 ```json model
@@ -310,11 +310,72 @@ public struct Money
 {
   "claims": [
     { "kind": "type.exists", "element": "money", "outcome": "verified", "at": "src/Domain/Contracts/Money.cs:3" },
-    { "kind": "type.kind", "element": "money", "outcome": "contradicted", "expected": "class, record", "actual": "struct",
+    { "kind": "type.kind", "element": "money", "outcome": "verified", "expected": "class, record, struct", "actual": "struct",
       "at": "src/Domain/Contracts/Money.cs:3" }
+  ]
+}
+```
+
+## dto-as-struct
+
+A DTO may be a `struct`: `PriceDto` is a `readonly record struct`, verified. `OrderDto` is an interface, which no DTO is, so it is reported as the wrong kind.
+
+```json case
+{ "phase": 1, "kinds": ["type.exists", "type.kind"], "requirements": ["R2", "R11", "R41"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "price-dto", "type": "DTO", "name": "PriceDto",
+            "children": [
+              { "id": "price-dto-amount", "type": "DTO-Field", "name": "Amount", "typeRef": { "type": "decimal" } }
+            ] },
+          { "id": "order-dto", "type": "DTO", "name": "OrderDto",
+            "children": [
+              { "id": "order-dto-id", "type": "DTO-Field", "name": "Id", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/PriceDto.cs
+namespace Shop.Application;
+
+public readonly record struct PriceDto(decimal Amount);
+```
+
+```csharp file src/Application/OrderDto.cs
+namespace Shop.Application;
+
+public interface OrderDto
+{
+    Guid Id { get; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.kind", "element": "price-dto", "outcome": "verified", "expected": "class, record, struct", "actual": "struct",
+      "at": "src/Application/PriceDto.cs:3" },
+    { "kind": "type.kind", "element": "order-dto", "outcome": "contradicted", "expected": "class, record, struct", "actual": "interface",
+      "at": "src/Application/OrderDto.cs:3" }
   ],
   "findings": [
-    { "rule": "claim/type.kind", "severity": "error", "subject": "money", "messageContains": "Money" }
+    { "rule": "claim/type.kind", "severity": "error", "subject": "order-dto" },
+    { "rule": "claim/type.kind", "count": 1 }
   ]
 }
 ```

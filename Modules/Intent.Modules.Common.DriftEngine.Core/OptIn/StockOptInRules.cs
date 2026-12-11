@@ -155,6 +155,8 @@ internal sealed class UnmodelledType : IOptInRule
 /// element type can state (its convention's <c>states</c>) that no claim located; and whatever a designer's <c>members</c>
 /// conventions find inside located types. Overrides, the members every type has, and a record's primary constructor (its
 /// declaration) are never reported; nor, where the language profile names <c>accessors</c>, a located field's accessors; nor
+/// a member typed, or taking a parameter typed, by a type no name stands for, a tuple or a function type written in place
+/// (<see cref="TypeRefNode.Unnamed"/>), which no designer can give it; nor
 /// a member a framework reader knows no designer can state (<see cref="CodeGraph.Unmodellable"/>), or the element's type can't
 /// (<see cref="CodeGraph.Unstatable"/>, a Proxy's method that sends no request), nor one a link states
 /// (<see cref="CodeGraph.StatedByLink"/>, a Blazor component's injected service). Where the element type's convention says
@@ -207,6 +209,7 @@ internal sealed class UnmodelledMember : IOptInRule
             {
                 if (!states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
                     ownParameters.Count > 0 && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => Mentions(x, ownParameters)) ||
+                    member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(Unnamed) ||
                     memberTypes is not null && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => TypedByOther(context, x, type, memberTypes)) ||
                     member is { Kind: "constructor", IsPrimary: true } && type.Kind == "record" || member.Kind == "method" && located.Contains(member.Name) ||
                     context.IsLocated(member) || context.Code.Unmodellable.ContainsKey(member) ||
@@ -253,6 +256,12 @@ internal sealed class UnmodelledMember : IOptInRule
     /// <summary>The type is one of the names, or is written of one: <c>T</c> and <c>IReadOnlyList&lt;T&gt;</c> mention <c>T</c>.</summary>
     private static bool Mentions(TypeRefNode? type, IReadOnlyList<string> names) =>
         type is not null && (names.Contains(type.Name) || type.Arguments.Concat(type.Union).Any(x => Mentions(x, names)));
+
+    /// <summary>
+    /// The type is, or is written of, a type no name stands for (<see cref="TypeRefNode.Unnamed"/>): a tuple, a function type,
+    /// an intersection. No designer can give a member one, so such a member isn't asked for.
+    /// </summary>
+    private static bool Unnamed(TypeRefNode? type) => type is not null && (type.Unnamed || type.Arguments.Concat(type.Union).Any(Unnamed));
 
     /// <summary>
     /// The type, or one it is written of, is code the model describes with an element whose type isn't one of

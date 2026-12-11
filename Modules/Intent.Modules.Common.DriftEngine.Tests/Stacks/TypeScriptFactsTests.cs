@@ -727,6 +727,37 @@ public class TypeScriptFactsTests
         pick.Parameters.ShouldHaveSingleItem().Type!.Name.ShouldBe("string");
     }
 
+    [Fact]
+    public void A_dotted_namespace_declares_its_types_in_each_namespace_it_names()
+    {
+        // namespace App.Events { ... } is namespace Events inside namespace App, as an AngularJS application written to one
+        // outFile declares each of its files' types; it was read as declaring nothing.
+        var graph = ReadAll(
+        [
+            ("tsconfig.json", """{ "compilerOptions": { "strict": true, "outFile": "app.js" } }"""),
+            ("App/Events/OrderPlaced.ts", """
+                namespace App.Events {
+                    export class OrderPlaced {
+                        constructor(public orderId: string) {}
+                    }
+                }
+                """),
+            ("App/Dtos/OrderDto.ts", """
+                namespace App.Dtos.Generated {
+                    export interface OrderDto { id: string; total: number; }
+                    export enum OrderStatus { Draft, Paid }
+                }
+                """)
+        ]);
+
+        var placed = graph.Types.Single(x => x.Name == "OrderPlaced");
+        placed.Kind.ShouldBe("class");
+        placed.Namespace.ShouldEndWith(".App.Events");
+        graph.Types.Single(x => x.Name == "OrderDto").Namespace.ShouldEndWith(".App.Dtos.Generated");
+        graph.Types.Single(x => x.Name == "OrderDto").Members.Select(x => x.Name).ShouldBe(["id", "total"]);
+        graph.Types.Single(x => x.Name == "OrderStatus").Kind.ShouldBe("enum");
+    }
+
     private sealed class NoNode : INodeRunner
     {
         public NodeRun Run(string script, IReadOnlyList<string> arguments) => new(null, "Node.js isn't on the path.");

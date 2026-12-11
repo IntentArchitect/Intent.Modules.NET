@@ -36,6 +36,25 @@ internal static class TypeParameters
     }
 
     /// <summary>
+    /// A type the member states, what it returns or a parameter's, as the type a model's element is located as sees it: each
+    /// type parameter of a generic base it inherits the member from is the argument the owner's bases give it
+    /// (<c>ApplicationPersistable : PersistableBase&lt;ApplicationPersistable&gt;</c> inherits <c>IList&lt;TConcrete&gt;
+    /// LoadFromDirectory(...)</c> as returning an <c>IList&lt;ApplicationPersistable&gt;</c>). The type itself when it names none.
+    /// </summary>
+    /// <param name="owner">The type the member's owner element is located as; null when nothing located it.</param>
+    public static TypeRefNode Bind(CodeGraph graph, TypeNode? owner, MemberNode member, TypeRefNode type)
+    {
+        if (owner is null || owner.Members.Contains(member))
+        {
+            return type;
+        }
+
+        var parameters = new HashSet<string>(StringComparer.Ordinal);
+        var bindings = Bindings(graph, owner, member, parameters);
+        return Names(type, parameters) ? Substitute(type, bindings) : type;
+    }
+
+    /// <summary>
     /// What the owner's bases bind the type parameters of the type declaring the member to, walking from the owner to that
     /// type; the type parameters of every type on the way are added to <paramref name="parameters"/>. With no owner, or a member
     /// the owner doesn't reach, the declaring type's own parameters, unbound.
@@ -92,6 +111,18 @@ internal static class TypeParameters
 
     private static bool IsParameter(TypeRefNode type) => type is { IsArray: false, Arguments.Count: 0 } && type.QualifiedName == type.Name;
 
+    /// <summary>The type with each of the parameters replaced by the argument at its place, as a generic type given them reads it.</summary>
+    public static TypeRefNode Substitute(TypeRefNode type, IReadOnlyList<string> parameters, IReadOnlyList<TypeRefNode> arguments)
+    {
+        var bindings = new Dictionary<string, TypeRefNode>(StringComparer.Ordinal);
+        for (var i = 0; i < parameters.Count && i < arguments.Count; i++)
+        {
+            bindings[parameters[i]] = arguments[i];
+        }
+
+        return Substitute(type, bindings);
+    }
+
     /// <summary>The type with each type parameter the bindings give replaced by its argument, its nullability kept.</summary>
     private static TypeRefNode Substitute(TypeRefNode type, IReadOnlyDictionary<string, TypeRefNode> bindings)
     {
@@ -137,6 +168,7 @@ internal static class TypeParameters
         Union = type.Union,
         Literal = type.Literal,
         IsAnonymous = type.IsAnonymous,
+        Unnamed = type.Unnamed,
         Members = type.Members,
         Language = type.Language
     };

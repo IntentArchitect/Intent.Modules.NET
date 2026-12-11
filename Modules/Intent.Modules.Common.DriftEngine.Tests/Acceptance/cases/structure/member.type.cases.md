@@ -1333,6 +1333,93 @@ public sealed class DebitsCollection : List<Credit>
 }
 ```
 
+## association-collection-keyed
+
+Many of a type held by a key is a collection of them, which a `*` end states less precisely but truly: `Cache.Modules` is an `IDictionary<string, Module>`, `Cache.Files` a generic dictionary class of the code's own, `XmlDictionary<string, CachedFile>`, deriving from `Dictionary<TKey, TValue>`, and `Cache.Heard` holds lists of `Activity` by a key, `Dictionary<string, List<Activity>>`. `Cache.Notes` holds `string`s by a key, not the model's `Note`s.
+
+```json case
+{ "phase": 1, "kinds": ["member.type"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Store.Domain",
+        "elements": [
+          { "id": "cache", "type": "Class", "name": "Cache" },
+          { "id": "module", "type": "Class", "name": "Module" },
+          { "id": "cached-file", "type": "Class", "name": "CachedFile" },
+          { "id": "activity", "type": "Class", "name": "Activity" },
+          { "id": "note", "type": "Class", "name": "Note" }
+        ]
+      }],
+      "associations": [
+        { "id": "cache-modules", "type": "Association",
+          "source": { "element": "cache", "name": "Cache", "multiplicity": "1", "navigable": false },
+          "target": { "element": "module", "name": "Modules", "multiplicity": "*", "navigable": true } },
+        { "id": "cache-files", "type": "Association",
+          "source": { "element": "cache", "name": "Cache", "multiplicity": "1", "navigable": false },
+          "target": { "element": "cached-file", "name": "Files", "multiplicity": "*", "navigable": true } },
+        { "id": "cache-heard", "type": "Association",
+          "source": { "element": "cache", "name": "Cache", "multiplicity": "1", "navigable": false },
+          "target": { "element": "activity", "name": "Heard", "multiplicity": "*", "navigable": true } },
+        { "id": "cache-notes", "type": "Association",
+          "source": { "element": "cache", "name": "Cache", "multiplicity": "1", "navigable": false },
+          "target": { "element": "note", "name": "Notes", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Store", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Cache.cs
+namespace Store.Domain;
+
+public class Cache
+{
+    public IDictionary<string, Module> Modules { get; } = new Dictionary<string, Module>();
+
+    public XmlDictionary<string, CachedFile> Files { get; } = new();
+
+    public Dictionary<string, List<Activity>> Heard { get; } = [];
+
+    public Dictionary<string, string> Notes { get; } = [];
+}
+
+public class Module { }
+
+public class CachedFile { }
+
+public class Activity { }
+
+public class Note { }
+
+public class XmlDictionary<TKey, TValue> : Dictionary<TKey, TValue> where TKey : notnull
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "cache-modules", "outcome": "verified", "at": "src/Domain/Cache.cs:5" },
+    { "kind": "member.type", "element": "cache-files", "outcome": "verified", "at": "src/Domain/Cache.cs:7" },
+    { "kind": "member.type", "element": "cache-heard", "outcome": "verified", "at": "src/Domain/Cache.cs:9" },
+    { "kind": "member.type", "element": "cache-notes", "outcome": "contradicted", "at": "src/Domain/Cache.cs:11" }
+  ],
+  "findings": [
+    { "rule": "claim/member.type", "severity": "error", "subject": "cache-notes" },
+    { "rule": "claim/member.type", "count": 1 }
+  ]
+}
+```
+
 ## association-collection-flag
 
 The model says a buyer has at most one payment method (`0..1`), but the code navigates a collection: the end's type is contradicted, as one finding. The type differs only in being a collection, so the finding says what that means for the end, its multiplicity, with the code's type.

@@ -694,9 +694,47 @@ internal sealed class Requests : IClaimReader
             return null;
         }
 
-        var target = $"{client}.defaults.baseURL";
-        return code.Files.Select(x => x.TopLevel).OfType<FunctionNode>().Concat(code.Types.SelectMany(x => x.Members).Select(x => x.Body).OfType<FunctionNode>())
-            .SelectMany(x => x.Assignments).FirstOrDefault(x => x.Target == target)?.Value;
+        return Lookups.Of(code).Assigned.GetValueOrDefault($"{client}.defaults.baseURL");
+    }
+
+    /// <summary>
+    /// What the requests' readings look up across the code, found once per run, as a claim per proxy operation looked them up
+    /// in every type for every call it read: the client instances by name (<see cref="Instance"/>), the first value each
+    /// assignment target is given, top-level code first, and the first request each method sends (<see cref="Request"/>).
+    /// </summary>
+    private sealed class Lookups
+    {
+        public required Dictionary<string, MemberNode> Instances { get; init; }
+
+        public required Dictionary<string, ValueNode> Assigned { get; init; }
+
+        public Dictionary<(TypeNode Type, MemberNode Method), Sent?> Requests { get; } = [];
+
+        public static Lookups Of(CodeGraph code)
+        {
+            if (code.Get<Lookups>() is { } known)
+            {
+                return known;
+            }
+
+            var instances = new Dictionary<string, MemberNode>(StringComparer.Ordinal);
+            foreach (var member in code.Types.Where(x => x.Kind is "module" or "object" or "class" && UiCode.IsTypeScript(x)).SelectMany(x => x.Members)
+                         .Where(x => x.Kind is "field" or "property" && x.Value?.Call is { Name: "create" or "extend", Receiver: { } made } && Client.IsMatch(made)))
+            {
+                instances.TryAdd(member.Name, member);
+            }
+
+            var assigned = new Dictionary<string, ValueNode>(StringComparer.Ordinal);
+            foreach (var assignment in code.Files.Select(x => x.TopLevel).OfType<FunctionNode>().Concat(code.Types.SelectMany(x => x.Members).Select(x => x.Body).OfType<FunctionNode>())
+                         .SelectMany(x => x.Assignments))
+            {
+                assigned.TryAdd(assignment.Target, assignment.Value);
+            }
+
+            known = new Lookups { Instances = instances, Assigned = assigned };
+            code.Set(known);
+            return known;
+        }
     }
 
     /// <summary>
@@ -728,8 +766,22 @@ internal sealed class Requests : IClaimReader
         UiCode.Text(url) is { Length: > 0 } text && text[0] == UiCode.Hole
         || BaseUrlOf(code, request) is { } baseUrl && code.StringOf(baseUrl) is not { Kind: "string" };
 
-    /// <summary>The first request the method sends, nearest first, following the code's own functions with the calls that lead into them.</summary>
+    /// <summary>
+    /// The first request the method sends, nearest first, following the code's own functions with the calls that lead into them.
+    /// Read once per run, as each of an operation's claims asks for it.
+    /// </summary>
     internal static Sent? Request(CodeGraph code, TypeNode type, MemberNode method)
+    {
+        var requests = Lookups.Of(code).Requests;
+        if (!requests.TryGetValue((type, method), out var request))
+        {
+            requests[(type, method)] = request = FirstRequest(code, type, method);
+        }
+
+        return request;
+    }
+
+    private static Sent? FirstRequest(CodeGraph code, TypeNode type, MemberNode method)
     {
         var seen = new HashSet<FunctionNode> { method.Body! };
         var queue = new Queue<(TypeNode Type, FunctionNode Unit, IReadOnlyList<CallNode> Through)>([(type, method.Body!, [])]);
@@ -829,12 +881,8 @@ internal sealed class Requests : IClaimReader
     /// A client the code makes from one: a variable given <c>axios.create(...)</c>, <c>ky.create(...)</c> or
     /// <c>ky.extend(...)</c>, whatever it is named (<c>const catalogApi = axios.create({ baseURL })</c>).
     /// </summary>
-    private static MemberNode? Instance(CodeGraph code, string receiver)
-    {
-        var name = receiver[(receiver.LastIndexOf('.') + 1)..];
-        return code.Types.Where(x => x.Kind is "module" or "object" or "class" && UiCode.IsTypeScript(x)).SelectMany(x => x.Members)
-            .FirstOrDefault(x => x.Kind is "field" or "property" && x.Name == name && x.Value?.Call is { Name: "create" or "extend", Receiver: { } made } && Client.IsMatch(made));
-    }
+    private static MemberNode? Instance(CodeGraph code, string receiver) =>
+        Lookups.Of(code).Instances.GetValueOrDefault(receiver[(receiver.LastIndexOf('.') + 1)..]);
 
     /// <summary>The requests a proxy's methods send, the first of each, with the method.</summary>
     internal static IEnumerable<(MemberNode Method, Sent Request)> RequestsOf(CodeGraph code, TypeNode type) =>
