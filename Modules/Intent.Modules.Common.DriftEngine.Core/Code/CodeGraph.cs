@@ -1232,6 +1232,14 @@ public sealed record AssignmentNode(string Target, ValueNode Value, Span At)
 /// What the language readers produced from the in-scope files, in no language's terms. A language keeps its own syntax
 /// here too (<see cref="Set{T}"/>), for the extensions that read it.
 /// </summary>
+/// <summary>
+/// Marks a value kept on the graph (<see cref="CodeGraph.Set{T}"/>) that is worked out from the code alone: which methods a
+/// call reaches, what a method hands on. It stays on the graph for as long as the read does, so a run over unchanged code
+/// doesn't work it out again. Anything that depends on the model, such as the calls a link claim covered, must not have it:
+/// the next run may be given another model.
+/// </summary>
+public interface IKeptWithCode;
+
 public sealed class CodeGraph
 {
     private readonly Dictionary<Type, object> _extensions = [];
@@ -1819,7 +1827,24 @@ public sealed class CodeGraph
 
     private TypeNode? TypeNamed(string qualifiedName) => Index.TypesByQualifiedName.GetValueOrDefault(qualifiedName);
 
+    /// <summary>
+    /// What a reference names, seen from <paramref name="from"/>, worked out once per name, qualified name and argument count
+    /// and kept with the graph's other lookups until the graph changes, so a run over a kept read doesn't resolve again.
+    /// </summary>
     private TypeNode? Resolve(TypeRefNode reference, TypeNode from)
+    {
+        var key = (from, reference.QualifiedName, reference.Name, reference.Arguments.Count);
+        if (Index.Resolved.TryGetValue(key, out var known))
+        {
+            return known;
+        }
+
+        var type = Resolving(reference, from);
+        Index.Resolved[key] = type;
+        return type;
+    }
+
+    private TypeNode? Resolving(TypeRefNode reference, TypeNode from)
     {
         // A qualified base (Domain.SeedWork.Entity) names the end of the type's full name, or all of it.
         var candidates = (Index.TypesByName.GetValueOrDefault(reference.Name) ?? [])
@@ -1954,10 +1979,13 @@ public sealed class CodeGraph
     /// <summary>What is kept on the graph (<see cref="Set{T}"/>), by its type.</summary>
     internal IReadOnlyCollection<Type> Stored => _extensions.Keys.ToList();
 
-    /// <summary>Drops what was kept on the graph since <paramref name="stored"/> was: what claims kept, as against what readers did.</summary>
+    /// <summary>
+    /// Drops what was kept on the graph since <paramref name="stored"/> was: what claims kept, as against what readers did.
+    /// What is worked out from the code alone (<see cref="IKeptWithCode"/>) stays, whenever it was kept.
+    /// </summary>
     internal void KeepOnly(IReadOnlyCollection<Type> stored)
     {
-        foreach (var type in _extensions.Keys.Except(stored).ToList())
+        foreach (var type in _extensions.Keys.Except(stored).Where(x => _extensions[x] is not IKeptWithCode).ToList())
         {
             _extensions.Remove(type);
         }
@@ -1986,6 +2014,9 @@ public sealed class CodeGraph
 
         /// <summary>Whether code in a type can name a namespace's types unqualified (<see cref="CodeGraph.Nameable"/>).</summary>
         public Dictionary<(TypeNode From, string Namespace), bool> Nameable { get; } = [];
+
+        /// <summary>The type a reference names from a type, by its name, qualified name and argument count (<see cref="CodeGraph.Resolve"/>).</summary>
+        public Dictionary<(TypeNode From, string QualifiedName, string Name, int Arity), TypeNode?> Resolved { get; } = [];
 
         /// <summary>The types of each name, in the graph's order.</summary>
         public Dictionary<string, List<TypeNode>> TypesByName => _typesByName ??= graph.Types

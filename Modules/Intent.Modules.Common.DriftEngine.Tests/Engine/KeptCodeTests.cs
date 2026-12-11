@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
 using Intent.Modules.Common.DriftEngine.Stacks;
@@ -207,6 +208,34 @@ public class KeptCodeTests
     }
 
     [Fact]
+    public void What_a_claim_works_out_from_the_code_alone_stays_with_the_kept_read()
+    {
+        // As Messaging keeps which methods each call reaches: the code's alone, so the next run doesn't work it out again.
+        var leftover = new Leftover(codeOnly: true);
+        using var folder = new Folder(Files);
+        folder.Run(Model, extra: leftover);
+        var second = folder.Run(Model, extra: leftover);
+
+        Cached(second).ShouldBeTrue();
+        leftover.Kept.ShouldBe(1);
+        leftover.Found.ShouldBe(1, "What a claim worked out from the code alone was worked out again over the kept read.");
+    }
+
+    [Fact]
+    public void What_a_claim_works_out_from_the_code_alone_goes_when_the_code_is_read_afresh()
+    {
+        var leftover = new Leftover(codeOnly: true);
+        using var folder = new Folder(Files);
+        folder.Run(Model, extra: leftover);
+        folder.Write("src/Domain/Order.cs", Files["src/Domain/Order.cs"].Replace("public string Reference { get; set; } = \"\";", "public int Reference { get; set; }"));
+        var second = folder.Run(Model, extra: leftover);
+
+        Cached(second).ShouldBeFalse();
+        leftover.Kept.ShouldBe(2);
+        leftover.Found.ShouldBe(0, "What was worked out from the code before it changed was still there after it was read afresh.");
+    }
+
+    [Fact]
     public void A_cancelled_read_stops_and_keeps_nothing()
     {
         using var folder = new Folder(Files);
@@ -291,10 +320,13 @@ public class KeptCodeTests
 
     /// <summary>
     /// Keeps a value on the graph while reading <c>Order</c>'s <c>type.exists</c>, which each run reads once, and counts the
-    /// runs that found one there already: the last run's.
+    /// runs that found one there already: the last run's. The value is one a claim's reading depends on, or one worked out
+    /// from the code alone (<see cref="IKeptWithCode"/>).
     /// </summary>
-    private sealed class Leftover : IDriftExtension
+    private sealed class Leftover(bool codeOnly = false) : IDriftExtension
     {
+        private bool CodeOnly { get; } = codeOnly;
+
         public int Kept { get; set; }
 
         public int Found { get; set; }
@@ -309,10 +341,17 @@ public class KeptCodeTests
 
             public ClaimReading? Read(ClaimContext context)
             {
-                if (context.Element.Name == "Order" && context.Code.Get<Covered>() is null)
+                if (context.Element.Name == "Order" && (leftover.CodeOnly ? context.Code.Get<Reached>() is null : context.Code.Get<Covered>() is null))
                 {
                     leftover.Kept++;
-                    context.Code.Set(new Covered());
+                    if (leftover.CodeOnly)
+                    {
+                        context.Code.Set(new Reached());
+                    }
+                    else
+                    {
+                        context.Code.Set(new Covered());
+                    }
                 }
                 else if (context.Element.Name == "Order")
                 {
@@ -326,6 +365,8 @@ public class KeptCodeTests
     }
 
     private sealed class Covered;
+
+    private sealed class Reached : IKeptWithCode;
 
     /// <summary>Cancels the run when the first <c>type.exists</c> claim is read, once the code's read is done.</summary>
     private sealed class Canceller(CancellationTokenSource cancellation) : IDriftExtension

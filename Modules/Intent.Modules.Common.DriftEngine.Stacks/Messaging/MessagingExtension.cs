@@ -357,7 +357,7 @@ internal sealed class MessageCopyReader : IClaimReader
     }
 
     /// <summary>The types of the code that derive from or implement each base, by its name, found once per run.</summary>
-    private sealed record Implementers(ILookup<string, TypeNode> Of);
+    private sealed record Implementers(ILookup<string, TypeNode> Of) : IKeptWithCode;
 
     /// <summary>
     /// A subscription to another application's message: the type the handler takes for it is the subscriber's copy, read
@@ -846,13 +846,18 @@ internal sealed record MessageTypes(IReadOnlyDictionary<TypeNode, IElement?> Typ
 
 /// <summary>
 /// The code's own methods each call reaches (<see cref="MessageCode.Bodies"/>) and runs (<see cref="MessageCode.Runs"/>),
-/// found once per run.
+/// and the calls its arguments are handed to (<see cref="MessageCode.HandedTo"/>) and end in (<see cref="MessageCode.Ends"/>):
+/// each is the code's alone, found once and kept with the read.
 /// </summary>
-internal sealed class BodiesOf
+internal sealed class BodiesOf : IKeptWithCode
 {
     public Dictionary<CallNode, IReadOnlyList<(TypeNode Type, MemberNode Member)>> Calls { get; } = new(ReferenceEqualityComparer.Instance);
 
     public Dictionary<CallNode, IReadOnlyList<(TypeNode Type, MemberNode Member)>> Runs { get; } = new(ReferenceEqualityComparer.Instance);
+
+    public Dictionary<CallNode, IReadOnlyList<(TypeNode Type, CallNode Call)>> HandedTo { get; } = new(ReferenceEqualityComparer.Instance);
+
+    public Dictionary<CallNode, IReadOnlyList<string>> Ends { get; } = new(ReferenceEqualityComparer.Instance);
 }
 
 /// <summary>Reading the code for messages, shared by the claims and the rule.</summary>
@@ -936,7 +941,7 @@ internal static class MessageCode
     /// Each member's type: the first in the graph whose members include it, by the record's equality as a list's
     /// <c>Contains</c> finds it, found once per run rather than by scanning every type's members for each element.
     /// </summary>
-    private sealed class DeclaringTypes
+    private sealed class DeclaringTypes : IKeptWithCode
     {
         public required Dictionary<MemberNode, TypeNode> Of { get; init; }
     }
@@ -992,7 +997,7 @@ internal static class MessageCode
     private sealed record Handing(CallNode Root, CallNode Call, TypeNode In, MemberNode Member, IReadOnlyList<(int Index, IReadOnlyList<TypeRefNode> Messages)> Arguments);
 
     /// <summary>Each unit's <see cref="Handing"/>s, in the order <see cref="Raising"/> meets them, found once per run.</summary>
-    private sealed class HandingsOf
+    private sealed class HandingsOf : IKeptWithCode
     {
         public Dictionary<(TypeNode Type, MemberNode Member), IReadOnlyList<Handing>> Of { get; } = [];
     }
@@ -1300,18 +1305,48 @@ internal static class MessageCode
     /// <summary>
     /// The names of the library calls a call's arguments end in: the call itself when it is a library's, else those of
     /// <see cref="HandedTo"/>. None when the code's own methods keep what they are given rather than call a library with it,
-    /// as an outbox's entry is kept.
+    /// as an outbox's entry is kept. Found once per call, as <see cref="Bodies"/> is.
     /// </summary>
-    public static IReadOnlyList<string> Ends(CodeGraph code, TypeNode type, CallNode call) =>
-        Bodies(code, type, call).Count == 0
-            ? [call.Name]
-            : HandedTo(code, type, call).Where(x => Bodies(code, x.Type, x.Call).Count == 0).Select(x => x.Call.Name).Distinct(StringComparer.Ordinal).ToList();
+    public static IReadOnlyList<string> Ends(CodeGraph code, TypeNode type, CallNode call)
+    {
+        var known = Known(code);
+        if (!known.Ends.TryGetValue(call, out var ends))
+        {
+            known.Ends[call] = ends = Bodies(code, type, call).Count == 0
+                ? [call.Name]
+                : HandedTo(code, type, call).Where(x => Bodies(code, x.Type, x.Call).Count == 0).Select(x => x.Call.Name).Distinct(StringComparer.Ordinal).ToList();
+        }
+
+        return ends;
+    }
 
     /// <summary>
     /// The calls a call's arguments are handed to through the code's own methods it reaches, at any depth, each with the type
-    /// whose method makes it: <c>Submit(message)</c> reaches the <c>session.Publish(message)</c> in <c>Submit</c>.
+    /// whose method makes it: <c>Submit(message)</c> reaches the <c>session.Publish(message)</c> in <c>Submit</c>. Found once
+    /// per call, as <see cref="Bodies"/> is.
     /// </summary>
     public static IReadOnlyList<(TypeNode Type, CallNode Call)> HandedTo(CodeGraph code, TypeNode type, CallNode call)
+    {
+        var known = Known(code);
+        if (!known.HandedTo.TryGetValue(call, out var handed))
+        {
+            known.HandedTo[call] = handed = FindHandedTo(code, type, call);
+        }
+
+        return handed;
+    }
+
+    private static BodiesOf Known(CodeGraph code)
+    {
+        if (code.Get<BodiesOf>() is not { } known)
+        {
+            code.Set(known = new BodiesOf());
+        }
+
+        return known;
+    }
+
+    private static List<(TypeNode Type, CallNode Call)> FindHandedTo(CodeGraph code, TypeNode type, CallNode call)
     {
         var found = new List<(TypeNode Type, CallNode Call)>();
         var seen = new HashSet<MemberNode>(ReferenceEqualityComparer.Instance);
@@ -1374,7 +1409,7 @@ internal static class MessageCode
         return type;
     }
 
-    private sealed class ResolvedSent
+    private sealed class ResolvedSent : IKeptWithCode
     {
         public Dictionary<(TypeRefNode Sent, TypeNode From), TypeNode?> Of { get; } = new(SentFrom.Instance);
     }

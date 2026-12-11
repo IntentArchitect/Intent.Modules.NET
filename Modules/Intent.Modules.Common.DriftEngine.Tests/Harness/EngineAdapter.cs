@@ -16,6 +16,9 @@ internal sealed record EngineInput(JsonNode Model, string OutputFolder, IReadOnl
 {
     /// <summary>The case's known violations lists, by file name (<see cref="DriftInput.KnownViolations"/>).</summary>
     public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>Keeps the read for the next run over the folder, as the Software Factory does (<see cref="DriftInput.KeepCode"/>).</summary>
+    public bool KeepCode { get; init; }
 }
 
 /// <summary>
@@ -94,7 +97,7 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
             x => (IReadOnlySet<string>)x.Value!.AsArray().Select(name => name!.GetValue<string>()).ToHashSet(StringComparer.Ordinal));
         var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions)
         {
-            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined
+            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode
         });
         return JsonSerializer.SerializeToNode(result, Options)!;
     }

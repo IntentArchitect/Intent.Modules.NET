@@ -36,7 +36,9 @@ public sealed partial class DriftEngine
     /// <summary>
     /// Everything a read depends on, as one hash: the path, size and last-write time of each walked file the read can depend
     /// on (<see cref="ReadDependsOn"/>), what the scope's rows decide by (not their reasons: each run reports its own rows),
-    /// and each language and code reader with its assembly's build. Any change to them means the code is read afresh.
+    /// and each language and code reader with its assembly's build. Any change to them means the code is read afresh. The
+    /// claim readers and rules aren't part of it, so a run with other extensions still takes the read: what one of them kept
+    /// with it (<see cref="IKeptWithCode"/>) is found only by its own type, which another build of its assembly doesn't have.
     /// </summary>
     private string ReadKey(WalkedFolder walked)
     {
@@ -125,7 +127,8 @@ public sealed partial class DriftEngine
 
     /// <summary>
     /// Keeps this run's read for the next run over the folder, without what claims stored on the graph: a claim's reading
-    /// depends on the model (the calls a link claim covered), and is worked out again. Not a read that was cancelled, or one
+    /// depends on the model (the calls a link claim covered), and is worked out again. What a claim reader or rule worked out
+    /// from the code alone and marked so (<see cref="IKeptWithCode"/>) stays with the read. Not a read that was cancelled, or one
     /// a language or reader threw in, which may be the machine's doing (Node.js failing to start) rather than the code's.
     /// </summary>
     private void Keep()

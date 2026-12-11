@@ -1659,7 +1659,7 @@ internal sealed class EntityActionReader : IClaimReader
         entity is not null && HoldersOf(code).TryGetValue(key, out var holders) && holders.Contains(entity)
         && holders.All(x => x == entity || x.IsAbstract || x.Kind == "interface" || code.Bases(x).Contains(entity));
 
-    private sealed class MemberHolders
+    private sealed class MemberHolders : IKeptWithCode
     {
         public Dictionary<string, List<TypeNode>> Of { get; } = new(StringComparer.Ordinal);
 
@@ -1716,12 +1716,12 @@ internal sealed class EntityActionReader : IClaimReader
         return holders;
     }
 
-    private sealed class MemberTypes
+    private sealed class MemberTypes : IKeptWithCode
     {
         public required Dictionary<string, List<TypeRefNode>> ByName { get; init; }
     }
 
-    private sealed class MethodTypes
+    private sealed class MethodTypes : IKeptWithCode
     {
         public required Dictionary<(string Name, int Parameters), List<TypeRefNode>> ByName { get; init; }
     }
@@ -1752,7 +1752,7 @@ internal sealed class EntityActionReader : IClaimReader
         return known.ByName;
     }
 
-    private sealed class HeldTypeNames
+    private sealed class HeldTypeNames : IKeptWithCode
     {
         public Dictionary<MemberNode, IReadOnlySet<string>> Of { get; } = [];
     }

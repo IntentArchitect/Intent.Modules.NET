@@ -251,6 +251,14 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 .SelectMany(x => new[] { x }.Concat(DriftEngine.Ends(x)))
                 .GroupBy(x => x.Id)
                 .ToDictionary(x => x.Key, x => x.First());
+            // Each claim by its element and its finding's rule, the first of each: a scan of every claim for every finding took
+            // seconds of a run with thousands of findings.
+            var claimsByRule = new Dictionary<(string Element, string Rule), Claim>();
+            foreach (var claim in result.Claims.Where(x => x.Element != null))
+            {
+                claimsByRule.TryAdd((claim.Element, $"claim/{claim.Kind}"), claim);
+            }
+
             foreach (var finding in result.Findings)
             {
                 if (finding.Severity == "info")
@@ -264,8 +272,8 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     area = areas[finding.Area] = context.Area(finding.Area);
                 }
 
-                var claim = result.Claims.FirstOrDefault(x => x.Element == finding.Subject.Element && finding.Rule == $"claim/{x.Kind}");
-                var at = claim?.Reading?.At ?? claim?.Reading?.Candidates?.FirstOrDefault();
+                var subject = finding.Subject.Element != null && claimsByRule.TryGetValue((finding.Subject.Element, finding.Rule), out var found) ? found : null;
+                var at = subject?.Reading?.At ?? subject?.Reading?.Candidates?.FirstOrDefault();
                 var against = (finding.Against ?? Array.Empty<Anchor>()).Select(x => Anchor(x, elements, output))
                     .Append(at == null ? null : DriftAnchor.File(Full(output, at.File), at.Line))
                     .Where(x => x != null)
