@@ -40,10 +40,49 @@ internal sealed class JpaDetector : ICodeReader
         if (mapped.Count > 0)
         {
             graph.Set(new JpaCode(mapped));
-            // JPA tracks what it maps: a child added to a loaded entity's cascading collection is persisted with it, and an
-            // orphan removed from one deleted.
-            graph.Tracked.UnionWith(mapped);
+            var embeddable = mapped.Where(x => x.Attributes.Any(a => a.Name == "Embeddable")).Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
+            foreach (var member in mapped.SelectMany(x => x.Members).Where(x => x.Kind is "field" or "method"))
+            {
+                if (CascadeOf(member, embeddable) is { } cascade)
+                {
+                    graph.Cascades[member] = cascade;
+                }
+            }
         }
+    }
+
+    /// <summary>
+    /// What JPA saves through a navigation (<see cref="CodeGraph.Cascades"/>), from the annotations on its field, or on its
+    /// getter where the entity uses property access. A relationship inserts a new object added to it, or set on it, only where
+    /// it cascades a persist or merge (<c>cascade = CascadeType.PERSIST</c>, <c>MERGE</c> or <c>ALL</c>, or Hibernate's
+    /// <c>@Cascade(SAVE_UPDATE)</c>); without one Hibernate fails to flush the new child, so the code must save it itself. It
+    /// deletes one removed only with <c>orphanRemoval = true</c> (or Hibernate's <c>DELETE_ORPHAN</c>). An embedded value
+    /// (<c>@Embedded</c>, a field of an <c>@Embeddable</c> type) and an <c>@ElementCollection</c> are the owner's own, saved and
+    /// removed with it. Null for a member that is no navigation.
+    /// </summary>
+    private static Cascade? CascadeOf(MemberNode member, IReadOnlySet<string> embeddable)
+    {
+        var annotations = member.Attributes;
+        if (annotations.Any(x => x.Name is "Embedded" or "EmbeddedId" or "ElementCollection")
+            || member.Kind == "field" && member.Type is { } type && embeddable.Contains(type.Name) && !annotations.Any(x => x.Name == "Transient"))
+        {
+            return Cascade.Inserts | Cascade.DeletesOrphans;
+        }
+
+        if (annotations.FirstOrDefault(x => x.Name is "OneToMany" or "OneToOne" or "ManyToMany" or "ManyToOne") is not { } relationship)
+        {
+            return null;
+        }
+
+        var types = Words(relationship.Named.GetValueOrDefault("cascade"))
+            .Concat(annotations.Where(x => x.Name == "Cascade").SelectMany(x => x.Arguments.Concat(x.Named.Values)).SelectMany(Words))
+            .ToHashSet(StringComparer.Ordinal);
+        var inserts = types.Overlaps(["ALL", "PERSIST", "MERGE", "SAVE_UPDATE"]);
+        var orphans = relationship.Named.GetValueOrDefault("orphanRemoval") == "true" || types.Contains("DELETE_ORPHAN");
+        return (inserts ? Cascade.Inserts : Cascade.None) | (orphans ? Cascade.DeletesOrphans : Cascade.None);
+
+        static IEnumerable<string> Words(string? text) =>
+            text is null ? [] : Regex.Split(text, @"[^A-Za-z_]+").Where(x => x.Length > 0);
     }
 }
 

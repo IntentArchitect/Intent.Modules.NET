@@ -327,6 +327,19 @@ public sealed class CallNode
     public required Span At { get; init; }
 }
 
+/// <summary>What a persistence framework does through a navigation of what it maps (<see cref="CodeGraph.Cascades"/>).</summary>
+[Flags]
+public enum Cascade
+{
+    None = 0,
+
+    /// <summary>A new object added to it, or set on it, is inserted with its owner.</summary>
+    Inserts = 1,
+
+    /// <summary>An object removed from it, or replaced on it, is deleted.</summary>
+    DeletesOrphans = 2
+}
+
 /// <summary>An in-scope method a call reaches, and the type that declares it.</summary>
 public sealed record CallTarget(TypeNode Type, MemberNode Member)
 {
@@ -1283,12 +1296,19 @@ public sealed class CodeGraph
     public Dictionary<MemberNode, string> Unmodellable { get; } = [];
 
     /// <summary>
-    /// The types a framework writes back as its unit of work commits, by tracking what is loaded: an object-relational mapper's
-    /// entities and owned types (EF Core's, JPA's). A new object added to, or set on, one's navigation is inserted with it, and
-    /// one removed from it deleted, so a reading of what code does to them counts those as creates and deletes. Elsewhere a
-    /// new object, or a list it is added to, is only in memory until data access is handed it. A framework's reader adds them.
+    /// What a persistence framework saves through each navigation of what it maps, by the navigation's member (a property, a
+    /// field, or a Java getter of one): a new object added to, or set on, a navigation that <see cref="Cascade.Inserts"/> is
+    /// inserted with its owner, and one removed from a navigation that <see cref="Cascade.DeletesOrphans"/> is deleted, so a
+    /// reading of what code does to entities counts those as creates and deletes. Each framework's reader states its own rules:
+    /// EF Core's change tracker inserts through every navigation and deletes an owned or required dependent removed; JPA
+    /// cascades only where a relationship's annotation says so (<c>cascade</c>, <c>orphanRemoval</c>), and always for
+    /// <c>@Embedded</c> and <c>@ElementCollection</c>; SQLAlchemy's <c>relationship()</c> saves by default and deletes only with
+    /// <c>delete-orphan</c>. A reader records every navigation it maps, <see cref="Cascade.None"/> where nothing cascades, so a
+    /// navigation is known as one whatever its declared type wraps it in (SQLAlchemy's <c>Mapped[list[OrderLine]]</c>). A
+    /// member not here saves nothing by itself, and a list a method fills is only memory until data access is handed what it
+    /// holds.
     /// </summary>
-    public HashSet<TypeNode> Tracked { get; } = [];
+    public Dictionary<MemberNode, Cascade> Cascades { get; } = [];
 
     /// <summary>
     /// The members a framework's reader knows a link states, not a member, each with the link's name: a Blazor component's

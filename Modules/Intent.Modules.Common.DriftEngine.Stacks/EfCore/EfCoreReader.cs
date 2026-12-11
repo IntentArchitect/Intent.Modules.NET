@@ -41,30 +41,82 @@ internal sealed class EfCoreReader : ICodeReader
         {
             graph.Set(model);
             Unmapped(graph, model);
-            Tracked(graph, model);
+            Cascades(graph, model);
         }
     }
 
     /// <summary>
-    /// What EF tracks (<see cref="CodeGraph.Tracked"/>): each entity a context or configuration maps, each owned type, and,
-    /// as EF discovers them, the types their navigations reach, so a new child added to a loaded order's items is inserted
-    /// with it.
+    /// What EF Core saves through each navigation (<see cref="CodeGraph.Cascades"/>) of each entity a context or configuration
+    /// maps, each owned type and, as EF discovers them, each type their navigations reach. Its change tracker inserts a new
+    /// object added to, or set on, any navigation of what it has loaded when the context saves (<c>order.Lines.Add(new
+    /// OrderLine(...))</c>), and deletes one removed from a navigation to an owned type or to a dependent its relationship
+    /// requires (<c>IsRequired()</c>, or a foreign key that can't be null, <c>OrderLine.OrderId</c>); removed from an optional
+    /// relationship's navigation it only loses its foreign key.
     /// </summary>
-    private static void Tracked(CodeGraph graph, EfCoreModel model)
+    private static void Cascades(CodeGraph graph, EfCoreModel model)
     {
         var names = model.Entities.Keys.Concat(model.Owned.Keys).Concat(model.Contexts.Values.SelectMany(x => x.Entities)).ToHashSet(StringComparer.Ordinal);
-        var queue = new Queue<TypeNode>(graph.Types.Where(x => x.Kind is "class" or "record" && names.Contains(x.Name) && graph.Tracked.Add(x)));
+        var seen = new HashSet<TypeNode>();
+        var queue = new Queue<TypeNode>(graph.Types.Where(x => x.Kind is "class" or "record" && names.Contains(x.Name) && seen.Add(x)));
         while (queue.TryDequeue(out var type))
         {
             foreach (var member in graph.MembersOf(type).Where(x => x.Kind == "property" && x.Type is not null))
             {
-                var held = member.Type!.IsArray || member.Type.Arguments.Count == 1 ? member.Type.Arguments[0] : member.Type;
-                if (graph.TypeFor(held, type) is { Kind: "class" or "record" } reached && graph.Tracked.Add(reached))
+                var collection = member.Type!.IsArray || member.Type.Arguments.Count == 1;
+                if (graph.TypeFor(collection ? member.Type.Arguments[0] : member.Type, type) is not { Kind: "class" or "record" } reached)
+                {
+                    continue;
+                }
+
+                graph.Cascades[member] = Cascade.Inserts | (Owns(model, type, member, reached) || Requires(graph, model, type, member, reached, collection) ? Cascade.DeletesOrphans : Cascade.None);
+                if (seen.Add(reached))
                 {
                     queue.Enqueue(reached);
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The owner owns what the navigation holds: <c>OwnsOne</c> or <c>OwnsMany</c> of it (or <c>ComplexProperty</c>), an owned
+    /// type's configuration naming the owner, <c>modelBuilder.Owned&lt;T&gt;()</c>, or <c>[Owned]</c> on the type.
+    /// </summary>
+    private static bool Owns(EfCoreModel model, TypeNode owner, MemberNode navigation, TypeNode held) =>
+        model.Owned.ContainsKey(held.Name)
+        || held.Attributes.Any(x => x.Name == "Owned")
+        || model.Entities.TryGetValue(held.Name, out var owned) && owned.Owners.Contains(owner.Name)
+        || model.Entities.TryGetValue(owner.Name, out var config)
+           && config.Chains.Any(x => x[0].Name is "OwnsOne" or "OwnsMany" or "ComplexProperty" or "ComplexCollection" && x[0].Selected.Contains(navigation.Name));
+
+    /// <summary>
+    /// The relationship requires its dependent, the type the navigation holds when it is a collection: the principal's
+    /// <c>HasMany(o =&gt; o.Lines)</c> or the dependent's <c>WithMany(o =&gt; o.Lines)</c> chain says <c>IsRequired()</c>, or the
+    /// dependent's foreign key to the principal can't be null, the one <c>HasForeignKey</c> names, else by EF Core's convention
+    /// the principal's name or the dependent's navigation back with <c>Id</c> (<c>OrderId</c>).
+    /// </summary>
+    private static bool Requires(CodeGraph graph, EfCoreModel model, TypeNode principal, MemberNode navigation, TypeNode dependent, bool collection)
+    {
+        var chains = (model.Entities.GetValueOrDefault(principal.Name)?.Chains.Where(x => x[0].Name is "HasMany" or "HasOne" && x[0].Selected.Contains(navigation.Name)) ?? [])
+            .Concat(model.Entities.GetValueOrDefault(dependent.Name)?.Chains.Where(x => x.Any(c => c.Name is "WithMany" or "WithOne" && c.Selected.Contains(navigation.Name))) ?? [])
+            .ToList();
+        if (chains.Any(x => x.LastOrDefault(c => c.Name == "IsRequired") is { } required && required.Arguments is not ["false"]))
+        {
+            return true;
+        }
+
+        if (!collection)
+        {
+            return false;
+        }
+
+        var keys = chains.SelectMany(x => x.Where(c => c.Name == "HasForeignKey").SelectMany(c => c.Selected)).ToList();
+        if (keys.Count == 0)
+        {
+            var back = graph.MembersOf(dependent).Where(x => x.Kind == "property" && x.Type?.Name == principal.Name).Select(x => x.Name);
+            keys = [$"{principal.Name}Id", .. back.Select(x => $"{x}Id")];
+        }
+
+        return graph.MembersOf(dependent).Any(x => x.Kind == "property" && keys.Contains(x.Name) && x.Type?.Nullable == "false");
     }
 
     /// <summary>

@@ -539,7 +539,13 @@ internal sealed class EntityActionReader : IClaimReader
     });
 
     /// <summary>What a call on a collection of parts does to change it: adds to it, removes from it or clears it.</summary>
-    private static readonly string[] CollectionChanges = ["add", "insert", "remove", "delete", "clear"];
+    private static readonly string[] CollectionChanges = ["add", "insert", "remove", "delete", "clear", "append", "push", "unshift", "extend", "put", "pop", "discard", "splice"];
+
+    /// <summary>What adds to a collection beyond <see cref="CreateVerbs"/>: Python's <c>append</c> and <c>extend</c>, JavaScript's <c>push</c> and <c>unshift</c>, a map's <c>put</c>.</summary>
+    private static readonly string[] CollectionAdds = ["append", "push", "unshift", "extend", "put"];
+
+    /// <summary>What takes from a collection beyond <see cref="DeleteVerbs"/>: <c>clear</c>, Python's <c>pop</c> and <c>discard</c>, JavaScript's <c>splice</c>.</summary>
+    private static readonly string[] CollectionRemoves = ["clear", "pop", "discard", "splice"];
 
     private static readonly IReadOnlyDictionary<string, (string Verb, string Link)> Actions = new Dictionary<string, (string, string)>
     {
@@ -1018,8 +1024,10 @@ internal sealed class EntityActionReader : IClaimReader
 
             var words = Reach.Words(call.Name);
             var touch = Accessing(code, call, type, IsEntity, name, repositories);
-            var writes = words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x) || UpdateVerbs.Contains(x) || x == "clear");
-            var inMemory = touch == Touch.None || !writes ? null : InMemory(code, call, IsEntity, owners);
+            var adds = words.Any(x => CreateVerbs.Contains(x) && x != "create" || CollectionAdds.Contains(x));
+            var removes = words.Any(x => DeleteVerbs.Contains(x) || CollectionRemoves.Contains(x));
+            var writes = adds || removes || words.Any(x => CreateVerbs.Contains(x) || UpdateVerbs.Contains(x));
+            var inMemory = touch == Touch.None || !writes ? null : InMemory(code, call, IsEntity);
 
             // A part is loaded with its owner: any access of the owner's but a delete or a create of it.
             if (loadedWithOwner is null && !words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x))
@@ -1029,18 +1037,33 @@ internal sealed class EntityActionReader : IClaimReader
                 loadedWithOwner = call.At;
             }
 
-            if (inMemory is { } tracked)
+            if (inMemory is { } cascade)
             {
                 // A list or dictionary of the entity's in memory isn't data access: adding to one creates nothing, and removing
-                // from one deletes nothing. A navigation of an entity a framework tracks is (EF Core's or JPA's): a new child
-                // added to a loaded order's lines is inserted with it, one removed deleted (order.Lines.Add(new OrderLine(...))).
-                if (tracked && words.Any(x => DeleteVerbs.Contains(x) || x == "clear"))
+                // from one deletes nothing. A navigation the persistence framework saves through is, as far as it cascades:
+                // EF Core inserts a new child added to a loaded order's lines (order.Lines.Add(new OrderLine(...))) and deletes
+                // one removed when it is owned or required; JPA only where the relationship cascades or removes orphans.
+                if (removes && cascade.HasFlag(Cascade.DeletesOrphans))
                 {
                     deleted ??= call.At;
                 }
-                else if (tracked && words.Any(x => CreateVerbs.Contains(x) && x != "create"))
+                else if (adds && cascade.HasFlag(Cascade.Inserts))
                 {
                     created ??= CreatedIn(call) ?? call.At;
+                }
+            }
+            // A setter is an assignment (Java's order.setShippingAddress(new Address(...))): what it is given is inserted only
+            // through a navigation the persistence framework inserts through, as order.ShippingAddress = ... is; an object
+            // only in memory stores nothing, and a reference it is given is only referred to (order.setBuyer(buyer) changes
+            // the order).
+            else if (touch == Touch.Given && call.Arguments.Count == 1 && call.Receiver is not null && SetterOf(code, call.Name) is { } field)
+            {
+                if (created is null
+                    && (call.ReceiverType is { } receiverType && code.TypeFor(receiverType, type) is { } held
+                        ? CascadeOf(code, held, field, [field]).HasFlag(Cascade.Inserts)
+                        : Through(code, field, IsEntity).HasFlag(Cascade.Inserts)))
+                {
+                    created = CreatedIn(call);
                 }
             }
             // Only data access names the entity by what it is made on; a call that is only given one, such as a
@@ -1096,8 +1119,9 @@ internal sealed class EntityActionReader : IClaimReader
                 // order.OrderItems.Remove(item) on the collection of its items.
                 changed ??= call.At;
             }
-            else if (created is null && words.Any(x => x == "add" || StoreVerbs.Contains(x))
-                     && InMemory(code, call, IsEntity, owners) is not false && CreatedIn(call) is { } held)
+            else if (created is null && (adds || words.Any(StoreVerbs.Contains))
+                     && (InMemory(code, call, IsEntity) is { } through ? adds && through.HasFlag(Cascade.Inserts) : words.Any(x => x == "add" || StoreVerbs.Contains(x)))
+                     && CreatedIn(call) is { } held)
             {
                 // A new one built into what is added or saved is stored with it: the next actions each status holds in
                 // store.SaveProjectAsync(statuses). Only a new one: what the code loaded and wraps is only referred to
@@ -1120,10 +1144,14 @@ internal sealed class EntityActionReader : IClaimReader
                 changed ??= assignment.At;
             }
 
-            // A new one set on a navigation of an entity a framework tracks, or of its owner in its aggregate, is inserted with
-            // it: order.ShippingAddress = new Address(...) on a loaded EF Core order.
-            if (created is null && assignment.Receiver is { IsKnown: true } owner
-                && owner.Types.Any(x => code.TypeFor(x, type) is { } held && (code.Tracked.Contains(held) || owners.Any(o => o.Name == held.Name))))
+            // A new one set on a navigation the persistence framework inserts through is inserted with its owner:
+            // order.ShippingAddress = new Address(...) on a loaded EF Core order. Set on what the code doesn't type, every type
+            // with a member of the name must insert through it.
+            var set = assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..];
+            if (created is null && assignment.Receiver is { } owner
+                && (owner.IsKnown
+                    ? owner.Types.Any(x => code.TypeFor(x, type) is { } held && CascadeOf(code, held, set, [set]).HasFlag(Cascade.Inserts))
+                    : Through(code, set, IsEntity).HasFlag(Cascade.Inserts)))
             {
                 created = Handed(code, type, assignment.Value).FirstOrDefault(x => IsEntity(x.Type) && member.At.Contains(x.At))?.At;
             }
@@ -1260,35 +1288,149 @@ internal sealed class EntityActionReader : IClaimReader
             receiverType = returns.FirstOrDefault(x => x.Arguments.Any(a => Reach.Over(a, isEntity)));
         }
 
+        // A getter the code doesn't declare (Lombok's @Getter) gives its field: order.getLines() is lines.
+        if (receiverType is null && call.On is { ReceiverType: null, Arguments.Count: 0 } getter)
+        {
+            receiverType = Accessed(getter.Name).SelectMany(x => MembersNamed(code).GetValueOrDefault(x) ?? []).FirstOrDefault(x => x.Arguments.Any(a => Reach.Over(a, isEntity)));
+        }
+
         return receiverType;
     }
 
     /// <summary>
     /// Whether the call is made on a collection held in memory, one of its language's collection forms (a list, a set, a
-    /// dictionary) rather than data access (a DbSet, a repository): null when it isn't one; true when it is an owner's
-    /// navigation that persists what it holds, named through the owner (<c>order.Lines</c>, <c>wishlist.getItems()</c>): of an
-    /// entity a framework tracks (<see cref="CodeGraph.Tracked"/>), every type of the code with a member of the name being
-    /// tracked, or of one of the entity's owners in its aggregate (<see cref="EntityFacts.Owners"/>, the Domain designer's
-    /// composite association), which the model says owns it; false otherwise, as for a local list the method fills.
+    /// dictionary) rather than data access (a DbSet, a repository): null when it isn't one; otherwise what is saved through it
+    /// when it is a navigation named through its owner (<c>order.Lines</c>, <c>wishlist.getItems()</c>): what the code's
+    /// persistence framework does through that navigation of every concrete type of the code with a member of the name
+    /// (<see cref="CodeGraph.Cascades"/>). The Domain designer's composite associations are the model's concept, not how the
+    /// code stores anything, so have no say (user, 2026-12-11). Nothing for a list the method fills, or a navigation nothing
+    /// saves through.
     /// </summary>
-    private static bool? InMemory(CodeGraph code, CallNode call, Func<TypeRefNode, bool> isEntity, IReadOnlyList<(string Name, IReadOnlyList<TypeNode> Repositories)> owners)
+    private static Cascade? InMemory(CodeGraph code, CallNode call, Func<TypeRefNode, bool> isEntity)
     {
+        var key = NavigationKey(call);
+        // A navigation a persistence framework maps is one whatever its declared type wraps it in (SQLAlchemy's
+        // Mapped[list[OrderLine]]); anything else is memory only when it is a collection.
+        if (key is not null && IsNavigation(code, key))
+        {
+            return Through(code, key, isEntity);
+        }
+
         if (ReceiverTypeOf(code, call, isEntity) is not { } receiver || !IsCollectionForm(receiver))
         {
             return null;
         }
 
-        var key = call.On is { } on ? $"{on.Name}({on.Arguments.Count})"
-            : call.Receiver?.Split('.') is { Length: > 1 } chain ? chain[^1].TrimEnd('?')
-            : null;
-        if (key is null || !HoldersOf(code).TryGetValue(key, out var holders))
+        return key is null ? Cascade.None : Through(code, key, isEntity);
+    }
+
+    /// <summary>The member a call on a navigation is made through: <c>Lines</c> for <c>order.Lines.Add(...)</c>, <c>getLines(0)</c> for <c>order.getLines().add(...)</c>.</summary>
+    private static string? NavigationKey(CallNode call) =>
+        call.On is { } on ? $"{on.Name}({on.Arguments.Count})"
+        : call.Receiver?.Split('.') is { Length: > 1 } chain ? chain[^1].TrimEnd('?')
+        : null;
+
+    /// <summary>A type of the code has a navigation of the key that a persistence framework maps (<see cref="CodeGraph.Cascades"/>), also through a getter's field.</summary>
+    private static bool IsNavigation(CodeGraph code, string key)
+    {
+        if (code.Cascades.Count == 0)
         {
             return false;
         }
 
-        var concrete = holders.Where(x => !x.IsAbstract && x.Kind != "interface").ToList();
-        return concrete.Count > 0 && concrete.All(code.Tracked.Contains) || holders.Any(x => owners.Any(o => o.Name == x.Name));
+        var keys = key.EndsWith("(0)", StringComparison.Ordinal) ? [key, .. Accessed(key[..^3])] : new[] { key };
+        return keys.Any(k => HoldersOf(code).TryGetValue(k, out var holders)
+                             && holders.Any(h => new[] { h }.Concat(code.Bases(h)).SelectMany(x => x.Members)
+                                 .Any(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k && code.Cascades.ContainsKey(m))));
     }
+
+    /// <summary>
+    /// What is saved through the navigation a member key names (<c>Lines</c>, <c>getLines(0)</c>) on every concrete type of the
+    /// code whose member of it can hold the entity: the persistence framework's cascades they all share
+    /// (<see cref="CodeGraph.Cascades"/>). A DTO's <c>Lines</c> of <c>OrderLineDto</c> doesn't hold an <c>OrderLine</c>, so has
+    /// no say. A getter the code doesn't declare names its field.
+    /// </summary>
+    private static Cascade Through(CodeGraph code, string key, Func<TypeRefNode, bool> isEntity)
+    {
+        var keys = key.EndsWith("(0)", StringComparison.Ordinal) ? [key, .. Accessed(key[..^3])] : new[] { key };
+        foreach (var named in keys)
+        {
+            if (!HoldersOf(code).TryGetValue(named, out var found))
+            {
+                continue;
+            }
+
+            var holders = found.Where(x => MemberFor(code, x, [named]) is not { Type: { } held } || Reach.Over(held, isEntity)).ToList();
+            var concrete = holders.Where(x => !x.IsAbstract && x.Kind != "interface").ToList();
+            return concrete.Count == 0 ? Cascade.None
+                : concrete.Aggregate(Cascade.Inserts | Cascade.DeletesOrphans, (all, holder) => all & CascadeOf(code, holder, named, keys));
+        }
+
+        return Cascade.None;
+    }
+
+    /// <summary>A type's member, its own or a base's, of the first key that names one (<c>Lines</c>, <c>getLines(0)</c>).</summary>
+    private static MemberNode? MemberFor(CodeGraph code, TypeNode holder, IEnumerable<string> keys)
+    {
+        var members = new[] { holder }.Concat(code.Bases(holder)).SelectMany(x => x.Members).ToList();
+        return keys.Select(k => members.FirstOrDefault(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k)).OfType<MemberNode>().FirstOrDefault();
+    }
+
+    /// <summary>
+    /// What a type's navigation of a member key saves: the member's own cascades, else, for a getter, its field's (JPA's
+    /// annotations sit on the field, or on the getter for property access).
+    /// </summary>
+    private static Cascade CascadeOf(CodeGraph code, TypeNode holder, string key, IReadOnlyList<string> keys)
+    {
+        var members = new[] { holder }.Concat(code.Bases(holder)).SelectMany(x => x.Members).ToList();
+        return keys.Prepend(key).Distinct(StringComparer.Ordinal)
+            .Select(k => members.FirstOrDefault(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k))
+            .OfType<MemberNode>()
+            .Select(m => code.Cascades.GetValueOrDefault(m))
+            .FirstOrDefault(x => x != Cascade.None);
+    }
+
+    /// <summary>
+    /// The field or property a setter sets, by its language's accessors (Java's <c>set{Name|pascal}</c>): <c>shippingAddress</c>
+    /// for <c>setShippingAddress</c>, when a type of the code has one of that name. Null for any other call.
+    /// </summary>
+    private static string? SetterOf(CodeGraph code, string name) =>
+        name.StartsWith("set", StringComparison.Ordinal) ? Accessed(name).FirstOrDefault(HoldersOf(code).ContainsKey) : null;
+
+    /// <summary>
+    /// The fields a getter may read by its language's accessors (Java's <c>get{Name|pascal}</c>, <c>is{Name|pascal}</c>):
+    /// <c>lines</c> and <c>Lines</c> for <c>getLines</c>. None for a name no accessor makes.
+    /// </summary>
+    private static IEnumerable<string> Accessed(string getter)
+    {
+        foreach (var prefix in AccessorPrefixes.Value)
+        {
+            if (getter.Length > prefix.Length && getter.StartsWith(prefix, StringComparison.Ordinal) && char.IsUpper(getter[prefix.Length]))
+            {
+                var rest = getter[prefix.Length..];
+                yield return char.ToLowerInvariant(rest[0]) + rest[1..];
+                yield return rest;
+            }
+        }
+    }
+
+    /// <summary>What a stock language's accessors start with: Java's <c>get</c>, <c>is</c> and <c>set</c>; only a call given nothing is read as a getter.</summary>
+    private static readonly Lazy<IReadOnlyList<string>> AccessorPrefixes = new(() => Languages
+        .SelectMany(language =>
+        {
+            try
+            {
+                return (StockExtensions.LoadPack(language).Profile(language)?["accessors"] as System.Text.Json.Nodes.JsonArray)?.Select(x => x!.GetValue<string>()) ?? [];
+            }
+            catch (InvalidOperationException)
+            {
+                return [];
+            }
+        })
+        .Select(x => x.IndexOf('{') is > 0 and var open ? x[..open] : null)
+        .OfType<string>()
+        .Distinct(StringComparer.Ordinal)
+        .ToList());
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, IReadOnlySet<(string Name, int Arity)>> CollectionForms = new(StringComparer.Ordinal);
 

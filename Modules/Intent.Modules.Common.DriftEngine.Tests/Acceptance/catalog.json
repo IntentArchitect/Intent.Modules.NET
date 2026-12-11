@@ -1131,6 +1131,7 @@
     "intent.python",
     "intent.springmvc",
     "intent.jpa",
+    "intent.sqlalchemy",
     "intent.mediatr",
     "intent.mediator",
     "intent.pipelinr",

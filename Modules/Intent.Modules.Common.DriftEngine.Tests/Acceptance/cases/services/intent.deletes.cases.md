@@ -344,6 +344,51 @@ public class WishlistsController {
 }
 ```
 
+## java-removed-without-orphan-removal
+
+The wishlist's items cascade a persist but don't remove orphans, so JPA leaves an item removed from the list in its table (user, 2026-12-11: other persistence frameworks covered as EF Core is). The Delete Entity Action isn't in the code.
+
+```json case
+{ "phase": 4, "base": "java-owned-item-removed", "kinds": ["intent.deletes"], "requirements": ["R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.java", "intent.springmvc", "intent.jpa"], "language": "java" }
+```
+
+```java file src/main/java/com/eshop/backend/domain/Wishlist.java
+package com.eshop.backend.domain;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+public class Wishlist {
+    @Id
+    private UUID id;
+
+    @OneToMany(cascade = CascadeType.PERSIST)
+    private List<WishlistItem> items = new ArrayList<>();
+
+    public List<WishlistItem> getItems() {
+        return items;
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.deletes", "element": "remove-wishlist-item-deletes-item", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.deletes", "severity": "error", "subject": "remove-wishlist-item-deletes-item" }
+  ]
+}
+```
+
 ## generic-repository-loop
 
 `DeleteAd` deletes an `Ad` and its `AdMember`s through a generic repository whose `Delete` takes any entity. Nothing types what each call deletes, so each is read from where its value comes from: `ad` is loaded with `Find<Ad>`, and `member` is each item of the `Find<AdMember>` list the loop runs over.
@@ -645,10 +690,10 @@ public sealed class CloseAccountUseCase
 
 ## ef-owned-item-removed-null-forgiving
 
-`DeleteAddressCommand` deletes an `Address` by removing it from its `Customer`'s addresses, which EF Core deletes as an owned item. The code writes `customer.Addresses!.Remove(address)`: the `!` only quiets a nullable warning, so the removal is made on the `Addresses` property, a collection of `Address`.
+`DeleteAddressCommand` deletes an `Address` by removing it from its `Customer`'s addresses, which EF Core deletes as an owned item (`OwnsMany`). The code writes `customer.Addresses!.Remove(address)`: the `!` only quiets a nullable warning, so the removal is made on the `Addresses` property, a collection of `Address`.
 
 ```json case
-{ "phase": 4, "kinds": ["intent.deletes"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr"], "language": "csharp" }
+{ "phase": 4, "kinds": ["intent.deletes"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr", "intent.efcore"], "language": "csharp" }
 ```
 
 ```json model
@@ -721,6 +766,23 @@ public class Address
 }
 ```
 
+```csharp file src/Ordering.Infrastructure/OrderingContext.cs
+using Microsoft.EntityFrameworkCore;
+using Ordering.Domain;
+
+namespace Ordering.Infrastructure;
+
+public class OrderingContext(DbContextOptions<OrderingContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Customer>(builder => builder.OwnsMany(c => c.Addresses, a => a.WithOwner()));
+    }
+}
+```
+
 ```csharp file src/Ordering.Domain/IEFRepository.cs
 namespace Ordering.Domain;
 
@@ -773,6 +835,134 @@ public class DeleteAddressCommandHandler(ICustomerRepository customerRepository)
   "claims": [
     { "kind": "intent.deletes", "element": "delete-address-deletes-address", "outcome": "verified", "expected": "present", "actual": "present",
       "at": "src/Ordering.Application/Customers/DeleteAddressCommandHandler.cs:16" }
+  ]
+}
+```
+
+## ef-orphan-of-a-required-relationship
+
+EF Core deletes a dependent removed from a loaded principal's navigation when the relationship requires it, and only clears its foreign key when it is optional (user, 2026-12-11: each persistence framework's own rules). An `OrderLine`'s `OrderId` can't be null, so `RemoveLineCommand` deletes the line; a `Tag`'s `OrderId` can, so `RemoveTagCommand` leaves the tag, and its Delete Entity Action isn't in the code. No association is modelled, so the code alone decides.
+
+```json case
+{ "phase": 4, "kinds": ["intent.deletes"], "requirements": ["R2", "R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "order-line", "type": "Class", "name": "OrderLine" },
+          { "id": "tag", "type": "Class", "name": "Tag" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "remove-line", "type": "Command", "name": "RemoveLineCommand" },
+          { "id": "remove-tag", "type": "Command", "name": "RemoveTagCommand" }
+        ]
+      }],
+      "associations": [
+        { "id": "remove-line-deletes-line", "type": "Delete Entity Action", "source": { "element": "remove-line" }, "target": { "element": "order-line" } },
+        { "id": "remove-tag-deletes-tag", "type": "Delete Entity Action", "source": { "element": "remove-tag" }, "target": { "element": "tag" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public List<OrderLine> Lines { get; } = [];
+
+    public List<Tag> Tags { get; } = [];
+}
+
+public class OrderLine
+{
+    public Guid Id { get; set; }
+
+    public Guid OrderId { get; set; }
+}
+
+public class Tag
+{
+    public Guid Id { get; set; }
+
+    public Guid? OrderId { get; set; }
+}
+```
+
+```csharp file src/Infrastructure/ShopContext.cs
+using Microsoft.EntityFrameworkCore;
+using Shop.Domain;
+
+namespace Shop.Infrastructure;
+
+public class ShopContext(DbContextOptions<ShopContext> options) : DbContext(options)
+{
+    public DbSet<Order> Orders => Set<Order>();
+}
+```
+
+```csharp file src/Application/Commands.cs
+using MediatR;
+using Shop.Domain;
+using Shop.Infrastructure;
+
+namespace Shop.Application;
+
+public record RemoveLineCommand(Guid OrderId, Guid LineId) : IRequest;
+
+public record RemoveTagCommand(Guid OrderId, Guid TagId) : IRequest;
+
+public class RemoveLineCommandHandler(ShopContext db) : IRequestHandler<RemoveLineCommand>
+{
+    public async Task Handle(RemoveLineCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.Include(x => x.Lines).SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        OrderLine line = order.Lines.Single(x => x.Id == request.LineId);
+        order.Lines.Remove(line);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class RemoveTagCommandHandler(ShopContext db) : IRequestHandler<RemoveTagCommand>
+{
+    public async Task Handle(RemoveTagCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.Include(x => x.Tags).SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        Tag tag = order.Tags.Single(x => x.Id == request.TagId);
+        order.Tags.Remove(tag);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.deletes", "element": "remove-line-deletes-line", "outcome": "verified", "at": "src/Application/Commands.cs:17" },
+    { "kind": "intent.deletes", "element": "remove-tag-deletes-tag", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.deletes", "severity": "error", "subject": "remove-tag-deletes-tag" },
+    { "rule": "claim/intent.deletes", "count": 1 }
   ]
 }
 ```

@@ -227,7 +227,30 @@ internal sealed class SqlAlchemyReader : ICodeReader
         if (SqlAlchemySite.Read(graph) is { } site)
         {
             graph.Set(site);
+            foreach (var (member, call) in site.Entities.Values.SelectMany(x => x.Relationships))
+            {
+                graph.Cascades[member] = CascadeOf(call);
+            }
         }
+    }
+
+    /// <summary>
+    /// What a session saves through a <c>relationship(...)</c> (<see cref="CodeGraph.Cascades"/>), from its <c>cascade</c>: by
+    /// default <c>save-update, merge</c>, so a new object appended to, or set on, a loaded parent's relationship is added to
+    /// the session and inserted at the flush; <c>delete-orphan</c> also deletes one removed. A <c>cascade</c> without
+    /// <c>save-update</c> or <c>all</c> inserts nothing, and a <c>viewonly=True</c> relationship saves nothing.
+    /// </summary>
+    private static Cascade CascadeOf(CallNode relationship)
+    {
+        string? Keyword(string name) => relationship.Arguments.FirstOrDefault(x => x.Name == name) is { } argument ? argument.Literal?.Value ?? argument.Text : null;
+        if (Keyword("viewonly") is "True" or "true")
+        {
+            return Cascade.None;
+        }
+
+        var cascade = (Keyword("cascade") ?? "save-update, merge").Split([',', ' '], StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
+        return (cascade.Contains("all") || cascade.Contains("save-update") ? Cascade.Inserts : Cascade.None)
+               | (cascade.Contains("delete-orphan") ? Cascade.DeletesOrphans : Cascade.None);
     }
 }
 

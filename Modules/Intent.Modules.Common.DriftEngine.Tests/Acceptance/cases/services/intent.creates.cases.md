@@ -348,6 +348,618 @@ public class RenameCommandHandler : IRequestHandler<RenameCommand, bool>
 }
 ```
 
+## ef-owned-types
+
+EF Core owns a type however the code says so, and its change tracker inserts a new owned object added to, or set on, a loaded owner, and deletes one removed. `Order` owns `OrderLine` (`OwnsMany` with an inline builder), `Address` (`OwnsOne` with none), `Discount` (`OwnsMany` given a builder method) and, through `modelBuilder.Owned<Money>()` and `[Owned]`, `Money` and `Note`. Each command creates or deletes the owned object it names. No association is modelled, so the EF Core code alone decides.
+
+```json case
+{ "phase": 4, "kinds": ["intent.creates", "intent.deletes"], "requirements": ["R2", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.mediatr", "intent.efcore"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "order-line", "type": "Class", "name": "OrderLine" },
+          { "id": "address", "type": "Class", "name": "Address" },
+          { "id": "discount", "type": "Class", "name": "Discount" },
+          { "id": "money", "type": "Class", "name": "Money" },
+          { "id": "note", "type": "Class", "name": "Note" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "add-line", "type": "Command", "name": "AddLineCommand" },
+          { "id": "remove-line", "type": "Command", "name": "RemoveLineCommand" },
+          { "id": "set-address", "type": "Command", "name": "SetAddressCommand" },
+          { "id": "add-discount", "type": "Command", "name": "AddDiscountCommand" },
+          { "id": "remove-discount", "type": "Command", "name": "RemoveDiscountCommand" },
+          { "id": "set-total", "type": "Command", "name": "SetTotalCommand" },
+          { "id": "add-note", "type": "Command", "name": "AddNoteCommand" },
+          { "id": "remove-note", "type": "Command", "name": "RemoveNoteCommand" }
+        ]
+      }],
+      "associations": [
+        { "id": "add-line-creates-line", "type": "Create Entity Action", "source": { "element": "add-line" }, "target": { "element": "order-line" } },
+        { "id": "remove-line-deletes-line", "type": "Delete Entity Action", "source": { "element": "remove-line" }, "target": { "element": "order-line" } },
+        { "id": "set-address-creates-address", "type": "Create Entity Action", "source": { "element": "set-address" }, "target": { "element": "address" } },
+        { "id": "add-discount-creates-discount", "type": "Create Entity Action", "source": { "element": "add-discount" }, "target": { "element": "discount" } },
+        { "id": "remove-discount-deletes-discount", "type": "Delete Entity Action", "source": { "element": "remove-discount" }, "target": { "element": "discount" } },
+        { "id": "set-total-creates-money", "type": "Create Entity Action", "source": { "element": "set-total" }, "target": { "element": "money" } },
+        { "id": "add-note-creates-note", "type": "Create Entity Action", "source": { "element": "add-note" }, "target": { "element": "note" } },
+        { "id": "remove-note-deletes-note", "type": "Delete Entity Action", "source": { "element": "remove-note" }, "target": { "element": "note" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+using Microsoft.EntityFrameworkCore;
+
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid Id { get; set; }
+
+    public List<OrderLine> Lines { get; } = [];
+
+    public Address? ShippingAddress { get; set; }
+
+    public List<Discount> Discounts { get; } = [];
+
+    public Money? Total { get; set; }
+
+    public List<Note> Notes { get; } = [];
+}
+
+public class OrderLine(string product)
+{
+    public string Product { get; } = product;
+}
+
+public class Address(string line1)
+{
+    public string Line1 { get; } = line1;
+}
+
+public class Discount(decimal percent)
+{
+    public decimal Percent { get; } = percent;
+}
+
+public class Money(decimal amount)
+{
+    public decimal Amount { get; } = amount;
+}
+
+[Owned]
+public class Note(string text)
+{
+    public string Text { get; } = text;
+}
+```
+
+```csharp file src/Infrastructure/ShopContext.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain;
+
+namespace Shop.Infrastructure;
+
+public class ShopContext(DbContextOptions<ShopContext> options) : DbContext(options)
+{
+    public DbSet<Order> Orders => Set<Order>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Owned<Money>();
+        modelBuilder.ApplyConfiguration(new OrderConfiguration());
+    }
+}
+
+public class OrderConfiguration : IEntityTypeConfiguration<Order>
+{
+    public void Configure(EntityTypeBuilder<Order> builder)
+    {
+        builder.OwnsMany(o => o.Lines, l => l.Property(x => x.Product).HasMaxLength(100));
+        builder.OwnsOne(o => o.ShippingAddress);
+        builder.OwnsMany(o => o.Discounts, ConfigureDiscounts);
+    }
+
+    private static void ConfigureDiscounts(OwnedNavigationBuilder<Order, Discount> builder)
+    {
+        builder.Property(x => x.Percent).HasPrecision(5, 2);
+    }
+}
+```
+
+```csharp file src/Application/Commands.cs
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Shop.Domain;
+using Shop.Infrastructure;
+
+namespace Shop.Application;
+
+public record AddLineCommand(Guid OrderId, string Product) : IRequest;
+public record RemoveLineCommand(Guid OrderId, string Product) : IRequest;
+public record SetAddressCommand(Guid OrderId, string Line1) : IRequest;
+public record AddDiscountCommand(Guid OrderId, decimal Percent) : IRequest;
+public record RemoveDiscountCommand(Guid OrderId, decimal Percent) : IRequest;
+public record SetTotalCommand(Guid OrderId, decimal Amount) : IRequest;
+public record AddNoteCommand(Guid OrderId, string Text) : IRequest;
+public record RemoveNoteCommand(Guid OrderId, string Text) : IRequest;
+
+public class AddLineCommandHandler(ShopContext db) : IRequestHandler<AddLineCommand>
+{
+    public async Task Handle(AddLineCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        order.Lines.Add(new OrderLine(request.Product));
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class RemoveLineCommandHandler(ShopContext db) : IRequestHandler<RemoveLineCommand>
+{
+    public async Task Handle(RemoveLineCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        OrderLine line = order.Lines.Single(x => x.Product == request.Product);
+        order.Lines.Remove(line);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class SetAddressCommandHandler(ShopContext db) : IRequestHandler<SetAddressCommand>
+{
+    public async Task Handle(SetAddressCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        order.ShippingAddress = new Address(request.Line1);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class AddDiscountCommandHandler(ShopContext db) : IRequestHandler<AddDiscountCommand>
+{
+    public async Task Handle(AddDiscountCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        order.Discounts.Add(new Discount(request.Percent));
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class RemoveDiscountCommandHandler(ShopContext db) : IRequestHandler<RemoveDiscountCommand>
+{
+    public async Task Handle(RemoveDiscountCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        Discount discount = order.Discounts.Single(x => x.Percent == request.Percent);
+        order.Discounts.Remove(discount);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class SetTotalCommandHandler(ShopContext db) : IRequestHandler<SetTotalCommand>
+{
+    public async Task Handle(SetTotalCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        order.Total = new Money(request.Amount);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class AddNoteCommandHandler(ShopContext db) : IRequestHandler<AddNoteCommand>
+{
+    public async Task Handle(AddNoteCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        order.Notes.Add(new Note(request.Text));
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public class RemoveNoteCommandHandler(ShopContext db) : IRequestHandler<RemoveNoteCommand>
+{
+    public async Task Handle(RemoveNoteCommand request, CancellationToken cancellationToken)
+    {
+        Order order = await db.Orders.SingleAsync(x => x.Id == request.OrderId, cancellationToken);
+        Note note = order.Notes.Single(x => x.Text == request.Text);
+        order.Notes.Remove(note);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.creates", "element": "add-line-creates-line", "outcome": "verified", "at": "src/Application/Commands.cs:22" },
+    { "kind": "intent.deletes", "element": "remove-line-deletes-line", "outcome": "verified", "at": "src/Application/Commands.cs:33" },
+    { "kind": "intent.creates", "element": "set-address-creates-address", "outcome": "verified", "at": "src/Application/Commands.cs:43" },
+    { "kind": "intent.creates", "element": "add-discount-creates-discount", "outcome": "verified", "at": "src/Application/Commands.cs:53" },
+    { "kind": "intent.deletes", "element": "remove-discount-deletes-discount", "outcome": "verified", "at": "src/Application/Commands.cs:64" },
+    { "kind": "intent.creates", "element": "set-total-creates-money", "outcome": "verified", "at": "src/Application/Commands.cs:74" },
+    { "kind": "intent.creates", "element": "add-note-creates-note", "outcome": "verified", "at": "src/Application/Commands.cs:84" },
+    { "kind": "intent.deletes", "element": "remove-note-deletes-note", "outcome": "verified", "at": "src/Application/Commands.cs:95" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.creates", "count": 0 },
+    { "rule": "claim/intent.deletes", "count": 0 }
+  ]
+}
+```
+
+## jpa-cascading-navigation
+
+JPA inserts a new object through a loaded entity's navigation only where the relationship cascades (user, 2026-12-11: other persistence frameworks covered as EF Core is). `addLine` adds a new `OrderLine` to `lines`, which cascades `ALL`, so it creates one; `setAddress` sets a new `Address` through the setter of an `@Embedded` field, saved with the order. `addNote` adds a new `Note` to `notes`, which cascades nothing: Hibernate would fail to flush it, so its Create Entity Action isn't in the code. No association is modelled, so the code's annotations alone decide.
+
+```json case
+{ "phase": 4, "kinds": ["intent.creates"], "requirements": ["R2", "R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.java", "intent.springmvc", "intent.jpa"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" }, "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "order-line", "type": "Class", "name": "OrderLine" },
+          { "id": "note", "type": "Class", "name": "Note" },
+          { "id": "address", "type": "Class", "name": "Address" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Backend",
+        "elements": [
+          { "id": "orders-controller", "type": "Service", "name": "OrdersController",
+            "children": [
+              { "id": "add-line", "type": "Operation", "name": "AddLine",
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "/api/orders/{id}/lines" } } },
+              { "id": "add-note", "type": "Operation", "name": "AddNote",
+                "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "/api/orders/{id}/notes" } } },
+              { "id": "set-address", "type": "Operation", "name": "SetAddress",
+                "stereotypes": { "Http Settings": { "Verb": "PUT", "Route": "/api/orders/{id}/address" } } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "add-line-creates-line", "type": "Create Entity Action", "source": { "element": "add-line" }, "target": { "element": "order-line" } },
+        { "id": "add-note-creates-note", "type": "Create Entity Action", "source": { "element": "add-note" }, "target": { "element": "note" } },
+        { "id": "set-address-creates-address", "type": "Create Entity Action", "source": { "element": "set-address" }, "target": { "element": "address" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/shop/domain/Order.java
+package com.shop.domain;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+public class Order {
+    @Id
+    private UUID id;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderLine> lines = new ArrayList<>();
+
+    @OneToMany
+    private List<Note> notes = new ArrayList<>();
+
+    @Embedded
+    private Address address;
+
+    public List<OrderLine> getLines() {
+        return lines;
+    }
+
+    public List<Note> getNotes() {
+        return notes;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+}
+```
+
+```java file src/main/java/com/shop/domain/OrderLine.java
+package com.shop.domain;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+import java.util.UUID;
+
+@Entity
+public class OrderLine {
+    @Id
+    private UUID id;
+
+    private String product;
+
+    protected OrderLine() {
+    }
+
+    public OrderLine(String product) {
+        this.product = product;
+    }
+}
+```
+
+```java file src/main/java/com/shop/domain/Note.java
+package com.shop.domain;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+import java.util.UUID;
+
+@Entity
+public class Note {
+    @Id
+    private UUID id;
+
+    private String text;
+
+    protected Note() {
+    }
+
+    public Note(String text) {
+        this.text = text;
+    }
+}
+```
+
+```java file src/main/java/com/shop/domain/Address.java
+package com.shop.domain;
+
+import jakarta.persistence.Embeddable;
+
+@Embeddable
+public class Address {
+    private String line1;
+
+    protected Address() {
+    }
+
+    public Address(String line1) {
+        this.line1 = line1;
+    }
+}
+```
+
+```java file src/main/java/com/shop/domain/OrderRepository.java
+package com.shop.domain;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface OrderRepository extends JpaRepository<Order, UUID> {
+}
+```
+
+```java file src/main/java/com/shop/api/OrdersController.java
+package com.shop.api;
+
+import com.shop.domain.Address;
+import com.shop.domain.Note;
+import com.shop.domain.Order;
+import com.shop.domain.OrderLine;
+import com.shop.domain.OrderRepository;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+public class OrdersController {
+    private final OrderRepository orders;
+
+    public OrdersController(OrderRepository orders) {
+        this.orders = orders;
+    }
+
+    @Transactional
+    @PostMapping("/api/orders/{id}/lines")
+    public void addLine(@PathVariable UUID id, @RequestBody String product) {
+        Order order = orders.findById(id).orElseThrow();
+        order.getLines().add(new OrderLine(product));
+    }
+
+    @Transactional
+    @PostMapping("/api/orders/{id}/notes")
+    public void addNote(@PathVariable UUID id, @RequestBody String text) {
+        Order order = orders.findById(id).orElseThrow();
+        order.getNotes().add(new Note(text));
+    }
+
+    @Transactional
+    @PutMapping("/api/orders/{id}/address")
+    public void setAddress(@PathVariable UUID id, @RequestBody String line1) {
+        Order order = orders.findById(id).orElseThrow();
+        order.setAddress(new Address(line1));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.creates", "element": "add-line-creates-line", "outcome": "verified", "at": "src/main/java/com/shop/api/OrdersController.java:29" },
+    { "kind": "intent.creates", "element": "add-note-creates-note", "outcome": "contradicted" },
+    { "kind": "intent.creates", "element": "set-address-creates-address", "outcome": "verified", "at": "src/main/java/com/shop/api/OrdersController.java:43" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.creates", "severity": "error", "subject": "add-note-creates-note" },
+    { "rule": "claim/intent.creates", "count": 1 }
+  ]
+}
+```
+
+## sqlalchemy-relationship-cascade
+
+A SQLAlchemy session inserts a new object appended to a loaded parent's `relationship()`, whose cascade is `save-update, merge` unless it says otherwise. `add_line` appends a new `OrderLine` to `lines`, so it creates one. `add_note` appends a new `Note` to `notes`, a `viewonly=True` relationship the session never saves through, so its Create Entity Action isn't in the code.
+
+```json case
+{ "phase": 4, "kinds": ["intent.creates"], "requirements": ["R2", "R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.python", "intent.sqlalchemy", "intent.interactions"], "language": "python" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "app.models",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "order-line", "type": "Class", "name": "OrderLine" },
+          { "id": "note", "type": "Class", "name": "Note" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "app.services",
+        "elements": [
+          { "id": "order-service", "type": "Service", "name": "OrderService",
+            "children": [
+              { "id": "add-line", "type": "Operation", "name": "AddLine" },
+              { "id": "add-note", "type": "Operation", "name": "AddNote" }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "add-line-creates-line", "type": "Create Entity Action", "source": { "element": "add-line" }, "target": { "element": "order-line" } },
+        { "id": "add-note-creates-note", "type": "Create Entity Action", "source": { "element": "add-note" }, "target": { "element": "note" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "app/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```python file app/__init__.py
+```
+
+```python file app/models.py
+from __future__ import annotations
+
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    lines: Mapped[list[OrderLine]] = relationship(back_populates="order")
+    notes: Mapped[list[Note]] = relationship(viewonly=True)
+
+
+class OrderLine(Base):
+    __tablename__ = "order_lines"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"))
+    product: Mapped[str] = mapped_column(String(100))
+
+    order: Mapped[Order] = relationship(back_populates="lines")
+
+
+class Note(Base):
+    __tablename__ = "notes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"))
+    text: Mapped[str] = mapped_column(String(500))
+```
+
+```python file app/services.py
+from sqlalchemy.orm import Session
+
+from app.models import Note, Order, OrderLine
+
+
+class OrderService:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def add_line(self, order_id: int, product: str) -> None:
+        order = self.session.get(Order, order_id)
+        order.lines.append(OrderLine(product=product))
+        self.session.commit()
+
+    def add_note(self, order_id: int, text: str) -> None:
+        order = self.session.get(Order, order_id)
+        order.notes.append(Note(text=text))
+        self.session.commit()
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.creates", "element": "add-line-creates-line", "outcome": "verified", "at": "app/services.py:12" },
+    { "kind": "intent.creates", "element": "add-note-creates-note", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.creates", "severity": "error", "subject": "add-note-creates-note" },
+    { "rule": "claim/intent.creates", "count": 1 }
+  ]
+}
+```
+
 ## handed-to-a-store
 
 What is handed to data access is created however the code builds it. `SaveGroups` hands a projection to a store's save (`groups.Select(g => new WorkItemGroup(...)).ToList()`); `SaveProject` builds the statuses into a local first, each with the next actions it holds, so the store's save stores both; `Package` makes a `ModuleConfig` that saves itself, as an active record does. `Preview` only builds a group to return it, and `Install` builds `InstallSettings` into the request an installer's `UpdateModules` is given, as its instructions rather than something it stores, so neither Create Entity Action is in the code.
