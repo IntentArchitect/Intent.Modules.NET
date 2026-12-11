@@ -26,6 +26,18 @@ namespace Intent.Modules.Types.Net
         /// <summary><c>Intent.Common.CSharp</c> "C#" stereotype: Type, Namespace, Is Primitive, Is Collection.</summary>
         public const string CSharpStereotypeId = "30c5995e-17ab-4cc7-8881-3e9561ab06fe";
 
+        /// <summary>
+        /// <c>Intent.Modelers.Types</c> "Default Implementation" stereotype: the interface member has its body in the
+        /// interface, so implementers don't get a copy and don't have to declare it.
+        /// </summary>
+        public const string DefaultImplementationStereotypeId = "a1f925c2-b961-4e41-9cc9-d9b369fc77a6";
+
+        /// <summary>True for an interface member marked «Default Implementation».</summary>
+        public static bool IsDefaultImplementation(this IElement member)
+        {
+            return member.Stereotypes.Any(x => x.DefinitionId == DefaultImplementationStereotypeId);
+        }
+
         public static bool IsInterface(this ICanBeReferencedType type)
         {
             return type is IElement element && element.SpecializationTypeId == InterfaceTypeId;

@@ -155,6 +155,11 @@ and adds `: IFoo` to each implementer's generated type through factory extension
   - It returns **one** warning per element, and the duplicate-member check runs first: while an
     element has a duplicate, its out-of-date warning stays hidden. That is deliberate, because the
     sync can't fix a duplicate, so fixing it comes first.
+  - It counts rows the way the sync does (`ifsRowKey`, 2026-12-11): a member that several interfaces
+    declare with the same kind and name is satisfied by one copy tagged with any of them. Without
+    that, the second interface's member always read as "not on the implementer yet", and syncing
+    could not clear it. Members of one row with different signatures stay silent, like any other
+    clash the sync leaves alone; the C# compiler reports them.
 - **An existing C# interface is marked with the `C#` stereotype** (user, 2026-12-09). The
   stereotype is Intent.Common.CSharp's, already installed on every designer, and its Type and Namespace
   are what `CSharpTypeResolver` reads, so implementers get `: IFoo` and the `using` through
@@ -171,6 +176,21 @@ and adds `: IFoo` to each implementer's generated type through factory extension
   - Members are still modelled: Sync needs them, and they are the contract the implementer
     must satisfy. Verified in the showcase sample (2026-12-09): no `IHasTenant.cs`, `Customer :
     IHasTenant` plus `using InterfaceShowcase.Shared;`, and the build passes against a hand-written interface.
+- **A member marked «Default Implementation» is a C# default interface member whose body the
+  developer owns** (user, 2026-12-11, picked "neutral stereotype" from three options at the
+  2026-12-11 meeting). The stereotype is Intent.Modelers.Types', read here by definition id
+  (`InterfaceMetadata.DefaultImplementationStereotypeId`).
+  - `InterfaceTemplateBase` emits an operation with `WithDefaultImplementation()`, and a property
+    with a getter body. Each gets `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` and a first body
+    of `throw new NotImplementedException("Write the default implementation of X here.");`, which
+    compiles for any return type. Proven in `InterfaceModeling.Tests` (2026-12-11): a hand-written
+    body on both survives a Software Factory re-run (nothing staged), and the implementers build
+    without declaring the members.
+  - The validate functions skip the member when collecting what an implementer must have, the same
+    `ifsIsDefault` check as the sync, so no out-of-date warning asks for a copy the sync won't make.
+  - Rejected: generating no body (a property or method with no body is abstract, so every
+    implementer must declare it); and a C#-only stereotype here (see Intent.Modelers.Types'
+    CONTEXT.md).
 - **Known gaps:** Data Contract and Service have no `: IFoo` mapping. `HomeDesigner.Eventing` is
   unreachable for now, because Intent.Modelers.Types offers no Interface in an Eventing Package.
 
@@ -181,7 +201,8 @@ and adds `: IFoo` to each implementer's generated type through factory extension
   `ICustomerContact` without a copy, and one copy: the Domain package references the Services package
   so `Customer` can implement `ICustomerContact`, which puts a copy in
   `Domain/Services/Customers` (user asked for a copy case in CI, 2026-12-10)
-  and the `C#` opt-out (`IHasTenant`, hand-written in `Domain/Shared/External`). The two handlers
+  and the `C#` opt-out (`IHasTenant`, hand-written in `Domain/Shared/External`), and default
+  members (`IAuditable.DescribeAudit()`, `INamed.DisplayLabel`, bodies hand-written). The two handlers
   are bespoke (`Body = Ignore`) and map by hand, without AutoMapper. Its modules are this
   branch's in-flight versions, as `pre-build-validations.ps1` requires.
 
@@ -189,4 +210,5 @@ and adds `: IFoo` to each implementer's generated type through factory extension
 
 - **Intent.Modelers.Types** owns the element, the association and the sync metadata keys
   (`interface-member-id`, `interface-id`, `interface-adopted`, `interface-skipped-stereotypes`).
-  This module reads them; renaming one there breaks this module silently.
+  This module reads them; renaming one there breaks this module silently. The same holds for the
+  «Default Implementation» stereotype's name (validate functions) and id (templates).

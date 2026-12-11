@@ -6,5 +6,8 @@ namespace InterfaceModeling.Tests.Shared
     public interface IHasTenant
     {
         string TenantId { get; }
+
+        // Also declared by INamed: Customer implements both and keeps one Name (the sync shares one copy).
+        string Name { get; }
     }
 }

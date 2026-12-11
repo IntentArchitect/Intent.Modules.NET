@@ -7,6 +7,11 @@ namespace InterfaceModeling.Tests.Domain.Shared
 {
     public interface INamed
     {
+        [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
+        string DisplayLabel
+        {
+            get { return Name.Trim(); }
+        }
         string Name { get; }
     }
 }

@@ -2,5 +2,5 @@
 <classVisual id="d4cee3a5-d97c-42c6-8e9b-8ab18c901453" zIndex="0">
   <name>CustomerCard</name>
   <position x="-50" y="370" />
-  <size width="220" height="100" />
+  <size width="250" height="100" />
 </classVisual>

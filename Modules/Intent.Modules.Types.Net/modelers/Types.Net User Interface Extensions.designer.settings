@@ -23,10 +23,13 @@ var IFS_COPY_AS = { "Class": { "Attribute": "Attribute", "Operation": "Operation
   "Contract": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Message": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Eventing DTO": { "Property": "Eventing DTO-Field", "Attribute": "Eventing DTO-Field", "DTO-Field": "Eventing DTO-Field" } };
+// A member marked «Default Implementation» (Intent.Modelers.Types) has its body in the interface: implementers need not declare it.
+var IFS_DEFAULT = "Default Implementation";
+function ifsIsDefault(m) { return !!(m.hasStereotype &amp;&amp; m.hasStereotype(IFS_DEFAULT)); }
 function ifsIsOp(x) { return IFS_OP_KINDS.indexOf(x.specialization) &gt;= 0; }
 function ifsKids(el) { return el.getChildren().filter(function (c) { return IFS_MEMBER_KINDS.indexOf(c.specialization) &gt;= 0; }); }
-function ifsTk(x) { return x.typeReference ? (x.typeReference.typeId || "") : ""; }
-function ifsTypeKey(x) { var t = x.typeReference; return t ? (t.typeId || "") + "|" + !!t.isCollection + "|" + !!t.isNullable : ""; }
+function ifsTk(x) { return ifsTypeKey(x); }
+function ifsTypeKey(x) { function key(t) { if (!t) return null; var m = t.toModel ? t.toModel() : t; return [m.typeId || "", m.genericTypeId || "", !!m.isCollection, !!m.isNullable, (m.genericTypeParameters || []).map(key)]; } return JSON.stringify(key(x.typeReference)); }
 
 // 1. Duplicate members: the generated type can hold only one member per name (per signature for operations).
 var groups = {};
@@ -45,7 +48,7 @@ function ifsKindFor(impl, m) { var h = IFS_COPY_AS[impl.specialization]; return 
 function ifsOut(el) { return el.getAssociations("Implements").filter(function (a) { return a.isTargetEnd(); }).map(function (a) { return lookup(a.typeReference.typeId); }).filter(function (x) { return !!x; }); }
 function ifsRequired(impl) { var req = {}; var seen = {};
   function walk(i) { if (!i || seen[i.id] || i.specialization !== "Interface") return; seen[i.id] = true;
-    ifsKids(i).forEach(function (m) { if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
+    ifsKids(i).forEach(function (m) { if (ifsIsDefault(m)) return; if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
   ifsOut(impl).forEach(walk); return { req: req, implemented: seen }; }
 function ifsParams(x) { return x.getChildren("Parameter"); }
 function ifsSig(x) { var k = ifsTypeKey(x); if (!ifsIsOp(x)) return k; return k + "(" + ifsParams(x).map(function (p) { return p.getName() + ":" + ifsTypeKey(p); }).join(",") + ")"; }
@@ -63,7 +66,8 @@ function ifsDiff(s, d) { var w = [];
   if (s.typeReference &amp;&amp; d.typeReference &amp;&amp; ifsTypeKey(s) !== ifsTypeKey(d)) {
     if ((s.typeReference.typeId || "") !== (d.typeReference.typeId || "")) w.push("type");
     if (!!s.typeReference.isCollection !== !!d.typeReference.isCollection) w.push("collection");
-    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable"); }
+    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable");
+    if (!w.length) w.push("generic type arguments"); }
   var skip = d.hasMetadata(IFS_SKIPPED) ? d.getMetadata(IFS_SKIPPED).split(",") : [];
   ifsStereoDiff(s, d, "", skip, w);
   if (ifsIsOp(s) &amp;&amp; ifsIsOp(d)) { var sp = ifsParams(s); var dp = ifsParams(d);
@@ -73,17 +77,28 @@ function ifsDiff(s, d) { var w = [];
       // Q9: parameter stereotypes are compared too.
       ifsStereoDiff(sp[j], dp[j], "parameter " + sp[j].getName() + " ", skip, w); } }
   return w; }
+// One row per generated member, as the sync keeps it: members of several interfaces with the same copy kind and name (for
+// operations, the same name and parameter types) share one copy. Mirrors ifsRowKey in the "Interface Sync" script.
+var IFS_ADOPTED = "interface-adopted";    // the member was the implementer's own before the sync tagged it
+function ifsRowKey(kind, x) { return kind + "|" + x.getName() + (ifsIsOp(x) ? "(" + ifsParams(x).map(ifsTk).join(",") + ")" : ""); }
 function ifsStale(impl) { var out = [];
   if (!impl || impl.specialization === "Interface" || (impl.isReference &amp;&amp; impl.isReference())) return out;
-  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var done = {}; var kids = ifsKids(impl);
-  kids.forEach(function (c) { if (!c.hasMetadata(IFS_KEY)) return; var key = c.getMetadata(IFS_KEY); var r = req[key];
-    if (r &amp;&amp; !done[key] &amp;&amp; ifsKindFor(impl, r.m) === c.specialization) { done[key] = true; var w = ifsDiff(r.m, c);
-      if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); return; }
-    if (r) { out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); return; }
+  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var kids = ifsKids(impl); var rows = {}; var rowOrder = [];
+  Object.keys(req).forEach(function (key) { var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
+    var rk = ifsRowKey(kind, r.m); if (!rows[rk]) { rows[rk] = { kind: kind, keys: [], copy: null }; rowOrder.push(rk); } rows[rk].keys.push(key); });
+  function rowOf(key) { var r = req[key]; var kind = r ? ifsKindFor(impl, r.m) : null; return kind ? rows[ifsRowKey(kind, r.m)] : null; }
+  function check(c, r) { var w = ifsDiff(r.m, c); if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); }
+  var tagged = kids.filter(function (c) { return c.hasMetadata(IFS_KEY); });
+  tagged.forEach(function (c) { var key = c.getMetadata(IFS_KEY); var r = req[key]; if (!r) return; var row = rowOf(key);
+    if (row &amp;&amp; !row.copy &amp;&amp; row.kind === c.specialization) { row.copy = c; check(c, r); return; }
+    out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); });
+  tagged.forEach(function (c) { if (req[c.getMetadata(IFS_KEY)]) return;
+    var alt = rows[ifsRowKey(c.specialization, c)];   // its member is gone, but another interface declares one like it
+    if (alt &amp;&amp; !alt.copy &amp;&amp; (!c.hasMetadata(IFS_ADOPTED) || ifsSig(c) === ifsSig(req[alt.keys[0]].m))) { alt.copy = c; check(c, req[alt.keys[0]]); return; }
     var from = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var fi = from ? lookup(from) : null; var fn = fi ? "`" + fi.getName() + "`" : "its interface";
     if (from &amp;&amp; implemented[from]) out.push("`" + c.getName() + "` was removed from " + fn); else out.push("`" + c.getName() + "` is no longer inherited from " + fn); });
-  Object.keys(req).forEach(function (key) { if (done[key]) return; var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
-    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === kind &amp;&amp; x.getName() === r.m.getName(); })[0];
+  rowOrder.forEach(function (rk) { var row = rows[rk]; if (row.copy) return; var r = req[row.keys[0]];
+    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === row.kind &amp;&amp; ifsRowKey(row.kind, x) === rk; })[0];
     if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) return;     // a clash the sync leaves alone, so syncing cannot fix it
     out.push("`" + r.m.getName() + "` from `" + r.i.getName() + "` is not on " + impl.getName() + " yet"); });
   return out; }
@@ -109,10 +124,13 @@ var IFS_COPY_AS = { "Class": { "Attribute": "Attribute", "Operation": "Operation
   "Contract": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Message": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Eventing DTO": { "Property": "Eventing DTO-Field", "Attribute": "Eventing DTO-Field", "DTO-Field": "Eventing DTO-Field" } };
+// A member marked «Default Implementation» (Intent.Modelers.Types) has its body in the interface: implementers need not declare it.
+var IFS_DEFAULT = "Default Implementation";
+function ifsIsDefault(m) { return !!(m.hasStereotype &amp;&amp; m.hasStereotype(IFS_DEFAULT)); }
 function ifsIsOp(x) { return IFS_OP_KINDS.indexOf(x.specialization) &gt;= 0; }
 function ifsKids(el) { return el.getChildren().filter(function (c) { return IFS_MEMBER_KINDS.indexOf(c.specialization) &gt;= 0; }); }
-function ifsTk(x) { return x.typeReference ? (x.typeReference.typeId || "") : ""; }
-function ifsTypeKey(x) { var t = x.typeReference; return t ? (t.typeId || "") + "|" + !!t.isCollection + "|" + !!t.isNullable : ""; }
+function ifsTk(x) { return ifsTypeKey(x); }
+function ifsTypeKey(x) { function key(t) { if (!t) return null; var m = t.toModel ? t.toModel() : t; return [m.typeId || "", m.genericTypeId || "", !!m.isCollection, !!m.isNullable, (m.genericTypeParameters || []).map(key)]; } return JSON.stringify(key(x.typeReference)); }
 
 // 1. Duplicate members: the generated type can hold only one member per name (per signature for operations).
 var groups = {};
@@ -131,7 +149,7 @@ function ifsKindFor(impl, m) { var h = IFS_COPY_AS[impl.specialization]; return 
 function ifsOut(el) { return el.getAssociations("Implements").filter(function (a) { return a.isTargetEnd(); }).map(function (a) { return lookup(a.typeReference.typeId); }).filter(function (x) { return !!x; }); }
 function ifsRequired(impl) { var req = {}; var seen = {};
   function walk(i) { if (!i || seen[i.id] || i.specialization !== "Interface") return; seen[i.id] = true;
-    ifsKids(i).forEach(function (m) { if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
+    ifsKids(i).forEach(function (m) { if (ifsIsDefault(m)) return; if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
   ifsOut(impl).forEach(walk); return { req: req, implemented: seen }; }
 function ifsParams(x) { return x.getChildren("Parameter"); }
 function ifsSig(x) { var k = ifsTypeKey(x); if (!ifsIsOp(x)) return k; return k + "(" + ifsParams(x).map(function (p) { return p.getName() + ":" + ifsTypeKey(p); }).join(",") + ")"; }
@@ -149,7 +167,8 @@ function ifsDiff(s, d) { var w = [];
   if (s.typeReference &amp;&amp; d.typeReference &amp;&amp; ifsTypeKey(s) !== ifsTypeKey(d)) {
     if ((s.typeReference.typeId || "") !== (d.typeReference.typeId || "")) w.push("type");
     if (!!s.typeReference.isCollection !== !!d.typeReference.isCollection) w.push("collection");
-    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable"); }
+    if (!!s.typeReference.isNullable !== !!d.typeReference.isNullable) w.push("nullable");
+    if (!w.length) w.push("generic type arguments"); }
   var skip = d.hasMetadata(IFS_SKIPPED) ? d.getMetadata(IFS_SKIPPED).split(",") : [];
   ifsStereoDiff(s, d, "", skip, w);
   if (ifsIsOp(s) &amp;&amp; ifsIsOp(d)) { var sp = ifsParams(s); var dp = ifsParams(d);
@@ -159,17 +178,28 @@ function ifsDiff(s, d) { var w = [];
       // Q9: parameter stereotypes are compared too.
       ifsStereoDiff(sp[j], dp[j], "parameter " + sp[j].getName() + " ", skip, w); } }
   return w; }
+// One row per generated member, as the sync keeps it: members of several interfaces with the same copy kind and name (for
+// operations, the same name and parameter types) share one copy. Mirrors ifsRowKey in the "Interface Sync" script.
+var IFS_ADOPTED = "interface-adopted";    // the member was the implementer's own before the sync tagged it
+function ifsRowKey(kind, x) { return kind + "|" + x.getName() + (ifsIsOp(x) ? "(" + ifsParams(x).map(ifsTk).join(",") + ")" : ""); }
 function ifsStale(impl) { var out = [];
   if (!impl || impl.specialization === "Interface" || (impl.isReference &amp;&amp; impl.isReference())) return out;
-  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var done = {}; var kids = ifsKids(impl);
-  kids.forEach(function (c) { if (!c.hasMetadata(IFS_KEY)) return; var key = c.getMetadata(IFS_KEY); var r = req[key];
-    if (r &amp;&amp; !done[key] &amp;&amp; ifsKindFor(impl, r.m) === c.specialization) { done[key] = true; var w = ifsDiff(r.m, c);
-      if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); return; }
-    if (r) { out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); return; }
+  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var kids = ifsKids(impl); var rows = {}; var rowOrder = [];
+  Object.keys(req).forEach(function (key) { var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
+    var rk = ifsRowKey(kind, r.m); if (!rows[rk]) { rows[rk] = { kind: kind, keys: [], copy: null }; rowOrder.push(rk); } rows[rk].keys.push(key); });
+  function rowOf(key) { var r = req[key]; var kind = r ? ifsKindFor(impl, r.m) : null; return kind ? rows[ifsRowKey(kind, r.m)] : null; }
+  function check(c, r) { var w = ifsDiff(r.m, c); if (w.length) out.push("`" + c.getName() + "` is out of date with `" + r.i.getName() + "` (" + w.join(", ") + ")"); }
+  var tagged = kids.filter(function (c) { return c.hasMetadata(IFS_KEY); });
+  tagged.forEach(function (c) { var key = c.getMetadata(IFS_KEY); var r = req[key]; if (!r) return; var row = rowOf(key);
+    if (row &amp;&amp; !row.copy &amp;&amp; row.kind === c.specialization) { row.copy = c; check(c, r); return; }
+    out.push("`" + c.getName() + "` is a second copy of `" + r.i.getName() + "." + r.m.getName() + "`"); });
+  tagged.forEach(function (c) { if (req[c.getMetadata(IFS_KEY)]) return;
+    var alt = rows[ifsRowKey(c.specialization, c)];   // its member is gone, but another interface declares one like it
+    if (alt &amp;&amp; !alt.copy &amp;&amp; (!c.hasMetadata(IFS_ADOPTED) || ifsSig(c) === ifsSig(req[alt.keys[0]].m))) { alt.copy = c; check(c, req[alt.keys[0]]); return; }
     var from = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null; var fi = from ? lookup(from) : null; var fn = fi ? "`" + fi.getName() + "`" : "its interface";
     if (from &amp;&amp; implemented[from]) out.push("`" + c.getName() + "` was removed from " + fn); else out.push("`" + c.getName() + "` is no longer inherited from " + fn); });
-  Object.keys(req).forEach(function (key) { if (done[key]) return; var r = req[key]; var kind = ifsKindFor(impl, r.m); if (!kind) return;
-    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === kind &amp;&amp; x.getName() === r.m.getName(); })[0];
+  rowOrder.forEach(function (rk) { var row = rows[rk]; if (row.copy) return; var r = req[row.keys[0]];
+    var same = kids.filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === row.kind &amp;&amp; ifsRowKey(row.kind, x) === rk; })[0];
     if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) return;     // a clash the sync leaves alone, so syncing cannot fix it
     out.push("`" + r.m.getName() + "` from `" + r.i.getName() + "` is not on " + impl.getName() + " yet"); });
   return out; }

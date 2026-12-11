@@ -7,6 +7,36 @@
   <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
   <packageName>InterfaceModeling.Tests.Domain</packageName>
   <children>
+    <element id="6fec1f57-bb79-4862-8096-2b7924111e4c" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>DisplayLabel</name>
+      <display>DisplayLabel: string</display>
+      <typeReference id="c82d9b41-ee72-4e20-827a-d7ab159b5874">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>e6cc361e-2477-4569-aec3-c2a9b125aa24</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <traits>
+        <trait id="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" name="Default Implementation" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" name="Default Implementation">
+          <definitionPackageName>Intent.Modelers.Types</definitionPackageName>
+          <definitionPackageId>617947ae-382d-45e7-aca7-de5468846119</definitionPackageId>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
     <element id="02beb1db-181d-4705-bff4-d2438f89896b" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
       <name>Name</name>
       <display>Name: string</display>

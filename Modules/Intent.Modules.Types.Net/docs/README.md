@@ -66,6 +66,26 @@ An Interface with the `C#` stereotype:
 
 The project the implementers are generated into must reference the assembly that holds the interface. The designer warns when the stereotype's Namespace is blank, since the implementers would then have no `using` for it.
 
+### Default interface members
+
+An interface member with the **Default Implementation** stereotype (from Intent.Modelers.Types) is generated as a C# default interface member. The body is yours: it starts as a `NotImplementedException`, and the member's `Body = Mode.Ignore` keeps whatever you write there on every Software Factory run.
+
+```csharp
+public interface IAuditable
+{
+    string CreatedBy { get; }
+    DateTime CreatedDate { get; }
+
+    [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
+    string DescribeAudit()
+    {
+        return $"Created by {CreatedBy} on {CreatedDate:yyyy-MM-dd}";
+    }
+}
+```
+
+Implementers don't get a copy of the member, and the out-of-date warning doesn't ask for one. A C# class only reaches a default member through the interface (`((IAuditable)customer).DescribeAudit()`), not as one of its own members.
+
 ## Implementers
 
 When an element implements an Interface, its generated type implements the C# interface:

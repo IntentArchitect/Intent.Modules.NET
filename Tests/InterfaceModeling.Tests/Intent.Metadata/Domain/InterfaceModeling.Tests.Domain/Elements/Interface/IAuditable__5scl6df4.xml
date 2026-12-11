@@ -43,5 +43,27 @@
       <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
       <packageName>InterfaceModeling.Tests.Domain</packageName>
     </element>
+    <element id="3b7714c1-0c28-40e5-8247-b0aec4052c04" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
+      <name>DescribeAudit</name>
+      <display>DescribeAudit(): string</display>
+      <typeReference id="1d3ef332-8064-4bd2-b6a8-14e9929e1c01">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</parentFolderId>
+      <packageId>0691401a-cff1-466e-b205-50eeea0e15f7</packageId>
+      <packageName>InterfaceModeling.Tests.Domain</packageName>
+      <traits>
+        <trait id="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" name="Default Implementation" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" name="Default Implementation">
+          <definitionPackageName>Intent.Modelers.Types</definitionPackageName>
+          <definitionPackageId>617947ae-382d-45e7-aca7-de5468846119</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
   </children>
 </class>

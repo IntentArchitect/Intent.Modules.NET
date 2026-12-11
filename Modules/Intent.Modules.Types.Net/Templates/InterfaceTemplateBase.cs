@@ -115,9 +115,16 @@ namespace Intent.Modules.Types.Net.Templates
                     else if (member.TypeReference?.Element != null)
                     {
                         // Get-only, so public, private, protected and init setters all implement it.
-                        @interface.AddProperty(GetTypeName(member.TypeReference), member.Name.ToPascalCase(), p => p
-                            .RepresentsModel(member)
-                            .WithoutSetter());
+                        @interface.AddProperty(GetTypeName(member.TypeReference), member.Name.ToPascalCase(), p =>
+                        {
+                            p.RepresentsModel(member).WithoutSetter();
+                            if (member.IsDefaultImplementation())
+                            {
+                                // A default interface member: the getter body is the developer's, kept on every run.
+                                p.AddAttribute(CSharpIntentManagedAttribute.IgnoreBody());
+                                p.Getter.WithBodyImplementation(DefaultBodyPlaceholder(member));
+                            }
+                        });
                     }
                 }
             });
@@ -154,7 +161,25 @@ namespace Intent.Modules.Types.Net.Templates
                 {
                     method.AddParameter(GetTypeName(parameter.TypeReference), parameter.Name.ToCamelCase());
                 }
+
+                if (operation.IsDefaultImplementation())
+                {
+                    // A default interface member: the body is the developer's, kept on every run.
+                    method.WithDefaultImplementation();
+                    method.AddAttribute(CSharpIntentManagedAttribute.IgnoreBody());
+                    method.AddStatement(DefaultBodyPlaceholder(operation));
+                }
             });
+        }
+
+        /// <summary>
+        /// The first body of a default interface member. It compiles for any return type, and the developer replaces it;
+        /// the member's IgnoreBody attribute keeps their body on every later run.
+        /// </summary>
+        private string DefaultBodyPlaceholder(IElement member)
+        {
+            AddUsing("System");
+            return $"throw new NotImplementedException(\"Write the default implementation of {member.Name.ToPascalCase()} here.\");";
         }
 
         /// <summary>
