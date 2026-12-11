@@ -136,6 +136,49 @@ public class OrderStatusChangedToPaidIntegrationEventHandler : IIntegrationEvent
 }
 ```
 
+## subscriber-copy-implements-the-bus-contracts
+
+The copy implements two of the bus's contracts besides the message's data: `ITraced`, which the code declares with a `TraceId`, and a library's `IIpcEvent`, whose `ContextId` every type of the code implementing it declares. Neither property is the message's, as what a copy inherits from `IntegrationEvent` isn't, so the copy is verified.
+
+```json case
+{ "phase": "later", "base": "subscriber-copy", "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEvent.cs
+namespace Webhooks.API.IntegrationEvents;
+
+public interface ITraced
+{
+    string TraceId { get; }
+}
+
+public class OrderStatusChangedToPaidIntegrationEvent : IntegrationEvent, IIpcEvent, ITraced
+{
+    public int OrderId { get; set; }
+
+    public string OrderStatus { get; set; } = "";
+
+    public string? ContextId { get; set; }
+
+    public string TraceId { get; set; } = "";
+}
+
+public class WebhookRegisteredEvent : IIpcEvent
+{
+    public string? ContextId { get; set; }
+
+    public string Url { get; set; } = "";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "handler-subscribes-paid", "outcome": "verified" }
+  ]
+}
+```
+
 ## subscriber-copy-field-type-not-loaded
 
 The subscribed message's `Tags` field is typed with a type Intent can't load in this application: a library type whose module only the publishing application installs, as Intent.Common.CSharp's `Dictionary<TKey,TValue>`. The field is still one of the message's, by its name, and its type isn't read, so the copy, which has `Tags`, is checked as before and verified; the messaging extension no longer fails, and leaves no copy unchecked.

@@ -82,6 +82,60 @@ public static class OrdersApi
 }
 ```
 
+## verified-each-of-what-own-method-returns
+
+The endpoint publishes each event the code's own `StartedEvents.For` returns, in a loop: `foreach (var started in ...)` is an `OrderStartedIntegrationEvent`, the item of the `IReadOnlyList<OrderStartedIntegrationEvent>` it loops over, as C# types it. The publish is in a callback the endpoint hands a library, which runs as part of it.
+
+```json case
+{ "phase": 4, "base": "verified", "kinds": ["intent.publishes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.API/Apis/OrdersApi.cs
+namespace Ordering.API.Apis;
+
+public static class OrdersApi
+{
+    public static RouteGroupBuilder MapOrdersApiV1(this IEndpointRouteBuilder app)
+    {
+        var api = app.MapGroup("api/orders");
+
+        api.MapPost("/", CreateOrderAsync);
+
+        return api;
+    }
+
+    public static async Task<Ok<Guid>> CreateOrderAsync(CreateOrderRequest request, IMessageSession messageSession)
+    {
+        var orderId = Guid.NewGuid();
+
+        await Task.Run(() => PublishStarted(orderId, request.UserId, messageSession));
+
+        return TypedResults.Ok(orderId);
+    }
+
+    private static async Task PublishStarted(Guid orderId, string userId, IMessageSession messageSession)
+    {
+        foreach (var started in StartedEvents.For(orderId, userId))
+        {
+            await messageSession.Publish(started);
+        }
+    }
+}
+
+public static class StartedEvents
+{
+    public static IReadOnlyList<OrderStartedIntegrationEvent> For(Guid orderId, string userId) => [new OrderStartedIntegrationEvent(orderId, userId)];
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.publishes", "element": "create-order-publishes-order-started", "outcome": "verified", "expected": "present", "actual": "present" }
+  ]
+}
+```
+
 ## contradicted
 
 The endpoint no longer publishes anything. Traces ESC-SVC-39.

@@ -18,6 +18,9 @@ internal abstract class ScriptLinks : IClaimReader
     /// <summary>The code a link starts in is this reader's to read.</summary>
     protected abstract bool Answers(TypeNode type);
 
+    /// <summary>The code a link starts in is this reader's to read, where that takes the rest of the code to tell (an AngularJS page is a class a router shows).</summary>
+    protected virtual bool Answers(CodeGraph code, TypeNode type) => Answers(type);
+
     /// <summary>The units of code a link from the type reads: by default every unit of its file.</summary>
     protected virtual IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> Units(CodeGraph code, FileNode file, TypeNode type) => UiCode.Units(code, file).ToList();
 
@@ -57,6 +60,21 @@ internal abstract class ScriptLinks : IClaimReader
     /// <summary>The route names the markup links to (<c>:to="{ name: 'status' }"</c>), and where each is.</summary>
     protected virtual IEnumerable<(string Name, Span At)> MarkupRouteNames(IReadOnlyList<MarkupNode> markup) => [];
 
+    /// <summary>
+    /// A navigation the framework's code makes by a route's name (ui-router's <c>$state.go('orders.detail', { id })</c>): the
+    /// value naming the route, whose paths <see cref="NamedRoute"/> gives; null for any other call.
+    /// </summary>
+    protected virtual ValueNode? NamedNavigation(CallNode call) => null;
+
+    /// <summary>A navigation to a path, its first argument, the framework's code makes besides the stock routers' (AngularJS's <c>$location.path('/cart')</c>).</summary>
+    protected virtual bool PathNavigation(CallNode call) => false;
+
+    /// <summary>
+    /// Where the markup applies used code that isn't a component, as the framework applies a behaviour to an element (an
+    /// AngularJS attribute directive, <c>&lt;div team-board-area&gt;</c>); null where it doesn't, or the framework has none.
+    /// </summary>
+    protected virtual MarkupNode? Applied(CodeGraph code, IReadOnlyList<MarkupNode> markup, TypeNode used) => null;
+
     public ClaimReading? Read(ClaimContext context)
     {
         // A link is an association, from the element at its source end, or an element its source holds and types by the target
@@ -65,7 +83,7 @@ internal abstract class ScriptLinks : IClaimReader
             ? (context.Owner(end), end.TypeReference?.Element as IElement)
             : (context.Element.ParentElement, context.Element.TypeReference?.Element as IElement);
         if (source is null || target is null
-            || UiCode.CodeOf(context, source) is not { } located || !UiCode.IsTypeScript(located.Type) || !Answers(located.Type)
+            || UiCode.CodeOf(context, source) is not { } located || !UiCode.IsTypeScript(located.Type) || !Answers(context.Code, located.Type)
             || UiCode.FileOf(context.Code, located.Type.At.File) is not { } file)
         {
             return null;
@@ -122,6 +140,11 @@ internal abstract class ScriptLinks : IClaimReader
             if (used.Kind == "component" && Rendered(code, markup, type, used) is { } tag)
             {
                 return ClaimReading.Found(tag, tag.At);
+            }
+
+            if (used.Kind != "component" && Applied(code, markup, used) is { } applied)
+            {
+                return ClaimReading.Found(applied, applied.At);
             }
 
             // A Composition renders its child; a Uses (whose vocabulary binds what is Used) can also import it for its value.
@@ -235,6 +258,12 @@ internal abstract class ScriptLinks : IClaimReader
                 : ClaimReading.CantVerify("unresolved", "The tag doesn't resolve to a component in scope.", tag.At);
         }
 
+        // What the markup applies is the behaviour it names (an AngularJS attribute directive).
+        if (located is not null && Applied(code, markup, located) is { } applied)
+        {
+            return ClaimReading.Compared(located.Name, applied.At, true);
+        }
+
         if (Invocation(context, code, file, markup, units, target) is not { Value: CallNode call })
         {
             // A request straight to the operation's endpoint reaches the operation's own service.
@@ -290,6 +319,21 @@ internal abstract class ScriptLinks : IClaimReader
             // A navigation in the code's own helper it calls (languageService.navigateWithUserLanguage(language, AUTH_URLS.logIn)
             // into router.navigate([pathToRedirect])) is read with the helper's parameters bound, at the call that leads there.
             var at = called.TryGetValue(root, out var marked) ? marked.At : through.Count > 0 ? through[0].At : call.At;
+            // A navigation by a route's name is to the routes of that name; one whose name is computed can't be read.
+            if (NamedNavigation(call) is { } routeNamed)
+            {
+                if (UiCode.Text(code.StringOf(routeNamed, through)) is { } routeName && !routeName.Contains(UiCode.Hole))
+                {
+                    named.AddRange(NamedRoute(code, routeName).Select(x => (Path: x, At: at)));
+                }
+                else
+                {
+                    links.Add((null, at));
+                }
+
+                continue;
+            }
+
             // Each value a conditional or a local stands for is a link of its own: navigate(admin ? ['/admin'] : ['/']).
             var given = call.Arguments[0];
             foreach (var argument in given.Items.Count == 0 && given.Literal is null && given.Given.Count > 0 ? given.Given : [given])
@@ -346,7 +390,7 @@ internal abstract class ScriptLinks : IClaimReader
     /// The navigations the units make, nearest first: their own, then those of the code's own functions they call, each with the
     /// calls that lead to it, outermost first, and the unit it was reached from.
     /// </summary>
-    private static IEnumerable<(CallNode Call, IReadOnlyList<CallNode> Through, FunctionNode Root)> Navigations(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units)
+    private IEnumerable<(CallNode Call, IReadOnlyList<CallNode> Through, FunctionNode Root)> Navigations(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units)
     {
         var seen = new HashSet<FunctionNode>();
         var queue = new Queue<(TypeNode Type, FunctionNode Unit, IReadOnlyList<CallNode> Through, FunctionNode Root)>(units.Where(x => seen.Add(x.Unit)).Select(x => (x.Type, x.Unit, (IReadOnlyList<CallNode>)[], x.Unit)));
@@ -354,7 +398,7 @@ internal abstract class ScriptLinks : IClaimReader
         {
             foreach (var call in current.Unit.Calls)
             {
-                if (IsNavigation(call))
+                if (IsNavigation(call) || call.Arguments.Count > 0 && (PathNavigation(call) || NamedNavigation(call) is not null))
                 {
                     yield return (call, current.Through, current.Root);
                     continue;

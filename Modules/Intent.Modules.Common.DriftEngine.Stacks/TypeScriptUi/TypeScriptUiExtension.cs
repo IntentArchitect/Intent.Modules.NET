@@ -538,6 +538,13 @@ internal sealed class Modules : IClaimReader
                     return null;
                 }
 
+                // No file is named for it, but the code has one type of its name: one a framework registers by name in whatever file
+                // registers it (an AngularJS directive), as the engine's own rule finds a component.
+                if (code.Types.Where(x => UiCode.IsTypeScript(x) && x.Kind is not ("module" or "interface" or "typeAlias") && UiCode.Words(x.Name) == name).ToList() is [var named])
+                {
+                    return ClaimReading.Found(named, named.At);
+                }
+
                 return ClaimReading.Missing(folders.Count > 0 ? $"`{string.Join("/", folders)}/`" : "the code", $"a TypeScript file named for `{element.Name}`");
             }
         }

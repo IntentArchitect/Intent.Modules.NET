@@ -606,6 +606,160 @@ public class RemoveNoteCommandHandler(ShopContext db) : IRequestHandler<RemoveNo
 }
 ```
 
+## saved-whole-with-what-it-holds
+
+Code with no persistence framework the engine reads saves an object whole: the log writes itself (`log.Save()`), and a store is handed the conversation. What is written is what the object holds then, so `Approve` creates the approval it adds before the log saves, and `Revoke` deletes the one it removes from a log it loads through `source?.Load()`, which C# types as what `Load` returns; `StartTurn` creates the snapshot a helper adds to the conversation it then hands to the store. `Draft` adds an approval to a log nothing saves, so its Create Entity Action isn't in the code.
+
+```json case
+{ "phase": 4, "kinds": ["intent.creates", "intent.deletes"], "requirements": ["R2", "R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "log", "type": "Class", "name": "DeviationsLog" },
+          { "id": "approval", "type": "Class", "name": "CustomFileApproval" },
+          { "id": "snapshot", "type": "Class", "name": "TurnSnapshot" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Application",
+        "elements": [
+          { "id": "approvals", "type": "Service", "name": "ApprovalService",
+            "children": [
+              { "id": "approve", "type": "Operation", "name": "Approve" },
+              { "id": "revoke", "type": "Operation", "name": "Revoke" },
+              { "id": "draft", "type": "Operation", "name": "Draft" },
+              { "id": "start-turn", "type": "Operation", "name": "StartTurn" }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "approve-creates-approval", "type": "Create Entity Action", "source": { "element": "approve" }, "target": { "element": "approval" } },
+        { "id": "revoke-deletes-approval", "type": "Delete Entity Action", "source": { "element": "revoke" }, "target": { "element": "approval" } },
+        { "id": "draft-creates-approval", "type": "Create Entity Action", "source": { "element": "draft" }, "target": { "element": "approval" } },
+        { "id": "start-turn-creates-snapshot", "type": "Create Entity Action", "source": { "element": "start-turn" }, "target": { "element": "snapshot" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/DeviationsLog.cs
+namespace Shop.Domain;
+
+public class DeviationsLog
+{
+    public List<CustomFileApproval> CustomFiles { get; } = [];
+
+    public CustomFileApproval Find(string path) => CustomFiles.First(x => x.Path == path);
+
+    public void Save()
+    {
+    }
+}
+
+public class CustomFileApproval(string path)
+{
+    public string Path { get; } = path;
+}
+
+public class Conversation
+{
+    public List<TurnSnapshot> TurnSnapshots { get; } = [];
+}
+
+public class TurnSnapshot(string turnId)
+{
+    public string TurnId { get; } = turnId;
+}
+```
+
+```csharp file src/Application/ApprovalService.cs
+using Shop.Domain;
+
+namespace Shop.Application;
+
+public class ConversationStore
+{
+    public Task SaveConversationAsync(Conversation conversation) => Task.CompletedTask;
+}
+
+public interface ILogSources
+{
+    LogSource Get(string id);
+}
+
+public class LogSource
+{
+    public DeviationsLog Load() => new();
+}
+
+public class ApprovalService(ConversationStore store)
+{
+    public void Approve(DeviationsLog log, string path)
+    {
+        var entry = new CustomFileApproval(path);
+        log.CustomFiles.Add(entry);
+        log.Save();
+    }
+
+    public void Revoke(ILogSources sources, string id, string path)
+    {
+        var source = sources.Get(id);
+        var log = source?.Load();
+        if (log == null)
+            return;
+
+        var entry = log.Find(path);
+        log.CustomFiles.Remove(entry);
+        log.Save();
+    }
+
+    public void Draft(DeviationsLog log, string path)
+    {
+        log.CustomFiles.Add(new CustomFileApproval(path));
+    }
+
+    public async Task StartTurn(Conversation conversation, string turnId)
+    {
+        BeginSnapshot(conversation, turnId);
+        await store.SaveConversationAsync(conversation);
+    }
+
+    private static void BeginSnapshot(Conversation conversation, string turnId)
+    {
+        conversation.TurnSnapshots.Add(new TurnSnapshot(turnId));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.creates", "element": "approve-creates-approval", "outcome": "verified", "at": "src/Application/ApprovalService.cs:24" },
+    { "kind": "intent.deletes", "element": "revoke-deletes-approval", "outcome": "verified", "at": "src/Application/ApprovalService.cs:37" },
+    { "kind": "intent.creates", "element": "draft-creates-approval", "outcome": "contradicted" },
+    { "kind": "intent.creates", "element": "start-turn-creates-snapshot", "outcome": "verified", "at": "src/Application/ApprovalService.cs:54" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.creates", "severity": "error", "subject": "draft-creates-approval" },
+    { "rule": "claim/intent.creates", "count": 1 },
+    { "rule": "claim/intent.deletes", "count": 0 }
+  ]
+}
+```
+
 ## jpa-cascading-navigation
 
 JPA inserts a new object through a loaded entity's navigation only where the relationship cascades (user, 2026-12-11: other persistence frameworks covered as EF Core is). `addLine` adds a new `OrderLine` to `lines`, which cascades `ALL`, so it creates one; `setAddress` sets a new `Address` through the setter of an `@Embedded` field, saved with the order. `addNote` adds a new `Note` to `notes`, which cascades nothing: Hibernate would fail to flush it, so its Create Entity Action isn't in the code. No association is modelled, so the code's annotations alone decide.
@@ -962,7 +1116,7 @@ class OrderService:
 
 ## handed-to-a-store
 
-What is handed to data access is created however the code builds it. `SaveGroups` hands a projection to a store's save (`groups.Select(g => new WorkItemGroup(...)).ToList()`); `SaveProject` builds the statuses into a local first, each with the next actions it holds, so the store's save stores both; `Package` makes a `ModuleConfig` that saves itself, as an active record does. `Preview` only builds a group to return it, and `Install` builds `InstallSettings` into the request an installer's `UpdateModules` is given, as its instructions rather than something it stores, so neither Create Entity Action is in the code.
+What is handed to data access is created however the code builds it. `SaveGroups` hands a projection to a store's save (`groups.Select(g => new WorkItemGroup(...)).ToList()`); `SaveProject` builds the statuses into a local first, each with the next actions it holds, so the store's save stores both; `Package` makes a `ModuleConfig` that saves itself, as an active record does. `Refresh` hands `ApplyPullRequests`, a method of a Repository the Domain designer models, new pull requests in tuples: a repository is the code's data access whatever its method is called, so it creates them. `Preview` only builds a group to return it, and `Install` builds `InstallSettings` into the request an installer's `UpdateModules` is given, as its instructions rather than something it stores, so neither Create Entity Action is in the code.
 
 ```json case
 { "phase": 4, "kinds": ["intent.creates"], "requirements": ["R2", "R8", "R33"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
@@ -979,7 +1133,9 @@ What is handed to data access is created however the code builds it. `SaveGroups
           { "id": "status", "type": "Class", "name": "TeamStatus" },
           { "id": "next-action", "type": "Class", "name": "TeamNextAction" },
           { "id": "config", "type": "Class", "name": "ModuleConfig" },
-          { "id": "install-settings", "type": "Class", "name": "InstallSettings" }
+          { "id": "install-settings", "type": "Class", "name": "InstallSettings" },
+          { "id": "pull-request", "type": "Class", "name": "TeamPullRequest" },
+          { "id": "pull-request-store", "type": "Repository", "name": "PullRequestStore" }
         ]
       }]
     },
@@ -993,7 +1149,8 @@ What is handed to data access is created however the code builds it. `SaveGroups
               { "id": "save-project", "type": "Operation", "name": "SaveProject" },
               { "id": "package", "type": "Operation", "name": "Package" },
               { "id": "preview", "type": "Operation", "name": "Preview" },
-              { "id": "install", "type": "Operation", "name": "Install" }
+              { "id": "install", "type": "Operation", "name": "Install" },
+              { "id": "refresh", "type": "Operation", "name": "Refresh" }
             ] }
         ]
       }],
@@ -1003,7 +1160,8 @@ What is handed to data access is created however the code builds it. `SaveGroups
         { "id": "save-project-creates-next-action", "type": "Create Entity Action", "source": { "element": "save-project" }, "target": { "element": "next-action" } },
         { "id": "package-creates-config", "type": "Create Entity Action", "source": { "element": "package" }, "target": { "element": "config" } },
         { "id": "preview-creates-group", "type": "Create Entity Action", "source": { "element": "preview" }, "target": { "element": "group" } },
-        { "id": "install-creates-settings", "type": "Create Entity Action", "source": { "element": "install" }, "target": { "element": "install-settings" } }
+        { "id": "install-creates-settings", "type": "Create Entity Action", "source": { "element": "install" }, "target": { "element": "install-settings" } },
+        { "id": "refresh-creates-pull-request", "type": "Create Entity Action", "source": { "element": "refresh" }, "target": { "element": "pull-request" } }
       ]
     },
     "Codebase Structure": {
@@ -1046,6 +1204,18 @@ public class ModuleConfig
 public class InstallSettings(bool designers)
 {
     public bool Designers { get; } = designers;
+}
+
+public class TeamPullRequest(string url)
+{
+    public string Url { get; } = url;
+}
+
+public class PullRequestStore
+{
+    public static PullRequestStore Current { get; } = new();
+
+    public Task<int> ApplyPullRequestsAsync(List<(string Branch, TeamPullRequest PullRequest)> pullRequests) => Task.FromResult(pullRequests.Count);
 }
 ```
 
@@ -1093,6 +1263,13 @@ public class WorkItemService(WorkItemStore store)
     {
         installer.UpdateModules(new InstallRequest("Shop", new InstallSettings(true)));
     }
+
+    public async Task Refresh(List<GroupDto> branches)
+    {
+        var pullRequestStore = PullRequestStore.Current;
+        var pullRequests = branches.Select(x => (x.Id, new TeamPullRequest(x.Name))).ToList();
+        await pullRequestStore.ApplyPullRequestsAsync(pullRequests).ConfigureAwait(false);
+    }
 }
 
 public record InstallRequest(string Application, InstallSettings Settings);
@@ -1113,7 +1290,8 @@ public class Installer
     { "kind": "intent.creates", "element": "save-project-creates-next-action", "outcome": "verified", "at": "src/Application/WorkItemService.cs:25" },
     { "kind": "intent.creates", "element": "package-creates-config", "outcome": "verified", "at": "src/Application/WorkItemService.cs:31" },
     { "kind": "intent.creates", "element": "preview-creates-group", "outcome": "contradicted" },
-    { "kind": "intent.creates", "element": "install-creates-settings", "outcome": "contradicted" }
+    { "kind": "intent.creates", "element": "install-creates-settings", "outcome": "contradicted" },
+    { "kind": "intent.creates", "element": "refresh-creates-pull-request", "outcome": "verified", "at": "src/Application/WorkItemService.cs:48" }
   ],
   "findings": [
     { "rule": "claim/intent.creates", "severity": "error", "subject": "preview-creates-group" },

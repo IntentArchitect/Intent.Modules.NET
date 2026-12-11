@@ -428,7 +428,7 @@ public sealed class ValueNode
     /// </summary>
     public IReadOnlyList<InitializerNode> Members { get; init; } = [];
 
-    /// <summary>An array literal's items, in order: <c>'a'</c> and <c>'b'</c> for <c>['a', 'b']</c>. Empty for anything else.</summary>
+    /// <summary>An array literal's items, in order: <c>'a'</c> and <c>'b'</c> for <c>['a', 'b']</c>; a C# tuple's, <c>(a, b)</c>. Empty for anything else.</summary>
     public IReadOnlyList<ValueNode> Items { get; init; } = [];
 
     /// <summary>

@@ -276,6 +276,8 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             Literal = CSharpReader.LiteralOf(expression, file, x => Value(x, before), x => Value(x, before, sourced: false)),
             Creations = types.Select(x => _createdBy.TryGetValue(x, out var creation) ? Creation(creation) : null).OfType<CreationNode>().ToList(),
             Function = Unwrapped(expression) is AnonymousFunctionExpressionSyntax lambda ? Lambda(lambda) : null,
+            // A tuple literal's items, as an array literal's are in the other languages: (headRef, new TeamPullRequest(...)).
+            Items = sourced && bare is TupleExpressionSyntax tuple ? tuple.Arguments.Select(x => Value(x.Expression, before)).ToList() : [],
             Joined = sourced ? Joined(bare, before) : [],
             GivenOf = sourced ? () => Given(bare, before) : null,
             Parameter = sourced && bare is IdentifierNameSyntax named && Local(named, before) is null ? ParameterOf(named) : null,
@@ -802,7 +804,9 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 var typeArguments = TypeArgumentsOf(invocation.Expression);
                 if (resolved.Targets.Count > 0)
                 {
-                    return Fitting(resolved.Targets, invocation, depth + 1).Select(x => x.ReturnsGiven(typeArguments)).ToList() is [{ } returns, ..] given
+                    return Fitting(resolved.Targets, invocation, depth + 1)
+                               .Select(x => x.ReturnsGiven(typeArguments.Count == 0 && x.Member.TypeParameters.Count > 0 ? Inferred(x, invocation, before, depth + 1) ?? typeArguments : typeArguments))
+                               .ToList() is [{ } returns, ..] given
                            && given.All(x => x?.Text == returns.Text)
                         ? ([returns], true)
                         : Unknown;
@@ -836,13 +840,53 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 return FieldOf(owner, access.Name.Identifier.Text);
             case MemberAccessExpressionSyntax access when depth < MaxDepth:
             {
-                // A property path through in-scope types: services.Mediator is OrderServices' Mediator.
+                // A property path through in-scope types: services.Mediator is OrderServices' Mediator; and a static member
+                // through its type's name: TeamWorkItemStore.Current.
                 var (types, known) = TypesOf(access.Expression, before, depth + 1);
-                return known && types is [var only] && graph.TypeFor(only, owner) is { } type ? FieldOf(type, access.Name.Identifier.Text) : Unknown;
+                return known && types is [var only] && graph.TypeFor(only, owner) is { } type ? FieldOf(type, access.Name.Identifier.Text)
+                    : !known && NamedType(access.Expression, before) is { } declaring ? FieldOf(declaring, access.Name.Identifier.Text)
+                    : Unknown;
             }
+            // a?.M() is M()'s result, and a?.P a's P, when a isn't null: no deeper than a.M() and a.P.
+            case ConditionalAccessExpressionSyntax conditional when depth < MaxDepth:
+                return Invoked(conditional) is { } invoked ? TypesOf(invoked, before, depth)
+                    : conditional.WhenNotNull is MemberBindingExpressionSyntax binding && TypesOf(conditional.Expression, before, depth + 1) is { Known: true, Types: [var held] }
+                      && graph.TypeFor(held, owner) is { } holder
+                        ? FieldOf(holder, binding.Name.Identifier.Text)
+                        : Unknown;
             default:
                 return Unknown;
         }
+    }
+
+    /// <summary>
+    /// A generic method's type arguments the call leaves to the compiler, inferred as C# infers them from what each parameter
+    /// typed by one is given: <c>Targeted(new AppPreviewEvaluateRequest { ... }, id)</c> is
+    /// <c>Targeted&lt;AppPreviewEvaluateRequest&gt;</c>. Null when one of them isn't a parameter's whole type, or what it is
+    /// given has no one known type.
+    /// </summary>
+    private List<TypeRefNode>? Inferred(CallTarget target, InvocationExpressionSyntax invocation, int before, int depth)
+    {
+        var arguments = invocation.ArgumentList.Arguments;
+        if (arguments.Any(x => x.NameColon is not null))
+        {
+            return null;
+        }
+
+        var parameters = target.Member.Parameters;
+        var inferred = new List<TypeRefNode>();
+        foreach (var typeParameter in target.Member.TypeParameters)
+        {
+            var index = parameters.ToList().FindIndex(x => x.Type is { Arguments.Count: 0, IsArray: false } type && type.Name == typeParameter);
+            if (index < 0 || index >= arguments.Count || TypesOf(arguments[index].Expression, before, depth) is not { Known: true, Types: [var given] })
+            {
+                return null;
+            }
+
+            inferred.Add(given);
+        }
+
+        return inferred;
     }
 
     /// <summary>
@@ -1113,6 +1157,21 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             return local is VariableDeclaratorSyntax { Initializer: not null } && given is [{ Known: true, Types: [var initial] }, _, ..] && !(value.Known && value.Types.All(x => x.Text == initial.Text))
                 ? ([initial], true)
                 : value;
+        }
+
+        // A loop's variable is an item of what it loops over: its declared type, else the item of the collection's type, as C#
+        // types it (foreach (var progress in ParseProgress(...)) over IReadOnlyList<GitCloneProgressEvent>).
+        if (identifier.Ancestors().OfType<ForEachStatementSyntax>().FirstOrDefault(x => x.Identifier.Text == name) is { } loop)
+        {
+            if (!loop.Type.IsVar)
+            {
+                return ([CSharpReader.TypeRef(loop.Type)], true);
+            }
+
+            return depth < MaxDepth && TypesOf(loop.Expression, loop.Expression.SpanStart, depth + 1) is { Known: true, Types: [var collection] }
+                   && (collection.IsArray || collection.Arguments.Count == 1)
+                ? ([collection.Arguments[0]], true)
+                : Unknown;
         }
 
         var parameter = identifier.Ancestors().SelectMany(Parameters).FirstOrDefault(x => x.Identifier.Text == name);

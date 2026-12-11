@@ -505,6 +505,12 @@ internal sealed class EntityActionReader : IClaimReader
         {
             yield return projected;
         }
+
+        // A literal's items: a tuple's (headRef, new TeamPullRequest(...)), an array's.
+        foreach (var item in value.Items.SelectMany(x => Handed(code, from, x, depth + 1)))
+        {
+            yield return item;
+        }
     }
 
     /// <summary>
@@ -626,14 +632,25 @@ internal sealed class EntityActionReader : IClaimReader
         }
 
         var facts = memo.FactsFor.Facts;
+        // What the operation's code saves whole, wherever in it: an add to, or removal from, a navigation no persistence
+        // framework maps is saved with an owner of one of those types (conversation.TurnSnapshots.Add(snapshot) in a helper,
+        // then SaveConversationSafelyAsync(conversation)).
+        var rows = reached.Select(x => RowOf(context.Code, operation, x.Type, x.Member)).ToList();
+        var saved = new HashSet<string>(StringComparer.Ordinal);
+        for (var r = 0; r < rows.Count; r++)
+        {
+            saved.UnionWith(rows[r].SavesWhole ??= SavesWholeOf(reached[r].Member));
+        }
+
         // Per entity: created, deleted, updated, queried, changed, called, loaded with its owner, and held by a property named.
         const int Width = 8;
         var first = new Span?[facts.Length * Width];
-        foreach (var (type, member) in reached)
+        for (var r = 0; r < rows.Count; r++)
         {
             // Each action's first place is the first reached method's that has one, so what a method does is read once per
             // entity, however many elements reach it.
-            var row = RowOf(context.Code, operation, type, member);
+            var (type, member) = reached[r];
+            var row = rows[r];
             for (var i = 0; i < facts.Length; i++)
             {
                 var acts = ActsOf(context.Code, row, facts[i], operation, type, member);
@@ -643,8 +660,8 @@ internal sealed class EntityActionReader : IClaimReader
                 }
 
                 var at = i * Width;
-                first[at] ??= acts.Created;
-                first[at + 1] ??= acts.Deleted;
+                first[at] ??= acts.Created ?? (acts.AddedTo is { } added && added.Owners.Any(saved.Contains) ? added.At : null);
+                first[at + 1] ??= acts.Deleted ?? (acts.RemovedFrom is { } removed && removed.Owners.Any(saved.Contains) ? removed.At : null);
                 first[at + 2] ??= acts.Updated;
                 first[at + 3] ??= acts.Queried;
                 first[at + 4] ??= acts.Changed;
@@ -706,7 +723,10 @@ internal sealed class EntityActionReader : IClaimReader
     /// The first place in one method's code where it creates, deletes, updates, queries, changes or calls the entity, and whether
     /// it names a property of the code's own that holds it (<see cref="HeldNames"/>).
     /// </summary>
-    private sealed record MethodActs(Span? Created, Span? Deleted, Span? Updated, Span? Queried, Span? Changed, Span? Called, Span? LoadedWithOwner, bool Holds)
+    /// <param name="AddedTo">A new one added to, or set on, a navigation no persistence framework maps, created if the operation saves its owner whole.</param>
+    /// <param name="RemovedFrom">One removed from such a navigation, deleted if the operation saves its owner whole.</param>
+    private sealed record MethodActs(Span? Created, Span? Deleted, Span? Updated, Span? Queried, Span? Changed, Span? Called, Span? LoadedWithOwner, bool Holds,
+        Pending? AddedTo = null, Pending? RemovedFrom = null)
     {
         public static readonly MethodActs None = new(null, null, null, null, null, null, null, false);
     }
@@ -725,6 +745,12 @@ internal sealed class EntityActionReader : IClaimReader
 
         /// <summary>The last list of entities read, with their facts in its order.</summary>
         public (IReadOnlyList<IElement>? Entities, EntityFacts[] Facts) FactsFor { get; set; } = (null, []);
+
+        /// <summary>The types the Domain designer's Repositories locate, of any entity or none: the code's data access.</summary>
+        public HashSet<TypeNode>? Stores { get; set; }
+
+        /// <summary>Each entity's located Repositories, by the entity's id, read from the model once per run rather than once per entity.</summary>
+        public Dictionary<string, List<TypeNode>>? RepositoriesOf { get; set; }
     }
 
     /// <summary>What one reached method does to each entity, in the slot of its <see cref="EntityFacts.Ordinal"/>, null until read.</summary>
@@ -734,6 +760,9 @@ internal sealed class EntityActionReader : IClaimReader
 
         /// <summary>What the method names that an entity can be read from, worked out the first time an entity is read.</summary>
         public Mentions? Mentions;
+
+        /// <summary>The types the method saves whole (<see cref="SavesWholeOf"/>), worked out the first time an operation's code is read.</summary>
+        public IReadOnlySet<string>? SavesWhole;
     }
 
     /// <summary>
@@ -786,6 +815,25 @@ internal sealed class EntityActionReader : IClaimReader
     private static EntityFacts FactsOf(ReachContext context, IElement entity)
     {
         var memo = MemoOf(context.Code);
+        if (memo.RepositoriesOf is null)
+        {
+            memo.RepositoriesOf = new Dictionary<string, List<TypeNode>>(StringComparer.Ordinal);
+            memo.Stores = [];
+            foreach (var repository in context.Model.Elements("Domain", "Repository"))
+            {
+                if (context.LocatedOf(repository, "type.exists", "Domain") is not TypeNode located)
+                {
+                    continue;
+                }
+
+                memo.Stores.Add(located);
+                if (repository.TypeReference?.Element?.Id is { } of)
+                {
+                    (memo.RepositoriesOf.TryGetValue(of, out var list) ? list : memo.RepositoriesOf[of] = []).Add(located);
+                }
+            }
+        }
+
         if (!memo.Facts.TryGetValue(entity, out var facts))
         {
             var located = Reach.Located<TypeNode>(context, entity, "type.exists");
@@ -1002,6 +1050,7 @@ internal sealed class EntityActionReader : IClaimReader
     {
         var (name, located, repositories, parts, owners) = (facts.Name, facts.Located, facts.Repositories, facts.Parts, facts.Owners);
         Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
+        Pending? addedTo = null, removedFrom = null;
 
         // By name: a DbSet<Order> read from a caller resolves Order in the caller's namespace, which may hold a query's own
         // Order.
@@ -1051,6 +1100,35 @@ internal sealed class EntityActionReader : IClaimReader
                 {
                     created ??= CreatedIn(call) ?? call.At;
                 }
+                // A navigation no persistence framework maps (deviationsLog.CustomFiles) holds what its owner is saved with:
+                // pending until the operation's code saves an owner of the type whole (deviationsLog.Save()), which Act settles.
+                else if ((adds || removes) && NavigationKey(call) is { } navigation && !IsNavigation(code, navigation)
+                         && Holders(code, navigation, IsEntity) is { Count: > 0 } holders)
+                {
+                    // The method saving the very local the navigation is reached from settles it, whether or not the code types
+                    // the local (var deviationsLog = application?.TryLoadDeviationsLog(); ... deviationsLog.Save()).
+                    var saved = RootLocal(call.On?.Receiver ?? call.Receiver) is { } root && SavesLocal(member, root);
+                    var names = holders.Select(x => x.Name).ToList();
+                    if (removes)
+                    {
+                        if (saved)
+                        {
+                            deleted ??= call.At;
+                        }
+                        else
+                        {
+                            removedFrom ??= new Pending(names, call.At);
+                        }
+                    }
+                    else if (saved)
+                    {
+                        created ??= CreatedIn(call) ?? call.At;
+                    }
+                    else
+                    {
+                        addedTo ??= new Pending(names, CreatedIn(call) ?? call.At);
+                    }
+                }
             }
             // A setter is an assignment (Java's order.setShippingAddress(new Address(...))): what it is given is inserted only
             // through a navigation the persistence framework inserts through, as order.ShippingAddress = ... is; an object
@@ -1064,6 +1142,11 @@ internal sealed class EntityActionReader : IClaimReader
                         : Through(code, field, IsEntity).HasFlag(Cascade.Inserts)))
                 {
                     created = CreatedIn(call);
+                }
+                else if (created is null && addedTo is null && !IsNavigation(code, field) && CreatedIn(call) is { } made)
+                {
+                    var names = call.ReceiverType is { } owner ? [owner.Name] : Holders(code, field, IsEntity).Select(x => x.Name).ToList();
+                    addedTo = names.Count > 0 ? new Pending(names, made) : null;
                 }
             }
             // Only data access names the entity by what it is made on; a call that is only given one, such as a
@@ -1119,14 +1202,18 @@ internal sealed class EntityActionReader : IClaimReader
                 // order.OrderItems.Remove(item) on the collection of its items.
                 changed ??= call.At;
             }
-            else if (created is null && (adds || words.Any(StoreVerbs.Contains))
-                     && (InMemory(code, call, IsEntity) is { } through ? adds && through.HasFlag(Cascade.Inserts) : words.Any(x => x == "add" || StoreVerbs.Contains(x)))
+            else if (created is null && (adds || words.Any(StoreVerbs.Contains) || !removes && !Reads(words) && OnRepository(code, call, type))
+                     && (InMemory(code, call, IsEntity) is { } through
+                         ? adds && through.HasFlag(Cascade.Inserts)
+                         : words.Any(x => x == "add" || StoreVerbs.Contains(x)) || !removes && !Reads(words) && OnRepository(code, call, type))
                      && CreatedIn(call) is { } held)
             {
                 // A new one built into what is added or saved is stored with it: the next actions each status holds in
                 // store.SaveProjectAsync(statuses). Only a new one: what the code loaded and wraps is only referred to
                 // (Add(new AuditEntry(order))). Only a store: settings built into what an installer's UpdateModules(...) is
-                // given are its instructions, not what it stores.
+                // given are its instructions, not what it stores. A Repository the Domain designer models is the code's data
+                // access whatever its method is named, so new objects it is handed are stored unless it reads or removes
+                // (store.ApplyPullRequestsAsync(pullRequests)).
                 created = held;
             }
         }
@@ -1155,12 +1242,77 @@ internal sealed class EntityActionReader : IClaimReader
             {
                 created = Handed(code, type, assignment.Value).FirstOrDefault(x => IsEntity(x.Type) && member.At.Contains(x.At))?.At;
             }
+            // Set on a navigation no persistence framework maps, it is saved with its owner when the operation saves the owner
+            // whole (persistable.Entries = ...; persistable.Save()), which Act settles.
+            else if (created is null && addedTo is null && assignment.Receiver is { } unmapped && !IsNavigation(code, set)
+                     && Handed(code, type, assignment.Value).FirstOrDefault(x => IsEntity(x.Type) && member.At.Contains(x.At)) is { } made)
+            {
+                var setOn = unmapped.IsKnown ? unmapped.Types.Select(x => x.Name).ToList() : Holders(code, set, IsEntity).Select(x => x.Name).ToList();
+                addedTo = setOn.Count > 0 ? new Pending(setOn, made.At) : null;
+            }
         }
 
         var holds = HeldNames(code, member).Contains(name);
-        return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null && !holds
+        return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null && !holds && addedTo is null && removedFrom is null
             ? MethodActs.None
-            : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner, holds);
+            : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner, holds, addedTo, removedFrom);
+    }
+
+    /// <summary>
+    /// The call is made on a type a Domain designer Repository locates, its own or one it implements or derives from: the
+    /// code's data access, as the walk treats it (it doesn't enter a repository's code).
+    /// </summary>
+    private static bool OnRepository(CodeGraph code, CallNode call, TypeNode from) =>
+        MemoOf(code).Stores is { Count: > 0 } stores && call.ReceiverType is { } receiver && code.TypeFor(receiver, from) is { } on
+        && (stores.Contains(on) || code.Bases(on).Any(stores.Contains) || stores.Any(x => code.Bases(x).Contains(on)));
+
+    /// <summary>
+    /// An add to, or removal from, a navigation no persistence framework maps (<see cref="CodeGraph.Cascades"/>), where, and the
+    /// types of the code whose navigation it can be: saved when the operation's code saves one of those whole (<see cref="Act(ReachContext, IReadOnlyList{IElement}, string?, IReadOnlyList{ValueTuple{TypeNode, MemberNode}})"/>).
+    /// </summary>
+    private sealed record Pending(IReadOnlyList<string> Owners, Span At);
+
+    /// <summary>The local a receiver starts from: <c>deviationsLog</c> for <c>deviationsLog.CustomFiles</c>; null for <c>this</c>, a call's result or a field path.</summary>
+    private static string? RootLocal(string? receiver) =>
+        receiver?.Split('.') is [var first, ..] && first.TrimEnd('?', '!') is { Length: > 0 } local and not ("this" or "self")
+        && local.All(x => char.IsLetterOrDigit(x) || x == '_') ? local : null;
+
+    /// <summary>The method saves what a local holds whole: the local saves itself (<c>deviationsLog.Save()</c>), or a save is handed it (<c>store.SaveAsync(log)</c>).</summary>
+    private static bool SavesLocal(MemberNode member, string local) =>
+        WithLambdas(member.Calls).Any(x => Reach.Words(x.Name).Any(StoreVerbs.Contains)
+                                          && (x.Receiver?.TrimEnd('?', '!') == local || x.Arguments.Any(a => a.Text.TrimEnd('!') == local)));
+
+    /// <summary>
+    /// The types a method saves whole, by name: what saves itself (<c>deviationsLog.Save()</c>, an object writing its own file)
+    /// and what it hands to a save (<c>SaveConversationSafelyAsync(conversation)</c>, <c>store.SaveAsync(log)</c>). What is
+    /// written is what the object holds then, so a new one added to a navigation of it is created, and one removed deleted,
+    /// wherever in the operation's code that is done.
+    /// </summary>
+    private static IReadOnlySet<string> SavesWholeOf(MemberNode member)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var call in WithLambdas(member.Calls).Where(x => Reach.Words(x.Name).Any(StoreVerbs.Contains)))
+        {
+            if (call.ReceiverType is { } receiver)
+            {
+                names.Add(receiver.Name);
+            }
+
+            foreach (var argument in call.Arguments)
+            {
+                foreach (var given in argument.Given.Prepend(argument))
+                {
+                    names.UnionWith(given.Types.Select(x => x.Name));
+                    names.UnionWith(given.Creations.Select(x => x.Type.Name));
+                    if (given.Parameter?.Type is { } parameter)
+                    {
+                        names.Add(parameter.Name);
+                    }
+                }
+            }
+        }
+
+        return names;
     }
 
     /// <summary>A call's name read as a read of what it is made on: <c>GetTotal()</c>, <c>IsPaid()</c>, <c>ToDto()</c>.</summary>
@@ -1237,13 +1389,9 @@ internal sealed class EntityActionReader : IClaimReader
     /// collection or repository of it (its type, or a base of it, has the entity as a type argument); <see cref="Touch.Given"/>
     /// when it is only given one.
     /// </summary>
-    /// <summary>The code of each Domain Repository the model gives the entity (its type is the entity), as its <c>type.exists</c> located it.</summary>
+    /// <summary>The code of each Domain Repository the model gives the entity (its type is the entity), as its <c>type.exists</c> located it (<see cref="Memo.RepositoriesOf"/>).</summary>
     private static IReadOnlyList<TypeNode> Repositories(ReachContext context, IElement entity) =>
-        context.Model.Elements("Domain", "Repository")
-            .Where(x => x.TypeReference?.Element?.Id == entity.Id)
-            .Select(x => context.LocatedOf(x, "type.exists", "Domain") as TypeNode)
-            .OfType<TypeNode>()
-            .ToList();
+        MemoOf(context.Code).RepositoriesOf?.GetValueOrDefault(entity.Id) ?? [];
 
     private static Touch Touches(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity)
     {
@@ -1339,9 +1487,9 @@ internal sealed class EntityActionReader : IClaimReader
         }
 
         var keys = key.EndsWith("(0)", StringComparison.Ordinal) ? [key, .. Accessed(key[..^3])] : new[] { key };
-        return keys.Any(k => HoldersOf(code).TryGetValue(k, out var holders)
-                             && holders.Any(h => new[] { h }.Concat(code.Bases(h)).SelectMany(x => x.Members)
-                                 .Any(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k && code.Cascades.ContainsKey(m))));
+        var index = Holders(code);
+        return keys.Any(k => index.Of.TryGetValue(k, out var holders)
+                             && holders.Any(h => index.Member.TryGetValue((h, k), out var m) && code.Cascades.ContainsKey(m)));
     }
 
     /// <summary>
@@ -1352,28 +1500,33 @@ internal sealed class EntityActionReader : IClaimReader
     /// </summary>
     private static Cascade Through(CodeGraph code, string key, Func<TypeRefNode, bool> isEntity)
     {
+        var (named, concrete, keys) = HoldersNamed(code, key, isEntity);
+        return concrete.Count == 0 ? Cascade.None
+            : concrete.Aggregate(Cascade.Inserts | Cascade.DeletesOrphans, (all, holder) => all & CascadeOf(code, holder, named!, keys));
+    }
+
+    /// <summary>The concrete types of the code whose member a key names can hold the entity: the owners a navigation of the name can be on.</summary>
+    private static IReadOnlyList<TypeNode> Holders(CodeGraph code, string key, Func<TypeRefNode, bool> isEntity) => HoldersNamed(code, key, isEntity).Holders;
+
+    private static (string? Named, IReadOnlyList<TypeNode> Holders, IReadOnlyList<string> Keys) HoldersNamed(CodeGraph code, string key, Func<TypeRefNode, bool> isEntity)
+    {
         var keys = key.EndsWith("(0)", StringComparison.Ordinal) ? [key, .. Accessed(key[..^3])] : new[] { key };
         foreach (var named in keys)
         {
-            if (!HoldersOf(code).TryGetValue(named, out var found))
+            if (HoldersOf(code).TryGetValue(named, out var found))
             {
-                continue;
+                return (named, found.Where(x => !x.IsAbstract && x.Kind != "interface" && (MemberFor(code, x, [named]) is not { Type: { } held } || Reach.Over(held, isEntity))).ToList(), keys);
             }
-
-            var holders = found.Where(x => MemberFor(code, x, [named]) is not { Type: { } held } || Reach.Over(held, isEntity)).ToList();
-            var concrete = holders.Where(x => !x.IsAbstract && x.Kind != "interface").ToList();
-            return concrete.Count == 0 ? Cascade.None
-                : concrete.Aggregate(Cascade.Inserts | Cascade.DeletesOrphans, (all, holder) => all & CascadeOf(code, holder, named, keys));
         }
 
-        return Cascade.None;
+        return (null, [], keys);
     }
 
     /// <summary>A type's member, its own or a base's, of the first key that names one (<c>Lines</c>, <c>getLines(0)</c>).</summary>
     private static MemberNode? MemberFor(CodeGraph code, TypeNode holder, IEnumerable<string> keys)
     {
-        var members = new[] { holder }.Concat(code.Bases(holder)).SelectMany(x => x.Members).ToList();
-        return keys.Select(k => members.FirstOrDefault(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k)).OfType<MemberNode>().FirstOrDefault();
+        var index = Holders(code).Member;
+        return keys.Select(k => index.GetValueOrDefault((holder, k))).OfType<MemberNode>().FirstOrDefault();
     }
 
     /// <summary>
@@ -1382,9 +1535,9 @@ internal sealed class EntityActionReader : IClaimReader
     /// </summary>
     private static Cascade CascadeOf(CodeGraph code, TypeNode holder, string key, IReadOnlyList<string> keys)
     {
-        var members = new[] { holder }.Concat(code.Bases(holder)).SelectMany(x => x.Members).ToList();
+        var index = Holders(code).Member;
         return keys.Prepend(key).Distinct(StringComparer.Ordinal)
-            .Select(k => members.FirstOrDefault(m => (m.Kind == "method" ? $"{m.Name}({m.Parameters.Count})" : m.Name) == k))
+            .Select(k => index.GetValueOrDefault((holder, k)))
             .OfType<MemberNode>()
             .Select(m => code.Cascades.GetValueOrDefault(m))
             .FirstOrDefault(x => x != Cascade.None);
@@ -1509,17 +1662,34 @@ internal sealed class EntityActionReader : IClaimReader
     private sealed class MemberHolders
     {
         public Dictionary<string, List<TypeNode>> Of { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>Each type's member of each key, its own before a base's: what <see cref="MemberFor"/> finds without listing the type's members again.</summary>
+        public Dictionary<(TypeNode Type, string Key), MemberNode> Member { get; } = new(HolderKeys.Instance);
+    }
+
+    /// <summary>Compares a type by reference, as the graph's nodes are compared, and a member key by its text.</summary>
+    private sealed class HolderKeys : IEqualityComparer<(TypeNode Type, string Key)>
+    {
+        public static readonly HolderKeys Instance = new();
+
+        public bool Equals((TypeNode Type, string Key) x, (TypeNode Type, string Key) y) =>
+            ReferenceEquals(x.Type, y.Type) && string.Equals(x.Key, y.Key, StringComparison.Ordinal);
+
+        public int GetHashCode((TypeNode Type, string Key) key) =>
+            HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.Type), StringComparer.Ordinal.GetHashCode(key.Key));
     }
 
     /// <summary>
     /// Every type of the code that has a method (by name and parameter count), property or field of each name, declared or
     /// inherited from a base of the code's own, found once per run.
     /// </summary>
-    private static Dictionary<string, List<TypeNode>> HoldersOf(CodeGraph code)
+    private static Dictionary<string, List<TypeNode>> HoldersOf(CodeGraph code) => Holders(code).Of;
+
+    private static MemberHolders Holders(CodeGraph code)
     {
         if (code.Get<MemberHolders>() is { } known)
         {
-            return known.Of;
+            return known;
         }
 
         var holders = new MemberHolders();
@@ -1537,11 +1707,13 @@ internal sealed class EntityActionReader : IClaimReader
                 {
                     list.Add(type);
                 }
+
+                holders.Member.TryAdd((type, key), member);
             }
         }
 
         code.Set(holders);
-        return holders.Of;
+        return holders;
     }
 
     private sealed class MemberTypes

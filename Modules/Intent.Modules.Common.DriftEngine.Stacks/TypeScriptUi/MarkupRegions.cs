@@ -23,6 +23,9 @@ internal abstract class MarkupRegions : IClaimReader
     /// <summary>The component is this reader's framework's.</summary>
     protected abstract bool Answers(TypeNode type);
 
+    /// <summary>The component is this reader's framework's, where that takes the rest of the code to tell (an AngularJS page is a class a router shows).</summary>
+    protected virtual bool Answers(CodeGraph code, TypeNode type) => Answers(type);
+
     /// <summary>The component's placement points, in the order its markup writes them.</summary>
     protected abstract IReadOnlyList<Outlet> Outlets(CodeGraph code, TypeNode type);
 
@@ -31,7 +34,7 @@ internal abstract class MarkupRegions : IClaimReader
 
     public ClaimReading? Read(ClaimContext context)
     {
-        if (context.Element.ParentElement is not { } parent || context.TypeOf(parent) is not { } type || !Answers(type))
+        if (context.Element.ParentElement is not { } parent || context.TypeOf(parent) is not { } type || !Answers(context.Code, type))
         {
             return null;
         }

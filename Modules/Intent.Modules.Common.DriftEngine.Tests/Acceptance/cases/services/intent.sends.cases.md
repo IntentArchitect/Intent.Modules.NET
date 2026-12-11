@@ -137,6 +137,51 @@ public static class PaymentCommands
 }
 ```
 
+## verified-through-own-generic-helper
+
+The endpoint stamps the command with the code's own generic `Stamped<T>(T command, ...)`, which returns what it is given, and hands the result to its own `Dispatch`, which sends it. C# infers `Stamped`'s `T` from the command it is given, so the stamped value is a `ChargePaymentCommand`, and the send is verified.
+
+```json case
+{ "phase": 4, "base": "verified", "kinds": ["intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Ordering.API/Apis/OrdersApi.cs
+namespace Ordering.API.Apis;
+
+public static class OrdersApi
+{
+    public static RouteGroupBuilder MapOrdersApiV1(this IEndpointRouteBuilder app)
+    {
+        var api = app.MapGroup("api/orders");
+
+        api.MapPost("/", CreateOrderAsync);
+
+        return api;
+    }
+
+    public static async Task<Ok<Guid>> CreateOrderAsync(CreateOrderRequest request, IMessageSession messageSession)
+    {
+        var orderId = Guid.NewGuid();
+
+        await Dispatch(Stamped(new ChargePaymentCommand(orderId, request.Total), "web"), messageSession);
+
+        return TypedResults.Ok(orderId);
+    }
+
+    private static T Stamped<T>(T command, string source) where T : class => command;
+
+    private static Task Dispatch(object command, IMessageSession messageSession) => messageSession.Send(command);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.sends", "element": "create-order-sends-charge-payment", "outcome": "verified", "expected": "present", "actual": "present" }
+  ]
+}
+```
+
 ## verified-local-from-awaited-call
 
 The endpoint sends a local it is given by awaiting an injected router, `var command = await router.NextAsync(...).ConfigureAwait(false)`, and no in-scope code implements the router, so nothing shows the command being created. The code types the local as the router's `Task<ChargePaymentCommand>` gives it, and a value typed as the message is the message, so the send is verified.
@@ -863,6 +908,101 @@ public class LegacyOrderHandler
   ],
   "findings": [
     { "rule": "messaging/unmodelled.send", "severity": "error", "messageContains": "Model `LegacyOrderHandler` as a handler of `PlaceOrder`, then add a Send Integration Command link to `ChargePayment` from its subscription." }
+  ]
+}
+```
+
+## command-carrying-the-events-base
+
+`ChargePaymentCommand` is an Integration Command in the diagram, and its type also implements `IIpcEvent`, which every modelled integration event has, as a request on an IPC bus is also an event. It is modelled, as a command, so it isn't an unmodelled integration event.
+
+```json case
+{ "phase": 4, "kinds": ["intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.aspnetcore", "intent.nservicebus"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [
+        {
+          "id": "services", "name": "Ordering.API",
+          "elements": [
+            { "id": "orders-api", "type": "Service", "name": "OrdersApi",
+              "stereotypes": { "Http Service Settings": { "Route": "api/orders" } },
+              "children": [
+                { "id": "create-order", "type": "Operation", "name": "CreateOrderAsync",
+                  "stereotypes": { "Http Settings": { "Verb": "POST", "Route": "/" } } }
+              ] }
+          ]
+        },
+        {
+          "id": "eventing", "name": "Ordering.Eventing", "type": "Eventing Package",
+          "elements": [
+            { "id": "order-started", "type": "Message", "name": "OrderStartedEvent" },
+            { "id": "charge-payment", "type": "Integration Command", "name": "ChargePaymentCommand" }
+          ]
+        }
+      ],
+      "associations": [
+        { "id": "create-order-sends-charge-payment", "type": "Send Integration Command",
+          "source": { "element": "create-order" }, "target": { "element": "charge-payment" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Ordering.API/Messages.cs
+using NServiceBus;
+
+namespace Ordering.API;
+
+public interface IIpcEvent
+{
+}
+
+public record OrderStartedEvent(Guid OrderId) : IIpcEvent;
+
+public record ChargePaymentCommand(Guid OrderId, decimal Total) : IIpcEvent, ICommand;
+```
+
+```csharp file src/Ordering.API/Apis/OrdersApi.cs
+namespace Ordering.API.Apis;
+
+public static class OrdersApi
+{
+    public static RouteGroupBuilder MapOrdersApiV1(this IEndpointRouteBuilder app)
+    {
+        var api = app.MapGroup("api/orders");
+
+        api.MapPost("/", CreateOrderAsync);
+
+        return api;
+    }
+
+    public static async Task<Ok<Guid>> CreateOrderAsync(CreateOrderRequest request, IMessageSession messageSession)
+    {
+        var orderId = Guid.NewGuid();
+
+        await messageSession.Send(new ChargePaymentCommand(orderId, request.Total));
+
+        return TypedResults.Ok(orderId);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.sends", "element": "create-order-sends-charge-payment", "outcome": "verified", "expected": "present", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "messaging/unmodelled.message", "count": 0 }
   ]
 }
 ```

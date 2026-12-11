@@ -1892,3 +1892,552 @@ const shown = 'only as text'
   ]
 }
 ```
+
+## angularjs-standard-designer
+
+The standard User Interface designer read against an AngularJS (1.x) front end written in TypeScript namespaces by the stock AngularJS reader (`intent.angularjs`). An `angular.module(...)` registers `shopFooter` with `.component(...)` and `cartLine` with `.directive(...)`, each a component of its registered name whose bindings are its members (`quantity: "="` two-way, so `[Bindable]`; `label: "@"` the attribute's text). Their templates, and the states', are the `.html` files their `templateUrl`s name, which AngularJS claims file by file and resolves from the web root as the browser does; `cartLine`'s is inline. A tag a registration's name matches as AngularJS normalizes it (`<cart-line>`) renders it. ui-router's `$stateProvider.state(...)` calls are the pages: `shell` is abstract with child states and a `ui-view`, so its controller is a Layout; `shell.cart`'s definition comes from `CartPage.state()`, so `CartPage` is its page; `shell.order`'s URL `/orders/{id:int}?tab` declares a route parameter and a query parameter the router gives `OrderPage` without a member of its own; and `shell.order.notes`'s URL `notes/` is appended to its parent's as written, so `OrderNotesPage` is at `/orders/{id}notes`. A `ui-sref` and `$state.go` name a state, an `href="#!/orders/{{ line.id }}"` its path. The class `$uibModal.open` names as its controller is a Dialog. Security has no standard AngularJS reading: `None` holds from silence.
+
+```json case
+{ "phase": "later", "kinds": ["component.kind", "page.route", "intent.uses", "intent.target", "intent.navigates", "intent.invokes", "intent.opens", "property.bindable", "property.route", "property.query", "member.exists", "security"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "shop", "name": "Shop", "type": "User Interface Package",
+        "elements": [
+          { "id": "shell", "type": "Layout", "name": "ShellController" },
+          { "id": "footer", "type": "Component", "name": "shopFooter" },
+          { "id": "cart-page", "type": "Page", "name": "CartPage", "stereotypes": { "Page": { "Route": "/cart" } } },
+          { "id": "cart-line", "type": "Component", "name": "cartLine", "children": [
+            { "id": "cart-line-label", "type": "Property", "name": "label", "typeRef": { "type": "string" } },
+            { "id": "cart-line-quantity", "type": "Property", "name": "quantity", "typeRef": { "type": "int" }, "stereotypes": { "Bindable": {} } }
+          ] },
+          { "id": "order-page", "type": "Page", "name": "OrderPage", "stereotypes": { "Page": { "Route": "/orders/{id}" } }, "children": [
+            { "id": "order-page-id", "type": "Property", "name": "id", "typeRef": { "type": "string" }, "stereotypes": { "Route Parameter": {} } },
+            { "id": "order-page-tab", "type": "Property", "name": "tab", "typeRef": { "type": "string", "nullable": true }, "stereotypes": { "Query Parameter": {} } }
+          ] },
+          { "id": "order-notes-page", "type": "Page", "name": "OrderNotesPage", "stereotypes": { "Page": { "Route": "/orders/{id}notes" } } },
+          { "id": "confirm-dialog", "type": "Dialog", "name": "ConfirmDialog" },
+          { "id": "order-api", "type": "Proxy", "name": "OrderApi", "stereotypes": { "Implementation": { "Path": "src/app/order-api.ts" } }, "children": [
+            { "id": "get-orders", "type": "Proxy Operation", "name": "getOrders", "stereotypes": { "HTTP Request": { "Verb": "GET", "Route": "api/orders" } } },
+            { "id": "get-order", "type": "Proxy Operation", "name": "getOrder", "stereotypes": { "HTTP Request": { "Verb": "GET", "Route": "api/orders/{id}" } }, "children": [
+              { "id": "get-order-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+            ] }
+          ] }
+        ]
+      }],
+      "associations": [
+        { "id": "shell-footer", "type": "Composition", "source": { "element": "shell" }, "target": { "element": "footer" } },
+        { "id": "footer-cart", "type": "Navigation", "source": { "element": "footer" }, "target": { "element": "cart-page" } },
+        { "id": "cart-lines", "type": "Composition", "source": { "element": "cart-page" }, "target": { "element": "cart-line" } },
+        { "id": "cart-orders", "type": "Navigation", "source": { "element": "cart-page" }, "target": { "element": "order-page" } },
+        { "id": "cart-confirm", "type": "Show Dialog", "source": { "element": "cart-page" }, "target": { "element": "confirm-dialog" } },
+        { "id": "cart-calls-orders", "type": "Call Service Operation Action", "source": { "element": "cart-page" }, "target": { "element": "get-orders" } },
+        { "id": "order-calls-order", "type": "Call Service Operation Action", "source": { "element": "order-page" }, "target": { "element": "get-order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/app.ts
+namespace Shop {
+    angular.module("shop", ["ui.router", "ui.bootstrap"])
+        .config(["$stateProvider", ($stateProvider: ng.ui.IStateProvider) => {
+            $stateProvider
+                .state("shell", { abstract: true, templateUrl: "app/shell/shell.html", controller: ShellController })
+                .state("shell.cart", CartPage.state())
+                .state("shell.order", { url: "/orders/{id:int}?tab", templateUrl: "app/orders/order-page.html", controller: OrderPage })
+                .state("shell.order.notes", { url: "notes/", template: "<p>Notes</p>", controller: OrderNotesPage });
+        }]);
+}
+```
+
+```typescript file src/app/orders/order-notes-page.ts
+namespace Shop {
+    export class OrderNotesPage {}
+}
+```
+
+```typescript file src/app/shell/shell-controller.ts
+namespace Shop {
+    export class ShellController {
+        readonly year = new Date().getFullYear();
+    }
+}
+```
+
+```html file src/app/shell/shell.html
+<main><div ui-view></div></main>
+<shop-footer></shop-footer>
+```
+
+```typescript file src/app/footer/footer.ts
+namespace Shop {
+    angular.module("shop").component("shopFooter", {
+        templateUrl: "app/footer/footer.html",
+    });
+}
+```
+
+```html file src/app/footer/footer.html
+<footer><a ui-sref="shell.cart">Cart</a></footer>
+```
+
+```typescript file src/app/cart/cart-page.ts
+namespace Shop {
+    export class CartPage {
+        static state = () => <ng.ui.IState>{
+            url: "/cart",
+            templateUrl: "app/cart/cart-page.html",
+        };
+
+        static $inject = ["$state", "$uibModal", "OrderApi"];
+
+        constructor(private readonly $state: ng.ui.IStateService, private readonly $uibModal: ng.ui.bootstrap.IModalService, private readonly orderApi: OrderApi) {}
+
+        lines: { id: number; name: string; quantity: number }[] = [];
+
+        clear(): void {
+            this.$uibModal.open({ templateUrl: "app/confirm/confirm-dialog.html", controller: ConfirmDialog });
+        }
+
+        show(id: number): void {
+            this.$state.go("shell.order", { id });
+        }
+
+        load(): void {
+            this.orderApi.getOrders();
+        }
+    }
+}
+```
+
+```html file src/app/cart/cart-page.html
+<h1>Cart</h1>
+<cart-line ng-repeat="line in vm.lines" label="{{ line.name }}" quantity="line.quantity"></cart-line>
+<a ng-repeat="line in vm.lines" href="#!/orders/{{ line.id }}">Order {{ line.id }}</a>
+<button ng-click="vm.clear()">Clear</button>
+```
+
+```typescript file src/app/cart/cart-line.ts
+namespace Shop {
+    angular.module("shop").directive("cartLine", [
+        function (): ng.IDirective {
+            return {
+                restrict: "E",
+                scope: { label: "@", quantity: "=" },
+                template: "<span>{{ label }}</span><input type='number' ng-model='quantity' />",
+            };
+        }
+    ]);
+}
+```
+
+```typescript file src/app/orders/order-page.ts
+namespace Shop {
+    export class OrderPage {
+        static $inject = ["$stateParams", "OrderApi"];
+
+        constructor(private readonly $stateParams: { id: number; tab?: string }, private readonly api: OrderApi) {}
+
+        load() {
+            return this.api.getOrder(this.$stateParams.id);
+        }
+    }
+}
+```
+
+```html file src/app/orders/order-page.html
+<h1>Order</h1>
+```
+
+```typescript file src/app/confirm/confirm-dialog.ts
+namespace Shop {
+    export class ConfirmDialog {
+        static $inject = ["$uibModalInstance"];
+
+        constructor(private readonly $uibModalInstance: ng.ui.bootstrap.IModalInstanceService) {}
+
+        ok(): void {
+            this.$uibModalInstance.close(true);
+        }
+    }
+}
+```
+
+```html file src/app/confirm/confirm-dialog.html
+<p>Sure?</p>
+<button ng-click="vm.ok()">OK</button>
+```
+
+```typescript file src/app/order-api.ts
+namespace Shop {
+    export class OrderApi {
+        static $inject = ["$http"];
+
+        constructor(private readonly $http: ng.IHttpService) {}
+
+        getOrders() {
+            return this.$http.get("/api/orders");
+        }
+
+        getOrder(id: number) {
+            return this.$http.get(`/api/orders/${id}`);
+        }
+    }
+
+    angular.module("shop").service("OrderApi", OrderApi);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "component.kind", "element": "shell", "outcome": "verified", "expected": "Layout", "actual": "Layout" },
+    { "kind": "component.kind", "element": "cart-page", "outcome": "verified", "expected": "Page", "actual": "Page" },
+    { "kind": "component.kind", "element": "order-page", "outcome": "verified", "expected": "Page", "actual": "Page" },
+    { "kind": "component.kind", "element": "confirm-dialog", "outcome": "verified", "expected": "Dialog", "actual": "Dialog" },
+    { "kind": "component.kind", "element": "cart-line", "outcome": "verified", "expected": "Component" },
+    { "kind": "component.kind", "element": "footer", "outcome": "verified", "expected": "Component" },
+    { "kind": "page.route", "element": "cart-page", "outcome": "verified", "actual": "cart" },
+    { "kind": "page.route", "element": "order-page", "outcome": "verified", "actual": "orders/{id}" },
+    { "kind": "page.route", "element": "order-notes-page", "outcome": "verified", "actual": "orders/{id}notes" },
+    { "kind": "intent.uses", "element": "shell-footer", "outcome": "verified", "at": "src/app/shell/shell.html:2" },
+    { "kind": "intent.target", "element": "cart-lines", "outcome": "verified" },
+    { "kind": "intent.navigates", "element": "footer-cart", "outcome": "verified", "at": "src/app/footer/footer.html:1" },
+    { "kind": "intent.navigates", "element": "cart-orders", "outcome": "verified" },
+    { "kind": "intent.opens", "element": "cart-confirm", "outcome": "verified", "at": "src/app/cart/cart-page.ts:15" },
+    { "kind": "intent.invokes", "element": "cart-calls-orders", "outcome": "verified" },
+    { "kind": "intent.invokes", "element": "order-calls-order", "outcome": "verified" },
+    { "kind": "property.bindable", "element": "cart-line-quantity", "outcome": "verified", "actual": "true" },
+    { "kind": "property.bindable", "element": "cart-line-label", "outcome": "verified", "expected": "false" },
+    { "kind": "member.exists", "element": "order-page-id", "outcome": "verified" },
+    { "kind": "property.route", "element": "order-page-id", "outcome": "verified", "actual": "true" },
+    { "kind": "property.query", "element": "order-page-tab", "outcome": "verified", "actual": "true" },
+    { "kind": "property.query", "element": "order-page-id", "outcome": "verified", "expected": "false" },
+    { "kind": "security", "element": "cart-page", "outcome": "verified", "expected": "None" }
+  ],
+  "findings": [
+    { "rule": "claim/component.kind", "count": 0 },
+    { "rule": "claim/intent.uses", "count": 0 },
+    { "rule": "claim/intent.navigates", "count": 0 },
+    { "rule": "claim/intent.invokes", "count": 0 },
+    { "rule": "claim/intent.opens", "count": 0 },
+    { "rule": "scope/unread", "count": 0 }
+  ]
+}
+```
+
+## angularjs-planted-breaks
+
+The same AngularJS app with a break in each reading: the footer's tag is gone from the shell's template, `quantity` is a one-way `<` binding, the cart no longer links to or goes to the order state, nor opens the dialog, and the order state's URL is `/order/...`, which its child state's URL is appended to. Each is a finding of its kind.
+
+```json case
+{ "phase": "later", "base": "angularjs-standard-designer", "kinds": ["intent.uses", "intent.navigates", "intent.opens", "property.bindable", "page.route"], "requirements": ["R1", "R14", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```typescript file src/app/app.ts
+namespace Shop {
+    angular.module("shop", ["ui.router", "ui.bootstrap"])
+        .config(["$stateProvider", ($stateProvider: ng.ui.IStateProvider) => {
+            $stateProvider
+                .state("shell", { abstract: true, templateUrl: "app/shell/shell.html", controller: ShellController })
+                .state("shell.cart", CartPage.state())
+                .state("shell.order", { url: "/order/{id:int}?tab", templateUrl: "app/orders/order-page.html", controller: OrderPage })
+                .state("shell.order.notes", { url: "notes/", template: "<p>Notes</p>", controller: OrderNotesPage });
+        }]);
+}
+```
+
+```html file src/app/shell/shell.html
+<main><div ui-view></div></main>
+```
+
+```typescript file src/app/cart/cart-page.ts
+namespace Shop {
+    export class CartPage {
+        static state = () => <ng.ui.IState>{
+            url: "/cart",
+            templateUrl: "app/cart/cart-page.html",
+        };
+
+        static $inject = ["$state", "OrderApi"];
+
+        constructor(private readonly $state: ng.ui.IStateService, private readonly orderApi: OrderApi) {}
+
+        lines: { id: number; name: string; quantity: number }[] = [];
+
+        load(): void {
+            this.orderApi.getOrders();
+        }
+    }
+}
+```
+
+```html file src/app/cart/cart-page.html
+<h1>Cart</h1>
+<cart-line ng-repeat="line in vm.lines" label="{{ line.name }}" quantity="line.quantity"></cart-line>
+```
+
+```typescript file src/app/cart/cart-line.ts
+namespace Shop {
+    angular.module("shop").directive("cartLine", [
+        function (): ng.IDirective {
+            return {
+                restrict: "E",
+                scope: { label: "@", quantity: "<" },
+                template: "<span>{{ label }}</span>",
+            };
+        }
+    ]);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "shell-footer", "outcome": "contradicted" },
+    { "kind": "intent.navigates", "element": "cart-orders", "outcome": "contradicted" },
+    { "kind": "intent.opens", "element": "cart-confirm", "outcome": "contradicted" },
+    { "kind": "property.bindable", "element": "cart-line-quantity", "outcome": "contradicted", "actual": "false" },
+    { "kind": "page.route", "element": "order-page", "outcome": "contradicted", "actual": "order/{id}" },
+    { "kind": "page.route", "element": "order-notes-page", "outcome": "contradicted", "actual": "order/{id}notes" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "severity": "error", "subject": "shell-footer" },
+    { "rule": "claim/intent.navigates", "severity": "error", "subject": "cart-orders" },
+    { "rule": "claim/intent.opens", "severity": "error", "subject": "cart-confirm" },
+    { "rule": "claim/property.bindable", "severity": "error", "subject": "cart-line-quantity" },
+    { "rule": "claim/page.route", "severity": "error", "subject": "order-page" },
+    { "rule": "claim/page.route", "severity": "error", "subject": "order-notes-page" }
+  ]
+}
+```
+
+## angularjs-ngroute-javascript
+
+An AngularJS app in plain JavaScript, its module held in a variable (`const app = angular.module(...)`). ngRoute's `$routeProvider.when('/products/:id', ...)` shows the controller the module registers by name (`controller: 'ProductController'`), so that class is a Page whose route parameter is `id`. Angular Material's `$mdDialog.show({ controller: ShareDialog })` opens a Dialog. `highlight` is an attribute directive (`restrict: 'A'`) with no template of its own, so it adds behaviour to the element it is on: a Behaviour, which `<div highlight="yellow">` uses. So are `autoFocus`, whose factory returns its link function (AngularJS's shorthand), `tooltipText`, whose factory is a function declared beside its registration, and `openExternal`, a class through the helper whose `link` is a method. `priceTag` is an element directive whose bindings are its `bindToController`'s. `ratingStars` is a `.component(...)` whose `value` is a one-way `<` binding, not `[Bindable]`, rendered by the partial the page's template includes (`ng-include="'views/partials/reviews.html'"`), which is the page's markup too. A `templateUrl` the code writes for its own window helper names an AngularJS template as well, so that file is read though nothing renders it as a page or dialog, as is one a helper is given (`popoverFor('views/partials/help-popover.html')` returning `{ templateUrl }`) and one ui-bootstrap's `uib-popover-template` names. `stockBadge` is a directive written as a class (`() => new StockBadgeDirective()`), whose fields are its definition, and so is `reviewSummary`, registered through the code's own helper given its class (`DirectiveHelper.factory(ReviewSummaryDirective)`).
+
+```json case
+{ "phase": "later", "kinds": ["component.kind", "type.kind", "page.route", "intent.uses", "intent.opens", "property.bindable", "property.route", "member.exists"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "store", "name": "Store", "type": "User Interface Package",
+        "elements": [
+          { "id": "product-page", "type": "Page", "name": "ProductController", "stereotypes": { "Page": { "Route": "/products/{id}" } }, "children": [
+            { "id": "product-id", "type": "Property", "name": "id", "typeRef": { "type": "string" }, "stereotypes": { "Route Parameter": {} } }
+          ] },
+          { "id": "share-dialog", "type": "Dialog", "name": "ShareDialog" },
+          { "id": "highlight", "type": "Behaviour", "name": "highlight" },
+          { "id": "auto-focus", "type": "Behaviour", "name": "autoFocus" },
+          { "id": "tooltip-text", "type": "Behaviour", "name": "tooltipText" },
+          { "id": "open-external", "type": "Behaviour", "name": "openExternal" },
+          { "id": "price-tag", "type": "Component", "name": "priceTag", "children": [
+            { "id": "price-amount", "type": "Property", "name": "amount", "typeRef": { "type": "decimal" } }
+          ] },
+          { "id": "rating-stars", "type": "Component", "name": "ratingStars", "children": [
+            { "id": "rating-value", "type": "Property", "name": "value", "typeRef": { "type": "int" } }
+          ] },
+          { "id": "stock-badge", "type": "Component", "name": "stockBadge", "children": [
+            { "id": "stock-count", "type": "Property", "name": "count", "typeRef": { "type": "int" } }
+          ] },
+          { "id": "review-summary", "type": "Component", "name": "reviewSummary" }
+        ]
+      }],
+      "associations": [
+        { "id": "product-summary", "type": "Composition", "source": { "element": "product-page" }, "target": { "element": "review-summary" } },
+        { "id": "product-stock", "type": "Composition", "source": { "element": "product-page" }, "target": { "element": "stock-badge" } },
+        { "id": "product-highlight", "type": "Uses", "source": { "element": "product-page" }, "target": { "element": "highlight" } },
+        { "id": "product-focus", "type": "Uses", "source": { "element": "product-page" }, "target": { "element": "auto-focus" } },
+        { "id": "product-tooltip", "type": "Uses", "source": { "element": "product-page" }, "target": { "element": "tooltip-text" } },
+        { "id": "product-price", "type": "Composition", "source": { "element": "product-page" }, "target": { "element": "price-tag" } },
+        { "id": "product-rating", "type": "Composition", "source": { "element": "product-page" }, "target": { "element": "rating-stars" } },
+        { "id": "product-share", "type": "Show Dialog", "source": { "element": "product-page" }, "target": { "element": "share-dialog" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "store", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "web/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```javascript file web/app.js
+class ProductController {
+    static $inject = ["$mdDialog", "$routeParams"];
+
+    constructor($mdDialog, $routeParams) {
+        this.$mdDialog = $mdDialog;
+        this.productId = $routeParams.id;
+    }
+
+    share() {
+        this.$mdDialog.show({ controller: ShareDialog, templateUrl: "views/share.html" });
+    }
+}
+
+class ShareDialog {
+    close() {}
+}
+
+const app = angular.module("store", ["ngRoute", "ngMaterial"]);
+
+app.config(["$routeProvider", function ($routeProvider) {
+    $routeProvider.when("/products/:id", { templateUrl: "views/product.html", controller: "ProductController" });
+}]);
+
+app.controller("ProductController", ProductController);
+
+app.directive("highlight", function () {
+    return { restrict: "A", link: function (scope, element, attributes) { element.css("background", attributes.highlight); } };
+});
+
+app.directive("priceTag", function () {
+    return { restrict: "E", scope: {}, bindToController: { amount: "<" }, controllerAs: "vm", controller: function () {}, template: "<b>{{ vm.amount }}</b>" };
+});
+
+app.component("ratingStars", {
+    bindings: { value: "<", onRate: "&" },
+    template: "<span ng-click='$ctrl.onRate({ value: 5 })'>{{ $ctrl.value }}</span>",
+});
+
+const helpWindow = { title: "Help", templateUrl: "views/help.html" };
+
+function popoverFor(templateUrl) {
+    return { templateUrl, placement: "top" };
+}
+
+const helpPopover = popoverFor("views/partials/help-popover.html");
+
+class StockBadgeDirective {
+    restrict = "E";
+    scope = { count: "<" };
+    templateUrl = "views/partials/stock-badge.html";
+}
+
+app.directive("stockBadge", () => new StockBadgeDirective());
+
+const DirectiveHelper = {
+    factory(type) {
+        return (...dependencies) => new type(...dependencies);
+    },
+};
+
+class ReviewSummaryDirective {
+    restrict = "EA";
+    templateUrl = "views/partials/review-summary.html";
+}
+
+app.directive("reviewSummary", DirectiveHelper.factory(ReviewSummaryDirective));
+
+app.directive("autoFocus", ["$timeout", function ($timeout) {
+    return function (scope, element) {
+        $timeout(() => element[0].focus());
+    };
+}]);
+
+function tooltipText($document) {
+    return { restrict: "A", link: (scope, element, attributes) => element.attr("title", attributes.tooltipText) };
+}
+
+app.directive("tooltipText", ["$document", tooltipText]);
+
+class OpenExternalDirective {
+    link(scope, element) {
+        element.on("click", () => window.open(element.attr("href")));
+    }
+}
+
+app.directive("openExternal", DirectiveHelper.factory(OpenExternalDirective));
+```
+
+```html file web/views/partials/review-summary.html
+<p>{{ vm.reviews.length }} reviews</p>
+```
+
+```html file web/views/partials/help-popover.html
+<p ng-bind="vm.hint"></p>
+```
+
+```html file web/views/partials/filters.html
+<label><input type="checkbox" ng-model="vm.inStock"> In stock</label>
+```
+
+```html file web/views/partials/stock-badge.html
+<span class="badge" ng-bind="count"></span>
+```
+
+```html file web/views/product.html
+<div highlight="yellow">
+  <div ng-include="'views/partials/reviews.html'"></div>
+  <price-tag amount="vm.price"></price-tag>
+  <stock-badge count="vm.stock"></stock-badge>
+  <button uib-popover-template="'views/partials/filters.html'">Filters</button>
+  <div review-summary></div>
+  <input auto-focus>
+  <span tooltip-text="In stock">i</span>
+</div>
+```
+
+```html file web/views/partials/reviews.html
+<rating-stars value="vm.rating" on-rate="vm.rate(value)"></rating-stars>
+```
+
+```html file web/views/help.html
+<p ng-bind="vm.text"></p>
+```
+
+```html file web/views/share.html
+<md-dialog><md-button ng-click="vm.close()">Close</md-button></md-dialog>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "component.kind", "element": "product-page", "outcome": "verified", "actual": "Page" },
+    { "kind": "component.kind", "element": "share-dialog", "outcome": "verified", "actual": "Dialog" },
+    { "kind": "type.kind", "element": "highlight", "outcome": "verified", "actual": "object" },
+    { "kind": "type.kind", "element": "auto-focus", "outcome": "verified", "actual": "object" },
+    { "kind": "type.kind", "element": "tooltip-text", "outcome": "verified", "actual": "object" },
+    { "kind": "type.kind", "element": "open-external", "outcome": "verified", "actual": "object" },
+    { "kind": "intent.uses", "element": "product-focus", "outcome": "verified", "at": "web/views/product.html:7" },
+    { "kind": "intent.uses", "element": "product-tooltip", "outcome": "verified", "at": "web/views/product.html:8" },
+    { "kind": "component.kind", "element": "price-tag", "outcome": "verified", "expected": "Component" },
+    { "kind": "component.kind", "element": "rating-stars", "outcome": "verified", "expected": "Component" },
+    { "kind": "page.route", "element": "product-page", "outcome": "verified", "actual": "products/{id}" },
+    { "kind": "property.route", "element": "product-id", "outcome": "verified", "actual": "true" },
+    { "kind": "member.exists", "element": "price-amount", "outcome": "verified" },
+    { "kind": "member.exists", "element": "rating-value", "outcome": "verified" },
+    { "kind": "property.bindable", "element": "rating-value", "outcome": "verified", "expected": "false" },
+    { "kind": "intent.uses", "element": "product-highlight", "outcome": "verified", "at": "web/views/product.html:1" },
+    { "kind": "intent.uses", "element": "product-price", "outcome": "verified", "at": "web/views/product.html:3" },
+    { "kind": "intent.uses", "element": "product-stock", "outcome": "verified", "at": "web/views/product.html:4" },
+    { "kind": "component.kind", "element": "stock-badge", "outcome": "verified", "expected": "Component" },
+    { "kind": "type.kind", "element": "review-summary", "outcome": "verified", "actual": "component" },
+    { "kind": "intent.uses", "element": "product-summary", "outcome": "verified", "at": "web/views/product.html:6" },
+    { "kind": "intent.target", "element": "product-summary", "outcome": "verified" },
+    { "kind": "member.exists", "element": "stock-count", "outcome": "verified" },
+    { "kind": "intent.uses", "element": "product-rating", "outcome": "verified", "at": "web/views/partials/reviews.html:1" },
+    { "kind": "intent.opens", "element": "product-share", "outcome": "verified", "at": "web/app.js:10" }
+  ],
+  "findings": [
+    { "rule": "claim/component.kind", "count": 0 },
+    { "rule": "claim/intent.uses", "count": 0 },
+    { "rule": "scope/unread", "count": 0 }
+  ]
+}
+```

@@ -334,6 +334,32 @@ internal sealed class MessageCopyReader : IClaimReader
     }
 
     /// <summary>
+    /// A copy's property that is its base's contract, not the message's data, as what it inherits from a base class is the
+    /// bus's: an interface it implements declares it (TypeScript's <c>IIpcRequest</c>'s <c>requestType</c>), or, for an
+    /// interface of a library the code doesn't declare, every type of the code that implements it declares it, which is the
+    /// interface requiring it (C#'s <c>IIpcEvent</c>'s <c>ContextId</c>).
+    /// </summary>
+    private static bool Contract(CodeGraph code, TypeNode copy, string name)
+    {
+        if (code.Bases(copy).Any(x => x.Kind == "interface" && x.Members.Any(m => m.Name == name)))
+        {
+            return true;
+        }
+
+        if (code.Get<Implementers>() is not { } implementers)
+        {
+            code.Set(implementers = new Implementers(code.Types.SelectMany(t => t.BaseTypes.Select(b => (b.Name, Type: t)))
+                .ToLookup(x => x.Name, x => x.Type, StringComparer.Ordinal)));
+        }
+
+        return copy.BaseTypes.Where(x => code.TypeFor(x, copy) is null)
+            .Any(library => implementers.Of[library.Name].ToList() is { Count: > 1 } all && all.All(t => t.Members.Any(m => m.Name == name)));
+    }
+
+    /// <summary>The types of the code that derive from or implement each base, by its name, found once per run.</summary>
+    private sealed record Implementers(ILookup<string, TypeNode> Of);
+
+    /// <summary>
     /// A subscription to another application's message: the type the handler takes for it is the subscriber's copy, read
     /// against the message's modelled properties, as the publisher's code isn't this application's to read. Only the copy's
     /// own properties count; what it inherits is the bus's (an <c>IntegrationEvent</c>'s id and date).
@@ -356,7 +382,7 @@ internal sealed class MessageCopyReader : IClaimReader
             .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
         var problems = new List<string>();
-        foreach (var property in copy.Members.Where(x => x.Kind == "property" && x.Access == "public" && !x.IsStatic))
+        foreach (var property in copy.Members.Where(x => x.Kind == "property" && x.Access == "public" && !x.IsStatic && !Contract(context.Code, copy, x.Name)))
         {
             if (!modelled.TryGetValue(property.Name, out var field))
             {
@@ -630,7 +656,9 @@ internal sealed class UnmodelledMessages : IDriftRule
         foreach (var (link, messages) in kinds)
         {
             var bases = string.Join(", ", messages.Bases.Select(x => $"`{x.Split('.')[^1]}`").Distinct(StringComparer.Ordinal));
-            foreach (var type in messages.Types.Where(x => x.Value is null).Select(x => x.Key))
+            // A type the diagram shows as another kind of message is modelled: a request both an integration command and, by
+            // what it implements, an integration event (class RunRequest : IIpcEvent, IIpcRequest<RunResponse>).
+            foreach (var type in messages.Types.Where(x => x.Value is null).Select(x => x.Key).Where(x => !modelled.ContainsKey(x)))
             {
                 if (context.Scope.Checks(type.At.File) && !asked.Contains(type) && reported.Add(type))
                 {
@@ -1325,7 +1353,42 @@ internal static class MessageCode
     /// Services each keep their own copy of a message they share, so a copy of the name is the message too.
     /// </summary>
     public static bool Is(CodeGraph code, TypeRefNode sent, TypeNode from, TypeNode? message, IReadOnlyCollection<string> names) =>
-        code.TypeFor(sent, from) is { } type ? type == message || names.Contains(type.Name) : names.Contains(sent.Name);
+        Resolved(code, sent, from) is { } type ? type == message || names.Contains(type.Name) : names.Contains(sent.Name);
+
+    /// <summary>
+    /// The code's type a type handed on is, from where it is handed on, resolved once per run: every link of a kind tests the
+    /// same handings (<see cref="Handings"/>), so each would resolve the same types again.
+    /// </summary>
+    private static TypeNode? Resolved(CodeGraph code, TypeRefNode sent, TypeNode from)
+    {
+        if (code.Get<ResolvedSent>() is not { } known)
+        {
+            code.Set(known = new ResolvedSent());
+        }
+
+        if (!known.Of.TryGetValue((sent, from), out var type))
+        {
+            known.Of[(sent, from)] = type = code.TypeFor(sent, from);
+        }
+
+        return type;
+    }
+
+    private sealed class ResolvedSent
+    {
+        public Dictionary<(TypeRefNode Sent, TypeNode From), TypeNode?> Of { get; } = new(SentFrom.Instance);
+    }
+
+    /// <summary>Compares the nodes by reference, as the graph's nodes are compared.</summary>
+    private sealed class SentFrom : IEqualityComparer<(TypeRefNode Sent, TypeNode From)>
+    {
+        public static readonly SentFrom Instance = new();
+
+        public bool Equals((TypeRefNode Sent, TypeNode From) x, (TypeRefNode Sent, TypeNode From) y) => ReferenceEquals(x.Sent, y.Sent) && ReferenceEquals(x.From, y.From);
+
+        public int GetHashCode((TypeRefNode Sent, TypeNode From) key) =>
+            HashCode.Combine(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.Sent), System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(key.From));
+    }
 
     /// <summary>
     /// The messages the code can raise for a kind of link: each modelled one, as its existence claim located it or by name,

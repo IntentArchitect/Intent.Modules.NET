@@ -464,20 +464,31 @@ internal static class VueTemplate
             return new Span(path, line, column, endLine, endColumn);
         }
 
+        /// <summary>Where each line of the text starts, found once: a span's position is looked up, not counted from the start, which made a large template quadratic.</summary>
+        private int[]? _lineStarts;
+
         /// <summary>A position in the file: a template string's text starts at <c>firstLine</c> and <c>firstColumn</c> of its file.</summary>
         private (int Line, int Column) Position(int index)
         {
-            var line = 1;
-            var lineStart = 0;
-            for (var i = 0; i < index && i < text.Length; i++)
+            if (_lineStarts is null)
             {
-                if (text[i] == '\n')
+                var starts = new List<int> { 0 };
+                for (var i = 0; i < text.Length; i++)
                 {
-                    line++;
-                    lineStart = i + 1;
+                    if (text[i] == '\n')
+                    {
+                        starts.Add(i + 1);
+                    }
                 }
+
+                _lineStarts = [.. starts];
             }
 
+            // The line is the last that starts at or before the index (a newline itself is on the line it ends).
+            var clamped = Math.Min(index, text.Length);
+            var found = Array.BinarySearch(_lineStarts, clamped);
+            var line = found >= 0 ? found + 1 : ~found;
+            var lineStart = _lineStarts[line - 1];
             return (firstLine + line - 1, line == 1 ? firstColumn + index : index - lineStart + 1);
         }
     }
