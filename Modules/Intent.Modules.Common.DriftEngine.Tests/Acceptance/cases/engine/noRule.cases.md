@@ -73,3 +73,66 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
   ]
 }
 ```
+
+## one-finding-per-cause
+
+`Order` and `Customer` both name their tables, and no rule reads a table's name. The two claims share a cause: the same kind, can't verify for the same reason. They are one finding that gives the count and names the elements, not one for each, and each claim keeps its own outcome. `Order` alone states a schema, so that claim's finding stays its own, on `Order`.
+
+```json case
+{ "phase": 1, "base": "vocabulary-without-rule", "cases": ["engine/noRule"], "requirements": ["R1", "R5"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Table": { "Name": "Orders", "Schema": "sales" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" },
+                "stereotypes": { "Primary Key": {} } }
+            ] },
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "stereotypes": { "Table": { "Name": "Customers" } },
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" },
+                "stereotypes": { "Primary Key": {} } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Customer.cs
+namespace Shop.Domain;
+
+public class Customer
+{
+    public Guid Id { get; set; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "table.name", "element": "order", "outcome": "cantVerify", "reason": "noRule" },
+    { "kind": "table.name", "element": "customer", "outcome": "cantVerify", "reason": "noRule" }
+  ],
+  "findings": [
+    { "rule": "claim/table.name", "severity": "error", "messageContains": "can't be verified for 2 Classes (noRule)" },
+    { "rule": "claim/table.name", "severity": "error", "messageContains": "They are: `Order`, `Customer`." },
+    { "rule": "claim/table.name", "subject": "order", "count": 0, "note": "One finding for the cause, not one per element" },
+    { "rule": "claim/table.name", "subject": "customer", "count": 0 },
+    { "rule": "claim/table.schema", "severity": "error", "subject": "order", "messageContains": "no rule" }
+  ]
+}
+```

@@ -1,5 +1,6 @@
 ### Version 2.0.0
 
+- Improvement: What the engine can't check is reported once per cause rather than once per element: the claims no installed reader can read for one kind, and the elements with a stereotype, property, element type or link no pack reads, are one finding each giving the count and the first elements, with every element still linked from it.
 - New Feature: AngularJS front ends are read for the User Interface designer: the components and directives a module registers with their bindings and templates, ui-router states and ngRoute routes as pages and layouts, `$uibModal` and `$mdDialog` dialogs, attribute directives as Behaviours, and `ui-sref`, `$state.go` and `ng-include`, so an AngularJS app's components, pages, links and calls are checked as an Angular, Vue or React app's are.
 - Improvement: Large Vue, Angular and AngularJS templates are read in milliseconds rather than seconds, and Entity Actions and publish links are read faster again on a large backend.
 - Improvement: A Software Factory run over code that hasn't changed since the last run is faster: what the engine works out from the code alone, such as the types it names and what each method calls and hands on, is kept with the read rather than worked out again, and a report with thousands of findings is written without searching every claim for each.

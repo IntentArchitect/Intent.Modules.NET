@@ -153,8 +153,10 @@ public sealed partial class DriftEngine
                     }
                     else
                     {
-                        findings.Add(new Finding(NoVocabulary, designer, "ModelCode", "error",
-                            $"`{element.Name}` is a {element.SpecializationType}, and no pack says what a {element.SpecializationType} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                        var type = element.SpecializationType;
+                        findings.Add(Unread(designer,
+                            new UnreadCause($"element:{type}", "", $"`{element.Name}`", n => $"{n} {Plural(type)} aren't checked", $"no pack says what {Article(type)} {type} states in code."),
+                            $"`{element.Name}` is a {type}, and no pack says what a {type} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                             new Anchor(Element: element.Id)));
                     }
 
@@ -190,12 +192,17 @@ public sealed partial class DriftEngine
                         continue;
                     }
 
-                    findings.Add(new Finding(NoVocabulary, designer, "ModelCode", "error",
-                        $"`{element.Name}`'s {association} to `{end.TypeReference?.Element?.Name ?? end.Name}`: no pack says what a {association} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                    var link = $"`{element.Name}`'s {association} to `{end.TypeReference?.Element?.Name ?? end.Name}`";
+                    findings.Add(Unread(designer,
+                        new UnreadCause($"association:{association}", "", link, n => $"{n} {association} links aren't checked", $"no pack says what {Article(association)} {association} states in code."),
+                        $"{link}: no pack says what a {association} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                         new Anchor(Element: end.Id)));
                 }
             }
         }
+
+        // One finding per feature nothing reads, not one per element that has it (DriftEngine.Grouping.cs).
+        findings = GroupedUnread(findings);
 
         // Each non-claim in use is listed in the Software Factory log, so a reviewer sees what isn't checked and why (R32).
         findings.AddRange(nonClaims.Where(x => x.Uses > 0).Select(x => new Finding("scope/coverage", ScopeArea, "ModelCode", "info",
@@ -242,11 +249,17 @@ public sealed partial class DriftEngine
                 if (!AppliedByDesigner(stereotype))
                 {
                     // Read on other types only, it is named with the type it isn't read on.
-                    yield return new Finding(NoVocabulary, designer, "ModelCode", "error",
-                        on is not null && reads.Read(stereotype.Name, null, out _)
-                            ? $"{display}'s `{stereotype.Name}` stereotype: packs read it on other element types, but none says what it states on {Article(on)} {on} in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason."
-                            : $"{display}'s `{stereotype.Name}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
-                        subject);
+                    var applied = stereotype.Name;
+                    yield return on is not null && reads.Read(applied, null, out _)
+                        ? Unread(designer,
+                            new UnreadCause($"stereotype:{applied}", on, display, n => $"The `{applied}` stereotype isn't checked on {n} {Plural(on)}",
+                                $"packs read it on other element types, but none says what it states on {Article(on)} {on} in code."),
+                            $"{display}'s `{applied}` stereotype: packs read it on other element types, but none says what it states on {Article(on)} {on} in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                            subject)
+                        : Unread(designer,
+                            new UnreadCause($"stereotype:{applied}", "", display, n => $"The `{applied}` stereotype isn't checked on {n} elements", "no pack says what it states in code."),
+                            $"{display}'s `{applied}` stereotype: no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
+                            subject);
                     continue;
                 }
 
@@ -271,7 +284,9 @@ public sealed partial class DriftEngine
                     continue;
                 }
 
-                yield return new Finding(NoVocabulary, designer, "ModelCode", "error",
+                var (stereotypeName, property) = (stereotype.Name, name);
+                yield return Unread(designer,
+                    new UnreadCause($"stereotype:{stereotypeName}/{property}", "", display, n => $"`{stereotypeName}` {property} is set on {n} elements and isn't checked", "no pack says what it states in code."),
                     $"{display}'s `{stereotype.Name}` {name} is `{value}`, and no pack says what it states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
                     subject);
             }

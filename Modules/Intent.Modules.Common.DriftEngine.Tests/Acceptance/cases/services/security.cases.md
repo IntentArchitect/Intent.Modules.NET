@@ -390,7 +390,7 @@ public static class OrdersApi
 
 ## no-rule
 
-Only the core and Services packs are active, so nothing reads how an endpoint is secured. Every security claim is can't verify, `noRule`, one error each, never a silent skip (principle 2).
+Only the core and Services packs are active, so nothing reads how an endpoint is secured. Every security claim is can't verify, `noRule`, never a silent skip (principle 2). They share that one cause, so they are one error naming both operations, not one each.
 
 ```json case
 { "phase": 1, "base": "verified-on-group", "kinds": ["security"], "cases": ["engine/noRule"], "requirements": ["R5"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
@@ -402,7 +402,8 @@ Only the core and Services packs are active, so nothing reads how an endpoint is
     { "kind": "security", "element": "cancel-order", "outcome": "cantVerify", "reason": "noRule" }
   ],
   "findings": [
-    { "rule": "claim/security", "severity": "error", "subject": "cancel-order", "messageContains": "no rule" }
+    { "rule": "claim/security", "severity": "error", "messageContains": "Security can't be verified for 2 Operations (noRule). There's no rule" },
+    { "rule": "claim/security", "severity": "error", "messageContains": "`OrdersApi.CancelOrderAsync`" }
   ]
 }
 ```

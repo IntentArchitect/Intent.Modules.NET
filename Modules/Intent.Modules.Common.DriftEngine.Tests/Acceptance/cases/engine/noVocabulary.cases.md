@@ -666,3 +666,71 @@ The house pack reads `Placement` on each Attribute's parent (`parent.stereotype(
   ]
 }
 ```
+
+## one-finding-per-unread-feature
+
+`Order` and `Customer` both carry the `Container` stereotype, which no active pack reads. That is one cause, so it is one finding naming the stereotype, the count and the elements, not one on each. `Customer`'s `Audited` stereotype is on it alone, so its finding stays on `Customer`.
+
+```json case
+{ "phase": 1, "cases": ["engine/noVocabulary"], "requirements": ["R6"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "Container": {} },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "string" } }
+            ] },
+          { "id": "customer", "type": "Class", "name": "Customer",
+            "stereotypes": { "Container": {}, "Audited": {} },
+            "children": [
+              { "id": "customer-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString();
+}
+```
+
+```csharp file src/Domain/Customer.cs
+namespace Shop.Domain;
+
+public class Customer
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString();
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" }
+  ],
+  "findings": [
+    { "rule": "engine/noVocabulary", "severity": "error", "messageContains": "The `Container` stereotype isn't checked on 2 elements" },
+    { "rule": "engine/noVocabulary", "severity": "error", "messageContains": "They are: `Order`, `Customer`." },
+    { "rule": "engine/noVocabulary", "subject": "order", "count": 0, "note": "One finding for the stereotype, not one per element" },
+    { "rule": "engine/noVocabulary", "severity": "error", "subject": "customer", "messageContains": "`Audited` stereotype" }
+  ]
+}
+```

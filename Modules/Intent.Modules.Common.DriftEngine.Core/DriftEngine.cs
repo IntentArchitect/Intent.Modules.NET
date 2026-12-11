@@ -185,7 +185,8 @@ public sealed partial class DriftEngine
         else
         {
             findings.AddRange(ScopeFindings());
-            findings.AddRange(_claims.Where(x => x.Outcome != "verified" && x.Reason is not ("blocked" or "notChecked") && !NotStated(x)).Select(Report));
+            // One finding per claim, but one per cause for the claims no rule reads (DriftEngine.Grouping.cs).
+            findings.AddRange(ClaimFindings(_claims.Where(x => x.Outcome != "verified" && x.Reason is not ("blocked" or "notChecked") && !NotStated(x)).ToList()));
             // One note per language and per what its code leaves unstated, a type or a nullability, since each says why and
             // how to state it.
             findings.AddRange(_claims.Where(NotStated)

@@ -145,6 +145,15 @@ A finding is one row of the drift report. Claim outcomes produce most of them; s
 | `against`  | What it was compared with: a file and line; for a missing member, its owner's declaration                 |
 | `claims`   | The claims the finding reports: one, or a blocked owner's and its dependants'                             |
 
+### One finding per cause
+
+A claim that isn't verified is one finding, with two exceptions, both for what the engine can't check. A codebase on a framework with no reader would otherwise get one row per element and claim, all saying the same thing.
+
+- **`noRule`.** The `noRule` claims of one kind in one Area, with the same detail (the readers that found none of their framework's code in scope, or what a reader said its code can't say), are one `claim/<kind>` finding when they are on more than one element.
+- **`engine/noVocabulary`.** The findings for one feature in one designer (an element type, an association type, a stereotype, or a stereotype property) are one finding when more than one element has it. A stereotype read on other element types is a cause of its own per element type it isn't read on.
+
+The grouped finding's message gives the count, by element type where they differ, names the first three elements, and says what would check it. Its `subject` is text naming the cause, never the count or the elements, so it is the same finding when another element is modelled; `against` holds every element. One element with a cause keeps its own finding, on the element. Every claim keeps its own outcome in the run result, and nothing else groups: a contradicted claim, an opt-in rule's finding, `outOfScope` and `readerFailed` each need their own fix.
+
 ### Onto Intent.Common.DriftReporting
 
 The engine reports through the hub exactly as Common.Drift does, in an Area named after the designer ([R12](requirements.md)).
@@ -180,6 +189,8 @@ Messages name the element and the claim's label, never an id. Code goes in backt
 | `readerFailed`           | Class `Order`: `src/Domain/Order.cs` couldn't be read by the C# reader.                                                                                                   |
 | `ruleFailed`             | Table name of `Order`: rule `house/table.name` failed: the query's `ownerOf` names no Layer property.                                                                     |
 | `noVocabulary`           | `Order`'s `Audited` stereotype: no pack says what it states in code. Add vocabulary for it, or declare it non-checkable with a reason.                                    |
+| `noRule`, several        | Component kind can't be verified for 140 Components (noRule). Its readers (intent.react) found none of their framework's code in scope to read it from. First: `Home`, `Orders`, `Basket`. A custom drift rule can read it. |
+| `noVocabulary`, several  | `Column` Collation is set on 52 elements and isn't checked: no pack says what it states in code. First: `Email`, `Notes`, `Name`. Add vocabulary for it, or declare it non-checkable with a reason. |
 
 ## Policy
 
