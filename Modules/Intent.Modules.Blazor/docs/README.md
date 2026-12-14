@@ -37,6 +37,18 @@ A page's query parameters and a dialog's inputs (its Bindable properties) are fi
 
 Otherwise the body is left to you, or your AI agent: the method gets `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` and starts empty, or throws `NotImplementedException` when it returns a value so the application still compiles. Write the body from the operation's description in the model. The method is `async` when the operation calls a service or shows a dialog, so the body can await them.
 
+### Async operations
+
+A Component Operation's method is generated as `async Task` (or `async Task<T>` when it returns a value) when:
+
+- its name ends in `Async`, for example `SaveAsync`;
+- its generated body awaits, or its body is handed over to you and the operation calls a service or shows a dialog;
+- the code-behind already declares the method `async`.
+
+Otherwise it is a plain method (`void` when it returns nothing). To make a handler async, either rename the operation in the model so its name ends in `Async` (for example `OnLoginClicked` becomes `OnLoginClickedAsync`, so update the markup that calls it), or add `async` to the method in the code-behind and return `Task`, for example `private async Task OnLoginClicked()`. Either way it is generated `async Task` from then on.
+
+Don't leave a handler `async void`. Blazor doesn't await it, so the screen isn't re-rendered when it finishes and its exceptions bypass the component. If a method is `async void`, the next Software Factory run makes it `async Task`.
+
 Handing a body over is one-way. Adding the missing mappings later does not take it back. To have it generated again, remove the `[IntentManaged]` attribute and run the Software Factory.
 
 The code-behind injects the services its generated bodies use. Some are injected even when the body is handed over to you, because the model says the body needs them: an operation that models a navigation gets `NavigationManager`, and one that calls a Proxy Operation gets the Proxy's client. A service the model no longer implies is removed. Intent.Modules.Blazor.Components.MudBlazor's `Snackbar`, which the model doesn't imply, is kept while a method body you own (`Body = Mode.Ignore` or `[IntentIgnoreBody]`) still uses it, so bodies written against 1.x keep compiling after an upgrade.
@@ -223,7 +235,7 @@ Intent.Modelers.UI converts the model when it updates. Pages and dialogs keep th
 ### Expect these changes in the generated code
 
 - **Markup is yours.** A screen's `.razor` markup is no longer rendered from a Component View. Existing `.razor` files are kept, apart from their `@page`, `<PageTitle>`, `@attribute [Authorize]` and `@attribute [AllowAnonymous]` lines, which still follow the model. New screens get a starting file to write the markup in.
-- **Code the 2.x component library generated from the view tree is removed.** Form references and their `Validate()` checks, busy flags, grid data loaders, the dialog instance parameter and `async` handler signatures are no longer generated. The first Software Factory run removes them while the markup that uses them stays, so the application stops compiling. To keep them, follow "Upgrading to 3.0" in the [Intent.Modules.Blazor.Components.MudBlazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor-components-mudblazor/intent-blazor-components-mudblazor.html) documentation.
+- **Code the 2.x component library generated from the view tree is removed.** Form references and their `Validate()` checks, busy flags, grid data loaders and the dialog instance parameter are no longer generated (a handler that was `async Task` stays `async Task`, see [Async operations](#async-operations)). The first Software Factory run removes them while the markup that uses them stays, so the application stops compiling. To keep them, follow "Upgrading to 3.0" in the [Intent.Modules.Blazor.Components.MudBlazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor-components-mudblazor/intent-blazor-components-mudblazor.html) documentation.
 - **Some operation bodies are handed over to you.** A Component Operation's body is now generated only when all of it can be (see [Component Operation Bodies](#component-operation-bodies)). Otherwise it gets `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]` and starts empty, or throws `NotImplementedException` when it returns a value. Look for these after the first run and write their bodies from the model. Bodies you already own are kept, and so are the `NavigationManager` and `Snackbar` they use.
 - **Some members are rewritten.** An enum route or query parameter's property is replaced by a string-bound `...Query` property and an enum property that reads it (see [Route and Query Parameters](#route-and-query-parameters)). With the theme toggle enabled, the layout's `IsDarkMode` is rewritten and its code-behind now implements `IDisposable`. A typed route parameter gets its constraint in `@page`.
 

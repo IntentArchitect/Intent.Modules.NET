@@ -32,8 +32,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-30T15:20:49.4615702Z</updatedAt>
-      <deviationsHash>F94FD7785F652C0FE4A128CC7BE40841B497C2E1D900D871D7ECBB6B0D0229C2</deviationsHash>
+      <updatedAt>2026-12-14T10:17:55.4360487Z</updatedAt>
+      <deviationsHash>61259E31B67C756EABD85CA9315F7705D5DB091B58D539FA83EE2C806E074009</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.PageCodeBehindTemplate#4162f680-1af2-4d82-b760-6989f2246679</correlationId>
@@ -41,8 +41,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-30T15:20:49.4616291Z</updatedAt>
-      <deviationsHash>0D1736A5ADD24A240D0E9C71C42FFB322D4EB5682FAD3BF07CB9ADF549808288</deviationsHash>
+      <updatedAt>2026-12-14T10:17:55.4366289Z</updatedAt>
+      <deviationsHash>9DC2F1B48D1E5FEC8E415027CFABEC73FF2D9896EA90E3F47F0A9ACA6EB77581</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.Blazor.Templates.Client.DialogCodeBehindTemplate#4255cff1-e16b-4c21-b4f4-8646011c7339</correlationId>

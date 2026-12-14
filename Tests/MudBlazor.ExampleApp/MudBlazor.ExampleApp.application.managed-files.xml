@@ -186,9 +186,9 @@
   <file path="MudBlazor.ExampleApp.Client/Components/Layout/UserMenu.razor.cs" templateId="Intent.Blazor.Templates.Common.UserMenuCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Layout/UserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor.cs" deviationsHash="F94FD7785F652C0FE4A128CC7BE40841B497C2E1D900D871D7ECBB6B0D0229C2" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Login.razor.cs" deviationsHash="61259E31B67C756EABD85CA9315F7705D5DB091B58D539FA83EE2C806E074009" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor.cs" deviationsHash="0D1736A5ADD24A240D0E9C71C42FFB322D4EB5682FAD3BF07CB9ADF549808288" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
+  <file path="MudBlazor.ExampleApp.Client/Components/Pages/Auth/Register.razor.cs" deviationsHash="9DC2F1B48D1E5FEC8E415027CFABEC73FF2D9896EA90E3F47F0A9ACA6EB77581" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/BindingPagesTest/BindingPageHost.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/BindingPagesTest/BindingPageHost.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
   <file path="MudBlazor.ExampleApp.Client/Components/Pages/ContainerTests/BugCrash.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
