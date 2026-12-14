@@ -36,14 +36,14 @@ Generates ASP.NET Core MVC controllers from Services designer elements, plus the
   intentionally still 200 (it returns `Ok()`), and `POST` stays 201. Rejected: emitting both 200 and 204 for
   the no-return-type case, which documents a response the action never produces. Needed because the
   `Intent.Metadata.WebApi` validation requiring a return type on `GET`/`QUERY` was removed, so the case is now modellable.
-- **`BinaryContentFilter` follows the Swashbuckle version for the Microsoft.OpenApi 3.x shape (since 7.2.0).**
-  Swashbuckle 11 depends on `Microsoft.OpenApi` 3.x, which types request body content as `IOpenApiMediaType`, so
-  the filter's dictionary value type switches when the resolved `Swashbuckle.AspNetCore` major is 11 or later.
-  On that path the filter also initialises `operation.Parameters ??= []`, because 3.x types it as nullable (CS8602).
-  This module does not register that package: the lookup goes through `NugetRegistry.GetVersion`, which throws for
-  an unregistered package, so it is guarded by `ExecutionContext.InstalledModules` containing
-  `Intent.AspNetCore.Swashbuckle` (the MassTransit precedent). Rejected: a framework check, which drifts from a
-  locked version; a module dependency on Swashbuckle, since the filter only runs alongside its configuration.
+- **`BinaryContentFilter` emits one .NET 8+ body that compiles on Swashbuckle 10 and 11.**
+  Microsoft.OpenApi 2.x types `Content` as `IDictionary<string, OpenApiMediaType>`. 3.x types it as
+  `IDictionary<string, IOpenApiMediaType>`, and `IOpenApiMediaType` is absent from 2.x, so neither dictionary
+  type compiles on both. The filter builds the dictionary from `OpenApiRequestBody.Content`'s property type and
+  sets `operation.Parameters ??= []`, because `Parameters` is nullable on both. The registry still reports the
+  locked .NET 10 Swashbuckle 10.2.3 after a project moves to 11, so the shape cannot follow that version.
+  Rejected: a 3.x-only dictionary, which fails on 10.x; keeping the registry check, which regenerates the 10.x
+  dictionary onto a project that is already on 11.
 
 ## Invariants & Constraints
 - **The `Body = Mode.Merge` on `OnException` needs RoslynWeaver 5.0.2 or later**, so the module depends on

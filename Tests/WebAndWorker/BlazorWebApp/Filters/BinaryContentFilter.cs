@@ -23,6 +23,7 @@ namespace BlazorWebApp.Filters
             {
                 return;
             }
+            operation.Parameters ??= [];
             operation.Parameters.Add(new OpenApiParameter
             {
                 Name = "Content-Disposition",
@@ -34,12 +35,13 @@ namespace BlazorWebApp.Filters
                 },
                 Description = "e.g. form-data; name=\"file\"; filename=example.txt"
             });
-            operation.RequestBody = new OpenApiRequestBody()
+            var requestBody = new OpenApiRequestBody()
             {
                 Required = true,
-                Content = new Dictionary<string, OpenApiMediaType>()
             };
-            operation.RequestBody.Content!.Add("application/octet-stream", new OpenApiMediaType()
+            var contentProperty = typeof(OpenApiRequestBody).GetProperty(nameof(OpenApiRequestBody.Content))!;
+            var content = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(contentProperty.PropertyType.GetGenericArguments()))!;
+            content.Add("application/octet-stream", new OpenApiMediaType()
             {
                 Schema = new OpenApiSchema()
                 {
@@ -47,6 +49,8 @@ namespace BlazorWebApp.Filters
                     Format = "binary",
                 },
             });
+            contentProperty.SetValue(requestBody, content);
+            operation.RequestBody = requestBody;
         }
     }
 }

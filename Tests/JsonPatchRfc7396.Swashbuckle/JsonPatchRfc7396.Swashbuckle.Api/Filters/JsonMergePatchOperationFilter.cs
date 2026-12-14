@@ -45,7 +45,7 @@ namespace JsonPatchRfc7396.Swashbuckle.Api.Filters
                 actualSchema?.Properties?.Remove("patchExecutor");
             }
 
-            if (operation.RequestBody.Content.TryGetValue(JsonMergePatchDocument.ContentType, out var content))
+            if (operation.RequestBody.Content.TryGetValue(JsonMergePatchDocument.ContentType, out var mediaType) && mediaType is OpenApiMediaType content)
             {
                 content.Schema = payloadSchemaReference;
             }

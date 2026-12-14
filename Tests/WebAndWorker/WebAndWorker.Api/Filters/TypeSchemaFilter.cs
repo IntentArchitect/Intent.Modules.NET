@@ -16,12 +16,12 @@ namespace WebAndWorker.Api.Filters
             {
                 if (context.Type == typeof(TimeSpan) || context.Type == typeof(TimeSpan?))
                 {
-                    concreteSchema.Example = JsonValue.Create("00:00:00");
+                    concreteSchema.Examples = [JsonValue.Create("00:00:00")];
                 }
 
                 if (context.Type == typeof(DateOnly) || context.Type == typeof(DateOnly?))
                 {
-                    concreteSchema.Example = JsonValue.Create(DateTime.Today.ToString("yyyy-MM-dd"));
+                    concreteSchema.Examples = [JsonValue.Create(DateTime.Today.ToString("yyyy-MM-dd"))];
                 }
             }
         }

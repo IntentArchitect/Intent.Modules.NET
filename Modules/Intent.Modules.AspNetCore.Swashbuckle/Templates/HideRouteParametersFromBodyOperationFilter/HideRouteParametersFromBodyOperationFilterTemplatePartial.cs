@@ -25,7 +25,9 @@ namespace Intent.Modules.AspNetCore.Swashbuckle.Templates.HideRouteParametersFro
         public HideRouteParametersFromBodyOperationFilterTemplate(IOutputTarget outputTarget, object model = null) : base(TemplateId, outputTarget, model)
         {
             var isMicrosoftOpenApi_2_4_1 = OutputTarget.GetMaxNetAppVersion().Major >= 8;
-            var usesMicrosoftOpenApiV3 = MicrosoftOpenApiVersion.IsV3(OutputTarget);
+            // The 3.x content shape compiles on Microsoft.OpenApi 2.x as well, so a project that stays on
+            // Swashbuckle 10 or moves to 11 gets the same filter. QUERY wiring stays on MicrosoftOpenApiVersion.IsV3.
+            var usesMicrosoftOpenApiV3 = isMicrosoftOpenApi_2_4_1;
             var openApiNamespace = isMicrosoftOpenApi_2_4_1 ? "Microsoft.OpenApi" : "Microsoft.OpenApi.Models";
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())

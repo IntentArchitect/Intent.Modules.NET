@@ -25,8 +25,8 @@ namespace Intent.Modules.AspNetCore.Swashbuckle.Templates.TypeSchemaFilter
         {
             var isMicrosoftOpenApi_2_4_1 = OutputTarget.GetMaxNetAppVersion().Major >= 8;
             var openApiNamespace = isMicrosoftOpenApi_2_4_1 ? "Microsoft.OpenApi" : "Microsoft.OpenApi.Models";
-            // Microsoft.OpenApi 3.x marks the single Example obsolete in favour of the Examples list
-            var exampleAssignment = MicrosoftOpenApiVersion.IsV3(OutputTarget)
+            // Examples exists on Microsoft.OpenApi 2.x, and 3.x marks the single Example obsolete.
+            var exampleAssignment = isMicrosoftOpenApi_2_4_1
                 ? (Func<string, string>)(value => $"concreteSchema.Examples = [JsonValue.Create({value})];")
                 : value => $"concreteSchema.Example = JsonValue.Create({value});";
 

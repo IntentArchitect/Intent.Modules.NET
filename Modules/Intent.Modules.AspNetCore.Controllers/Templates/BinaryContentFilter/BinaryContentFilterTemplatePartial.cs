@@ -4,14 +4,12 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Modules.Common;
 using Intent.Modules.Common.CSharp.Builder;
-using Intent.Modules.Common.CSharp.Nuget;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.VisualStudio;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
 using Newtonsoft.Json;
-using NuGet.Versioning;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
 [assembly: IntentTemplate("Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial", Version = "1.0")]
@@ -28,12 +26,10 @@ namespace Intent.Modules.AspNetCore.Controllers.Templates.BinaryContentFilter
         {
             var isMicrosoftOpenApi_2_4_1 = OutputTarget.GetMaxNetAppVersion().Major >= 8;
             var openApiModelsNamespace = isMicrosoftOpenApi_2_4_1 ? "Microsoft.OpenApi" : "Microsoft.OpenApi.Models";
-            // Swashbuckle 11 depends on Microsoft.OpenApi 3.x, which types request body content as IOpenApiMediaType.
-            // The filter only generates alongside Intent.AspNetCore.Swashbuckle, which registers the package.
-            var usesMicrosoftOpenApiV3 = isMicrosoftOpenApi_2_4_1 &&
-                                         ExecutionContext.InstalledModules.Any(m => m.ModuleId == "Intent.AspNetCore.Swashbuckle") &&
-                                         NuGetVersion.Parse(NugetRegistry.GetVersion("Swashbuckle.AspNetCore", OutputTarget.GetMaxNetAppVersion()).Version).Major >= 11;
-            var mediaTypeValueType = usesMicrosoftOpenApiV3 ? "IOpenApiMediaType" : "OpenApiMediaType";
+            // Microsoft.OpenApi 2.x types Content as IDictionary<string, OpenApiMediaType>.
+            // 3.x types it as IDictionary<string, IOpenApiMediaType>, and IOpenApiMediaType does not exist on 2.x.
+            // Build the dictionary from the property type so one generated filter compiles on Swashbuckle 10 and 11.
+            var usesSharedOpenApiContent = isMicrosoftOpenApi_2_4_1;
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .AddClass($"BinaryContentFilter", @class =>
@@ -64,9 +60,9 @@ namespace Intent.Modules.AspNetCore.Controllers.Templates.BinaryContentFilter
                             stmt.AddStatement("return;");
                         });
 
-                        if (usesMicrosoftOpenApiV3)
+                        if (usesSharedOpenApiContent)
                         {
-                            // Microsoft.OpenApi 3.x types Parameters as nullable
+                            // Parameters is nullable on both Microsoft.OpenApi 2.x and 3.x.
                             method.AddStatement("operation.Parameters ??= [];");
                         }
 
@@ -107,17 +103,17 @@ namespace Intent.Modules.AspNetCore.Controllers.Templates.BinaryContentFilter
 
                         AddUsing("System.Collections.Generic");
 
-                        method.AddStatement($@"operation.RequestBody = new OpenApiRequestBody()
-            {{
-                Required = true,
-                Content = new Dictionary<string, {mediaTypeValueType}>()
-            }};");
-
-                        if (isMicrosoftOpenApi_2_4_1)
+                        if (usesSharedOpenApiContent)
                         {
                             method.AddStatements(
                                 """
-                                operation.RequestBody.Content!.Add("application/octet-stream", new OpenApiMediaType()
+                                var requestBody = new OpenApiRequestBody()
+                                {
+                                    Required = true,
+                                };
+                                var contentProperty = typeof(OpenApiRequestBody).GetProperty(nameof(OpenApiRequestBody.Content))!;
+                                var content = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(contentProperty.PropertyType.GetGenericArguments()))!;
+                                content.Add("application/octet-stream", new OpenApiMediaType()
                                 {
                                     Schema = new OpenApiSchema()
                                     {
@@ -125,10 +121,17 @@ namespace Intent.Modules.AspNetCore.Controllers.Templates.BinaryContentFilter
                                         Format = "binary",
                                     },
                                 });
+                                contentProperty.SetValue(requestBody, content);
+                                operation.RequestBody = requestBody;
                                 """.ConvertToStatements());
                         }
                         else
                         {
+                            method.AddStatement(@"operation.RequestBody = new OpenApiRequestBody()
+            {
+                Required = true,
+                Content = new Dictionary<string, OpenApiMediaType>()
+            };");
                             method.AddStatements(
                                 """
                                 operation.RequestBody.Content!.Add("application/octet-stream", new OpenApiMediaType()

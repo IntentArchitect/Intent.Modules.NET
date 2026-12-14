@@ -22,11 +22,7 @@ namespace WebAndWorker.Api.Filters
 
                 if (context.Type == typeof(Point))
                 {
-                    concreteSchema.Example = new JsonObject
-                    {
-                        { "type", "Point" },
-                        { "coordinates", new JsonArray { 1.0, 2.0 } }
-                    };
+                    concreteSchema.Examples = [new JsonObject { ["type"] = "Point", ["coordinates"] = new JsonArray { 1.0, 2.0 } }];
                 }
             }
         }

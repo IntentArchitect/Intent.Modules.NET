@@ -4,13 +4,11 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Modules.Common;
 using Intent.Modules.Common.CSharp.Builder;
-using Intent.Modules.Common.CSharp.Nuget;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.VisualStudio;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
-using NuGet.Versioning;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
 [assembly: IntentTemplate("Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial", Version = "1.0")]
@@ -90,12 +88,9 @@ namespace Intent.Modules.AspNetCore.Controllers.JsonPatch.Templates.Templates.Js
         // runs on an earlier OpenAPI version just don't generate.
         private bool IsMicrosoftOpenApi_2_4_1 => OutputTarget.GetMaxNetAppVersion().Major >= 8;
 
-        // Swashbuckle 11 depends on Microsoft.OpenApi 3.x. The filter only generates alongside Intent.AspNetCore.Swashbuckle,
-        // which registers the package.
-        private bool UsesMicrosoftOpenApiV3 =>
-            IsMicrosoftOpenApi_2_4_1 &&
-            ExecutionContext.InstalledModules.Any(m => m.ModuleId == "Intent.AspNetCore.Swashbuckle") &&
-            NuGetVersion.Parse(NugetRegistry.GetVersion("Swashbuckle.AspNetCore", OutputTarget.GetMaxNetAppVersion()).Version).Major >= 11;
+        // The concrete OpenApiMediaType pattern compiles on Microsoft.OpenApi 2.x and is required on 3.x,
+        // where Schema is read-only on IOpenApiMediaType. Swashbuckle 10 and 11 both get this shape.
+        private bool UsesMicrosoftOpenApiV3 => IsMicrosoftOpenApi_2_4_1;
 
         public override bool CanRunTemplate()
         {

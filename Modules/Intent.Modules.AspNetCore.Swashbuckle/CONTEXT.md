@@ -29,14 +29,15 @@ identifiers, XML comments and the operation filters the generated endpoints need
   once Swashbuckle's `SubmitMethod` gets a `Query` value (then the bundled page is enough on 11 and later).
 - **Everything `QUERY` is gated on .NET 10 and on any operation using `QUERY`**
   (`HttpQueryHelper.NeedsHttpQueryOpenApi`), so other apps see no diff.
-- **The Microsoft.OpenApi 3.x code shape follows the Swashbuckle version, not the framework (since 6.1.0).**
-  Swashbuckle 11 (the net11 entry) depends on `Microsoft.OpenApi` 3.x, where content values are
-  `IOpenApiMediaType` with a read-only `Schema`. `MicrosoftOpenApiVersion.IsV3` checks the resolved
-  `Swashbuckle.AspNetCore` major (>= 11). It is the single signal for the 3.x path:
-  `HideRouteParametersFromBodyOperationFilter` pattern-matches to the concrete `OpenApiMediaType`,
-  `TypeSchemaFilter` sets `Examples` (the single `Example` is obsolete in 3.x), and the `QUERY` wiring above
-  depends on it.
-  Rejected: a framework check, which would drift from a locked or consolidated package version.
+- **The Microsoft.OpenApi 3.x code shape follows the Swashbuckle version for QUERY, and .NET 8+ for the filters.**
+  Swashbuckle 11 depends on `Microsoft.OpenApi` 3.x, where content values are `IOpenApiMediaType` with a
+  read-only `Schema`, and `Example` is obsolete. `MicrosoftOpenApiVersion.IsV3` checks the resolved
+  `Swashbuckle.AspNetCore` major (>= 11) and still gates the `QUERY` wiring: Swashbuckle 11 describes `QUERY`
+  itself, and the .NET 10 workaround stays on 10.x. The net10 package is locked at 10.2.3, so that check does
+  not see a project that later moves to 11. From .NET 8 the filters therefore always emit the shape that
+  compiles on both: `HideRouteParametersFromBodyOperationFilter` pattern-matches to the concrete
+  `OpenApiMediaType`, and `TypeSchemaFilter` sets `Examples`. Both compile on Microsoft.OpenApi 2.7.5 and 3.11.0.
+  Rejected: keeping the filter shape on `IsV3`, which left a .NET 10 project on Swashbuckle 11 unable to compile.
 
 ## Invariants & Constraints
 - **Swashbuckle allows one `DocInclusionPredicate`, and the `QUERY` support takes it**

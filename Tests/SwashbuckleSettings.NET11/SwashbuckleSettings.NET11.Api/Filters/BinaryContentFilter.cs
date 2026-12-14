@@ -35,12 +35,13 @@ namespace SwashbuckleSettings.NET11.Api.Filters
                 },
                 Description = "e.g. form-data; name=\"file\"; filename=example.txt"
             });
-            operation.RequestBody = new OpenApiRequestBody()
+            var requestBody = new OpenApiRequestBody()
             {
                 Required = true,
-                Content = new Dictionary<string, IOpenApiMediaType>()
             };
-            operation.RequestBody.Content!.Add("application/octet-stream", new OpenApiMediaType()
+            var contentProperty = typeof(OpenApiRequestBody).GetProperty(nameof(OpenApiRequestBody.Content))!;
+            var content = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(contentProperty.PropertyType.GetGenericArguments()))!;
+            content.Add("application/octet-stream", new OpenApiMediaType()
             {
                 Schema = new OpenApiSchema()
                 {
@@ -48,6 +49,8 @@ namespace SwashbuckleSettings.NET11.Api.Filters
                     Format = "binary",
                 },
             });
+            contentProperty.SetValue(requestBody, content);
+            operation.RequestBody = requestBody;
         }
     }
 }

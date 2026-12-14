@@ -18,9 +18,9 @@ This is a real coupling, not an oversight: no other validation pipeline exists i
 
 ## Microsoft.OpenApi 3.x (since 1.1.0)
 
-`Swashbuckle.AspNetCore` 11 and `Microsoft.AspNetCore.OpenApi` 11 depend on `Microsoft.OpenApi` 3.x, where request body content is an `IOpenApiMediaType` with a read-only `Schema`. The filter and the transformer switch to the 3.x shape (pattern-match to the concrete `OpenApiMediaType`) from the package version the app resolves, not from the framework, so the code moves with the NuGet entry.
+`Swashbuckle.AspNetCore` 11 and `Microsoft.AspNetCore.OpenApi` 11 depend on `Microsoft.OpenApi` 3.x, where request body content is an `IOpenApiMediaType` with a read-only `Schema`. The transformer still switches to the 3.x shape from the `Microsoft.AspNetCore.OpenApi` version the app resolves. The Swashbuckle filter always uses that shape from .NET 8, because the pattern-match compiles on Microsoft.OpenApi 2.x and the .NET 10 Swashbuckle pin is locked at 10.2.3, so a project that later moves to 11 would otherwise regenerate a filter that no longer compiles.
 
-This module registers neither package. It reads them with `NugetRegistry.GetVersion`, which throws for a package no installed module registered, so each lookup is guarded by `ExecutionContext.InstalledModules` (`Intent.AspNetCore.Swashbuckle` for the filter, `Intent.AspNetCore.Scalar` for the transformer), the same guard MassTransit uses. Rejected: adding module dependencies on Swashbuckle and Scalar only to read a version, since each template already only runs when its host module's configuration template exists.
+This module registers neither package. The transformer reads `Microsoft.AspNetCore.OpenApi` with `NugetRegistry.GetVersion`, which throws for a package no installed module registered, so that lookup is guarded by `ExecutionContext.InstalledModules` containing `Intent.AspNetCore.Scalar`, the same guard MassTransit uses. Rejected: adding a module dependency on Scalar only to read a version, since the transformer already only runs when Scalar's configuration template exists.
 
 ## Transformer only from .NET 10 (since 1.1.0)
 

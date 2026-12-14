@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="24057b1c-2a88-4c71-b21a-74baaa302412">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/SwashbuckleStartupConfigurationExtension.cs" deviationsHash="FE789C815E0A98524AD8A44F4702046CE681759E96954229AB9A71C66433C677" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/TypeSchemaFilterExtension.cs" deviationsHash="E2E11A5AF7BCE3F62CE6E948B60C5B960B21D88E8306A7628495DC47F7A05673" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/SwashbuckleStartupConfigurationExtension.cs" deviationsHash="FE789C815E0A98524AD8A44F4702046CE681759E96954229AB9A71C66433C677" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="e763a07f-47e8-4ca3-924d-7c4efb567c38" />
+  <file path="FactoryExtensions/TypeSchemaFilterExtension.cs" deviationsHash="E2E11A5AF7BCE3F62CE6E948B60C5B960B21D88E8306A7628495DC47F7A05673" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="abdfb228-799e-426a-9c06-d2571abbfe64" />
   <file path="Intent.AspNetCore.Swashbuckle.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.Swashbuckle.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AspNetCore.Swashbuckle.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bc21e011-d774-4bda-b18e-621c58ecb8d3" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/HideRouteParametersFromBodyOperationFilter/HideRouteParametersFromBodyOperationFilterTemplatePartial.cs" deviationsHash="122FBA3611A223F292715B55BC7B42C15E720789B5BDA331C35E5BC322E9BC33" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/HideRouteParametersFromBodyOperationFilter/HideRouteParametersFromBodyOperationFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/HttpQueryDocumentFilter/HttpQueryDocumentFilterTemplatePartial.cs" deviationsHash="3FF725D0D66C716542E55E38B14475691618EE0636F9586AF1A681FD7690837F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/HttpQueryDocumentFilter/HttpQueryDocumentFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/OpenApi32DocumentSerializer/OpenApi32DocumentSerializerTemplatePartial.cs" deviationsHash="E41045372EA68D6061F59CC8BB89D856ED47FEE529AD4ED42410A24A82751493" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/OpenApi32DocumentSerializer/OpenApi32DocumentSerializerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/SwashbuckleConfiguration/SwashbuckleConfigurationTemplatePartial.cs" deviationsHash="485D15901A350A4255AA6F5254A3765C391AB1A85C0641D2ECC9EC968AE82070" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/SwashbuckleConfiguration/SwashbuckleConfigurationTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="f7c0dfe8-5d94-4a79-9282-4665facdace5" />
+  <file path="Templates/HideRouteParametersFromBodyOperationFilter/HideRouteParametersFromBodyOperationFilterTemplatePartial.cs" deviationsHash="122FBA3611A223F292715B55BC7B42C15E720789B5BDA331C35E5BC322E9BC33" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="1a8edf50-6526-4f0b-9f57-6ad038aebc18" />
+  <file path="Templates/HideRouteParametersFromBodyOperationFilter/HideRouteParametersFromBodyOperationFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="1a8edf50-6526-4f0b-9f57-6ad038aebc18" />
+  <file path="Templates/HttpQueryDocumentFilter/HttpQueryDocumentFilterTemplatePartial.cs" deviationsHash="3FF725D0D66C716542E55E38B14475691618EE0636F9586AF1A681FD7690837F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b136bff0-a626-43fb-9cba-9a1af9ba7b4c" />
+  <file path="Templates/HttpQueryDocumentFilter/HttpQueryDocumentFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b136bff0-a626-43fb-9cba-9a1af9ba7b4c" />
+  <file path="Templates/OpenApi32DocumentSerializer/OpenApi32DocumentSerializerTemplatePartial.cs" deviationsHash="E41045372EA68D6061F59CC8BB89D856ED47FEE529AD4ED42410A24A82751493" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="fbf488c9-fff7-475c-a4fe-6666d4e9d02f" />
+  <file path="Templates/OpenApi32DocumentSerializer/OpenApi32DocumentSerializerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="fbf488c9-fff7-475c-a4fe-6666d4e9d02f" />
+  <file path="Templates/SwashbuckleConfiguration/SwashbuckleConfigurationTemplatePartial.cs" deviationsHash="485D15901A350A4255AA6F5254A3765C391AB1A85C0641D2ECC9EC968AE82070" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="f9817e5f-293b-47bb-895e-22d387b7c6f0" />
+  <file path="Templates/SwashbuckleConfiguration/SwashbuckleConfigurationTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="f9817e5f-293b-47bb-895e-22d387b7c6f0" />
   <file path="Templates/TemplateExtensions.cs" deviationsHash="B7203BFB9686F060DB0ACAA7C53E52041597E3DB8BC78F5BAE12E1FBA6835020" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/TypeSchemaFilter/TypeSchemaFilterTemplatePartial.cs" deviationsHash="EDE66DFE535B8251FE027A3F6403846B299DE440A72058BFB26906E8C34397CA" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/TypeSchemaFilter/TypeSchemaFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/TypeSchemaFilter/TypeSchemaFilterTemplatePartial.cs" deviationsHash="EDE66DFE535B8251FE027A3F6403846B299DE440A72058BFB26906E8C34397CA" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="ffdf736a-39d9-4c16-998c-452da9cce2db" />
+  <file path="Templates/TypeSchemaFilter/TypeSchemaFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="ffdf736a-39d9-4c16-998c-452da9cce2db" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="e21c71bd-6a0e-4821-93ff-9701d1cf2383" />
 </managedFiles>

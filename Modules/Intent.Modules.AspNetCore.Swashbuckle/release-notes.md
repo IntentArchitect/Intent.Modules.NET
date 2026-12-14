@@ -1,3 +1,7 @@
+### Version 6.1.2
+
+- Improvement: Generated `HideRouteParametersFromBodyOperationFilter` and `TypeSchemaFilter` compile against Swashbuckle.AspNetCore 11 even when the .NET 10 package stays 10.2.3.
+
 ### Version 6.1.1
 
 - Fixed: With Microsoft.OpenApi 2.4.1 or later, `HideRouteParametersFromBodyOperationFilter` no longer generates redundant null-forgiving operators (`!`) that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

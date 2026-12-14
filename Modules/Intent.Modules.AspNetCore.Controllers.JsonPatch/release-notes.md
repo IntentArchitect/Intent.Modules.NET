@@ -1,3 +1,7 @@
+### Version 1.1.1
+
+- Improvement: Generated `JsonMergePatchOperationFilter` compiles against both Swashbuckle.AspNetCore 10 and 11.
+
 ### Version 1.1.0
 
 - Improvement: Added .NET 11 support. With `Swashbuckle.AspNetCore` 11 or `Microsoft.AspNetCore.OpenApi` 11, the generated `JsonMergePatchOperationFilter` and `JsonMergePatchOperationTransformer` use the `Microsoft.OpenApi` 3.x API.

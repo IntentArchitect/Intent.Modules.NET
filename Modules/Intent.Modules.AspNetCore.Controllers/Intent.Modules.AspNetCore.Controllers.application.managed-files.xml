@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="2722a484-e1a2-4346-8da4-2937c7df3071">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/BinaryContentFilterExtension.cs" deviationsHash="06FD33C76AECEA63902F46476AA1D116299664A65AE18BE216251163C3ADAB80" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/ExceptionFilterExtension.cs" deviationsHash="23960FB264A2E7AD39ACB8A53F1C2C56C252FC87BE023C1959CD972155AF01DC" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/JsonOptionsExtension.cs" deviationsHash="7FE467D7D42551EDB3855A848511B49262D11C5B8841CBED18C3FBADBD1E835E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/BinaryContentFilterExtension.cs" deviationsHash="06FD33C76AECEA63902F46476AA1D116299664A65AE18BE216251163C3ADAB80" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="381a0b6c-688c-43f5-812e-c6b76c61b0a6" />
+  <file path="FactoryExtensions/ExceptionFilterExtension.cs" deviationsHash="23960FB264A2E7AD39ACB8A53F1C2C56C252FC87BE023C1959CD972155AF01DC" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="6879086c-8477-4b0a-ae01-8b6dc49d1003" />
+  <file path="FactoryExtensions/JsonOptionsExtension.cs" deviationsHash="7FE467D7D42551EDB3855A848511B49262D11C5B8841CBED18C3FBADBD1E835E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="3f12f92a-d670-4abe-b034-0123bfba10da" />
   <file path="Intent.AspNetCore.Controllers.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.Controllers.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/BinaryContentAttribute/BinaryContentAttributeTemplatePartial.cs" deviationsHash="27E449D1AA9D85B6817DDCD9959680A0AC71373D3DD7D6AEC914764E993BB30A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/BinaryContentAttribute/BinaryContentAttributeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/BinaryContentFilter/BinaryContentFilterTemplatePartial.cs" deviationsHash="9578CA23AEFB1949D8E29AA81EED486CFE3BC6A12806F5C55E82DB96A0296A94" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/BinaryContentFilter/BinaryContentFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/Controller/ControllerTemplatePartial.cs" deviationsHash="243B889824B286DC1887C0017AB29C6B222EF3CCD5674F7FE26FDE7C45163792" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/Controller/ControllerTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/ExceptionFilter/ExceptionFilterTemplatePartial.cs" deviationsHash="B21B8A959A08189CB50B62D45D2E13280F5D785FCB1D47E5CDFF08CC21FF03C3" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ExceptionFilter/ExceptionFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/HttpQueryAttribute/HttpQueryAttributeTemplatePartial.cs" deviationsHash="0D769D33CDDA45F6BD59AF9F01CE17ABB4D0A9D5BE5D85218215C9164E9471E9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/HttpQueryAttribute/HttpQueryAttributeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/JsonResponse/JsonResponseTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpStringInterpolationTemplate" />
-  <file path="Templates/JsonResponse/JsonResponseTemplatePartial.cs" deviationsHash="C45C0CBC1C850F481DD4D0D764076E9602629B0C3461CA0258ED97B17B089AEF" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Intent.Modules.AspNetCore.Controllers.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d463cbce-a6c6-46f5-8013-97b0dc540aab" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="2e47c1f8-bb68-45ad-aa23-385a4faadc92" />
+  <file path="Templates/BinaryContentAttribute/BinaryContentAttributeTemplatePartial.cs" deviationsHash="27E449D1AA9D85B6817DDCD9959680A0AC71373D3DD7D6AEC914764E993BB30A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="434135ea-acf2-40d9-a064-3f0cafa71b4f" />
+  <file path="Templates/BinaryContentAttribute/BinaryContentAttributeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="434135ea-acf2-40d9-a064-3f0cafa71b4f" />
+  <file path="Templates/BinaryContentFilter/BinaryContentFilterTemplatePartial.cs" deviationsHash="9578CA23AEFB1949D8E29AA81EED486CFE3BC6A12806F5C55E82DB96A0296A94" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="71b073a5-1310-4b37-9f1b-0ffef5f6ce89" />
+  <file path="Templates/BinaryContentFilter/BinaryContentFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="71b073a5-1310-4b37-9f1b-0ffef5f6ce89" />
+  <file path="Templates/Controller/ControllerTemplatePartial.cs" deviationsHash="243B889824B286DC1887C0017AB29C6B222EF3CCD5674F7FE26FDE7C45163792" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e6d82b9e-3868-4b1b-8f55-12f2ce2c0dd8" />
+  <file path="Templates/Controller/ControllerTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="e6d82b9e-3868-4b1b-8f55-12f2ce2c0dd8" />
+  <file path="Templates/ExceptionFilter/ExceptionFilterTemplatePartial.cs" deviationsHash="B21B8A959A08189CB50B62D45D2E13280F5D785FCB1D47E5CDFF08CC21FF03C3" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="9675befd-6b2e-4ec3-afd1-4dc467bb9175" />
+  <file path="Templates/ExceptionFilter/ExceptionFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="9675befd-6b2e-4ec3-afd1-4dc467bb9175" />
+  <file path="Templates/HttpQueryAttribute/HttpQueryAttributeTemplatePartial.cs" deviationsHash="0D769D33CDDA45F6BD59AF9F01CE17ABB4D0A9D5BE5D85218215C9164E9471E9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e8e35c5f-78ae-4715-b9d2-afc2f720cfa6" />
+  <file path="Templates/HttpQueryAttribute/HttpQueryAttributeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e8e35c5f-78ae-4715-b9d2-afc2f720cfa6" />
+  <file path="Templates/JsonResponse/JsonResponseTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpStringInterpolationTemplate" elementId="28d3d457-970f-465b-b178-ebd1896643e2" />
+  <file path="Templates/JsonResponse/JsonResponseTemplatePartial.cs" deviationsHash="C45C0CBC1C850F481DD4D0D764076E9602629B0C3461CA0258ED97B17B089AEF" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="28d3d457-970f-465b-b178-ebd1896643e2" />
+  <file path="Templates/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="28d3d457-970f-465b-b178-ebd1896643e2" />
   <file path="Templates/TemplateExtensions.cs" deviationsHash="A31A840D9AA22F826AE3269E66B857F351AADCC03CB005F537D32CE6ACBD24DC" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
 </managedFiles>
