@@ -15,7 +15,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class UxIconContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             return """
                 @* Inline SVG icon — icon source for the account/identity pages.

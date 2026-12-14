@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>94a2650f-6964-47e9-b430-0994a8c1829f</SharedGUID>
+    <!-- Read by Intent.Modules.FluentValidation.Shared: its generic-request validator helper compiles only in a project
+         that also imports this one (the CQRS validator modules), never in Intent.Modules.Application.FluentValidation.Dtos. -->
+    <IntentCqrsSharedImported>true</IntentCqrsSharedImported>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>Intent.Modules.Application.Cqrs.Shared</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)ClosedUse.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CqrsGenericConstraintRules.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CqrsGenericRequestHelpers.cs" />
+  </ItemGroup>
+</Project>

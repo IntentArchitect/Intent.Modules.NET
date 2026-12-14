@@ -49,6 +49,147 @@
         <property name="68a31b13-148b-45da-a6ea-5a6883f86438" display="Nullable" value="enable" isActive="true" />
       </properties>
     </stereotype>
+    <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+      <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+      <properties>
+        <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[Low - Docs] CONTEXT.md, *.md, **/README.md, docs/**, release-notes.md, resources/documentation.json, *.png, !Intent.Metadata/**&quot;,&quot;[Medium - Generator logic] resources/**, content/**, !resources/AISkills/**, !resources/documentation.json, !resources/**/*.config, !resources/**/*.settings, !resources/scripts/**, !resources/*.js, !resources/*.tsbuildinfo&quot;,&quot;[Medium - Module release] *.csproj, NugetPackages.cs&quot;,&quot;[Medium - Designer &amp; settings] Api/**, Settings/**, modelers/**, Metadata/**, Intent.Modules.Config/**, DesignerScripts/**, resources/**/*.config, resources/**/*.settings, resources/scripts/**, resources/*.js, Templates/TemplateExtensions.cs, !resources/documentation.json&quot;,&quot;[Medium - AI guidance] resources/AISkills/**, **/*Skill*/**, FactoryExtensions/AISkillsExtension.cs, !Intent.Metadata/**&quot;,&quot;[High - Consumer migrations] Migrations/**&quot;,&quot;[High - Module release] *.imodspec&quot;,&quot;[High - Generator logic] **/*.cs, **/*.tt, Templates/**, FactoryExtensions/**, Decorators/**, !Api/**, !Settings/**, !NugetPackages.cs, !Migrations/**, !Templates/TemplateExtensions.cs, !**/*Skill*/**, !FactoryExtensions/AISkillsExtension.cs, !resources/**, !content/**, !Metadata/**&quot;,&quot;[High - Generator logic] **/*.cs, !**/*Skill*/**, !Api/**, !content/**, !FactoryExtensions/AISkillsExtension.cs, !Metadata/**, !Migrations/**, !NugetPackages.cs, !resources/**, !Settings/**, !Templates/TemplateExtensions.cs&quot;,&quot;[Low - Docs] **/README.md&quot;,&quot;[Medium - Module release] *.csproj&quot;,&quot;[Low - Docs] *.md&quot;,&quot;[Low - Docs] docs/**&quot;]" isActive="true">
+          <itemList>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="CONTEXT.md&#xA;*.md&#xA;**/README.md&#xA;docs/**&#xA;release-notes.md&#xA;resources/documentation.json&#xA;*.png&#xA;!Intent.Metadata/**" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="1 - Low" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;6187ec8a-4f47-45f0-ba8c-13caeaa5ef7e&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="resources/**&#xA;content/**&#xA;!resources/AISkills/**&#xA;!resources/documentation.json&#xA;!resources/**/*.config&#xA;!resources/**/*.settings&#xA;!resources/scripts/**&#xA;!resources/*.js&#xA;!resources/*.tsbuildinfo" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="2 - Medium" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b96e9ecc-006e-4ad8-b7c5-3fbfd10bdfdd&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="*.csproj&#xA;NugetPackages.cs" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="2 - Medium" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b12c025f-d7c9-44a2-b0a3-87322f9698ff&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="Api/**&#xA;Settings/**&#xA;modelers/**&#xA;Metadata/**&#xA;Intent.Modules.Config/**&#xA;DesignerScripts/**&#xA;resources/**/*.config&#xA;resources/**/*.settings&#xA;resources/scripts/**&#xA;resources/*.js&#xA;Templates/TemplateExtensions.cs&#xA;!resources/documentation.json" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="2 - Medium" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;2671bde7-79da-4fcb-8238-5d2564820caf&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="resources/AISkills/**&#xA;**/*Skill*/**&#xA;FactoryExtensions/AISkillsExtension.cs&#xA;!Intent.Metadata/**" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="2 - Medium" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;5bed12ac-7fed-4e47-a21d-a574f743b910&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="Migrations/**" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;16262216-3c73-4a65-a4d1-60cd7f0514dd&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="*.imodspec" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b12c025f-d7c9-44a2-b0a3-87322f9698ff&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*.cs&#xA;**/*.tt&#xA;Templates/**&#xA;FactoryExtensions/**&#xA;Decorators/**&#xA;!Api/**&#xA;!Settings/**&#xA;!NugetPackages.cs&#xA;!Migrations/**&#xA;!Templates/TemplateExtensions.cs&#xA;!**/*Skill*/**&#xA;!FactoryExtensions/AISkillsExtension.cs&#xA;!resources/**&#xA;!content/**&#xA;!Metadata/**" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b96e9ecc-006e-4ad8-b7c5-3fbfd10bdfdd&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*.cs&#xA;!**/*Skill*/**&#xA;!Api/**&#xA;!content/**&#xA;!FactoryExtensions/AISkillsExtension.cs&#xA;!Metadata/**&#xA;!Migrations/**&#xA;!NugetPackages.cs&#xA;!resources/**&#xA;!Settings/**&#xA;!Templates/TemplateExtensions.cs" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b96e9ecc-006e-4ad8-b7c5-3fbfd10bdfdd&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/README.md" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="1 - Low" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;6187ec8a-4f47-45f0-ba8c-13caeaa5ef7e&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="*.csproj" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="2 - Medium" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b12c025f-d7c9-44a2-b0a3-87322f9698ff&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="*.md" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="1 - Low" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;6187ec8a-4f47-45f0-ba8c-13caeaa5ef7e&quot;]" isActive="true" />
+              </properties>
+            </item>
+            <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+              <addedByDefault>false</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="docs/**" isActive="true" />
+                <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="1 - Low" isActive="true" />
+                <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;6187ec8a-4f47-45f0-ba8c-13caeaa5ef7e&quot;]" isActive="true" />
+              </properties>
+            </item>
+          </itemList>
+        </property>
+      </properties>
+    </stereotype>
   </stereotypes>
   <metadata />
   <childElements>
@@ -70,6 +211,27 @@
           <properties>
             <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Generator logic] **/*.cs, !**/*Skill*/**, !Api/**, !content/**, !FactoryExtensions/AISkillsExtension.cs, !Intent.Modules.AmazonS3.ObjectStorage/NugetPackages.cs, !Intent.Modules.ApiGateway.Ocelot/NugetPackages.cs, !Intent.Modules.Application.AutoMapper/NugetPackages.cs, !Intent.Modules.Application.DependencyInjection.MediatR/NugetPackages.cs, !Intent.Modules.Application.DependencyInjection/NugetPackages.cs, !Intent.Modules.Application.Dtos.Mapperly/NugetPackages.cs, !Intent.Modules.Application.FluentValidation.Dtos/NugetPackages.cs, !Intent.Modules.Application.FluentValidation/NugetPackages.cs, !Intent.Modules.Application.Mediator.DomainEvents/NugetPackages.cs, !Intent.Modules.Application.Mediator.FluentValidation/NugetPackages.cs, !Intent.Modules.Application.Mediator/NugetPackages.cs, !Intent.Modules.Application.MediatR.Behaviours/NugetPackages.cs, !Intent.Modules.Application.MediatR.FluentValidation/NugetPackages.cs, !Intent.Modules.Application.Wolverine.FluentValidation/NugetPackages.cs, !Intent.Modules.Application.Wolverine/NugetPackages.cs, !Intent.Modules.Ardalis.GuardClauses/NugetPackages.cs, !Intent.Modules.Ardalis.Repositories/NugetPackages.cs, !Intent.Modules.AspNetCore.Controllers.JsonPatch/NugetPackages.cs, !Intent.Modules.AspNetCore.DistributedCaching/NugetPackages.cs, !Intent.Modules.AspNetCore.Grpc/NugetPackages.cs, !Intent.Modules.AspNetCore.HealthChecks/NugetPackages.cs, !Intent.Modules.AspNetCore.Identity.AccountController/NugetPackages.cs, !Intent.Modules.AspNetCore.Identity/NugetPackages.cs, !Intent.Modules.AspNetCore.IdentityService/NugetPackages.cs, !Intent.Modules.AspNetCore.IntegrationTesting/NugetPackages.cs, !Intent.Modules.AspNetCore.Logging.Serilog/NugetPackages.cs, !Intent.Modules.AspNetCore.MultiTenancy/NugetPackages.cs, !Intent.Modules.AspNetCore.OData.EntityFramework/NugetPackages.cs, !Intent.Modules.AspNetCore.ODataQuery/NugetPackages.cs, !Intent.Modules.AspNetCore.OutputCaching.Redis/NugetPackages.cs, !Intent.Modules.AspNetCore.Scalar/NugetPackages.cs, !Intent.Modules.AspNetCore.Swashbuckle/NugetPackages.cs, !Intent.Modules.AspNetCore.Versioning/NugetPackages.cs, !Intent.Modules.Aws.Common/NugetPackages.cs, !Intent.Modules.Aws.DynamoDB/NugetPackages.cs, !Intent.Modules.Aws.Lambda.Functions/NugetPackages.cs, !Intent.Modules.Aws.SecretsManager/NugetPackages.cs, !Intent.Modules.Aws.Sqs/NugetPackages.cs, !Intent.Modules.Azure.BlobStorage/NugetPackages.cs, !Intent.Modules.Azure.KeyVault/NugetPackages.cs, !Intent.Modules.Azure.TableStorage/NugetPackages.cs, !Intent.Modules.AzureFunctions.AzureEventGrid/NugetPackages.cs, !Intent.Modules.AzureFunctions.AzureQueueStorage/NugetPackages.cs, !Intent.Modules.AzureFunctions.AzureServiceBus/NugetPackages.cs, !Intent.Modules.AzureFunctions.FluentValidation/NugetPackages.cs, !Intent.Modules.AzureFunctions.Jwt/NugetPackages.cs, !Intent.Modules.AzureFunctions.OpenApi/NugetPackages.cs, !Intent.Modules.AzureFunctions/NugetPackages.cs, !Intent.Modules.Blazor.Authentication/NugetPackages.cs, !Intent.Modules.Blazor.Components.MudBlazor/NugetPackages.cs, !Intent.Modules.Blazor.FluentValidation/NugetPackages.cs, !Intent.Modules.Blazor.HttpClients/NugetPackages.cs, !Intent.Modules.Blazor/NugetPackages.cs, !Intent.Modules.Bugsnag/NugetPackages.cs, !Intent.Modules.CosmosDB/NugetPackages.cs, !Intent.Modules.Dapper/NugetPackages.cs, !Intent.Modules.Dapr.AspNetCore.ServiceInvocation/NugetPackages.cs, !Intent.Modules.Dapr.AspNetCore/NugetPackages.cs, !Intent.Modules.EntityFrameworkCore.BulkOperations/NugetPackages.cs, !Intent.Modules.EntityFrameworkCore.DesignTimeDbContextFactory/NugetPackages.cs, !Intent.Modules.EntityFrameworkCore.Repositories.DapperHybrid/NugetPackages.cs, !Intent.Modules.EntityFrameworkCore.SecondLevelCaching/NugetPackages.cs, !Intent.Modules.EntityFrameworkCore/NugetPackages.cs, !Intent.Modules.Eventing.AzureEventGrid/NugetPackages.cs, !Intent.Modules.Eventing.AzureQueueStorage/NugetPackages.cs, !Intent.Modules.Eventing.AzureServiceBus/NugetPackages.cs, !Intent.Modules.Eventing.Kafka/NugetPackages.cs, !Intent.Modules.Eventing.MassTransit/NugetPackages.cs, !Intent.Modules.Eventing.NServiceBus/NugetPackages.cs, !Intent.Modules.Eventing.Solace/NugetPackages.cs, !Intent.Modules.Eventing.Wolverine/NugetPackages.cs, !Intent.Modules.FastEndpoints/NugetPackages.cs, !Intent.Modules.Google.CloudStorage/NugetPackages.cs, !Intent.Modules.Hangfire/NugetPackages.cs, !Intent.Modules.HashiCorp.Vault/NugetPackages.cs, !Intent.Modules.HotChocolate.GraphQL.AspNetCore/NugetPackages.cs, !Intent.Modules.HotChocolate.GraphQL.AzureFunctions/NugetPackages.cs, !Intent.Modules.HotChocolate.GraphQL/NugetPackages.cs, !Intent.Modules.Infrastructure.DependencyInjection/NugetPackages.cs, !Intent.Modules.Integration.HttpClients.Stubs/NugetPackages.cs, !Intent.Modules.Integration.HttpClients/NugetPackages.cs, !Intent.Modules.ModularMonolith.Host/NugetPackages.cs, !Intent.Modules.MongoDb.MongoFramework/NugetPackages.cs, !Intent.Modules.MongoDb/NugetPackages.cs, !Intent.Modules.OpenTelemetry/NugetPackages.cs, !Intent.Modules.QuartzScheduler/NugetPackages.cs, !Intent.Modules.Redis.Om.Repositories/NugetPackages.cs, !Intent.Modules.Security.JWT/NugetPackages.cs, !Intent.Modules.Security.MSAL/NugetPackages.cs, !Intent.Modules.SonarQube/NugetPackages.cs, !Intent.Modules.UnitTesting/NugetPackages.cs, !Intent.Modules.VisualStudio.Projects/NugetPackages.cs, !Intent.Modules.WindowsServiceHost/NugetPackages.cs, !Intent.Modules.Wolverine.Common/NugetPackages.cs, !Metadata/**, !Migrations/**, !NugetPackages.cs, !resources/**, !Settings/**, !Templates/TemplateExtensions.cs&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*.cs&#xA;!**/*Skill*/**&#xA;!Api/**&#xA;!content/**&#xA;!FactoryExtensions/AISkillsExtension.cs&#xA;!Intent.Modules.AmazonS3.ObjectStorage/NugetPackages.cs&#xA;!Intent.Modules.ApiGateway.Ocelot/NugetPackages.cs&#xA;!Intent.Modules.Application.AutoMapper/NugetPackages.cs&#xA;!Intent.Modules.Application.DependencyInjection.MediatR/NugetPackages.cs&#xA;!Intent.Modules.Application.DependencyInjection/NugetPackages.cs&#xA;!Intent.Modules.Application.Dtos.Mapperly/NugetPackages.cs&#xA;!Intent.Modules.Application.FluentValidation.Dtos/NugetPackages.cs&#xA;!Intent.Modules.Application.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.Application.Mediator.DomainEvents/NugetPackages.cs&#xA;!Intent.Modules.Application.Mediator.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.Application.Mediator/NugetPackages.cs&#xA;!Intent.Modules.Application.MediatR.Behaviours/NugetPackages.cs&#xA;!Intent.Modules.Application.MediatR.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.Application.Wolverine.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.Application.Wolverine/NugetPackages.cs&#xA;!Intent.Modules.Ardalis.GuardClauses/NugetPackages.cs&#xA;!Intent.Modules.Ardalis.Repositories/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Controllers.JsonPatch/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.DistributedCaching/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Grpc/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.HealthChecks/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Identity.AccountController/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Identity/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.IdentityService/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.IntegrationTesting/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Logging.Serilog/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.MultiTenancy/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.OData.EntityFramework/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.ODataQuery/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.OutputCaching.Redis/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Scalar/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Swashbuckle/NugetPackages.cs&#xA;!Intent.Modules.AspNetCore.Versioning/NugetPackages.cs&#xA;!Intent.Modules.Aws.Common/NugetPackages.cs&#xA;!Intent.Modules.Aws.DynamoDB/NugetPackages.cs&#xA;!Intent.Modules.Aws.Lambda.Functions/NugetPackages.cs&#xA;!Intent.Modules.Aws.SecretsManager/NugetPackages.cs&#xA;!Intent.Modules.Aws.Sqs/NugetPackages.cs&#xA;!Intent.Modules.Azure.BlobStorage/NugetPackages.cs&#xA;!Intent.Modules.Azure.KeyVault/NugetPackages.cs&#xA;!Intent.Modules.Azure.TableStorage/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.AzureEventGrid/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.AzureQueueStorage/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.AzureServiceBus/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.Jwt/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions.OpenApi/NugetPackages.cs&#xA;!Intent.Modules.AzureFunctions/NugetPackages.cs&#xA;!Intent.Modules.Blazor.Authentication/NugetPackages.cs&#xA;!Intent.Modules.Blazor.Components.MudBlazor/NugetPackages.cs&#xA;!Intent.Modules.Blazor.FluentValidation/NugetPackages.cs&#xA;!Intent.Modules.Blazor.HttpClients/NugetPackages.cs&#xA;!Intent.Modules.Blazor/NugetPackages.cs&#xA;!Intent.Modules.Bugsnag/NugetPackages.cs&#xA;!Intent.Modules.CosmosDB/NugetPackages.cs&#xA;!Intent.Modules.Dapper/NugetPackages.cs&#xA;!Intent.Modules.Dapr.AspNetCore.ServiceInvocation/NugetPackages.cs&#xA;!Intent.Modules.Dapr.AspNetCore/NugetPackages.cs&#xA;!Intent.Modules.EntityFrameworkCore.BulkOperations/NugetPackages.cs&#xA;!Intent.Modules.EntityFrameworkCore.DesignTimeDbContextFactory/NugetPackages.cs&#xA;!Intent.Modules.EntityFrameworkCore.Repositories.DapperHybrid/NugetPackages.cs&#xA;!Intent.Modules.EntityFrameworkCore.SecondLevelCaching/NugetPackages.cs&#xA;!Intent.Modules.EntityFrameworkCore/NugetPackages.cs&#xA;!Intent.Modules.Eventing.AzureEventGrid/NugetPackages.cs&#xA;!Intent.Modules.Eventing.AzureQueueStorage/NugetPackages.cs&#xA;!Intent.Modules.Eventing.AzureServiceBus/NugetPackages.cs&#xA;!Intent.Modules.Eventing.Kafka/NugetPackages.cs&#xA;!Intent.Modules.Eventing.MassTransit/NugetPackages.cs&#xA;!Intent.Modules.Eventing.NServiceBus/NugetPackages.cs&#xA;!Intent.Modules.Eventing.Solace/NugetPackages.cs&#xA;!Intent.Modules.Eventing.Wolverine/NugetPackages.cs&#xA;!Intent.Modules.FastEndpoints/NugetPackages.cs&#xA;!Intent.Modules.Google.CloudStorage/NugetPackages.cs&#xA;!Intent.Modules.Hangfire/NugetPackages.cs&#xA;!Intent.Modules.HashiCorp.Vault/NugetPackages.cs&#xA;!Intent.Modules.HotChocolate.GraphQL.AspNetCore/NugetPackages.cs&#xA;!Intent.Modules.HotChocolate.GraphQL.AzureFunctions/NugetPackages.cs&#xA;!Intent.Modules.HotChocolate.GraphQL/NugetPackages.cs&#xA;!Intent.Modules.Infrastructure.DependencyInjection/NugetPackages.cs&#xA;!Intent.Modules.Integration.HttpClients.Stubs/NugetPackages.cs&#xA;!Intent.Modules.Integration.HttpClients/NugetPackages.cs&#xA;!Intent.Modules.ModularMonolith.Host/NugetPackages.cs&#xA;!Intent.Modules.MongoDb.MongoFramework/NugetPackages.cs&#xA;!Intent.Modules.MongoDb/NugetPackages.cs&#xA;!Intent.Modules.OpenTelemetry/NugetPackages.cs&#xA;!Intent.Modules.QuartzScheduler/NugetPackages.cs&#xA;!Intent.Modules.Redis.Om.Repositories/NugetPackages.cs&#xA;!Intent.Modules.Security.JWT/NugetPackages.cs&#xA;!Intent.Modules.Security.MSAL/NugetPackages.cs&#xA;!Intent.Modules.SonarQube/NugetPackages.cs&#xA;!Intent.Modules.UnitTesting/NugetPackages.cs&#xA;!Intent.Modules.VisualStudio.Projects/NugetPackages.cs&#xA;!Intent.Modules.WindowsServiceHost/NugetPackages.cs&#xA;!Intent.Modules.Wolverine.Common/NugetPackages.cs&#xA;!Metadata/**&#xA;!Migrations/**&#xA;!NugetPackages.cs&#xA;!resources/**&#xA;!Settings/**&#xA;!Templates/TemplateExtensions.cs" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b96e9ecc-006e-4ad8-b7c5-3fbfd10bdfdd&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
           </properties>
         </stereotype>
       </stereotypes>
@@ -96,6 +258,27 @@
           <properties>
             <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Module release] *.imodspec&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="*.imodspec" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b12c025f-d7c9-44a2-b0a3-87322f9698ff&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
           </properties>
         </stereotype>
       </stereotypes>
@@ -174,6 +357,27 @@
           <properties>
             <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
             <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="1a5d919b-7ca2-4f2f-8a0d-0995aa6b02ac" name="File Classification">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="3e552682-b2c7-450a-acb6-be006206cf97" display="Entries" value="[&quot;[High - Generator logic] **/*.cs, !**/*Skill*/**, !Api/**, !content/**, !FactoryExtensions/AISkillsExtension.cs, !Intent.Modules.AspNetCore.OutputCaching.Redis/ApiMetadataProviderExtensions.cs, !Intent.Modules.AspNetCore.SignalR/ApiMetadataProviderExtensions.cs, !Intent.Modules.AzureFunctions/ApiMetadataProviderExtensions.cs, !Intent.Modules.Eventing.Contracts/ApiMetadataProviderExtensions.cs, !Intent.Modules.Eventing.Solace/ApiMetadataProviderExtensions.cs, !Intent.Modules.Hangfire/ApiMetadataProviderExtensions.cs, !Intent.Modules.QuartzScheduler/ApiMetadataProviderExtensions.cs, !Intent.Modules.VisualStudio.Projects/ApiMetadataProviderExtensions.cs, !Metadata/**, !Migrations/**, !NugetPackages.cs, !resources/**, !Settings/**, !Templates/TemplateExtensions.cs&quot;]" isActive="true">
+              <itemList>
+                <item stereotypeDefinitionId="14476d2c-c5fb-4aea-ad8c-55d1b00a8203" name="File Classification Entry">
+                  <addedByDefault>false</addedByDefault>
+                  <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+                  <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+                  <properties>
+                    <property name="14dd36e5-eee3-4b8f-9868-99b965703d23" display="Glob" value="**/*.cs&#xA;!**/*Skill*/**&#xA;!Api/**&#xA;!content/**&#xA;!FactoryExtensions/AISkillsExtension.cs&#xA;!Intent.Modules.AspNetCore.OutputCaching.Redis/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.AspNetCore.SignalR/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.AzureFunctions/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.Eventing.Contracts/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.Eventing.Solace/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.Hangfire/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.QuartzScheduler/ApiMetadataProviderExtensions.cs&#xA;!Intent.Modules.VisualStudio.Projects/ApiMetadataProviderExtensions.cs&#xA;!Metadata/**&#xA;!Migrations/**&#xA;!NugetPackages.cs&#xA;!resources/**&#xA;!Settings/**&#xA;!Templates/TemplateExtensions.cs" isActive="true" />
+                    <property name="1f903649-4ed0-4c2b-b288-34dedacdff05" display="Review Importance" value="3 - High" isActive="true" />
+                    <property name="c42e8c3a-962a-4e85-b890-e3234eb6534d" display="Classification" value="[&quot;b96e9ecc-006e-4ad8-b7c5-3fbfd10bdfdd&quot;]" isActive="true" />
+                  </properties>
+                </item>
+              </itemList>
+            </property>
           </properties>
         </stereotype>
       </stereotypes>

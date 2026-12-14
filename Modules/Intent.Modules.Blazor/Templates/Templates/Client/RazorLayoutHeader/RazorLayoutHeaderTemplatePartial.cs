@@ -24,7 +24,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutHeader
     /// A Razor template.
     /// </summary>
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public class RazorLayoutHeaderTemplate : RazorTemplateBase<LayoutHeaderModel>, IRazorFileTemplate
+    public class RazorLayoutHeaderTemplate : RazorTemplateBase<RegionModel>, IRazorFileTemplate
     {
         /// <inheritdoc cref="IntentTemplateBase.Id"/>
         [IntentManaged(Mode.Fully)]
@@ -36,7 +36,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutHeader
         /// Creates a new instance of <see cref="RazorLayoutHeaderTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorLayoutHeaderTemplate(IOutputTarget outputTarget, LayoutHeaderModel model) : base(TemplateId, outputTarget, model)
+        public RazorLayoutHeaderTemplate(IOutputTarget outputTarget, RegionModel model) : base(TemplateId, outputTarget, model)
         {
             RazorFile = IRazorFile.Create(this, $"{Model.InternalElement.ParentElement.Name}{Model.Name}")
                 .Configure(file =>
@@ -78,7 +78,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutHeader
                                 });
                             }
 
-                            if (Model.InternalElement.ParentElement.AsLayoutModel().ProfileMenu is not null)
+                            if (LayoutRegions.Of(Model.InternalElement.ParentElement.AsLayoutModel(), LayoutRegions.Profile) is not null)
                             {
                                 appBar.AddHtmlElement("UserMenu");
                             }
@@ -120,7 +120,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutHeader
                                 header.AddHtmlElement("ThemeToggle");
                             }
 
-                            if (Model.InternalElement.ParentElement.AsLayoutModel().ProfileMenu is not null)
+                            if (LayoutRegions.Of(Model.InternalElement.ParentElement.AsLayoutModel(), LayoutRegions.Profile) is not null)
                             {
                                 header.AddHtmlElement("UserMenu");
                             }

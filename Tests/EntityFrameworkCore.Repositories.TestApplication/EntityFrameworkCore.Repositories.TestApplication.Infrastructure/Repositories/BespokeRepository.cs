@@ -25,20 +25,20 @@ namespace EntityFrameworkCore.Repositories.TestApplication.Infrastructure.Reposi
         }
 
         public async Task SpUpdateDataEntries(
-            int? supplierID,
-            IEnumerable<UdttDataEntityModel>? dataEntity,
-            int? userID,
+            int? SupplierID,
+            IEnumerable<UdttDataEntityModel>? DataEntity,
+            int? UserID,
             CancellationToken cancellationToken = default)
         {
             var dataEntityParameter = new SqlParameter
             {
                 IsNullable = true,
                 SqlDbType = SqlDbType.Structured,
-                Value = dataEntity.ToDataTable(),
+                Value = DataEntity.ToDataTable(),
                 TypeName = "UdttDataEntityModel"
             };
 
-            await _dbContext.Database.ExecuteSqlInterpolatedAsync($"EXECUTE spCacheSupplierPrice {supplierID}, {dataEntityParameter}, {userID}", cancellationToken);
+            await _dbContext.Database.ExecuteSqlInterpolatedAsync($"EXECUTE spCacheSupplierPrice {SupplierID}, {dataEntityParameter}, {UserID}", cancellationToken);
         }
     }
 }

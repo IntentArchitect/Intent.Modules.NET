@@ -1,0 +1,18 @@
+{
+  "id": "intent.dependencyinjection",
+  "version": "1.0.0",
+  "description": "Dependency injection: the lifetime a model gives a service the container provides (a Domain Service's Service Registration Settings). Framework extensions read it from the code's container registrations.",
+  "requires": [{ "id": "intent.domain", "version": "^1.0.0" }],
+  "designers": ["Domain"],
+  "kinds": [
+    { "kind": "service.lifetime", "label": "lifetime", "valueType": "text", "comparer": "ignoreCase", "stated": "whenSet" }
+  ],
+  "vocabulary": {
+    "Domain": {
+      "designer": "Domain",
+      "entries": [
+        { "kind": "service.lifetime", "for": { "element": "Domain Service", "where": "hasStereotype('Service Registration Settings')" }, "value": "stereotype('Service Registration Settings')['Service Registration Scope']", "dependsOn": "type.exists", "source": "the domain service's Service Registration Settings Service Registration Scope" }
+      ]
+    }
+  }
+}

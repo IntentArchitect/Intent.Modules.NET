@@ -30,11 +30,11 @@
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8229e960-3d06-4e61-952e-b08570edca67</correlationId>
       <path>Templates/DtoModel/DtoModelTemplatePartial.cs</path>
-      <count>2</count>
+      <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-04-23T10:26:46.4996815Z</updatedAt>
-      <deviationsHash>80126F9C3A10BA42660149B19D33A84B84B50321E2E5B3CC732DDCF5D0A16D45</deviationsHash>
+      <updatedAt>2026-11-28T05:07:04.0405531Z</updatedAt>
+      <deviationsHash>7DADFB27DDF6A3E0DCA9CEE516CABA4E9D2E5409685EA54A498E9A76497B9361</deviationsHash>
       <fileHash>083C5A5BE5F19EEC97E0D02BF0162AFDB0BEF5151BEDFFE863441EA319C51B1C</fileHash>
     </file>
     <file>

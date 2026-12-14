@@ -46,7 +46,9 @@ namespace Intent.Modules.AspNetCore.IntegrationTesting.Templates.CosmosContainer
 
                     @class.AddConstructor(ctor =>
                     {
-                        ctor.AddStatement(@"_dbContainer = new CosmosDbBuilder().Build();");
+                        // Pinned: Testcontainers.CosmosDb 4.16.0 defaults to the vnext-preview emulator, which serves
+                        // HTTP only and does not support every query the generated repositories issue.
+                        ctor.AddStatement(@"_dbContainer = new CosmosDbBuilder(""mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest"").Build();");
                     });
 
                     string databaseId = "TestDb";
@@ -76,6 +78,7 @@ namespace Intent.Modules.AspNetCore.IntegrationTesting.Templates.CosmosContainer
                 return new HttpClient(new FixRequestLocationHandler(_portNumber, httpMessageHandler));
             }});
             cosmosClientBuilder.WithConnectionModeGateway();
+            cosmosClientBuilder.WithLimitToEndpoint(true);
             cosmosClientBuilder.WithSerializerOptions(new CosmosSerializationOptions
             {{
                 IgnoreNullValues = false,
@@ -104,7 +107,8 @@ namespace Intent.Modules.AspNetCore.IntegrationTesting.Templates.CosmosContainer
                         {
                             method
                                 .Async()
-                                .AddStatement("await _dbContainer.StopAsync();");
+                                .AddStatement("await _dbContainer.StopAsync();")
+                                .AddStatement("await _dbContainer.DisposeAsync();");
                         });
                     });
                 })

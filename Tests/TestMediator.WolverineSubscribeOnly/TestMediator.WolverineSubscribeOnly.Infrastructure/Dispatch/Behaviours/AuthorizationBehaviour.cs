@@ -11,11 +11,11 @@ namespace TestMediator.WolverineSubscribeOnly.Infrastructure.Dispatch.Behaviours
         where TRequest : global::Mediator.IMessage
     {
         public ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
-            return next(request, cancellationToken);
+            return next(message, cancellationToken);
         }
     }
 }

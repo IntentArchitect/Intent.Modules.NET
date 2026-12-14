@@ -1,5 +1,6 @@
 using System.Linq;
 using Intent.Metadata.Models;
+using Intent.Modelers.UI.Api;
 using Intent.Modules.Common;
 using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Mapping;
@@ -40,8 +41,12 @@ public class CallServiceOperationMappingResolver : IMappingTypeResolver
                 : new ObjectInitializationMapping(mappingModel, _template);
         }
         
-        if (
-            mappingModel.Model.TypeReference?.Element?.SpecializationType is "Command" or "DTO" or "Model Definition" &&
+        var targetType = mappingModel.Model.TypeReference?.Element;
+        if (targetType != null &&
+            (targetType.SpecializationType is "Command" or "DTO" ||
+             // Matched by type id, not name: Modelers.UI 2.0 renamed Model Definition to Contract but kept the id,
+             // and an upgraded model still stores the old name, so a name check misses every existing Contract.
+             targetType.SpecializationTypeId == ContractModel.SpecializationTypeId) &&
             mappingModel.Model.SpecializationType is not "Event Emitter")
         {
             return new ObjectInitializationMapping(mappingModel, _template);

@@ -26,6 +26,10 @@ Command and query validators are built on the same shared validator base used by
 
 The custom validation AI skill (`fluent-validation-custom-validation`) is owned by `Intent.Application.FluentValidation` and is shared by every transport; this module does not generate its own copy.
 
+### Generic Commands and Queries
+
+A generic Command or Query (see `Intent.Application.Mediator`) gets a generic validator, `IdentifiedCommandValidator<T, R> : AbstractValidator<IdentifiedCommand<T, R>>`, with the request's generic parameters and its `ICommand<R>` / `IQuery<R>` constraints. FluentValidation's assembly scan never registers an open generic validator, so it runs only through a closed use: each closed use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>())`, so sending `ShipOrderIdentifiedCommand` runs the base request's rules (for example `Id` not empty) before its own. This works with the consolidate setting on or off.
+
 ## The Validation Pipeline Behaviour
 
 `ValidationBehaviour<TRequest, TResponse>` implements Mediator's `IPipelineBehavior`. For each request it:

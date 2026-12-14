@@ -80,14 +80,7 @@ namespace Intent.Modules.Application.Dtos.Pagination.Templates.CursorPagedResult
 
         public override bool CanRunTemplate()
         {
-            var cursorResult = "CursorPagedResult";
-
-            var isPagingUsed = ExecutionContext.MetadataManager.Services(ExecutionContext.GetApplicationConfig().Id)
-                        .GetQueryModels().Any(x => x.TypeReference?.Element?.Name == cursorResult) ||
-                    ExecutionContext.MetadataManager.Services(ExecutionContext.GetApplicationConfig().Id)
-                        .GetServiceModels().Any(x => x.Operations.Any(o => o.TypeReference?.Element?.Name == cursorResult));
-
-            return base.CanRunTemplate() && isPagingUsed;
+            return base.CanRunTemplate() && CursorPagingUsage.IsUsed(ExecutionContext);
         }
     }
 }

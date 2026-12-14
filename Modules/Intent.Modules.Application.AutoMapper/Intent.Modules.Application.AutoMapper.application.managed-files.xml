@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="cece4e6c-f47b-4af0-8f8f-9581465e9792">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="A232406923E1179575263BD179DF23484FCB19ADF23676E817F8BF395E744EE0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="4C59526DE62FA31595F3EA2ECAF8A3553891923CB01FB971C59BE0FEE95D72D9" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/AutoMapperDependencyInjectionExtension.cs" deviationsHash="DC3F9B9B158B454D3A4AF9822315B10264065E26221CC9BD4B43507AE80D9951" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="FactoryExtensions/EFRepositoryExtension.cs" deviationsHash="F020212565D8F210FDC877257064059DCF49786EC9798F299A8B67E32F4C167F" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Application.AutoMapper.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />

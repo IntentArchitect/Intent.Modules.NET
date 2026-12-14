@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e3cf594d-2d80-4acb-9a34-eff7cf233f76" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Exceptions</name>
+  <display>Exceptions</display>
+  <parentFolderId>72391a79-10d3-4638-9fb6-7fa1fc81471e</parentFolderId>
+  <packageId>2f20fa3a-5e69-41c3-bd38-57081d13fc07</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="a1613acc-4662-42f4-bd8e-776717e6168c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Entities.NotFoundException</name>
+      <display>Intent.Entities.NotFoundException</display>
+      <externalReference>Intent.Entities</externalReference>
+      <parentFolderId>e3cf594d-2d80-4acb-9a34-eff7cf233f76</parentFolderId>
+      <packageId>2f20fa3a-5e69-41c3-bd38-57081d13fc07</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

@@ -187,9 +187,21 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.HttpClientConfiguration
 
         public string GetProxyUrl(IServiceProxyModel proxy)
         {
+            // A Modelers.UI 2.0 Proxy over an external API has no backend application to take a URL from; its Base
+            // URL is the default. BaseAddress needs the trailing slash for its path to survive relative requests.
+            if (proxy is ModelersUiProxyModel { IsExternal: true } externalProxy)
+            {
+                return string.IsNullOrWhiteSpace(externalProxy.BaseUrl) ? string.Empty : externalProxy.BaseUrl.Trim().TrimEnd('/') + "/";
+            }
+
             var url = string.Empty;
 
-            var package = proxy.InternalElement?.Package;
+            // A backend-calling Modelers.UI 2.0 Proxy lives in the front end's User Interface package, so its own
+            // package would give the front end's URL. Its endpoints keep the backend operation's element, so take
+            // the package from there, as GetApplicationName does for the setting's key.
+            var package = proxy is ModelersUiProxyModel
+                ? proxy.Endpoints.FirstOrDefault()?.InternalElement?.Package
+                : proxy.InternalElement?.Package;
             // this if for if the service is not defined in a folder, then the proxy.InternalElement is null. In which 
             // case we revert to trying to get the package from the first element on the proxy
             package = package is null && proxy.Endpoints.Any() ? proxy.Endpoints[0].InternalElement?.Package : package;
@@ -226,6 +238,13 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.HttpClientConfiguration
 
         public string GetApplicationName(IServiceProxyModel model)
         {
+            // An external API's Proxy names its own "Urls:{name}" setting: its operations live in the User Interface
+            // package, so the package name would give every external Proxy the front end's own key.
+            if (model is ModelersUiProxyModel { IsExternal: true })
+            {
+                return model.Name.ToCSharpIdentifier();
+            }
+
             return string.Concat(model.Endpoints[0].InternalElement.Package.Name
                 .RemoveSuffix(".Services")
                 .Split('.')

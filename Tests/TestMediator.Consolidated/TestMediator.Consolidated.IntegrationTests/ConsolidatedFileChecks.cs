@@ -61,6 +61,55 @@ public class ConsolidatedFileChecks
         Assert.False(await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Customers.AnyAsync());
     }
 
+    // Generic Commands and Queries, consolidated: the closed use's handler and validator sit in its own file, and its
+    // validator includes the open base validator from the base's file.
+    [Fact]
+    public async Task ClosedUses_RunThroughTheOpenHandlers_AndTheIncludedBaseValidatorRejectsAnEmptyId()
+    {
+        await using var provider = InProcessApp.Build();
+
+        Assert.True(await SendAsync(provider, new Application.GenericRequests.ShipOrderIdentifiedCommand(
+            new Application.GenericRequests.ShipOrderCommand(7), Guid.NewGuid(), "tester")));
+        Assert.Equal("Order 7", await SendAsync(provider, new Application.GenericRequests.GetOrderNameIdentifiedQuery(
+            new Application.GenericRequests.GetOrderNameQuery(7), Guid.NewGuid())));
+
+        var exception = await Assert.ThrowsAsync<ValidationException>(() => SendAsync(provider, new Application.GenericRequests.ShipOrderIdentifiedCommand(
+            new Application.GenericRequests.ShipOrderCommand(7), Guid.Empty, "tester")));
+        Assert.Contains(exception.Errors, e => e.PropertyName == "Id");
+    }
+
+    // Two closed uses with the same type arguments (BatchCommand<int>) are separate messages, each with its own handler:
+    // both route, and each runs its own Handle.
+    [Fact]
+    public async Task TwoClosedUsesWithTheSameTypeArguments_EachRunTheirOwnHandler()
+    {
+        await using var provider = InProcessApp.Build();
+
+        Assert.Equal(3, await SendAsync(provider, new Application.GenericRequests.ImportOrderNumbersCommand([1, 2, 3])));
+        Assert.Equal(2, await SendAsync(provider, new Application.GenericRequests.UrgentImportOrderNumbersCommand([4, 5], 1)));
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => SendAsync(provider,
+            new Application.GenericRequests.UrgentImportOrderNumbersCommand([4, 5], 0)));
+        Assert.Equal("Priority must be positive.", exception.Message);
+    }
+
+    [Fact]
+    public async Task VoidClosedUse_RunsThroughTheOpenHandler()
+    {
+        await using var provider = InProcessApp.Build();
+
+        await SendAsync(provider, new Application.GenericRequests.RetryAuditPingCommand(
+            new Application.GenericRequests.AuditPingCommand("ping"), 2));
+    }
+
+    [Fact]
+    public async Task CommandInvokingAClosedUse_SendsIt()
+    {
+        await using var provider = InProcessApp.Build();
+
+        Assert.True(await SendAsync(provider, new Application.GenericRequests.ShipOrderOnceCommand(7, Guid.NewGuid(), "tester")));
+    }
+
     private static async Task<TResponse> SendAsync<TResponse>(IServiceProvider provider, ICommand<TResponse> command)
     {
         await using var scope = provider.CreateAsyncScope();

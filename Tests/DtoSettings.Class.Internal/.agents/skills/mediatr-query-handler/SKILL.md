@@ -2,7 +2,7 @@
 name: mediatr-query-handler
 description: Implements business logic in MediatR query handler Handle methods. MUST load before creating or editing any query handler e.g. *QueryHandler.cs.
 template-id: Intent.Application.MediatR.QueryHandlerSkillTemplate
-contentHash: 0FF7E615741BBCA880EA203014E8CF9DE407F875895FC57A5C4E43064790F033
+contentHash: 5B1BC8D3D1B2A276EC1B2CB5FD3D63BBBB11DBFB65606128B20061990C342F06
 ---
 # MediatR Query Handler
 
@@ -24,6 +24,19 @@ Fill in the `Handle` method of an existing query handler. Its signature is gener
 - Pass the `cancellationToken` to every async call.
 - Private helper methods in the handler are fine when they make filtering or mapping easier to read.
 - Before finishing, review your code against every rule in this skill, the sections below included.
+
+## Invoking a generic Query
+
+When the handler invokes a generic Query (one that declares generic types), or a closed use of one (a Query that inherits a generic one with type arguments):
+
+- Send the closed use, such as `GetOrderNameIdentifiedQuery`, through `ISender` like any request. Its constructor takes the inherited fields first, then its own; fill them all.
+- Never send the generic request itself, even with the type arguments the invocation carries (`IdentifiedQuery<GetOrderNameQuery, string>`). It isn't a MediatR request, so it doesn't compile. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Query and its closed uses
+
+- A generic Query's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public GetOrderNameIdentifiedQueryHandler(ISender sender) : base(sender)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call.
 
 ## Persistence (EF Core)
 

@@ -21,7 +21,7 @@
   <targetEnd id="80bf4b0b-2d6c-477e-92fe-02bb0831a254" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
     <name>NavigateToProductList</name>
     <display>[navigate] ProductList</display>
-    <order>2</order>
+    <order>1</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

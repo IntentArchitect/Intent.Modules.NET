@@ -19,7 +19,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutFooter
     /// A Razor template.
     /// </summary>
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public class RazorLayoutFooterTemplate : RazorTemplateBase<LayoutFooterModel>, IRazorFileTemplate
+    public class RazorLayoutFooterTemplate : RazorTemplateBase<RegionModel>, IRazorFileTemplate
     {
         /// <inheritdoc cref="IntentTemplateBase.Id"/>
         [IntentManaged(Mode.Fully)]
@@ -29,7 +29,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutFooter
         /// Creates a new instance of <see cref="RazorLayoutFooterTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorLayoutFooterTemplate(IOutputTarget outputTarget, LayoutFooterModel model) : base(TemplateId, outputTarget, model)
+        public RazorLayoutFooterTemplate(IOutputTarget outputTarget, RegionModel model) : base(TemplateId, outputTarget, model)
         {
             RazorFile = IRazorFile.Create(this, $"{Model.InternalElement.ParentElement.Name}{Model.Name}")
                 .Configure(file => { });

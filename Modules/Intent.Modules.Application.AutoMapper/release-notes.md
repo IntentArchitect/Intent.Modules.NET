@@ -1,3 +1,8 @@
+### Version 5.4.2
+
+- Fixed: The mapping guidance named both places a mapping can live whatever the Profile Location setting said. It now follows that setting: with `profile-in-dto` it points to the DTO's `Mapping(Profile)`, with `profile-separate` to the generated `<Dto>Profile` class, and it still tells agents to use the generated `MapToXxxDto(_mapper)` extensions where they exist. An unset Profile Location falls back to the `profile-in-dto` wording, its documented default.
+- Fixed: Domain event handler skills no longer get the "Mapping (AutoMapper)" section. A domain event handler returns no DTO, so the guidance to return entity-shaped DTOs through AutoMapper did not apply to it.
+
 ### Version 5.4.1
 
 - Improvement: The mapping guidance added to the handler and service skills is condensed into a two-rule "Mapping (AutoMapper)" section with one short example. It still says a `ProjectTo` call that compiles does not prove the mapping exists, and that a missing mapping is no reason to build a DTO by hand.

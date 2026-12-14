@@ -16,7 +16,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerPage
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class RazorServerPageTemplateRegistration : FilePerModelTemplateRegistration<ComponentModel>
+    public class RazorServerPageTemplateRegistration : FilePerModelTemplateRegistration<PageModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -28,16 +28,16 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerPage
         public override string TemplateId => RazorServerPageTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ComponentModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, PageModel model)
         {
             return new RazorServerPageTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ComponentModel> GetModels(IApplication application)
+        public override IEnumerable<PageModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application).GetComponentModels()
-                .Where(model => model.HasRenderOnServer() && model.HasPage());
+            return _metadataManager.UserInterface(application).GetPageModels()
+                .Where(model => model.HasRenderOnServer());
         }
     }
 }

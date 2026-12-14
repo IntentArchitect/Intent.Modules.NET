@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
 using Intent.Metadata.Models;
-using Intent.Modelers.UI.Api;
 using Intent.Modules.Blazor.Templates.Templates.Client.RazorComponent;
 using Intent.Modules.Common;
 using Intent.Modules.Common.CSharp.RazorBuilder;
@@ -18,13 +17,13 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorComponentStyle
 {
     [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-    partial class RazorComponentStyleTemplate : IntentTemplateBase<ComponentModel>
+    partial class RazorComponentStyleTemplate : IntentTemplateBase<IUIElementModel>
     {
         [IntentManaged(Mode.Fully)]
         public const string TemplateId = "Intent.Blazor.Templates.Client.RazorComponentStyleTemplate";
 
         [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-        public RazorComponentStyleTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public RazorComponentStyleTemplate(IOutputTarget outputTarget, IUIElementModel model = null) : base(TemplateId, outputTarget, model)
         {
         }
 

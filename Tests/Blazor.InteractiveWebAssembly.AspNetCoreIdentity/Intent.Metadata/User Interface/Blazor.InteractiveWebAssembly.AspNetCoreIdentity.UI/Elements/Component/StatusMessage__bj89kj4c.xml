@@ -13,12 +13,6 @@
     <trait id="5a2ba6fc-8512-4801-8b14-9d532c9c2616" name="Composable" />
   </traits>
   <stereotypes>
-    <stereotype stereotypeDefinitionId="5a2ba6fc-8512-4801-8b14-9d532c9c2616" name="Composable">
-      <addedByDefault>false</addedByDefault>
-      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
-      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
-      <properties />
-    </stereotype>
     <stereotype stereotypeDefinitionId="fbf946ea-47cc-486b-b15f-aaa58497b819" name="Render On Server">
       <addedByDefault>false</addedByDefault>
       <definitionPackageName>Intent.Blazor</definitionPackageName>

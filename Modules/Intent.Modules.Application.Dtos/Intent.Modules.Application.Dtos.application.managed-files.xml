@@ -10,7 +10,7 @@
   <file path="Templates/ContractEnumModel/ContractEnumModelTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/ContractEnumModel/ContractEnumModelTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/DtoModel/DtoModelDecorator.cs" deviationsHash="DC04CC53308D518168054A47AEE0C044188A042E72E88654720BD8201579C4FB" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" />
-  <file path="Templates/DtoModel/DtoModelTemplatePartial.cs" deviationsHash="80126F9C3A10BA42660149B19D33A84B84B50321E2E5B3CC732DDCF5D0A16D45" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/DtoModel/DtoModelTemplatePartial.cs" deviationsHash="7DADFB27DDF6A3E0DCA9CEE516CABA4E9D2E5409685EA54A498E9A76497B9361" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/DtoModel/DtoModelTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/TemplateExtensions.cs" deviationsHash="B7203BFB9686F060DB0ACAA7C53E52041597E3DB8BC78F5BAE12E1FBA6835020" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="modelers/DTO Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />

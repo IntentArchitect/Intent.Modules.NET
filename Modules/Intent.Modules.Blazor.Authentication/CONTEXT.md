@@ -42,13 +42,37 @@ OIDC deliberately has none. An OIDC provider expects a form-encoded `grant_type=
 
 ## Invariant: account routes come from the model, not from constants
 
-The **"Security Type"** stereotype's page-tagging script creates the Login/Register/etc. `Component`/`Page` elements, stamps each with a `blazor-auth-page-id` metadata key, and sets the `Page` stereotype's `Route` (`/Account/Login` for the login page in all three modes). The user can then edit that route in the User Interface designer.
+The **"Security Type"** stereotype's page-tagging script creates the Login/Register/etc. `Page` elements, stamps each with a `blazor-auth-page-id` metadata key, and sets the `Page` stereotype's `Route` (`/Account/Login` for the login page in all three modes). The user can then edit that route in the User Interface designer.
 
 Redirects are therefore resolved through `SecurityHelperExtensions.GetLoginRoute()`, which finds the element tagged `identity-login` / `jwt-login` / `oidc-login` and reads its `Page.Route`, falling back to `/Account/Login`. **Do not hardcode account routes in templates** — that is what drifted into `auth/login` and `/account/login` before 2.0.2.
 
 Note `blazor-auth-page-id` is matched against an explicit set of three ids, not an `EndsWith("-login")` test, because `external-login` is a different page that would also match.
 
 `/auth/logout` is _not_ emitted by this module — the page-tagging script has no logout route. The module's own logout target is `Account/Logout`, the endpoint mapped by `IdentityComponentsEndpointRouteBuilderExtensions`.
+
+## Decision: account pages are Pages, looked up through the shared Razor base (2026-11-26)
+
+3.0.0 moved to Intent.Modelers.UI 2.0 and Intent.Blazor 3.0. Modelers.UI 2.0 split 1.x's single `Component` type into `Page`, `Dialog` and `Component`, and the `Page` stereotype now applies only to a `Page`; Intent.Blazor 3.0 gives a route only to a `Page`. Three things followed, and the second is the one to remember:
+
+- **The page-tagging script creates `Page`s** (shared pieces stay `Component`s), finds what it manages across both types, and converts a 1.x-era page in place with `convertTo("Page")`, which keeps the id, children, stereotypes and associations (the script re-stamps its `blazor-auth-page-id` metadata straight after). Rejected: deleting and recreating, which would change the id and so the generated file path, orphaning the developer's edited page.
+- **The template lookups had been failing silently, not loudly.** `AuthPageDefaultContentFactoryExtension` asked for `RazorComponentTemplateBase<ComponentModel>`, but Intent.Blazor 3.0's Page, Dialog and Component Razor templates all derive from `RazorComponentTemplateBase<IUIElementModel>`. Only `SecurityHelperExtensions` broke the build; the factory extension compiled and simply found nothing, so no account page would have been seeded. **Ask for the shared `IUIElementModel` base, never a concrete screen model.** The code-behind templates share no model-typed base (`CSharpTemplateBase<PageModel>` / `<DialogModel>` / `<ComponentModel>`), so they are found as `ICSharpFileBuilderTemplate` and matched to the Razor template by element id through `ITemplateWithModel`. `IUIElementModel` lives in `Intent.Modules.Modelers.UI.Api`, hence `GlobalUsings.cs`.
+- **The Profile region is a `Region` named "Profile"**, matched case-insensitively as `Intent.Blazor`'s `LayoutRegions.Profile` does.
+
+**Existing applications need no migration from this module.** Modelers.UI 2.0's own upgrade migration retypes every Component carrying the Page stereotype to Page, keeping its id, which covers every account page 2.x modelled. A 3.0.0-pre.0 Version Migration doing the same for tagged pages was written and then removed: Authentication 3.0 requires Modelers.UI 2.0, so by the time it could run there was never anything left to convert. Verified on `Blazor.InteractiveServer.AspNetCoreIdentity` (2.1.0 → 3.0.0-pre.0): all 29 pages became Pages with ids, Routes and Navigations intact, the 3 shared pieces stayed Components, the Software Factory produced no changes, and deleting `LoginIdentity.razor`/`.razor.cs` re-seeded them with `@page "/Account/Login"` and the same code-behind members. The script's `convertTo("Page")` branch is therefore a fallback for a page that is still a Component for some other reason, not the upgrade path. (Modelers.UI's README said the opposite until 2026-11-26, which is why the migration was written.)
+
+**Known, not fixed here:** `LoginPageContent.BuildCodeBehind` adds a `NavigationManager` property only when `code.Template is RazorComponentTemplateBase<...>`, but `code.Template` is always the code-behind template there, so that branch has never run in any version. Left as it was rather than change OIDC login output inside a migration fix.
+
+## Decision: switching the Authentication type never asks (2026-11-28)
+
+Changing the Security stereotype's Authentication property runs its on-changed script, which adds and removes the modelled Account pages. **It applies the switch without a confirmation dialog, whoever makes the change.** It logs every outcome instead: switched (with the added and removed counts), or the sync failing (the old value is restored). An agent sees only the log and the change list.
+
+Why the dialog went, at the developer's decision:
+
+- **The script cannot tell a person from an agent.** The scripting API gives an on-changed script no caller context, and `dialogService.confirm` behaves the same for a click in the property panel and a `run_designer_script` call. "Ask only when a person switches" is not possible from a module; it would need Intent Architect to expose the caller. Ask the Intent support team rather than guessing from timing or state.
+- **The dialog broke agents both ways.** Through an external MCP client (`Intent.McpServer.exe`, `.mcp.json`) `confirm` throws because no one can answer, and until 3.0.0 that took the Cancel path and silently undid the switch. The 2026-11-27 fix applied the switch when the error said "external MCP client". Under Intent's own chat (ACP), though, the dialog is real: it waited for a click, `run_designer_script` sometimes returned at once while it stayed open (property already new, `element.getMetadata("authentication")` and the Account pages still old), and an unattended run left it open indefinitely. The new-app test run hit this on 11 apps at once (verified in `AuthDialogTest` and `BlazorNewDemo`).
+- **What a person loses** is the warning before Account pages are removed. One Ctrl+Z reverts the whole switch, because the on-changed script's page changes land in the same undo step as the property change: verified on `N03.Server.Mud.Jwt` in `BlazorNewDemo` (JWT → OIDC in the property panel removed 6 pages; one Ctrl+Z restored the property, the stored `authentication` metadata and all 17 elements). Any generated file is still subject to the Software Factory's change review.
+
+Do not reintroduce a confirmation in this script without a typed way to tell the caller apart.
 
 ## Decision: the server never uses WebAssembly authentication APIs (2026-08-30)
 
@@ -72,6 +96,12 @@ Both sides are found **structurally, by metadata** — `authorization-handler` o
 There is deliberately **no `<dependency>` on `Intent.Blazor.HttpClients`** — an application can have authentication and no service proxies. Both hooks null-guard the template instance and skip silently when the metadata is absent, which is also what happens against an older `Intent.Blazor.HttpClients`.
 
 `ServerAuthorizationMessageHandlerTemplate` was roled `Blazor.Client` in `Components/Account/Shared`, which would have put a class needing `IHttpContextAccessor` into the WebAssembly project. It is now `Startup,Blazor` in `Common`, and lives under `Templates/Server/`. **Its template id changed** to `Intent.Blazor.Authentication.Templates.Server.ServerAuthorizationMessageHandlerTemplate`.
+
+**It adds no NuGet package (2026-11-28).** Because it is roled into the ASP.NET Core host, `IHttpContextAccessor` and `HttpContext` come from the Web SDK's framework reference. It used to add `Microsoft.AspNetCore.Http.Abstractions` 2.3.x anyway, which NuGet reports as `NU1510` (redundant, "will not be pruned") — two warnings on every auth app's host (upgrade-path finding F36; Intent.Blazor's layout dropped the same reference for the same reason). Do not re-add it: if this template is ever roled into a non-Web-SDK project, gate the reference on that project instead. The `MicrosoftAspNetCoreHttpAbstractions` registration in `NugetPackages.cs` is now unused and left in place. The Software Factory does not remove a package reference no template asks for, so applications generated earlier keep theirs until the developer removes it (the release note says so).
+
+## Invariant: the circuit-aware `CurrentUserService` and `ISetUserContext` are Interactive Server only, together (2026-11-27)
+
+`CurrentUserServiceImplementation` rewrites `CurrentUserService` to read the user from the `AuthenticationStateProvider` and to implement `ISetUserContext`, which Intent.Blazor's `ScopedExecutor` uses to hand the circuit's user to a new DI scope. That only matters where screens dispatch commands and queries in-process, which is Interactive Server; with WebAssembly and Auto the screens call the API over HTTP, and the API's default HttpContext-based `CurrentUserService` is right. The rewrite used to be skipped only for WebAssembly while `SetUserContextInterfaceTemplate` ran only for Interactive Server, so every Auto app with authentication failed to compile (found by the E2E matrix, E05). Both now gate on `IsInteractiveServer()`; keep them on the same condition.
 
 ## Config keys this module owns
 
@@ -100,6 +130,10 @@ Because the two axes are independent, **an OIDC-motivated change must be regener
 This module's OIDC mode is the **resource-owner password credentials flow**, not an IdP redirect. `OidcAuthService` posts `grant_type=password` to `connect/token`, and the "Security Type" page-tagging script creates an `oidc-login` page which `AuthPageDefaultContentFactoryExtension` maps to `LoginPageContent` — the same hand-rolled `login-input-*` form Identity and JWT get.
 
 So an OIDC application has account UI and needs everything that styles it. The comment _"OIDC redirects to an external IdP — no local account UI"_ had been copied into four gates (`AccountThemeStaticContentTemplateRegistration`, `MudBlazorAccountThemeStaticContentTemplateRegistration`, and both account-CSS wireups) and was wrong in all four: OIDC applications got the markup and no stylesheet. **The correct gate for anything account-UI is `!IsNone()`** — every other mode has a local login. If OIDC ever gains a true redirect-to-IdP variant, that is a new mode, not a reinterpretation of this one.
+
+The same mistake survived in two more gates until 2026-11-27: the `Account/Pages` static-content registrations (MudBlazor and plain) shipped `_Imports.razor` for `IsBearerTokenJWT()` only. OIDC therefore had no `[ExcludeFromInteractiveRouting]`. Its login page was routed interactively: "Not found" under Auto and WebAssembly (the client router has no server pages), and no `HttpContext` to sign in under Server. Found by the E2E matrix (E05). Every `Tests/Blazor.Interactive*.Oidc` app had the gap, because those apps are only generated, never run. Both gates are now JWT or OIDC. Identity keeps its own branch, because it ships more.
+
+The `Account/Shared` registrations' JWT-only gates were left alone: in 3.0 their content is only an `_Imports.razor` whose sole line is empty outside Identity. The shared account components (`StatusMessage`, `AccountHero`, `UxField`, `UxIcon`) are modelled Components that the Authentication switch creates, so whether OIDC gets them is decided there, not by a static-content gate. E05 showed it doesn't get `StatusMessage` (RZ10012, inert HTML).
 
 ## Decision: the account stylesheet link anchors on `{Project}.styles.css` (2026-08-31)
 

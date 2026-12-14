@@ -25,7 +25,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class LoginPageContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             var authServiceInterfaceTemplate = template.ExecutionContext.FindTemplateInstance(AuthServiceInterfaceTemplate.TemplateId);
             var authServiceInterfaceBuilder = authServiceInterfaceTemplate as ICSharpFileBuilderTemplate;
@@ -40,7 +40,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
                 : BuildBootstrapContent(authService, authenticationType, authServiceInterfaceBuilder.Namespace ?? "");
         }
 
-        public static string? BuildStyleContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string? BuildStyleContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             var isMudBlazor = template.ExecutionContext.InstalledModules.Any(m => m.ModuleId == "Intent.Blazor.Components.MudBlazor");
             return isMudBlazor ? MudBlazorStyle : null;
@@ -392,7 +392,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
             code.AddField("string?", "errorMessage");
 
             // only needs to be added for this as gets auto added for all others as there is navigation
-            if (code.Template is RazorComponentTemplateBase<ComponentModel> temp && temp.GetAuthenticationType().IsSingleSignOnOpenIDConnect())
+            if (code.Template is RazorComponentTemplateBase<IUIElementModel> temp && temp.GetAuthenticationType().IsSingleSignOnOpenIDConnect())
             {
                 code.AddProperty(code.Template.UseType("NavigationManager"), "NavigationManager", input =>
                 {

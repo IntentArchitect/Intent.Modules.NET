@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5ce408e1-86bf-44aa-8a39-2a8c23e248e3" type="Solution Folder" typeId="0dc2b846-c968-49eb-99b7-8776919313a8">
+  <name>3 - Domain</name>
+  <display>3 - Domain</display>
+  <externalReference>9bb4214b-c7f4-4a07-ba31-0c8d9d826541</externalReference>
+  <order>2</order>
+  <parentFolderId>fa16cb68-3180-4a20-9e75-82c87d3c425b</parentFolderId>
+  <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+  <packageName>root</packageName>
+</class>

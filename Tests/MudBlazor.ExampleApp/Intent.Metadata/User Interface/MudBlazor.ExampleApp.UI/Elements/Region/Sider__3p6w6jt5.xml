@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="fd0a5035-a146-4ac3-ab01-e2f110107efa" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Sider</name>
+  <display>Sider</display>
+  <externalReference>1cccec0c-8e1d-489b-a74c-1ec02d2b746e</externalReference>
+  <isAbstract>false</isAbstract>
+  <order>1</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>40385617-a034-4086-8398-a20bfb2f4a3a</parentFolderId>
+  <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
+  <packageName>MudBlazor.ExampleApp.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

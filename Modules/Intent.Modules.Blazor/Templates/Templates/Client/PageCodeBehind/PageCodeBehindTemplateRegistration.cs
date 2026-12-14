@@ -17,7 +17,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.PageCodeBehind
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class PageCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<ComponentModel>
+    public class PageCodeBehindTemplateRegistration : FilePerModelTemplateRegistration<PageModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -29,21 +29,21 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.PageCodeBehind
         public override string TemplateId => PageCodeBehindTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ComponentModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, PageModel model)
         {
             return new PageCodeBehindTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ComponentModel> GetModels(IApplication application)
+        public override IEnumerable<PageModel> GetModels(IApplication application)
         {
             if (!application.Settings.GetBlazor().UseCodeBehindFilesForComponents())
             {
                 return [];
             }
 
-            return _metadataManager.UserInterface(application).GetComponentModels()
-                .Where(model => !model.HasRenderOnServer() && model.HasPage());
+            return _metadataManager.UserInterface(application).GetPageModels()
+                .Where(model => !model.HasRenderOnServer());
         }
     }
 }

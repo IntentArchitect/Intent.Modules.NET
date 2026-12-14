@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="9cb1b116-bf9d-44d2-b02b-c7d55edbea5f" type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9">
+  <name>ImportOrderNumbersCommand</name>
+  <display>ImportOrderNumbersCommand: int</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <typeReference id="8ca33ff9-f4a9-499a-bb97-cd9d1010d105">
+    <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+    <isNavigable>true</isNavigable>
+    <isNullable>false</isNullable>
+    <isCollection>false</isCollection>
+    <isRequired>true</isRequired>
+    <typePackageName>Intent.Common.Types</typePackageName>
+    <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+    <stereotypes />
+    <genericTypeParameters />
+  </typeReference>
+  <isMapped>false</isMapped>
+  <parentFolderId>c6fac537-09e4-413f-a967-c4ea1b8bc205</parentFolderId>
+  <packageId>3024d147-8f45-4d7b-8b07-b1bb1313be48</packageId>
+  <packageName>CleanArchitecture.SingleFiles.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

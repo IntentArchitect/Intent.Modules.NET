@@ -1,3 +1,7 @@
+### Version 1.1.1
+
+- Improvement: Lambda functions for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

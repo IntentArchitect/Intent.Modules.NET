@@ -1,3 +1,4 @@
+using System;
 using Intent.Engine;
 using Intent.Modules.Common;
 using Intent.Modules.Common.FileBuilders.MarkdownFileBuilder;
@@ -22,6 +23,12 @@ namespace Intent.Modules.Application.AutoMapper.FactoryExtensions
         {
             foreach (var skill in application.FindTemplateInstances<IMarkdownFileBuilderTemplate>(TemplateRoles.AI.Context.SkillsHandler))
             {
+                // A domain event handler returns no DTO, so the DTO mapping guidance does not apply to it.
+                if (skill.Id.Contains("DomainEventHandler", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
                 skill.MarkdownFile.OnBuild(AddAutoMapperGuidanceSection);
             }
         }

@@ -32,7 +32,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerPage
         /// Creates a new instance of <see cref="RazorServerPageTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorServerPageTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public RazorServerPageTemplate(IOutputTarget outputTarget, PageModel model) : base(TemplateId, outputTarget, model)
         {
         }
 

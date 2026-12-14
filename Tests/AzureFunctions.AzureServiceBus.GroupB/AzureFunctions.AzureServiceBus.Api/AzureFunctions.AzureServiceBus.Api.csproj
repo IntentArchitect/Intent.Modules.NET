@@ -27,7 +27,7 @@
     </None>
   </ItemGroup>
     <ItemGroup>
-      <PackageReference Include="Microsoft.ApplicationInsights.WorkerService" Version="3.2.0" />
+      <PackageReference Include="Microsoft.ApplicationInsights.WorkerService" Version="2.23.0" />
       <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
       <PackageReference Include="Microsoft.Azure.Functions.Worker.ApplicationInsights" Version="2.51.0" />
       <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http" Version="3.3.0" />

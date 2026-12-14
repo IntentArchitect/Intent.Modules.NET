@@ -125,5 +125,21 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="0584a69f-61c8-4737-8e26-6e4e007f9b33" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Blazor.Templates.Client.AnonymousAuthenticationStateProviderTemplate</name>
+      <display>Intent.Blazor.Templates.Client.AnonymousAuthenticationStateProviderTemplate</display>
+      <externalReference>Intent.Blazor</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>af434537-c03a-4da6-8e77-54c1dfadeb2b</parentFolderId>
+      <packageId>824d72a1-91a3-4b47-9209-068bba31da2d</packageId>
+      <packageName>Blazor.Standalone</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
   </childElements>
 </class>

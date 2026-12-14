@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c8ffee9c-2e9a-4947-86db-5cc24451ee39" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>EventHandlers</name>
+  <display>EventHandlers</display>
+  <parentFolderId>c7964c9c-7143-4947-bba9-1c0c1ab2d45f</parentFolderId>
+  <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="b1226faa-6ae4-4eb9-a82b-eef27ac8b8c4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventHandler</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventHandler</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>c8ffee9c-2e9a-4947-86db-5cc24451ee39</parentFolderId>
+      <packageId>661d870b-5ba8-4467-9c74-cc1161c714e5</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

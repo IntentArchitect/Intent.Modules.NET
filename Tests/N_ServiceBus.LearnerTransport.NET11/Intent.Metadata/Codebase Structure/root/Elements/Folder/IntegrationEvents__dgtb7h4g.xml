@@ -83,5 +83,16 @@
         <entry key="status" value="assigned" />
       </metadata>
     </element>
+    <element id="ebc84d77-35f0-4a7d-9f0d-995745321553" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Eventing.Contracts.IntegrationEventDataContract</name>
+      <display>Intent.Eventing.Contracts.IntegrationEventDataContract</display>
+      <externalReference>Intent.Eventing.Contracts</externalReference>
+      <parentFolderId>c0aa8bb4-40b8-43bf-84f9-6141aafe9e2e</parentFolderId>
+      <packageId>b89989d1-d71e-4936-9615-4234fc7fe9d9</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
   </children>
 </class>

@@ -46,14 +46,14 @@ namespace Intent.Modules.Application.Mediator.Templates.MessageBusPublishBehavio
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
                         method.AddStatement("var isOwner = _flushOwner.Enter();");
                         method.AddTryBlock(tryBlock =>
                         {
-                            tryBlock.AddStatement("var response = await next(request, cancellationToken);", s => s.SeparatedFromNext());
+                            tryBlock.AddStatement("var response = await next(message, cancellationToken);", s => s.SeparatedFromNext());
                             tryBlock.AddIfStatement("isOwner", @if =>
                             {
                                 @if.AddStatement($"await _{busVariableName}.FlushAllAsync(cancellationToken);");
@@ -71,8 +71,8 @@ namespace Intent.Modules.Application.Mediator.Templates.MessageBusPublishBehavio
         public override bool CanRunTemplate()
         {
             return base.CanRunTemplate() &&
-                   (TryGetTypeName(TemplateRoles.Application.Eventing.EventBusInterface, out _) ||
-                    TryGetTypeName(TemplateRoles.Application.Eventing.MessageBusInterface, out _));
+                (TryGetTypeName(TemplateRoles.Application.Eventing.EventBusInterface, out _) ||
+                TryGetTypeName(TemplateRoles.Application.Eventing.MessageBusInterface, out _));
         }
 
         private string GetBusVariableName()

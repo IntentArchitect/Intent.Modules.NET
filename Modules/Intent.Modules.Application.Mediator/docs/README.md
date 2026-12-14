@@ -44,6 +44,54 @@ public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand, Gui
 
 The class and `Handle` signature stay in sync with the model on every Software Factory run. Once the body has been written and `Handle` is marked `[IntentManaged(Mode.Fully, Body = Mode.Ignore)]`, regeneration leaves the body alone.
 
+## Generic Commands and Queries
+
+A Command or Query can declare generic types (**Add Generic Type**), as a DTO or Operation can. A Command or Query that inherits a generic one of the same kind, with every type argument set, is a *closed use* of it (**New Inheritance**). For example, `IdentifiedCommand<T, R> : R` with `Command : T` and `Id : guid`, and its closed use `ShipOrderIdentifiedCommand : bool` inheriting `IdentifiedCommand<ShipOrderCommand, bool>`, generate:
+
+```csharp
+public class IdentifiedCommand<T, R>
+    where T : ICommand<R>
+{
+    public IdentifiedCommand(T command, Guid id) { ... }
+    public T Command { get; set; }
+    public Guid Id { get; set; }
+}
+
+public abstract class IdentifiedCommandHandler<T, R>
+    where T : ICommand<R>
+{
+    protected IdentifiedCommandHandler(ISender sender) { ... }
+    protected async ValueTask<R> Handle(IdentifiedCommand<T, R> request, CancellationToken cancellationToken) { ... }
+}
+
+public class ShipOrderIdentifiedCommand : IdentifiedCommand<ShipOrderCommand, bool>, ICommand<bool>
+{
+    public ShipOrderIdentifiedCommand(ShipOrderCommand command, Guid id) : base(command, id) { }
+}
+
+public class ShipOrderIdentifiedCommandHandler : IdentifiedCommandHandler<ShipOrderCommand, bool>, ICommandHandler<ShipOrderIdentifiedCommand, bool>
+{
+    public ShipOrderIdentifiedCommandHandler(ISender sender) : base(sender) { }
+
+    [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
+    public async ValueTask<bool> Handle(ShipOrderIdentifiedCommand request, CancellationToken cancellationToken)
+    {
+        return await base.Handle(request, cancellationToken);
+    }
+}
+```
+
+- **Only the closed use carries the Mediator interfaces.** The source generator registers every pipeline behaviour for every message type it finds, and it can't do that for an open generic type: an `ICommand<R>` on `IdentifiedCommand<T, R>` makes the application fail to compile. So the open request is a plain class and the open handler a plain abstract class. Each closed use is a message of its own, handled by its own handler, so any number of closed uses can share the same type arguments. Callers send the closed use, `await sender.Send(new ShipOrderIdentifiedCommand(command, id))`. The generic request itself can never be sent: a typed `Send` doesn't compile, and `Send((object)...)` fails with `InvalidMessageException`.
+- **Constraints by convention.** A generic parameter that types a single-valued property is treated as the wrapped request and constrained to `ICommand<R>` (`ICommand` when the wrapper returns nothing) or, on a Query, `IQuery<R>`, so the open handler can send it. Every other generic parameter, including one that types a collection, is unconstrained, so an open handler that sends a collection's items sends each as an `object`. The convention misreads a single-valued data payload: `SetSettingCommand<T>` with `Value : T` gets `where T : ICommand`, which compiles but can only be closed with a request type.
+- **Handlers.** The open handler is an `abstract` base class with a `protected` constructor and a `protected` `Handle`; its body is written like any other handler's, and holds the logic every closed use shares. The closed use's `Handle` starts as `return await base.Handle(...)`, and its body is yours, like any other handler's (`Body = Mode.Ignore`): it is where the closed use's own fields, such as a `RequestedBy` the base doesn't have, can be used before or after the call. Its constructor is Merge mode: when the open handler takes dependencies, add them to every closed handler's constructor and pass them to `base(...)`; that survives regeneration.
+- **Validators.** The generic Command gets a generic validator for its own fields. A closed use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>(...))`, so sending the closed use validates the inherited fields too.
+- **Hand-written closed uses** need the same shape: a non-generic subclass that adds `ICommand<R>` (or `IQuery<R>`), and a handler that subclasses the open handler and adds the handler interface. Keep them in their own file; in a generated file, mark the class `[IntentIgnore]`.
+- **Inheritance this module can't generate yet shows a designer warning:** inheriting a Command or Query that has no generic types, a Command or Query that inherits a generic one but declares generic types of its own, and chained inheritance.
+- **Invoking one from another element** is written by the agent, not generated; the `mediator-command-handler` and `mediator-query-handler` skills say how. Send the closed use, filling its inherited fields. Never send the generic request itself, even with its type arguments: Mediator only dispatches non-generic messages, so a Command or Query that invokes an open generic request shows a designer warning.
+- **Not yet supported:** exposing a generic Command or Query, or a closed use, as an HTTP endpoint.
+
+A Command or Query marked abstract generates an abstract class.
+
 ## The pipeline
 
 `MediatorConfiguration` sets `options.PipelineBehaviors` to a single literal array. The Mediator source generator reads that array at compile time, so the order is fixed and nothing else may insert, reorder or compute items. The behaviours live in the Infrastructure layer under `Dispatch/Behaviours`, beside the configuration that lists them, as Wolverine's middleware does. Outermost first:

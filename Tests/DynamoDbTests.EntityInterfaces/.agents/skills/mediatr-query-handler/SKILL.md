@@ -2,7 +2,7 @@
 name: mediatr-query-handler
 description: Implements business logic in MediatR query handler Handle methods. MUST load before creating or editing any query handler e.g. *QueryHandler.cs.
 template-id: Intent.Application.MediatR.QueryHandlerSkillTemplate
-contentHash: 817D6AD390CD262C115F1925E58C28CD4AAB495CBB2C3FA2C33C697FDF93E96D
+contentHash: C48D213285EAD738A3D9F075435D4D66DEEB1019C087D48D32581450153AEAD0
 ---
 # MediatR Query Handler
 
@@ -25,19 +25,27 @@ Fill in the `Handle` method of an existing query handler. Its signature is gener
 - Private helper methods in the handler are fine when they make filtering or mapping easier to read.
 - Before finishing, review your code against every rule in this skill, the sections below included.
 
+## Invoking a generic Query
+
+When the handler invokes a generic Query (one that declares generic types), or a closed use of one (a Query that inherits a generic one with type arguments):
+
+- Send the closed use, such as `GetOrderNameIdentifiedQuery`, through `ISender` like any request. Its constructor takes the inherited fields first, then its own; fill them all.
+- Never send the generic request itself, even with the type arguments the invocation carries (`IdentifiedQuery<GetOrderNameQuery, string>`). It isn't a MediatR request, so it doesn't compile. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Query and its closed uses
+
+- A generic Query's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public GetOrderNameIdentifiedQueryHandler(ISender sender) : base(sender)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call.
+
 ## Mapping (AutoMapper)
 
-- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO declares it in its own `Mapping(Profile)` (`IMapFrom<TEntity>`), anything else in a `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
+- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO has it in its `<Dto>Profile` class under `Mappings/<Aggregate>/`, anything else in another `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
 - Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapping is not a reason: add it.
 
 **Example**
 ```csharp
-// Generated DTO: the mapping is on the DTO, and MapToCustomerDto is generated with it
-public class CustomerDto : IMapFrom<Customer>
-{
-    public void Mapping(Profile profile) => profile.CreateMap<Customer, CustomerDto>();
-}
-
+// Generated DTO: Mappings/Customers/CustomerDtoProfile.cs holds the profile and MapToCustomerDto
 return customer.MapToCustomerDto(_mapper);
 
 // No mapping yet: Mappings/Customers/CustomerSummaryDtoProfile.cs

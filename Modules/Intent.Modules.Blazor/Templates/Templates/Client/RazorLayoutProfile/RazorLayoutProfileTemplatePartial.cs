@@ -19,7 +19,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutProfile
     /// A Razor template.
     /// </summary>
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public class RazorLayoutProfileTemplate : RazorTemplateBase<LayoutProfileMenuModel>, IRazorFileTemplate
+    public class RazorLayoutProfileTemplate : RazorTemplateBase<RegionModel>, IRazorFileTemplate
     {
         /// <inheritdoc cref="IntentTemplateBase.Id"/>
         [IntentManaged(Mode.Fully)]
@@ -29,7 +29,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutProfile
         /// Creates a new instance of <see cref="RazorLayoutProfileTemplate"/>.
         /// </summary>
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public RazorLayoutProfileTemplate(IOutputTarget outputTarget, LayoutProfileMenuModel model) : base(TemplateId, outputTarget, model)
+        public RazorLayoutProfileTemplate(IOutputTarget outputTarget, RegionModel model) : base(TemplateId, outputTarget, model)
         {
             RazorFile = IRazorFile.Create(this, $"{Model.InternalElement.ParentElement.Name}{Model.Name}")
                 .Configure(file =>

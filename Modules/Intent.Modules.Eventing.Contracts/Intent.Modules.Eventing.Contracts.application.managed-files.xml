@@ -23,6 +23,8 @@
   <file path="Templates/EventBusInterface/EventBusInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.Custom" />
   <file path="Templates/IntegrationCommand/IntegrationCommandTemplatePartial.cs" deviationsHash="48EDAD85E339F6DFE7444355575A8B28867DAB75F590FB10E3B73C14E10D2AD3" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/IntegrationCommand/IntegrationCommandTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Templates/IntegrationEventDataContract/IntegrationEventDataContractTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/IntegrationEventDataContract/IntegrationEventDataContractTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/IntegrationEventDto/IntegrationEventDtoTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/IntegrationEventDto/IntegrationEventDtoTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/IntegrationEventEnum/IntegrationEventEnumTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpStringInterpolationTemplate" />

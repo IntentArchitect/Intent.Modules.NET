@@ -9,6 +9,9 @@
   <parentFolderId>116c0e9c-8dce-4f7e-8053-e0c702720ae9</parentFolderId>
   <packageId>116c0e9c-8dce-4f7e-8053-e0c702720ae9</packageId>
   <packageName>RichDomain.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
   <stereotypes>
     <stereotype stereotypeDefinitionId="796ec2fb-cdb9-4f8e-b096-a4f72c7a7f93" name="Basic Auditing">
       <addedByDefault>false</addedByDefault>
@@ -257,7 +260,7 @@
     </childElement>
     <childElement id="35151843-f4f9-404c-b3a4-bae959276522" type="Class Constructor" typeId="dec2bd12-4699-4f45-8ec9-3b62dc692d2b">
       <name>Constructor</name>
-      <display>Person(firstName: string)</display>
+      <display>Person(FirstName: string)</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
@@ -278,8 +281,8 @@
       <metadata />
       <childElements>
         <childElement id="a5c9a25d-d20d-482d-9486-07de91ca1fbe" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>firstName</name>
-          <display>in : firstName: string</display>
+          <name>FirstName</name>
+          <display>in : FirstName: string</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="c68ea05d-8408-4130-af3c-8531e05383e1">
@@ -375,7 +378,7 @@
     </childElement>
     <childElement id="b7292af3-a48f-4a03-9147-2d650a24b2ea" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
       <name>UpdatePerson</name>
-      <display>UpdatePerson(firstName: string, department: Department): void</display>
+      <display>UpdatePerson(FirstName: string, Department: Department): void</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
@@ -404,8 +407,8 @@
       <metadata />
       <childElements>
         <childElement id="2e41779a-9a05-44c8-84f2-06313365ebb3" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>firstName</name>
-          <display>in : firstName: string</display>
+          <name>FirstName</name>
+          <display>in : FirstName: string</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="5d963ed8-945e-48fd-9730-865a54bc5d87">
@@ -435,8 +438,8 @@
           <childElements />
         </childElement>
         <childElement id="d1cb7628-b449-4d52-aeba-28de8972e146" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>department</name>
-          <display>in : department: Department</display>
+          <name>Department</name>
+          <display>in : Department: Department</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="3e8fae8c-a075-48b0-9e28-ea67b6a49c33">

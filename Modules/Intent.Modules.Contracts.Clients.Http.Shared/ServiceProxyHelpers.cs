@@ -105,6 +105,7 @@ public static class ServiceProxyHelpers
 
         const string callServiceOperationTypeId = "3e69085c-fa2f-44bd-93eb-41075fd472f8";
         const string uiCallServiceOperationTypeId = "fe5a5cd8-aabd-472f-8d42-f5c233e658dc";
+        const string uiProxyOperationTypeId = "240c07ea-70a8-4479-b5ee-b2f5476212d3";
 
         var localPackageIds = designers
             .SelectMany(x => x.Packages)
@@ -116,6 +117,14 @@ public static class ServiceProxyHelpers
             .Concat(designers.SelectMany(x => x.GetAssociationsOfType(uiCallServiceOperationTypeId)))
             .Where(x =>
             {
+                // A call made by a Modelers.UI 2.0 Proxy Operation belongs to that Proxy, which gets its own
+                // client (Intent.Blazor.HttpClients), so it doesn't also make an implicit one. Filtered per call:
+                // an operation also called directly from elsewhere still gets its implicit client.
+                if ((x.SourceEnd.TypeReference?.Element as IElement)?.SpecializationTypeId == uiProxyOperationTypeId)
+                {
+                    return false;
+                }
+
                 var targetElement = x.TargetEnd.TypeReference?.Element as IElement;
 
                 return targetElement?.Package.Id != null &&

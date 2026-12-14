@@ -53,13 +53,13 @@ namespace Intent.Modules.Application.Mediator.Templates.PerformanceBehaviour
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
                         var stopwatch = UseType("System.Diagnostics.Stopwatch");
                         method.AddStatement($"var started = {stopwatch}.GetTimestamp();", s => s.SeparatedFromNext());
-                        method.AddStatement("var response = await next(request, cancellationToken);", s => s.SeparatedFromNext());
+                        method.AddStatement("var response = await next(message, cancellationToken);", s => s.SeparatedFromNext());
                         method.AddStatement($"var elapsedMilliseconds = (long){stopwatch}.GetElapsedTime(started).TotalMilliseconds;", s => s.SeparatedFromNext());
 
                         method.AddIfStatement("elapsedMilliseconds > 500", elapsedIf =>
@@ -79,8 +79,8 @@ namespace Intent.Modules.Application.Mediator.Templates.PerformanceBehaviour
                             elapsedIf.AddIfStatement("_logRequestPayload", logIf =>
                             {
                                 logIf.AddStatement(hasIdentity
-                                    ? $@"_logger.LogWarning(""{appName} Long Running Request: {{Name}} ({{ElapsedMilliseconds}} milliseconds) {{@UserId}} {{@UserName}} {{@Request}}"", requestName, elapsedMilliseconds, user?.Id, user?.Name, request);"
-                                    : $@"_logger.LogWarning(""{appName} Long Running Request: {{Name}} ({{ElapsedMilliseconds}} milliseconds) {{@Request}}"", requestName, elapsedMilliseconds, request);");
+                                    ? $@"_logger.LogWarning(""{appName} Long Running Request: {{Name}} ({{ElapsedMilliseconds}} milliseconds) {{@UserId}} {{@UserName}} {{@Request}}"", requestName, elapsedMilliseconds, user?.Id, user?.Name, message);"
+                                    : $@"_logger.LogWarning(""{appName} Long Running Request: {{Name}} ({{ElapsedMilliseconds}} milliseconds) {{@Request}}"", requestName, elapsedMilliseconds, message);");
                             });
                             elapsedIf.AddElseStatement(@else =>
                             {

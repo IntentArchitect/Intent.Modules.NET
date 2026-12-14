@@ -60,25 +60,14 @@ public static class PersistenceUnitOfWork
       throw new ArgumentException("ServiceProviderVariableName must be provided when using ServiceProvider resolution strategy.");
     }
 
-    var chainOfResponsibilities = new Stack<ChainOfResponsibility>();
-
     config.WithAutomaticPersistUnitOfWork(template.ExecutionContext.GetSettings().GetUnitOfWorkSettings().AutomaticallyPersistUnitOfWork());
-    // Auto-detect and add providers to chain
-    AddCosmosDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddDynamoDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddDaprStateStoreToChain(template, constructor, config, chainOfResponsibilities);
-    AddMongoDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddTableStorageToChain(template, constructor, config, chainOfResponsibilities);
-    AddRedisOmToChain(template, constructor, config, chainOfResponsibilities);
-    AddDistributedCacheToChain(template, constructor, config, chainOfResponsibilities);
-    AddEntityFrameworkToChain(template, constructor, config, chainOfResponsibilities);
 
     ExecuteChainOfResponsibilities(
       block,
       template,
       new List<CSharpStatement> { invocationStatement },
       config,
-      chainOfResponsibilities);
+      BuildChain(template, constructor, config));
   }
 
   public static void ApplyUnitOfWorkImplementations(
@@ -101,25 +90,39 @@ public static class PersistenceUnitOfWork
       throw new ArgumentException("ServiceProviderVariableName must be provided when using ServiceProvider resolution strategy.");
     }
 
-    var chainOfResponsibilities = new Stack<ChainOfResponsibility>();
-
     config.WithAutomaticPersistUnitOfWork(template.ExecutionContext.GetSettings().GetUnitOfWorkSettings().AutomaticallyPersistUnitOfWork());
-    // Auto-detect and add providers to chain
-    AddCosmosDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddDynamoDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddDaprStateStoreToChain(template, constructor, config, chainOfResponsibilities);
-    AddMongoDbToChain(template, constructor, config, chainOfResponsibilities);
-    AddTableStorageToChain(template, constructor, config, chainOfResponsibilities);
-    AddRedisOmToChain(template, constructor, config, chainOfResponsibilities);
-    AddDistributedCacheToChain(template, constructor, config, chainOfResponsibilities);
-    AddEntityFrameworkToChain(template, constructor, config, chainOfResponsibilities);
 
     ExecuteChainOfResponsibilities(
       block,
       template,
       invocationStatements,
       config,
-      chainOfResponsibilities);
+      BuildChain(template, constructor, config));
+  }
+
+  private static Stack<ChainOfResponsibility> BuildChain(
+    ICSharpFileBuilderTemplate template,
+    CSharpConstructor constructor,
+    UnitOfWorkConfiguration config)
+  {
+    var dataStores = new Stack<ChainOfResponsibility>();
+    var outermost = new Stack<ChainOfResponsibility>();
+
+    // Auto-detect the providers. Each one also adds its constructor parameter, so this call order is the
+    // generated constructor's parameter order: keep it stable, or existing consumers' constructors change.
+    AddCosmosDbToChain(template, constructor, config, dataStores);
+    AddDynamoDbToChain(template, constructor, config, dataStores);
+    AddDaprStateStoreToChain(template, constructor, config, dataStores);
+    AddMongoDbToChain(template, constructor, config, dataStores);
+    AddTableStorageToChain(template, constructor, config, dataStores);
+    AddRedisOmToChain(template, constructor, config, dataStores);
+    // The distributed cache wraps every data store, so it is only written once all of them have saved.
+    AddDistributedCacheToChain(template, constructor, config, outermost);
+    AddEntityFrameworkToChain(template, constructor, config, dataStores);
+
+    // The first link pushed is the outermost, so the outermost links are pushed before the data stores.
+    // Enumerating a stack yields its newest link first, hence the Reverse to keep each stack's push order.
+    return new Stack<ChainOfResponsibility>(outermost.Reverse().Concat(dataStores.Reverse()));
   }
 
   public static void ApplyUnitOfWorkImplementations(
@@ -551,10 +554,9 @@ public static class PersistenceUnitOfWork
       {
         blockStack.Push(@using);
         next(blockStack);
-        if (config != null && config.AutomaticallyPersistUnitOfWork)
-        {
-          @using.AddStatement<IHasCSharpStatements, CSharpStatement>($"await {fieldOrVariable}.SaveChangesAsync({config.CancellationTokenExpression});", SeparatedFromPrevious);
-        }
+        // Always flushed, even when the data stores are not saved automatically: the handler saves them
+        // itself, and without this the cache writes queued inside the scope would be discarded on dispose.
+        @using.AddStatement<IHasCSharpStatements, CSharpStatement>($"await {fieldOrVariable}.SaveChangesAsync({config.CancellationTokenExpression});", SeparatedFromPrevious);
       });
     });
   }

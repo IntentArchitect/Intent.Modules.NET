@@ -1,3 +1,7 @@
+### Version 1.3.2
+
+- Fixed: Mapping a whole value onto a Domain `Data Contract` parameter or field, with nothing mapped underneath it (for example a Command field typed with the same Data Contract, mapped onto a constructor or operation parameter), generated `new Address(street: default, city: default, ...)` and silently dropped the value. It now passes the value through (`request.Address`).
+
 ### Version 1.3.1
 
 - Fixed: A "No mapping strategy matched" warning was logged for every query in an application with no mapping module installed, and it printed the whole method instead of its name. The warning is gone; the ProjectTo check still reports a missing mapping module as before.

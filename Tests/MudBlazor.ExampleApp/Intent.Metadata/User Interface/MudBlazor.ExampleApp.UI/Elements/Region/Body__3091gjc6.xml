@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="fb2c8b2b-e73f-4f36-bd79-63b718359dc6" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Body</name>
+  <display>Body</display>
+  <externalReference>31ad07d5-873d-4eac-b7a0-50caa709acd2</externalReference>
+  <isAbstract>false</isAbstract>
+  <order>2</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>40385617-a034-4086-8398-a20bfb2f4a3a</parentFolderId>
+  <packageId>11cdc31a-966a-4a9c-8796-a321cda740a4</packageId>
+  <packageName>MudBlazor.ExampleApp.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

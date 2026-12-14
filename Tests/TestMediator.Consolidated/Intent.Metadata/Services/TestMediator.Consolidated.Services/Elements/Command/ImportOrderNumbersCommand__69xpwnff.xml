@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="faa2725b-923c-4892-bfca-18bfc4a53666" type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9">
+  <name>ImportOrderNumbersCommand</name>
+  <display>ImportOrderNumbersCommand: int</display>
+  <typeReference id="a1071b62-2b07-49c6-a266-1d94daf9f7dd">
+    <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+    <typeName>int</typeName>
+    <typePackageName>Intent.Common.Types</typePackageName>
+    <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+  </typeReference>
+  <parentFolderId>8e83d5bf-6503-4089-b59f-99a6bf539d43</parentFolderId>
+  <packageId>6df87eec-50d0-42ad-bb13-e098a51beb34</packageId>
+  <packageName>TestMediator.Consolidated.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <children>
+    <association id="0aec259d-f6b3-4886-9235-eb3273b4b29c">
+      <sourceEnd id="64427261-3cc4-477b-b454-d8983f497227" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+        <display>: ImportOrderNumbersCommand</display>
+        <typeReference id="f8b76bb3-1407-4cfd-a274-31692f1cb15b">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="0aec259d-f6b3-4886-9235-eb3273b4b29c" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+        <name>base</name>
+        <display>extends BatchCommand&lt;int&gt;</display>
+        <typeReference id="98fb6c83-1b90-468f-9925-ed59403a448a">
+          <typeId>d4430373-492d-41be-8268-376bdb489fe9</typeId>
+          <typeName>BatchCommand</typeName>
+          <typePackageName>TestMediator.Consolidated.Services</typePackageName>
+          <typePackageId>6df87eec-50d0-42ad-bb13-e098a51beb34</typePackageId>
+          <genericTypeParameters>
+            <genericTypeParameter id="6dbe6b0b-ca68-4383-b0ca-6458451d5e7b">
+              <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+              <typeName>int</typeName>
+              <genericTypeId>b78ec3e8-2865-4c01-8d28-b729cf4ee698</genericTypeId>
+              <typePackageName>Intent.Common.Types</typePackageName>
+              <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            </genericTypeParameter>
+          </genericTypeParameters>
+        </typeReference>
+      </targetEnd>
+      <associationType>Generalization</associationType>
+      <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+    </association>
+  </children>
+</class>

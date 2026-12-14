@@ -2,7 +2,7 @@
 name: mediator-domain-event-handler
 description: Implements the whole body of a Mediator domain event handler from the interactions modelled under each handled domain event. MUST load before creating, editing or revisiting any domain event handler e.g. *DomainEventHandler.cs or *Handler.cs implementing INotificationHandler, and after any Software Factory run that generates a new domain event handler stub.
 template-id: Intent.Application.Mediator.DomainEvents.DomainEventHandlerSkill
-contentHash: 4E1559E4D5842B7E7142D727F14955B3BA7CE326E4C972BB3F102F88D1102B29
+contentHash: 5E51ADC24798BABE748F1600AF894A59B79A61B28670D029AAE526907EA3A153
 ---
 # Mediator Domain Event Handler
 
@@ -51,25 +51,3 @@ Field mappings are not modelled. Ignore any minimal mapping or missing-mapping w
 - `Include` and `ThenInclude` are Infrastructure-only. Owned children load with their parent, and lazy loading with proxies is enabled, so navigation properties load when accessed. If that would mean many lazy loads, move the loading into a repository method.
 - Do not call `SaveChangesAsync`: the handler runs inside the save that raised the event, and that save writes your changes too. Remove any such call you find in a handler you review.
 - Do not call the repository's `Update`. EF tracks the entities it loaded, so changing their properties is enough. Call `Add` or `Remove` only to insert or delete, and remove any `Update` call you find on an entity loaded from a repository.
-
-## Mapping (AutoMapper)
-
-- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO declares it in its own `Mapping(Profile)` (`IMapFrom<TEntity>`), anything else in a `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
-- Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapping is not a reason: add it.
-
-**Example**
-```csharp
-// Generated DTO: the mapping is on the DTO, and MapToCustomerDto is generated with it
-public class CustomerDto : IMapFrom<Customer>
-{
-    public void Mapping(Profile profile) => profile.CreateMap<Customer, CustomerDto>();
-}
-
-return customer.MapToCustomerDto(_mapper);
-
-// No mapping yet: Mappings/Customers/CustomerSummaryDtoProfile.cs
-public class CustomerSummaryDtoProfile : Profile
-{
-    public CustomerSummaryDtoProfile() => CreateMap<Customer, CustomerSummaryDto>();
-}
-```

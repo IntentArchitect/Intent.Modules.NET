@@ -25,7 +25,7 @@
   <childElements>
     <childElement id="b3d3cf36-22bf-4ec8-9661-ecf895597ccb" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
       <name>SearchCustomer</name>
-      <display>SearchCustomer(searchTerm: string): Customer[*]</display>
+      <display>SearchCustomer(SearchTerm: string): Customer[*]</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
@@ -51,8 +51,8 @@
       <metadata />
       <childElements>
         <childElement id="d1e3d87c-678e-4d9b-be3a-5518a8407984" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>searchTerm</name>
-          <display>in : searchTerm: string</display>
+          <name>SearchTerm</name>
+          <display>in : SearchTerm: string</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="f3b2c8fb-51bc-4dee-9150-e65ad4bad0e0">
@@ -78,7 +78,7 @@
     </childElement>
     <childElement id="0af59c7c-47a4-445c-818c-c41999e8b20b" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
       <name>GetCustomerSummaries</name>
-      <display>GetCustomerSummaries(searchTerm: string): CustomerSummaryDataContract[*]</display>
+      <display>GetCustomerSummaries(SearchTerm: string): CustomerSummaryDataContract[*]</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
@@ -104,8 +104,8 @@
       <metadata />
       <childElements>
         <childElement id="574120ee-1c66-40d9-b64c-25d1aada4bf7" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>searchTerm</name>
-          <display>in : searchTerm: string</display>
+          <name>SearchTerm</name>
+          <display>in : SearchTerm: string</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="d2b9728b-197c-4829-a285-e028953c417f">
@@ -121,6 +121,66 @@
           </typeReference>
           <isMapped>false</isMapped>
           <parentFolderId>0af59c7c-47a4-445c-818c-c41999e8b20b</parentFolderId>
+          <packageId>9a5e6c92-e3e2-4407-9066-baaed0bc87ee</packageId>
+          <packageName>Dapper.Tests.Domain</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="1da5199d-604d-4e43-b07c-b278fa965ce0" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
+      <comment>Probe for parameter casing: PascalCase parameter on a [Stored Procedure] operation.</comment>
+      <name>DeactivateCustomers</name>
+      <display>DeactivateCustomers(SearchTerm: string): void</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-manually</sort-children>
+      <genericTypes />
+      <typeReference id="c55426b9-c92e-481d-83af-97a7e75e32b3">
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>a6fcda9c-e793-473c-bea2-7fa02ae38d2b</parentFolderId>
+      <packageId>9a5e6c92-e3e2-4407-9066-baaed0bc87ee</packageId>
+      <packageName>Dapper.Tests.Domain</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="f40ff84c-68ad-405f-bda0-1237dd15fc92" name="Stored Procedure">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modules.Modelers.Domain.StoredProcedures</definitionPackageName>
+          <definitionPackageId>e3eb7873-c66f-4636-a7c8-8cb1f7b34d71</definitionPackageId>
+          <properties>
+            <property name="4e2a3f58-6b6e-43c5-9398-f9c3fde593f6" display="Name in Schema" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="6c8e8fdd-23a9-44a7-b9b6-b4c6805b0717" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>SearchTerm</name>
+          <display>in : SearchTerm: string</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="0e560696-8656-465a-86a5-1c651d3c72c8">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>1da5199d-604d-4e43-b07c-b278fa965ce0</parentFolderId>
           <packageId>9a5e6c92-e3e2-4407-9066-baaed0bc87ee</packageId>
           <packageName>Dapper.Tests.Domain</packageName>
           <stereotypes />

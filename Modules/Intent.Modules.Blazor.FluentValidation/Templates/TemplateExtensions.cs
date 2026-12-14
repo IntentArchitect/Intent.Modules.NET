@@ -14,12 +14,12 @@ namespace Intent.Modules.Blazor.FluentValidation.Templates
 {
     public static class TemplateExtensions
     {
-        public static string GetModelDefinitionValidatorName<T>(this IIntentTemplate<T> template) where T : ModelDefinitionModel
+        public static string GetModelDefinitionValidatorName<T>(this IIntentTemplate<T> template) where T : ContractModel
         {
             return template.GetTypeName(ModelDefinitionValidatorTemplate.TemplateId, template.Model);
         }
 
-        public static string GetModelDefinitionValidatorName(this IIntentTemplate template, ModelDefinitionModel model)
+        public static string GetModelDefinitionValidatorName(this IIntentTemplate template, ContractModel model)
         {
             return template.GetTypeName(ModelDefinitionValidatorTemplate.TemplateId, model);
         }

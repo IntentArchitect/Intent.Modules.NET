@@ -4,11 +4,11 @@
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#b4c2413f-4f64-4e91-9c9b-2f17150dab68</correlationId>
       <path>Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplatePartial.cs</path>
-      <count>1</count>
+      <count>2</count>
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-11-24T09:46:13.0835145Z</updatedAt>
-      <deviationsHash>757233FD7F1C60FF1A21A19B1116C3AE7C207E30217E2C1C4FF37D10CF39D8AC</deviationsHash>
+      <updatedAt>2026-11-30T11:07:18.5873309Z</updatedAt>
+      <deviationsHash>442573A7681081452B81ED55F655A95BC324931548D81777DDFBED4921655A73</deviationsHash>
     </file>
   </files>
   <customFiles>

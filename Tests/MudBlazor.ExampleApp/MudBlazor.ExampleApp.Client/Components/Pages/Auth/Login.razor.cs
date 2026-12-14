@@ -17,7 +17,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Auth
         {
         }
 
-        private async Task OnLoginClicked()
+        private async void OnLoginClicked()
         {
             await _form!.Validate();
             if (!_form.IsValid)

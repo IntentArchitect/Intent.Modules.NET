@@ -1,9 +1,11 @@
 @page "/Account/LoginWith2fa"
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<LoginWith2fa> Logger
+@attribute [AllowAnonymous]
 
 <PageTitle>Login With 2FA</PageTitle>
 

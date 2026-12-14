@@ -16,7 +16,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerDialog
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class RazorServerDialogTemplateRegistration : FilePerModelTemplateRegistration<ComponentModel>
+    public class RazorServerDialogTemplateRegistration : FilePerModelTemplateRegistration<DialogModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -28,16 +28,16 @@ namespace Intent.Modules.Blazor.Templates.Templates.Server.RazorServerDialog
         public override string TemplateId => RazorServerDialogTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ComponentModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, DialogModel model)
         {
             return new RazorServerDialogTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ComponentModel> GetModels(IApplication application)
+        public override IEnumerable<DialogModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application).GetComponentModels()
-                .Where(model => model.HasRenderOnServer() && model.HasDialog());
+            return _metadataManager.UserInterface(application).GetDialogModels()
+                .Where(model => model.HasRenderOnServer());
         }
     }
 }

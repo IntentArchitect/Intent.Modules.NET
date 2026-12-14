@@ -1,0 +1,75 @@
+{
+  "id": "intent.core",
+  "version": "1.0.0",
+  "description": "Structure kinds, in every language's terms; each language's profile is its own pack's",
+  "languages": [],
+  "kinds": [
+    { "kind": "type.exists", "label": "type", "valueType": "presence", "comparer": "presence", "stated": "always", "existence": true },
+    { "kind": "type.kind", "label": "kind", "valueType": "set", "comparer": "within", "stated": "always" },
+    { "kind": "type.abstract", "label": "abstract", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "type.namespace", "label": "namespace", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "type.file", "label": "file", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "type.base", "label": "required base type", "valueType": "set", "comparer": "subset", "stated": "always" },
+    { "kind": "type.generalization", "label": "base class", "valueType": "text", "comparer": "exact", "stated": "always" },
+    { "kind": "type.location", "label": "location", "valueType": "text", "comparer": "exact", "stated": "always" },
+    { "kind": "type.marker", "label": "marker", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "type.generics", "label": "type parameters", "valueType": "list", "comparer": "list", "stated": "always" },
+    { "kind": "type.registered", "label": "registration", "valueType": "presence", "comparer": "presence", "stated": "always", "existence": true },
+    { "kind": "file.exists", "label": "file", "valueType": "presence", "comparer": "presence", "stated": "always", "existence": true },
+    { "kind": "member.wireName", "label": "serialized name", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "enum.literals", "label": "literals", "valueType": "list", "comparer": "subsequence", "stated": "always" },
+    { "kind": "member.exists", "label": "member", "valueType": "presence", "comparer": "presence", "stated": "always", "existence": true },
+    { "kind": "member.type", "label": "type", "valueType": "type", "comparer": "type", "stated": "always" },
+    { "kind": "member.nullable", "label": "nullable", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "member.static", "label": "static", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "member.backingField", "label": "backing field", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "operation.returns", "label": "return type", "valueType": "type", "comparer": "type", "stated": "always" },
+    { "kind": "operation.nullable", "label": "return nullable", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "operation.parameters", "label": "parameters", "valueType": "list", "comparer": "type", "stated": "always" },
+    { "kind": "parameter.type", "label": "parameter type", "valueType": "type", "comparer": "type", "stated": "always" },
+    { "kind": "parameter.nullable", "label": "parameter nullable", "valueType": "bool", "comparer": "exact", "stated": "always" },
+    { "kind": "parameter.default", "label": "parameter default", "valueType": "text", "comparer": "exact", "stated": "whenSet" },
+    { "kind": "enum.literal.value", "label": "literal value", "valueType": "number", "comparer": "number", "stated": "whenSet" }
+  ],
+  "vocabulary": {
+    "Domain": {
+      "nonClaims": [
+        { "for": { "element": "Folder" }, "reason": "Folders organise the model; what is in them is checked." },
+        { "for": { "element": "Diagram" }, "reason": "A diagram is a view of the model, not a statement about the code." },
+        { "for": { "element": "Comment" }, "reason": "Documentation." },
+        { "for": { "element": "Type-Definition" }, "reason": "Names a type from outside the model, such as a library's, for members to use; every member typed by it is checked." }
+      ]
+    },
+    "Services": {
+      "nonClaims": [
+        { "for": { "element": "Folder" }, "reason": "Folders organise the model; what is in them is checked." },
+        { "for": { "element": "Diagram" }, "reason": "A diagram is a view of the model, not a statement about the code." },
+        { "for": { "element": "Comment" }, "reason": "Documentation." },
+        { "for": { "element": "Type-Definition" }, "reason": "Names a type from outside the model, such as a library's, for members to use; every member typed by it is checked." }
+      ]
+    },
+    "User Interface": {
+      "nonClaims": [
+        { "for": { "element": "Diagram" }, "reason": "A diagram is a view of the model, not a statement about the code." },
+        { "for": { "element": "Comment" }, "reason": "Documentation." },
+        { "for": { "element": "Type-Definition" }, "reason": "Names a type from outside the model, such as a library's, for members to use; every member typed by it is checked." }
+      ]
+    },
+    "Codebase Structure": {
+      "nonClaims": [
+        { "for": { "element": "Folder" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
+        { "for": { "element": "Template Output" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
+        { "for": { "element": "Output Anchor" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
+        { "for": { "element": "Visual Studio Solution" }, "reason": "Where the Software Factory writes generated files; it manages the solution itself." },
+        { "for": { "element": "Solution Folder" }, "reason": "Where the Software Factory writes generated files; it manages the solution itself." },
+        { "for": { "element": "C# Project (.NET)" }, "reason": "Where the Software Factory writes generated files; it manages the project file itself." },
+        { "for": { "element": "File Classifications" }, "reason": "Review importance for Change Review, not a statement about the code." },
+        { "for": { "element": "File Classification" }, "reason": "Review importance for Change Review, not a statement about the code." },
+        { "for": { "stereotype": "Folder Options" }, "reason": "How the Software Factory names namespaces for generated files." },
+        { "for": { "stereotype": "Output Anchor Settings" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
+        { "for": { "stereotype": "Template Output Settings" }, "reason": "Where the Software Factory writes generated files; it manages those itself." },
+        { "for": { "stereotype": "File Classification" }, "reason": "Review importance for Change Review, not a statement about the code." }
+      ]
+    }
+  }
+}

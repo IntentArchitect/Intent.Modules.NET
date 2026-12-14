@@ -18,16 +18,15 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.DialogCodeBehind
 {
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public partial class DialogCodeBehindTemplate : CSharpTemplateBase<ComponentModel>, ICSharpFileBuilderTemplate
+    public partial class DialogCodeBehindTemplate : CSharpTemplateBase<DialogModel>, ICSharpFileBuilderTemplate
     {
         public const string TemplateId = "Intent.Blazor.Templates.Client.DialogCodeBehindTemplate";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public DialogCodeBehindTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public DialogCodeBehindTemplate(IOutputTarget outputTarget, DialogModel model) : base(TemplateId, outputTarget, model)
         {
             AddTypeSource(TemplateId);
-            AddTypeSource(TemplateRoles.Domain.Enum);
-            AddTypeSource("Intent.Blazor.HttpClients.EnumContract");
+            TemplateHelper.AddEnumTypeSources(this);
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .WithFileExtension("razor.cs")

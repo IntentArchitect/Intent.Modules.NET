@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="765d2f55-34d0-4328-a792-867e88ef7a74" type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9">
+  <name>RetryAuditPingCommand</name>
+  <display>RetryAuditPingCommand: void</display>
+  <typeReference id="d9a9e7df-70e5-445c-b3db-3c7c53602e97" />
+  <parentFolderId>c6d87289-7e4e-4dab-a1cc-4be477e64f86</parentFolderId>
+  <packageId>9d0412d0-a390-4560-93c3-37636d3d83f6</packageId>
+  <packageName>TestMediator.Publisher.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <children>
+    <association id="9cce8885-39cb-4ecc-852b-204e005167d7">
+      <sourceEnd id="d8a23527-af7d-4b40-9690-2318fc5d6674" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+        <display>: RetryAuditPingCommand</display>
+        <typeReference id="6e5b28ef-eace-4c24-8ea3-81d366430ee5">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="9cce8885-39cb-4ecc-852b-204e005167d7" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+        <name>base</name>
+        <display>extends RetryCommand&lt;AuditPingCommand&gt;</display>
+        <typeReference id="a6945eaf-84ce-4019-a52a-49fb89404055">
+          <typeId>9c08960c-323a-4ec0-8f84-1d0583760eb4</typeId>
+          <typeName>RetryCommand</typeName>
+          <typePackageName>TestMediator.Publisher.Services</typePackageName>
+          <typePackageId>9d0412d0-a390-4560-93c3-37636d3d83f6</typePackageId>
+          <genericTypeParameters>
+            <genericTypeParameter id="53f2454f-9a7f-4174-b1a6-d43df10c0fd1">
+              <typeId>0a69f92f-77da-41d4-8f1a-056908f097b3</typeId>
+              <typeName>AuditPingCommand</typeName>
+              <genericTypeId>fb1f46cb-a4dc-466d-9ed2-26c2fe17e344</genericTypeId>
+              <typePackageName>TestMediator.Publisher.Services</typePackageName>
+              <typePackageId>9d0412d0-a390-4560-93c3-37636d3d83f6</typePackageId>
+            </genericTypeParameter>
+          </genericTypeParameters>
+        </typeReference>
+      </targetEnd>
+      <associationType>Generalization</associationType>
+      <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+    </association>
+  </children>
+</class>

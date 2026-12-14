@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using Intent.Engine;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
+using Intent.Modules.Application.Cqrs.Shared;
 using Intent.Modules.Application.DependencyInjection.MediatR;
 using Intent.Modules.Application.MediatR.Settings;
 using Intent.Modules.Application.MediatR.Templates.CommandHandler;
@@ -41,9 +42,19 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandModels
             AddTypeSource(TemplateRoles.Domain.Enum);
             AddTypeSource(TemplateRoles.Application.Contracts.Enum);
             SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
+            // After the List formatter, so a Data Contract collection prints as List<T> like the handler's return type
+            AddTypeSource(TemplateRoles.Domain.DataContract);
             AddTypeSource(TemplateRoles.Application.Contracts.Dto);
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Dto);
             AddTypeSource(TemplateRoles.Application.Contracts.Clients.Enum);
+
+            var closedUse = CqrsGenericRequestHelpers.GetClosedUse(model.InternalElement);
+            if (closedUse != null)
+            {
+                // The base request and its type arguments are Commands or Queries
+                AddTypeSource(TemplateId);
+                AddTypeSource(QueryModels.QueryModelsTemplate.TemplateId);
+            }
 
             CSharpFile = new CSharpFile($"{this.GetCommandNamespace()}", $"{this.GetCommandFolderPath()}")
                 .AddUsing("MediatR")
@@ -52,11 +63,35 @@ namespace Intent.Modules.Application.MediatR.Templates.CommandModels
                     @class.RepresentsModel(model);
                     @class.TryAddXmlDocComments(Model.InternalElement);
                     CqrsTemplateHelpers.AddAuthorization(this, @class, Model.InternalElement);
-                    @class.ImplementsInterface(Model.TypeReference.Element != null ? $"IRequest<{GetTypeName(Model.TypeReference)}>" : "IRequest");
-                    @class.ImplementsInterface(this.GetCommandInterfaceName());
+                    if (Model.InternalElement.IsAbstract)
+                    {
+                        @class.Abstract();
+                    }
+
+                    if (closedUse != null)
+                    {
+                        @class.WithBaseType(GetTypeName(closedUse.BaseTypeReference));
+                    }
+                    else
+                    {
+                        CqrsGenericRequestHelpers.AddGenericParameters(this, @class, Model.InternalElement, CqrsGenericConstraintRules.MediatR);
+                    }
+
+                    // A generic Command carries no MediatR interface; its closed uses do, so each is a request of its own
+                    // that only its own handler handles (see CqrsGenericRequestHelpers.IsGeneric).
+                    if (!CqrsGenericRequestHelpers.IsGeneric(Model.InternalElement))
+                    {
+                        var responseType = CqrsGenericRequestHelpers.GetResponseTypeName(this, Model.InternalElement);
+                        @class.ImplementsInterface(responseType != null ? $"IRequest<{responseType}>" : "IRequest");
+                        @class.ImplementsInterface(this.GetCommandInterfaceName());
+                    }
 
                     @class.AddConstructor();
                     var ctor = @class.Constructors.First();
+                    if (closedUse != null)
+                    {
+                        CqrsGenericRequestHelpers.AddBaseConstructorParameters(this, ctor, closedUse);
+                    }
 
                     // get the last property which has no value. All items occuring before this cannot have a default value set in the constructor
                     var lastNonNullable = Model.Properties.LastOrDefault(p => string.IsNullOrEmpty(p.Value))?.InternalElement.Order ?? 0;

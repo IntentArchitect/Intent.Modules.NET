@@ -1,3 +1,7 @@
+### Version 7.2.2
+
+- Improvement: Controller actions for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
+
 ### Version 7.2.1
 
 - Fixed: A GET or QUERY endpoint with no return type now documents 204 No Content (previously 200) in its response annotations, matching what it returns.

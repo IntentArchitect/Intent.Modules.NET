@@ -61,7 +61,7 @@
   <file path="Blazor.InteractiveAuto.Jwt.Client/Layout/AppUserMenu.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.UserMenuDefaultClientStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveAuto.Jwt.Client/Layout/AppUserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.UserMenuDefaultClientStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveAuto.Jwt.Client/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="Blazor.InteractiveAuto.Jwt.Client/Layout/MainLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
+  <file path="Blazor.InteractiveAuto.Jwt.Client/Layout/MainLayout.razor.cs" deviationsHash="9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
   <file path="Blazor.InteractiveAuto.Jwt.Client/Program.cs" templateId="Intent.Blazor.Templates.Client.ProgramTemplate" />
   <file path="Blazor.InteractiveAuto.Jwt.Client/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
   <file path="Blazor.InteractiveAuto.Jwt.Client/_Imports.razor" templateId="Intent.Blazor.Templates.Client.ClientImportsRazorTemplate" />

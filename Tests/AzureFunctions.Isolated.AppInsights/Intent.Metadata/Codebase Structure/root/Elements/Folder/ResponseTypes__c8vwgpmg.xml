@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e2a34ca3-ac07-46af-8c2b-041a77493722" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>ResponseTypes</name>
+  <display>ResponseTypes</display>
+  <parentFolderId>4bc76d19-7b0a-4186-8883-7f51578cd457</parentFolderId>
+  <packageId>2f20fa3a-5e69-41c3-bd38-57081d13fc07</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="a261099c-f010-43b8-a606-cbd8e07002e4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.AzureFunctions.ReturnTypes.JsonResponse</name>
+      <display>Intent.AzureFunctions.ReturnTypes.JsonResponse</display>
+      <externalReference>Intent.AzureFunctions</externalReference>
+      <parentFolderId>e2a34ca3-ac07-46af-8c2b-041a77493722</parentFolderId>
+      <packageId>2f20fa3a-5e69-41c3-bd38-57081d13fc07</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

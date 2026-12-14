@@ -20,13 +20,13 @@ namespace TestMediator.Consolidated.Infrastructure.Dispatch.Behaviours
             _logRequestPayload = configuration.GetValue<bool?>("CqrsSettings:LogRequestPayload") ?? false;
         }
 
-        protected override ValueTask Handle(TRequest request, CancellationToken cancellationToken)
+        protected override ValueTask Handle(TRequest message, CancellationToken cancellationToken)
         {
             var requestName = typeof(TRequest).Name;
 
             if (_logRequestPayload)
             {
-                _logger.LogInformation("TestMediator.Consolidated Request: {Name} {@Request}", requestName, request);
+                _logger.LogInformation("TestMediator.Consolidated Request: {Name} {@Request}", requestName, message);
             }
             else
             {

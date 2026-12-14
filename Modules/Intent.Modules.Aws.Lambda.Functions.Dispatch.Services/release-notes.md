@@ -1,3 +1,7 @@
+### Version 1.0.4
+
+- Fixed: With `Intent.AspNetCore.DistributedCaching` installed alongside Cosmos DB, DynamoDB, Dapr state, MongoDB, Table Storage or Redis OM, queued distributed cache writes ran before those stores saved. The cache's unit of work is now the outermost one, so it writes only after every data store has saved.
+
 ### Version 1.0.3
 
 - Improvement: Prevent `CancellationToken` automatically applied with `Asyncronous` stereotype applied with `No Cancellation Token` set to true.

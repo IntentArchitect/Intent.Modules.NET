@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using BlazorStandalone.Client.Components.Services;
 using Intent.RoslynWeaver.Attributes;
@@ -10,7 +11,7 @@ using Microsoft.JSInterop;
 
 namespace BlazorStandalone.Client.Components.Layout
 {
-    public partial class MainLayout
+    public partial class MainLayout : IDisposable
     {
         [Inject]
         public ThemeService _themeService { get; set; } = default!;
@@ -18,7 +19,8 @@ namespace BlazorStandalone.Client.Components.Layout
         public IJSRuntime JS { get; set; } = default!;
         [CascadingParameter]
         public HttpContext? HttpContext { get; set; }
-        private bool IsDarkMode => HttpContext is not null ? !(HttpContext.Request.Cookies.TryGetValue("theme", out var theme) && theme == "light") : _themeService.IsDark;
+        [IntentManaged(Mode.Fully)]
+        private bool IsDarkMode => _themeService.IsDark;
 
         public void Dispose()
         {

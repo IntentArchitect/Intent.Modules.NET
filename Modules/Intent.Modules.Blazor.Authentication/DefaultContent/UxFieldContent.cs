@@ -15,7 +15,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class UxFieldContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             return """
                 @* Form field: label above + filled shell with an optional leading icon.

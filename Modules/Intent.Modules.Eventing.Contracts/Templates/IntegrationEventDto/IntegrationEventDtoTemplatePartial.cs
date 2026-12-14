@@ -11,6 +11,7 @@ using Intent.Modules.Common.CSharp.TypeResolvers;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.Types.Api;
 using Intent.Modules.Constants;
+using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDataContract;
 using Intent.Modules.Eventing.Contracts.Templates.IntegrationEventEnum;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
@@ -32,6 +33,8 @@ namespace Intent.Modules.Eventing.Contracts.Templates.IntegrationEventDto
             AddTypeSource(TemplateId);
             AddTypeSource(IntegrationEventEnumTemplate.TemplateId);
             AddTypeSource(TemplateRoles.Domain.Enum);
+            AddTypeSource(IntegrationEventDataContractTemplate.TemplateId);
+            AddTypeSource(TemplateRoles.Domain.DataContract);
 
             var classNamespace = Model.InternalElement.Package.Name.ToCSharpNamespace();
             var extendedNamespace = Model.GetParentFolders().Where(x =>

@@ -15,7 +15,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.FluentValidation.Templates.ModelDefinitionValidator
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class ModelDefinitionValidatorTemplateRegistration : FilePerModelTemplateRegistration<ModelDefinitionModel>
+    public class ModelDefinitionValidatorTemplateRegistration : FilePerModelTemplateRegistration<ContractModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -27,15 +27,18 @@ namespace Intent.Modules.Blazor.FluentValidation.Templates.ModelDefinitionValida
         public override string TemplateId => ModelDefinitionValidatorTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ModelDefinitionModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ContractModel model)
         {
             return new ModelDefinitionValidatorTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ModelDefinitionModel> GetModels(IApplication application)
+        public override IEnumerable<ContractModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application).GetModelDefinitionModels();
+            // Every Contract, including one nested in a Page, Dialog or Component. Intent.Blazor emits a nested Contract
+            // as a nested class in that screen's code-behind rather than a file of its own, and the validator still
+            // resolves it (e.g. AbstractValidator<MyPage.MyModel>). Do not narrow this to Blazor's own Contract filter.
+            return _metadataManager.UserInterface(application).GetContractModels();
         }
     }
 }

@@ -1,5 +1,7 @@
 using Intent.RoslynWeaver.Attributes;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using MudBlazor.ExampleApp.Client.Common;
 using MudBlazor.ExampleApp.Client.Components.Services;
 using MudBlazor.Services;
 
@@ -20,6 +22,8 @@ namespace MudBlazor.ExampleApp.Client
             builder.Services.AddAuthorizationCore();
 
             builder.Services.AddMudServices();
+
+            builder.Services.AddScoped<AuthenticationStateProvider, AnonymousAuthenticationStateProvider>();
 
             builder.Services.AddSingleton<ThemeService>();
 

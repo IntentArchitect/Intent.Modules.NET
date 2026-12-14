@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.intentarchitect.com/driftengine/fixture-model.schema.json",
+  "title": "Fixture model",
+  "description": "A case's `model` block: Intent model data the test harness turns into Intent's model objects (acceptance-suite.md, The model block).",
+  "type": "object",
+  "required": ["designers"],
+  "additionalProperties": false,
+  "properties": {
+    "designers": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/designer" }
+    },
+    "references": {
+      "description": "Each designer's packages another application owns, which this application's designers reference: read for what they say and linked to, never claimed on.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/designer" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+([-.][a-z0-9]+)*$" },
+    "designer": {
+      "type": "object",
+      "required": ["packages"],
+      "additionalProperties": false,
+      "properties": {
+        "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
+        "associations": { "type": "array", "items": { "$ref": "#/$defs/association" } }
+      }
+    },
+    "package": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "description": "The package's specialization, such as Root Folder; defaults to the designer's package type" },
+        "application": { "type": "string", "minLength": 1, "description": "The application the package belongs to; defaults to the application being checked" },
+        "referenced": { "type": "boolean", "description": "true: a package referenced from another application (application names it)" },
+        "stereotypeDefinitions": { "type": "boolean", "description": "false: the application being checked doesn't have the definitions of this package's stereotypes (their module isn't installed in it), so Intent gives only their stored values, and reading their typed properties throws" },
+        "appliedByDesigner": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "Stereotypes, by name, whose definitions the designer applies by itself (Apply Mode Always), as Service Registration Settings on a Domain Service is; others are applied manually" },
+        "stereotypes": { "$ref": "#/$defs/stereotypes" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "type", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "comment": { "type": "string" },
+        "stereotypes": { "$ref": "#/$defs/stereotypes" },
+        "typeRef": { "$ref": "#/$defs/typeRef" },
+        "abstract": { "type": "boolean" },
+        "static": { "type": "boolean" },
+        "generalization": { "$ref": "#/$defs/id" },
+        "genericTypes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The element's generic type parameters, in order" },
+        "mappedTo": { "$ref": "#/$defs/id", "description": "The element this one is mapped to, in any designer" },
+        "value": { "type": ["string", "number"], "description": "An enum literal's value, or a parameter's default" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+      }
+    },
+    "typeRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["type"] }, { "required": ["element"] }, { "required": ["genericParameter"] }],
+      "properties": {
+        "type": { "type": "string", "description": "An Intent primitive: string, int, long, decimal, bool, datetime, date, guid, binary, …" },
+        "element": { "$ref": "#/$defs/id" },
+        "genericParameter": { "type": "string", "minLength": 1, "description": "A generic type parameter of the owning element (its genericTypes), which Intent gives as a 'Generic Type', not an element" },
+        "nullable": { "type": "boolean" },
+        "collection": { "type": "boolean" },
+        "arguments": { "type": "array", "items": { "$ref": "#/$defs/typeRef" } },
+        "unloadable": { "type": "boolean", "description": "Intent can't load the type and throws reading it, as its loader does for an operation's return type that is a generic type the operation declares itself" }
+      }
+    },
+    "elementRef": {
+      "type": "object",
+      "required": ["ref"],
+      "additionalProperties": false,
+      "description": "A stereotype property holding an element (an element lookup): the element's id, in any designer",
+      "properties": { "ref": { "$ref": "#/$defs/id" } }
+    },
+    "stereotypes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            { "type": ["string", "number", "boolean", "null"] },
+            { "$ref": "#/$defs/elementRef" },
+            { "type": "array", "items": { "type": "string" } },
+            { "type": "array", "items": { "$ref": "#/$defs/elementRef" } },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "not": { "required": ["ref"] },
+                "additionalProperties": {
+                  "anyOf": [
+                    { "type": ["string", "number", "boolean", "null", "array"] },
+                    { "$ref": "#/$defs/elementRef" }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "association": {
+      "type": "object",
+      "required": ["id", "type", "source", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "type": "string" },
+        "stereotypes": { "$ref": "#/$defs/stereotypes" },
+        "source": { "$ref": "#/$defs/end" },
+        "target": { "$ref": "#/$defs/end" }
+      }
+    },
+    "end": {
+      "type": "object",
+      "required": ["element"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "A source end's own id, for a claim on it (a two-way Navigation's way back). A target end's id is its association's" },
+        "element": { "$ref": "#/$defs/id", "description": "The element at this end; or an association's id, meaning that association's target end, which Intent lets interactions start from" },
+        "name": { "type": "string" },
+        "multiplicity": { "enum": ["1", "0..1", "*", "1..*"] },
+        "navigable": { "type": "boolean" },
+        "stereotypes": { "$ref": "#/$defs/stereotypes" }
+      }
+    }
+  }
+}

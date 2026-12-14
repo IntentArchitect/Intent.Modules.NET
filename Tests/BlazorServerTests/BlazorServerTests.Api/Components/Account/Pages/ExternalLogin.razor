@@ -1,4 +1,5 @@
 @page "/Account/ExternalLogin"
+@using Microsoft.AspNetCore.Authorization
 @using System.Security.Claims
 @using System.Text
 @using System.Text.Encodings.Web
@@ -10,6 +11,7 @@
 @inject IEmailSender<IdentityUser> EmailSender
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<ExternalLogin> Logger
+@attribute [AllowAnonymous]
 
 <PageTitle>External Login</PageTitle>
 

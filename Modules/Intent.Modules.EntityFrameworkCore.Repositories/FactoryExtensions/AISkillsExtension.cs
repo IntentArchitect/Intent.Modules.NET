@@ -52,10 +52,21 @@ namespace Intent.Modules.EntityFrameworkCore.Repositories.FactoryExtensions
 
         private static string GetSaveChangesRule(IApplication application, string skillId)
         {
-            // The DbContext dispatches domain events inside SaveChangesAsync, before it writes, so a domain event
-            // handler's changes are saved by the save that raised the event whatever the setting says.
             if (skillId.Contains("DomainEventHandler", StringComparison.Ordinal))
             {
+                // Wolverine publishes the event to its own queue and runs the handler later, in its own scope, so the
+                // save that raised the event does not write its changes. Its UnitOfWorkMiddleware is bound to commands
+                // only. What does wrap the handler is the durable outbox's AutoApplyTransactions(): it saves the
+                // handler's changes when the handler succeeds. Without it nothing saves unless the handler does.
+                if (skillId.StartsWith("Intent.Application.Wolverine.", StringComparison.Ordinal))
+                {
+                    return application.GetSettings().HasWolverineDurableOutbox()
+                        ? "Do not call `SaveChangesAsync`: Wolverine's durable outbox wraps the handler in a transaction and saves its changes when it succeeds. Remove any such call you find in a handler you review."
+                        : "Call `SaveChangesAsync` yourself, once, after the handler's last change: Wolverine runs the handler in its own scope, outside any unit of work, so nothing else saves.";
+                }
+
+                // The DbContext dispatches domain events inside SaveChangesAsync, before it writes, so a domain event
+                // handler's changes are saved by the save that raised the event whatever the setting says.
                 return "Do not call `SaveChangesAsync`: the handler runs inside the save that raised the event, and that save writes your changes too. Remove any such call you find in a handler you review.";
             }
 

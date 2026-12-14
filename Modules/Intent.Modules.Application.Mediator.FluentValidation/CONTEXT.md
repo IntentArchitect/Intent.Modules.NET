@@ -26,7 +26,7 @@ G1, G5, D20, D21).
   concurrent operations. The generated code carries a comment saying so; do not "optimise" it.
 - **`IBypassValidation` is a marker, not a convention.** It fills `Application.Common.BypassValidationInterface`, the
   same role the MediatR and Wolverine modules fill, and the behaviour short-circuits with
-  `request is IBypassValidation`. Nothing in the family adds the interface to a request automatically.
+  `message is IBypassValidation`. Nothing in the family adds the interface to a request automatically.
 - **Validators reuse `DtoValidatorTemplateBase` from `Intent.Modules.FluentValidation.Shared`** (a shared project
   imported into this csproj, as in the Wolverine module), keyed to the Mediator `CommandModels` / `QueryModels` template
   ids. Rejected: copying generation logic from a sibling module. All three transports must stay in sync through the
@@ -64,6 +64,23 @@ G1, G5, D20, D21).
     `PrivateAssets=All`, where only inlined constants are safe (see Invariants). The ids must match the core's
     `Settings/ModuleSettingsExtensions.cs`; a missing group (an older core) reads as off.
 
+- **Generic Commands and Queries get a generic validator, and a closed use's validator includes it** (`1.1.0-pre.0`,
+  plan `intent/.plans/2026-12-04-cqrs-generics-mediator-wolverine.mdx` in Intent.Modules). Same shape as
+  `Intent.Application.MediatR.FluentValidation` 4.14.0: `IdentifiedCommandValidator<T, R>` validates the open type with
+  the core's constraints (`CqrsGenericConstraintRules.Mediator`: `ICommand<R>` / `ICommand` / `IQuery<R>`), and a closed
+  use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>())`. The Mediator
+  `ValidationBehaviour` only asks for the sent type's validators, and the source generator only dispatches the closed
+  use, so the base's rules run only through that include. Covered on both paths: the consolidated `Configure` passes
+  `configureGenericParameters` and includes the base validator from the base request's own file.
+  - **The code is shared source, not the core's API.** `GenericRequestValidators` (in
+    `Intent.Modules.FluentValidation.Shared`) and `CqrsGenericRequestHelpers` (in `Intent.Modules.Application.Cqrs.Shared`)
+    are compiled into this module. That keeps "Reference the core by constants, not types" true: the only core references
+    are still the `CommandModels` / `QueryModels` template id constants.
+  - Registrations are unfiltered (a validator per Command and Query), so no "closed use with no rules of its own" filter
+    is needed, unlike MediatR's.
+  - Proven in `Tests/TestMediator.Publisher` (separate files) and `Tests/TestMediator.Consolidated` (consolidated): an
+    empty `Id` on `ShipOrderIdentifiedCommand` is rejected through the generated pipeline, by the included base validator.
+
 ## Invariants & Constraints
 
 - **Reference the core by constants, not types.** The core project is referenced with `PrivateAssets=All`, so only
@@ -78,15 +95,23 @@ G1, G5, D20, D21).
   exactly `"Exception"` and silently does nothing if the core changes it (the method is found with `FindMethod("Handle")`
   and `FindStatement`, both of which return null rather than throw). If the core's behaviour changes shape, re-check
   this extension.
-- **Mediator signatures.** Handle is `ValueTask<TResponse> Handle(TRequest request, MessageHandlerDelegate<TRequest,
-  TResponse> next, CancellationToken cancellationToken)`, with `TRequest : IMessage`, and calls `next(request,
-  cancellationToken)`. Not interchangeable with MediatR's `next()`.
+- **Mediator signatures.** Handle is `ValueTask<TResponse> Handle(TRequest message, MessageHandlerDelegate<TRequest,
+  TResponse> next, CancellationToken cancellationToken)`, with `TRequest : IMessage`, and calls `next(message,
+  cancellationToken)`. Not interchangeable with MediatR's `next()`. The parameter is `message` because Mediator's
+  `IPipelineBehavior` declares it so (SonarAnalyzer S927; `1.0.2-pre.0`, in step with the core's behaviours).
+- **The file declares `using System.Linq;` itself** (`1.0.2-pre.0`). `Handle` calls `Any()` and `Where()`; until then
+  it relied on the global `System.Linq` that `ImplicitUsings` brings, so a client project with it off did not compile.
+  Every `Tests/TestMediator.*` app has `ImplicitUsings` on, which is why the gap went unnoticed. The builder drops the
+  using where implicit usings already cover it, so those apps' output does not change.
 - **NuGet dependencies are declared in the template constructor** (`AddNugetDependency(NugetPackages.FluentValidation(...))`),
   never in an `OnBuild`.
 
 ## Module Interactions
 
-- **Intent.Application.Mediator** - declared at `1.0.0-pre.3`, the first core with the Mediator Settings group whose
+- **Intent.Application.Mediator** - declared at `1.2.0-pre.0` (since `1.1.0-pre.0`), the first core that generates generic
+  requests and closed uses: with an older core a generic request is emitted non-generic, and this module's
+  `IdentifiedCommandValidator<T, R>` would not compile against it. The core's interoperability installs this module at
+  `1.1.0-pre.0` for the same reason. Before that the floor was `1.0.0-pre.3`, the first core with the Mediator Settings group whose
   consolidate switch this module follows (`pre.1` was the first with the Infrastructure `ValidationBehaviour` role this
   module fills); never pair this module with an older core. Supplies the pipeline list, `CommandModels` /
   `QueryModels` templates and `UnhandledExceptionBehaviour`. Its imodspec interoperability installs this module when

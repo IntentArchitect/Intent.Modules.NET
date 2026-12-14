@@ -27,13 +27,13 @@ namespace TestMediator.Hangfire.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
             var started = Stopwatch.GetTimestamp();
 
-            var response = await next(request, cancellationToken);
+            var response = await next(message, cancellationToken);
 
             var elapsedMilliseconds = (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds;
 
@@ -44,7 +44,7 @@ namespace TestMediator.Hangfire.Infrastructure.Dispatch.Behaviours
 
                 if (_logRequestPayload)
                 {
-                    _logger.LogWarning("TestMediator.Hangfire Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, user?.Id, user?.Name, request);
+                    _logger.LogWarning("TestMediator.Hangfire Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, user?.Id, user?.Name, message);
                 }
                 else
                 {

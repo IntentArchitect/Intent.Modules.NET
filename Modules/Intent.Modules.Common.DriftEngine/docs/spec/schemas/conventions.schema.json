@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.intentarchitect.com/driftengine/conventions.schema.json",
+  "title": "Conventions",
+  "description": "Where each element type's code is, and what opt-in rules look for (rules.md, Locating an element's code; Opt-in rules). In a single-file pack, the `conventions` section holds one of these per designer, keyed by designer, without `designer`.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "designer": { "type": "string", "minLength": 1 },
+    "types": {
+      "type": "object",
+      "description": "Keyed by element specialization: one convention, or several each narrowed by `where`",
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/typeConvention" },
+          { "type": "array", "items": { "$ref": "#/$defs/typeConvention" }, "minItems": 1 }
+        ]
+      }
+    },
+    "injected": {
+      "type": "array",
+      "description": "Parameters the framework supplies, which operation.parameters and parameter.* skip (rules.md, Locating an element's code)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "type": { "type": "string", "minLength": 1, "description": "A parameter type's name, simple or qualified" },
+          "annotation": { "type": "string", "minLength": 1, "description": "An attribute or annotation on the parameter, such as FromServices" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "Result wrappers operation.returns unwraps, beyond the language profile's async ones: T marks the result, … any further type arguments (ActionResult<T>, Results<Ok<T>, …>, ResponseEntity<T>)",
+      "items": { "type": "string", "pattern": "T" }
+    },
+    "members": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/codeConvention" },
+      "description": "unmodelled.member conventions beyond an element type's own member kinds"
+    },
+    "interactions": { "type": "array", "items": { "$ref": "#/$defs/codeConvention" }, "description": "unmodelled.interaction conventions" },
+    "exposed": { "type": "array", "items": { "$ref": "#/$defs/codeConvention" }, "description": "unmodelled.exposed conventions" },
+    "note": { "type": "string" }
+  },
+  "$defs": {
+    "files": {
+      "description": "Globs narrowing a convention within scope; they never widen it",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      ]
+    },
+    "typeConvention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "where": { "$ref": "vocabulary.schema.json#/$defs/expression", "description": "Narrows the convention to the elements this expression is true for" },
+        "typeKinds": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true, "description": "The kinds the element's type may be: type.kind's expected value. Locating looks among every kind." },
+        "locations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Globs relative to the output folder; placeholders allowed"
+        },
+        "name": { "type": "string", "description": "The type's name: {Name} is the element's name, with the placeholder filters (I{Name}, {Name|trimEnd:Service}Controller); defaults to the language profile's naming" },
+        "suffixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "Words the element's type may add to its name, saying what kind of thing it is (a Message's Event, an Integration Command's Command): with no type of the element's own name, the first suffix with one locates it. A name already ending in a suffix doesn't take it again. Not with `name`. The last pack whose convention for the element type says wins"
+        },
+        "find": { "type": "string", "description": "unmodelled.type: optional; a find path that narrows the rule, within the convention's files, to the types it reaches" },
+        "files": { "$ref": "#/$defs/files" },
+        "states": {
+          "type": "array",
+          "items": { "enum": ["property", "field", "constructor", "method", "event", "enumMember"] },
+          "uniqueItems": true,
+          "description": "unmodelled.member: the kinds of member the element type can state. The last pack whose convention for the element type says wins; none: the rule doesn't look inside its types"
+        },
+        "statics": {
+          "type": "array",
+          "items": { "enum": ["property", "field", "constructor", "method", "event", "enumMember"] },
+          "uniqueItems": true,
+          "description": "unmodelled.member: the kinds of member the element type can state as static, as its designer's member types allow (a Domain Class's Operations, never its Attributes); a static member of another kind isn't asked for. The last pack whose convention for the element type says wins; absent: any kind it states"
+        },
+        "uniqueNames": {
+          "type": "boolean",
+          "description": "unmodelled.member: the designer gives each of the element type's members a name of its own, so of a type's methods of one name (overloads) only one can be stated: none is asked for when one is located, else only the first. The last pack whose convention for the element type says wins; absent: false"
+        },
+        "typeParameters": {
+          "type": "boolean",
+          "description": "unmodelled.member: whether the element type can declare type parameters, as its designer's Allow Generic Types says (a DTO can, a View Model can't); false: a member typed by its class's own type parameter (ValidatableObject<T>'s T Value), as its type, a type argument or a parameter's type, isn't asked for. The last pack whose convention for the element type says wins; absent: it may"
+        },
+        "memberTypes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "unmodelled.member: the element types the element type's members can be typed by, as its designer's Target Types for them say (a User Interface Property takes a DTO, Contract, Type-Definition or Enum); a member whose type, a type argument of it or a parameter's type is code the model describes with an element of another type (a View Model) isn't asked for. The last pack whose convention for the element type says wins; absent: any type"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "codeConvention": {
+      "type": "object",
+      "required": ["kind", "find"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "minLength": 1, "description": "How findings name this kind of code" },
+        "find": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }] },
+        "name": { "type": "string", "description": "How a finding names each place: {Class}, {Method}, {Member}, {Name}, {File}, $1…" },
+        "files": { "$ref": "#/$defs/files" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

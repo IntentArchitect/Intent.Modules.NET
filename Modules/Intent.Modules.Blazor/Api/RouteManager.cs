@@ -40,6 +40,15 @@ public class RouteManager
         }
     }
 
+    /// <summary>
+    /// The names of the route's parameter expressions, without constraints or optional markers: "{id:guid}" gives
+    /// "id". Read it before replacing any expression, because a replacement is itself written as "{value}".
+    /// </summary>
+    public IReadOnlyList<string> GetParameterNames()
+    {
+        return GetExpressions(Route).Select(x => Regex.Split(x, @"[:?]").First()).Distinct().ToList();
+    }
+
     private List<string> GetExpressions(string str)
     {
         var result = new List<string>();

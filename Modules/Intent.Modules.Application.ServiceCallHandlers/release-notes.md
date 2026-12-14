@@ -1,3 +1,7 @@
+### Version 4.5.2
+
+- Improvement: Service Call Handlers for operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
+
 ### Version 4.5.1
 
 - Improvement: Service Call Handler `Handle` methods are now generated with `Body = Mode.Ignore` when `Intent.Application.ServiceImplementations.Conventions.CRUD` is not installed, as nothing can implement them.

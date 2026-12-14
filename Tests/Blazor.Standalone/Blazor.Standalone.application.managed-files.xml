@@ -40,7 +40,7 @@
   <file path="BlazorStandalone.Client/Components/Layout/AppBrand.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="BlazorStandalone.Client/Components/Layout/AppBrand.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="BlazorStandalone.Client/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="BlazorStandalone.Client/Components/Layout/MainLayout.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
+  <file path="BlazorStandalone.Client/Components/Layout/MainLayout.razor.cs" deviationsHash="9A9CF350516FF1A70E03F3D38B6041E2CCE83492E5D5CBBE2AA91A9BE8AA48D3" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
   <file path="BlazorStandalone.Client/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" />
   <file path="BlazorStandalone.Client/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" />
   <file path="BlazorStandalone.Client/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" />

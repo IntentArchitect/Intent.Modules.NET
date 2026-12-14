@@ -239,6 +239,19 @@ Values you already entered as `%...%` references are left untouched and not seed
 
 This module introduces Swagger generation and Swagger UI support for Http Trigger functions.
 
+## Application Insights
+
+For Isolated functions, the generated `Program.cs` registers Application Insights with `AddApplicationInsightsTelemetryWorkerService()` and `ConfigureFunctionsApplicationInsights()`, and the module installs `Microsoft.ApplicationInsights.WorkerService` and `Microsoft.Azure.Functions.Worker.ApplicationInsights` into the API project.
+
+This is controlled by the **Use Application Insights** setting under **Azure Functions Settings**, which is on by default. In-process functions are not affected by it.
+
+**On** — `Microsoft.ApplicationInsights.WorkerService` is kept at 2.23.0, the last 2.x release, for every target framework. `Microsoft.Azure.Functions.Worker.ApplicationInsights` only works with the 2.x Application Insights SDK: with `Microsoft.ApplicationInsights.WorkerService` 3.x the app builds but fails at startup with a `TypeLoadException` for `ITelemetryInitializer`, and Microsoft does not plan to make the Functions package compatible with 3.x ([azure-functions-dotnet-worker#3322](https://github.com/Azure/azure-functions-dotnet-worker/issues/3322)). If the API project references a 3.x version, the Software Factory changes it back to 2.23.0, which also repairs apps that picked up 3.x from module versions 5.0.25 to 5.1.0. It leaves the reference alone in two cases:
+
+- The reference is marked `IntentIgnore="true"`. You have taken ownership of it, and a 3.x version will fail at startup.
+- The project uses Central Package Management, where the version lives in `Directory.Packages.props`. Change it there by hand.
+
+**Off** — for example when the app uses OpenTelemetry or another monitoring tool. The Application Insights registration and its logging filter are no longer generated, `Microsoft.Azure.Functions.Worker.ApplicationInsights` is removed from the API project, and `Microsoft.ApplicationInsights.WorkerService` is installed at its current 3.x version on .NET 8 and later, for telemetry you configure yourself.
+
 ## Local Development
 
 You can use the follow tools to work and test locally for things like QueueStorage **[Azurite](https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite?tabs=visual-studio)**, this is a Azure storage emulator. This is installed and running by default if you are using Visual Studio 2022+. **[MS Azure Storage Explorer](https://azure.microsoft.com/en-us/products/storage/storage-explorer/)**, this tool allows you to browse and interact with Azurite.

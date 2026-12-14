@@ -2,7 +2,7 @@
 name: mediator-command-handler
 description: Implements the whole body of a Mediator command handler from the interactions modelled on the command. MUST load before creating, editing or revisiting any command handler e.g. *CommandHandler.cs, and after any Software Factory run that generates a new command handler stub.
 template-id: Intent.Application.Mediator.CommandHandlerSkill
-contentHash: 3FA4A4F1B9C51BE18A08BA6240B56907E1AAA71D796EF38D7DFCBABEA22EAB2E
+contentHash: B5FCBA6A5BEDEDCA6E3EBA0EE45B165E6BB74C3ACA4A30B97C6350C375AB45C4
 ---
 # Mediator Command Handler
 
@@ -44,6 +44,19 @@ Field mappings are not modelled. Ignore any minimal mapping or missing-mapping w
 - Call Service Operation (Invoke): call the operation through its Application interface. When it targets a command or query, dispatch it with `Mediator.ISender`.
 - Publish Integration Event or Send Integration Command: populate every property of the message from the command and earlier results, then publish or send it through the message bus.
 
+## Invoking a generic Command or Query
+
+When the handler invokes a generic Command or Query (one that declares generic types), or a closed use of one (a Command or Query that inherits a generic one with type arguments):
+
+- Send the closed use, such as `ShipOrderIdentifiedCommand`, through `Mediator.ISender` like any request. Its constructor takes the inherited fields first, then its own; fill them all.
+- Never send the generic request itself, even with the type arguments the invocation carries (`IdentifiedCommand<ShipOrderCommand, bool>`). It isn't a Mediator message: a typed `Send` doesn't compile, and sending it as an `object` fails with `InvalidMessageException`. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Command and its closed uses
+
+- A generic Command's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public ShipOrderIdentifiedCommandHandler(ISender sender) : base(sender)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call.
+
 ## Validator
 
 Every command has a generated validator (`*CommandValidator.cs`), and its rules are also yours to write. The generator emits only the rules modelled explicitly on the command's fields, plus `NotNull`, enum and nested DTO checks. It does not reliably derive rules from the entities the command touches, so write them when you write the handler.
@@ -65,17 +78,12 @@ Every command has a generated validator (`*CommandValidator.cs`), and its rules 
 
 ## Mapping (AutoMapper)
 
-- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO declares it in its own `Mapping(Profile)` (`IMapFrom<TEntity>`), anything else in a `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
+- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO has it in its `<Dto>Profile` class under `Mappings/<Aggregate>/`, anything else in another `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
 - Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapping is not a reason: add it.
 
 **Example**
 ```csharp
-// Generated DTO: the mapping is on the DTO, and MapToCustomerDto is generated with it
-public class CustomerDto : IMapFrom<Customer>
-{
-    public void Mapping(Profile profile) => profile.CreateMap<Customer, CustomerDto>();
-}
-
+// Generated DTO: Mappings/Customers/CustomerDtoProfile.cs holds the profile and MapToCustomerDto
 return customer.MapToCustomerDto(_mapper);
 
 // No mapping yet: Mappings/Customers/CustomerSummaryDtoProfile.cs

@@ -102,13 +102,16 @@ namespace Intent.Modules.Application.Wolverine.FactoryExtensions
         /// The CQRS handler types this module generates: one per Command and one per Query in the
         /// Services designer. Deduplicated and ordered, so the emitted statement set is a pure
         /// function of the model and therefore identical across Software Factory runs.
+        /// A generic request's handler is skipped: it is abstract and open, so Wolverine can't use it, and
+        /// <c>IncludeType&lt;IdentifiedCommandHandler&gt;()</c> would not compile (CS0305). Its closed uses' handlers
+        /// are registered like any other.
         /// </summary>
         private static IEnumerable<string> GetOwnedHandlerTypeNames(ICSharpFileBuilderTemplate template)
         {
             var services = template.ExecutionContext.MetadataManager.Services(template.ExecutionContext.GetApplicationConfig().Id);
             var handlerTypeNames = new SortedSet<string>(StringComparer.Ordinal);
 
-            foreach (var command in services.GetCommandModels())
+            foreach (var command in services.GetCommandModels().Where(x => !x.InternalElement.GenericTypes.Any()))
             {
                 if (template.TryGetTypeName(CommandHandlerTemplate.TemplateId, command, out var handlerTypeName))
                 {
@@ -116,7 +119,7 @@ namespace Intent.Modules.Application.Wolverine.FactoryExtensions
                 }
             }
 
-            foreach (var query in services.GetQueryModels())
+            foreach (var query in services.GetQueryModels().Where(x => !x.InternalElement.GenericTypes.Any()))
             {
                 if (template.TryGetTypeName(QueryHandlerTemplate.TemplateId, query, out var handlerTypeName))
                 {

@@ -1,10 +1,12 @@
 @page "/Account/ConfirmEmailChange"
+@using Microsoft.AspNetCore.Authorization
 @using System.Text
 @using Microsoft.AspNetCore.Identity
 @using Microsoft.AspNetCore.WebUtilities
 @inject UserManager<IdentityUser> UserManager
 @inject SignInManager<IdentityUser> SignInManager
 @inject IdentityRedirectManager RedirectManager
+@attribute [AllowAnonymous]
 
 <PageTitle>Confirm Email Change</PageTitle>
 

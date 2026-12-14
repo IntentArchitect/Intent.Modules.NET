@@ -7,6 +7,7 @@
   <file path="01-applications/azure-functions-azure-event-grid-group-b.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
   <file path="01-applications/azure-functions-azure-service-bus-group-a.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
   <file path="01-applications/azure-functions-azure-service-bus-group-b.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
+  <file path="01-applications/azure-functions-isolated-app-insights.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
   <file path="01-applications/azure-functions-mongo-db.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
   <file path="01-applications/azure-functions-net6.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />
   <file path="01-applications/azure-functions-net8.tf" templateId="Intent.IaC.Terraform.Applications.AzureFunctionAppTf" />

@@ -37,10 +37,7 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.HttpClientConfiguration
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
         public override IList<IServiceProxyModel> GetModels(IApplication application)
         {
-            return _metadataManager.GetServiceProxyModels(
-                application.Id,
-                application,
-                _metadataManager.UserInterface);
+            return _metadataManager.GetAllServiceProxyModels(application.Id, application);
         }
     }
 }

@@ -22,13 +22,13 @@ namespace TestMediator.WolverineSubscribeOnly.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
             try
             {
-                return await next(request, cancellationToken);
+                return await next(message, cancellationToken);
             }
             catch (Exception ex)
             {
@@ -36,7 +36,7 @@ namespace TestMediator.WolverineSubscribeOnly.Infrastructure.Dispatch.Behaviours
 
                 if (_logRequestPayload)
                 {
-                    _logger.LogError(ex, "TestMediator.WolverineSubscribeOnly Request: Unhandled Exception for Request {Name} {@Request}", requestName, request);
+                    _logger.LogError(ex, "TestMediator.WolverineSubscribeOnly Request: Unhandled Exception for Request {Name} {@Request}", requestName, message);
                 }
                 else
                 {

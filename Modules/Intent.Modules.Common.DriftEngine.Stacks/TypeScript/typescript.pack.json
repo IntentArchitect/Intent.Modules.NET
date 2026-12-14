@@ -1,0 +1,44 @@
+{
+  "id": "typescript",
+  "version": "1.0.0",
+  "description": "The TypeScript language profile: how TypeScript writes the model's types, collections and type kinds",
+  "languages": ["typescript", "vue-markdown"],
+  "profiles": {
+    "typescript": {
+      "language": "typescript",
+      "types": {
+        "string": ["string", "String"],
+        "guid": ["string"],
+        "int": ["number"],
+        "long": ["number", "bigint"],
+        "short": ["number"],
+        "byte": ["number"],
+        "decimal": ["number"],
+        "double": ["number"],
+        "float": ["number"],
+        "bool": ["boolean"],
+        "char": ["string"],
+        "datetime": ["string", "Date"],
+        "datetimeoffset": ["string", "Date"],
+        "date": ["string", "Date"],
+        "time": ["string"],
+        "object": ["unknown", "any", "object"],
+        "binary": ["Uint8Array", "ArrayBuffer", "Blob"]
+      },
+      "collections": ["T[]", "Array<T>", "ReadonlyArray<T>", "Set<T>", "ReadonlySet<T>", "Iterable<T>"],
+      "async": [{ "wrapper": "Promise<T>" }, { "wrapper": "PromiseLike<T>" }, { "wrapper": "Observable<T>" }],
+      "literals": { "string": "string", "number": "number", "boolean": "boolean" },
+      "nullable": {
+        "unionMembers": ["null", "undefined"],
+        "notStated": "Their tsconfig.json doesn't turn on strict or strictNullChecks, so their types don't state whether they are nullable; turn it on to check them."
+      },
+      "untyped": {
+        "notStated": "Their code leaves the type out: JavaScript declares none, and TypeScript infers one a declaration leaves out; write it out as a TypeScript annotation to check them."
+      },
+      "naming": { "method": "{Name|camel}" },
+      "typeKinds": ["class", "interface", "typeAlias", "enum", "component"],
+      "kindOf": { "interface": ["record"] }
+    },
+    "vue-markdown": "typescript"
+  }
+}

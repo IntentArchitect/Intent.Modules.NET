@@ -18,16 +18,15 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.PageCodeBehind
 {
     [IntentManaged(Mode.Fully, Body = Mode.Merge)]
-    public partial class PageCodeBehindTemplate : CSharpTemplateBase<ComponentModel>, ICSharpFileBuilderTemplate
+    public partial class PageCodeBehindTemplate : CSharpTemplateBase<PageModel>, ICSharpFileBuilderTemplate
     {
         public const string TemplateId = "Intent.Blazor.Templates.Client.PageCodeBehindTemplate";
 
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
-        public PageCodeBehindTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public PageCodeBehindTemplate(IOutputTarget outputTarget, PageModel model) : base(TemplateId, outputTarget, model)
         {
             AddTypeSource(TemplateId);
-            AddTypeSource(TemplateRoles.Domain.Enum);
-            AddTypeSource("Intent.Blazor.HttpClients.EnumContract");
+            TemplateHelper.AddEnumTypeSources(this);
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .WithFileExtension("razor.cs")

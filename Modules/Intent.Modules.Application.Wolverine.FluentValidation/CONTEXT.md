@@ -56,6 +56,17 @@ There is a second, independent reason: this module's validators pass `Applicatio
 - **Hand-added, floor `3.12.7`**, matching the floor `Intent.Application.FluentValidation`'s interop installs. `.Dtos` is not in this application's `modules.config`, so the Software Factory never adds it, and never removes a hand-added entry.
 - Rejected: Wolverine-dispatcher detects in `Intent.Application.FluentValidation`'s interop. They would only cover the Controllers and FastEndpoints dispatchers and would need a version bump in a module outside the Wolverine family.
 
+### Generic Commands and Queries (1.2.0)
+
+Plan `intent/.plans/2026-12-04-cqrs-generics-mediator-wolverine.mdx` in Intent.Modules. A generic request gets a generic validator, `IdentifiedCommandValidator<T, R> : AbstractValidator<IdentifiedCommand<T, R>>`, with the request's generic parameters and no constraints (`CqrsGenericConstraintRules.Wolverine`, matching the core). A closed use's validator starts with `Include(new IdentifiedCommandValidator<ShipOrderCommand, bool>())`, because `ValidationMiddleware` resolves validators for the invoked type only and FluentValidation's assembly scan skips open generic validators.
+
+- The code is shared source compiled into this module: `GenericRequestValidators` in `Intent.Modules.FluentValidation.Shared` and `CqrsGenericRequestHelpers` in `Intent.Modules.Application.Cqrs.Shared`, the same code the MediatR and Mediator validation modules use (keeps "Shared base class reuse" true). The core is still referenced only for template id constants.
+- Proven in `Tests/Wolverine.AspNetCore.Controllers` through the generated middleware (scratch host, see the core's `CONTEXT.md`): an empty `Id` on `ShipOrderIdentifiedCommand` was rejected by the included base validator.
+
+### `Intent.Application.Wolverine` is a declared dependency (1.2.0)
+
+The validators validate the core's Command and Query types, and from 1.2.0 they rely on the core generating generic requests and closed uses, so the module now declares `Intent.Application.Wolverine` at `1.3.0-pre.0`. Before that the dependency was missing, which compiled and installed only because the core is always present beside this module. The core's interoperability installs this module at `1.2.0-pre.0` in return.
+
 ---
 
 ## Interactions with Other Modules

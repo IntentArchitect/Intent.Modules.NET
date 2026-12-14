@@ -5,19 +5,19 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#c6d2af6d-4947-4fbc-af62-7b500f2d6b99</correlationId>
       <path>FactoryExtensions/HideRouteParametersFromBodyOperationTransformerExtension.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-02T13:56:18.6021067Z</updatedAt>
-      <deviationsHash>6B6652B820336EF0C4BFC46630776A69E78648BDA94B3269711BA2F669BFD1EA</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T06:33:58.9548825Z</updatedAt>
+      <deviationsHash>AEFBBD527947A5A6C5BF1D274534EE2EE04811D929328FA5D7435CD6A36CE902</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#d20b9b86-5710-4632-8fc7-a0a588572991</correlationId>
       <path>FactoryExtensions/ScalarStartupConfigurationExtension.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-11-05T13:56:20.2073723Z</updatedAt>
-      <deviationsHash>A11D30605639C0AC1883EF116A9617E9201468FF985F77CAB073F542F67BE50F</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T06:43:26.3553618Z</updatedAt>
+      <deviationsHash>F56E3D4DB1C4743451E2505B149D87BC96BC2956E30C61785FA3FE866AE37752</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#02f92e53-05ba-4173-90e2-61d0a95cf568</correlationId>

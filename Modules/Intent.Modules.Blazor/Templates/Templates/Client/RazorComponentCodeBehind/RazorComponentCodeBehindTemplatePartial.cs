@@ -27,8 +27,7 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorComponentCodeBeh
         public RazorComponentCodeBehindTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
         {
             AddTypeSource(TemplateId);
-            AddTypeSource(TemplateRoles.Domain.Enum);
-            AddTypeSource("Intent.Blazor.HttpClients.EnumContract");
+            TemplateHelper.AddEnumTypeSources(this);
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .WithFileExtension("razor.cs")

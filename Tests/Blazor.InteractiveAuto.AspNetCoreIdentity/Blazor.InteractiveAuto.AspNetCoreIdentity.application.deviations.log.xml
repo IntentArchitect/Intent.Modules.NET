@@ -7,11 +7,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-08-19T19:05:48.2144353Z</updatedAt>
-      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>JP Seini</approvedByDisplayName>
-      <approvedAt>2026-08-20T05:56:40.0972266Z</approvedAt>
-      <deviationsHash>DF48A3628537F26C81C1550318B36E6DCBB60FF6764FD0C83744F3B96753AFA5</deviationsHash>
+      <updatedAt>2026-11-30T14:48:51.5596177Z</updatedAt>
+      <deviationsHash>374A717CBDF450276DF74F05DDE15757FD85FD5A2630345DD15290D5887C90BC</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.AspNetCore.Program#de771fb2-2285-475c-9e46-3aa774fa5739</correlationId>

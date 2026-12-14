@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="83feca63-4bad-4403-8bbb-efe2b8612dae" type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0">
+  <name>GetOrderNameIdentifiedQuery</name>
+  <display>GetOrderNameIdentifiedQuery: string</display>
+  <typeReference id="62b300d8-8f46-456e-8bb7-0b3f06538bc3">
+    <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+    <typeName>string</typeName>
+    <typePackageName>Intent.Common.Types</typePackageName>
+    <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+  </typeReference>
+  <parentFolderId>c6d87289-7e4e-4dab-a1cc-4be477e64f86</parentFolderId>
+  <packageId>9d0412d0-a390-4560-93c3-37636d3d83f6</packageId>
+  <packageName>TestMediator.Publisher.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <children>
+    <association id="7d710aa3-049a-4fa8-92c7-b2862b8fe7c0">
+      <sourceEnd id="94270fc1-ac19-4ac9-9a07-66f8df0dadc6" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+        <display>: GetOrderNameIdentifiedQuery</display>
+        <typeReference id="0294fcc0-3557-47ac-ac46-7541e41447f6">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="7d710aa3-049a-4fa8-92c7-b2862b8fe7c0" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+        <name>base</name>
+        <display>extends IdentifiedQuery&lt;GetOrderNameQuery, string&gt;</display>
+        <typeReference id="f7ee8a20-9261-4be6-8f37-3988fae53021">
+          <typeId>24656fb9-7e1f-436b-ab3e-2b011c660313</typeId>
+          <typeName>IdentifiedQuery</typeName>
+          <typePackageName>TestMediator.Publisher.Services</typePackageName>
+          <typePackageId>9d0412d0-a390-4560-93c3-37636d3d83f6</typePackageId>
+          <genericTypeParameters>
+            <genericTypeParameter id="63232343-d714-422d-88e5-4cd3387f6469">
+              <typeId>387a5fdd-a346-4d39-8d6b-498dfb9a104f</typeId>
+              <typeName>GetOrderNameQuery</typeName>
+              <genericTypeId>b1412fd7-65f4-4aec-9a12-1374c70631d5</genericTypeId>
+              <typePackageName>TestMediator.Publisher.Services</typePackageName>
+              <typePackageId>9d0412d0-a390-4560-93c3-37636d3d83f6</typePackageId>
+            </genericTypeParameter>
+            <genericTypeParameter id="80450b47-5ce7-4680-a48c-7c42f317749d">
+              <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+              <typeName>string</typeName>
+              <genericTypeId>c4921296-cf09-4ecc-b99d-f9429e1d11b1</genericTypeId>
+              <typePackageName>Intent.Common.Types</typePackageName>
+              <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            </genericTypeParameter>
+          </genericTypeParameters>
+        </typeReference>
+      </targetEnd>
+      <associationType>Generalization</associationType>
+      <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+    </association>
+  </children>
+</class>

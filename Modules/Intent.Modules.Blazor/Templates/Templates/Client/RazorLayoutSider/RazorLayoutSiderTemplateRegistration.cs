@@ -15,7 +15,7 @@ using Intent.Templates;
 namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutSider
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class RazorLayoutSiderTemplateRegistration : FilePerModelTemplateRegistration<LayoutSiderModel>
+    public class RazorLayoutSiderTemplateRegistration : FilePerModelTemplateRegistration<RegionModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -27,17 +27,15 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RazorLayoutSider
         public override string TemplateId => RazorLayoutSiderTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, LayoutSiderModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, RegionModel model)
         {
             return new RazorLayoutSiderTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<LayoutSiderModel> GetModels(IApplication application)
+        public override IEnumerable<RegionModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application)
-                .GetElementsOfType(LayoutSiderModel.SpecializationTypeId)
-                .Select(e => e.AsLayoutSiderModel());
+            return Api.LayoutRegions.Named(_metadataManager.UserInterface(application), Api.LayoutRegions.Sider);
         }
     }
 }

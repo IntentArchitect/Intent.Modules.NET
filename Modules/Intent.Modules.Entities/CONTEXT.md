@@ -22,7 +22,23 @@ skill for filling in the bodies of modelled constructors and operations.
   constructor or operation on an entity or aggregate in the Domain project, including the stubs that throw
   `NotImplementedException`. Keep that specificity if the description is reworded.
 
+- **Interface and forwarding parameters are named like the class's (5.3.7).** The entity class declares operation
+  parameters through `AddParameter(type, model)`, which uses `ToParameterName()` (camelCase, keywords `@`-escaped).
+  `DomainEntityInterfaceTemplate` and `DomainEntityStateTemplateBase.AddInterfaceQualifiedMethod` used the raw model
+  name, which only matched while the Domain designer forced parameters to camelCase. `Intent.Modelers.Domain` 3.14.0
+  added a `Parameter Naming Convention` setting, so Pascal Case and Manual names now reach templates. The forwarded
+  call in `AddInterfaceQualifiedMethod` is a hand-built string, so it calls `ToParameterName()` itself. Verified on
+  6 test apps with entity interfaces: no output change for camelCase models. The RichDomain `Person` probe
+  (PascalCase `FirstName`/`Department`) generates the committed code.
+- **Mapped constructor and operation bodies already resolve parameters to their declared names.** A probe with
+  model names `FirstName`/`Department` still generated `FirstName = firstName;`. So `GetMappingImplementation` was
+  left alone. An earlier code-reading theory that it fell back to the raw model name did not hold.
+
 ## Invariants & Constraints
+
+- **Every parameter-naming site on an entity operation must use `ToParameterName()`:** the class, the interface, and
+  the explicit implementation's declaration and forwarded call. A site that uses the raw name drifts from the others
+  as soon as a parameter is modelled in anything other than camelCase.
 
 - **The skill describes the stub `DomainEntityTemplate` generates.** If the stub's attribute, `// IntentInitialGen`
   marker or exception changes, the skill text must change with it.

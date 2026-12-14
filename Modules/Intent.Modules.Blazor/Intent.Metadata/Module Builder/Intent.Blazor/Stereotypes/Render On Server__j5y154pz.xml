@@ -5,6 +5,8 @@
   <targetMode>of-type</targetMode>
   <targetTypes>
     <type id="b1c481e1-e91e-4c29-9817-00ab9cad4b6b">Component</type>
+    <type id="52a93994-676d-4eee-af93-8ec3522a2684">Page</type>
+    <type id="bc977ede-0660-4fa1-ae56-bac572b2808a">Dialog</type>
   </targetTypes>
   <targetReferenceTypes />
   <applyMode>manually</applyMode>

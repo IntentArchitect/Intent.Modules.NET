@@ -24,7 +24,7 @@ namespace AdvancedMappingCrud.Cosmos.Tests.IntegrationTests
 
         public CosmosContainerFixture()
         {
-            _dbContainer = new CosmosDbBuilder().Build();
+            _dbContainer = new CosmosDbBuilder("mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest").Build();
         }
 
         public void ConfigureTestServices(IServiceCollection services)
@@ -51,6 +51,7 @@ namespace AdvancedMappingCrud.Cosmos.Tests.IntegrationTests
                 return new HttpClient(new FixRequestLocationHandler(_portNumber, httpMessageHandler));
             });
             cosmosClientBuilder.WithConnectionModeGateway();
+            cosmosClientBuilder.WithLimitToEndpoint(true);
             cosmosClientBuilder.WithSerializerOptions(new CosmosSerializationOptions
             {
                 IgnoreNullValues = false,
@@ -74,6 +75,7 @@ namespace AdvancedMappingCrud.Cosmos.Tests.IntegrationTests
         public async Task DisposeAsync()
         {
             await _dbContainer.StopAsync();
+            await _dbContainer.DisposeAsync();
         }
     }
 

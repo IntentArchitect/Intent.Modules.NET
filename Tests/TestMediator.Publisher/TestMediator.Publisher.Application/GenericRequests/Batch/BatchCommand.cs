@@ -1,0 +1,17 @@
+using Intent.RoslynWeaver.Attributes;
+
+[assembly: DefaultIntentManaged(Mode.Fully)]
+[assembly: IntentTemplate("Intent.Application.Mediator.CommandModels", Version = "1.0")]
+
+namespace TestMediator.Publisher.Application.GenericRequests.Batch
+{
+    public class BatchCommand<T>
+    {
+        public BatchCommand(List<T> items)
+        {
+            Items = items;
+        }
+
+        public List<T> Items { get; set; }
+    }
+}

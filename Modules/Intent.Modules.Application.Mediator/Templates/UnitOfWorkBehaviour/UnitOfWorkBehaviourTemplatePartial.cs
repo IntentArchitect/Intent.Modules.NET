@@ -47,14 +47,16 @@ namespace Intent.Modules.Application.Mediator.Templates.UnitOfWorkBehaviour
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        // "message", not "request": the name Mediator's IPipelineBehavior declares (Sonar S927).
+                        // Intent.EntityFrameworkCore reads this parameter's name to build its next(...) call.
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
                         method.ApplyUnitOfWorkImplementations(
                             template: this,
                             constructor: @class.Constructors.First(),
-                            invocationStatement: "await next(request, cancellationToken);",
+                            invocationStatement: "await next(message, cancellationToken);",
                             returnType: tResponse,
                             resultVariableName: "response",
                             fieldSuffix: "dataSource");

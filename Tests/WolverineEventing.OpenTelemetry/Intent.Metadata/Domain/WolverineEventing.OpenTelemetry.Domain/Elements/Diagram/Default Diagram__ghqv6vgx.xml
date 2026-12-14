@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="a7c7e9d1-352a-4b39-8f8b-ffa98a69c544" type="Diagram" typeId="4d66fecd-e9b8-436f-aa50-c59040ad0879">
+  <name>Default Diagram</name>
+  <display>Default Diagram</display>
+  <externalReference>1b7fb00b-5ce4-45b8-876c-8f0f1874fdbb</externalReference>
+  <order>1</order>
+  <parentFolderId>bee9e594-da22-4443-8ff2-c8b22429a1c9</parentFolderId>
+  <packageId>bee9e594-da22-4443-8ff2-c8b22429a1c9</packageId>
+  <packageName>WolverineEventing.OpenTelemetry.Domain</packageName>
+  <diagram>
+    <targetPackageId>bee9e594-da22-4443-8ff2-c8b22429a1c9</targetPackageId>
+  </diagram>
+</class>

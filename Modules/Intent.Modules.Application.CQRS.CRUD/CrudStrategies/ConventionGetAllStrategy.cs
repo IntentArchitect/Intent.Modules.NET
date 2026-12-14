@@ -33,6 +33,14 @@ internal static class ConventionGetAllStrategy
             return;
         }
 
+        // A generic Query (IdentifiedQuery<T, R>) is never a convention "get all": its handler is abstract. Its return type
+        // can also be one of its own generic parameters, which Intent can't load: reading TypeReference.Element on
+        // IdentifiedQuery<T, R> : R throws "Failed to find type-reference element" and stops the Software Factory.
+        if (model.InternalElement.GenericTypes.Any())
+        {
+            return;
+        }
+
         if (model.TypeReference?.Element == null)
         {
             return;

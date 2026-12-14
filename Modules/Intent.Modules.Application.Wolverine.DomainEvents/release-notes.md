@@ -1,3 +1,7 @@
+### Version 1.0.2
+
+- Fixed: The `wolverine-domain-event-handler` skill now picks up the Persistence section that the EF Core and EF Core Repositories modules add to handler skills (it gets no Mapping section, because a domain event handler returns no DTO), and its rules are condensed to match the command and query handler skills.
+
 ### Version 1.0.1
 
 - Fixed: The `wolverine-domain-event-handler` skill's description was written for ChatGPT in lower case; it now says when an agent must load the skill.

@@ -3,7 +3,7 @@
   <name>[view]</name>
   <display>[view]: void</display>
   <isAbstract>false</isAbstract>
-  <order>0</order>
+  <order>4</order>
   <genericTypes />
   <typeReference id="a6b8d6d0-b842-4d14-8017-2e7b8e98b8e9">
     <isNavigable>true</isNavigable>

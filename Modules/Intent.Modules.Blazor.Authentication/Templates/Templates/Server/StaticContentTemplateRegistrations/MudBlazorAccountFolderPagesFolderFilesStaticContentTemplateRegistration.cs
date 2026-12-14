@@ -84,11 +84,12 @@ namespace Intent.Modules.Blazor.Authentication.Templates.Templates.Server.Static
                 // Identity: the full account page set (incl. Manage/*, 2FA, external login, email change).
                 RegisterAuthStaticContent(registry, application);
             }
-            else if (auth.IsBearerTokenJWT())
+            else if (auth.IsBearerTokenJWT() || auth.IsSingleSignOnOpenIDConnect())
             {
-                // JWT: only the account-pages layout wiring (_Imports → @layout AccountLayout). JWT's
-                // actual pages are RazorBuilder templates; the Identity-only static pages stay out, so
-                // the per-mode page set is preserved.
+                // JWT and OIDC: only the account-pages _Imports. Their actual pages are RazorBuilder
+                // templates; the Identity-only static pages stay out, so the per-mode page set is preserved.
+                // OIDC needs it as much as JWT: its [ExcludeFromInteractiveRouting] keeps the local login
+                // page on static SSR, where HttpContext exists to sign in and the server router finds it.
                 RegisterAuthStaticContent(registry, application,
                     pathFilter: rel => rel == "_Imports.razor");
             }

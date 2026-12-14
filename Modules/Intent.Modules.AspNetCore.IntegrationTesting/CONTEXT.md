@@ -103,6 +103,34 @@ Two related consequences worth knowing before changing this area:
   fast/container-free option, not the faithful one. The generated `integration-test` skill states this
   explicitly so agents report provider quirks as findings instead of bending tests around them.
 
+## The Cosmos fixture pins the full emulator image (2.1.2)
+
+`Testcontainers.CosmosDb` 4.16.0 (raised from 4.9.0 in the 2026-11 NuGet bump) changed its default image to
+`mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview`, and made the image-less
+`CosmosDbBuilder()` obsolete. The fixture relied on the default, and was written for the full emulator: HTTPS with
+certificate validation turned off. Against `vnext-preview` every call failed with "The SSL connection could not be
+established".
+
+The fixture now passes `mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest` to the builder and keeps
+HTTPS. Measured on `AdvancedMappingCrud.Cosmos.Tests` (2026-11-30): with that image 44/44 pass. Rejected:
+switching the fixture to `http://` for `vnext-preview`. It connected, but `GetOrders` failed inside the emulator
+("Unknown JsonNodeType") and `GetBasicOrderBy` (an ORDER BY query) hung until the run was aborted: 8 passed before
+that. A hand-written harness had passed 24/24 on `vnext-preview`, but its tests did not exercise those queries, so
+it was not evidence for the generated suite.
+
+Also kept from that work: `WithLimitToEndpoint(true)`, so the SDK does not follow the emulator's advertised
+endpoints away from the mapped port, and `DisposeAsync` disposing the container. `FixRequestLocationHandler`
+stays: the emulator reports 8081 in its account metadata, not the mapped port. Revisit the image when
+`vnext-preview` supports the generated queries, or if Microsoft retires the full Linux emulator image.
+
+## Declared dependency on `Intent.Metadata.RDBMS` (2.1.2)
+
+The templates and `ContainerHelper` read `GetDatabaseSettings().DatabaseProvider()` from
+`Intent.Modules.Metadata.RDBMS` (a `PackageReference` in the `.csproj`) to choose the fixture. A
+`PackageReference` adds no `.imodspec` dependency, so the module installed without it and failed at run time in an
+application that had no RDBMS module. The `<dependency id="Intent.Metadata.RDBMS" version="3.5.9" />` is
+hand-added (it matches the `.csproj` version); raise both together.
+
 ## The `integration-test` skill: trimmed text, no pointer rule (2.1.1)
 
 - **The skill keeps what is specific to this generated project**: test through HTTP only with `CreateClient()`;

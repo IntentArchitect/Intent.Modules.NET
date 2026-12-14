@@ -1,5 +1,8 @@
 @page "/customer-search"
+@using Microsoft.AspNetCore.Authorization
 @using BlazorServerTests.Application.Customers
+@attribute [Authorize(Roles = "Admin,Customer")]
+@attribute [Authorize]
 
 <MudPaper Class="pa-4 mb-4 ux-gradient-primary" Elevation="0">
     <MudText Typo="Typo.h4" Class="text-white font-weight-bold mb-2">

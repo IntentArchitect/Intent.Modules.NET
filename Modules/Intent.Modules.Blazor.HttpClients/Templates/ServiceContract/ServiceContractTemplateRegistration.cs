@@ -39,9 +39,7 @@ namespace Intent.Modules.Blazor.HttpClients.Templates.ServiceContract
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
         public override IEnumerable<IServiceContractModel> GetModels(IApplication application)
         {
-            return _metadataManager.GetServiceContractModels(
-                application.Id,
-                _metadataManager.UserInterface);
+            return _metadataManager.GetAllServiceContractModels(application.Id, application);
         }
     }
 }

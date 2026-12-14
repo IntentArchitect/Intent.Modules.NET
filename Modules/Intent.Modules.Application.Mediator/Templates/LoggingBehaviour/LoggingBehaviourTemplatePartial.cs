@@ -59,7 +59,7 @@ namespace Intent.Modules.Application.Mediator.Templates.LoggingBehaviour
                         {
                             method.Async(asValueTask: true);
                         }
-                        method.AddParameter(tRequest, "request");
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
                         method.AddStatement($"var requestName = typeof({tRequest}).Name;", s =>
@@ -77,8 +77,8 @@ namespace Intent.Modules.Application.Mediator.Templates.LoggingBehaviour
                         method.AddIfStatement("_logRequestPayload", @if =>
                         {
                             @if.AddStatement(hasIdentity
-                                ? $@"_logger.LogInformation(""{appName} Request: {{Name}} {{@UserId}} {{@UserName}} {{@Request}}"", requestName, user?.Id, user?.Name, request);"
-                                : $@"_logger.LogInformation(""{appName} Request: {{Name}} {{@Request}}"", requestName, request);");
+                                ? $@"_logger.LogInformation(""{appName} Request: {{Name}} {{@UserId}} {{@UserName}} {{@Request}}"", requestName, user?.Id, user?.Name, message);"
+                                : $@"_logger.LogInformation(""{appName} Request: {{Name}} {{@Request}}"", requestName, message);");
                         });
                         method.AddElseStatement(@else =>
                         {

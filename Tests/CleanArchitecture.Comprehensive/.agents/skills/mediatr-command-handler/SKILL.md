@@ -2,7 +2,7 @@
 name: mediatr-command-handler
 description: Implements business logic in MediatR command handler Handle methods. MUST load before creating or editing any command handler e.g. *CommandHandler.cs.
 template-id: Intent.Application.MediatR.CommandHandlerSkillTemplate
-contentHash: 1B425FE920EB22EFE67595DCD398A48EC455C21CFB25A2BD0D4D0A75FB829DEB
+contentHash: E9FF800516C244FD8DDAC6966FD4B37B0E4259949FFBC697237C931C999ACCA8
 ---
 # MediatR Command Handler
 
@@ -23,6 +23,19 @@ Fill in the `Handle` method of an existing command handler. Its signature is gen
 - Pass the `cancellationToken` to every async call.
 - Private helper methods in the handler are fine when they make the flow easier to read.
 - Before finishing, review your code against every rule in this skill, the sections below included.
+
+## Invoking a generic Command or Query
+
+When the handler invokes a generic Command or Query (one that declares generic types), or a closed use of one (a Command or Query that inherits a generic one with type arguments):
+
+- Send the closed use, such as `ShipOrderIdentifiedCommand`, through `ISender` like any request. Its constructor takes the inherited fields first, then its own; fill them all.
+- Never send the generic request itself, even with the type arguments the invocation carries (`IdentifiedCommand<ShipOrderCommand, bool>`). It isn't a MediatR request, so it doesn't compile. If there is no closed use for those arguments, tell the user one needs modelling.
+
+## Implementing a generic Command and its closed uses
+
+- A generic Command's handler is an abstract base class with a `protected` constructor and a `protected` `Handle`. Write the logic every closed use shares there.
+- Each closed use's handler subclasses it. When you add a dependency to the base handler's constructor, give every closed use's handler a constructor that takes it and passes it on, such as `public ShipOrderIdentifiedCommandHandler(ISender sender) : base(sender)`.
+- A closed use's `Handle` starts as `return await base.Handle(request, cancellationToken);`. Use the closed use's own fields before or after that call.
 
 ## Persistence (EF Core)
 

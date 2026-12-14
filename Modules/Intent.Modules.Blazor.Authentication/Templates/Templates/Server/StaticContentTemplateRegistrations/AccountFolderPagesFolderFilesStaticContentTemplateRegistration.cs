@@ -101,10 +101,11 @@ namespace Intent.Modules.Blazor.Authentication.Templates.Templates.Server.Static
                 return;
             }
 
-            if (auth.IsBearerTokenJWT() && !mudBlazorInstalled)
+            if ((auth.IsBearerTokenJWT() || auth.IsSingleSignOnOpenIDConnect()) && !mudBlazorInstalled)
             {
-                // Non-MudBlazor JWT: only the account-pages layout wiring (_Imports → @layout AccountLayout).
-                // JWT's real pages are RazorBuilder templates; the Identity-only static pages stay out.
+                // Non-MudBlazor JWT and OIDC: only the account-pages _Imports. Their real pages are
+                // RazorBuilder templates; the Identity-only static pages stay out. OIDC needs it as much as
+                // JWT: its [ExcludeFromInteractiveRouting] keeps the local login page on static SSR.
                 RegisterAuthStaticContent(registry, application,
                     pathFilter: rel => rel == "_Imports.razor");
             }

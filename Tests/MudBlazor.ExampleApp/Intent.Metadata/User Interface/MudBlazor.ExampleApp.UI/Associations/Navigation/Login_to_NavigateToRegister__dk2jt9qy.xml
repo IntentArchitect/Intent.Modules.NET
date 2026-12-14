@@ -21,7 +21,7 @@
   <targetEnd id="4e4b9ab5-cfb9-4e9f-88e3-82d1b252cf44" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
     <name>NavigateToRegister</name>
     <display>[navigate] Register</display>
-    <order>6</order>
+    <order>5</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

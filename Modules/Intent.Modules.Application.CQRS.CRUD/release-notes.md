@@ -1,3 +1,7 @@
+### Version 1.0.1
+
+- Fixed: The Software Factory stopped with "Failed to find type-reference element" when a generic Query returned one of its own generic type parameters (for example `IdentifiedQuery<T, R>` returning `R`). The convention "get all" no longer applies to generic Queries, whose handlers are abstract.
+
 ### Version 1.0.0
 
 - Improvement: Handler method discovery now tries both `Handle` and `HandleAsync` (in that order) instead of only `Handle`, so transports whose handler templates name the method `HandleAsync` are also supported. The lookup is centralized in a single helper so additional conventions (or a metadata-based lookup) can be added later without touching call sites.

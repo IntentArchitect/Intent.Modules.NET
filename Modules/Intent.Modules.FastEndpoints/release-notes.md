@@ -1,3 +1,7 @@
+### Version 1.3.2
+
+- Improvement: Endpoints for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
+
 ### Version 1.3.1
 
 - Fixed: A GET or QUERY endpoint with no return type now documents 204 No Content (previously 200) in its response annotations, matching what it returns.

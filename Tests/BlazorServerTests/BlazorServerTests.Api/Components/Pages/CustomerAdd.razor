@@ -1,5 +1,9 @@
 @page "/customer-add"
+@using Microsoft.AspNetCore.Authorization
 @using System.ComponentModel.DataAnnotations
+@attribute [Authorize(Roles = "Admin")]
+@attribute [Authorize(Roles = "Manager")]
+@attribute [Authorize]
 
 <MudPaper Class="pa-4 mb-4 ux-gradient-primary" Elevation="0">
     <MudText Typo="Typo.h4" Class="text-white font-weight-bold mb-2">

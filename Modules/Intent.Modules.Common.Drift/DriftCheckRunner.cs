@@ -147,7 +147,8 @@ namespace Intent.Modules.Common.Drift
 
         /// <summary>The model element each generated type and member represents, from the builder's RepresentsModel.</summary>
         /// <summary>
-        /// Whether this is a CI/CD run: the CLI's <c>ensure-no-outstanding-changes</c> parameter is <c>true</c>. <c>GetParameter</c>
+        /// Whether this is a CI/CD run: the <c>ensure-no-outstanding-changes</c> parameter is <c>true</c>, which the CLI's
+        /// <c>ensure-no-outstanding-changes</c> command sets itself (an explicit <c>--param</c> still wins). <c>GetParameter</c>
         /// arrived in SDK 3.16, after the one this module builds against, so it is found by reflection: an older host has no
         /// parameters, so its runs never are.
         /// </summary>

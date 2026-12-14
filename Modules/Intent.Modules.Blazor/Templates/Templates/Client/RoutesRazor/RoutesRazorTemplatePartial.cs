@@ -37,14 +37,9 @@ namespace Intent.Modules.Blazor.Templates.Templates.Client.RoutesRazor
         {
             RazorFile = IRazorFile.Create(this, "Routes").Configure(file =>
             {
-                var securedComponents = ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id)
-                    .Elements
-                    .Where(e => e.HasStereotype("Secured")).Any();
-
-                if (ExecutionContext.GetInstalledModules().FirstOrDefault(m => m.ModuleId == "Intent.Blazor.Authentication") is not null)
-                {
-                    securedComponents = true;
-                }
+                // Shared with AnonymousAuthenticationStateProviderTemplate, which supplies the provider
+                // AuthorizeRouteView needs in a WebAssembly host without Intent.Blazor.Authentication.
+                var securedComponents = TemplateHelper.RoutesUseAuthorizeRouteView(ExecutionContext);
 
                 file.AddHtmlElement("Router", router =>
                 {

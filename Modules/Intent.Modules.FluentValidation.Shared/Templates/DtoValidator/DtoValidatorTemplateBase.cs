@@ -119,7 +119,18 @@ public abstract class DtoValidatorTemplateBase : CSharpTemplateBase<DTOModel>, I
             uniqueConstraintValidationEnabled: uniqueConstraintValidationEnabled,
             repositoryInjectionEnabled: repositoryInjectionEnabled,
             customValidationEnabled: customValidationEnabled,
-            associationedElements: sourceElementAdvancedMappings);
+            associationedElements: sourceElementAdvancedMappings,
+            configureGenericParameters: (@class, toValidateTypeName) => ConfigureGenericParameters(@class, toValidateTypeName));
+    }
+
+    /// <summary>
+    /// Called while the validator class is built, before any rule refers to the validated type. A validator for a generic
+    /// request overrides this to add the request's generic parameters and constraints to <paramref name="class"/>, and
+    /// returns the open validated type, e.g. <c>IdentifiedCommand&lt;T, R&gt;</c>. By default it changes nothing.
+    /// </summary>
+    protected virtual string ConfigureGenericParameters(CSharpClass @class, string toValidateTypeName)
+    {
+        return toValidateTypeName;
     }
 
     [IntentManaged(Mode.Fully)]

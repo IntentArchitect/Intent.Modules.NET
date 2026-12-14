@@ -3,7 +3,7 @@
   <name>2 - Application</name>
   <display>2 - Application</display>
   <externalReference>b44dfcb9-e9e9-43a2-855e-abf9c45a0359</externalReference>
-  <order>1</order>
+  <sort-children>by-type-then-by-name</sort-children>
   <parentFolderId>ce5693e7-c3eb-4624-95fd-38464057f3b9</parentFolderId>
   <packageId>14caf2d6-418f-43fd-8ba8-b5624aa9e0b9</packageId>
   <packageName>root</packageName>

@@ -148,11 +148,15 @@ namespace Intent.Modules.EntityFrameworkCore.FactoryExtensions
 
                 // Match the next() call style already in the method: Mediator passes the message and the
                 // token, newer MediatR passes only the token, and older MediatR omits cancellationToken.
-                var nextInvocation = handleMethod.Statements.Any(s => s.ToString().Contains("next(request, cancellationToken)"))
-                    ? "next(request, cancellationToken)"
+                // The message is Handle's first parameter, read by name rather than assumed: Mediator's
+                // behaviour called it "request" before Intent.Application.Mediator 1.1.2-pre.1 and "message" since.
+                var messageParameterName = handleMethod.Parameters.FirstOrDefault()?.Name;
+                var mediatorInvocation = $"next({messageParameterName}, cancellationToken)";
+                var nextInvocation = messageParameterName != null && handleMethod.Statements.Any(s => s.ToString().Contains(mediatorInvocation))
+                    ? mediatorInvocation
                     : handleMethod.Statements.Any(s => s.ToString().Contains("next(cancellationToken)"))
-                        ? "next(cancellationToken)"
-                        : "next()";
+                    ? "next(cancellationToken)"
+                    : "next()";
 
                 handleMethod.InsertStatement(0,
                     $"if ({unitOfWorkField.Name}.HasDbTransaction())\r\n" +

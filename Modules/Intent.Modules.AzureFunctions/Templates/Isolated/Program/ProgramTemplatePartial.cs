@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Linq;
+using System.Xml;
+using System.Xml.Linq;
 using Intent.Engine;
 using Intent.Modules.AzureFunctions.Settings;
 using Intent.Modules.AzureFunctions.Templates.Isolated.GlobalExceptionMiddleware;
@@ -11,6 +14,7 @@ using Intent.Modules.Common.CSharp.AppStartup;
 using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.Configuration;
 using Intent.Modules.Common.CSharp.DependencyInjection;
+using Intent.Modules.Common.CSharp.Nuget;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.VisualStudio;
 using Intent.Modules.Common.Templates;
@@ -40,11 +44,32 @@ namespace Intent.Modules.AzureFunctions.Templates.Isolated.Program
         public ProgramTemplate(IOutputTarget outputTarget, object model = null) : base(TemplateId, outputTarget, model)
         {
             _hasMultipleInstances = new Lazy<bool>(() => ExecutionContext.FindTemplateInstances<ITemplate>(TemplateId).Count() > 1);
+            var useApplicationInsights = ExecutionContext.GetSettings().GetAzureFunctionsSettings().UseApplicationInsights();
 
             if (CanRunTemplate())
             {
-                AddNugetDependency(NugetPackages.MicrosoftApplicationInsightsWorkerService(outputTarget));
-                AddNugetDependency(NugetPackages.MicrosoftAzureFunctionsWorkerApplicationInsights(outputTarget));
+                if (useApplicationInsights)
+                {
+                    // Worker.ApplicationInsights only works with the 2.x Application Insights SDK, so WorkerService is taken
+                    // from the registry's 2.x row whatever the target framework (see CONTEXT.md).
+                    var workerService = NugetRegistry.GetVersion(NugetPackages.MicrosoftApplicationInsightsWorkerServicePackageName, MajorMinorVersion.Create(2, 0));
+                    AddNugetDependency(workerService);
+                    AddNugetDependency(NugetPackages.MicrosoftAzureFunctionsWorkerApplicationInsights(outputTarget));
+
+                    if (HasForceableWorkerService3xReference(outputTarget))
+                    {
+                        // The installer only ever raises a version. Removals are applied before additions, so removing the
+                        // 3.x reference lets the request above add it back at the 2.x version.
+                        ExecutionContext.EventDispatcher.Publish(new RemoveNugetPackageEvent(NugetPackages.MicrosoftApplicationInsightsWorkerServicePackageName, outputTarget));
+                    }
+                }
+                else
+                {
+                    // 3.x on net8.0 and later. Worker.ApplicationInsights only serves ConfigureFunctionsApplicationInsights(),
+                    // which is not generated when the setting is off, and it fails at startup beside WorkerService 3.x.
+                    AddNugetDependency(NugetPackages.MicrosoftApplicationInsightsWorkerService(outputTarget));
+                    ExecutionContext.EventDispatcher.Publish(new RemoveNugetPackageEvent(NugetPackages.MicrosoftAzureFunctionsWorkerApplicationInsightsPackageName, outputTarget));
+                }
 
                 AddNugetDependency(NugetPackages.MicrosoftAzureFunctionsWorker(outputTarget));
                 AddNugetDependency(NugetPackages.MicrosoftAzureFunctionsWorkerSdk(outputTarget));
@@ -100,8 +125,10 @@ namespace Intent.Modules.AzureFunctions.Templates.Isolated.Program
                 .AddUsing("System.Linq")
                 .AddTopLevelStatements(tls =>
                 {
-                    configStatements.AddStatement("var configuration = ctx.Configuration;")
-                                .AddStatement("services.AddApplicationInsightsTelemetryWorkerService();")
+                    configStatements.AddStatement("var configuration = ctx.Configuration;");
+                    if (useApplicationInsights)
+                    {
+                        configStatements.AddStatement("services.AddApplicationInsightsTelemetryWorkerService();")
                                 .AddStatement("services.ConfigureFunctionsApplicationInsights();")
                                 .AddInvocationStatement($"services.Configure<{UseType("Microsoft.Extensions.Logging.LoggerFilterOptions")}>", conf => conf
                                     .AddArgument(new CSharpLambdaBlock("options"), arg =>
@@ -118,6 +145,7 @@ namespace Intent.Modules.AzureFunctions.Templates.Isolated.Program
                                             fi.AddStatement("options.Rules.Remove(toRemove);");
                                         });
                                     }));
+                    }
                     InitializeMissingServiceConfigMetadata(configStatements);
                     var globalExceptionConfigStatement = new CSharpLambdaBlock("(ctx, builder)");
 
@@ -178,6 +206,55 @@ namespace Intent.Modules.AzureFunctions.Templates.Isolated.Program
             if (ExecutionContext.GetSettings().GetAzureFunctionsSettings().UseGlobalExceptionMiddleware())
             {
                 CSharpFile.AddUsing(this.GetNamespace());
+            }
+        }
+
+        /// <summary>
+        /// True when the project already references WorkerService 3.x in a way the template may replace: the reference has
+        /// its own Version (with Central Package Management the version lives in Directory.Packages.props, and a re-added
+        /// reference would take that version again) and is not marked IntentIgnore="true", which the installer's removal
+        /// would otherwise override. Read from the project file as it is before this run.
+        /// </summary>
+        private static bool HasForceableWorkerService3xReference(IOutputTarget outputTarget)
+        {
+            var project = outputTarget.GetProject();
+            var projectFilePath = Path.Combine(project.Location, $"{project.Name}.csproj");
+            if (!File.Exists(projectFilePath))
+            {
+                return false;
+            }
+
+            XDocument document;
+            try
+            {
+                document = XDocument.Load(projectFilePath);
+            }
+            catch (XmlException)
+            {
+                return false;
+            }
+
+            var reference = document.Descendants()
+                .FirstOrDefault(x => x.Name.LocalName == "PackageReference" &&
+                                     string.Equals((string)x.Attribute("Include"), NugetPackages.MicrosoftApplicationInsightsWorkerServicePackageName, StringComparison.OrdinalIgnoreCase));
+            if (reference == null)
+            {
+                return false;
+            }
+
+            if (string.Equals(GetAttributeOrElementValue(reference, "IntentIgnore"), "true", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            var version = GetAttributeOrElementValue(reference, "Version")?.Trim().TrimStart('[', '(');
+            var majorText = version?.Split('.')[0];
+            return int.TryParse(majorText, out var major) && major >= 3;
+
+            static string GetAttributeOrElementValue(XElement element, string name)
+            {
+                return element.Attributes().FirstOrDefault(x => string.Equals(x.Name.LocalName, name, StringComparison.OrdinalIgnoreCase))?.Value
+                       ?? element.Elements().FirstOrDefault(x => string.Equals(x.Name.LocalName, name, StringComparison.OrdinalIgnoreCase))?.Value;
             }
         }
 

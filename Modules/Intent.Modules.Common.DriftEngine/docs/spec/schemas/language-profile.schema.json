@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.intentarchitect.com/driftengine/language-profile.schema.json",
+  "title": "Language profile",
+  "description": "How one language writes the model's types, collections, nullability and names (rules.md, Language profiles).",
+  "type": "object",
+  "required": ["language", "types", "typeKinds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "language": { "type": "string", "pattern": "^[a-z]+$" },
+    "types": {
+      "type": "object",
+      "description": "Each Intent primitive to the type names that mean it in code, simple or qualified",
+      "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+    },
+    "collections": { "type": "array", "items": { "type": "string", "pattern": "T" }, "description": "Forms meaning a collection of T: List<T>, T[]" },
+    "async": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["wrapper"],
+        "additionalProperties": false,
+        "properties": {
+          "wrapper": { "type": "string" },
+          "void": { "type": "boolean", "description": "true: the wrapper without T means no result, as C#'s Task" }
+        }
+      }
+    },
+    "void": { "type": "array", "items": { "type": "string" }, "description": "Return types meaning a function returns nothing, as Python's None" },
+    "literals": {
+      "type": "object",
+      "description": "A literal type's kind (string, number, boolean) to the type its values are, as the language writes it: TypeScript's 'en' is a string, which a model's string states less precisely but truly",
+      "additionalProperties": { "type": "string" }
+    },
+    "nullable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "suffix": { "type": "string", "description": "As C#'s ?, in a nullable context for reference types" },
+        "wrappers": { "type": "array", "items": { "type": "string", "pattern": "T" }, "description": "As Nullable<T>" },
+        "annotations": { "type": "array", "items": { "type": "string" }, "description": "As Java's @Nullable" },
+        "nonNullAnnotations": { "type": "array", "items": { "type": "string" } },
+        "boxed": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "A primitive to its boxed type, which is nullable: int to Integer"
+        },
+        "notStated": {
+          "type": "string",
+          "description": "Why the language leaves a type's nullability unstated, and how to make it checkable: the engine/notStated note's text"
+        }
+      }
+    },
+    "untyped": {
+      "type": "object",
+      "description": "Present when the language lets a declaration leave its type out (JavaScript, TypeScript's inferred types, unannotated Python): a type claim on one is can't verify, unresolved, and listed in an engine/notStated note, never a finding of its own",
+      "additionalProperties": false,
+      "properties": {
+        "notStated": {
+          "type": "string",
+          "description": "Why the code leaves these types out, and how to make them checkable: the engine/notStated note's text"
+        }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "description": "From an element's name to a name in code: {Name} with the placeholder filters ({Name|camel}). A kind with no pattern is named as modelled.",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "interface": { "type": "string", "description": "A type the conventions allow only as an interface, as C#'s I{Name}; defaults to type" },
+        "property": { "type": "string" },
+        "field": { "type": "string" },
+        "getter": { "type": "string" },
+        "method": { "type": "string" },
+        "parameter": { "type": "string" },
+        "file": { "type": "string" }
+      }
+    },
+    "accessors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "The methods that read or write a field, as Java's get{Name|pascal}: unmodelled.member doesn't report a located field's accessors"
+    },
+    "typeKinds": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true }
+  }
+}

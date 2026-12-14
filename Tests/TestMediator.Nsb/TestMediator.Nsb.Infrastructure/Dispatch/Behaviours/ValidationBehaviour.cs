@@ -20,18 +20,18 @@ namespace TestMediator.Nsb.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
-            if (request is IBypassValidation)
+            if (message is IBypassValidation)
             {
-                return await next(request, cancellationToken);
+                return await next(message, cancellationToken);
             }
 
             if (_validators.Any())
             {
-                var context = new ValidationContext<TRequest>(request);
+                var context = new ValidationContext<TRequest>(message);
                 var failures = new List<ValidationFailure>();
 
                 // One validator at a time: async rules (such as unique constraint checks) share the scoped DbContext, which does not support concurrent operations.
@@ -48,7 +48,7 @@ namespace TestMediator.Nsb.Infrastructure.Dispatch.Behaviours
                 }
             }
 
-            return await next(request, cancellationToken);
+            return await next(message, cancellationToken);
         }
     }
 }

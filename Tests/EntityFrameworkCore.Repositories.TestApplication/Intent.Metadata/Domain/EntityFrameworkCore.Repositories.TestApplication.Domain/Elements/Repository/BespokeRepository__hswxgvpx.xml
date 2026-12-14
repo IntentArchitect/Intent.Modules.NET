@@ -22,7 +22,7 @@
   <childElements>
     <childElement id="546db09a-d4b9-4ae6-b05f-a38fa56cf986" type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
       <name>SpUpdateDataEntries</name>
-      <display>SpUpdateDataEntries(supplierID: int?, dataEntity: UdttDataEntityModel[*]?, userID: int?): void</display>
+      <display>SpUpdateDataEntries(SupplierID: int?, DataEntity: UdttDataEntityModel[*]?, UserID: int?): void</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
@@ -54,8 +54,8 @@
       <metadata />
       <childElements>
         <childElement id="cbee6ce7-d3c0-447d-90ae-16cbb78f30e9" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>supplierID</name>
-          <display>in : supplierID: int?</display>
+          <name>SupplierID</name>
+          <display>in : SupplierID: int?</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="45d9e53a-b529-4ba8-9ef2-d0252b084212">
@@ -92,8 +92,8 @@
           <childElements />
         </childElement>
         <childElement id="36fe2de5-7a7c-4117-a1fe-3a4e31e28986" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>dataEntity</name>
-          <display>in : dataEntity: UdttDataEntityModel[*]?</display>
+          <name>DataEntity</name>
+          <display>in : DataEntity: UdttDataEntityModel[*]?</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="ca9c26ea-75a9-436d-ab0a-ddc191eb5aa7">
@@ -130,8 +130,8 @@
           <childElements />
         </childElement>
         <childElement id="2da9e983-538c-41ce-a1c0-64fc34f04bd2" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
-          <name>userID</name>
-          <display>in : userID: int?</display>
+          <name>UserID</name>
+          <display>in : UserID: int?</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="c19b6118-e0cf-4ab0-841c-f22e330a8b7d">

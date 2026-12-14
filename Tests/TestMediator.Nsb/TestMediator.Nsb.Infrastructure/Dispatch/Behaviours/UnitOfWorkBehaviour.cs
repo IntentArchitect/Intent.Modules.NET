@@ -25,14 +25,14 @@ namespace TestMediator.Nsb.Infrastructure.Dispatch.Behaviours
         }
 
         public async ValueTask<TResponse> Handle(
-            TRequest request,
+            TRequest message,
             MessageHandlerDelegate<TRequest, TResponse> next,
             CancellationToken cancellationToken)
         {
             if (_dataSource.HasDbTransaction())
             {
                 // External EF transaction active — skip TransactionScope to avoid MSDTC escalation.
-                var result = await next(request, cancellationToken);
+                var result = await next(message, cancellationToken);
                 await _dataSource.SaveChangesAsync(cancellationToken);
                 return result;
             }
@@ -46,7 +46,7 @@ namespace TestMediator.Nsb.Infrastructure.Dispatch.Behaviours
             using (var transaction = new TransactionScope(TransactionScopeOption.Required,
                 new TransactionOptions { IsolationLevel = IsolationLevel.ReadCommitted }, TransactionScopeAsyncFlowOption.Enabled))
             {
-                var response = await next(request, cancellationToken);
+                var response = await next(message, cancellationToken);
 
                 // By calling SaveChanges at the last point in the transaction ensures that write-
                 // locks in the database are created and then released as quickly as possible. This

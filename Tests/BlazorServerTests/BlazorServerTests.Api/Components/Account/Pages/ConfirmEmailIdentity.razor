@@ -1,7 +1,9 @@
 @page "/Account/ConfirmEmail"
+@using Microsoft.AspNetCore.Authorization
 @using BlazorServerTests.Api.Common
 @inject IdentityRedirectManager RedirectManager
 @inject IAuthService AuthService
+@attribute [AllowAnonymous]
 
 <PageTitle>Confirm Email</PageTitle>
 

@@ -11,6 +11,78 @@
       <deviationsHash>D4C5FEBA51F78A382BA942458E5FC4E6C71EAFB085936CDBD00827AB11435F1B</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#0a69f92f-77da-41d4-8f1a-056908f097b3</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7338307Z</updatedAt>
+      <deviationsHash>6CCB603A54CBF2BC355E8C361FC39F1B9C81FD4F9FC1064972A598CAE2072FB3</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#d024f8a6-5996-4aab-bdfb-0a8485d74087</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.733837Z</updatedAt>
+      <deviationsHash>71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.QueryHandler#387a5fdd-a346-4d39-8d6b-498dfb9a104f</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7339321Z</updatedAt>
+      <deviationsHash>02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#3a7493d1-93b8-4360-8d8c-d2521c3c1d71</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7338521Z</updatedAt>
+      <deviationsHash>EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.QueryHandler#24656fb9-7e1f-436b-ab3e-2b011c660313</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7339398Z</updatedAt>
+      <deviationsHash>4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#9c08960c-323a-4ec0-8f84-1d0583760eb4</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7338607Z</updatedAt>
+      <deviationsHash>28D09D906F1D24D3EC77AD774F9C69CF3882D1C5496751BD3ECA4E6781A2968E</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#65f3f8b9-f601-4031-bd9a-a7ce72964167</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:06:42.7338654Z</updatedAt>
+      <deviationsHash>00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.Mediator.CommandHandler#07ed2933-aff6-4a21-b1ca-eee44222b314</correlationId>
+      <path>TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-08T14:01:06.7694887Z</updatedAt>
+      <deviationsHash>1A50DA0A0761F67B6E4D92C7FEA0B1D5D2467B7C1A12C29D32C36D117EB9D642</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.Eventing.Contracts.IntegrationEventHandler#d0981a0f-e4fe-4ab7-a20c-151d60d23e78</correlationId>
       <path>TestMediator.Publisher.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderCreatedEventHandler.cs</path>
       <count>3</count>

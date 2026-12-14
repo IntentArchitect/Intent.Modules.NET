@@ -9,7 +9,7 @@ using Microsoft.JSInterop;
 
 namespace Blazor.InteractiveAuto.Jwt.Client.Layout
 {
-    public partial class MainLayout
+    public partial class MainLayout : IDisposable
     {
         [Inject]
         public ThemeService _themeService { get; set; } = default!;
@@ -17,7 +17,8 @@ namespace Blazor.InteractiveAuto.Jwt.Client.Layout
         public IJSRuntime JS { get; set; } = default!;
         [CascadingParameter]
         public HttpContext? HttpContext { get; set; }
-        private bool IsDarkMode => HttpContext is not null ? !(HttpContext.Request.Cookies.TryGetValue("theme", out var theme) && theme == "light") : _themeService.IsDark;
+        [IntentManaged(Mode.Fully)]
+        private bool IsDarkMode => _themeService.IsDark;
 
         public void Dispose()
         {

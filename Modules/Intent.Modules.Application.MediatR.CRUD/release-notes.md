@@ -1,4 +1,8 @@
-﻿### Version 7.2.2
+﻿### Version 7.2.3
+
+- Fixed: The Software Factory stopped with "Failed to find type-reference element" when a generic Command or Query returned one of its own generic type parameters (for example `IdentifiedQuery<T, R>` returning `R`). The convention CRUD strategies now skip generic Commands and Queries: their handlers are abstract and are never implemented by convention.
+
+### Version 7.2.2
 
 - Improvement: Module dependencies updated.
 

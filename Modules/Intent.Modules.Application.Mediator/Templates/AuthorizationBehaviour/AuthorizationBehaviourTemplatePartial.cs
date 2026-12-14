@@ -44,10 +44,10 @@ namespace Intent.Modules.Application.Mediator.Templates.AuthorizationBehaviour
                         // raises an ElementException for one that is), so the behaviour passes every request through.
                         @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                         {
-                            method.AddParameter(tRequest, "request");
+                            method.AddParameter(tRequest, "message");
                             method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                             method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
-                            method.AddStatement("return next(request, cancellationToken);");
+                            method.AddStatement("return next(message, cancellationToken);");
                         });
                         return;
                     }
@@ -57,86 +57,103 @@ namespace Intent.Modules.Application.Mediator.Templates.AuthorizationBehaviour
                         ctor.AddParameter(GetTypeName(CurrentUserServiceInterfaceTemplateId), "currentUserService", param => param.IntroduceReadonlyField());
                     });
 
+                    // Handle only walks the attributes; each check is a private method so that no single method
+                    // nests loops inside conditions (Sonar's cognitive complexity rule flagged the inline version at 27).
                     @class.AddMethod($"{UseType("System.Threading.Tasks.ValueTask")}<{tResponse}>", "Handle", method =>
                     {
                         method.Async(asValueTask: true);
-                        method.AddParameter(tRequest, "request");
+                        // "message", not "request": the name Mediator's IPipelineBehavior declares (Sonar S927).
+                        method.AddParameter(tRequest, "message");
                         method.AddParameter(UseType($"Mediator.MessageHandlerDelegate<{tRequest}, {tResponse}>"), "next");
                         method.AddParameter(UseType("System.Threading.CancellationToken"), "cancellationToken");
 
-                        var unauthorizedAccessException = UseType("System.UnauthorizedAccessException");
-                        var forbiddenAccessException = GetTypeName(ForbiddenAccessExceptionTemplateId);
-
-                        method.AddStatement($"var authorizeAttributes = request.GetType().GetCustomAttributes<{GetTypeName(AuthorizeAttributeTemplateId)}>();");
+                        method.AddStatement($"var authorizeAttributes = message.GetType().GetCustomAttributes<{GetTypeName(AuthorizeAttributeTemplateId)}>();");
                         method.AddForEachStatement("authorizeAttribute", "authorizeAttributes", foreachAttribute =>
                         {
-                            foreachAttribute.AddStatement("// Must be an authenticated user");
-                            foreachAttribute.AddIfStatement("await _currentUserService.GetAsync() is null", @if =>
-                            {
-                                @if.SeparatedFromPrevious(false);
-                                @if.AddStatement($"throw new {unauthorizedAccessException}();");
-                            });
-
-                            foreachAttribute.AddStatement("// Role-based authorization", s => s.SeparatedFromPrevious());
-                            foreachAttribute.AddIfStatement("!string.IsNullOrWhiteSpace(authorizeAttribute.Roles)", ifRoles =>
-                            {
-                                ifRoles.SeparatedFromPrevious(false);
-                                ifRoles.AddStatement("var authorized = false;");
-                                ifRoles.AddStatement("var roles = authorizeAttribute.Roles.Split(\",\").Select(x => x.Trim());");
-                                ifRoles.AddForEachStatement("role", "roles", @foreach =>
-                                {
-                                    @foreach.AddStatement("var isInRole = await _currentUserService.IsInRoleAsync(role);");
-                                    @foreach.AddIfStatement("isInRole", @if =>
-                                    {
-                                        @if.SeparatedFromPrevious(false);
-                                        @if.AddStatement("authorized = true;");
-                                        @if.AddStatement("break;");
-                                    });
-                                });
-                                ifRoles.AddStatement("// Must be a member of at least one role in roles", s => s.SeparatedFromPrevious());
-                                ifRoles.AddIfStatement("!authorized", @if =>
-                                {
-                                    @if.SeparatedFromPrevious(false);
-                                    @if.AddStatement($"throw new {forbiddenAccessException}();");
-                                });
-                            });
-
-                            foreachAttribute.AddStatement("// Policy-based authorization", s => s.SeparatedFromPrevious());
-                            foreachAttribute.AddIfStatement("!string.IsNullOrWhiteSpace(authorizeAttribute.Policy)", ifPolicies =>
-                            {
-                                ifPolicies.SeparatedFromPrevious(false);
-                                ifPolicies.AddStatement("var authorized = false;");
-                                ifPolicies.AddStatement("var policies = authorizeAttribute.Policy.Split(\",\").Select(x => x.Trim());");
-                                ifPolicies.AddForEachStatement("policy", "policies", @foreach =>
-                                {
-                                    @foreach.AddStatement("var isAuthorized = await _currentUserService.AuthorizeAsync(policy);");
-                                    @foreach.AddIfStatement("isAuthorized", @if =>
-                                    {
-                                        @if.SeparatedFromPrevious(false);
-                                        @if.AddStatement("authorized = true;");
-                                        @if.AddStatement("break;");
-                                    });
-                                });
-                                ifPolicies.AddStatement("// Must be authorized by at least one policy", s => s.SeparatedFromPrevious());
-                                ifPolicies.AddIfStatement("!authorized", @if =>
-                                {
-                                    @if.SeparatedFromPrevious(false);
-                                    @if.AddStatement($"throw new {forbiddenAccessException}();");
-                                });
-                            });
+                            foreachAttribute.AddStatement("await EnsureAuthenticatedAsync();");
+                            foreachAttribute.AddStatement("await EnsureInAnyRoleAsync(authorizeAttribute.Roles);");
+                            foreachAttribute.AddStatement("await EnsureAnyPolicyAsync(authorizeAttribute.Policy);");
                         });
 
                         method.AddStatement("// User is authorized / authorization not required", s => s.SeparatedFromPrevious());
-                        method.AddStatement("return await next(request, cancellationToken);");
+                        method.AddStatement("return await next(message, cancellationToken);");
+                    });
+
+                    var task = UseType("System.Threading.Tasks.Task");
+                    var unauthorizedAccessException = UseType("System.UnauthorizedAccessException");
+                    var forbiddenAccessException = GetTypeName(ForbiddenAccessExceptionTemplateId);
+
+                    @class.AddMethod(task, "EnsureAuthenticatedAsync", method =>
+                    {
+                        method.Private();
+                        method.Async();
+                        method.AddStatement("// Must be an authenticated user");
+                        method.AddIfStatement("await _currentUserService.GetAsync() is null", @if =>
+                        {
+                            @if.SeparatedFromPrevious(false);
+                            @if.AddStatement($"throw new {unauthorizedAccessException}();");
+                        });
+                    });
+
+                    AddAnyOfCheck(@class, task, forbiddenAccessException,
+                        methodName: "EnsureInAnyRoleAsync",
+                        parameterName: "roles",
+                        itemName: "role",
+                        checkInvocation: "_currentUserService.IsInRoleAsync(role)",
+                        comment: "// Role-based authorization: must be a member of at least one role in roles");
+
+                    AddAnyOfCheck(@class, task, forbiddenAccessException,
+                        methodName: "EnsureAnyPolicyAsync",
+                        parameterName: "policies",
+                        itemName: "policy",
+                        checkInvocation: "_currentUserService.AuthorizeAsync(policy)",
+                        comment: "// Policy-based authorization: must be authorized by at least one policy");
+                });
+        }
+
+        // Emits a check over a comma-separated attribute value: a blank value requires nothing, otherwise at least
+        // one item must pass or the request is forbidden. Roles and policies share this shape.
+        private static void AddAnyOfCheck(
+            CSharpClass @class,
+            string task,
+            string forbiddenAccessException,
+            string methodName,
+            string parameterName,
+            string itemName,
+            string checkInvocation,
+            string comment)
+        {
+            @class.AddMethod(task, methodName, method =>
+            {
+                method.Private();
+                method.Async();
+                method.AddParameter("string", parameterName);
+
+                method.AddStatement(comment);
+                method.AddIfStatement($"string.IsNullOrWhiteSpace({parameterName})", @if =>
+                {
+                    @if.SeparatedFromPrevious(false);
+                    @if.AddStatement("return;");
+                });
+
+                method.AddForEachStatement(itemName, $"{parameterName}.Split(\",\").Select(x => x.Trim())", @foreach =>
+                {
+                    @foreach.AddIfStatement($"await {checkInvocation}", @if =>
+                    {
+                        @if.SeparatedFromPrevious(false);
+                        @if.AddStatement("return;");
                     });
                 });
+
+                method.AddStatement($"throw new {forbiddenAccessException}();", s => s.SeparatedFromPrevious());
+            });
         }
 
         private bool IdentityIsInstalled()
         {
             return TryGetTypeName(CurrentUserServiceInterfaceTemplateId, out _) &&
-                   TryGetTypeName(AuthorizeAttributeTemplateId, out _) &&
-                   TryGetTypeName(ForbiddenAccessExceptionTemplateId, out _);
+                TryGetTypeName(AuthorizeAttributeTemplateId, out _) &&
+                TryGetTypeName(ForbiddenAccessExceptionTemplateId, out _);
         }
 
         [IntentManaged(Mode.Fully)]

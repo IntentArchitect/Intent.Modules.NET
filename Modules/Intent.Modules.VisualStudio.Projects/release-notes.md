@@ -1,3 +1,9 @@
+### Version 4.3.0
+
+- Improvement: Now built against `Intent.Modelers.CodebaseStructure` 1.4.0, which renamed the _Allows Custom File Classification_ trait to _Allows File Classification_. C# projects and solution folders in the Visual Studio designer keep supporting file classifications under the new name.
+
+> ⚠️ **Requires Intent Architect 5.4.0-beta.6 or later.** `Intent.Modelers.CodebaseStructure` 1.4.0 needs that version, so this module's minimum client version was raised from 5.1.0 to match.
+
 ### Version 4.2.0
 
 - Improvement: Updated NuGet package versions:

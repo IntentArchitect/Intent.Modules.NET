@@ -48,6 +48,7 @@ namespace Intent.Modules.FastEndpoints.Templates.Endpoint
                     {
                         SetDefaultCollectionFormatter(CSharpCollectionFormatter.CreateList());
                         AddTypeSource(TemplateRoles.Domain.Enum);
+                        AddTypeSource(TemplateRoles.Domain.DataContract);
                         AddTypeSource(TemplateRoles.Application.Command);
                         AddTypeSource(TemplateRoles.Application.Query);
                         AddTypeSource(TemplateRoles.Application.Contracts.Dto);

@@ -22,7 +22,7 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="8e71f18e-8600-4d19-86a7-bad167b413fc" type="Component" typeId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b">
+    <childElement id="8e71f18e-8600-4d19-86a7-bad167b413fc" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
       <name>Home</name>
       <display>Home</display>
       <externalReference>5cf35899-5d12-4e0c-8642-ba734abbf14d</externalReference>

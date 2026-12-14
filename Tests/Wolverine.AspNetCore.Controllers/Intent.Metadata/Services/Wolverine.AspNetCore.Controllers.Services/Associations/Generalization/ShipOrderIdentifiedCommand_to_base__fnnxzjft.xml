@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="cebfbfc5-908c-475a-b595-39f7384f86e0">
+  <sourceEnd id="b33787f2-c3e4-4186-919a-4c77a9701d92" type="Generalization Source End" typeId="5ce8666c-89d2-4c9c-b30c-6e5fe42e1766">
+    <display>: ShipOrderIdentifiedCommand</display>
+    <order>0</order>
+    <typeReference id="21398514-a5e7-4c6c-ac7b-b971ac83263b">
+      <typeId>1b24fc3f-8856-4fe8-9164-3f44ace28d46</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+      <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="cebfbfc5-908c-475a-b595-39f7384f86e0" type="Generalization Target End" typeId="e1b3d4e4-0ad0-4aec-97fb-780ab9e476db">
+    <name>base</name>
+    <display>extends IdentifiedCommand&lt;ShipOrderCommand, bool&gt;</display>
+    <order>1</order>
+    <typeReference id="3d8b8093-b6dc-49c2-997d-5f5900df19e2">
+      <typeId>de6e2a81-fea5-4403-a7a8-94bf640e5f34</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+      <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+      <stereotypes />
+      <genericTypeParameters>
+        <genericTypeParameter id="ad4bbe39-31bc-4376-a621-e75fc4fedfa6">
+          <typeId>eea664b0-c991-41db-b6c0-d206923a8efb</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>5264be5d-8190-4cb1-af2c-64b1bc82da6a</genericTypeId>
+          <typePackageName>Wolverine.AspNetCore.Controllers.Services</typePackageName>
+          <typePackageId>dcd24cc4-2f01-4d8e-be7a-b3f5a64faad5</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+        <genericTypeParameter id="264cf93f-dc75-47e0-99b1-aea8fe3f217f">
+          <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+          <isNavigable>true</isNavigable>
+          <isNullable>false</isNullable>
+          <isCollection>false</isCollection>
+          <isRequired>true</isRequired>
+          <genericTypeId>b893b265-575b-4739-bdce-26bedc8e95ca</genericTypeId>
+          <typePackageName>Intent.Common.Types</typePackageName>
+          <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          <stereotypes />
+          <genericTypeParameters />
+        </genericTypeParameter>
+      </genericTypeParameters>
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Generalization</associationType>
+  <associationTypeId>5ba12bbf-122f-4c3e-af3c-4a88dc554597</associationTypeId>
+  <stereotypes />
+</association>

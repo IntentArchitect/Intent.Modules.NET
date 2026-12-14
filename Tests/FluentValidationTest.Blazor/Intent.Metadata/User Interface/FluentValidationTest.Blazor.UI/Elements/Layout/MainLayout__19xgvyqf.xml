@@ -168,7 +168,7 @@
   </mappings>
   <metadata />
   <childElements>
-    <childElement id="58005baa-a754-424f-b9c7-3f064948c0da" type="Layout Header" typeId="a6c3a89e-5932-4ab6-a406-75444f05beee">
+    <childElement id="58005baa-a754-424f-b9c7-3f064948c0da" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
       <name>Header</name>
       <display>Header</display>
       <externalReference>a7c89270-9de3-40c7-942e-483aea25806f</externalReference>
@@ -262,7 +262,7 @@
         </childElement>
       </childElements>
     </childElement>
-    <childElement id="50dd5093-a585-4bc8-b26a-59b114b612bc" type="Layout Sider" typeId="c505f35f-7148-46a3-a812-d9f53a174490">
+    <childElement id="50dd5093-a585-4bc8-b26a-59b114b612bc" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
       <name>Sider</name>
       <display>Sider</display>
       <externalReference>3abb8e62-1ef0-41ff-8a0a-fb4333322e31</externalReference>
@@ -322,7 +322,7 @@
         </childElement>
       </childElements>
     </childElement>
-    <childElement id="9cafbdea-50f0-40a4-a81f-99564b17c0ee" type="Layout Body" typeId="11636699-8bad-4693-8c15-8141bd66d04f">
+    <childElement id="9cafbdea-50f0-40a4-a81f-99564b17c0ee" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
       <name>Body</name>
       <display>Body</display>
       <externalReference>3d941ba4-404d-4233-9465-816e87cb5b25</externalReference>

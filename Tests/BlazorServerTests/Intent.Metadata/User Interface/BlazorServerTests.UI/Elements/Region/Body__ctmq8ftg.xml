@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2f4b20ab-1975-44e1-bec3-06832c388476" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Body</name>
+  <display>Body</display>
+  <externalReference>3d941ba4-404d-4233-9465-816e87cb5b25</externalReference>
+  <isAbstract>false</isAbstract>
+  <order>2</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>7852dcac-7c72-4a20-8414-2cc4ff138147</parentFolderId>
+  <packageId>5741124d-249d-489b-a8a8-5a68530785ff</packageId>
+  <packageName>BlazorServerTests.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

@@ -9,9 +9,9 @@
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/CommandValidator/CommandValidatorTemplatePartial.cs" deviationsHash="0EE26D2D32AA3D795D58AE6E076FB53A66861FF3385D8A5D7F8CAA7C35E98817" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/CommandValidator/CommandValidatorTemplatePartial.cs" deviationsHash="1A2F7B3331DE5D77E0D08829394FBFC8D74CEE9E4DDA010C9AC19E574EAF085D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/CommandValidator/CommandValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/QueryValidator/QueryValidatorTemplatePartial.cs" deviationsHash="4114916D74588C71D28014A5F7C94E0F46801EA4582E6E32AFD969E91A077435" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
+  <file path="Templates/QueryValidator/QueryValidatorTemplatePartial.cs" deviationsHash="73CC67D6868A617D9A4C8ACD60D060DC5AFC6311D1C9E2A073B70DCAD3514F78" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
   <file path="Templates/QueryValidator/QueryValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="Templates/ValidationBehaviour/ValidationBehaviourTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />

@@ -19,7 +19,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
     /// </summary>
     internal static class AppUserMenuContent
     {
-        public static string BuildRazorContent(RazorComponentTemplateBase<ComponentModel> template)
+        public static string BuildRazorContent(RazorComponentTemplateBase<IUIElementModel> template)
         {
             // The shared layout lives in the server project for InteractiveServer, but in the .Client
             // project for InteractiveAuto / InteractiveWebAssembly — mirrors the old static content's
@@ -36,7 +36,7 @@ namespace Intent.Modules.Blazor.Authentication.DefaultContent
                 : BuildBootstrapContent(layoutNamespace);
         }
 
-        public static string BuildStyleContent(RazorComponentTemplateBase<ComponentModel> template) => Style;
+        public static string BuildStyleContent(RazorComponentTemplateBase<IUIElementModel> template) => Style;
 
         private const string Style = """
             .ux-user-menu-item {

@@ -14,6 +14,11 @@ internal static class StrategyFactory
 {
     public static ICrudImplementationStrategy? GetMatchedCommandStrategy(CSharpTemplateBase<CommandModel> template)
     {
+        if (IsGenericRequest(template.Model.InternalElement))
+        {
+            return null;
+        }
+
         var strategies = new ICrudImplementationStrategy[]
         {
             //new CommandMappingImplementationStrategy(template),
@@ -40,6 +45,11 @@ internal static class StrategyFactory
 
     public static ICrudImplementationStrategy? GetMatchedQueryStrategy(CSharpTemplateBase<QueryModel> template, IApplication application)
     {
+        if (IsGenericRequest(template.Model.InternalElement))
+        {
+            return null;
+        }
+
         var strategies = new ICrudImplementationStrategy[]
         {
             new ODataGetAllImplementationStrategy(template, application),
@@ -59,5 +69,16 @@ internal static class StrategyFactory
             return matchedStrategies.First();
         }
         return null;
+    }
+
+    /// <summary>
+    /// A generic Command or Query (<c>IdentifiedQuery&lt;T, R&gt;</c>) is never implemented by a convention strategy: its
+    /// handler is abstract, and its return type can be one of its own generic parameters. Intent can't load that type
+    /// reference: reading <c>TypeReference.Element</c> on <c>IdentifiedQuery&lt;T, R&gt; : R</c> throws "Failed to find
+    /// type-reference element" and stops the Software Factory, and every strategy's <c>IsMatch</c> reads it.
+    /// </summary>
+    private static bool IsGenericRequest(Intent.Metadata.Models.IElement request)
+    {
+        return request.GenericTypes.Any();
     }
 }
