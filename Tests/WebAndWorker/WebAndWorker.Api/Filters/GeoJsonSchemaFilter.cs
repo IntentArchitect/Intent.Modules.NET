@@ -22,6 +22,9 @@ namespace WebAndWorker.Api.Filters
 
                 if (context.Type == typeof(Point))
                 {
+                    #pragma warning disable CS0618 // Example is obsolete on Microsoft.OpenApi 3.x; the OpenAPI 3.0 writer still reads it.
+                    concreteSchema.Example = new JsonObject { ["type"] = "Point", ["coordinates"] = new JsonArray { 1.0, 2.0 } };
+                    #pragma warning restore CS0618
                     concreteSchema.Examples = [new JsonObject { ["type"] = "Point", ["coordinates"] = new JsonArray { 1.0, 2.0 } }];
                 }
             }

@@ -1,6 +1,6 @@
 ### Version 1.0.7
 
-- Fixed: Generated `GeoJsonSchemaFilter` now sets `Examples` so Swashbuckle.AspNetCore 11 does not warn that `Example` is obsolete.
+- Fixed: Generated `GeoJsonSchemaFilter` sets `Examples` for Swashbuckle.AspNetCore 11 and still sets `Example`, so the Point sample stays in the default Swagger document on Swashbuckle 10. The obsolete `Example` assignment is suppressed so a Swashbuckle 11 build does not warn.
 
 ### Version 1.0.6
 

@@ -36,7 +36,9 @@ identifiers, XML comments and the operation filters the generated endpoints need
   itself, and the .NET 10 workaround stays on 10.x. The net10 package is locked at 10.2.3, so that check does
   not see a project that later moves to 11. From .NET 8 the filters therefore always emit the shape that
   compiles on both: `HideRouteParametersFromBodyOperationFilter` pattern-matches to the concrete
-  `OpenApiMediaType`, and `TypeSchemaFilter` sets `Examples`. Both compile on Microsoft.OpenApi 2.7.5 and 3.11.0.
+  `OpenApiMediaType`, and `TypeSchemaFilter` sets both `Example` and `Examples`. Microsoft.OpenApi 2.x writes
+  `Example` on the default OpenAPI 3.0 document and drops `Examples`; 3.x marks `Example` obsolete, so that
+  assignment is wrapped in `#pragma warning disable CS0618`. Both compile on Microsoft.OpenApi 2.7.5 and 3.11.0.
   Rejected: keeping the filter shape on `IsV3`, which left a .NET 10 project on Swashbuckle 11 unable to compile.
 
 ## Invariants & Constraints

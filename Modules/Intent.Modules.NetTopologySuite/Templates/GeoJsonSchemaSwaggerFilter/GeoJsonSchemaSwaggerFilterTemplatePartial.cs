@@ -45,6 +45,9 @@ namespace Intent.Modules.NetTopologySuite.Templates.GeoJsonSchemaSwaggerFilter
                                 .AddStatement(@"concreteSchema.Required?.Clear();")
                                 .AddStatement(@"concreteSchema.Description = ""GeoJSON geometry — shape of 'coordinates' depends on the geometry type."";")
                                 .AddIfStatement("context.Type == typeof(Point)", pointStmt => pointStmt
+                                    .AddStatement("#pragma warning disable CS0618 // Example is obsolete on Microsoft.OpenApi 3.x; the OpenAPI 3.0 writer still reads it.")
+                                    .AddStatement("concreteSchema.Example = new JsonObject { [\"type\"] = \"Point\", [\"coordinates\"] = new JsonArray { 1.0, 2.0 } };")
+                                    .AddStatement("#pragma warning restore CS0618")
                                     .AddStatement("concreteSchema.Examples = [new JsonObject { [\"type\"] = \"Point\", [\"coordinates\"] = new JsonArray { 1.0, 2.0 } }];")
                                 )
                             );
