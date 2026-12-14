@@ -1,4 +1,3 @@
-using System.Linq;
 using Intent.RoslynWeaver.Attributes;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
