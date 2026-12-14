@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="ac49e34e-9d17-4dfb-93cd-3a4fd3a0768c">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/GeometryExtension.cs" deviationsHash="DC11B4B6564052EF14E617C158FB54BA8ABFF3BA9B23C5DEEA9F1DEDAB6E4752" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SerilogStartupConfigurationExtension.cs" deviationsHash="5075A7FA8EF16CFF9C7415ECBEC9B0ABAC421979DF5BD77E53E0974916C7FA14" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/StartupExtension.cs" deviationsHash="1C3D13B6AA3DCE3A907B6CA09B09461930327374778030F3F09629A4CB338CF4" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="2673ECDB320DE52E6AFE883F910AC8D8EC4FABF372B705408B9B20C19DBFEFFA" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="Intent.Modules.NetTopologySuite.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="FactoryExtensions/GeometryExtension.cs" deviationsHash="DC11B4B6564052EF14E617C158FB54BA8ABFF3BA9B23C5DEEA9F1DEDAB6E4752" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="b604e8a9-21a9-429c-9505-9d595d83e867" />
+  <file path="FactoryExtensions/SerilogStartupConfigurationExtension.cs" deviationsHash="5075A7FA8EF16CFF9C7415ECBEC9B0ABAC421979DF5BD77E53E0974916C7FA14" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="14cad78b-692b-429d-8269-4e3943437ef4" />
+  <file path="FactoryExtensions/StartupExtension.cs" deviationsHash="1C3D13B6AA3DCE3A907B6CA09B09461930327374778030F3F09629A4CB338CF4" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="40b2ee5e-8312-47af-a098-a65cb3d46c17" />
+  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="2673ECDB320DE52E6AFE883F910AC8D8EC4FABF372B705408B9B20C19DBFEFFA" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="ff1d7080-7204-4e2b-bd09-9f4e173850d0" />
+  <file path="Intent.Modules.NetTopologySuite.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2c59d9e4-799a-4b53-ac6e-ef51198ae68a" />
   <file path="Intent.NetTopologySuite.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Templates/GeoDestructureSerilogPolicy/GeoDestructureSerilogPolicyTemplatePartial.cs" deviationsHash="9BEA3FEFDF510F860FC1E9CD269625700036581F586AFB30CFCE8ED11C60B620" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/GeoDestructureSerilogPolicy/GeoDestructureSerilogPolicyTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/GeoJsonSchemaSwaggerFilter/GeoJsonSchemaSwaggerFilterTemplatePartial.cs" deviationsHash="2F0DF28D0891552EF9218C4210B5FEEFEEA4E6FA7874D61BE098DF981D7A0142" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/GeoJsonSchemaSwaggerFilter/GeoJsonSchemaSwaggerFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/GeoDestructureSerilogPolicy/GeoDestructureSerilogPolicyTemplatePartial.cs" deviationsHash="9BEA3FEFDF510F860FC1E9CD269625700036581F586AFB30CFCE8ED11C60B620" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="f7a0accc-e650-4526-9a65-eb5f571c420e" />
+  <file path="Templates/GeoDestructureSerilogPolicy/GeoDestructureSerilogPolicyTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="f7a0accc-e650-4526-9a65-eb5f571c420e" />
+  <file path="Templates/GeoJsonSchemaSwaggerFilter/GeoJsonSchemaSwaggerFilterTemplatePartial.cs" deviationsHash="2F0DF28D0891552EF9218C4210B5FEEFEEA4E6FA7874D61BE098DF981D7A0142" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b380dffd-d9d8-4abe-84a2-5e0a7ceab541" />
+  <file path="Templates/GeoJsonSchemaSwaggerFilter/GeoJsonSchemaSwaggerFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b380dffd-d9d8-4abe-84a2-5e0a7ceab541" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

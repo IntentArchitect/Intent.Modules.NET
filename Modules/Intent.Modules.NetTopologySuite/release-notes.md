@@ -1,3 +1,7 @@
+### Version 1.0.7
+
+- Fixed: Generated `GeoJsonSchemaFilter` now sets `Examples` so Swashbuckle.AspNetCore 11 does not warn that `Example` is obsolete.
+
 ### Version 1.0.6
 
 - Fixed: In an application with more than one ASP.NET Core host project, a host that configures Swagger or Serilog but has no GeoJSON schema filter or geometry destructuring policy of its own (because it lacks the `Startup` or `Distribution` output role) caused the Software Factory to throw `More than one instance of template ... was found`, or to reference another host's class and fail to compile. Such a host is now skipped for that registration, with a Software Factory warning explaining how to add it.
