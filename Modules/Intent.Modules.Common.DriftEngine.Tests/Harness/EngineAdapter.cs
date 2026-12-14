@@ -95,9 +95,11 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
         // A model may say which stereotypes each designer's modules define, as Intent does; without it every one is.
         var defined = (input.Model["stereotypesDefined"] as JsonObject)?.ToDictionary(x => x.Key,
             x => (IReadOnlySet<string>)x.Value!.AsArray().Select(name => name!.GetValue<string>()).ToHashSet(StringComparer.Ordinal));
+        // A model may say where Intent resolves a Codebase Structure element's folder, as a project's Relative Location does.
+        var folderPaths = (input.Model["folderPaths"] as JsonObject)?.ToDictionary(x => x.Key, x => x.Value!.GetValue<string>()) ?? new Dictionary<string, string>();
         var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions)
         {
-            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode
+            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode, FolderPaths = folderPaths
         });
         return JsonSerializer.SerializeToNode(result, Options)!;
     }

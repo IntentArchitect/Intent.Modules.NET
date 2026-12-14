@@ -458,7 +458,7 @@ internal sealed class ThymeleafLinks : IClaimReader
     public ClaimReading? Read(ClaimContext context)
     {
         if (ThymeleafSite.Of(context.Code) is not { } site || context.Element is not IAssociationEnd end
-            || context.Owner(end) is not { } source || end.TypeReference?.Element is not IElement target)
+            || context.Owner(end) is not { } source || end.TypeReference.Target() is not IElement target)
         {
             return null;
         }

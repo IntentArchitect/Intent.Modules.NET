@@ -80,7 +80,7 @@ internal abstract class ScriptLinks : IClaimReader
         // A link is an association, from the element at its source end, or an element its source holds and types by the target
         // (a house designer's Rendered Component).
         var (source, target) = context.Element is IAssociationEnd end
-            ? (context.Owner(end), end.TypeReference?.Element as IElement)
+            ? (context.Owner(end), end.TypeReference.Target() as IElement)
             : (context.Element.ParentElement, context.Element.TypeReference?.Element as IElement);
         if (source is null || target is null
             || UiCode.CodeOf(context, source) is not { } located || !UiCode.IsTypeScript(located.Type) || !Answers(context.Code, located.Type)

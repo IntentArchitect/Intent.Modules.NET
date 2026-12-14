@@ -143,8 +143,8 @@ internal sealed class UnmodelledEntityActions : IOptInRule
     /// <summary>The element's links in the model: each association it is the source of, with its type and target.</summary>
     private static List<(string Link, IElement Target)> LinksOf(IElement source) =>
         (source.AssociatedElements ?? [])
-            .Where(end => end.Association is { } association && association.TargetEnd?.Id == end.Id && association.SourceEnd?.TypeReference?.Element?.Id == source.Id)
-            .Select(end => (end.Association.SpecializationType, end.TypeReference?.Element as IElement))
+            .Where(end => end.Association is { } association && association.TargetEnd?.Id == end.Id && association.SourceEnd?.TypeReference.Target()?.Id == source.Id)
+            .Select(end => (end.Association.SpecializationType, end.TypeReference.Target() as IElement))
             .Where(x => x.Item2 is not null)
             .Select(x => (x.SpecializationType, x.Item2!))
             .ToList();
@@ -827,7 +827,7 @@ internal sealed class EntityActionReader : IClaimReader
                 }
 
                 memo.Stores.Add(located);
-                if (repository.TypeReference?.Element?.Id is { } of)
+                if (repository.TypeReference.Target()?.Id is { } of)
                 {
                     (memo.RepositoriesOf.TryGetValue(of, out var list) ? list : memo.RepositoriesOf[of] = []).Add(located);
                 }
@@ -1352,7 +1352,7 @@ internal sealed class EntityActionReader : IClaimReader
                 // From the owner, its parts are at the association's target end; from a part, its owner at the source end.
                 if (end.Association is { SpecializationType: "Association", SourceEnd.TypeReference: { IsNullable: false, IsCollection: false } } association
                     && (ReferenceEquals(association.TargetEnd, end) || association.TargetEnd?.Id == end.Id && association.SourceEnd?.Id != end.Id) == towardsParts
-                    && end.TypeReference?.Element is IElement other && seen.Add(other.Id))
+                    && end.TypeReference.Target() is IElement other && seen.Add(other.Id))
                 {
                     found.Add(other);
                     queue.Enqueue(other);

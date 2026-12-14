@@ -77,6 +77,64 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 }
 ```
 
+## typescript-string-holding-a-lone-surrogate
+
+A front end bundles KaTeX, whose patterns are written as strings: `"\\[^\ud800-\udfff]"` is a character that isn't half of a surrogate pair. TypeScript's parser resolves a string's escapes, so the string's value holds lone surrogates, which UTF-16 text can't carry. The reader keeps each literal's value with each lone surrogate replaced by U+FFFD, so the file is read like any other: no `engine/readerFailed` for it, and no failure for the language. An adopted Electron front end's whole TypeScript and JavaScript read failed on such a bundle, one `config/pluginFailed` for every file.
+
+```json case
+{ "phase": 6, "cases": ["engine/readerFailed"], "requirements": ["R5", "R40"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "client-app", "type": "User Interface Package",
+        "elements": [
+          { "id": "text-input", "type": "Component", "name": "TextInput" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client-app", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        } }]
+    }
+  }
+}
+```
+
+```tsx file src/form/TextInput.tsx
+import React from 'react';
+
+// A character that isn't half of a surrogate pair.
+const lone = "\\[^\ud800-\udfff]";
+
+const TextInput: React.FC<{ value: string }> = ({ value }) => <input value={value.replace(new RegExp(lone, 'g'), '')} />;
+
+export default TextInput;
+```
+
+```javascript file src/vendor/chunk-katex.js
+var combiningDiacriticalMarkString = "[\u0300-\u036f]";
+var tokenRegexString = "([ \r\n\t]+)|\\\\(\n|[ \r\t]+\n?)[ \r\t]*" + "|[!-\\[\\]-\u2027\u202A-\uD7FF\uF900-\uFFFF]" + combiningDiacriticalMarkString + "*" + "|[\uD800-\uDBFF][\uDC00-\uDFFF]";
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "text-input", "outcome": "verified", "at": "src/form/TextInput.tsx:6" }
+  ],
+  "findings": [
+    { "rule": "engine/readerFailed", "count": 0, "note": "Both files are read." },
+    { "rule": "config/pluginFailed", "count": 0, "note": "The TypeScript language isn't failed by one value." }
+  ],
+  "filesRead": { "include": ["src/form/TextInput.tsx", "src/vendor/chunk-katex.js"] }
+}
+```
+
 ## project-file-unparseable
 
 A bad merge left the domain project's `.csproj` with an `<ItemGroup>` that never closes. A project file that won't parse is a file its reader fails on, so its settings, the nullable context among them, are unknown. That is one `engine/readerFailed` error, for the project file, however many claims its files carry. The `.cs` files are still read: `Customer` is verified. Its `Name` property's `member.nullable` claim needed the project's settings, so it is can't verify, `readerFailed`, naming the project file, not a guess and not `unresolved`: a file the project governs does have a nullable context, the reader just couldn't read it.

@@ -206,6 +206,7 @@ public sealed partial class DriftEngine
             Step("finding unread code");
             Timed("unread files", () => findings.AddRange(UnreadFiles()));
             Timed("unread", () => findings.AddRange(Unread()));
+            findings.AddRange(Unloadable());
         }
 
         findings.AddRange(_graph.Failures.Select(x => new Finding("engine/readerFailed", ScopeArea, "Code", "error",
@@ -358,11 +359,23 @@ public sealed partial class DriftEngine
                     $"Scope row {row.Number} ({what}) has the glob `{line.Pattern}`, which matches no file: {line.Unsupported}.", subject);
             }
 
+            // A glob naming a folder beside the output folder that isn't there matches no file: a wrong path, not a stale row.
+            var absent = row.Globs.Where(x => !x.Excludes && x.Unsupported is null)
+                .Select(x => ScopeModel.Normalized(row.BasePath.Length == 0 ? x.Folder : $"{row.BasePath}/{x.Folder}"))
+                .Where(x => (x == ".." || x.StartsWith("../", StringComparison.Ordinal)) && !Directory.Exists(Path.Combine(_input.OutputFolder, x)))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            foreach (var folder in absent)
+            {
+                yield return new Finding("config/glob", ScopeArea, "Code", "error",
+                    $"Scope row {row.Number} ({what}) names `{folder}`, a folder beside the output folder that isn't there, so it matches no file. Correct the path, or remove the row.", subject);
+            }
+
             var decides = row.Types.Count > 0
                 ? _excludedTypes.Count(x => x.Row == row)
                 : _files.Count(x => x.Decision.Row == row);
-            // A row deciding nothing because of a glob the matcher can't take has said so already.
-            if (decides == 0 && unsupported.Count == 0)
+            // A row deciding nothing because of a glob the matcher can't take, or a folder that isn't there, has said so already.
+            if (decides == 0 && unsupported.Count == 0 && absent.Count == 0)
             {
                 yield return new Finding("scope/stale", ScopeArea, "Code", "warning",
                     $"Scope row {row.Number} ({what}) decides no {(row.Types.Count > 0 ? "type" : "file")}. Remove it, or correct it.", subject);
@@ -405,10 +418,10 @@ public sealed partial class DriftEngine
     {
         // The walk and the scope's decisions, apart from the languages' reads.
         var walk = Stopwatch.GetTimestamp();
-        var walked = ScopeModel.Walk(_input.OutputFolder);
-        _builtin = walked.Builtin;
         _scope = ScopeModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _input.FolderPaths);
         _rules = RuleModel.From(_input.Designers.GetValueOrDefault(CodebaseStructure), _ruleTypes, _input.FolderPaths);
+        var walked = WalkCode();
+        _builtin = walked.Builtin;
 
         // Every file's decision is this run's, so what out-of-scope code holds (a file a claim's code may be in) is never stale.
         foreach (var file in walked.Files)
@@ -489,6 +502,36 @@ public sealed partial class DriftEngine
     }
 
     /// <summary>
+    /// The output folder's files, and those of each folder outside it a project or scope row names (<see cref="ScopeModel.OutsideFolders"/>),
+    /// each path relative to the output folder (<c>../Shared/Money.cs</c>): the output folder is no boundary, a scope only
+    /// narrows what is read. A named folder that isn't there adds nothing, and its row decides no file. Within a named folder,
+    /// the output folder isn't walked again, and another application's output folder is that application's own code, as it is
+    /// when it sits in the output folder's place, so it isn't walked either.
+    /// </summary>
+    private WalkedFolder WalkCode()
+    {
+        var walked = ScopeModel.Walk(_input.OutputFolder);
+        var outside = _scope.OutsideFolders();
+        if (outside.Count == 0)
+        {
+            return walked;
+        }
+
+        static string Full(string folder) => Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var own = Full(_input.OutputFolder);
+        var skip = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase) { [own] = null };
+        foreach (var application in _input.Solution)
+        {
+            skip.TryAdd(Full(application.OutputFolder), "another application's output folder");
+        }
+
+        return walked.With(outside
+            .Select(folder => (Folder: folder, Full: Full(Path.Combine(_input.OutputFolder, folder))))
+            .Where(x => Directory.Exists(x.Full))
+            .Select(x => ScopeModel.Walk(x.Full, x.Folder, skip)));
+    }
+
+    /// <summary>
     /// Each language's profile, from the packs (the last pack's that has one), and the primary one: the profile of the language
     /// that read the most files and has one. A markup language that declares no types of its own (XAML, whose views are their
     /// code-behind's) has no profile, so it never stands for the code's.
@@ -516,11 +559,15 @@ public sealed partial class DriftEngine
 
     private readonly Dictionary<string, ILanguage?> _languageOf = new(StringComparer.Ordinal);
 
-    /// <summary>The language that reads a file: its extension's, else the framework's that claimed it; null when none does.</summary>
+    /// <summary>
+    /// The language that reads a file: the framework's that claimed it, else, of the languages that read it by its extension,
+    /// the one registered last, as a module's extension is registered after the stock ones: a house parser takes over the
+    /// file kinds it names from a stock language, which isn't run on them. Null when none reads it.
+    /// </summary>
     private ILanguage? LanguageOf(string path) =>
         _languageOf.TryGetValue(path, out var language) ? language
         : _languageOf[path] = _claimed.TryGetValue(path, out var claimed) ? _languages.Select(x => x.Language).FirstOrDefault(x => x.Name == claimed.Language)
-            : _languages.Select(x => x.Language).FirstOrDefault(x => x.Reads(path));
+            : _languages.Select(x => x.Language).LastOrDefault(x => x.Reads(path));
 
     /// <summary>
     /// The files a framework's language claimed (<see cref="IClaimingLanguage"/>), each with the language's name and why, kept
@@ -1001,7 +1048,7 @@ public sealed partial class DriftEngine
         "type.kind" or "type.abstract" or "type.namespace" or "type.base" or "type.generalization" or "type.file" or "type.location" or "type.generics"
             or "type.marker" or "enum.literals" => "type.exists",
         "enum.literal.value" => "parent:type.exists",
-        "member.type" or "member.nullable" or "member.static" or "operation.returns" or "operation.nullable" or "operation.parameters" => "member.exists",
+        "member.type" or "member.nullable" or "member.static" or "operation.returns" or "operation.nullable" or "operation.parameters" or "operation.async" => "member.exists",
         _ => null
     };
 
@@ -1053,7 +1100,8 @@ public sealed partial class DriftEngine
 
     /// <summary>
     /// The ends of an element's links, and of the links that start at a link's end in turn: a subscription's handler end
-    /// performs invocations and entity actions of its own.
+    /// performs invocations and entity actions of its own. A link whose end can't be loaded, being in a package the designer
+    /// doesn't reference, isn't one of them: it says nothing the engine can read, and <see cref="Unloadable"/> reports it.
     /// </summary>
     public static IEnumerable<IAssociationEnd> Ends(IElement element)
     {
@@ -1063,6 +1111,11 @@ public sealed partial class DriftEngine
         {
             foreach (var end in current.AssociatedElements ?? [])
             {
+                if (IsUnloadable(end))
+                {
+                    continue;
+                }
+
                 yield return end;
                 if (IsTargetEnd(end) && seen.Add(end))
                 {
@@ -1075,13 +1128,39 @@ public sealed partial class DriftEngine
     internal static bool IsTargetEnd(IAssociationEnd end) =>
         end.Association is { } association && (ReferenceEquals(association.TargetEnd, end) || association.TargetEnd?.Id == end.Id && association.SourceEnd?.Id != end.Id);
 
+    /// <summary>A link end whose own element, or the one at its other end, can't be loaded (<see cref="TypeReferences.Unloadable"/>).</summary>
+    private static bool IsUnloadable(IAssociationEnd end) =>
+        end.TypeReference.Unloadable() is not null || end.OtherEnd()?.TypeReference.Unloadable() is not null;
+
+    /// <summary>
+    /// Each link from an element of the designer to an element that can't be loaded, as Intent loads only the packages a
+    /// designer references: one <c>engine/unresolved</c> error on the element, naming the link and the element it points to.
+    /// The link isn't read (<see cref="Ends"/>), so nothing it states is checked until the reference is added.
+    /// </summary>
+    private IEnumerable<Finding> Unloadable()
+    {
+        foreach (var designer in _input.Designers.Keys)
+        {
+            foreach (var element in Elements(designer))
+            {
+                foreach (var end in (element.AssociatedElements ?? []).Where(x => x.TypeReference.Unloadable() is not null).DistinctBy(x => x.Id))
+                {
+                    var link = end.Association?.SpecializationType ?? "link";
+                    yield return new Finding("engine/unresolved", designer, "ModelCode", "error",
+                        $"`{element.Name}`'s {link}{(string.IsNullOrEmpty(end.Name) ? "" : $" `{end.Name}`")} points to an element (id {end.TypeReference.Unloadable()}) in a package the {designer} designer has no package reference to, so it can't be read and isn't checked. Add a package reference to that element's package, or remove the link.",
+                        new Anchor(Element: element.Id));
+                }
+            }
+        }
+    }
+
     /// <summary>What an element is a member of: its parent, or for an association end, the element at the other end.</summary>
     internal static IElement? Owner(IElement element) =>
-        element is IAssociationEnd end ? end.OtherEnd()?.TypeReference?.Element as IElement : element.ParentElement;
+        element is IAssociationEnd end ? end.OtherEnd()?.TypeReference.Target() as IElement : element.ParentElement;
 
     /// <summary>An element's name; for a link's end that has none, the name of what it points to.</summary>
     private static string NameOf(IElement element) =>
-        element is IAssociationEnd { Name: null or "" } end ? end.TypeReference?.Element?.Name ?? "" : element.Name ?? "";
+        element is IAssociationEnd { Name: null or "" } end ? end.TypeReference.Target()?.Name ?? "" : element.Name ?? "";
 
     private static IReadOnlyList<IElement> Parameters(IElement element) => element.ChildElements.Where(x => x.SpecializationType == "Parameter").ToList();
 
@@ -1454,6 +1533,17 @@ public sealed partial class DriftEngine
                 Compare(claim, value, member.At, isStatic ? "code" : "absent", value == claim.Expected);
                 break;
             }
+            case "operation.async":
+            {
+                // Asynchronous when it is declared async (C#'s and TypeScript's async, Python's async def) or returns one of the
+                // profile's async wrappers (Task, ValueTask, Promise), as a method returning a task without awaiting is.
+                var member = OwnMember(claim);
+                var wrappers = (ProfileOf(member)["async"] as JsonArray ?? []).Select(x => x?["wrapper"]?.GetValue<string>().Split('<')[0]).OfType<string>().ToHashSet(StringComparer.Ordinal);
+                var isAsync = member.Modifiers.Contains("async") || member.Type is { } returned && wrappers.Contains(returned.Name);
+                var value = isAsync ? "true" : "false";
+                Compare(claim, value, member.At, isAsync ? "code" : "absent", value == claim.Expected);
+                break;
+            }
             case "operation.returns":
             {
                 // An async method returns what the model states, through the profile's async wrappers: C#'s Task<T> is T,
@@ -1603,7 +1693,7 @@ public sealed partial class DriftEngine
                     var untyped = false;
                     foreach (var (parameter, modelled) in stated.Zip(model))
                     {
-                        if (!parameter.Unnamed && parameter.Name.TrimStart('@') != modelled.Name.TrimStart('@') || modelled.TypeReference is not { Element: not null } modelType
+                        if (!parameter.Unnamed && !Naming.SameName(parameter.Name.TrimStart('@'), modelled.Name.TrimStart('@')) || modelled.TypeReference is not { Element: not null } modelType
                             || parameter.Type is null && !MayLeaveTypesOut(parameter.At.File))
                         {
                             return default;
@@ -1804,6 +1894,40 @@ public sealed partial class DriftEngine
             candidates = sameArity;
         }
 
+        // The file the model names for it (its Implementation Path), then the languages its vocabulary describes (its pack's
+        // languages), narrow the candidates first: a TypeScript View Model isn't the C# class of its name.
+        if (candidates.Count > 1 && claim.Bindings?.GetValueOrDefault("Path") is { Length: > 0 } implementation)
+        {
+            var file = Regex.Replace(implementation.Trim().Replace('\\', '/'), @"^(\./)+|^/+", "");
+            if (candidates.Where(x => x.Files.Any(f => string.Equals(f, file, StringComparison.OrdinalIgnoreCase) || f.EndsWith("/" + file, StringComparison.OrdinalIgnoreCase))).ToList() is { Count: > 0 } inFile)
+            {
+                candidates = inFile;
+            }
+        }
+
+        if (candidates.Count > 1 && _packs.FirstOrDefault(x => x.Id == claim.Origin)?.Languages is { Count: > 0 } languages
+            && candidates.Where(x => LanguageOf(x.At.File)?.Name is { } language && languages.Contains(language, StringComparer.Ordinal)).ToList() is { Count: > 0 } inLanguages
+            && inLanguages.Count < candidates.Count)
+        {
+            candidates = inLanguages;
+        }
+
+        // What the model states of where the type is decides before any guess from names: the namespace its C# stereotype
+        // gives (a Type-Definition standing for a type the code already has), then the project its package or one of its
+        // folders is named for, by the folder the Codebase Structure gives that project. Neither placing one, it goes on.
+        if (candidates.Count > 1 && StatedNamespace(element) is { } stated
+            && candidates.Where(x => string.Equals(x.Namespace, stated, StringComparison.Ordinal)).ToList() is { Count: > 0 } inNamespace)
+        {
+            candidates = inNamespace;
+        }
+
+        if (candidates.Count > 1 && ProjectFolderOf(element) is { } project
+            && candidates.Where(x => x.Files.Any(f => project.Length == 0 || f.StartsWith(project + "/", StringComparison.OrdinalIgnoreCase))).ToList() is { Count: > 0 } inProject
+            && inProject.Count < candidates.Count)
+        {
+            candidates = inProject;
+        }
+
         if (candidates.Count > 1)
         {
             var scored = candidates.Select(x => (Type: x, Score: Score(x))).ToList();
@@ -1907,6 +2031,49 @@ public sealed partial class DriftEngine
     }
 
     /// <summary>
+    /// The namespace the element's <c>C#</c> stereotype gives it (Intent.Common.CSharp's, on a type the code already has), or
+    /// an enclosing folder's or its package's; null when none gives one.
+    /// </summary>
+    private static string? StatedNamespace(IElement element)
+    {
+        static string? Of(IHasStereotypes? owner) =>
+            (owner?.Stereotypes ?? []).FirstOrDefault(x => x.Name == "C#")?.Property("Namespace")?.Value is { Length: > 0 } value ? value.Trim() : null;
+
+        for (var current = element; current is not null; current = current.ParentElement)
+        {
+            if (Of(current) is { } stated)
+            {
+                return stated;
+            }
+        }
+
+        return Of(element.Package);
+    }
+
+    /// <summary>
+    /// The folder of the Codebase Structure project the element's code is in, by what names it: an enclosing folder, innermost
+    /// first, or its package, named as the project is. Null when none is named for a modelled project.
+    /// </summary>
+    private string? ProjectFolderOf(IElement element)
+    {
+        if (_scope.Projects.Count == 0)
+        {
+            return null;
+        }
+
+        var names = Folders(element).AsEnumerable().Reverse().Append(element.Package?.Name);
+        foreach (var name in names.OfType<string>())
+        {
+            if (_scope.Projects.Where(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)).ToList() is [var project])
+            {
+                return project.Folder;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
     /// The <paramref name="candidates"/> other type claims of the element's name are located at, each located first if it
     /// hasn't been. One already being located is skipped: two elements of one name that each wait on the other stay
     /// ambiguous.
@@ -2003,7 +2170,7 @@ public sealed partial class DriftEngine
     private static MemberNode? EnumMember(TypeNode type, IElement literal)
     {
         var members = type.Members.Where(x => x.Kind == "enumMember").ToList();
-        return members.FirstOrDefault(x => x.Name == literal.Name)
+        return Naming.Named(members, x => x.Name, literal.Name)
                ?? (type.Kind != "enum" && Unquoted(literal.Value) is { } value ? members.FirstOrDefault(x => x.Value is null && x.Name == value) : null);
     }
 
@@ -2028,11 +2195,23 @@ public sealed partial class DriftEngine
         // A literal union's member has no name but its value, so the model names it and gives it that value: the union's ''
         // is the literal Empty whose value is ''.
         var literals = claim.Source.ChildElements.Where(x => x.SpecializationType == "Enum-Literal").ToList();
-        string NameOf(MemberNode member) =>
-            member.Value is null && type.Kind != "enum" && !model.Contains(member.Name)
-            && literals.FirstOrDefault(x => Unquoted(x.Value) == member.Name && members.All(m => m.Name != x.Name)) is { } named
-                ? named.Name
-                : member.Name;
+        string NameOf(MemberNode member)
+        {
+            if (model.Contains(member.Name))
+            {
+                return member.Name;
+            }
+
+            if (member.Value is null && type.Kind != "enum"
+                && literals.FirstOrDefault(x => Unquoted(x.Value) == member.Name && members.All(m => m.Name != x.Name)) is { } named)
+            {
+                return named.Name;
+            }
+
+            // A member in another casing style is the literal of its name (Python's IN_PROGRESS for the model's InProgress),
+            // unless another member is written as that literal.
+            return model.FirstOrDefault(x => Naming.SameName(x, member.Name) && members.All(m => m.Name != x)) ?? member.Name;
+        }
 
         _located[claim] = members.Where(x => model.Contains(NameOf(x))).ToList();
         var actual = string.Join(", ", members.Select(NameOf));
@@ -2117,6 +2296,7 @@ public sealed partial class DriftEngine
         var position = Owner(claim.Source) is IElement owner ? Parameters(owner).ToList().IndexOf((IElement)claim.Source) : -1;
         ParameterNode? Named(MemberNode declared) =>
             declared.Parameters.FirstOrDefault(x => x.Name.TrimStart('@') == name) ?? declared.Parameters.FirstOrDefault(x => x.Name == named)
+            ?? declared.Parameters.FirstOrDefault(x => !x.Unnamed && Naming.SameName(x.Name, name))
             ?? (position >= 0 && position < declared.Parameters.Count && declared.Parameters[position].Unnamed ? declared.Parameters[position] : null);
         // A class may rename the parameters its interface declares, as operation.parameters allows.
         if ((Named(member) ?? Counterparts(member).Select(Named).FirstOrDefault(x => x is not null)) is not { } parameter)
@@ -2211,12 +2391,18 @@ public sealed partial class DriftEngine
             // A designer's own operations are methods too: the Java spike's Proxy Operation.
             var name = Naming.InCode(ProfileOf(owner), element.Name, ["method"]);
             var methods = _graph.MembersOf(owner).Where(x => x.Kind == "method" && x.Name == name).ToList();
+            // A name in another casing style is the same name (Naming.SameName); one written as modelled wins.
+            if (methods.Count == 0)
+            {
+                methods = _graph.MembersOf(owner).Where(x => x.Kind == "method" && Naming.SameName(x.Name, name)).ToList();
+            }
+
             member = methods.Count == 1 ? methods[0] : Overload(methods, element);
             searched = $"a method named `{name}` in `{owner.Name}`";
         }
         else if (owner.Kind == "enum")
         {
-            member = owner.Members.FirstOrDefault(x => x.Name == element.Name && x.Kind == "enumMember");
+            member = Naming.Named(owner.Members.Where(x => x.Kind == "enumMember"), x => x.Name, element.Name);
             searched = $"a member named `{element.Name}` in `{owner.Name}`";
         }
         else
@@ -2225,6 +2411,8 @@ public sealed partial class DriftEngine
             var property = Naming.InCode(ProfileOf(owner), element.Name, ["property"]);
             var field = Naming.InCode(ProfileOf(owner), element.Name, ["field"]);
             member = _graph.MembersOf(owner).FirstOrDefault(x => x is { Kind: "property" } && x.Name == property || x is { Kind: "field" } && x.Name == field);
+            // Else the same name in another casing style: a DTO-Field modelled id for the code's Id, or first_name for FirstName.
+            member ??= Naming.Named(_graph.MembersOf(owner).Where(x => x.Kind is "property" or "field"), x => x.Name, element.Name);
             searched = property == field ? $"a property named `{property}` in `{owner.Name}`" : $"a property `{property}` or a field `{field}` in `{owner.Name}`";
 
             // A static attribute is a constant, which a language's naming leaves as modelled (Java's MAXIMUM_QUANTITY, not
@@ -2266,7 +2454,7 @@ public sealed partial class DriftEngine
         bool Typed(MemberNode member) => Stated(member) is var stated && stated.Count == parameters.Count
             && stated.Zip(parameters).All(p => p.First.Type is { } code && p.Second.TypeReference is { Element: not null } model && TypeMatches(model, code));
 
-        var named = candidates.Where(x => Stated(x).Select(p => p.Name).SequenceEqual(parameters.Select(p => p.Name), StringComparer.OrdinalIgnoreCase)).ToList();
+        var named = candidates.Where(x => Stated(x).Select(p => p.Name).SequenceEqual(parameters.Select(p => p.Name), Naming.NameComparer)).ToList();
         return named.FirstOrDefault(Typed)
                ?? named.FirstOrDefault()
                ?? candidates.FirstOrDefault(Typed)

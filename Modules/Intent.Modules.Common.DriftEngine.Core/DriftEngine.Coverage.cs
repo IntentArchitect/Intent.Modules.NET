@@ -17,6 +17,9 @@ public sealed partial class DriftEngine
 {
     private const string NoVocabulary = "engine/noVocabulary";
 
+    /// <summary>The vocabulary key of non-claims that hold in every designer.</summary>
+    private const string EveryDesigner = "*";
+
     // Expressions quote with ', which the default encoder writes as '.
     private static readonly System.Text.Json.JsonSerializerOptions Unescaped = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
@@ -136,7 +139,10 @@ public sealed partial class DriftEngine
                 continue;
             }
 
-            NonClaim? Covered(string feature) => nonClaims.FirstOrDefault(x => x.Designer == designer && x.Feature == feature);
+            // A non-claim declared for every designer (vocabulary key *) covers a feature wherever it is applied, such as a
+            // language's own stereotype that any designer's elements may carry.
+            NonClaim? Covered(string feature) => nonClaims.FirstOrDefault(x => x.Designer == designer && x.Feature == feature)
+                                                 ?? nonClaims.FirstOrDefault(x => x.Designer == EveryDesigner && x.Feature == feature && feature.Length > 0);
 
             foreach (var package in packages)
             {
@@ -180,7 +186,7 @@ public sealed partial class DriftEngine
                         // A read link's ends carry stereotypes of their own, such as an index on a navigation.
                         foreach (var side in new[] { end.Association.SourceEnd, end }.OfType<IAssociationEnd>())
                         {
-                            findings.AddRange(UnreadStereotypes(designer, side, $"`{element.Name}`'s {association} to `{end.TypeReference?.Element?.Name ?? end.Name}`", new Anchor(Element: end.Id), reads, Covered));
+                            findings.AddRange(UnreadStereotypes(designer, side, $"`{element.Name}`'s {association} to `{end.TypeReference.Target()?.Name ?? end.Name}`", new Anchor(Element: end.Id), reads, Covered));
                         }
 
                         continue;
@@ -192,7 +198,7 @@ public sealed partial class DriftEngine
                         continue;
                     }
 
-                    var link = $"`{element.Name}`'s {association} to `{end.TypeReference?.Element?.Name ?? end.Name}`";
+                    var link = $"`{element.Name}`'s {association} to `{end.TypeReference.Target()?.Name ?? end.Name}`";
                     findings.Add(Unread(designer,
                         new UnreadCause($"association:{association}", "", link, n => $"{n} {association} links aren't checked", $"no pack says what {Article(association)} {association} states in code."),
                         $"{link}: no pack says what a {association} states in code, so it isn't checked. Add vocabulary for it, or declare it non-checkable with a reason.",
@@ -206,8 +212,8 @@ public sealed partial class DriftEngine
 
         // Each non-claim in use is listed in the Software Factory log, so a reviewer sees what isn't checked and why (R32).
         findings.AddRange(nonClaims.Where(x => x.Uses > 0).Select(x => new Finding("scope/coverage", ScopeArea, "ModelCode", "info",
-            $"Not checked: the {x.Designer} designer's {Describe(x.Feature)} ({x.Uses} in the model). {x.Reason} (declared by {x.DeclaredBy})",
-            new Anchor(Text: x.Designer))));
+            $"Not checked: {(x.Designer == EveryDesigner ? "every designer's" : $"the {x.Designer} designer's")} {Describe(x.Feature)} ({x.Uses} in the model). {x.Reason} (declared by {x.DeclaredBy})",
+            new Anchor(Text: x.Designer == EveryDesigner ? "every designer" : x.Designer))));
         return findings;
     }
 

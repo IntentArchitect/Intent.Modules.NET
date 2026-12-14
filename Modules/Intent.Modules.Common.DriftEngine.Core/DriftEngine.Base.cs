@@ -118,23 +118,23 @@ public sealed partial class DriftEngine
     }
 
     /// <summary>
-    /// Files under a folder read by the languages, each by the first that reads its extension, and by the ecosystem that reads
-    /// it as a package file, into a graph of their own: the workspace's files a rule about files asks for, or the base's. A
-    /// reader that fails records it on the graph.
+    /// Files under a folder read by the languages, each by the last registered that reads its extension (a module's over a
+    /// stock one, as <see cref="LanguageOf"/> has it), in the languages' order, and by the ecosystem that reads it as a package
+    /// file, into a graph of their own: the workspace's files a rule about files asks for, or the base's. A reader that fails
+    /// records it on the graph.
     /// </summary>
     internal CodeGraph ReadFiles(string root, IReadOnlyList<string> paths)
     {
         var graph = new CodeGraph();
-        var left = paths.ToList();
+        var owner = paths.ToDictionary(x => x, x => _languages.Select(l => l.Language).LastOrDefault(l => l.Reads(x)), StringComparer.Ordinal);
         foreach (var (_, language) in _languages)
         {
-            var files = left.Where(language.Reads).ToList();
+            var files = paths.Where(x => owner[x] == language).ToList();
             if (files.Count == 0)
             {
                 continue;
             }
 
-            left.RemoveAll(files.Contains);
             try
             {
                 language.Read(root, files, graph, _input.CancellationToken);

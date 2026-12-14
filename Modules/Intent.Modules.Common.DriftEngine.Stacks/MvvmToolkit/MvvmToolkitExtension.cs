@@ -97,7 +97,7 @@ internal sealed class Messenger : IClaimReader
 
     public ClaimReading? Read(ClaimContext context)
     {
-        if (context.Element is not IAssociationEnd end || end.TypeReference?.Element is not IElement appEvent || context.Owner(end) is not { } source
+        if (context.Element is not IAssociationEnd end || end.TypeReference.Target() is not IElement appEvent || context.Owner(end) is not { } source
             || BlazorExtension.CodeOf(context, source) is not { } located || !IsCSharp(context.Code, located.Type) || !InCode(context.Code))
         {
             return null;

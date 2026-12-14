@@ -66,8 +66,8 @@ public sealed class DesignerModel
             {
                 foreach (var end in x.AssociatedElements ?? [])
                 {
-                    if (end.Association is { } association && association.SourceEnd?.TypeReference?.Element?.Id is { } source
-                        && association.TargetEnd?.TypeReference?.Element?.Id is { } target)
+                    if (end.Association is { } association && association.SourceEnd?.TypeReference.Target()?.Id is { } source
+                        && association.TargetEnd?.TypeReference.Target()?.Id is { } target)
                     {
                         associations.TryAdd(association.Id, new ModelAssociation(association.Id, association.SpecializationType, source, target));
                     }

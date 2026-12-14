@@ -1394,7 +1394,7 @@ internal sealed class AngularJsDialogs : IClaimReader
 
     public ClaimReading? Read(ClaimContext context)
     {
-        if (context.Element is not IAssociationEnd end || context.Owner(end) is not { } source || end.TypeReference?.Element is not IElement target
+        if (context.Element is not IAssociationEnd end || context.Owner(end) is not { } source || end.TypeReference.Target() is not IElement target
             || UiCode.CodeOf(context, source) is not { } located || !UiCode.IsTypeScript(located.Type) || context.TypeOf(target) is not { } dialog)
         {
             return null;

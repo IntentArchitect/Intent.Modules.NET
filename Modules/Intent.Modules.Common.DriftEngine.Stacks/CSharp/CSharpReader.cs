@@ -638,9 +638,15 @@ internal static class CSharpReader
                 return new TypeRefNode { Text = text, Name = generic.Identifier.Text, QualifiedName = generic.Identifier.Text, Arguments = generic.TypeArgumentList.Arguments.Select(TypeRef).ToList(), Language = CSharpLanguage.LanguageName };
             case IdentifierNameSyntax identifier:
                 return new TypeRefNode { Text = text, Name = identifier.Identifier.Text, QualifiedName = identifier.Identifier.Text, Language = CSharpLanguage.LanguageName };
-            case TupleTypeSyntax:
-                // (ToolCallRef[]? Refs, string? Intention) names no type a designer can give a member.
-                return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Unnamed = true, Language = CSharpLanguage.LanguageName };
+            case TupleTypeSyntax tuple:
+                // A tuple is System.ValueTuple of its items, as the compiler makes it: (string Name, int Count) is
+                // ValueTuple<string, int>, which a model typing the member ValueTuple compares with. It stays unnamed, as no name
+                // is written for it, so a member typed by one isn't asked for where the model can't type it (unmodelled.member).
+                return new TypeRefNode
+                {
+                    Text = text, Name = "ValueTuple", QualifiedName = "System.ValueTuple", Arguments = tuple.Elements.Select(x => TypeRef(x.Type)).ToList(),
+                    Unnamed = true, Language = CSharpLanguage.LanguageName
+                };
             default:
                 return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Language = CSharpLanguage.LanguageName };
         }

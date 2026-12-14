@@ -73,9 +73,10 @@ internal sealed class ProjectExistsSource : IClaimSource
 }
 
 /// <summary>
-/// The project file named for the element, among every file under the output folder, whatever the Drift Scope says: that a
-/// file exists isn't reading its code, so a test project the scope leaves out is still there (guardrails plan, decision 3).
-/// Of several, the one the scope reads; missing when there is none.
+/// The project file named for the element, among every file walked, whatever the Drift Scope says: that a file exists isn't
+/// reading its code, so a test project the scope leaves out is still there (guardrails plan, decision 3). The walk takes in
+/// each project's folder wherever it sits, so a project beside the output folder is found there. Of several, the one the
+/// scope reads; missing when there is none.
 /// </summary>
 internal sealed class ProjectExistsReader : IClaimReader
 {
@@ -94,7 +95,7 @@ internal sealed class ProjectExistsReader : IClaimReader
 
         return files.Count switch
         {
-            0 => ClaimReading.Missing("the output folder", $"a project file named `{name}`"),
+            0 => ClaimReading.Missing("the code", $"a project file named `{name}`"),
             1 => ClaimReading.Found(files[0], new Span(files[0], 1)),
             _ => ClaimReading.CantVerify("ambiguous", $"{files.Count} project files are named `{name}`", candidates: files.Select(x => new Span(x, 1)).ToList())
         };

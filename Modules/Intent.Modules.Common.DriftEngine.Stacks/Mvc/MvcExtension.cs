@@ -206,7 +206,7 @@ internal sealed class ViewLinks : IClaimReader
 
     public ClaimReading? Read(ClaimContext context)
     {
-        if (context.Element is not IAssociationEnd end || end.TypeReference?.Element is not IElement target
+        if (context.Element is not IAssociationEnd end || end.TypeReference.Target() is not IElement target
             || BlazorExtension.CodeOf(context, context.Owner(end)) is not { } located || !MvcSite.IsView(located.Type)
             || MvcSite.Of(context.Code) is not { } site || site.ViewOf(located.Type) is not { } view)
         {

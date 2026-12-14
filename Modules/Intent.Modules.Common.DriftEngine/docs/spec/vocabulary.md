@@ -200,6 +200,8 @@ A pack declares what has nothing to check in `nonClaims`, each with a reason ([R
 ]
 ```
 
+A non-claim for every designer goes under the vocabulary key `*`, such as a language's own stereotype, which any designer's elements may carry (the C# pack's `C#` Type, Is Primitive and Is Collection; the TypeScript pack's `TypeScript`). A designer's own non-claim for the same feature is used first.
+
 The coverage listing shows every non-claim in use, with its pack and reason, so a reviewer sees what isn't checked and why.
 
 A non-claim only explains what nothing reads. A pack or extension that reads the feature overrides it, whichever pack declared it: a house pack can check a stereotype a stock pack declares non-checkable, or part of a designer another pack declares non-checkable as a whole. Its claims are checked, the non-claim isn't listed, and what it leaves unread is reported as above.

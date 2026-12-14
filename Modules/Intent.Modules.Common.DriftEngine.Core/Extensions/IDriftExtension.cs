@@ -360,8 +360,8 @@ public sealed class ModelContext
     /// </summary>
     public IReadOnlyList<ModelLink> Links(IElement element, string association) =>
         (element.AssociatedElements ?? [])
-        .Where(x => x.Association?.SpecializationType == association && IsTarget(x) && x.TypeReference?.Element is IElement)
-        .Select(x => new ModelLink(x, (IElement)x.TypeReference.Element))
+        .Where(x => x.Association?.SpecializationType == association && IsTarget(x) && x.TypeReference.Target() is IElement)
+        .Select(x => new ModelLink(x, (IElement)x.TypeReference.Target()!))
         .ToList();
 
     /// <summary>Whether an element has a stereotype, by its name.</summary>

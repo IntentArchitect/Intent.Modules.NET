@@ -125,3 +125,68 @@ A rule element's Filter is read the same way, so braces in it are one `config/gl
   ]
 }
 ```
+
+## glob-beside-the-output-folder
+
+The output folder is no boundary: a scope row only narrows what is read. The root's row 2 reaches `../Shared/**`, a library beside the application's own code, so `Money` there is read and verified, its path relative to the output folder. Row 3 names `../Billing`, which isn't there: it matches no file because of its path, so it is one `config/glob` error naming the folder, and not also `scope/stale`. An adopted solution's `../Sibling/**` rows decided nothing, leaving about 410 files unread.
+
+```json case
+{ "phase": 1, "cases": ["scope/glob"], "requirements": ["R20"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" },
+          { "id": "money", "type": "Class", "name": "Money" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [
+          { "Glob": "src/**", "Scope": "In" },
+          { "Glob": "../Shared/**", "Scope": "In" },
+          { "Glob": "../Billing/**", "Scope": "In" }
+        ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+}
+```
+
+```csharp file ../Shared/Money.cs
+namespace Shop.Shared;
+
+public class Money
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" },
+    { "kind": "type.exists", "element": "money", "outcome": "verified", "at": "../Shared/Money.cs:3" }
+  ],
+  "config": [
+    { "rule": "config/glob", "severity": "error", "subject": "root", "messageContains": "Scope row 3 (../Billing/**) names `../Billing`, a folder beside the output folder that isn't there" }
+  ],
+  "findings": [
+    { "rule": "config/glob", "messageContains": "Scope row 2 ", "count": 0, "note": "../Shared is there" },
+    { "rule": "scope/stale", "count": 0, "note": "Row 2 decides Money.cs, and row 3's config/glob says why it decides nothing" }
+  ],
+  "filesRead": { "include": ["src/Domain/Order.cs", "../Shared/Money.cs"] }
+}
+```

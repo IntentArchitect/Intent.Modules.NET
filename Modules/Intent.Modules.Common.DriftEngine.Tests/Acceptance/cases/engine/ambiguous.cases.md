@@ -66,6 +66,230 @@ public class Order
 }
 ```
 
+## told-apart-by-its-csharp-namespace
+
+The two `Order`s again, but the model says which one it means: its `C#` stereotype gives the namespace `Shop.Domain.Orders`, as a model drawn from existing code does. What the model states of where the type is decides before any guess from names, so `Order` is the one in that namespace, and `Id` is read there. An adopted solution had `MetadataNamingConvention`, `AssetRepositoryService`, `IconType` and `ToolCallUpdate` each resolve to a same-named type in another namespace.
+
+```json case
+{ "phase": 1, "base": "type-declared-twice", "cases": ["engine/ambiguous"], "requirements": ["R5", "R43"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "stereotypes": { "C#": { "Namespace": "Shop.Domain.Orders" } },
+            "children": [
+              { "id": "order-id", "type": "Attribute", "name": "Id", "typeRef": { "type": "guid" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Orders/Order.cs:3" },
+    { "kind": "member.exists", "element": "order-id", "outcome": "verified", "at": "src/Domain/Orders/Order.cs:5" }
+  ]
+}
+```
+
+## told-apart-by-its-project
+
+The mirrored solution's `Shop.Domain` project sits in `src/Core`, and a `Legacy` project beside it still has an `Order` whose namespace reads `Shop.Domain`. The Domain package is named for the `Shop.Domain` project, so its `Order` is the one in that project's folder, whatever the other's namespace says: guessing from names alone would take the legacy copy, whose namespace shares more of the package's name.
+
+```json case
+{ "phase": 1, "cases": ["engine/ambiguous"], "requirements": ["R5", "R43"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } },
+        "elements": [
+          { "id": "solution", "type": "Visual Studio Solution", "name": "Shop",
+            "children": [
+              { "id": "domain-project", "type": "C# Project (.NET)", "name": "Shop.Domain" },
+              { "id": "legacy-project", "type": "C# Project (.NET)", "name": "Legacy" }
+            ] }
+        ] }]
+    }
+  },
+  "folderPaths": { "solution": ".", "domain-project": "src/Core", "legacy-project": "src/Legacy" }
+}
+```
+
+```csharp file src/Core/Order.cs
+namespace Shop.Core;
+
+public class Order
+{
+}
+```
+
+```csharp file src/Legacy/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Core/Order.cs:3" }
+  ]
+}
+```
+
+## told-apart-by-its-vocabularys-languages
+
+A front end and its server share a folder, and each has an `OrderSummary`: the front end's TypeScript interface and the server's C# class. The storefront's house pack describes TypeScript (`languages`), so its Contract is the TypeScript one; a type in a language its vocabulary doesn't describe isn't a candidate. An adopted application's TypeScript View Model was located at a C# class of its name.
+
+```json case
+{ "phase": 4, "cases": ["engine/ambiguous"], "requirements": ["R5", "R43", "R51"], "packs": ["intent.core", "house.storefront"], "language": "typescript" }
+```
+
+```json pack
+{
+  "id": "house.storefront",
+  "version": "1.0.0",
+  "engine": "^1.0.0",
+  "languages": ["typescript"],
+  "designers": ["Front End"],
+  "vocabulary": {
+    "Front End": {
+      "entries": [
+        { "kind": "type.exists", "for": { "element": "Contract" }, "value": "self", "bindings": { "Name": "name" }, "own": ["Name"], "source": "the Contract" }
+      ]
+    }
+  },
+  "conventions": {
+    "Front End": {
+      "types": {
+        "Contract": { "typeKinds": ["interface", "typeAlias", "class"], "find": "type", "note": "The storefront: a Contract is an exported interface, type or class" }
+      }
+    }
+  }
+}
+```
+
+```json model
+{
+  "designers": {
+    "Front End": {
+      "packages": [{
+        "id": "storefront", "name": "Storefront",
+        "elements": [
+          { "id": "order-summary", "type": "Contract", "name": "OrderSummary" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Storefront", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/api/types.ts
+export interface OrderSummary {
+    id: string;
+}
+```
+
+```csharp file src/Server/OrderSummary.cs
+namespace Storefront.Server;
+
+public class OrderSummary
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order-summary", "outcome": "verified", "at": "src/api/types.ts:1" }
+  ]
+}
+```
+
+## told-apart-by-its-implementation-path
+
+Two C# classes are named `OrderViewModel`: the client's view model and a server type of the same name. The View Model's Implementation Path names its file, so it is the class there.
+
+```json case
+{ "phase": 6, "cases": ["engine/ambiguous"], "requirements": ["R5", "R43"], "packs": ["intent.core", "intent.ui"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "client-app", "type": "User Interface Package",
+        "elements": [
+          { "id": "order-view-model", "type": "View Model", "name": "OrderViewModel",
+            "stereotypes": { "Implementation": { "Path": "Client/Orders/OrderViewModel.cs" } } }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client-app", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Client/Orders/OrderViewModel.cs
+namespace Shop.Client.Orders;
+
+public class OrderViewModel
+{
+}
+```
+
+```csharp file src/Server/OrderViewModel.cs
+namespace Shop.Server;
+
+public class OrderViewModel
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order-view-model", "outcome": "verified", "at": "src/Client/Orders/OrderViewModel.cs:3" }
+  ]
+}
+```
+
 ## partial-type-is-one-type
 
 `Order` is declared in two files, as the two parts of one partial class. That is one type, not two candidates: the type claim is verified, and the operation in the second part is found in it.

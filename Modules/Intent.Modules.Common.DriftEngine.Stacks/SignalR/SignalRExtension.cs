@@ -113,7 +113,7 @@ internal sealed class HubInvocations : IClaimReader
 
     public ClaimReading? Read(ClaimContext context)
     {
-        var (source, target) = context.Element is IAssociationEnd end ? (context.Owner(end), end.TypeReference?.Element as IElement) : (null, null);
+        var (source, target) = context.Element is IAssociationEnd end ? (context.Owner(end), end.TypeReference.Target() as IElement) : (null, null);
         if (source is null || target?.ParentElement is not { } service || HubClient.Hub(context, service) is not { } hub
             || UiCode.CodeOf(context, source) is not { Type: var type } || !UiCode.IsTypeScript(type))
         {

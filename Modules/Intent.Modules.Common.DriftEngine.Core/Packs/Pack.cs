@@ -43,6 +43,12 @@ public sealed class Pack
             x["stated"]?.GetValue<string>() ?? "always",
             x["existence"]?.GetValue<bool>() ?? false) { ItemComparer = x["itemComparer"]?.GetValue<string>() });
 
+    /// <summary>
+    /// The languages whose code its vocabulary describes (<c>languages</c>): of several types of an element's name, one in another
+    /// language isn't the element's. Empty when it names none, which narrows nothing.
+    /// </summary>
+    public IReadOnlyList<string> Languages => (Data["languages"] as JsonArray ?? []).Select(x => x?.GetValue<string>()).OfType<string>().ToList();
+
     /// <summary>The vocabulary entries for one designer.</summary>
     public IEnumerable<JsonNode> Vocabulary(string designer) => (Data["vocabulary"]?[designer]?["entries"] as JsonArray ?? []).OfType<JsonNode>();
 

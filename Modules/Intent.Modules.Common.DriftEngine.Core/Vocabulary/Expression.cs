@@ -299,7 +299,7 @@ internal sealed class Expression
             "otherEnd" => end.OtherEnd(),
             "multiplicity" => end.TypeReference is not { } multiplicity ? null : TypeComparer.Multiplicity(multiplicity),
             "isNavigable" => end.IsNavigable,
-            _ => end.TypeReference?.Element
+            _ => end.TypeReference.Target()
         },
         IElement element => name switch
         {
@@ -399,7 +399,7 @@ internal sealed class Expression
     {
         var seen = new HashSet<string>(StringComparer.Ordinal);
         for (var current = element; current is not null && seen.Add(current.Id);
-             current = current.AssociatedElements.FirstOrDefault(x => x.Association is { SpecializationType: "Generalization" } association && IsTarget(association, x))?.TypeReference?.Element as IElement)
+             current = current.AssociatedElements.FirstOrDefault(x => x.Association is { SpecializationType: "Generalization" } association && IsTarget(association, x))?.TypeReference.Target() as IElement)
         {
             yield return current;
         }

@@ -24,7 +24,9 @@ public class CaseRunTests
             Assert.Skip(why);
         }
 
-        var outputFolder = Directory.CreateTempSubdirectory("driftengine-case-").FullName;
+        // The output folder is one level into the case's own folder, so a file beside it (../Shared/...) is the case's too.
+        var caseFolder = Directory.CreateTempSubdirectory("driftengine-case-").FullName;
+        var outputFolder = Directory.CreateDirectory(Path.Combine(caseFolder, "app")).FullName;
         try
         {
             foreach (var (path, block) in @case.Files)
@@ -50,7 +52,7 @@ public class CaseRunTests
         }
         finally
         {
-            Directory.Delete(outputFolder, recursive: true);
+            Directory.Delete(caseFolder, recursive: true);
         }
     }
 
@@ -76,7 +78,8 @@ public class CaseRunTests
             Assert.Skip(why);
         }
 
-        var outputFolder = Directory.CreateTempSubdirectory("driftengine-kept-case-").FullName;
+        var caseFolder = Directory.CreateTempSubdirectory("driftengine-kept-case-").FullName;
+        var outputFolder = Directory.CreateDirectory(Path.Combine(caseFolder, "app")).FullName;
         try
         {
             foreach (var (path, block) in @case.Files)
@@ -118,7 +121,7 @@ public class CaseRunTests
         finally
         {
             DriftEngine.ForgetKeptCode(outputFolder);
-            Directory.Delete(outputFolder, recursive: true);
+            Directory.Delete(caseFolder, recursive: true);
         }
     }
 

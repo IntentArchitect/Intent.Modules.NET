@@ -167,6 +167,83 @@ The Codebase Structure models an Ordering.Payments project the code doesn't have
 }
 ```
 
+## located-beside-the-output-folder
+
+The mirrored solution has a project beside the application's own code: `Shared.Kernel`'s Relative Location is `../Shared.Kernel`. The walk takes in every project's folder wherever it sits, so its project file is found there, and the Drift Scope row on the project reads its code: `Money` is verified, its path relative to the output folder. An adopted solution's mirrored project in a sibling folder was reported as not in the code.
+
+```json case
+{ "phase": 2, "kinds": ["project.exists", "type.exists"], "requirements": ["R2", "R28"], "packs": ["intent.core", "intent.projects", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "money", "type": "Class", "name": "Money" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "solution", "type": "Visual Studio Solution", "name": "eShop",
+            "children": [
+              { "id": "domain-project", "type": "C# Project (.NET)", "name": "Ordering.Domain" },
+              { "id": "kernel-project", "type": "C# Project (.NET)", "name": "Shared.Kernel",
+                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "**", "Scope": "In" } ] } } }
+            ] }
+        ] }]
+    }
+  },
+  "folderPaths": { "solution": ".", "domain-project": "src/Ordering.Domain", "kernel-project": "../Shared.Kernel" }
+}
+```
+
+```xml file src/Ordering.Domain/Ordering.Domain.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```xml file ../Shared.Kernel/Shared.Kernel.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+```
+
+```csharp file ../Shared.Kernel/Money.cs
+namespace Shared.Kernel;
+
+public class Money
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "project.exists", "element": "domain-project", "outcome": "verified", "at": "src/Ordering.Domain/Ordering.Domain.csproj:1" },
+    { "kind": "project.exists", "element": "kernel-project", "outcome": "verified", "at": "../Shared.Kernel/Shared.Kernel.csproj:1" },
+    { "kind": "type.exists", "element": "money", "outcome": "verified", "at": "../Shared.Kernel/Money.cs:3" }
+  ],
+  "findings": [
+    { "rule": "claim/project.exists", "count": 0 },
+    { "rule": "csharp/unmodelled.project", "count": 0 }
+  ],
+  "filesRead": { "include": ["../Shared.Kernel/Money.cs"] }
+}
+```
+
 ## added-by-hand
 
 A project added to the code by hand, which the Codebase Structure doesn't model: drift, on the project file.

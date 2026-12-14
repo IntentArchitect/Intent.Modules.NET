@@ -20,6 +20,11 @@
       "description": "The stereotypes each designer's installed modules define, by designer name, as Intent gives them: unmodelled.value asks only for a value a defined stereotype could state. Without it every stereotype is defined.",
       "type": "object",
       "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "folderPaths": {
+      "description": "Each Codebase Structure element's folder relative to the output folder, by the element's id, where Intent resolves it other than by its names: a project's Relative Location, which may lead out of the output folder (`../Shared`).",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
     }
   },
   "$defs": {
@@ -139,7 +144,8 @@
         "name": { "type": "string" },
         "multiplicity": { "enum": ["1", "0..1", "*", "1..*"] },
         "navigable": { "type": "boolean" },
-        "stereotypes": { "$ref": "#/$defs/stereotypes" }
+        "stereotypes": { "$ref": "#/$defs/stereotypes" },
+        "unloadable": { "type": "boolean", "description": "The element at this end is in a package the designer has no package reference to, so Intent can't load it and throws reading the end's type; `element` is then its id, which the model needn't hold" }
       }
     }
   }

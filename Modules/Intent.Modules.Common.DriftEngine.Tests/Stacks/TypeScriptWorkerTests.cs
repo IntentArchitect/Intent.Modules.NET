@@ -45,6 +45,40 @@ public class TypeScriptWorkerTests
             x => x.Error.ShouldContain("too deep to read"));
     }
 
+    /// <summary>
+    /// A file whose answer can't be read back is that file's failure, and the others are read: one value the reader couldn't
+    /// read (a lone surrogate) failed an adopted Electron front end's whole TypeScript read.
+    /// </summary>
+    [Fact]
+    public void A_file_whose_answer_cant_be_read_back_fails_alone()
+    {
+        var node = new RecordingNode { Answer = json => json.Replace("\"t\":\"MARKER\"", "\"t\":\"\\ud800\"", StringComparison.Ordinal) };
+
+        var graph = Read(node, ("b.ts", "export const marker = \"MARKER\";"));
+
+        graph.Types.Select(x => x.Name).ShouldContain("A");
+        graph.Failures.ShouldHaveSingleItem().ShouldSatisfyAllConditions(
+            x => x.File.ShouldBe("b.ts"),
+            x => x.Error.ShouldContain("couldn't be read back"));
+    }
+
+    /// <summary>A batch whose process fails fails its own files, each by name, and the other batches' files are read.</summary>
+    [Fact]
+    public void A_failed_batch_fails_only_its_own_files()
+    {
+        Assert.SkipWhen(Environment.ProcessorCount < 2, "Files are parsed in one batch on a single core.");
+        // Over two batches' worth of text, so the large file is parsed apart from a.ts.
+        var large = $"export interface Large {{ id: string }}\n{string.Concat(Enumerable.Repeat("// padding padding padding padding padding padding\n", 45_000))}";
+        var node = new RecordingNode { Fails = request => request.Contains("large.ts", StringComparison.Ordinal) };
+
+        var graph = Read(node, ("large.ts", large));
+
+        graph.Types.Select(x => x.Name).ShouldBe(["A"]);
+        graph.Failures.ShouldHaveSingleItem().ShouldSatisfyAllConditions(
+            x => x.File.ShouldBe("large.ts"),
+            x => x.Error.ShouldContain("TypeScript's parser failed"));
+    }
+
     private static CodeGraph Read(INodeRunner node, params (string Path, string Text)[] extra)
     {
         var root = Directory.CreateTempSubdirectory("driftengine-ts-worker-").FullName;
@@ -66,15 +100,35 @@ public class TypeScriptWorkerTests
         }
     }
 
-    /// <summary>The machine's Node.js, noting the worker script it was given.</summary>
+    /// <summary>
+    /// The machine's Node.js, noting the worker script it was given; <see cref="Fails"/> fails a request as a worker that
+    /// couldn't answer does, and <see cref="Answer"/> rewrites its answer.
+    /// </summary>
     private sealed class RecordingNode : INodeRunner
     {
         public string? Script { get; private set; }
 
+        public Func<string, bool>? Fails { get; init; }
+
+        public Func<string, string>? Answer { get; init; }
+
         public NodeRun Run(string script, IReadOnlyList<string> arguments)
         {
             Script = script;
-            return MachineNodeRunner.Instance.Run(script, arguments);
+            var (request, response) = (arguments[^2], arguments[^1]);
+            if (Fails?.Invoke(File.ReadAllText(request)) == true)
+            {
+                File.WriteAllText(response, "{\"error\":\"RangeError: Invalid string length\"}");
+                return new NodeRun(1, "");
+            }
+
+            var run = MachineNodeRunner.Instance.Run(script, arguments);
+            if (Answer is not null && File.Exists(response))
+            {
+                File.WriteAllText(response, Answer(File.ReadAllText(response)));
+            }
+
+            return run;
         }
     }
 }

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Services designer vocabulary: structure",
   "requires": [{ "id": "intent.core", "version": "^1.0.0" }],
-  "languages": ["csharp"],
+  "languages": ["csharp", "java", "python", "typescript", "protobuf"],
   "designers": ["Services"],
   "kinds": [
     { "kind": "subscription.handler", "label": "message handler", "valueType": "presence", "comparer": "presence", "stated": "always", "existence": true },
@@ -40,6 +40,7 @@
         { "kind": "operation.returns", "for": { "element": "Operation" }, "value": "type", "dependsOn": "member.exists", "source": "the operation's return type" },
         { "kind": "operation.nullable", "for": { "element": "Operation", "where": "exists(type.name)" }, "value": "type.isNullable", "dependsOn": "member.exists", "waitsOn": ["operation.returns"], "source": "the operation's return type's Is Nullable" },
         { "kind": "operation.parameters", "for": { "element": "Operation" }, "dependsOn": "member.exists", "source": "the operation's parameters" },
+        { "kind": "operation.async", "for": { "element": "Operation", "where": "hasStereotype('Asynchronous')" }, "value": "'true'", "dependsOn": "member.exists", "source": "the operation's Asynchronous stereotype" },
         { "kind": "parameter.nullable", "for": { "element": "Parameter", "where": "!parent.hasStereotype('Http Settings')" }, "value": "type.isNullable", "dependsOn": "parent:member.exists", "source": "the parameter's Is Nullable" },
         { "kind": "parameter.default", "for": { "element": "Parameter", "where": "!parent.hasStereotype('Http Settings')" }, "value": "value", "dependsOn": "parent:member.exists", "source": "the parameter's default value" },
         { "kind": "type.exists", "for": { "element": "Enum" }, "value": "self", "bindings": { "Name": "name" }, "own": ["Name"], "source": "the enum" },
@@ -71,6 +72,9 @@
         { "kind": "intent.updates", "for": { "associationEnd": "Update Entity Action" }, "value": "self", "dependsOn": "parent:member.exists", "source": "its Update Entity Action link" },
         { "kind": "intent.deletes", "for": { "associationEnd": "Delete Entity Action" }, "value": "self", "dependsOn": "parent:member.exists", "source": "its Delete Entity Action link" },
         { "kind": "intent.queries", "for": { "associationEnd": "Query Entity Action" }, "value": "self", "dependsOn": "parent:member.exists", "source": "its Query Entity Action link" }
+      ],
+      "nonClaims": [
+        { "for": { "stereotype": "Asynchronous", "property": "No Cancellation Token" }, "reason": "Whether a generated method takes a CancellationToken, which is injected and part of no signature the engine compares." }
       ]
     }
   },

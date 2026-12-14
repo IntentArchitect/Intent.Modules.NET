@@ -41,5 +41,12 @@
       "kindOf": { "interface": ["record"] }
     },
     "vue-markdown": "typescript"
+  },
+  "vocabulary": {
+    "*": {
+      "nonClaims": [
+        { "for": { "stereotype": "TypeScript" }, "reason": "How the Software Factory's TypeScript templates name and import the type (its Type and Import From), not what the type is." }
+      ]
+    }
   }
 }

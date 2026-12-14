@@ -2,6 +2,59 @@
 
 Each reader declares what it can do (R35): name resolution, nullable context, call targets. A rule that needs something the reader can't supply for this code gives can't verify, `unresolved` (outcome step 5), never a guess. For C# nullability that is the nullable context: inside one, `string` is not nullable and `string?` is; outside one, a reference type says nothing, and its reading is `unknown`.
 
+## link-into-a-package-not-referenced
+
+`Order`'s association to `Customer` points into another application's package, which the Domain designer has no package reference to, so Intent can't load `Customer` and throws reading the link's type. The link can't be read, so it is one `engine/unresolved` error on `Order` naming what is missing, and nothing it states is checked; the rest of the run is: `Order` is verified. An adopted solution's whole run failed on one such link ("The drift engine failed").
+
+```json case
+{ "phase": 1, "kinds": ["type.exists"], "cases": ["engine/unresolved"], "requirements": ["R5", "R35"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }],
+      "associations": [
+        { "id": "order-customer", "type": "Association",
+          "source": { "element": "order", "multiplicity": "*", "navigable": false },
+          "target": { "element": "customer", "name": "Customer", "multiplicity": "1", "navigable": true, "unloadable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Shop.Domain;
+
+public class Order
+{
+    public Guid CustomerId { get; set; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "order", "outcome": "verified", "at": "src/Domain/Order.cs:3" }
+  ],
+  "findings": [
+    { "rule": "engine/unresolved", "severity": "error", "subject": "order", "messageContains": "points to an element (id customer) in a package the Domain designer has no package reference to" },
+    { "rule": "config/pluginFailed", "count": 0, "note": "No extension fails on the link either." }
+  ]
+}
+```
+
 ## no-project-for-shared-file
 
 `OrderNumber.cs` sits in a `Shared` folder that projects link in with `<Compile Include>`. The reader reads files and never evaluates project items, so the file belongs to no project it read and has no nullable context. The `Prefix` property's nullability reading is `unknown`, and the claim is can't verify, `unresolved`. Its type is still read: `string` is verified.

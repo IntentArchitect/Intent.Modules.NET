@@ -925,7 +925,7 @@ internal sealed partial class EfCoreClaims : IClaimReader
         if (context.Member is not { } navigation || navigation.Type?.Nullable is not (null or "unknown" or "true") || navigation.Type.IsArray
             || context.Code.UngovernedFiles.ContainsKey(navigation.At.File)
             || context.Owner(end) is not { } ownerElement || context.TypeOf(ownerElement) is not { } dependent
-            || end.TypeReference?.Element is not IElement principalElement || context.TypeOf(principalElement) is not { } principal
+            || end.TypeReference.Target() is not IElement principalElement || context.TypeOf(principalElement) is not { } principal
             || navigation.Type.Name != principal.Name)
         {
             return null;
@@ -1065,7 +1065,7 @@ internal sealed partial class EfCoreClaims : IClaimReader
         var configuration = ConfigurationOf(entity);
         return ClaimReading.Compared("true", same ? member!.At : configuration, same,
             $"`{ownerElement.Name}.{context.Element.Name}` is required in the model, but EF maps its column as nullable: nothing configures "
-            + $"`IsRequired()` or `[Required]` for it, and with nullable reference types off its `{member?.Type?.Text ?? context.Element.TypeReference?.Element?.Name}` type can't make it required. "
+            + $"`IsRequired()` or `[Required]` for it, and with nullable reference types off its `{member?.Type?.Text ?? context.Element.TypeReference.Target()?.Name}` type can't make it required. "
             + $"Add `.IsRequired()` to `{type.Name}`'s EF configuration, or `[Required]` to the property.");
     }
 

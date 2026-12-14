@@ -114,6 +114,7 @@ The model is plain data that the harness turns into Intent's model objects (deci
 | `children`           | Nested elements                                                                                        |
 | associations         | `{ "id", "type", "source": { "element", "name", "multiplicity", "navigable", "stereotypes" }, "target": {…} }`. An end's `element` may be another association's id: that association's target end |
 | package `application`, `referenced` | The application a package belongs to, and `true` for a package referenced from another application |
+| `folderPaths` (beside `designers`) | Each Codebase Structure element's folder by its id, where Intent resolves it other than by its names: a project's Relative Location, which may be `../Shared`. A file block's path may start with `../` for code beside the output folder |
 
 Primitive type names are Intent's: `string`, `int`, `long`, `decimal`, `bool`, `datetime`, `date`, `guid`, `binary`, and so on.
 

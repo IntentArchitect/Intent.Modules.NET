@@ -18,7 +18,7 @@ internal sealed class FixtureModel
 
     // An element's "generalization" is a Generalization link from it to its base, built with the other links.
     private readonly List<JsonNode> _generalizations = [];
-    private readonly List<(IAssociationEnd End, ITypeReference Reference, string Element, string From)> _ends = [];
+    private readonly List<(IAssociationEnd End, ITypeReference Reference, string Element, string From, bool Unloadable)> _ends = [];
     private readonly List<(IStereotypeProperty<IElement> Property, string Id)> _lookups = [];
 
     private readonly List<(IStereotypeProperty<IElement[]> Property, IReadOnlyList<string> Ids)> _multiLookups = [];
@@ -80,12 +80,21 @@ internal sealed class FixtureModel
 
         // An end is a navigation of the element at its other end, so it's among that element's associated elements. Its
         // element may be an association's id, standing for that association's target end.
-        foreach (var (end, reference, element, from) in fixture._ends)
+        foreach (var (end, reference, element, from, unloadable) in fixture._ends)
         {
             var target = fixture._elements.GetValueOrDefault(element) ?? fixture._targetEnds.GetValueOrDefault(element);
             var package = fixture._elements.GetValueOrDefault(from)?.Package;
-            reference.Element.Returns(target);
+            reference.ElementId.Returns(element);
             end.Package.Returns(package);
+            // An element in a package the designer doesn't reference: Intent's loader throws for an end's required type.
+            if (unloadable)
+            {
+                var missing = new ElementException(end, $"Failed to find type-reference element with Id: {element}");
+                reference.Element.Returns(_ => throw missing);
+                continue;
+            }
+
+            reference.Element.Returns(target);
         }
 
         // A stereotype's lookup gives the element it names: an element, or an association's id for its target end.
@@ -146,7 +155,7 @@ internal sealed class FixtureModel
         end.OtherEnd().Returns(otherEnd);
         end.IsTargetEnd().Returns(isTarget);
         end.IsSourceEnd().Returns(!isTarget);
-        _ends.Add((end, reference, data.Text("element")!, other.Text("element")!));
+        _ends.Add((end, reference, data.Text("element")!, other.Text("element")!, data["unloadable"]?.GetValue<bool>() == true));
     }
 
     private IPackage Package(JsonNode data)

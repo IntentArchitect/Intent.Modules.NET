@@ -700,6 +700,96 @@ public record OrderDto(int OrderNumber);
 }
 ```
 
+## services-dto-field-in-another-casing-style
+
+A model drawn in one casing style describes code written in another: the DTO-Fields are `id` and `firstName`, the class's properties `Id` and `FirstName`. A name is the same name in any casing style (`firstName`, `FirstName`, `first_name`), so each field is found at its property, and the property is located, so Must Be Modelled's Members doesn't ask for it either. An adopted solution's model had 2,511 DTO-Fields renamed for casing alone.
+
+```json case
+{ "phase": 1, "kinds": ["member.exists"], "cases": ["optin/unmodelled.member"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "customer-dto", "type": "DTO", "name": "CustomerDto",
+            "children": [
+              { "id": "customer-dto-id", "type": "DTO-Field", "name": "id", "typeRef": { "type": "guid" } },
+              { "id": "customer-dto-first-name", "type": "DTO-Field", "name": "firstName", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Customers/CustomerDto.cs
+namespace Shop.Application.Customers;
+
+public class CustomerDto
+{
+    public Guid Id { get; set; }
+
+    public string FirstName { get; set; } = "";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "customer-dto-id", "outcome": "verified", "at": "src/Application/Customers/CustomerDto.cs:5" },
+    { "kind": "member.exists", "element": "customer-dto-first-name", "outcome": "verified", "at": "src/Application/Customers/CustomerDto.cs:7" }
+  ],
+  "findings": [
+    { "rule": "claim/member.exists", "count": 0, "note": "Each field is its property, whatever its casing style." },
+    { "rule": "optin/unmodelled.member", "count": 0, "note": "Both properties are located." }
+  ]
+}
+```
+
+## services-dto-field-in-another-casing-style-renamed
+
+The code's `FirstName` is now `GivenName`: other words are another name, whatever the casing, so the field is missing and the property it became is unmodelled.
+
+```json case
+{ "phase": 1, "base": "services-dto-field-in-another-casing-style", "kinds": ["member.exists"], "cases": ["optin/unmodelled.member"], "requirements": ["R8", "R41"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```csharp file src/Application/Customers/CustomerDto.cs
+namespace Shop.Application.Customers;
+
+public class CustomerDto
+{
+    public Guid Id { get; set; }
+
+    public string GivenName { get; set; } = "";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "customer-dto-id", "outcome": "verified", "at": "src/Application/Customers/CustomerDto.cs:5" },
+    { "kind": "member.exists", "element": "customer-dto-first-name", "outcome": "contradicted" }
+  ],
+  "findings": [
+    { "rule": "claim/member.exists", "severity": "error", "subject": "customer-dto-first-name", "messageContains": "isn't in the code" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/Application/Customers/CustomerDto.cs:7", "messageContains": "`CustomerDto.GivenName`" }
+  ]
+}
+```
+
 ## application-service-partial
 
 eShopCustom's house pack says where its Services are: a Service with no interface is described by the class of its name. `OrderQueries` is a partial class in two files, read as one type (R37), so each Operation is found in whichever part declares it.

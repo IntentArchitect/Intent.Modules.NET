@@ -247,6 +247,95 @@ public class Order : Entity
 }
 ```
 
+## verified-raised-in-an-override-an-inherited-method-calls
+
+`Confirm` calls `SaveIfChanged`, which `Order` inherits from `AggregateBase`, and that calls the virtual `OnSaved`. On an `Order`, `OnSaved` is `Order`'s override, which raises `OrderSavedDomainEvent`: the call walk keeps the object it started from, so a virtual call inside an inherited method runs that object's override, as the runtime does. The link is verified, located at `Confirm`'s call. An adopted solution's raise in `OnSaved`, reached through its base's `SaveIfChanged`, was reported as not raised.
+
+```json case
+{ "phase": 6, "kinds": ["intent.raises"], "requirements": ["R2"], "packs": ["intent.core", "intent.domain", "intent.messaging"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Ordering.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order",
+            "children": [
+              { "id": "order-confirm", "type": "Operation", "name": "Confirm" }
+            ] },
+          { "id": "order-saved", "type": "Domain Event", "name": "OrderSavedDomainEvent" }
+        ]
+      }],
+      "associations": [
+        { "id": "order-confirm-raises-saved", "type": "Domain Event Origin Association",
+          "source": { "element": "order-confirm", "multiplicity": "1", "navigable": false },
+          "target": { "element": "order-saved", "multiplicity": "1", "navigable": true } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Ordering", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Order.cs
+namespace Ordering.Domain;
+
+public class Order : AggregateBase
+{
+    public void Confirm()
+    {
+        IsDirty = true;
+        SaveIfChanged();
+    }
+
+    protected override void OnSaved()
+    {
+        AddDomainEvent(new OrderSavedDomainEvent(this));
+    }
+}
+```
+
+```csharp file src/Domain/AggregateBase.cs
+namespace Ordering.Domain;
+
+public abstract class AggregateBase : Entity
+{
+    protected bool IsDirty { get; set; }
+
+    public void SaveIfChanged()
+    {
+        if (IsDirty)
+        {
+            OnSaved();
+        }
+    }
+
+    protected virtual void OnSaved()
+    {
+    }
+}
+```
+
+```csharp file src/Domain/Events/OrderSavedDomainEvent.cs
+namespace Ordering.Domain.Events;
+
+public record OrderSavedDomainEvent(Order Order) : INotification;
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.raises", "element": "order-confirm-raises-saved", "outcome": "verified", "expected": "present", "actual": "present", "at": "src/Domain/Order.cs:8" }
+  ]
+}
+```
+
 ## stock-reading
 
 The stock messaging extension reads both Domain Event Origins from the code, and nothing else is reported. The constructor raises `OrderStartedDomainEvent` through a private method it calls, so the reading is located at that call; `SetShippedStatus` raises `OrderShippedDomainEvent` in its own body.

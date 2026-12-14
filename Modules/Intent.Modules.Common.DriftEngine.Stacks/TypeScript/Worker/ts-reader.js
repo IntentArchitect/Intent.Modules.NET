@@ -13,6 +13,8 @@
 //           c: { property: node or [node] } }; t, o, d, b and c only when it has them. Positions are UTF-16 offsets.
 //   tokens: [start, end, start, end, ...]: every token, without comments or whitespace, for canonical text.
 //   diagnostics: [{ s: start, m: message }]: what the parser couldn't read.
+// Every string written is well-formed UTF-16: a literal's value may hold a lone surrogate ("[\ud800-\udfff]" in a pattern
+// written as a string), which JSON.stringify writes as an escape the reader can't read back, so each is written as U+FFFD.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -28,6 +30,12 @@ for (const name of Object.keys(ts.SyntaxKind)) {
 }
 
 const scriptKinds = { ts: ts.ScriptKind.TS, tsx: ts.ScriptKind.TSX, js: ts.ScriptKind.JS, jsx: ts.ScriptKind.JSX };
+
+// The string with each lone surrogate replaced by U+FFFD; the string itself when it has none, as almost every one hasn't.
+const loneSurrogate = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+function wellFormed(s) {
+    return /[\uD800-\uDFFF]/.test(s) ? s.replace(loneSurrogate, '�') : s;
+}
 
 // What a node holds besides its syntax: the binder's and checker's state, positions, and what the tree already says.
 const skipped = new Set(['parent', 'original', 'symbol', 'localSymbol', 'flowNode', 'emitNode', 'locals', 'nextContainer',
@@ -46,10 +54,10 @@ function read(file, maxDepth) {
         const child = c => node(c, depth + 1);
         const o = { k: n.kind, s: n.getStart(source), e: n.end };
         if (ts.isIdentifier(n) || ts.isPrivateIdentifier(n)) {
-            o.t = ts.idText(n);
+            o.t = wellFormed(ts.idText(n));
         } else if (n.kind !== ts.SyntaxKind.SourceFile && typeof n.text === 'string') {
             // A literal's or template part's value, its escapes resolved.
-            o.t = n.text;
+            o.t = wellFormed(n.text);
         }
 
         // A prefix or postfix operator, keyof or readonly, import.meta's keyword, extends or implements.
@@ -112,7 +120,7 @@ function read(file, maxDepth) {
         path: file.path,
         tree: node(source),
         tokens,
-        diagnostics: source.parseDiagnostics.map(x => ({ s: x.start, m: ts.flattenDiagnosticMessageText(x.messageText, '\n') }))
+        diagnostics: source.parseDiagnostics.map(x => ({ s: x.start, m: wellFormed(ts.flattenDiagnosticMessageText(x.messageText, '\n')) }))
     };
 }
 
@@ -125,13 +133,13 @@ try {
         try {
             return read(file, request.maxDepth ?? Infinity);
         } catch (e) {
-            return { path: file.path, error: String(e && e.stack || e) };
+            return { path: file.path, error: wellFormed(String(e && e.stack || e)) };
         }
     });
     fs.writeFileSync(responsePath, JSON.stringify({ version: ts.version, kinds, files }));
 } catch (e) {
     // The response says why, as a host may not pass on what is written to the error output.
-    fs.writeFileSync(responsePath, JSON.stringify({ error: String(e && e.stack || e) }));
+    fs.writeFileSync(responsePath, JSON.stringify({ error: wellFormed(String(e && e.stack || e)) }));
     process.exitCode = 1;
 }
 

@@ -43,6 +43,8 @@ Built-in exclusions come first and no row can bring them back in: `.git`, `bin`,
 
 NuGet's packages folder, where a `packages.config` project restores, is known by what it holds, not by its name: a folder per package, each with the package's `.nupkg` (`packages/Newtonsoft.Json.13.0.3/Newtonsoft.Json.13.0.3.nupkg`). A folder named `packages` is also where a JavaScript or TypeScript monorepo keeps its own source, which is read like any other.
 
+The output folder is no boundary: a scope only narrows what is read. Besides the output folder, the engine walks each folder outside it that the model names: a project's folder the Codebase Structure models wherever it sits (a Relative Location of `../Shared.Kernel`), and the folder a row is on or its glob names before any wildcard (the Root Folder's `../Shared/**`). A file there has its path relative to the output folder (`../Shared/Money.cs`) and is decided by the rows like any other. Within such a folder, the output folder isn't walked a second time, and another application's output folder is that application's own code, so it isn't walked either.
+
 An example, with the Root Folder and a `src/Api` project element:
 
 | Element     | Row | Glob                | Scope | Reason                                  |
@@ -95,7 +97,7 @@ A member's find whose type step succeeded in scope is looked up only when that t
 | `scope/reason`   | An `Out` or `Context` row with no reason                                                        | Error                  |
 | `scope/stale`    | A row that decides no file and excludes no type                                                 | Warning                |
 | `scope/coverage` | The listing below                                                                               | Info, logged only      |
-| `config/glob`    | A pattern the matcher rejects                                                                   | Error                  |
+| `config/glob`    | A pattern the matcher rejects, or one naming a folder outside the output folder that isn't there | Error                  |
 | `config/typesIn` | A row with `Types` marked `In`                                                                  | Error                  |
 
 With no scope, every claim is can't verify, `outOfScope` (or `blocked` behind an owner that is), and only `scope/missing` is reported, with the count:

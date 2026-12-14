@@ -59,6 +59,66 @@ public class ModuleExtensionTests
         }
     }
 
+    /// <summary>
+    /// A module's language takes over the file kinds it names from a stock language that reads them too, and the stock one
+    /// isn't run on them: a house parser for a language whose stock reader fails on its code (an engine older or newer than a
+    /// reader fix) replaces it for those files only. Here a house reader of <c>.mjs</c> files beside the stock TypeScript one.
+    /// </summary>
+    [Fact]
+    public void A_module_language_takes_over_the_file_kinds_it_names()
+    {
+        var root = Directory.CreateTempSubdirectory("driftengine-module-").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "src"));
+            File.WriteAllText(Path.Combine(root, "src", "Order.mjs"), "export class Order {}\n");
+            File.WriteAllText(Path.Combine(root, "src", "Basket.ts"), "export class Basket {}\n");
+            var house = new HouseModuleLanguage();
+            var result = DriftEngine.Run(new DriftInput(FixtureModel.Build(Model), root, [Pack.Stock("intent.domain")!],
+                [.. Intent.Modules.Common.DriftEngine.Stacks.StockExtensions.All, new HouseModuleExtension(house)]));
+
+            house.Read.ShouldBe(["src/Order.mjs"]);
+            var order = result.Claims.Single(x => x.Kind == "type.exists" && x.Element == "order");
+            order.Outcome.ShouldBe("verified", "The house reader's Order is the only one: the stock TypeScript reader didn't read its file.");
+            result.Files.Select(x => x.Path).ShouldContain("src/Basket.ts");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private sealed class HouseModuleExtension(ILanguage language) : DriftEngineExtensionBase
+    {
+        public override string Id => "house.mjs";
+
+        public override IEnumerable<ILanguage> Languages => [language];
+    }
+
+    /// <summary>Reads <c>.mjs</c> files, noting each it is given; each declares a class named for it.</summary>
+    private sealed class HouseModuleLanguage : ILanguage
+    {
+        public List<string> Read { get; } = [];
+
+        public string Name => "house-mjs";
+
+        public string Title => "House ES module";
+
+        public bool Reads(string path) => path.EndsWith(".mjs", StringComparison.Ordinal);
+
+        void ILanguage.Read(string root, IReadOnlyList<string> files, CodeGraph graph, CancellationToken cancellationToken)
+        {
+            foreach (var file in files)
+            {
+                Read.Add(file);
+                graph.Files.Add(new FileNode { Path = file, Language = Name });
+                var type = new TypeNode { Name = Path.GetFileNameWithoutExtension(file), Namespace = "house", Kind = "class", At = new Span(file, 1) };
+                type.Files.Add(file);
+                graph.Types.Add(type);
+            }
+        }
+    }
+
     private sealed class ToyModuleExtension : DriftEngineExtensionBase
     {
         public override string Id => "toy.module";

@@ -41,5 +41,27 @@
       "naming": { "interface": "I{Name}" },
       "typeKinds": ["class", "record", "struct", "interface", "enum", "component"]
     }
+  },
+  "vocabulary": {
+    "Domain": {
+      "entries": [
+        { "kind": "type.namespace", "for": { "element": "Class", "applies": "hasStereotype('C#')" }, "value": "stereotype('C#').Namespace", "dependsOn": "type.exists", "source": "the class's C# Namespace" },
+        { "kind": "type.namespace", "for": { "element": "Enum", "applies": "hasStereotype('C#')" }, "value": "stereotype('C#').Namespace", "dependsOn": "type.exists", "source": "the enum's C# Namespace" },
+        { "kind": "type.namespace", "for": { "element": "Value Object", "applies": "hasStereotype('C#')" }, "value": "stereotype('C#').Namespace", "dependsOn": "type.exists", "source": "the value object's C# Namespace" }
+      ]
+    },
+    "Services": {
+      "entries": [
+        { "kind": "type.namespace", "for": { "element": "DTO", "applies": "hasStereotype('C#')" }, "value": "stereotype('C#').Namespace", "dependsOn": "type.exists", "source": "the DTO's C# Namespace" },
+        { "kind": "type.namespace", "for": { "element": "Enum", "applies": "hasStereotype('C#')" }, "value": "stereotype('C#').Namespace", "dependsOn": "type.exists", "source": "the enum's C# Namespace" }
+      ]
+    },
+    "*": {
+      "nonClaims": [
+        { "for": { "stereotype": "C#", "property": "Type" }, "reason": "How the Software Factory's C# templates write a reference to the type, not what the type is." },
+        { "for": { "stereotype": "C#", "property": "Is Primitive" }, "reason": "How the Software Factory's C# templates write a reference to the type, not what the type is." },
+        { "for": { "stereotype": "C#", "property": "Is Collection" }, "reason": "How the Software Factory's C# templates write a reference to the type, not what the type is." }
+      ]
+    }
   }
 }

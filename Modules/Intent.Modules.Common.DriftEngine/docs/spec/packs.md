@@ -31,7 +31,7 @@ The schemas are [`schemas/pack.schema.json`](schemas/pack.schema.json) (the mani
 | `version`   | Semantic version. Any change to what the pack checks changes it.                                 |
 | `engine`    | The engine versions it works with, as a range                                                    |
 | `requires`  | Other packs it builds on, with version ranges: the EF Core pack requires the Domain and C# packs |
-| `languages` | The languages its conventions and profiles apply to                                              |
+| `languages` | The languages its conventions and profiles apply to, and whose code its vocabulary describes: of several types of an element's name, those in its pack's languages are its candidates. List every language a stack reads the designer in; none narrows nothing |
 | `designers` | The designers it has vocabulary or conventions for                                               |
 | `plugins`   | Each plug-in file, with its SHA-256                                                              |
 

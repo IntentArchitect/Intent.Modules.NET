@@ -183,6 +183,26 @@
       "phase": 1
     },
     {
+      "kind": "operation.async",
+      "label": "asynchronous",
+      "area": "structure",
+      "valueType": "bool",
+      "comparer": "exact",
+      "stated": "always",
+      "existence": false,
+      "phase": 1
+    },
+    {
+      "kind": "type.namespace",
+      "label": "namespace",
+      "area": "structure",
+      "valueType": "text",
+      "comparer": "exact",
+      "stated": "whenSet",
+      "existence": false,
+      "phase": 1
+    },
+    {
       "kind": "operation.parameters",
       "label": "parameters",
       "area": "structure",

@@ -293,7 +293,8 @@ internal static class CaseValidator
 
                     foreach (var end in new[] { "source", "target" })
                     {
-                        if (association[end].Text("element") is { } target)
+                        // An unloadable end's element is in a package the designer doesn't reference, so the model hasn't got it.
+                        if (association[end].Text("element") is { } target && association[end]?["unloadable"]?.GetValue<bool>() != true)
                         {
                             references.Add((target, $"{from} {end}"));
                         }

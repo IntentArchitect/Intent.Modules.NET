@@ -267,7 +267,7 @@ internal sealed class ViewLinks : IClaimReader
     public ClaimReading? Read(ClaimContext context)
     {
         var site = MauiSite.Of(context.Code);
-        if (context.Element is not IAssociationEnd end || end.TypeReference?.Element is not IElement target || context.Owner(end) is not { } source
+        if (context.Element is not IAssociationEnd end || end.TypeReference.Target() is not IElement target || context.Owner(end) is not { } source
             || BlazorExtension.CodeOf(context, source) is not { } located || site.KindOf(located.Type) is not { } kind)
         {
             return null;

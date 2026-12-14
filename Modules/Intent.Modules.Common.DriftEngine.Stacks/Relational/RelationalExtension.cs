@@ -91,8 +91,8 @@ internal sealed class ForeignKeys : IClaimSource
             var columns = group.Select(x => x.Attribute.Name).ToList();
             // An end is named for the navigation on the other class that leads to its own: the end whose type is the
             // principal is the dependent's navigation to it.
-            var toPrincipal = (end.OtherEnd()?.TypeReference?.Element as IElement)?.Id == type.Id ? end : end.OtherEnd()!;
-            var principal = toPrincipal.TypeReference?.Element as IElement;
+            var toPrincipal = (end.OtherEnd()?.TypeReference.Target() as IElement)?.Id == type.Id ? end : end.OtherEnd()!;
+            var principal = toPrincipal.TypeReference.Target() as IElement;
             yield return new ClaimSpec
             {
                 Designer = Designer,
@@ -111,7 +111,7 @@ internal sealed class ForeignKeys : IClaimSource
         // or a many-to-many doesn't say which table holds a key.
         foreach (var end in ends.Values.Where(x => x.IsTargetEnd() && !withKeys.Contains(x.Id) && x.Association?.SpecializationType == "Association"))
         {
-            if (end.OtherEnd() is not { } source || end.TypeReference?.Element is not IElement target || source.TypeReference?.Element is not IElement origin)
+            if (end.OtherEnd() is not { } source || end.TypeReference.Target() is not IElement target || source.TypeReference.Target() is not IElement origin)
             {
                 continue;
             }
@@ -127,7 +127,7 @@ internal sealed class ForeignKeys : IClaimSource
                 continue;
             }
 
-            var toPrincipal = (end.OtherEnd()?.TypeReference?.Element as IElement)?.Id == dependent.Id ? end : source;
+            var toPrincipal = (end.OtherEnd()?.TypeReference.Target() as IElement)?.Id == dependent.Id ? end : source;
             yield return new ClaimSpec
             {
                 Designer = Designer,
@@ -191,7 +191,7 @@ internal sealed class Multiplicities : IClaimSource
         {
             var (navigation, unnavigated) = end.IsNavigable ? (end, end.OtherEnd()) : (end.OtherEnd(), end);
             if (navigation is null || unnavigated is null || !navigation.IsNavigable || unnavigated.IsNavigable
-                || navigation.TypeReference?.Element is not IElement target || unnavigated.TypeReference?.Element is not IElement owner
+                || navigation.TypeReference.Target() is not IElement target || unnavigated.TypeReference.Target() is not IElement owner
                 || !model.HasStereotype(owner, "Table") && !model.HasStereotype(owner, "View") || Multiplicity(unnavigated) is not { } expected)
             {
                 continue;
@@ -250,7 +250,7 @@ internal sealed class Navigabilities : IClaimSource
             var target = any.IsTargetEnd() ? any : any.OtherEnd();
             var source = target?.OtherEnd();
             if (target is null || source is null || !source.IsNavigable && !target.IsNavigable
-                || source.TypeReference?.Element is not IElement sourceClass || target.TypeReference?.Element is not IElement targetClass
+                || source.TypeReference.Target() is not IElement sourceClass || target.TypeReference.Target() is not IElement targetClass
                 || !Persisted(model, sourceClass) || !Persisted(model, targetClass))
             {
                 continue;
@@ -341,7 +341,7 @@ internal sealed class JoinColumns : IClaimSource
                 Value = new ModelJoinColumn(keyed, owning, owner),
                 DependsOn = new ClaimRef(Designer, owning.Id, "member.exists"),
                 WaitsOn = [new ClaimRef(Designer, owner.Id, "entity.persisted")],
-                Source = $"the Foreign Key Column Name on the {(string.IsNullOrEmpty(keyed.Name) ? keyed.TypeReference?.Element?.Name : keyed.Name)} end"
+                Source = $"the Foreign Key Column Name on the {(string.IsNullOrEmpty(keyed.Name) ? keyed.TypeReference.Target()?.Name : keyed.Name)} end"
             };
         }
     }
@@ -419,8 +419,8 @@ internal sealed class AttributeIndexes : IClaimSource
     /// </summary>
     private static IElement? TableOf(IAssociationEnd end) =>
         end.TypeReference?.IsCollection == true
-            ? end.OtherEnd()?.TypeReference?.IsCollection == true ? null : end.TypeReference.Element as IElement
-            : end.OtherEnd()?.TypeReference?.Element as IElement;
+            ? end.OtherEnd()?.TypeReference?.IsCollection == true ? null : end.TypeReference.Target() as IElement
+            : end.OtherEnd()?.TypeReference.Target() as IElement;
 
     // An association end is named for its navigation, so its column is its Foreign Key Column Name, when the model states it.
     private static string Column(ModelContext model, IElement element) =>

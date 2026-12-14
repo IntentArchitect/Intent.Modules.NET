@@ -430,7 +430,7 @@ internal sealed class SqlAlchemyClaims : IClaimReader
 
     private static ClaimReading? Relationship(ClaimContext context, SqlAlchemySite site)
     {
-        if (context.Element is not IAssociationEnd end || context.Owner(end) is not { } owner || end.TypeReference?.Element is not IElement other
+        if (context.Element is not IAssociationEnd end || context.Owner(end) is not { } owner || end.TypeReference.Target() is not IElement other
             || context.TypeOf(owner) is not { } ownerType || context.TypeOf(other) is not { } otherType
             || !site.Entities.TryGetValue(ownerType, out var ownerEntity) || !site.Entities.TryGetValue(otherType, out var otherEntity))
         {

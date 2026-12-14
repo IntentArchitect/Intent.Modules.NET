@@ -205,9 +205,10 @@ internal static class CaseFileParser
             return null;
         }
 
-        if (role == CaseBlock.File && (argument!.StartsWith('/') || argument.Contains('\\') || argument.Split('/').Contains("..")))
+        // Code beside the output folder, which a project or a scope row names, starts with ../ (the harness keeps it in the case's own folder).
+        if (role == CaseBlock.File && (argument!.StartsWith('/') || argument.Contains('\\') || argument.Split('/').SkipWhile(x => x == "..").Contains("..")))
         {
-            errors.Add($"{path}:{fenceLine}: file path '{argument}' must be relative to the output folder, with forward slashes");
+            errors.Add($"{path}:{fenceLine}: file path '{argument}' must be relative to the output folder, with forward slashes, any ../ leading it");
             return null;
         }
 

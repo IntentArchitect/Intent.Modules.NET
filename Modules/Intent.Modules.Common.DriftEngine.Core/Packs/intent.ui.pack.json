@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "User Interface designer vocabulary: pages, dialogs, layouts, components and their regions, stores (and whether they persist), view models, services, utilities, behaviours, proxies, contracts, app events and the links between them, a Composition's Entry, and Publishes and Subscribes (2.0.0), and the 1.x designer's components, model definitions and service proxies",
   "requires": [{ "id": "intent.core", "version": "^1.0.0" }],
-  "languages": ["csharp", "typescript"],
+  "languages": ["csharp", "typescript", "vue-markdown", "java", "python", "xaml", "angular", "angularjs", "jinja", "thymeleaf"],
   "designers": ["User Interface"],
   "kinds": [
     { "kind": "component.kind", "label": "component kind", "valueType": "text", "comparer": "exact", "stated": "always", "existence": false },

@@ -163,6 +163,7 @@ The engine reports through the hub exactly as Common.Drift does, in an Area name
 | A contradicted or can't-verify claim                       | `<Designer>`                | `ModelCode`                 | `Element`, the innermost element     | `File` (path and line): where the code states it, or where a missing member belongs; none for a missing type |
 | A model feature with no vocabulary (`engine/noVocabulary`) | `<Designer>`                | `ModelCode`                 | `Element`                            | none                                                       |
 | A designer with content and no vocabulary                  | `<Designer>`                | `ModelCode`                 | `Text`, the designer                 | none                                                       |
+| A link into a package the designer doesn't reference (`engine/unresolved`) | `<Designer>` | `ModelCode`                 | `Element`, the link's owner          | none                                                       |
 | An opt-in rule's finding (`optin/*`)                       | the designer the rule names | `ModelCode`                 | `File` (path and line)               | `Element`, the nearest modelled owner, if any              |
 | A reader failure for a file (`engine/readerFailed`)        | `Drift Scope`               | `Code`                      | `File`                               | none                                                       |
 | Scope and configuration (`scope/*`, `config/*`)            | `Drift Scope`               | `Code`                      | `Element` (the scope host) or `Text` | none                                                       |
@@ -204,6 +205,7 @@ Messages name the element and the claim's label, never an id. Code goes in backt
 | `engine/notChecked`: claims a reader says the code has no place of its own to state (`notChecked`), such as a Domain constraint its entity's own code doesn't validate, listed once per reason with their counts by label and designer; no finding per claim | Info |
 | `engine/noVocabulary`, and a designer with no vocabulary                         | Error                  |
 | `engine/readerFailed` (the file)                                                 | Error                  |
+| `engine/unresolved`: a link whose element Intent can't load, being in a package the designer has no package reference to; the link isn't read, and the run carries on | Error |
 | `scope/missing` (no Drift Scope anywhere)                                        | Error                  |
 | `scope/reason` (an Out row with no reason)                                       | Error                  |
 | `scope/stale` (a row that decides nothing)                                       | Warning                |

@@ -63,7 +63,14 @@ internal sealed class GlobLine
             : glob.IndexOfAny(['{', '}']) >= 0 ? "braces aren't supported; give each alternative a line of its own"
             : glob.IndexOfAny(['[', ']']) >= 0 ? "character classes aren't supported; give each name a line of its own, or use `?` or `*`"
             : null;
+        var segments = glob.Split('/');
+        var literal = segments.TakeWhile(x => x.IndexOfAny(['*', '?']) < 0).ToList();
+        // A glob with no wildcard is a file's path, in the folder before its last segment.
+        Folder = string.Join('/', literal.Count == segments.Length ? literal.SkipLast(1) : literal);
     }
+
+    /// <summary>The folder its glob names before any wildcard, relative to the row's folder: <c>../Shared</c> for <c>../Shared/**</c>, empty for <c>**/*.cs</c>.</summary>
+    public string Folder { get; }
 
     /// <summary>The line as written, with its <c>!</c>.</summary>
     public string Pattern { get; }
@@ -124,7 +131,25 @@ internal sealed record WalkedFile(string Path, long Length, DateTime LastWrite);
 /// The output folder's files, less the built-in exclusions (scope.md): each folder's files, the folders breadth first, as
 /// .NET's own recursive enumeration gives them; and how many folders each built-in exclusion took.
 /// </summary>
-internal sealed record WalkedFolder(IReadOnlyList<WalkedFile> Files, IReadOnlyDictionary<string, int> Builtin);
+internal sealed record WalkedFolder(IReadOnlyList<WalkedFile> Files, IReadOnlyDictionary<string, int> Builtin)
+{
+    /// <summary>This walk's files and then the others', and the built-in exclusions of all.</summary>
+    public WalkedFolder With(IEnumerable<WalkedFolder> others)
+    {
+        var files = Files.ToList();
+        var builtin = new Dictionary<string, int>(Builtin, StringComparer.Ordinal);
+        foreach (var other in others)
+        {
+            files.AddRange(other.Files);
+            foreach (var (excluded, count) in other.Builtin)
+            {
+                builtin[excluded] = builtin.GetValueOrDefault(excluded) + count;
+            }
+        }
+
+        return new WalkedFolder(files, builtin);
+    }
+}
 
 /// <summary>
 /// Scope on the Codebase Structure designer (decision 1, scope.md): the deepest folder with a matching row decides a
@@ -134,9 +159,16 @@ internal sealed class ScopeModel
 {
     private static readonly string[] BuiltinFolders = [".git", "bin", "obj", "node_modules", "Intent.Metadata"];
 
-    private ScopeModel(IReadOnlyList<ScopeRow> rows) => Rows = rows;
+    private ScopeModel(IReadOnlyList<ScopeRow> rows, IReadOnlyList<(string Name, string Folder)> projects)
+    {
+        Rows = rows;
+        Projects = projects;
+    }
 
     public IReadOnlyList<ScopeRow> Rows { get; }
+
+    /// <summary>Each project the Codebase Structure models, by its name, and its folder relative to the output folder, wherever it sits.</summary>
+    public IReadOnlyList<(string Name, string Folder)> Projects { get; }
 
     /// <param name="codebaseStructure">The Codebase Structure designer's packages.</param>
     /// <param name="folderPaths">Each element's folder as Intent resolves it (<see cref="DriftInput.FolderPaths"/>); none reads them by name.</param>
@@ -144,17 +176,69 @@ internal sealed class ScopeModel
     {
         folderPaths ??= new Dictionary<string, string>();
         var rows = new List<ScopeRow>();
+        var projects = new List<(string Name, string Folder)>();
         foreach (var package in codebaseStructure ?? [])
         {
             var root = FolderOf(package.Id, "", folderPaths);
             AddRows(rows, package.Id, root, package.Stereotypes);
             foreach (var element in package.ChildElements)
             {
-                AddFolder(rows, element, root, folderPaths);
+                AddFolder(rows, projects, element, root, folderPaths);
             }
         }
 
-        return new ScopeModel(rows);
+        return new ScopeModel(rows, projects);
+    }
+
+    /// <summary>
+    /// The folders outside the output folder that the model names, relative to it (<c>../Shared</c>), none inside another:
+    /// each project's the Codebase Structure models, and each scope row's, its folder and the folder its glob names before any
+    /// wildcard (the root's <c>../Shared/**</c> names <c>../Shared</c>). The output folder is no boundary: a scope only narrows
+    /// what is read, so these are walked too.
+    /// </summary>
+    public IReadOnlyList<string> OutsideFolders()
+    {
+        var named = Projects.Select(x => x.Folder).Concat(Rows.SelectMany(row => row.Globs.Where(x => !x.Excludes && x.Unsupported is null)
+                .Select(x => Normalized(row.BasePath.Length == 0 ? x.Folder : $"{row.BasePath}/{x.Folder}"))
+                .Prepend(row.BasePath)))
+            .Select(Normalized)
+            .Where(x => x == ".." || x.StartsWith("../", StringComparison.Ordinal))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(x => x.Length)
+            .ToList();
+        var outside = new List<string>();
+        foreach (var folder in named)
+        {
+            if (!outside.Any(x => folder.Equals(x, StringComparison.OrdinalIgnoreCase) || folder.StartsWith(x + "/", StringComparison.OrdinalIgnoreCase)))
+            {
+                outside.Add(folder);
+            }
+        }
+
+        return outside;
+    }
+
+    /// <summary>A relative path with its <c>.</c> segments dropped and each <c>name/..</c> taken back; leading <c>..</c> stay.</summary>
+    internal static string Normalized(string path)
+    {
+        var segments = new List<string>();
+        foreach (var segment in path.Replace('\\', '/').Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (segment == ".")
+            {
+                continue;
+            }
+
+            if (segment == ".." && segments.Count > 0 && segments[^1] != "..")
+            {
+                segments.RemoveAt(segments.Count - 1);
+                continue;
+            }
+
+            segments.Add(segment);
+        }
+
+        return string.Join('/', segments);
     }
 
     /// <summary>
@@ -173,11 +257,17 @@ internal sealed class ScopeModel
     /// libraries into, which its <c>libman.json</c> names. A folder named <c>packages</c> is also where a JavaScript or
     /// TypeScript monorepo keeps its source, so the name alone excludes nothing.
     /// </summary>
-    public static WalkedFolder Walk(string root)
+    /// <param name="root">The folder walked.</param>
+    /// <param name="prefix">The folder's path relative to the output folder, which each file's path starts with: <c>../Shared</c> for a folder beside it; empty for the output folder.</param>
+    /// <param name="skip">
+    /// Folders below <paramref name="root"/> not walked, by full path, each with the exclusion it is counted as, or null to leave
+    /// it uncounted: the output folder within a folder beside it, walked once already, and another application's output folder.
+    /// </param>
+    public static WalkedFolder Walk(string root, string prefix = "", IReadOnlyDictionary<string, string?>? skip = null)
     {
         var files = new List<WalkedFile>();
         var builtin = new Dictionary<string, int>(StringComparer.Ordinal);
-        var queue = new Queue<Folder>([Visit(new DirectoryInfo(root), "", null, new HashSet<string>(StringComparer.OrdinalIgnoreCase)).Folder!]);
+        var queue = new Queue<Folder>([Visit(new DirectoryInfo(root), prefix, null, new HashSet<string>(StringComparer.OrdinalIgnoreCase), skip).Folder!]);
         while (queue.TryDequeue(out var folder))
         {
             files.AddRange(folder.Files);
@@ -230,7 +320,7 @@ internal sealed class ScopeModel
 
     /// <param name="parent">The folder above, by its path; null for the output folder, which no built-in exclusion takes.</param>
     /// <param name="libraries">The folders, by path, that a <c>libman.json</c> above or in this folder installs libraries into.</param>
-    private static Visited Visit(DirectoryInfo directory, string path, string? parent, HashSet<string> libraries)
+    private static Visited Visit(DirectoryInfo directory, string path, string? parent, HashSet<string> libraries, IReadOnlyDictionary<string, string?>? skip)
     {
         var files = directory.EnumerateFiles().ToList();
         if (files.FirstOrDefault(x => x.Name.Equals("libman.json", StringComparison.OrdinalIgnoreCase)) is { } libman)
@@ -262,13 +352,23 @@ internal sealed class ScopeModel
                 continue;
             }
 
+            if (skip is not null && skip.TryGetValue(child.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar), out var skipped))
+            {
+                if (skipped is not null)
+                {
+                    folder.Excluded.Add(skipped);
+                }
+
+                continue;
+            }
+
             var excluded = BuiltinFolders.Contains(child.Name, StringComparer.OrdinalIgnoreCase) ? child.Name
                 : child.Name.StartsWith('.') ? "hidden folders"
                 : libraries.Contains(Join(path, child.Name)) ? "LibMan libraries"
                 : null;
             if (excluded is null)
             {
-                var visited = Visit(child, Join(path, child.Name), path, libraries);
+                var visited = Visit(child, Join(path, child.Name), path, libraries, skip);
                 if (visited.Package)
                 {
                     return new Visited(null, "NuGet packages");
@@ -307,13 +407,19 @@ internal sealed class ScopeModel
     public ScopeRow? ExcludesType(string path, string typeName) =>
         Rows.LastOrDefault(x => !x.In && x.Types.Contains(typeName, StringComparer.Ordinal) && x.Matches(path));
 
-    private static void AddFolder(List<ScopeRow> rows, IElement element, string parentPath, IReadOnlyDictionary<string, string> folderPaths)
+    private static void AddFolder(List<ScopeRow> rows, List<(string Name, string Folder)> projects, IElement element, string parentPath, IReadOnlyDictionary<string, string> folderPaths)
     {
         var path = FolderOf(element.Id, parentPath.Length == 0 ? element.Name : $"{parentPath}/{element.Name}", folderPaths);
         AddRows(rows, element.Id, path, element.Stereotypes);
+        // A project (a C# Project (.NET), say), never a solution or solution folder, whose folder may be the whole repository.
+        if (element.SpecializationType.Contains("Project", StringComparison.OrdinalIgnoreCase) && !element.SpecializationType.Contains("Solution", StringComparison.OrdinalIgnoreCase))
+        {
+            projects.Add((element.Name, path));
+        }
+
         foreach (var child in element.ChildElements)
         {
-            AddFolder(rows, child, path, folderPaths);
+            AddFolder(rows, projects, child, path, folderPaths);
         }
     }
 

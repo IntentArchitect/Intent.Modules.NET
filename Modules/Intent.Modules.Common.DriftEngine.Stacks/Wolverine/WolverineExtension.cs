@@ -74,7 +74,8 @@ internal static class WolverineCode
             }
         }
 
-        if (type.Name.StartsWith('('))
+        // A tuple written as one ((OrderDto, OrderCancelled)), which the C# reader reads as the ValueTuple of its items.
+        if (type.Name.StartsWith('(') || type is { Unnamed: true, Name: "ValueTuple" })
         {
             return new Result(type, "a tuple, each of whose items Wolverine cascades as a message");
         }

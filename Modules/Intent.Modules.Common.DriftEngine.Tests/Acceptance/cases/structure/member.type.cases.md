@@ -436,6 +436,57 @@ public record OrderDto(int OrderNumber, string Date, List<OrderItemDto> OrderIte
 }
 ```
 
+## tuple-is-a-value-tuple
+
+A tuple is `System.ValueTuple` of its items, as the compiler makes it. `Totals` is modelled as a `ValueTuple<string, int>`, and the code writes it `(string Name, int Count)`: the same type. `Range` is modelled `ValueTuple<int, int>` and written `(int From, string To)`, so its second item differs. An adopted solution's members typed `ValueTuple` never matched their tuples.
+
+```json case
+{ "phase": 1, "kinds": ["member.type"], "requirements": ["R2", "R41", "R42"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "summary-dto", "type": "DTO", "name": "SummaryDto",
+            "children": [
+              { "id": "summary-dto-totals", "type": "DTO-Field", "name": "Totals", "typeRef": { "type": "ValueTuple", "arguments": [ { "type": "string" }, { "type": "int" } ] } },
+              { "id": "summary-dto-range", "type": "DTO-Field", "name": "Range", "typeRef": { "type": "ValueTuple", "arguments": [ { "type": "int" }, { "type": "int" } ] } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Application/Summaries/SummaryDto.cs
+namespace Shop.Application.Summaries;
+
+public class SummaryDto
+{
+    public (string Name, int Count) Totals { get; set; }
+
+    public (int From, string To) Range { get; set; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "summary-dto-totals", "outcome": "verified", "actual": "(string Name, int Count)", "at": "src/Application/Summaries/SummaryDto.cs:5" },
+    { "kind": "member.type", "element": "summary-dto-range", "outcome": "contradicted", "actual": "(int From, string To)", "at": "src/Application/Summaries/SummaryDto.cs:7" }
+  ]
+}
+```
+
 ## library-type-named-with-its-namespace
 
 A DTO's fields are typed with a library's `WebsiteClient`, which the model holds as a Type-Definition named with its namespace, `Acme.Client.Service.Models.WebsiteClient`. The code writes it qualified in one field and by its own name in the other; both are the element's type. A client model types its REST client's responses this way.

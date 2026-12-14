@@ -163,7 +163,7 @@ internal sealed class SubscribedCopySource : IClaimSource
                     Discriminator = group.Count(x => x.Type.Name == type.Name) > 1 && type.Package?.Name is { } package ? $"{package}.{type.Name}" : type.Name,
                     Expected = "present",
                     Value = new CarriedType(type, subscriptions),
-                    Source = $"`{type.Name}`'s fields, which `{end.TypeReference?.Element?.Name}` carries"
+                    Source = $"`{type.Name}`'s fields, which `{end.TypeReference.Target()?.Name}` carries"
                 };
             }
         }
@@ -417,7 +417,7 @@ internal sealed class MessageCopyReader : IClaimReader
         foreach (var subscription in carried.Subscriptions)
         {
             // A handler whose class isn't found, or that takes no copy of the message, is its own claims' finding.
-            if (subscription.TypeReference?.Element is not IElement message || context.Owner(subscription) is not { } handler
+            if (subscription.TypeReference.Target() is not IElement message || context.Owner(subscription) is not { } handler
                 || context.LocatedOf(handler, "type.exists", Subscription.Designer) is not TypeNode handlerType
                 || CopyOf(context.Code, handlerType, MessageCode.NamesOf(context.Model, message)) is not { } messageCopy)
             {
@@ -787,7 +787,7 @@ internal sealed class UnmodelledMessages : IDriftRule
 
             foreach (var end in (element.AssociatedElements ?? []).Where(x => x.Association?.TargetEnd?.Id == x.Id
                          && !links.Contains(x.Association.SpecializationType)
-                         && x.TypeReference?.Element is IElement { } target && messages.Contains(target.SpecializationType)))
+                         && x.TypeReference.Target() is IElement { } target && messages.Contains(target.SpecializationType)))
             {
                 yield return end;
             }
@@ -876,7 +876,7 @@ internal static class MessageCode
     {
         if (source is IAssociationEnd subscription)
         {
-            return subscription.TypeReference?.Element is IElement handled
+            return subscription.TypeReference.Target() is IElement handled
                 ? Handlers(code, owner(subscription) is { } handler ? typeOf(handler) : null, owner(subscription)?.Name, names?.Invoke(handled) ?? [handled.Name])
                 : [];
         }
@@ -966,7 +966,7 @@ internal static class MessageCode
     }
 
     public static string NotFound(ClaimContext context, IElement source, MessageLink link) => source is IAssociationEnd subscription
-        ? $"No method takes `{subscription.TypeReference?.Element?.Name}`, so what `{context.Owner(subscription)?.Name}` {link.Verb} can't be read."
+        ? $"No method takes `{subscription.TypeReference.Target()?.Name}`, so what `{context.Owner(subscription)?.Name}` {link.Verb} can't be read."
         : $"No method takes `{source.Name}`, so what its handler {link.Verb} can't be read.";
 
     /// <summary>
@@ -1020,8 +1020,9 @@ internal static class MessageCode
         }
 
         var handings = new List<Handing>();
-        var seen = new HashSet<MemberNode> { member };
-        var queue = new Queue<(TypeNode Type, MemberNode Member, CallNode? Root)>([(type, member, null)]);
+        // A method is walked once for each object it runs on (Self): an inherited method runs the overrides of each type that inherits it.
+        var seen = new HashSet<(MemberNode, TypeNode)> { (member, type) };
+        var queue = new Queue<(TypeNode Type, MemberNode Member, CallNode? Root, TypeNode Self)>([(type, member, null, type)]);
         while (queue.TryDequeue(out var current))
         {
             foreach (var call in current.Member.Calls)
@@ -1036,14 +1037,68 @@ internal static class MessageCode
                     handings.Add(new Handing(root, call, current.Type, current.Member, arguments));
                 }
 
-                foreach (var body in Runs(code, current.Type, call).Where(x => seen.Add(x.Member)))
+                foreach (var reached in Runs(code, current.Type, call))
                 {
-                    queue.Enqueue((body.Type, body.Member, root));
+                    var self = SelfOf(code, current.Type, current.Self, call, reached.Type);
+                    // A call on the object itself, not through base, runs the object's own override: an inherited SaveIfChanged
+                    // calling OnSaved runs Order's OnSaved when the object is an Order.
+                    var body = call.Receiver is null or "this" ? Dispatched(code, self, reached) : reached;
+                    if (seen.Add((body.Member, self)))
+                    {
+                        queue.Enqueue((body.Type, body.Member, root, self));
+                    }
                 }
             }
         }
 
         return known.Of[(type, member)] = handings;
+    }
+
+    /// <summary>
+    /// The object a reached method runs on, as a type: the walk's own object for a call on itself (unqualified, <c>this.</c>,
+    /// or C#'s <c>base.</c> and Java's and TypeScript's <c>super.</c>) when the method is its type's or inherited by it; for a
+    /// call on another object, that object's type when the code gives it and the method is its or inherited by it; else the
+    /// type declaring the method.
+    /// </summary>
+    private static TypeNode SelfOf(CodeGraph code, TypeNode from, TypeNode self, CallNode call, TypeNode declaring)
+    {
+        if (call.Receiver is null or "this" or "base" or "super")
+        {
+            return Inherits(code, self, declaring) ? self : declaring;
+        }
+
+        return call.ReceiverType is { } written && code.TypeFor(written, from) is { } receiver && Inherits(code, receiver, declaring) ? receiver : declaring;
+    }
+
+    /// <summary>The type is the other, or derives from it.</summary>
+    private static bool Inherits(CodeGraph code, TypeNode type, TypeNode other) => type == other || code.Bases(type).Contains(other);
+
+    /// <summary>
+    /// The method a virtual call runs on an object of type <paramref name="self"/>: the override nearest that type, of the
+    /// reached method's name and parameter count, with a body; the reached method itself when none overrides it.
+    /// </summary>
+    private static (TypeNode Type, MemberNode Member) Dispatched(CodeGraph code, TypeNode self, (TypeNode Type, MemberNode Member) reached)
+    {
+        if (self == reached.Type)
+        {
+            return reached;
+        }
+
+        foreach (var type in new[] { self }.Concat(code.Bases(self)))
+        {
+            if (type == reached.Type)
+            {
+                break;
+            }
+
+            if (type.Members.FirstOrDefault(x => x.Kind == "method" && x.Name == reached.Member.Name && x.Parameters.Count == reached.Member.Parameters.Count
+                                                 && x.Modifiers.Contains("override") && HasBody(type, x)) is { } overriding)
+            {
+                return (type, overriding);
+            }
+        }
+
+        return reached;
     }
 
     /// <summary>
@@ -1486,6 +1541,6 @@ internal static class MessageCode
 
     /// <summary>Where a link starts, as a finding words it.</summary>
     public static string Describe(IElement source) => source is IAssociationEnd subscription
-        ? $"`{subscription.OtherEnd()?.TypeReference?.Element?.Name}`'s handling of `{subscription.TypeReference?.Element?.Name}`"
+        ? $"`{subscription.OtherEnd()?.TypeReference.Target()?.Name}`'s handling of `{subscription.TypeReference.Target()?.Name}`"
         : $"`{source.Name}`";
 }

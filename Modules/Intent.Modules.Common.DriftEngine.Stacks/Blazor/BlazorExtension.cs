@@ -263,7 +263,7 @@ internal sealed class Links : IClaimReader
         // A link's claim is on its target end, a Display Component's on the element; the source is a component, or one of its operations.
         var (source, target) = context.Element switch
         {
-            IAssociationEnd end => (context.Owner(end), end.TypeReference?.Element as IElement),
+            IAssociationEnd end => (context.Owner(end), end.TypeReference.Target() as IElement),
             { SpecializationType: "Display Component" } display => (display, display.TypeReference?.Element as IElement),
             _ => (null, null)
         };

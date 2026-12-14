@@ -392,7 +392,7 @@ internal sealed partial class JpaClaims : IClaimReader
         for (var current = element; current is not null && seen.Add(current.Id);
              current = current.AssociatedElements.FirstOrDefault(x => x.Association is { SpecializationType: "Generalization" } association
                                                                       && (ReferenceEquals(association.TargetEnd, x) || association.TargetEnd?.Id == x.Id && association.SourceEnd?.Id != x.Id))
-                 ?.TypeReference?.Element as IElement)
+                 ?.TypeReference.Target() as IElement)
         {
             yield return current;
         }

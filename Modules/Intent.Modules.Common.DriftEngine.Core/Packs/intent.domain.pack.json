@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Domain designer vocabulary: structure",
   "requires": [{ "id": "intent.core", "version": "^1.0.0" }],
-  "languages": ["csharp"],
+  "languages": ["csharp", "java", "python", "typescript"],
   "designers": ["Domain"],
   "kinds": [
     { "kind": "repository.entity", "label": "repository entity", "valueType": "type", "comparer": "type", "stated": "always" },

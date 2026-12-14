@@ -271,7 +271,7 @@ internal sealed partial class EfCoreClaims
             chains.AddRange((EntityOf(context, model, owner)?.Chains ?? [])
                 .Where(x => x[0].Name is "HasOne" or "HasMany" or "OwnsOne" or "OwnsMany" && x[0].Selected is [var named] && named == navigation.Name)
                 .Select(x => (x, owner, navigation)));
-            if (end.TypeReference?.Element is IElement targetElement && context.TypeOf(targetElement) is { } target)
+            if (end.TypeReference.Target() is IElement targetElement && context.TypeOf(targetElement) is { } target)
             {
                 // From the target: its HasOne or HasMany back whose With names the navigation, or, where the owner owns it
                 // (OwnsOne, OwnsMany), its owned builder's WithOwner(), the same relationship configured the owned way.
@@ -469,7 +469,7 @@ internal sealed partial class EfCoreClaims
         }
 
         var name = foreignKey.Selected[0];
-        var classes = new[] { context.Owner(association), association.TypeReference?.Element as IElement }.OfType<IElement>().Select(context.TypeOf).OfType<TypeNode>();
+        var classes = new[] { context.Owner(association), association.TypeReference.Target() as IElement }.OfType<IElement>().Select(context.TypeOf).OfType<TypeNode>();
         var arguments = new Arguments(context);
         foreach (var type in classes)
         {
