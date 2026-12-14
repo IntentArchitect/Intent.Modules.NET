@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<deviationsLog>
+  <files>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#5be7a3bb-8e67-4d0f-a215-72475097d6ee</correlationId>
+      <path>InterfaceModeling.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T13:48:58.335173Z</updatedAt>
+      <deviationsHash>1987677E1BAF891DF868DFE06789779FCFB228CC622F381108009E377B55C90F</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#52f20480-8a9a-4c77-a1c3-e8d43bf2cdf8</correlationId>
+      <path>InterfaceModeling.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-10T13:48:58.3351853Z</updatedAt>
+      <deviationsHash>4F8E6155B4A6EAD88FF5B0FADE704E342FB1F821D62A24A88BF50927121C3385</deviationsHash>
+    </file>
+  </files>
+</deviationsLog>

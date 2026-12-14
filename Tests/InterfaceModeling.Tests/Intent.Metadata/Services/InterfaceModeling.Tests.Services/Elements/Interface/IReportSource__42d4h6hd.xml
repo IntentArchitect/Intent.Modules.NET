@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="a930fe3a-075d-42a5-93eb-c0931519d6d3" type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
+  <name>IReportSource</name>
+  <display>IReportSource</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>d9bfc53d-6c94-4214-a7f9-3315d90e82fd</parentFolderId>
+  <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+  <packageName>InterfaceModeling.Tests.Services</packageName>
+  <children>
+    <element id="7fe4cf77-bdcd-454f-8049-1d0677fd42fe" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>GetReportName</name>
+      <display>GetReportName(): string</display>
+      <typeReference id="5d9fdc76-d447-486f-8ad5-cc83a3bc596a">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>a930fe3a-075d-42a5-93eb-c0931519d6d3</parentFolderId>
+      <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+      <packageName>InterfaceModeling.Tests.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="2db1104b-ca3c-47a6-ad82-a0d2ee915c06" name="Synchronous">
+          <definitionPackageName>Intent.Application.Contracts</definitionPackageName>
+          <definitionPackageId>b258d75f-f895-43b9-bb91-6500664716f9</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b10b57c1-148d-4467-bb54-25c2100aa3c8" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>GetReportNames</name>
+      <display>GetReportNames(prefix: string): List&lt;string&gt;</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="074a33a9-0ffa-4ef9-b8c9-f7a04ee74792">
+        <typeId>47458949-29d0-4fb9-9ece-e35280333287</typeId>
+        <typeName>List</typeName>
+        <typePackageName>Intent.Types.Net</typePackageName>
+        <typePackageId>4594f95a-4be4-4df0-adda-ac6ac7134492</typePackageId>
+        <genericTypeParameters>
+          <genericTypeParameter id="9352d9e2-e350-4152-90d4-c271b7ce18fb">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <genericTypeId>74002a69-c850-447d-9c6b-cd3fdd639606</genericTypeId>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </genericTypeParameter>
+        </genericTypeParameters>
+      </typeReference>
+      <parentFolderId>a930fe3a-075d-42a5-93eb-c0931519d6d3</parentFolderId>
+      <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+      <packageName>InterfaceModeling.Tests.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="2db1104b-ca3c-47a6-ad82-a0d2ee915c06" name="Synchronous">
+          <definitionPackageName>Intent.Application.Contracts</definitionPackageName>
+          <definitionPackageId>b258d75f-f895-43b9-bb91-6500664716f9</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="c7dc3e2d-85f5-4777-b042-ad8411e1d1a5" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>prefix</name>
+          <display>in : prefix: string</display>
+          <typeReference id="9de1c3a4-074e-46a3-9c23-466600900829">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>b10b57c1-148d-4467-bb54-25c2100aa3c8</parentFolderId>
+          <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+          <packageName>InterfaceModeling.Tests.Services</packageName>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="429bfb89-ce68-4dfd-8189-cd453d5c8c06" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Body</name>
+  <display>Body</display>
+  <externalReference>3d941ba4-404d-4233-9465-816e87cb5b25</externalReference>
+  <order>0</order>
+  <parentFolderId>7a3d3521-6a14-4e55-82c7-f97cb8041832</parentFolderId>
+  <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+  <packageName>InterfaceModeling.Tests.UI</packageName>
+</class>

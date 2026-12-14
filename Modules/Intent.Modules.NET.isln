@@ -196,5 +196,6 @@
     <application id="619128f4-2f6d-458d-af6c-65b9e9bb9cfd" name="Intent.Modules.Wolverine.Common" solutionFolder="Application" relativePath="Intent.Modules.Wolverine.Common/Intent.Modules.Wolverine.Common.application.config" />
     <application id="8b22dae3-4a19-4ceb-bfee-9b85b8622381" name="Intent.Modules.Common.DriftEngine" solutionFolder="Drift" relativePath="intent/Intent.Modules.Common.DriftEngine/Intent.Modules.Common.DriftEngine.application.config" />
     <application id="d751d77e-dd44-4a5f-9925-eb358b35c46f" name="Intent.Modules.Common.Drift" solutionFolder="Drift/Old" relativePath="intent/Intent.Modules.Common.Drift/Intent.Modules.Common.Drift.application.config" />
+    <application id="38bbb8dd-ee7c-4910-8f61-9283f60038ba" name="Types.Net" relativePath="Types.Net/Types.Net.application.config" />
   </applications>
 </solution>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4ede4910-d206-42e5-8638-20769c276563" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>CustomerModel</name>
+  <display>CustomerModel</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c7b1868c-4796-4f63-a6ea-af57d6900a56</parentFolderId>
+  <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+  <packageName>InterfaceModeling.Tests.UI</packageName>
+  <children>
+    <element id="a5efe0cf-09c9-4eae-80a8-b59f8cfd729b" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Name</name>
+      <display>Name: string</display>
+      <typeReference id="d65e228f-0390-4040-b758-c04f31470a19">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>4ede4910-d206-42e5-8638-20769c276563</parentFolderId>
+      <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+      <packageName>InterfaceModeling.Tests.UI</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="2de8c92e-30a5-4bbe-9d2b-8f40236a581a" />
+        <entry key="interface-id" value="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+        <entry key="interface-skipped-stereotypes" value="4b54a612-2664-4493-a1f7-dc0623aa03da" />
+      </metadata>
+    </element>
+    <element id="ce64be37-7689-480b-b5af-86917273367b" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Email</name>
+      <display>Email: string</display>
+      <typeReference id="ae17f219-23dc-439b-9fb3-93575840dcea">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>4ede4910-d206-42e5-8638-20769c276563</parentFolderId>
+      <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+      <packageName>InterfaceModeling.Tests.UI</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="1ee7b888-afa3-4890-9031-f500213f3194" />
+        <entry key="interface-id" value="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+        <entry key="interface-skipped-stereotypes" value="4b54a612-2664-4493-a1f7-dc0623aa03da" />
+      </metadata>
+    </element>
+    <element id="ee65160f-845d-41e0-a478-88dc3696b9fd" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="f244effd-4b7c-4224-be20-bc7203eb6f15">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>4ede4910-d206-42e5-8638-20769c276563</parentFolderId>
+      <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+      <packageName>InterfaceModeling.Tests.UI</packageName>
+    </element>
+    <association id="93cb4e21-7b69-403b-9ca2-345596e19bbd">
+      <sourceEnd id="425b6b89-31d9-4244-949c-efdb285f0f21" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: CustomerModel</display>
+        <typeReference id="24c30f9b-721b-4a97-a9f3-72091030c8f1">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="93cb4e21-7b69-403b-9ca2-345596e19bbd" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements ICustomerContact</display>
+        <typeReference id="f952a0ac-fdd9-4ff3-beef-33f7171b6aef">
+          <typeId>c2b2367c-28d1-4870-bebb-8ecc497da8ff</typeId>
+          <typeName>ICustomerContact</typeName>
+          <typePackageName>InterfaceModeling.Tests.Services</typePackageName>
+          <typePackageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+  </children>
+</class>

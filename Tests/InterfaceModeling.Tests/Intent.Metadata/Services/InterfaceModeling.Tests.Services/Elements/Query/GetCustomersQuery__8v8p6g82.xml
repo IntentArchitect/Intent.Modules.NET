@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="52f20480-8a9a-4c77-a1c3-e8d43bf2cdf8" type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0">
+  <name>GetCustomersQuery</name>
+  <display>GetCustomersQuery: CustomerDto[*]</display>
+  <typeReference id="cbf9dda7-0175-4299-adb5-8ed3c584321f">
+    <typeId>c8086738-a030-4faf-b785-3c466cec2317</typeId>
+    <typeName>CustomerDto</typeName>
+    <isCollection>true</isCollection>
+    <typePackageName>InterfaceModeling.Tests.Services</typePackageName>
+    <typePackageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</typePackageId>
+  </typeReference>
+  <parentFolderId>81e0055a-5f45-47b3-bfe9-6ba82de9a439</parentFolderId>
+  <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+  <packageName>InterfaceModeling.Tests.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+      <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+      <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+      <properties>
+        <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="GET" />
+        <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="api/customers" />
+        <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+        <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <association id="ea7cdb18-8b58-4aae-a53c-5f910183295a">
+      <sourceEnd id="7f99d945-898b-4a1f-83bc-3b4b5f03c70c" type="Query Entity Action Source End" typeId="32a65f26-2555-4616-8a2c-6a90805600bb">
+        <display>: GetCustomersQuery</display>
+        <typeReference id="9d52e192-7bf2-4d3d-bf53-423fabb4e45e">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="ea7cdb18-8b58-4aae-a53c-5f910183295a" type="Query Entity Action Target End" typeId="93ef6675-cba4-4998-adff-cb22d5343ed4">
+        <name>customers</name>
+        <display>[query] customers: Customer[*]?</display>
+        <traits>
+          <trait id="d00a2ab0-9a23-4192-b8bb-166798fc7dba" name="[Processing Action]" />
+        </traits>
+        <typeReference id="20c0f992-6c82-4480-837f-5fcdac130713">
+          <typeId>da95555b-c655-49e6-a493-e7fad4809118</typeId>
+          <typeName>Customer</typeName>
+          <isNullable>true</isNullable>
+          <isCollection>true</isCollection>
+          <typePackageName>InterfaceModeling.Tests.Domain</typePackageName>
+          <typePackageId>0691401a-cff1-466e-b205-50eeea0e15f7</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Query Entity Action</associationType>
+      <associationTypeId>47ab5888-a258-4bec-a9fc-a83de69eb79d</associationTypeId>
+    </association>
+  </children>
+</class>

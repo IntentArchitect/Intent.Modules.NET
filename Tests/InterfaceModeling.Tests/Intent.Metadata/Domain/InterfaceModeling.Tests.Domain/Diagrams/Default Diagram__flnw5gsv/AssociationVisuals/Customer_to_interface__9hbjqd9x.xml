@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<associationVisual id="1ed76189-2734-42ed-abb7-a462d8639046" zIndex="0">
+  <name>Customer_to_interface</name>
+  <sourceId>da95555b-c655-49e6-a493-e7fad4809118</sourceId>
+  <targetId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</targetId>
+  <targetPrefPoint x="100" y="50" />
+  <fixedPoints>
+    <point x="180" y="290" />
+    <point x="180" y="340" />
+    <point x="360" y="340" />
+    <point x="360" y="460" />
+  </fixedPoints>
+</associationVisual>

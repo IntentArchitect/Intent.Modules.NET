@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="72976cd6-8c3f-49fe-b249-449c6e73346e" type="Solution Folder" typeId="0dc2b846-c968-49eb-99b7-8776919313a8">
+  <name>4 - Infrastructure</name>
+  <display>4 - Infrastructure</display>
+  <externalReference>3fe6e94b-0ec5-438a-a574-665ab7138acd</externalReference>
+  <order>3</order>
+  <parentFolderId>da99e432-12ef-4267-946e-67bcd472a8fa</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+</class>

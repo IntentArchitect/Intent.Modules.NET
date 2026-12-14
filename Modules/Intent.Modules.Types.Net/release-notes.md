@@ -1,0 +1,11 @@
+### Version 1.0.0
+
+- New Feature: Added the `DomainInterface`, `ApplicationInterface` and `BlazorInterface` templates, which generate a C# interface for each `Interface` in the Domain, Services or User Interface designer, in that designer's project.
+- New Feature: Each interface template lists the other two template roles as comma-separated fallbacks, so it is installed in another project when the application has no project for its own designer.
+- New Feature: Implementers use the generated interface directly when their project can reference its project. Otherwise, such as a lower layer, a Blazor WebAssembly or Auto client, or another application's contracts, they get their own copy.
+- New Feature: Added `: IFoo` to the types generated for Classes, Data Contracts, Services (on the implementation class), DTOs, Commands, Queries, Messages, Eventing DTOs, and Blazor Components and Contracts that implement an `Interface`.
+- New Feature: An `Interface` with the `C#` stereotype (`Use Existing C# Interface` menu option) is not generated, and its implementers get `: IFoo` with a `using` for the stereotype's `Namespace`.
+- New Feature: An interface member with the `Default Implementation` stereotype is generated as a C# default interface member, with a body you write and the Software Factory keeps. Implementers need not declare it.
+- New Feature: A collection member of an interface is generated as `ICollection<T>`. Type it with the `ICollection<T>`, `IEnumerable<T>` or `List<T>` this module adds to the Domain, Services and User Interface designers to pick another collection type.
+- New Feature: Added designer warnings for duplicate members, for a Data Contract whose interfaces declare operations, for a Service whose interfaces declare more than operations or whose copied operations are not «Synchronous», for implementers that are out of date with their interfaces or generate a different collection type, and for an existing C# interface with a blank `Namespace`.
+- New Feature: Added AI rules to the `Interface` element in the Domain, Services and User Interface designers and to the `Service` element, covering where the interface generates, existing C# interfaces, collection types and «Synchronous» operations.

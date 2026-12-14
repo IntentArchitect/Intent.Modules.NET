@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="15ed78e0-cad4-49d8-8038-016f97c588f5" type="Factory Extension" typeId="7d008e84-bb28-4b10-ba28-7439202fca76">
+  <name>InterfaceImplementation</name>
+  <display>InterfaceImplementation</display>
+  <parentFolderId>4594f95a-4be4-4df0-adda-ac6ac7134492</parentFolderId>
+  <packageId>4594f95a-4be4-4df0-adda-ac6ac7134492</packageId>
+  <packageName>Intent.Types.Net</packageName>
+</class>

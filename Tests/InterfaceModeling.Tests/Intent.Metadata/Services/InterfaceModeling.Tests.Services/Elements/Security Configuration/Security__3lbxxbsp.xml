@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="0536f933-9285-49dc-8554-bad6b7919a13" type="Security Configuration" typeId="35a8b318-fd7e-40ec-b3b7-dd79cf26524a">
+  <name>Security</name>
+  <display>Security</display>
+  <parentFolderId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</parentFolderId>
+  <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+  <packageName>InterfaceModeling.Tests.Services</packageName>
+</class>

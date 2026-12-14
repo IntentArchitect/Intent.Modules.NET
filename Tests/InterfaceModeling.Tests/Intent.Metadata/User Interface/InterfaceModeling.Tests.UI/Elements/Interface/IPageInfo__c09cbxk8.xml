@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="a0364d9f-6936-48e2-bb54-e5600f6cd189" type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
+  <name>IPageInfo</name>
+  <display>IPageInfo</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>c7b1868c-4796-4f63-a6ea-af57d6900a56</parentFolderId>
+  <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+  <packageName>InterfaceModeling.Tests.UI</packageName>
+  <children>
+    <element id="1016423f-2cbe-474c-8363-64d17a26d0fe" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Title</name>
+      <display>Title: string</display>
+      <typeReference id="33b3918a-8364-48b6-9180-4fd29b656aba">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>a0364d9f-6936-48e2-bb54-e5600f6cd189</parentFolderId>
+      <packageId>75e19eef-9dcc-46a5-86f0-da2cfb0bad70</packageId>
+      <packageName>InterfaceModeling.Tests.UI</packageName>
+    </element>
+  </children>
+</class>

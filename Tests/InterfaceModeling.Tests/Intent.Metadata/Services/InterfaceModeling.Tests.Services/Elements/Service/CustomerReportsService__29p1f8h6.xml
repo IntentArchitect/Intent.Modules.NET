@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f4b47421-ca79-4c10-a5fd-d38c1388fe4a" type="Service" typeId="b16578a5-27b1-4047-a8df-f0b783d706bd">
+  <name>CustomerReportsService</name>
+  <display>CustomerReportsService</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>d9bfc53d-6c94-4214-a7f9-3315d90e82fd</parentFolderId>
+  <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+  <packageName>InterfaceModeling.Tests.Services</packageName>
+  <children>
+    <element id="e97feea9-15ff-4764-84f3-c468bec642b6" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>GetReportNames</name>
+      <display>GetReportNames(prefix: string): List&lt;string&gt;</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="b51c7f0c-f6e1-4a11-957c-a17ed0f0c2e3">
+        <typeId>47458949-29d0-4fb9-9ece-e35280333287</typeId>
+        <typeName>List</typeName>
+        <typePackageName>Intent.Types.Net</typePackageName>
+        <typePackageId>4594f95a-4be4-4df0-adda-ac6ac7134492</typePackageId>
+        <genericTypeParameters>
+          <genericTypeParameter id="b03906f9-3f0a-4d66-a4a0-d0ba56416ff2">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <genericTypeId>74002a69-c850-447d-9c6b-cd3fdd639606</genericTypeId>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </genericTypeParameter>
+        </genericTypeParameters>
+      </typeReference>
+      <parentFolderId>f4b47421-ca79-4c10-a5fd-d38c1388fe4a</parentFolderId>
+      <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+      <packageName>InterfaceModeling.Tests.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="2db1104b-ca3c-47a6-ad82-a0d2ee915c06" name="Synchronous">
+          <definitionPackageName>Intent.Application.Contracts</definitionPackageName>
+          <definitionPackageId>b258d75f-f895-43b9-bb91-6500664716f9</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="interface-member-id" value="b10b57c1-148d-4467-bb54-25c2100aa3c8" />
+        <entry key="interface-id" value="a930fe3a-075d-42a5-93eb-c0931519d6d3" />
+      </metadata>
+      <children>
+        <element id="13153112-54e7-4daf-a876-3254196d01bc" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>prefix</name>
+          <display>in : prefix: string</display>
+          <typeReference id="8b400d70-6091-46cd-a2a4-f3cc16324ef5">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>e97feea9-15ff-4764-84f3-c468bec642b6</parentFolderId>
+          <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+          <packageName>InterfaceModeling.Tests.Services</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="27e77b22-7726-48a1-aabd-ba8fc41573ec" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>GetReportName</name>
+      <display>GetReportName(): string</display>
+      <typeReference id="0bfc3a9c-e0c9-4362-8ca0-754a3057875c">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>f4b47421-ca79-4c10-a5fd-d38c1388fe4a</parentFolderId>
+      <packageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</packageId>
+      <packageName>InterfaceModeling.Tests.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="2db1104b-ca3c-47a6-ad82-a0d2ee915c06" name="Synchronous">
+          <definitionPackageName>Intent.Application.Contracts</definitionPackageName>
+          <definitionPackageId>b258d75f-f895-43b9-bb91-6500664716f9</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="interface-member-id" value="7fe4cf77-bdcd-454f-8049-1d0677fd42fe" />
+        <entry key="interface-id" value="a930fe3a-075d-42a5-93eb-c0931519d6d3" />
+      </metadata>
+    </element>
+    <association id="b9858e54-6404-4348-9a8b-374766b2d128">
+      <sourceEnd id="6d5b10ce-9cd8-4867-b5b6-6d68a2ef0394" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: CustomerReportsService</display>
+        <typeReference id="9ba5e057-3976-4e9b-b6ea-15e843aff111">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="b9858e54-6404-4348-9a8b-374766b2d128" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements IReportSource</display>
+        <typeReference id="7b847c49-02ce-4af2-90c6-6fb03e1bd46a">
+          <typeId>a930fe3a-075d-42a5-93eb-c0931519d6d3</typeId>
+          <typeName>IReportSource</typeName>
+          <typePackageName>InterfaceModeling.Tests.Services</typePackageName>
+          <typePackageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+  </children>
+</class>

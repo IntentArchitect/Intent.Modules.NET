@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <id>Intent.Types.Net</id>
+  <version>1.0.0-pre.0</version>
+  <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
+  <summary>C# code generation and designer validation for the Interface element of Intent.Modelers.Types.</summary>
+  <description>C# code generation and designer validation for the Interface element of Intent.Modelers.Types.</description>
+  <authors>Intent Architect</authors>
+  <releaseNotes>release-notes.md</releaseNotes>
+  <iconUrl>data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwYiIgeDE9IjI1IiB5MT0iLjkiIHgyPSIyNSIgeTI9IjQ5LjciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzU3YjMiLz48c3RvcCBvZmZzZXQ9Ii4xIiBzdG9wLWNvbG9yPSIjOTI0ZmE5Ii8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzczMzM4NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY3Mjk3YSIvPjwvbGluZWFyR3JhZGllbnQ+PG1hc2sgaWQ9Im0iPjxyZWN0IHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI1LjUiIGN5PSIyNSIgcj0iNi40IiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjIwLjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjguOCIgZmlsbD0iIzAwMCIvPjwvbWFzaz48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNwYikiLz48cmVjdCB4PSI4LjUiIHk9IjE0IiB3aWR0aD0iMTQiIGhlaWdodD0iMjIiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMS41IiB5PSIyMi44IiB3aWR0aD0iNCIgaGVpZ2h0PSI0LjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNS41IiBjeT0iMjUiIHI9IjQuMyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjI0LjIiIHk9IjE0IiB3aWR0aD0iMTcuMyIgaGVpZ2h0PSIyMiIgcng9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjYiIG1hc2s9InVybCgjbSkiLz48L3N2Zz4=</iconUrl>
+  <templates>
+    <template id="Intent.Types.Net.DomainInterface" externalReference="888d1e90-7abe-4b33-b910-7e5af0f5f3d4">
+      <config>
+        <add key="ClassName" description="Class name formula override (e.g. '${Model.Name}')" />
+        <add key="Namespace" description="Class namespace formula override (e.g. '${Project.Name}'" />
+      </config>
+      <role>Domain.Interface,Application.Contract.Interface,Blazor.Client.Interface</role>
+      <location></location>
+    </template>
+    <template id="Intent.Types.Net.ApplicationInterface" externalReference="8827983f-518d-44cc-bb15-112bdaca3d3f">
+      <config>
+        <add key="ClassName" description="Class name formula override (e.g. '${Model.Name}')" />
+        <add key="Namespace" description="Class namespace formula override (e.g. '${Project.Name}'" />
+      </config>
+      <role>Application.Contract.Interface,Blazor.Client.Interface,Domain.Interface</role>
+      <location></location>
+    </template>
+    <template id="Intent.Types.Net.BlazorInterface" externalReference="9cf11255-0585-4b95-8e1a-4d15ca2581d5">
+      <config>
+        <add key="ClassName" description="Class name formula override (e.g. '${Model.Name}')" />
+        <add key="Namespace" description="Class namespace formula override (e.g. '${Project.Name}'" />
+      </config>
+      <role>Blazor.Client.Interface,Application.Contract.Interface,Domain.Interface</role>
+      <location>Components</location>
+    </template>
+  </templates>
+  <decorators></decorators>
+  <factoryExtensions>
+    <factoryExtension id="Intent.Types.Net.InterfaceImplementation" externalReference="15ed78e0-cad4-49d8-8038-016f97c588f5" />
+  </factoryExtensions>
+  <moduleSettings></moduleSettings>
+  <dependencies>
+    <dependency id="Intent.Common" version="3.11.6" />
+    <dependency id="Intent.Common.CSharp" version="3.10.9" />
+    <dependency id="Intent.Common.Types" version="4.1.2" />
+    <dependency id="Intent.Modelers.Types" version="1.0.0-pre.0" />
+    <dependency id="Intent.OutputManager.RoslynWeaver" version="4.5.1" />
+  </dependencies>
+  <files>
+    <file src="$outDir$/$id$.dll" />
+    <file src="$outDir$/$id$.pdb" />
+  </files>
+  <tags>csharp dotnet interfaces domain services</tags>
+  <moduleSettingsExtensions />
+  <metadata>
+    <install target="Domain;Services;User Interface" src="../Types.Net/Intent.Metadata/Module Builder/Intent.Types.Net/Intent.Types.Net.pkg.config" externalReference="4594f95a-4be4-4df0-adda-ac6ac7134492" />
+    <install target="Domain" src="modelers/Types.Net Domain Extensions.designer.settings" externalReference="81be86c1-e58b-452d-85bf-aed2e27e7287" />
+    <install target="Services" src="modelers/Types.Net Services Extensions.designer.settings" externalReference="cf56b105-0f79-499e-ba8b-f35a4606df40" />
+    <install target="User Interface" src="modelers/Types.Net User Interface Extensions.designer.settings" externalReference="cc43c7fb-a5e1-406b-834a-dc20566702f1" />
+  </metadata>
+  <migrations />
+</package>

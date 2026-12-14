@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7244ca1e-f08a-43b7-bc45-c116af068834" type="Solution Folder" typeId="0dc2b846-c968-49eb-99b7-8776919313a8">
+  <name>1 - Api</name>
+  <display>1 - Api</display>
+  <externalReference>ae75c4ef-ee79-40a4-9c65-5b2715a37328</externalReference>
+  <order>0</order>
+  <parentFolderId>da99e432-12ef-4267-946e-67bcd472a8fa</parentFolderId>
+  <packageId>61ad196b-c008-4ca2-8bce-b9344d6ddc4d</packageId>
+  <packageName>root</packageName>
+</class>

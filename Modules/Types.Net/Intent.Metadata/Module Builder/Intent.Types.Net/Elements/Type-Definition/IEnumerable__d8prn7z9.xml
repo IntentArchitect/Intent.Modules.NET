@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7dfeb0b1-cb61-48ef-9e72-95709423d80f" type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e">
+  <comment>A collection exposed as IEnumerable&lt;T&gt;, as a Data Contract generates its collections.</comment>
+  <name>IEnumerable</name>
+  <display>IEnumerable&lt;T&gt;</display>
+  <genericTypes>
+    <genericType id="5e23f15e-0a53-4fa7-8f32-a89813b82454">
+      <name>T</name>
+    </genericType>
+  </genericTypes>
+  <parentFolderId>585ce067-8f4f-41ff-b2f3-2fe7e00b74b3</parentFolderId>
+  <packageId>4594f95a-4be4-4df0-adda-ac6ac7134492</packageId>
+  <packageName>Intent.Types.Net</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="30c5995e-17ab-4cc7-8881-3e9561ab06fe" name="C#">
+      <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
+      <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
+      <properties>
+        <property name="67913852-1e61-4d9d-997e-cdfb7d9196fb" display="Type" />
+        <property name="8CCCD630-6AF9-41FA-8E5F-414860AD89BB" display="Namespace" value="System.Collections.Generic" />
+        <property name="76668E7B-8FC2-4C14-B6AA-E36854E5E499" display="Is Primitive" value="false" />
+        <property name="0a577584-e2d4-4e5a-8649-296036a91575" display="Is Collection" value="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+</class>

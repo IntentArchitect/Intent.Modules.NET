@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5539a36d-976c-48a7-b4c0-a322965bc346" type="Message" typeId="cbe970af-5bad-4d92-a3ed-a24b9fdaa23e">
+  <name>CustomerCreatedEvent</name>
+  <display>CustomerCreatedEvent</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>dd57feba-6ed7-45df-ba7b-4865dff547ca</parentFolderId>
+  <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+  <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+  <children>
+    <element id="d8028e4c-6f7f-4326-a051-ebd13dd57088" type="Property" typeId="bde29850-5fb9-4f47-9941-b9e182fd9bdc">
+      <name>Name</name>
+      <display>Name: string</display>
+      <typeReference id="9b8c768a-2ddc-44fb-b2d3-bb71da029a58">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>5539a36d-976c-48a7-b4c0-a322965bc346</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="2de8c92e-30a5-4bbe-9d2b-8f40236a581a" />
+        <entry key="interface-id" value="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+        <entry key="interface-skipped-stereotypes" value="4b54a612-2664-4493-a1f7-dc0623aa03da" />
+      </metadata>
+    </element>
+    <element id="0d857140-d69f-4e9c-97be-96628aaa5152" type="Property" typeId="bde29850-5fb9-4f47-9941-b9e182fd9bdc">
+      <name>Email</name>
+      <display>Email: string</display>
+      <typeReference id="1f23608d-a004-45d2-bcff-c12e5c817f47">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>5539a36d-976c-48a7-b4c0-a322965bc346</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+      <metadata>
+        <entry key="interface-member-id" value="1ee7b888-afa3-4890-9031-f500213f3194" />
+        <entry key="interface-id" value="c2b2367c-28d1-4870-bebb-8ecc497da8ff" />
+        <entry key="interface-skipped-stereotypes" value="4b54a612-2664-4493-a1f7-dc0623aa03da" />
+      </metadata>
+    </element>
+    <element id="955e9fb8-a599-47b2-8a63-4d3ba1b5169a" type="Property" typeId="bde29850-5fb9-4f47-9941-b9e182fd9bdc">
+      <name>CustomerId</name>
+      <display>CustomerId: guid</display>
+      <typeReference id="7e2be720-1376-4072-bd5e-7cb31bda6221">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>5539a36d-976c-48a7-b4c0-a322965bc346</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+    </element>
+    <element id="354dc7b7-f9e5-486b-9477-c07722ee474d" type="Property" typeId="bde29850-5fb9-4f47-9941-b9e182fd9bdc">
+      <name>Summary</name>
+      <display>Summary: CustomerSummaryDto</display>
+      <typeReference id="14ae8141-3076-4dd2-a30e-607246cbe94b">
+        <typeId>bb40a3be-a7c0-41ec-b615-727adadcaeba</typeId>
+        <typeName>CustomerSummaryDto</typeName>
+        <typePackageName>InterfaceModeling.Tests.Eventing.Messages</typePackageName>
+        <typePackageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</typePackageId>
+      </typeReference>
+      <parentFolderId>5539a36d-976c-48a7-b4c0-a322965bc346</parentFolderId>
+      <packageId>dd57feba-6ed7-45df-ba7b-4865dff547ca</packageId>
+      <packageName>InterfaceModeling.Tests.Eventing.Messages</packageName>
+    </element>
+    <association id="3a9d99f6-af88-47d5-b513-17ba170321ea">
+      <sourceEnd id="f798308f-3029-4cb0-a4a5-1d0d790e28bf" type="Implements Source End" typeId="2a5be755-2ff1-4e30-a3c8-3e52f144cd47">
+        <display>: CustomerCreatedEvent</display>
+        <typeReference id="192fc3ff-c3f5-4a67-b8c3-705e1dc85a38">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="3a9d99f6-af88-47d5-b513-17ba170321ea" type="Implements Target End" typeId="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d">
+        <name>interface</name>
+        <display>implements ICustomerContact</display>
+        <typeReference id="51e52fdf-13d4-4e54-8ce9-fd7d06a7c5ab">
+          <typeId>c2b2367c-28d1-4870-bebb-8ecc497da8ff</typeId>
+          <typeName>ICustomerContact</typeName>
+          <typePackageName>InterfaceModeling.Tests.Services</typePackageName>
+          <typePackageId>427e5249-86fa-4cea-acd5-0519e8d8b0bc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Implements</associationType>
+      <associationTypeId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</associationTypeId>
+    </association>
+  </children>
+</class>
