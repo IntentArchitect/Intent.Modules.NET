@@ -1,6 +1,6 @@
 ### Version 1.1.1
 
-- Improvement: Generated `JsonMergePatchOperationFilter` compiles against both Swashbuckle.AspNetCore 10 and 11.
+- Improvement: Generated `JsonMergePatchOperationFilter` compiles against both Swashbuckle.AspNetCore 10 and 11. `JsonMergePatchOperationTransformer` uses the same `OpenApiMediaType` shape, so a .NET 10 Scalar app still compiles after it moves to `Microsoft.AspNetCore.OpenApi` 11. Both generated files import `System.Linq`.
 
 ### Version 1.1.0
 

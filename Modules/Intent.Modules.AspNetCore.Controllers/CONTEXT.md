@@ -40,8 +40,9 @@ Generates ASP.NET Core MVC controllers from Services designer elements, plus the
   Microsoft.OpenApi 2.x types `Content` as `IDictionary<string, OpenApiMediaType>`. 3.x types it as
   `IDictionary<string, IOpenApiMediaType>`, and `IOpenApiMediaType` is absent from 2.x, so neither dictionary
   type compiles on both. The filter builds the dictionary from `OpenApiRequestBody.Content`'s property type and
-  sets `operation.Parameters ??= []`, because `Parameters` is nullable on both. The registry still reports the
-  locked .NET 10 Swashbuckle 10.2.3 after a project moves to 11, so the shape cannot follow that version.
+  sets `operation.Parameters ??= []`, because `Parameters` is nullable on both. The filter imports `System`,
+  because apps without implicit usings do not see `Activator`. The registry still reports the locked .NET 10
+  Swashbuckle 10.2.3 after a project moves to 11, so the shape cannot follow that version.
   Rejected: a 3.x-only dictionary, which fails on 10.x; keeping the registry check, which regenerates the 10.x
   dictionary onto a project that is already on 11.
 

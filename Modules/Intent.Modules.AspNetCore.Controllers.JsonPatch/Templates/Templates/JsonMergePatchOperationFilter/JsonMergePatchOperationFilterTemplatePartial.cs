@@ -29,6 +29,7 @@ namespace Intent.Modules.AspNetCore.Controllers.JsonPatch.Templates.Templates.Js
                 : "operation.RequestBody.Content.TryGetValue(JsonMergePatchDocument.ContentType, out var content)";
 
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
+                .AddUsing("System.Linq")
                 .AddUsing("Microsoft.OpenApi")
                 .AddUsing("Morcatko.AspNetCore.JsonMergePatch")
                 .AddUsing("Swashbuckle.AspNetCore.SwaggerGen")

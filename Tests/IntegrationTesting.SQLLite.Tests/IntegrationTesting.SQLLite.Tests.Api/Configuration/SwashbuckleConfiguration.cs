@@ -78,8 +78,11 @@ namespace IntegrationTesting.SQLLite.Tests.Api.Configuration
                         options.IncludeXmlComments(domainXmlFile);
                     }
 
-                    options.DocInclusionPredicate(HttpQueryDocumentFilter.ExcludeFromMainPass);
-                    options.DocumentFilter<HttpQueryDocumentFilter>();
+                    if ((typeof(SwaggerGenerator).Assembly.GetName().Version?.Major ?? 0) < 11)
+                    {
+                        options.DocInclusionPredicate(HttpQueryDocumentFilter.ExcludeFromMainPass);
+                        options.DocumentFilter<HttpQueryDocumentFilter>();
+                    }
                     options.OperationFilter<HideRouteParametersFromBodyOperationFilter>();
                     options.OperationFilter<AuthorizeCheckOperationFilter>();
 
@@ -106,7 +109,14 @@ namespace IntegrationTesting.SQLLite.Tests.Api.Configuration
             });
             services.Configure<SwaggerOptions>(options =>
             {
-                options.CustomDocumentSerializer = new OpenApi32DocumentSerializer();
+                if ((typeof(SwaggerGenerator).Assembly.GetName().Version?.Major ?? 0) >= 11)
+                {
+                    options.OpenApiVersion = Enum.Parse<OpenApiSpecVersion>("OpenApi3_2");
+                }
+                else
+                {
+                    options.CustomDocumentSerializer = new OpenApi32DocumentSerializer();
+                }
             });
             return services;
         }

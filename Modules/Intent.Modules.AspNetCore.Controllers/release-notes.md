@@ -1,7 +1,7 @@
 ### Version 7.2.2
 
 - Improvement: Controller actions for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.
-- Improvement: Generated `BinaryContentFilter` now compiles against both Swashbuckle.AspNetCore 10 and 11.
+- Improvement: Generated `BinaryContentFilter` now compiles against both Swashbuckle.AspNetCore 10 and 11, including when the app has implicit usings disabled.
 
 ### Version 7.2.1
 

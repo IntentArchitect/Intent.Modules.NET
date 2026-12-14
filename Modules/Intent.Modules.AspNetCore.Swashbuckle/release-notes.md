@@ -1,6 +1,6 @@
 ### Version 6.1.2
 
-- Improvement: Generated `HideRouteParametersFromBodyOperationFilter` and `TypeSchemaFilter` compile against Swashbuckle.AspNetCore 11 even when the .NET 10 package stays 10.2.3. `TypeSchemaFilter` still writes the TimeSpan and DateOnly samples into the default Swagger document on Swashbuckle 10.
+- Improvement: Generated `HideRouteParametersFromBodyOperationFilter` and `TypeSchemaFilter` compile against Swashbuckle.AspNetCore 11 even when the .NET 10 package stays 10.2.3. `TypeSchemaFilter` still writes the TimeSpan and DateOnly samples into the default Swagger document on Swashbuckle 10. A .NET 10 `QUERY` app that later loads Swashbuckle 11 keeps the native `query` operation.
 
 ### Version 6.1.1
 

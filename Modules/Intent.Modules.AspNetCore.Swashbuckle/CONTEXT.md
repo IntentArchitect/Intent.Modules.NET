@@ -29,17 +29,21 @@ identifiers, XML comments and the operation filters the generated endpoints need
   once Swashbuckle's `SubmitMethod` gets a `Query` value (then the bundled page is enough on 11 and later).
 - **Everything `QUERY` is gated on .NET 10 and on any operation using `QUERY`**
   (`HttpQueryHelper.NeedsHttpQueryOpenApi`), so other apps see no diff.
-- **The Microsoft.OpenApi 3.x code shape follows the Swashbuckle version for QUERY, and .NET 8+ for the filters.**
+- **The Microsoft.OpenApi 3.x code shape follows the loaded Swashbuckle version for QUERY, and .NET 8+ for the filters.**
   Swashbuckle 11 depends on `Microsoft.OpenApi` 3.x, where content values are `IOpenApiMediaType` with a
   read-only `Schema`, and `Example` is obsolete. `MicrosoftOpenApiVersion.IsV3` checks the resolved
-  `Swashbuckle.AspNetCore` major (>= 11) and still gates the `QUERY` wiring: Swashbuckle 11 describes `QUERY`
-  itself, and the .NET 10 workaround stays on 10.x. The net10 package is locked at 10.2.3, so that check does
-  not see a project that later moves to 11. From .NET 8 the filters therefore always emit the shape that
-  compiles on both: `HideRouteParametersFromBodyOperationFilter` pattern-matches to the concrete
-  `OpenApiMediaType`, and `TypeSchemaFilter` sets both `Example` and `Examples`. Microsoft.OpenApi 2.x writes
-  `Example` on the default OpenAPI 3.0 document and drops `Examples`; 3.x marks `Example` obsolete, so that
-  assignment is wrapped in `#pragma warning disable CS0618`. Both compile on Microsoft.OpenApi 2.7.5 and 3.11.0.
+  `Swashbuckle.AspNetCore` major (>= 11) and still decides which QUERY code is generated. The net10 package is
+  locked at 10.2.3, so that check does not see a project that later moves to 11. A .NET 10 QUERY app therefore
+  generates both paths and picks at runtime from the loaded Swashbuckle assembly: major 11 sets
+  `OpenApiVersion` to OpenAPI 3.2, and 10.x keeps `HttpQueryDocumentFilter` and `OpenApi32DocumentSerializer`.
+  From .NET 8 the filters always emit the shape that compiles on both: `HideRouteParametersFromBodyOperationFilter`
+  pattern-matches to the concrete `OpenApiMediaType`, and `TypeSchemaFilter` sets both `Example` and `Examples`.
+  Microsoft.OpenApi 2.x writes `Example` on the default OpenAPI 3.0 document and drops `Examples`; 3.x marks
+  `Example` obsolete, so that assignment is wrapped in `#pragma warning disable CS0618`. Both compile on
+  Microsoft.OpenApi 2.7.5 and 3.11.0.
   Rejected: keeping the filter shape on `IsV3`, which left a .NET 10 project on Swashbuckle 11 unable to compile.
+  Rejected: leaving QUERY wiring on `IsV3` only. After a .NET 10 app moved to Swashbuckle 11, the 10.x serializer
+  still labelled the document 3.2.0 and wrote the QUERY operation as `x-oai-additionalOperations.QUERY`.
 
 ## Invariants & Constraints
 - **Swashbuckle allows one `DocInclusionPredicate`, and the `QUERY` support takes it**

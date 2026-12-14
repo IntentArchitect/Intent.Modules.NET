@@ -256,12 +256,22 @@ public partial class SwashbuckleConfigurationTemplate : CSharpTemplateBase<objec
             var documentFilterName = this.GetHttpQueryDocumentFilterName();
             var documentSerializerName = this.GetOpenApi32DocumentSerializerName();
 
-            swaggerGenOptions.AddStatement($"options.DocInclusionPredicate({documentFilterName}.ExcludeFromMainPass);");
-            swaggerGenOptions.AddStatement($"options.DocumentFilter<{documentFilterName}>();");
+            // The .NET 10 package stays 10.2.3 at generation time. A project that later loads Swashbuckle 11
+            // must take the native QUERY path: the 10.x serializer writes QUERY as x-oai-additionalOperations
+            // on Microsoft.OpenApi 3.x while still labelling the document 3.2.0.
+            swaggerGenOptions.AddIfStatement("(typeof(SwaggerGenerator).Assembly.GetName().Version?.Major ?? 0) < 11", stmt =>
+            {
+                stmt.AddStatement($"options.DocInclusionPredicate({documentFilterName}.ExcludeFromMainPass);");
+                stmt.AddStatement($"options.DocumentFilter<{documentFilterName}>();");
+            });
 
             addSwaggerGen.InsertBelow(new CSharpInvocationStatement("services.Configure<SwaggerOptions>")
                 .AddArgument(new CSharpLambdaBlock("options")
-                    .AddStatement($"options.CustomDocumentSerializer = new {documentSerializerName}();")));
+                    .AddIfStatement("(typeof(SwaggerGenerator).Assembly.GetName().Version?.Major ?? 0) >= 11", stmt =>
+                        // OpenApi3_2 is absent from Microsoft.OpenApi 2.x, so the name cannot appear in a .NET 10 build.
+                        stmt.AddStatement("options.OpenApiVersion = Enum.Parse<OpenApiSpecVersion>(\"OpenApi3_2\");"))
+                    .AddElseStatement(stmt =>
+                        stmt.AddStatement($"options.CustomDocumentSerializer = new {documentSerializerName}();"))));
         }
         addSwaggerGen.InsertBelow(new CSharpInvocationStatement("services.Configure<SwaggerUIOptions>")
             .AddArgument(new CSharpLambdaBlock("options")

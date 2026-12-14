@@ -1,3 +1,4 @@
+using System.Linq;
 using Intent.RoslynWeaver.Attributes;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
@@ -44,7 +45,7 @@ namespace JsonPatchRfc7396.Scalar.Api.Filters
             payloadSchemaReference.Required?.Remove("patchExecutor");
             payloadSchemaReference.Properties?.Remove("patchExecutor");
 
-            if (operation.RequestBody.Content.TryGetValue(JsonMergePatchDocument.ContentType, out var content))
+            if (operation.RequestBody.Content.TryGetValue(JsonMergePatchDocument.ContentType, out var mediaType) && mediaType is OpenApiMediaType content)
             {
                 content.Schema = payloadSchemaReference;
             }

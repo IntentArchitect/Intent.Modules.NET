@@ -34,6 +34,7 @@ namespace Intent.Modules.AspNetCore.Controllers.Templates.BinaryContentFilter
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .AddClass($"BinaryContentFilter", @class =>
                 {
+                    AddUsing("System");
                     AddUsing("System.Linq");
                     AddUsing(openApiModelsNamespace);
                     AddUsing("Swashbuckle.AspNetCore.SwaggerGen");

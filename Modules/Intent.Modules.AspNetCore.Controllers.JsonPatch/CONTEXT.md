@@ -18,7 +18,7 @@ This is a real coupling, not an oversight: no other validation pipeline exists i
 
 ## Microsoft.OpenApi 3.x (since 1.1.0)
 
-`Swashbuckle.AspNetCore` 11 and `Microsoft.AspNetCore.OpenApi` 11 depend on `Microsoft.OpenApi` 3.x, where request body content is an `IOpenApiMediaType` with a read-only `Schema`. The transformer still switches to the 3.x shape from the `Microsoft.AspNetCore.OpenApi` version the app resolves. The Swashbuckle filter always uses that shape from .NET 8, because the pattern-match compiles on Microsoft.OpenApi 2.x and the .NET 10 Swashbuckle pin is locked at 10.2.3, so a project that later moves to 11 would otherwise regenerate a filter that no longer compiles.
+`Swashbuckle.AspNetCore` 11 and `Microsoft.AspNetCore.OpenApi` 11 depend on `Microsoft.OpenApi` 3.x, where request body content is an `IOpenApiMediaType` with a read-only `Schema`. From .NET 10 the transformer and from .NET 8 the Swashbuckle filter always pattern-match to the concrete `OpenApiMediaType`, because that shape compiles on Microsoft.OpenApi 2.x. The .NET 10 package versions are resolved at generation time, so a project that later moves to OpenApi 11 would otherwise keep a `Schema` assignment that no longer compiles.
 
 This module registers neither package. The transformer reads `Microsoft.AspNetCore.OpenApi` with `NugetRegistry.GetVersion`, which throws for a package no installed module registered, so that lookup is guarded by `ExecutionContext.InstalledModules` containing `Intent.AspNetCore.Scalar`, the same guard MassTransit uses. Rejected: adding a module dependency on Scalar only to read a version, since the transformer already only runs when Scalar's configuration template exists.
 

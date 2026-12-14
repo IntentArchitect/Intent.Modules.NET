@@ -20,14 +20,13 @@ public class GeoJsonSchemaFilter : ISchemaFilter
             concreteSchema.Required?.Clear();
             concreteSchema.Description = "GeoJSON geometry — shape of 'coordinates' depends on the geometry type.";
 
-            if (context.Type == typeof(Point))
-            {
-                concreteSchema.Example = new JsonObject
-                    {
-                        { "type", "Point" },
-                        { "coordinates", new JsonArray { 1.0, 2.0 } }
-                    };
-            }
+                if (context.Type == typeof(Point))
+                {
+                    #pragma warning disable CS0618 // Example is obsolete on Microsoft.OpenApi 3.x; the OpenAPI 3.0 writer still reads it.
+                    concreteSchema.Example = new JsonObject { ["type"] = "Point", ["coordinates"] = new JsonArray { 1.0, 2.0 } };
+                    #pragma warning restore CS0618
+                    concreteSchema.Examples = [new JsonObject { ["type"] = "Point", ["coordinates"] = new JsonArray { 1.0, 2.0 } }];
+                }
         }
     }
 }
