@@ -116,6 +116,30 @@ public static class RazorFileExtensions
         return false;
     }
 
+    /// <summary>
+    /// Whether this code block's file on disk already declares <paramref name="methodName"/> as <c>async</c>.
+    /// <para>
+    /// An operation is otherwise made async only when its name ends in "Async" or its generated body awaits, so a
+    /// handler whose <c>async Task</c> came from elsewhere — MudBlazor 2.x's view-tree builders, or the developer — was
+    /// regenerated as <c>void</c>. The weaver keeps the method's <c>async</c> modifier and its awaiting body, which left an
+    /// <c>async void</c> handler: it compiles, but Blazor doesn't await it, so the screen isn't re-rendered when it finishes
+    /// and its exceptions bypass the component. Keeping such a method <c>async Task</c> keeps the code behaving as it did,
+    /// and repairs an <c>async void</c> an earlier run left behind. It reads the file as text, so it only answers whether a
+    /// declaration of that name carries <c>async</c>.
+    /// </para>
+    /// </summary>
+    public static bool ExistingMethodIsAsync(this IBuildsCSharpMembers block, string methodName)
+    {
+        if (block.Template is not IIntentTemplate template || !template.TryGetExistingFileContent(out var content))
+        {
+            return false;
+        }
+
+        var declaration = new Regex(
+            $@"(?m)^[ \t]*(?:(?:private|protected|public|internal|static|override|virtual|new|sealed|unsafe)\s+)*async\s+[\w<>\[\],.?\s]+?\s+{Regex.Escape(methodName)}\s*\(");
+        return declaration.IsMatch(content);
+    }
+
     private static readonly Regex ProtectedBodyAttribute =
         new(@"\[\s*(?:IntentManaged\s*\([^\]]*Body\s*=\s*Mode\.Ignore[^\]]*\)|IntentIgnoreBody(?:\s*\(\s*\))?)\s*\]", RegexOptions.Compiled);
 
@@ -211,7 +235,9 @@ public static class RazorFileExtensions
                     method.Private();
                     method.RepresentsModel(child);
                     method.AddMetadata("model", operation);
-                    if (methodName.EndsWith("Async", StringComparison.InvariantCultureIgnoreCase)/* && operation.CallServiceOperationActionTargets().Any()*/)
+                    // An existing async method stays async Task, see ExistingMethodIsAsync.
+                    if (methodName.EndsWith("Async", StringComparison.InvariantCultureIgnoreCase)/* && operation.CallServiceOperationActionTargets().Any()*/
+                        || block.ExistingMethodIsAsync(methodName))
                     {
                         method.Async();
                     }

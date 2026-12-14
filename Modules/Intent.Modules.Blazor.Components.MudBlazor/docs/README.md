@@ -29,7 +29,9 @@ In 2.x, the view-tree builders also wrote code-behind members the markup relies 
 - `LoadDataGridData`, for a server-paged grid's `ServerData`
 - `SearchText = value;` in a search box's handler
 - `[CascadingParameter] public IMudDialogInstance Dialog { get; set; }` on a dialog
-- `async Task` signatures on submit handlers, and the two-argument method behind an autocomplete's `SearchFunc`
+- the two-argument method behind an autocomplete's `SearchFunc`
+
+A submit handler's `async Task` signature is kept: Intent.Blazor keeps a method `async Task` when the code-behind already declares it `async`. To make another handler async, see "Async operations" in the [Intent.Blazor](https://docs.intentarchitect.com/articles/modules-dotnet/intent-blazor/intent-blazor.html) documentation.
 
 3.0 no longer generates these, so **the first Software Factory run after upgrading removes them** while the markup that uses them stays, and the application stops compiling. (Injected services are not affected: `NavigationManager` is injected wherever an operation models a navigation, and `Snackbar` is kept while a method body you own, marked `Body = Mode.Ignore`, still uses it.) To keep them:
 
@@ -37,7 +39,7 @@ In 2.x, the view-tree builders also wrote code-behind members the markup relies 
 2. Run the Software Factory and apply its changes.
 3. Restore the affected `.razor.cs` files from source control (for example, `git restore <files>`). Restore only files whose changes are removals like those above; keep any other changes.
 4. Run the Software Factory again. Code you restored after a run is treated as yours and is kept from now on.
-5. If that run changes a method's signature back (for example a submit handler from `async Task` to `void`, or an autocomplete's `SearchFunc` method back to one argument), add `Signature = Mode.Ignore` to the method's `[IntentManaged]` attribute and run again. Keep `Body = Mode.Ignore` if the attribute has it, for example `[IntentManaged(Mode.Fully, Body = Mode.Ignore, Signature = Mode.Ignore)]`: without it the body is merged again, and the next run adds the generated body to yours. If the method has no attribute, add `[IntentManaged(Mode.Merge, Signature = Mode.Ignore)]`. The run should then report no changes.
+5. If that run changes a method's signature back (for example an autocomplete's `SearchFunc` method back to one argument), add `Signature = Mode.Ignore` to the method's `[IntentManaged]` attribute and run again. Keep `Body = Mode.Ignore` if the attribute has it, for example `[IntentManaged(Mode.Fully, Body = Mode.Ignore, Signature = Mode.Ignore)]`: without it the body is merged again, and the next run adds the generated body to yours. If the method has no attribute, add `[IntentManaged(Mode.Merge, Signature = Mode.Ignore)]`. The run should then report no changes.
 
 Whether step 2 removes this code depends on the machine: the Software Factory knows what it generated from the application's local `.intent` folder, which is not source-controlled. On a fresh clone the members are kept, but the signature changes still happen.
 
