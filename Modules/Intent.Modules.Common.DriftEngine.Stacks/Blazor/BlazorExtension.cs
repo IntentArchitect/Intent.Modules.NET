@@ -23,6 +23,8 @@ public sealed class BlazorExtension : IDriftExtension
 {
     public string Id => "intent.blazor";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Components(), new Members(), new Links(), new Regions()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new ComponentMembers()];

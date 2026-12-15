@@ -3,6 +3,7 @@ using Intent.Modules.Common.DriftEngine.Extensions;
 using Intent.Modules.Common.DriftEngine.Packs;
 using Intent.Modules.Common.DriftEngine.Stacks;
 using Intent.Modules.Common.DriftEngine.Tests.Harness;
+using NSubstitute;
 
 namespace Intent.Modules.Common.DriftEngine.Tests.Engine;
 
@@ -79,7 +80,34 @@ public class RuleContextTests
         result.Claims.ShouldNotContain(x => x.Element == "invoices-service" || x.Element == "create-invoice");
     }
 
-    private static RunResult Run()
+    [Fact]
+    public void Another_applications_designer_whose_references_cant_be_resolved_is_an_empty_model()
+    {
+        // Reading the package resolves an element's type, which throws as Intent does for a package it can't load.
+        var reference = Substitute.For<Intent.Metadata.Models.ITypeReference>();
+        reference.Element.Returns(_ => throw new InvalidOperationException("Package reference could not be resolved."));
+        var element = Substitute.For<Intent.Metadata.Models.IElement>();
+        element.Id.Returns("agent-message");
+        element.Name.Returns("ConversationStarted");
+        element.SpecializationType.Returns("Message");
+        element.TypeReference.Returns(reference);
+        element.Stereotypes.Returns([]);
+        element.ChildElements.Returns([]);
+        element.AssociatedElements.Returns([]);
+        var package = Substitute.For<Intent.Metadata.Models.IPackage>();
+        package.Id.Returns("agent-eventing");
+        package.Name.Returns("Agent.Eventing");
+        package.SpecializationType.Returns("Eventing Package");
+        package.Stereotypes.Returns([]);
+        package.ChildElements.Returns([element]);
+
+        var result = Run(new OtherApplication(new SolutionApplication("agent", "Agent", Path.GetTempPath(), _ => [package])));
+
+        result.Findings.ShouldContain(x => x.Rule == "house/other" && x.Message == "Agent's Services: 0 packages.");
+        result.Findings.ShouldNotContain(x => x.Rule.StartsWith("config/"));
+    }
+
+    private static RunResult Run(IDriftRule? rule = null)
     {
         var root = Directory.CreateTempSubdirectory("driftengine-rulecontext-").FullName;
         try
@@ -89,7 +117,7 @@ public class RuleContextTests
             File.WriteAllText(file, Order);
             string[] stock = ["intent.core", "intent.domain", "intent.services"];
             var packs = stock.Select(Pack.Stock).OfType<Pack>().ToList();
-            var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new HouseExtension()).ToList();
+            var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new HouseExtension(rule ?? new Audit())).ToList();
             return DriftEngine.Run(new DriftInput(FixtureModel.Build(Model), root, packs, extensions) { References = FixtureModel.Build(Billing) });
         }
         finally
@@ -98,11 +126,22 @@ public class RuleContextTests
         }
     }
 
-    private sealed class HouseExtension : IDriftExtension
+    private sealed class HouseExtension(IDriftRule rule) : IDriftExtension
     {
         public string Id => "house";
 
-        public IEnumerable<IDriftRule> Rules => [new Audit()];
+        public IEnumerable<IDriftRule> Rules => [rule];
+    }
+
+    /// <summary>Reads another application's Services model, as a rule about a message's subscribers does.</summary>
+    private sealed class OtherApplication(SolutionApplication application) : IDriftRule
+    {
+        public string Id => "house/other";
+
+        public IEnumerable<Finding> Check(RuleContext context)
+        {
+            yield return new Finding(Id, "House", "Code", "warning", $"{application.Name}'s Services: {context.ModelOf(application, "Services").Packages.Count} packages.", new Anchor(Text: "other"));
+        }
     }
 
     private sealed class Audit : IDriftRule

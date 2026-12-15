@@ -1173,9 +1173,19 @@ public sealed class FunctionNode
     /// <summary>
     /// What it reads that the code types, in the order written, where a language reader records it: what its locals are given
     /// (<c>const { loadActivities } = rootStore.activityStore</c> reads an <c>ActivityStore</c>), and the paths through its own
-    /// fields (<c>this.rootStore.userStore</c>). Each is a value of a known type; a reader that doesn't record them leaves it empty.
+    /// fields (<c>this.rootStore.userStore</c>), or, in C#, each property or field path the code types (<c>board.Cards</c> of a
+    /// <c>Board</c> parameter). Each is a value of a known type; a reader that doesn't record them leaves it empty.
     /// </summary>
-    public IReadOnlyList<ValueNode> Reads { get; init; } = [];
+    public IReadOnlyList<ValueNode> Reads
+    {
+        get => _reads ??= ReadsOf?.Invoke() ?? [];
+        init => _reads = value;
+    }
+
+    private IReadOnlyList<ValueNode>? _reads;
+
+    /// <summary>Gives <see cref="Reads"/> the first time it is read, for a reader whose reads are worked out only when asked.</summary>
+    public Func<IReadOnlyList<ValueNode>>? ReadsOf { get; init; }
 
     /// <summary>
     /// What it assigns with a plain <c>=</c>, in order: <c>o.Title = "Orders"</c> in an options lambda. An object
@@ -1276,6 +1286,50 @@ public sealed class CodeGraph
 
     /// <summary>Files a reader failed on, with its diagnostic (code-reader.md, Failures).</summary>
     public List<(string File, string Error)> Failures { get; } = [];
+
+    /// <summary>
+    /// Runs one file's part of a read (its parse, its declarations, a body): an exception it throws, other than a cancellation,
+    /// is that file's failure (<see cref="Failed"/>), so the file is one <c>engine/readerFailed</c> and every other file is
+    /// still read. A language reads its files together, so it guards each file's part where it reads it. False when it threw.
+    /// </summary>
+    public bool ReadFile(string file, Action read)
+    {
+        try
+        {
+            read();
+            return true;
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            Failed(file, e);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// A file a reader threw on: its failure names the exception and the reader's code that threw (<see cref="Thrown"/>). A
+    /// file fails once, whichever of its parts threw first.
+    /// </summary>
+    public void Failed(string file, Exception e)
+    {
+        if (!Failures.Any(x => string.Equals(x.File, file, StringComparison.Ordinal)))
+        {
+            Failures.Add((file, Thrown(e)));
+        }
+    }
+
+    /// <summary>
+    /// An exception as a finding says it: its type, its message and the first frame of the code that threw, skipping the base
+    /// library's and the parsers' frames (<c>System.</c>, <c>Microsoft.</c>), so a <c>Substring</c> names the reader that
+    /// called it.
+    /// </summary>
+    public static string Thrown(Exception e)
+    {
+        var frames = e.StackTrace?.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
+        var frame = frames.FirstOrDefault(x => !x.StartsWith("at System.", StringComparison.Ordinal) && !x.StartsWith("at Microsoft.", StringComparison.Ordinal))
+                    ?? frames.FirstOrDefault();
+        return $"{e.GetType().Name}: {e.Message}{(frame is null ? "" : $" ({frame})")}";
+    }
 
     /// <summary>Source files whose governing project file failed to read, so its settings are unknown.</summary>
     public Dictionary<string, string> UngovernedFiles { get; } = new(StringComparer.Ordinal);
@@ -1869,7 +1923,7 @@ public sealed class CodeGraph
             // Qualified by an alias of what an import names (C#'s using D = Shop.Domain;, TypeScript's import * as api),
             // it is that's type.
             var dot = reference.QualifiedName.IndexOf('.');
-            if (imports.FirstOrDefault(x => x.Alias == reference.QualifiedName[..dot]) is { } aliased)
+            if (dot > 0 && imports.FirstOrDefault(x => x.Alias == reference.QualifiedName[..dot]) is { } aliased)
             {
                 return TypeNamed($"{aliased.Target}{reference.QualifiedName[dot..]}");
             }

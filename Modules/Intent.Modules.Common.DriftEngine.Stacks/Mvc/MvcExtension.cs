@@ -21,6 +21,8 @@ public sealed class MvcExtension : IDriftExtension
 {
     public string Id => "intent.mvc";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new ViewMembers()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Views(), new ViewLinks(), new ViewRegions()];

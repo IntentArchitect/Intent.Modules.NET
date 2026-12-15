@@ -22,6 +22,8 @@ public sealed class MauiExtension : IDriftExtension
 {
     public string Id => "intent.maui";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp", "xaml"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new ViewMembers()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Views(), new ViewProperties(), new ShellRegions(), new ViewLinks(), new PersistedStores()];

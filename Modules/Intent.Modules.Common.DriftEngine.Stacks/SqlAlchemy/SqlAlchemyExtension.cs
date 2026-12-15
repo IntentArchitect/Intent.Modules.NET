@@ -18,6 +18,8 @@ public sealed class SqlAlchemyExtension : IDriftExtension
 {
     public string Id => "intent.sqlalchemy";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["python"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new SqlAlchemyReader()];
 
     public IEnumerable<IMemberRefiner> Refiners { get; } = [new MappedTypes()];

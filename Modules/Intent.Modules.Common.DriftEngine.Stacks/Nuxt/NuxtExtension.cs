@@ -16,6 +16,8 @@ public sealed class NuxtExtension : IDriftExtension
 {
     public string Id => "intent.nuxt";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript", "vue-markdown"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new NuxtReader()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new NuxtComponents()];

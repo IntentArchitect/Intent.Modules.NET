@@ -398,6 +398,45 @@ public class OrderData
 }
 ```
 
+## subscribed-in-its-constructor
+
+The consumer subscribes in its constructor, giving the bus a lambda for `PlaceOrder` (`bus.Subscribe<PlaceOrder>(order => ...)`), as it would in a method. A constructor is the handler's code as a method is, so the subscription is verified there, and the lambda's send is read from it.
+
+```json case
+{ "phase": 4, "base": "queue-consumer-makes-message-from-body", "kinds": ["subscription.handler", "intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Worker/Handlers/OrderQueueConsumer.cs
+using Shop.Worker.Messages;
+
+namespace Shop.Worker.Handlers;
+
+public class OrderQueueConsumer
+{
+    private readonly IRelaySender _sender;
+
+    public OrderQueueConsumer(IMessageBus bus, IRelaySender sender)
+    {
+        _sender = sender;
+        bus.Subscribe<Shop.Contracts.Pricing.PlaceOrder>(order => _sender.Send(new OrderRelay { Body = order }));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "consumer-subscribes-place-order", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Shop.Worker/Handlers/OrderQueueConsumer.cs:9" },
+    { "kind": "intent.sends", "element": "subscription-sends-relay", "outcome": "verified", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.sends", "count": 0 },
+    { "rule": "claim/subscription.handler", "count": 0 }
+  ]
+}
+```
+
 ## queue-consumer-not-making-the-message
 
 The same consumer deserializing the body into another message: nothing in its own class takes or makes `PlaceOrder`, so the subscription is contradicted. Its send can't be read, since the handler's code isn't found, rather than read from the data class that takes a local `PlaceOrder`.

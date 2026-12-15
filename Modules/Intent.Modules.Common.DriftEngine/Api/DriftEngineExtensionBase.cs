@@ -46,6 +46,12 @@ namespace Intent.Modules.Common.DriftEngine.Api
 
         public virtual IEnumerable<IClaimReader> ClaimReaders => Enumerable.Empty<IClaimReader>();
 
+        /// <summary>
+        /// The languages whose code its claim readers read (<c>csharp</c>, <c>typescript</c>); empty, the default, when any. A
+        /// claim on another language's code isn't guessed to be in an out-of-scope file for want of this module's reading.
+        /// </summary>
+        public virtual IReadOnlyCollection<string> ReadsLanguages => new string[0];
+
         public virtual IEnumerable<IMemberRefiner> Refiners => Enumerable.Empty<IMemberRefiner>();
 
         public virtual IEnumerable<IOptInRule> OptInRules => Enumerable.Empty<IOptInRule>();

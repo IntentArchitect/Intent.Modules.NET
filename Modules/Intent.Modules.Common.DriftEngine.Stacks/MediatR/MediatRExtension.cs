@@ -15,5 +15,7 @@ public sealed class MediatRExtension : IDriftExtension
 {
     public string Id => "intent.mediatr";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new MarkerResultReader(MarkerFramework.MediatR), new MarkerHandlerReader(MarkerFramework.MediatR)];
 }

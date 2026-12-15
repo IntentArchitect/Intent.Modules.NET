@@ -2136,6 +2136,188 @@ namespace Shop {
 }
 ```
 
+## angularjs-injection-bindings-and-inline-registrations
+
+Standard AngularJS an adoption of an Electron client met, each read as AngularJS reads it. AngularJS injects services by name: `TabsPage`'s constructor takes `NotifierService` and keeps nothing of it, and its `static $inject` names `clipboard`, the name `ClipboardService` is registered under, for a parameter typed `any`; the `reports` state's `resolve` takes `ReportService` through an injection array, for its page `ReportsPage`, whose own code never names it. Each is a Uses of the injected service. `AutoFocusDirective` is the class a directive's factory makes, applied as an attribute, `<input auto-focus>`, so `TabsPage` uses the Behaviour the model states it as. `.service("ElectronIpcRenderer", () => ...)` and `.filter("fileSize", () => ...)` register inline functions, each declaring the element its name is. `tabStrip`'s `onClose: "&"` binding is the event a parent binds a handler to: its Event Emitter `Close`. And ui-router joins the child state's URL `changes-review` onto `/tabs/{tabId}` as written, `/tabs/{tabId}changes-review`, which still has `tabId`, so the router always gives `ChangesReviewPage` its `tabId`: not nullable.
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses", "type.exists", "member.exists", "member.nullable"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "tabs-page", "type": "Page", "name": "TabsPage", "stereotypes": { "Page": { "Route": "/tabs/{tabId}" } } },
+          { "id": "changes-page", "type": "Page", "name": "ChangesReviewPage", "stereotypes": { "Page": { "Route": "/tabs/{tabId}changes-review" } }, "children": [
+            { "id": "changes-page-tab-id", "type": "Property", "name": "tabId", "typeRef": { "type": "string" }, "stereotypes": { "Route Parameter": {} } }
+          ] },
+          { "id": "reports-page", "type": "Page", "name": "ReportsPage", "stereotypes": { "Page": { "Route": "/reports" } } },
+          { "id": "tab-strip", "type": "Component", "name": "tabStrip", "children": [
+            { "id": "tab-strip-close", "type": "Event Emitter", "name": "Close" }
+          ] },
+          { "id": "notifier", "type": "UI Service", "name": "NotifierService" },
+          { "id": "clipboard", "type": "UI Service", "name": "ClipboardService" },
+          { "id": "report-service", "type": "UI Service", "name": "ReportService" },
+          { "id": "ipc", "type": "UI Service", "name": "ElectronIpcRenderer" },
+          { "id": "file-size", "type": "Utility", "name": "fileSize" },
+          { "id": "auto-focus", "type": "Behaviour", "name": "AutoFocusDirective" }
+        ]
+      }],
+      "associations": [
+        { "id": "tabs-notifier", "type": "Uses", "source": { "element": "tabs-page" }, "target": { "element": "notifier" } },
+        { "id": "tabs-clipboard", "type": "Uses", "source": { "element": "tabs-page" }, "target": { "element": "clipboard" } },
+        { "id": "tabs-auto-focus", "type": "Uses", "source": { "element": "tabs-page" }, "target": { "element": "auto-focus" } },
+        { "id": "reports-report-service", "type": "Uses", "source": { "element": "reports-page" }, "target": { "element": "report-service" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/app.ts
+namespace Client {
+    angular.module("client", ["ui.router"])
+        .config(["$stateProvider", ($stateProvider: ng.ui.IStateProvider) => {
+            $stateProvider
+                .state("tabs", { url: "/tabs/{tabId}", templateUrl: "app/tabs/tabs-page.html", controller: TabsPage })
+                .state("tabs.changes", { url: "changes-review", template: "<p>Changes</p>", controller: ChangesReviewPage })
+                .state("reports", {
+                    url: "/reports",
+                    template: "<p>Reports</p>",
+                    controller: ReportsPage,
+                    resolve: { summary: ["ReportService", (reports: ReportService) => reports.summary()] }
+                });
+        }]);
+}
+```
+
+```typescript file src/app/tabs/tabs-page.ts
+namespace Client {
+    export class TabsPage {
+        static $inject = ["NotifierService", "clipboard"];
+
+        constructor(notifier: NotifierService, clipboard: any) {}
+    }
+}
+```
+
+```html file src/app/tabs/tabs-page.html
+<tab-strip on-close="vm.closed()"></tab-strip>
+<input type="text" auto-focus />
+```
+
+```typescript file src/app/tabs/changes-review-page.ts
+namespace Client {
+    export class ChangesReviewPage {
+        static $inject = ["$stateParams"];
+
+        constructor(private readonly $stateParams: { tabId: string }) {}
+    }
+}
+```
+
+```typescript file src/app/reports/reports-page.ts
+namespace Client {
+    export class ReportsPage {
+        static $inject = ["summary"];
+
+        constructor(readonly summary: string) {}
+    }
+}
+```
+
+```typescript file src/app/tabs/tab-strip.ts
+namespace Client {
+    angular.module("client").component("tabStrip", {
+        bindings: { onClose: "&" },
+        template: "<button ng-click='$ctrl.onClose()'>x</button>",
+    });
+}
+```
+
+```typescript file src/app/services/notifier-service.ts
+namespace Client {
+    export class NotifierService {
+        notify(text: string): void {}
+    }
+
+    angular.module("client").service("NotifierService", NotifierService);
+}
+```
+
+```typescript file src/app/services/clipboard-service.ts
+namespace Client {
+    export class ClipboardService {
+        copy(text: string): void {}
+    }
+
+    angular.module("client").service("clipboard", ClipboardService);
+}
+```
+
+```typescript file src/app/services/report-service.ts
+namespace Client {
+    export class ReportService {
+        summary(): string {
+            return "";
+        }
+    }
+
+    angular.module("client").service("ReportService", ReportService);
+}
+```
+
+```typescript file src/app/services/registrations.ts
+namespace Client {
+    angular.module("client")
+        .service("ElectronIpcRenderer", () => ({ send: (channel: string) => {} }))
+        .filter("fileSize", () => (bytes: number) => `${bytes} B`);
+}
+```
+
+```typescript file src/app/directives/auto-focus.ts
+namespace Client {
+    export class AutoFocusDirective implements ng.IDirective {
+        restrict = "A";
+
+        link(scope: ng.IScope, element: ng.IAugmentedJQuery): void {
+            element[0].focus();
+        }
+    }
+
+    angular.module("client").directive("autoFocus", () => new AutoFocusDirective());
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "tabs-notifier", "outcome": "verified", "at": "src/app/tabs/tabs-page.ts:5" },
+    { "kind": "intent.uses", "element": "tabs-clipboard", "outcome": "verified", "at": "src/app/tabs/tabs-page.ts:5" },
+    { "kind": "intent.uses", "element": "tabs-auto-focus", "outcome": "verified", "at": "src/app/tabs/tabs-page.html:2" },
+    { "kind": "intent.uses", "element": "reports-report-service", "outcome": "verified" },
+    { "kind": "type.exists", "element": "ipc", "outcome": "verified", "at": "src/app/services/registrations.ts:2" },
+    { "kind": "type.exists", "element": "file-size", "outcome": "verified", "at": "src/app/services/registrations.ts:2" },
+    { "kind": "member.exists", "element": "tab-strip-close", "outcome": "verified", "at": "src/app/tabs/tab-strip.ts:3" },
+    { "kind": "member.nullable", "element": "changes-page-tab-id", "outcome": "verified", "expected": "false" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "count": 0 },
+    { "rule": "claim/type.exists", "count": 0 },
+    { "rule": "claim/member.exists", "count": 0 },
+    { "rule": "claim/member.nullable", "count": 0 }
+  ]
+}
+```
+
 ## angularjs-planted-breaks
 
 The same AngularJS app with a break in each reading: the footer's tag is gone from the shell's template, `quantity` is a one-way `<` binding, the cart no longer links to or goes to the order state, nor opens the dialog, and the order state's URL is `/order/...`, which its child state's URL is appended to. Each is a finding of its kind.

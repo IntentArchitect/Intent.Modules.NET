@@ -2092,10 +2092,10 @@ The same code, with the Must Be Modelled rule in the Guardrails element of the `
 
 ## view-beside-services
 
-An MVC view the API renders for its error page, `CustomError.cshtml`, sits beside the controllers the Services designer describes. It is a component, which the User Interface designer describes, so it is reported without naming the Services designer, whose elements can't describe it. The controller's own `ErrorModel` class can be a Services element, so it names the designer.
+An MVC view the API renders for its error page, `CustomError.cshtml`, sits beside the controllers the Services designer describes. It is a component, which the User Interface designer describes (its pack is installed, as the Software Factory gives it to every run), so it is reported without naming the Services designer, whose elements can't describe it. The controller's own `ErrorModel` class can be a Services element, so it names the designer.
 
 ```json case
-{ "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.aspnetcore"], "language": "csharp" }
+{ "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.ui", "intent.aspnetcore"], "language": "csharp" }
 ```
 
 ```json model
@@ -2479,7 +2479,7 @@ export default TextInput;
 
 ## csharp-extension-method-classes
 
-From eShop's Ordering, Basket and Webhooks APIs. A C# static class whose every method a caller can see is an extension method only adds members to other types (`basketItems.ToOrderItemsDTO()`, `context.GetUserIdentity()`): no designer has an element for it, and what its methods do is stated where the code calling them is described. Neither it, nor a file holding only such classes, is reported; a private helper beside the extension methods doesn't change that. A static class with a method that isn't an extension method (`OrderingApiTrace`'s logging helpers) is reported as before.
+From eShop's Ordering, Basket and Webhooks APIs. A C# static class whose every method a caller can see is an extension method only adds members to other types (`basketItems.ToOrderItemsDTO()`, `context.GetUserIdentity()`): no designer has an element for it, and what its methods do is stated where the code calling them is described. Neither it, nor a file holding only such classes, is reported; a private helper beside the extension methods doesn't change that. `OrderingApiTrace`'s logging helpers aren't extension methods, but the class is `internal`, which only its own assembly can use, so it isn't asked for either; a public one is, as the next case shows.
 
 ```json case
 { "phase": 2, "cases": ["optin/unmodelled.type", "optin/unmodelled.file"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
@@ -2544,7 +2544,7 @@ internal static class OrderingApiTrace
     { "rule": "optin/unmodelled.type", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:3", "count": 0, "note": "Only extension methods, and a private helper" },
     { "rule": "optin/unmodelled.type", "subject": "src/Basket.API/Extensions/ServerCallContextIdentityExtensions.cs:3", "count": 0 },
     { "rule": "optin/unmodelled.file", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:1", "count": 0, "note": "It holds only an extension class" },
-    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Ordering.API/Infrastructure/OrderingApiTrace.cs:3", "messageContains": "`OrderingApiTrace` isn't in the model." }
+    { "rule": "optin/unmodelled.type", "subject": "src/Ordering.API/Infrastructure/OrderingApiTrace.cs:3", "count": 0, "note": "internal: only its own assembly can use it, which no designer describes (non-public-types)" }
   ]
 }
 ```
@@ -2579,6 +2579,89 @@ public static class BasketItemExtensions
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Ordering.API/Extensions/BasketItemExtensions.cs:3", "messageContains": "`BasketItemExtensions` isn't in the model." },
     { "rule": "optin/unmodelled.type", "subject": "src/Basket.API/Extensions/ServerCallContextIdentityExtensions.cs:3", "count": 0 }
+  ]
+}
+```
+
+## non-public-types
+
+Designers describe what other code reaches. A C# `internal struct` only its assembly can use, a Java package-private class, a TypeScript interface its module doesn't export, and a Python `_private` class aren't asked for; the public `Widget`, and the TypeScript `TerminalPanel` its module exports after declaring it (`export default TerminalPanel`), are.
+
+```json case
+{ "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.python", "intent.java"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Services",
+        "elements": [
+          { "id": "order-service", "type": "Service", "name": "OrderService" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Services/OrderService.cs
+namespace Shop.Services;
+
+public class OrderService
+{
+}
+
+internal struct Cursor
+{
+    public int Position;
+}
+
+public class Widget
+{
+}
+```
+
+```java file src/java/shop/Ledger.java
+package shop;
+
+class Ledger {
+}
+```
+
+```python file src/python/shop/ledger.py
+class _Ledger:
+    pass
+```
+
+```typescript file src/client/terminal-panel.ts
+interface FrameScope {
+    rows: number;
+}
+
+class TerminalPanel {
+    frame: FrameScope = { rows: 0 };
+}
+
+export default TerminalPanel;
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "severity": "error", "messageContains": "`Widget` isn't in the model." },
+    { "rule": "optin/unmodelled.type", "severity": "error", "messageContains": "`TerminalPanel` isn't in the model." },
+    { "rule": "optin/unmodelled.type", "count": 2 }
   ]
 }
 ```

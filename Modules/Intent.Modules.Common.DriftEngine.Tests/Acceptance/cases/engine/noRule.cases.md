@@ -136,3 +136,107 @@ public class Customer
   ]
 }
 ```
+
+## no-shadow-file-from-another-languages-reader
+
+A TypeScript Domain Service states its container lifetime, which only .NET's container registrations are read for (`intent.dependencyinjection` reads C#). The tests folder, which no scope row includes, has `OrderPricing.spec.ts`, named for the service. A reader of another language reading the kind says nothing of where TypeScript code would state it, so the file isn't guessed to hold it: no rule reads the claim, with no `may hold it`. An adoption had about 170 claims of a TypeScript client said to be held by its test files.
+
+```json case
+{ "phase": "later", "kinds": ["service.lifetime"], "cases": ["engine/noRule"], "requirements": ["R5", "R25"], "packs": ["intent.core", "intent.domain", "intent.dependencyinjection"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "order-pricing", "type": "Domain Service", "name": "OrderPricing",
+            "stereotypes": { "Service Registration Settings": { "Service Registration Scope": "Scoped" } } }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/domain/order-pricing.ts
+export class OrderPricing {
+    total(prices: number[]): number {
+        return prices.reduce((a, b) => a + b, 0);
+    }
+}
+```
+
+```typescript file tests/OrderPricing.spec.ts
+import { OrderPricing } from "../src/domain/order-pricing";
+
+it("totals", () => expect(new OrderPricing().total([1, 2])).toBe(3));
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "service.lifetime", "element": "order-pricing", "outcome": "cantVerify", "reason": "noRule" }
+  ],
+  "findings": [
+    { "rule": "claim/service.lifetime", "severity": "error", "subject": "order-pricing", "messageContains": "no rule" },
+    { "rule": "claim/service.lifetime", "messageContains": "may hold it", "count": 0 }
+  ]
+}
+```
+
+## no-shadow-file-named-only-by-a-members-name
+
+A dialog's Property `model` is read from no router; its file is in scope. The tests folder, which no scope row includes, has `modelling-lifecycle.spec.ts`, whose name starts with the Property's own name and with nothing of the dialog's. A file that would state a member's claim is named for its type, as a configuration is named for its entity, so no file is guessed to hold it. An adoption's `DesignerSettingsDialog.model` was said to be held by its end-to-end test.
+
+```json case
+{ "phase": "later", "kinds": ["property.query"], "cases": ["engine/noRule"], "requirements": ["R5", "R25"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "settings-dialog", "type": "Dialog", "name": "DesignerSettingsDialog", "children": [
+            { "id": "settings-dialog-model", "type": "Property", "name": "model", "typeRef": { "type": "string" }, "stereotypes": { "Query Parameter": {} } }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/dialogs/designer-settings-dialog.ts
+export class DesignerSettingsDialog {
+    model: string = "";
+}
+```
+
+```typescript file tests/e2e/modelling-lifecycle.spec.ts
+it("models", () => expect(1).toBe(1));
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "property.query", "element": "settings-dialog-model", "outcome": "cantVerify", "reason": "noRule" }
+  ],
+  "findings": [
+    { "rule": "claim/property.query", "messageContains": "may hold it", "count": 0 }
+  ]
+}
+```

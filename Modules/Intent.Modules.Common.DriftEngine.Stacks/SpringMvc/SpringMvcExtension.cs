@@ -15,6 +15,8 @@ public sealed class SpringMvcExtension : IDriftExtension
 {
     public string Id => "intent.springmvc";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["java"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new SpringMvcDetector()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new SpringMvcClaims()];

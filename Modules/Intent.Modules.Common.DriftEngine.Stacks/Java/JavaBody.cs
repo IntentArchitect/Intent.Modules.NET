@@ -253,8 +253,41 @@ internal sealed class JavaBody(BlockContext body, TypeNode owner, string file, C
     };
 
     /// <summary>What the method a call reaches returns, with the type arguments the call passes.</summary>
-    private (List<TypeRefNode> Types, bool Known) Returned(ParserRuleContext call, int depth) =>
-        SiteOf(call) is { } site && Resolve(site, depth + 1) is { Targets: [var target] } && target.ReturnsGiven(site.TypeArguments) is { } returns ? ([returns], true) : Unknown;
+    private (List<TypeRefNode> Types, bool Known) Returned(ParserRuleContext call, int depth)
+    {
+        if (SiteOf(call) is not { } site || Resolve(site, depth + 1) is not { } resolved)
+        {
+            return Unknown;
+        }
+
+        if (resolved.Targets is [var target])
+        {
+            return target.ReturnsGiven(site.TypeArguments) is { } returns ? ([returns], true) : Unknown;
+        }
+
+        return resolved.Targets.Count == 0 && Library(resolved.Name, resolved.ReceiverType, site) is { } library ? ([library], true) : Unknown;
+    }
+
+    /// <summary>
+    /// What a well-known library's method gives, which the code can't say: an <c>Optional&lt;T&gt;</c>'s <c>get()</c> and
+    /// <c>orElseThrow()</c> its <c>T</c>, and Spring's <c>getBean(OrderService.class)</c> an <c>OrderService</c>. Any other is unknown.
+    /// </summary>
+    private static TypeRefNode? Library(string name, TypeRefNode? on, Site site)
+    {
+        var arguments = site.Arguments.expressionList()?.expression() ?? [];
+        if (name is "get" or "orElseThrow" && arguments.Length == 0 && on is { Name: "Optional", Arguments: [var held] })
+        {
+            return held;
+        }
+
+        if (name == "getBean" && arguments.FirstOrDefault() is { } first && JavaReader.TextOf(first) is { } text && text.EndsWith(".class", StringComparison.Ordinal))
+        {
+            var type = text[..^".class".Length];
+            return new TypeRefNode { Text = type, Name = type.Split('.')[^1], QualifiedName = type, Language = JavaLanguage.LanguageName };
+        }
+
+        return null;
+    }
 
     private ValueNode Value(ExpressionContext expression, int before)
     {

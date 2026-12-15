@@ -13,6 +13,8 @@ public sealed class AspNetCoreExtension : IDriftExtension
 {
     public string Id => "intent.aspnetcore";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new MinimalApiReader(), new ApiVersioningReader(), new AspNetCoreDetector()];
 
     // The Minimal API reader comes first (the later one does) and passes on anything that isn't an endpoint.

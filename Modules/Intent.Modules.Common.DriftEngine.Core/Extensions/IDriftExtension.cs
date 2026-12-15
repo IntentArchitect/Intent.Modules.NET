@@ -56,6 +56,15 @@ public interface IDriftExtension
 
     IEnumerable<IClaimReader> ClaimReaders => [];
 
+    /// <summary>
+    /// The languages whose code its claim readers read, by <see cref="ILanguage.Name"/>: <c>csharp</c> for ASP.NET Core,
+    /// <c>typescript</c> and <c>angularjs</c> for AngularJS. Empty, the default, when they read any language's. A claim on code
+    /// of one language that no reader of that language reads isn't taken to be in an out-of-scope file because a reader of
+    /// another language reads its kind: an AngularJS component's <c>security</c> is never guessed to be in its <c>.spec.ts</c>
+    /// because ASP.NET Core reads <c>security</c>.
+    /// </summary>
+    IReadOnlyCollection<string> ReadsLanguages => [];
+
     /// <summary>What its house's own code means to the claims others read (<see cref="IMemberRefiner"/>).</summary>
     IEnumerable<IMemberRefiner> Refiners => [];
 

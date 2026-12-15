@@ -760,6 +760,14 @@ internal sealed class UnmodelledMessages : IDriftRule
                     reached.TryAdd(call, (current.Source, current.Own));
                 }
 
+                // A method passed by name (session.OnUpdate(HandleUpdate)) runs when something else calls it back, not as part of
+                // the operation that registers it, so what it raises is never asked of that operation. A modelled link from the
+                // operation is still verified through it (Handings).
+                if (call.IsReference)
+                {
+                    continue;
+                }
+
                 foreach (var body in MessageCode.Runs(context.Code, current.Type, call).Where(x => seen.Add(x.Member)))
                 {
                     queue.Enqueue((current.Source, body.Type, body.Member, false));
@@ -813,7 +821,10 @@ internal sealed class UnmodelledMessages : IDriftRule
             return ($"Model {member} on `{owner.Element.Name}`, then add a {link.Link} link from it to `{name}`.", owner.Element, null);
         }
 
-        if (link.Designer == "Services"
+        // A type another designer's element models (a User Interface store a TypeScript renderer is) is that designer's to state,
+        // so this designer is never asked to model it as a handler.
+        var elsewhere = context.ElementOf(send.Type) is { } located && located.Designer != link.Designer;
+        if (link.Designer == "Services" && !elsewhere
             && send.Member.Parameters.Select(x => x.Type is { } type ? context.Code.TypeFor(type, send.Type) : null).FirstOrDefault(x => x is not null && modelled.ContainsKey(x)) is { } handled)
         {
             return ($"Model `{send.Type.Name}` as a handler of `{handled.Name}`, then add a {link.Link} link to `{name}` from its subscription.", modelled[handled], null);
@@ -935,7 +946,7 @@ internal static class MessageCode
     /// (a service worker's push handler: <c>const payload: PushPayload = event.data!.json()</c>).
     /// </summary>
     public static bool Makes(MemberNode member, Func<TypeRefNode, bool> isMessage) =>
-        member.Kind == "method" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared));
+        member.Kind is "method" or "constructor" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared));
 
     /// <summary>
     /// Each member's type: the first in the graph whose members include it, by the record's equality as a list's
@@ -1315,7 +1326,15 @@ internal static class MessageCode
     private static IEnumerable<(TypeNode Type, MemberNode Member)> FindBodies(CodeGraph code, TypeNode from, CallNode call)
     {
         // A reference has no arguments of its own: it reaches any overload.
-        foreach (var target in code.Targets(call.Name, call.Receiver, call.ReceiverType, call.IsReference ? null : call.Arguments.Count, from))
+        IReadOnlyList<CallTarget> targets = code.Targets(call.Name, call.Receiver, call.ReceiverType, call.IsReference ? null : call.Arguments.Count, from);
+        // A TypeScript interface's property typed by a function (send: (message: Message) => void) is a method to call too.
+        if (targets.Count == 0 && call.ReceiverType is { } receiver && code.TypeFor(receiver, from) is { } on
+            && code.MembersOf(on).FirstOrDefault(x => x.Name == call.Name && x.Kind is "property" or "field" && x.Type is { IsFunction: true }) is { } signature)
+        {
+            targets = [new CallTarget(on, signature)];
+        }
+
+        foreach (var target in targets)
         {
             if (HasBody(target.Type, target.Member))
             {
@@ -1323,11 +1342,17 @@ internal static class MessageCode
                 continue;
             }
 
+            // Each implementation's method, its own or one it inherits from a base of the code's own.
+            var method = target.Member.Kind == "method";
             foreach (var implementation in Implementations(code, target.Type))
             {
-                foreach (var member in implementation.Members.Where(x => x.Kind == "method" && x.Name == target.Member.Name && x.Parameters.Count == target.Member.Parameters.Count && HasBody(implementation, x)))
+                foreach (var (type, member) in new[] { implementation }.Concat(code.Bases(implementation))
+                             .SelectMany(t => t.Members.Where(x => x.Name == target.Member.Name && HasBody(t, x)
+                                                                  && (method ? x.Kind == "method" && x.Parameters.Count == target.Member.Parameters.Count : x.Kind is "method" or "property" or "field"))
+                                 .Select(x => (t, x)))
+                             .Take(1))
                 {
-                    yield return (implementation, member);
+                    yield return (type, member);
                 }
             }
         }
@@ -1488,11 +1513,24 @@ internal static class MessageCode
     public static MessageTypes Messages(RuleContext context, MessageLink link)
     {
         var messages = new Dictionary<TypeNode, IElement?>(ReferenceEqualityComparer.Instance);
-        // Another application's messages: its referenced package's, and those this application's subscriptions reach, which is
-        // all the Software Factory gives of them when it doesn't hand the package over. A subscriber's copy is then its message.
-        var subscribed = context.Model.Designers.Contains(Subscription.Designer)
-            ? context.Model.Elements(Subscription.Designer).SelectMany(x => Subscription.Associations.SelectMany(a => context.Model.Links(x, a))).Select(x => x.Target)
-            : [];
+        // Another application's messages: its referenced package's, and those this application's subscriptions, publishes and
+        // sends reach (from an element, or a handler's subscription), which is all the Software Factory gives of them when it
+        // doesn't hand the package over. A subscriber's copy is then its message.
+        var subscribed = new List<IElement>();
+        if (context.Model.Designers.Contains(Subscription.Designer))
+        {
+            var raises = MessageLink.All.Where(x => x.Designer == Subscription.Designer).Select(x => x.Association).ToList();
+            foreach (var element in context.Model.Elements(Subscription.Designer))
+            {
+                foreach (var subscription in Subscription.Associations.SelectMany(a => context.Model.Links(element, a)))
+                {
+                    subscribed.Add(subscription.Target);
+                    subscribed.AddRange(raises.SelectMany(a => context.Model.Links(subscription.End, a)).Select(x => x.Target));
+                }
+
+                subscribed.AddRange(raises.SelectMany(a => context.Model.Links(element, a)).Select(x => x.Target));
+            }
+        }
         foreach (var element in context.Model.Elements(link.Designer, link.Message)
                      .Concat(context.Model.ReferencedElements(link.Designer).Concat(subscribed).Where(x => x.SpecializationType == link.Message)))
         {

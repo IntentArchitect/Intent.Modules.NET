@@ -88,6 +88,66 @@ public enum OrderStatus
 }
 ```
 
+## flags-written-as-shifts-and-hex
+
+A flags enum writes its values as shifts, and its all-flags value in hex. The model's literal values are the same text as the code's, `1 << 0` and `1 << 1`, which no number parses, so the same text, whitespace aside, is the same value. `All` is modelled as `255` and written `0xFF`, the same number in hex. An adoption had eleven literals written `1 << 0` reported as different from the same text.
+
+```json case
+{ "phase": 1, "kinds": ["enum.literal.value"], "requirements": ["R2", "R10", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "permissions", "type": "Enum", "name": "Permissions",
+            "children": [
+              { "id": "permissions-none", "type": "Enum-Literal", "name": "None", "value": "0" },
+              { "id": "permissions-read", "type": "Enum-Literal", "name": "Read", "value": "1 << 0" },
+              { "id": "permissions-write", "type": "Enum-Literal", "name": "Write", "value": "1<<1" },
+              { "id": "permissions-all", "type": "Enum-Literal", "name": "All", "value": "255" }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Permissions.cs
+namespace Shop.Domain;
+
+[Flags]
+public enum Permissions
+{
+    None = 0,
+    Read = 1 << 0,
+    Write = 1 << 1,
+    All = 0xFF
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "enum.literal.value", "element": "permissions-none", "outcome": "verified" },
+    { "kind": "enum.literal.value", "element": "permissions-read", "outcome": "verified", "at": "src/Domain/Permissions.cs:7" },
+    { "kind": "enum.literal.value", "element": "permissions-write", "outcome": "verified", "at": "src/Domain/Permissions.cs:8" },
+    { "kind": "enum.literal.value", "element": "permissions-all", "outcome": "verified", "at": "src/Domain/Permissions.cs:9" }
+  ],
+  "findings": [
+    { "rule": "claim/enum.literal.value", "count": 0 }
+  ]
+}
+```
+
 ## not-stated
 
 `Paid` has no written value. C# numbers it `3`, after `StockConfirmed = 2`, which is the model's value, but the code doesn't state it: contradicted with the code side not stated, never verified from the language's numbering (decision 4, R4).

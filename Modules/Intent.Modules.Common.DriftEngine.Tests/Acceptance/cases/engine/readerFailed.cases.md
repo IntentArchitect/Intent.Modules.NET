@@ -205,3 +205,77 @@ public class Customer
   "filesRead": { "include": ["src/Domain/Customer.cs"] }
 }
 ```
+
+## csharp-nested-type-of-a-generic-type
+
+A collection helper keeps a `List<T>.Enumerator` in a field, the struct enumerator `List<T>` nests, and reads `Current` through it. The type is named in the type that contains it, `List.Enumerator`, so the reader looks it up as any qualified name. An adoption of an existing solution had its whole C# read fail on this one field, `CSharpLanguage threw ArgumentOutOfRangeException`, the qualified name being read as `List` with no dot to split at, so no C# file was checked. Now the file is read, and `Cart` beside it is verified.
+
+```json case
+{ "phase": 1, "cases": ["engine/readerFailed"], "requirements": ["R5", "R40"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "cart", "type": "Class", "name": "Cart" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Cart.cs
+namespace Shop.Domain;
+
+public class Cart
+{
+}
+```
+
+```csharp file src/Shared/ListEnumerable.cs
+using System.Collections.Generic;
+
+namespace Shop.Shared;
+
+internal readonly ref struct ListEnumerable<T>
+{
+    private readonly List<T> _list;
+
+    public ListEnumerable(List<T> list) => _list = list;
+
+    public Enumerator GetEnumerator() => new(_list);
+
+    public struct Enumerator
+    {
+        private List<T>.Enumerator _listEnumerator;
+
+        internal Enumerator(List<T> list) => _listEnumerator = list.GetEnumerator();
+
+        public T Current => _listEnumerator.Current;
+
+        public bool MoveNext() => _listEnumerator.MoveNext();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "cart", "outcome": "verified", "at": "src/Domain/Cart.cs:3" }
+  ],
+  "findings": [
+    { "rule": "engine/readerFailed", "count": 0, "note": "Both files are read." },
+    { "rule": "config/pluginFailed", "count": 0, "note": "The C# language isn't failed by a nested type of a generic type." }
+  ],
+  "filesRead": { "include": ["src/Domain/Cart.cs", "src/Shared/ListEnumerable.cs"] }
+}
+```

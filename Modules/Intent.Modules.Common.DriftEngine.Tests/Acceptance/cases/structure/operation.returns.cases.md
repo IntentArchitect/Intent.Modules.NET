@@ -291,6 +291,76 @@ public interface IOrderRepository
 }
 ```
 
+## async-wrapper-modelled-as-its-own-type
+
+A session keeps the turn it is running as a task, and returns it, or null when none runs. The model types `GetActiveTurn` with a Type-Definition `Task`, nullable, as the code declares it. The C# profile reads a bare `Task` as returning nothing, which is what an operation with no type says; one whose model states a type is compared with the declared type itself, `Task?`, and its nullability is the declared type's. An adoption had `Task?` in the model and `Task?` in the code reported as different. `Wait`, with no type, still returns nothing.
+
+```json case
+{ "phase": 1, "kinds": ["operation.returns", "operation.nullable"], "requirements": ["R2", "R41", "R42"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "task", "type": "Type-Definition", "name": "Task" },
+          { "id": "session", "type": "Domain Service", "name": "Session",
+            "children": [
+              { "id": "session-active", "type": "Operation", "name": "GetActiveTurn", "typeRef": { "element": "task", "nullable": true } },
+              { "id": "session-wait", "type": "Operation", "name": "Wait" }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```xml file src/Domain/Shop.Domain.csproj
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+```
+
+```csharp file src/Domain/Session.cs
+namespace Shop.Domain;
+
+public class Session
+{
+    private Task? _turn;
+
+    public Task? GetActiveTurn() => _turn;
+
+    public Task Wait() => _turn ?? Task.CompletedTask;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "session-active", "outcome": "verified", "expected": "Task?", "at": "src/Domain/Session.cs:7" },
+    { "kind": "operation.nullable", "element": "session-active", "outcome": "verified", "expected": "true", "actual": "true", "at": "src/Domain/Session.cs:7" },
+    { "kind": "operation.returns", "element": "session-wait", "outcome": "verified", "at": "src/Domain/Session.cs:9" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 },
+    { "rule": "claim/operation.nullable", "count": 0 }
+  ]
+}
+```
+
 ## generic-operation-returns-its-type-parameter
 
 A repository's projection method declares a type parameter of its own and returns it: `Task<TProjection?> FindProjectionAsync<TProjection>(int id)`. The Operation declares `TProjection` as a generic type and returns it, nullable. The code's `TProjection?` is that type parameter, unwrapped from its `Task`.

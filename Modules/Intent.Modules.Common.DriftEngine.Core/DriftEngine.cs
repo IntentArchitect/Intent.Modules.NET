@@ -62,11 +62,8 @@ public sealed partial class DriftEngine
     /// An extension's part failed: the part (a reader, rule or claim source) and the code that threw are named, so a house
     /// reader's bug is found from the finding alone.
     /// </summary>
-    private void Failed(string extension, object part, Exception e)
-    {
-        var frame = e.StackTrace?.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
-        _extensionFailures.Add((extension, $"{part.GetType().Name} threw {e.GetType().Name}: {e.Message}{(frame is null ? "" : $" ({frame})")}"));
-    }
+    private void Failed(string extension, object part, Exception e) =>
+        _extensionFailures.Add((extension, $"{part.GetType().Name} threw {CodeGraph.Thrown(e)}"));
 
     /// <summary>What the packs get wrong that is found without the code: an entry for a kind nothing defines.</summary>
     private readonly List<Finding> _packFindings = [];
@@ -78,8 +75,10 @@ public sealed partial class DriftEngine
     [
         new ValueComparer("exact", (expected, actual) => expected == actual),
         new ValueComparer("ignoreCase", (expected, actual) => string.Equals(expected, actual, StringComparison.OrdinalIgnoreCase)),
+        // The same text, whitespace aside, is the same value whatever it computes (1 << 0); else equal numbers, hex as well.
         new ValueComparer("number", (expected, actual) =>
-            decimal.TryParse(actual, NumberStyles.Number, CultureInfo.InvariantCulture, out var a) && decimal.TryParse(expected, NumberStyles.Number, CultureInfo.InvariantCulture, out var e) && a == e),
+            string.Equals(NoWhitespace(expected), NoWhitespace(actual), StringComparison.Ordinal) ||
+            Number(actual) is { } a && Number(expected) is { } e && a == e),
         // A comma-separated set: a key's columns, a policy's roles.
         new ValueComparer("set", (expected, actual) => Items(expected).SetEquals(Items(actual))),
         // Every item the model states is in the code's set, which may have more: a type's required bases.
@@ -94,7 +93,22 @@ public sealed partial class DriftEngine
         new ValueComparer("version", (expected, actual) => Version(expected) == Version(actual))
     ];
 
-    private static HashSet<string> Items(string text) => text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
+    private static string NoWhitespace(string text) => string.Concat(text.Where(x => !char.IsWhiteSpace(x)));
+
+    /// <summary>A number as a literal writes it: decimal, or hex with <c>0x</c> (C#, Java, TypeScript and Python alike).</summary>
+    private static decimal? Number(string text)
+    {
+        text = text.Trim();
+        if (text.StartsWith("0x", StringComparison.OrdinalIgnoreCase) &&
+            ulong.TryParse(text[2..].Replace("_", ""), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var hex))
+        {
+            return hex;
+        }
+
+        return decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var number) ? number : null;
+    }
+
+    private static HashSet<string> Items(string text) =>text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal);
 
     private static List<string> Ordered(string text) => text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToList();
 
@@ -1072,7 +1086,139 @@ public sealed partial class DriftEngine
     internal IReadOnlyList<IElement> Elements(string designer) =>
         _input.Designers.GetValueOrDefault(designer)?.SelectMany(x => x.ChildElements).SelectMany(Descendants).ToList() ?? [];
 
-    internal IReadOnlyList<IPackage> References(string designer) => _input.References.GetValueOrDefault(designer) ?? [];
+    /// <summary>
+    /// The packages another application owns that the designer's model reads: those the run was given, then those its
+    /// elements point into. In a Software Factory run Intent gives a designer only its own packages (its loader skips every
+    /// external package reference), and loads a package referenced from another application only as what the model points
+    /// into: a subscription's message, a link's target, a type. So that package reaches the engine through the element it
+    /// points at (<see cref="IElement.Package"/>), whole. One nothing points at stays unread.
+    /// </summary>
+    internal IReadOnlyList<IPackage> References(string designer) => (_references ??= FindReferences()).GetValueOrDefault(designer) ?? [];
+
+    private Dictionary<string, IReadOnlyList<IPackage>>? _references;
+
+    private Dictionary<string, IReadOnlyList<IPackage>> FindReferences()
+    {
+        var own = _input.Designers.Values.SelectMany(x => x).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        // An installed module's package (the types package every attribute's `string` is in) is no application's: the model's
+        // own packages reference it as the module's.
+        own.UnionWith(_input.Designers.Values.SelectMany(x => x).SelectMany(ModuleReferences));
+        // A package goes with the designer of its kind, when the application has one; else with the designer that points into it.
+        var designerOf = _input.Designers
+            .SelectMany(x => x.Value.Select(p => (Designer: x.Key, Id: DesignerIdOf(p))))
+            .Where(x => x.Id is { Length: > 0 })
+            .GroupBy(x => x.Id!, StringComparer.Ordinal)
+            .Where(x => x.Select(d => d.Designer).Distinct().Count() == 1)
+            .ToDictionary(x => x.Key, x => x.First().Designer, StringComparer.Ordinal);
+        var found = new Dictionary<string, List<IPackage>>(StringComparer.Ordinal);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (designer, packages) in _input.References)
+        {
+            foreach (var package in packages.Where(x => seen.Add(x.Id)))
+            {
+                (found.TryGetValue(designer, out var list) ? list : found[designer] = []).Add(package);
+            }
+        }
+
+        foreach (var designer in _input.Designers.Keys)
+        {
+            foreach (var target in Elements(designer).SelectMany(PointsAt))
+            {
+                if (PackageOf(target) is { } package && !own.Contains(package.Id) && seen.Add(package.Id))
+                {
+                    var to = DesignerIdOf(package) is { } id && designerOf.TryGetValue(id, out var named) ? named : designer;
+                    (found.TryGetValue(to, out var list) ? list : found[to] = []).Add(package);
+                }
+            }
+        }
+
+        return found.ToDictionary(x => x.Key, x => (IReadOnlyList<IPackage>)x.Value, StringComparer.Ordinal);
+    }
+
+    /// <summary>The elements an element points at: its type and its type's arguments, and the elements at its associations' other ends.</summary>
+    private static IEnumerable<IElement> PointsAt(IElement element)
+    {
+        foreach (var reference in TypeAndArguments(element.TypeReference))
+        {
+            if (reference.Target() is IElement typed)
+            {
+                yield return typed;
+            }
+        }
+
+        IEnumerable<IAssociationEnd> ends;
+        try
+        {
+            ends = element.AssociatedElements?.ToList() ?? [];
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            yield break;
+        }
+
+        foreach (var end in ends)
+        {
+            if (end.TypeReference.Target() is IElement other)
+            {
+                yield return other;
+            }
+        }
+    }
+
+    private static IEnumerable<ITypeReference> TypeAndArguments(ITypeReference? reference)
+    {
+        if (reference is null)
+        {
+            yield break;
+        }
+
+        yield return reference;
+        foreach (var argument in reference.GenericTypeParameters ?? [])
+        {
+            foreach (var inner in TypeAndArguments(argument))
+            {
+                yield return inner;
+            }
+        }
+    }
+
+    /// <summary>The package an element is in; null where Intent can't give it.</summary>
+    private static IPackage? PackageOf(IElement element)
+    {
+        try
+        {
+            return element.Package;
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The ids of the packages a package references as an installed module's.</summary>
+    private static IEnumerable<string> ModuleReferences(IPackage package)
+    {
+        try
+        {
+            return (package.PackageReferences ?? []).Where(x => !string.IsNullOrEmpty(x.Module) && !string.IsNullOrEmpty(x.PackageId)).Select(x => x.PackageId).ToList();
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            return [];
+        }
+    }
+
+    private static string? DesignerIdOf(IPackage package)
+    {
+        try
+        {
+            return package.DesignerId;
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            return null;
+        }
+    }
 
     internal IReadOnlyList<IElement> ReferencedElements(string designer) => References(designer).SelectMany(x => x.ChildElements).SelectMany(Descendants).ToList();
 
@@ -1342,7 +1488,8 @@ public sealed partial class DriftEngine
             }
         }
 
-        return null;
+        // After the last reader, the engine's own rule for a kind it reads itself.
+        return OwnReading(claim);
     }
 
     /// <param name="withoutMember">
@@ -1545,24 +1692,8 @@ public sealed partial class DriftEngine
                 break;
             }
             case "operation.returns":
-            {
-                // An async method returns what the model states, through the profile's async wrappers: C#'s Task<T> is T,
-                // and Task is void. A function that leaves its return type out, as every JavaScript one does, can't be
-                // compared with a type the model states, so the claim is not stated; against no type it is void, as before.
-                var member = OwnMember(claim);
-                if (member.Type is null && claim.ExpectedValue is ITypeReference && MayLeaveTypesOut(member.At.File))
-                {
-                    Untyped(claim, member.At, $"what `{member.Name}` returns");
-                    break;
-                }
-
-                var returns = Unwrapped(claim, member);
-                var actual = returns?.Text ?? "void";
-                Compare(claim, member.Type?.Text ?? "void", member.At, "code", claim.ExpectedValue is ITypeReference model
-                    ? returns is not null && returns.Text != "void" && TypeMatches(model, returns)
-                    : actual == "void");
+                OperationReturns(claim);
                 break;
-            }
             case "operation.nullable":
             {
                 // Whether what the method returns, through the profile's async wrappers, may be null: C#'s Task<Order?>.
@@ -1579,7 +1710,7 @@ public sealed partial class DriftEngine
                     break;
                 }
 
-                var returns = Unwrapped(claim, member);
+                var returns = Returned(claim, member);
                 if (returns?.Nullable is null or "unknown")
                 {
                     Cant(claim, "unresolved", new Reading { At = member.At, Value = "unknown", Detail = $"{member.At.File} doesn't state whether `{returns?.Text}` is nullable." });
@@ -1768,9 +1899,17 @@ public sealed partial class DriftEngine
             default:
             {
                 // Readers that found no code of their framework in scope: the file that would state it may be one a scope row
-                // leaves out, named for the claim's type as a configuration is (OrderConfiguration for Order).
-                var readers = _extensions.Where(x => x.ClaimReaders.Any(r => r.Kinds.Contains(claim.Kind))).Select(x => x.Id).ToList();
-                var stems = new[] { claim.Source, Owner(claim.Source) }.OfType<IElement>().Select(NameOf).Where(x => x.Length > 0).ToList();
+                // leaves out, named for the claim's type as a configuration is (OrderConfiguration for Order). Only readers of
+                // the language its code is in count: a C# framework reading the kind says nothing of a TypeScript component's
+                // out-of-scope files (IDriftExtension.ReadsLanguages).
+                var language = (LocatedMember(claim)?.At.File ?? LocatedType(claim)?.At.File) is { } located ? LanguageOf(located)?.Name : null;
+                var readers = _extensions.Where(x => x.ClaimReaders.Any(r => r.Kinds.Contains(claim.Kind))
+                                                     && (language is null || x.ReadsLanguages.Count == 0 || x.ReadsLanguages.Contains(language)))
+                    .Select(x => x.Id).ToList();
+                // The file is named for the claim's type: a member's owner, never the member's own name, which an unrelated
+                // file's name may start with (a Property model and tests/e2e/modelling-lifecycle.spec.ts).
+                var typed = Owner(claim.Source) is IElement holder && ClaimOn(claim.Designer, holder, "type.exists") is not null ? holder : claim.Source;
+                var stems = new[] { typed, typed == claim.Source ? Owner(claim.Source) : null }.OfType<IElement>().Select(NameOf).Where(x => x.Length > 0).ToList();
                 var shadow = readers.Count == 0 ? default : ShadowStartingWith(stems);
                 if (shadow.Path is not null)
                 {
@@ -1898,8 +2037,12 @@ public sealed partial class DriftEngine
         // languages), narrow the candidates first: a TypeScript View Model isn't the C# class of its name.
         if (candidates.Count > 1 && claim.Bindings?.GetValueOrDefault("Path") is { Length: > 0 } implementation)
         {
+            // The file of the Path's own casing first, as two files whose names differ only in case are two files: Badge.tsx
+            // isn't badge.tsx.
             var file = Regex.Replace(implementation.Trim().Replace('\\', '/'), @"^(\./)+|^/+", "");
-            if (candidates.Where(x => x.Files.Any(f => string.Equals(f, file, StringComparison.OrdinalIgnoreCase) || f.EndsWith("/" + file, StringComparison.OrdinalIgnoreCase))).ToList() is { Count: > 0 } inFile)
+            bool Named(TypeNode type, StringComparison comparison) => type.Files.Any(f => string.Equals(f, file, comparison) || f.EndsWith("/" + file, comparison));
+            if ((candidates.Where(x => Named(x, StringComparison.Ordinal)).ToList() is { Count: > 0 } exact ? exact : candidates.Where(x => Named(x, StringComparison.OrdinalIgnoreCase)).ToList())
+                is { Count: > 0 } inFile)
             {
                 candidates = inFile;
             }
@@ -1992,6 +2135,22 @@ public sealed partial class DriftEngine
             if (_types.TryGetValue(owner, out var holder) && candidates.Where(x => x != holder && x.Files.Intersect(holder.Files).Any()).ToList() is [var own])
             {
                 candidates = [own];
+            }
+        }
+
+        // Last, when nothing the model states places it, the type in a file named for it: of the name's casing first, then of
+        // any casing, so Badge in Badge.tsx over Badge in legacy/badge.tsx. Of several files named alike, it stays ambiguous.
+        if (candidates.Count > 1)
+        {
+            bool Stemmed(TypeNode type, StringComparison comparison) =>
+                type.Files.Any(f => string.Equals(Path.GetFileName(f).Split('.')[0], type.Name, comparison));
+            if (candidates.Where(x => Stemmed(x, StringComparison.Ordinal)).ToList() is [var exactStem])
+            {
+                candidates = [exactStem];
+            }
+            else if (candidates.Where(x => Stemmed(x, StringComparison.OrdinalIgnoreCase)).ToList() is [var anyStem])
+            {
+                candidates = [anyStem];
             }
         }
 
@@ -2106,6 +2265,71 @@ public sealed partial class DriftEngine
     /// waits on the enum; a literal that isn't there is its enum's <c>enum.literals</c> finding (or a pack's <c>member.exists</c>
     /// on the literal), so this one waits on that too.
     /// </summary>
+    /// <summary>
+    /// An async method returns what the model states, through the profile's async wrappers: C#'s Task&lt;T&gt; is T, and Task is
+    /// void. A function that leaves its return type out, as every JavaScript one does, can't be compared with a type the model
+    /// states, so the claim is not stated; against no type it is void, as before.
+    /// </summary>
+    private void OperationReturns(Claim claim)
+    {
+        var member = OwnMember(claim);
+        if (member.Type is null && claim.ExpectedValue is ITypeReference && MayLeaveTypesOut(member.At.File))
+        {
+            Untyped(claim, member.At, $"what `{member.Name}` returns");
+            return;
+        }
+
+        var returns = Returned(claim, member);
+        var actual = returns?.Text ?? "void";
+        Compare(claim, member.Type?.Text ?? "void", member.At, "code", claim.ExpectedValue is ITypeReference model
+            ? returns is not null && returns.Text != "void" && TypeMatches(model, returns)
+            : actual == "void");
+    }
+
+    /// <summary>
+    /// The engine's own reading of a kind its own rule reads rather than a claim reader (<c>operation.returns</c>,
+    /// <c>enum.literal.value</c>), as the last reading a reader's <see cref="ClaimContext.ReadNext"/> gives, so a module's
+    /// reader can adjust it as it adjusts a stock reader's. The rule runs on the claim and its state is put back: only the
+    /// reading the chain ends with is applied. Null for any other kind.
+    /// </summary>
+    private ClaimReading? OwnReading(Claim claim)
+    {
+        if (claim.Kind is not ("operation.returns" or "enum.literal.value"))
+        {
+            return null;
+        }
+
+        var (expected, outcome, reason, dependsOn, reading) = (claim.Expected, claim.Outcome, claim.Reason, claim.DependsOn, claim.Reading);
+        var untyped = _untyped.Contains(claim);
+        try
+        {
+            if (claim.Kind == "operation.returns")
+            {
+                OperationReturns(claim);
+            }
+            else
+            {
+                LiteralValue(claim);
+            }
+
+            var read = claim.Reading;
+            return claim.Outcome switch
+            {
+                "verified" or "contradicted" when read is { From: "code", Value: { } value, At: { } at } => ClaimReading.Compared(value, at, claim.Outcome == "verified"),
+                "contradicted" => ClaimReading.Absent(read?.At),
+                _ => ClaimReading.CantVerify(claim.Reason ?? "notFound", read?.Detail ?? "", read?.At)
+            };
+        }
+        finally
+        {
+            (claim.Expected, claim.Outcome, claim.Reason, claim.DependsOn, claim.Reading) = (expected, outcome, reason, dependsOn, reading);
+            if (!untyped)
+            {
+                _untyped.Remove(claim);
+            }
+        }
+    }
+
     private void LiteralValue(Claim claim)
     {
         if (ClaimOn(claim.Designer, claim.Source, "member.exists") is { } exists)
@@ -2509,6 +2733,27 @@ public sealed partial class DriftEngine
         return type;
     }
 
+    /// <summary>
+    /// What the model's return type is compared with: the unwrapped return (<see cref="Unwrapped"/>), else, where an async
+    /// wrapper with no result unwraps to nothing (C#'s <c>Task</c>) and the model states a type, the declared one. A model
+    /// typing <c>GetActiveTurn</c> as a Type-Definition <c>Task</c>, nullable, states the task the code declares, <c>Task?</c>.
+    /// </summary>
+    private TypeRefNode? Returned(Claim claim, MemberNode member)
+    {
+        if (Unwrapped(claim, member) is { } unwrapped)
+        {
+            return unwrapped;
+        }
+
+        if (claim.Source is not { TypeReference.Element: not null } || member.Type is not { } stated)
+        {
+            return null;
+        }
+
+        var declared = TypeParameters.Bind(_graph, OwnerType(claim), member, stated);
+        return (ProfileOf(member)["void"] as JsonArray ?? []).Any(x => x?.GetValue<string>() == declared.Text) ? null : declared;
+    }
+
     /// <summary>A method's parameters, less injected ones: those the framework supplies (rules.md, Locating an element's code).</summary>
     private IReadOnlyList<ParameterNode> Stated(MemberNode member)
     {
@@ -2902,7 +3147,29 @@ public sealed partial class DriftEngine
     /// </summary>
     internal bool TypeMatches(ITypeReference model, TypeRefNode code, TypeNode? from) =>
         TypeComparer.Matches(model, code, ProfileOf(code), from is null ? null : x => _graph.TypeFor(x, from) is { } declared && declared.Name != x.Name ? declared.Name : null,
-            IsContractOf);
+            IsContractOf)
+        || AliasMatches(model, code, from);
+
+    /// <summary>
+    /// The code type is a type alias (TypeScript's <c>type TerminalSessionKind = "shell" | "task"</c>) whose target is the model's
+    /// type: a model's <c>string</c> over an alias of string literals is less precise, but true. The alias the reference resolves
+    /// to, else, where the graph can't resolve it (an alias a namespace exports from another file), every in-scope alias of the
+    /// name, when each is.
+    /// </summary>
+    private bool AliasMatches(ITypeReference model, TypeRefNode code, TypeNode? from)
+    {
+        // A union with what only makes it nullable (TerminalSessionKind | null) is its one other member.
+        var nulls = (ProfileOf(code)["nullable"]?["unionMembers"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet() ?? [];
+        var reference = code.Union.Count == 0 ? code : code.Union.Where(x => !nulls.Contains(x.Text)).DistinctBy(x => x.Text).ToList() is [var only] ? only : null;
+        if (reference is null || reference.Literal is not null || reference.Arguments.Count > 0 || reference.IsArray)
+        {
+            return false;
+        }
+
+        var aliases = (from is not null && _graph.TypeFor(reference, from) is { } resolved ? [resolved] : _graph.TypesNamed(reference.Name).ToList())
+            .Where(x => x is { Kind: "typeAlias", Aliases: not null }).ToList();
+        return aliases.Count > 0 && aliases.All(x => TypeComparer.Matches(model, x.Aliases!, ProfileOf(x), codeOf: IsContractOf));
+    }
 
     /// <summary>
     /// The code type is the element's own contract: the interface its language names for it (C#'s <c>I{Name}</c>) that the class

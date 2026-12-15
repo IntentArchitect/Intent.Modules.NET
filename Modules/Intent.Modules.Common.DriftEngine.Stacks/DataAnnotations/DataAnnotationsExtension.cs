@@ -15,6 +15,8 @@ public sealed class DataAnnotationsExtension : IDriftExtension
 {
     public string Id => "intent.dataannotations";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new DataAnnotationsClaims()];
 }
 

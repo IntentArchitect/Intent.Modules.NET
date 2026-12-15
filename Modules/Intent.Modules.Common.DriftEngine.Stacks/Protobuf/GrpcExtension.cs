@@ -16,6 +16,8 @@ public sealed class GrpcExtension : IDriftExtension
 {
     public string Id => "intent.grpc";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["protobuf", "csharp"];
+
     public IEnumerable<KindDefinition> Kinds => [new(GrpcService.Kind, "proto service rpcs")];
 
     public IEnumerable<IClaimSource> ClaimSources => [new GrpcServiceSource(), new GrpcSecuritySource()];

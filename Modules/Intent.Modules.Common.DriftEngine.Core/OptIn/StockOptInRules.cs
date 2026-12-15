@@ -76,13 +76,27 @@ internal sealed class UnmodelledType : IOptInRule
             var applying = patterns.Where(x => x.Files.Count == 0 || x.Files.Any(g => g.IsMatch(type.At.File))).ToList();
             if (applying.Count == 0)
             {
-                // The nearby designer is named only when one of its element types can describe this kind of code: a Razor view
-                // beside a Services designer's controllers is a component, which the User Interface designer describes.
+                // Nor is a type its own code alone can use (C#'s internal, Java's package-private, a TypeScript declaration its
+                // module doesn't export, Python's _private): designers describe what other code reaches. A module's own find
+                // says otherwise for the types it finds.
+                if (type.Access != "public")
+                {
+                    continue;
+                }
+
+                // The nearby designer is named only when one of its element types can describe this kind of code. Where none
+                // can (an interface with methods beside User Interface components, whose Contracts state only properties, or a
+                // function alias), no construct states it, so it isn't asked for; a Razor view beside a Services designer's
+                // controllers is a component, which the User Interface designer describes, so it is, with no designer named.
                 var designer = DesignerNear(designers, type.At.File);
                 var kinds = new[] { type.Kind }.Concat((context.Engine.ProfileOf(type)["kindOf"]?[type.Kind] as JsonArray)?.Select(x => x!.GetValue<string>()) ?? []).ToList();
-                if (designer is not null && !context.Engine.TypeConventions().Any(x => x.Designer == designer
-                        && (x.Convention["typeKinds"] as JsonArray)?.Any(k => kinds.Contains(k!.GetValue<string>())) == true))
+                if (designer is not null && !context.Engine.TypeConventions().Any(x => x.Designer == designer && Describes(x.Convention, kinds)))
                 {
+                    if (!context.Engine.TypeConventions().Any(x => Describes(x.Convention, kinds)))
+                    {
+                        continue;
+                    }
+
                     designer = null;
                 }
 
@@ -100,6 +114,10 @@ internal sealed class UnmodelledType : IOptInRule
     }
 
     private sealed record Pattern(string Designer, string ElementType, IReadOnlyList<GlobPattern> Files, HashSet<TypeNode> Found);
+
+    /// <summary>An element type the convention is for can be code of one of the kinds (its <c>typeKinds</c>).</summary>
+    private static bool Describes(JsonNode convention, IReadOnlyList<string> kinds) =>
+        (convention["typeKinds"] as JsonArray)?.Any(k => kinds.Contains(k!.GetValue<string>())) == true;
 
     private static bool Encloses(Span outer, Span inner) =>
         outer.File == inner.File && (outer.Line < inner.Line || outer.Line == inner.Line && (outer.Column ?? 0) < (inner.Column ?? 0)) && inner.Line <= (outer.EndLine ?? outer.Line);
@@ -176,6 +194,15 @@ internal sealed class UnmodelledMember : IOptInRule
     {
         var engine = context.Engine;
         var reported = new HashSet<object>();
+        // The element types another application's packages give each name, by designer: a member typed by one of them is typed
+        // by that element, as by one of this application's. Only the elements that are types, in a package or its folders: an
+        // operation or field of the name (a store's List) is no type a member can have.
+        var referenced = new Dictionary<string, ILookup<string, string>>(StringComparer.Ordinal);
+        ILookup<string, string> ReferencedKinds(string designer) => referenced.TryGetValue(designer, out var kinds)
+            ? kinds
+            : referenced[designer] = context.Model.ReferencedElements(designer)
+                .Where(x => x.ParentElement is null || x.ParentElement.SpecializationType == "Folder")
+                .ToLookup(x => x.Name, x => x.SpecializationType, StringComparer.Ordinal);
         foreach (var (claim, type) in engine.LocatedTypes())
         {
             var element = claim.Source;
@@ -204,13 +231,26 @@ internal sealed class UnmodelledMember : IOptInRule
             var ownParameters = engine.DeclaresTypeParameters(claim.Designer, element) == false ? type.TypeParameters : [];
             // A member typed by code the model describes as an element its members can't take (a View Model's list of child
             // View Models) can't be stated on it.
-            var memberTypes = engine.MemberTypes(claim.Designer, element);
+            // A member giving itself type parameters (GetMetadata<T>) can be stated only where the designer's member type allows
+            // generic types: a Services Operation does, a User Interface Proxy Operation doesn't.
+            var genericMembers = engine.GenericMembers(claim.Designer, element);
+            // Overloads whose signatures state the same to the model (one takes a CancellationToken or a callback more) are
+            // one operation: located once, the others aren't asked for.
+            var locatedMethods = type.Members.Where(x => x.Kind == "method" && context.IsLocated(x)).ToList();
             foreach (var member in type.Members)
             {
+                var memberTypes = engine.MemberTypes(claim.Designer, element, member.Kind);
+                var parameterTypes = engine.MemberTypes(claim.Designer, element, "parameter");
+                var unstatable = engine.UnstatableTypes(claim.Designer, element, member.Kind);
                 if (!states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
                     ownParameters.Count > 0 && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => Mentions(x, ownParameters)) ||
+                    member.TypeParameters.Count > 0 && genericMembers is not null && !genericMembers.Contains(member.Kind) ||
                     member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(Unnamed) ||
-                    memberTypes is not null && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => TypedByOther(context, x, type, memberTypes)) ||
+                    memberTypes is not null && TypedByOther(context, member.Type, type, memberTypes, ReferencedKinds(claim.Designer)) ||
+                    parameterTypes is not null && member.Parameters.Any(x => TypedByOther(context, x.Type, type, parameterTypes, ReferencedKinds(claim.Designer))) ||
+                    unstatable is not null && member.Type is { } typed && Unstatable(typed, unstatable) ||
+                    member.Type is { } held && engine.KeyedItem(member, held) is { } item && context.Code.TypeFor(item, type) is { } itemType && context.ElementOf(itemType) is not null ||
+                    member.Kind == "method" && !context.IsLocated(member) && locatedMethods.Any(x => x.Name == member.Name && engine.StatedSignature(x) == engine.StatedSignature(member)) ||
                     member is { Kind: "constructor", IsPrimary: true } && type.Kind == "record" || member.Kind == "method" && located.Contains(member.Name) ||
                     context.IsLocated(member) || context.Code.Unmodellable.ContainsKey(member) ||
                     uniqueNames && member.Kind == "method" && !named.Add(member.Name) ||
@@ -258,6 +298,15 @@ internal sealed class UnmodelledMember : IOptInRule
         type is not null && (names.Contains(type.Name) || type.Arguments.Concat(type.Union).Any(x => Mentions(x, names)));
 
     /// <summary>
+    /// The type is one the element type's convention says its members of the kind can't take (<c>unstatableTypes</c>): a function
+    /// type (<c>(function)</c>), an object type written in place (<c>(object)</c>), or one of a name (<c>Promise</c>), nullability aside.
+    /// </summary>
+    private static bool Unstatable(TypeRefNode type, IReadOnlySet<string> unstatable) =>
+        type.Union.Count > 0
+            ? type.Union.Where(x => x.Name is not ("null" or "undefined")).All(x => Unstatable(x, unstatable))
+            : type.IsFunction && unstatable.Contains("(function)") || type.IsAnonymous && unstatable.Contains("(object)") || unstatable.Contains(type.Name);
+
+    /// <summary>
     /// The type is, or is written of, a type no name stands for (<see cref="TypeRefNode.Unnamed"/>): a tuple, a function type,
     /// an intersection. No designer can give a member one, so such a member isn't asked for.
     /// </summary>
@@ -266,11 +315,32 @@ internal sealed class UnmodelledMember : IOptInRule
     /// <summary>
     /// The type, or one it is written of, is code the model describes with an element whose type isn't one of
     /// <paramref name="allowed"/>: <c>IReadOnlyList&lt;BrandViewModel&gt;</c> where <c>BrandViewModel</c> is a View Model.
-    /// A library type, or code no element describes, is never one.
+    /// A library type, or code no element describes, is never one. Code no element of this application describes is described
+    /// by another application's element of its name, from a package the model points into (<c>referenced</c>): a Domain Data
+    /// Contract's <c>List&lt;SettingsGroupPersistable&gt;</c>, where the backend's Domain has <c>SettingsGroupPersistable</c> as a Class.
     /// </summary>
-    private static bool TypedByOther(RuleContext context, TypeRefNode? type, TypeNode from, IReadOnlySet<string> allowed) =>
-        type is not null && (context.Code.TypeFor(type, from) is { } declared && context.ElementOf(declared) is { Element: var element } && !allowed.Contains(element.SpecializationType)
-                             || type.Arguments.Concat(type.Union).Any(x => TypedByOther(context, x, from, allowed)));
+    private static bool TypedByOther(RuleContext context, TypeRefNode? type, TypeNode from, IReadOnlySet<string> allowed, ILookup<string, string> referenced)
+    {
+        if (type is null)
+        {
+            return false;
+        }
+
+        var declared = context.Code.TypeFor(type, from);
+        if (declared is not null && context.ElementOf(declared) is { Element: var element })
+        {
+            if (!allowed.Contains(element.SpecializationType))
+            {
+                return true;
+            }
+        }
+        else if (referenced[declared?.Name ?? type.Name].ToList() is { Count: > 0 } kinds && kinds.All(x => !allowed.Contains(x)))
+        {
+            return true;
+        }
+
+        return type.Arguments.Concat(type.Union).Any(x => TypedByOther(context, x, from, allowed, referenced));
+    }
 
     internal static IEnumerable<string> FindPaths(JsonNode? find) => find switch
     {

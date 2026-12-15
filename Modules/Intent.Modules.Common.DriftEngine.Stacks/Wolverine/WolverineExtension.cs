@@ -19,6 +19,8 @@ public sealed class WolverineExtension : IDriftExtension
 {
     public string Id => "intent.wolverine";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new WolverineResultReader(), new WolverineHandlerReader()];
 }
 

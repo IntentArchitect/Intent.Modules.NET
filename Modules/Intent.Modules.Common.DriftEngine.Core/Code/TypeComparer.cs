@@ -189,11 +189,12 @@ internal static class TypeComparer
 
     private static TypeRefNode WithoutNullable(TypeRefNode code, JsonNode profile)
     {
-        // A union with what only makes it nullable (TypeScript's string | null) is its one other member.
+        // A union with what only makes it nullable (TypeScript's string | null) is its one other member, written once or more
+        // (string | null | string is string | null).
         if (code.Union.Count > 0)
         {
             var nulls = (profile["nullable"]?["unionMembers"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet() ?? [];
-            return code.Union.Where(x => !nulls.Contains(x.Text)).ToList() is [var only] ? WithoutNullable(only, profile) : code;
+            return code.Union.Where(x => !nulls.Contains(x.Text)).DistinctBy(x => x.Text).ToList() is [var only] ? WithoutNullable(only, profile) : code;
         }
 
         if (code.NullableMarked)
@@ -207,6 +208,9 @@ internal static class TypeComparer
 
     /// <summary>Whether the code type is one of the profile's keyed collection forms (<c>Dictionary&lt;K, T&gt;</c>), nullability aside.</summary>
     public static bool IsKeyedCollection(TypeRefNode code, JsonNode profile) => KeyedItem(WithoutNullable(code, profile), profile) is not null;
+
+    /// <summary>The item a keyed collection holds, nullability aside; null when the code type is none.</summary>
+    public static TypeRefNode? KeyedItemOf(TypeRefNode code, JsonNode profile) => KeyedItem(WithoutNullable(code, profile), profile);
 
     /// <summary>
     /// The item type, when the code type is one of the profile's keyed collection forms (<c>keyedCollections</c>): the values it

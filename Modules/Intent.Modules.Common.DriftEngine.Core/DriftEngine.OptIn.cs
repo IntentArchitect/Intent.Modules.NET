@@ -188,8 +188,54 @@ public sealed partial class DriftEngine
     /// Target Types for them say: a User Interface Property, Operation, Event Emitter or Parameter takes a DTO, Contract,
     /// Type-Definition or Enum, never a View Model or Store. Null when no convention says, so any type can be.
     /// </summary>
-    internal IReadOnlySet<string>? MemberTypes(string designer, IElement element) =>
-        (Convention(designer, element)?["memberTypes"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
+    internal IReadOnlySet<string>? MemberTypes(string designer, IElement element) => MemberTypes(designer, element, "*");
+
+    /// <summary>
+    /// The element types a kind of member, or a parameter (<c>parameter</c>), can be typed by: <c>memberTypes</c> is a list for
+    /// every kind, or keyed by kind, with <c>*</c> for the rest (a Domain Data Contract's attributes take no Class, its
+    /// operations' parameters do). Null when no convention says, so any type can be.
+    /// </summary>
+    internal IReadOnlySet<string>? MemberTypes(string designer, IElement element, string kind) =>
+        KeyedList(Convention(designer, element)?["memberTypes"], kind);
+
+    /// <summary>
+    /// The kinds of member the element type can give type parameters of their own (its conventions' <c>genericMembers</c>), as
+    /// its designer's member types' Allow Generic Types says: a User Interface Proxy's operations can't, a Services Operation
+    /// can. Null when no convention says, so any can.
+    /// </summary>
+    internal IReadOnlySet<string>? GenericMembers(string designer, IElement element) =>
+        (Convention(designer, element)?["genericMembers"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The types a kind of member can't be typed by on the element type (its conventions' <c>unstatableTypes</c>, keyed by kind):
+    /// <c>(function)</c> for a function type, <c>(object)</c> for an object type written in place, else a type's name
+    /// (<c>Promise</c>). A User Interface Property is a value its component holds, never a callback, an inline shape or a pending
+    /// result. Null when none.
+    /// </summary>
+    internal IReadOnlySet<string>? UnstatableTypes(string designer, IElement element, string kind) =>
+        KeyedList(Convention(designer, element)?["unstatableTypes"], kind);
+
+    private static IReadOnlySet<string>? KeyedList(JsonNode? node, string kind) => node switch
+    {
+        JsonArray list => list.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal),
+        JsonObject keyed => (keyed[kind] ?? keyed["*"]) is JsonArray list ? list.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) : null,
+        _ => null
+    };
+
+    /// <summary>
+    /// What a method's signature states to a designer: its parameters' types in order, less those the framework supplies (a
+    /// <c>CancellationToken</c>) and those typed by a function (a <c>Func&lt;T&gt;</c>, a callback), which no Parameter takes. Two
+    /// overloads of one stated signature are one operation to the model.
+    /// </summary>
+    internal string StatedSignature(MemberNode member)
+    {
+        var profile = ProfileOf(member);
+        var functions = (profile["functionTypes"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
+        return string.Join(", ", Stated(member).Where(x => x.Type is not { IsFunction: true } && (x.Type is null || !functions.Contains(x.Type.Name))).Select(x => x.Type?.Text ?? "?"));
+    }
+
+    /// <summary>The item a keyed collection holds (<c>Module</c> of an <c>IDictionary&lt;string, Module&gt;</c>), as the member's profile names them; null for any other type.</summary>
+    internal TypeRefNode? KeyedItem(MemberNode member, TypeRefNode type) => TypeComparer.KeyedItemOf(type, ProfileOf(member));
 
     /// <summary>Whether the designer names each of the element type's members uniquely, so only one of a type's overloads can be stated.</summary>
     internal bool UniqueNames(string designer, IElement element) => Convention(designer, element)?["uniqueNames"]?.GetValue<bool>() == true;
@@ -362,7 +408,7 @@ public sealed partial class DriftEngine
             .Select(x => (x.Subject.File!, x.Subject.Line!.Value))
             .ToHashSet();
         // A rule that takes another's id over keeps the choice that turned it on, unless it names its own.
-        var rules = StockOptInRules.All.Select(x => (Extension: "intent.core", Rule: x))
+        var rules = StockOptInRules.Own.Select(x => (Extension: "intent.core", Rule: x))
             .Concat(_extensions.SelectMany(x => x.OptInRules.Select(r => (Extension: x.Id, Rule: r))))
             .GroupBy(x => $"optin/{x.Rule.Id}")
             .ToDictionary(x => x.Key, x => (x.Last().Extension, x.Last().Rule, What: x.Select(r => r.Rule.What).LastOrDefault(w => w is not null)));

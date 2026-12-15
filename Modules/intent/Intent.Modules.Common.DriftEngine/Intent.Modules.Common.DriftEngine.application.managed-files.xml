@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="8b22dae3-4a19-4ceb-bfee-9b85b8622381">
-  <file path="../.gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path="../.gitignore" templateId="acb92375-21a1-490b-bc6a-5799b55e8938" />
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/AzureFunctionsProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/CSharpProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/FolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/GuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/JavaScriptProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/MustBeModelledModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/MustBeModelledModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/RootFolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
-  <file path="Api/RootFolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/RuleExceptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/RuleExceptionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/AzureFunctionsProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="14889bb1-7350-473e-b7c8-f738494f17b2" />
+  <file path="Api/CSharpProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="c16c137b-b7f7-483c-8a6f-589a24717178" />
+  <file path="Api/FolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="dfb624a8-a1c4-4710-b37a-005a8234f76a" />
+  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="4d95d53a-8855-4f35-aa82-e312643f5c5f" />
+  <file path="Api/GuardrailsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="c666d9bb-47d1-4c1f-b2d4-305df7bf2698" />
+  <file path="Api/JavaScriptProjectDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="3752e8d6-ac3c-4acb-ac84-6d74ee74b37e" />
+  <file path="Api/MustBeModelledModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+  <file path="Api/MustBeModelledModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="1c186abb-5e74-4f84-baba-827bbb30f13d" />
+  <file path="Api/RootFolderDriftRulesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" elementId="8543fa76-ebe6-4d0c-ab1f-300ee4500cbb" />
+  <file path="Api/RootFolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="07e7b690-a59d-4b72-8440-4308a121d32c" />
+  <file path="Api/RuleExceptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="008d7312-54f2-4cd5-afe1-cb4cbdebe38c" />
+  <file path="Api/RuleExceptionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="008d7312-54f2-4cd5-afe1-cb4cbdebe38c" />
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
-  <file path="FactoryExtensions/DriftEngineReporter.cs" deviationsHash="8217E7A9C24A61BAFEB7A06EA70DC8766EE98BCB2678AF618715A288CA4F0DA1" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/DriftEngineReporter.cs" deviationsHash="8217E7A9C24A61BAFEB7A06EA70DC8766EE98BCB2678AF618715A288CA4F0DA1" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d07782de-f1dc-422f-8a46-3cf013ed9901" />
   <file path="Intent.Common.DriftEngine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplatePartial.cs" deviationsHash="28A40EE8A2941240BC234ADD2397AC6DD5EE37FCC6FEBB62BDE98D0E46926694" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
-  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="modelers/Codebase Structure Extension.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
+  <file path="Intent.Modules.Common.DriftEngine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d45d7958-a4a0-4711-9e14-718e84d04a36" />
+  <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="0B0E2CACD3D1966F15BA1BFE4C9C52CE1FE5135663053ECADD625FD31BC45399" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="a522f599-129d-4f12-95ce-06cccfe8c011" />
+  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplatePartial.cs" deviationsHash="28A40EE8A2941240BC234ADD2397AC6DD5EE37FCC6FEBB62BDE98D0E46926694" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" elementId="367ff4d0-8634-4c9b-9988-972c269c5b06" />
+  <file path="Templates/ArchitectureGuidance/ArchitectureGuidanceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="367ff4d0-8634-4c9b-9988-972c269c5b06" />
+  <file path="modelers/Codebase Structure Extension.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="c7c5255f-74ba-4e57-9714-2630dba555d9" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

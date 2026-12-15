@@ -55,6 +55,61 @@ public class Invoice : Document
 }
 ```
 
+## data-contract-verified
+
+`OrderRow`, a Data Contract, generalizes `RowBase` through the Domain designer's Data Contract Generalization, and derives it in the code. The association is read as the data contract's `type.generalization`, as a Class's Generalization is.
+
+```json case
+{ "phase": 1, "kinds": ["type.generalization"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "row-base", "type": "Data Contract", "name": "RowBase" },
+          { "id": "order-row", "type": "Data Contract", "name": "OrderRow" }
+        ]
+      }],
+      "associations": [
+        { "id": "order-row-generalizes-row-base", "type": "Data Contract Generalization",
+          "source": { "element": "order-row" }, "target": { "element": "row-base" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Rows/Rows.cs
+namespace Shop.Domain.Rows;
+
+public class RowBase
+{
+}
+
+public class OrderRow : RowBase
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.generalization", "element": "order-row", "outcome": "verified", "expected": "RowBase", "actual": "RowBase" }
+  ],
+  "findings": [
+    { "rule": "engine/noVocabulary", "count": 0 }
+  ]
+}
+```
+
 ## contradicted-base-dropped
 
 The code's `Invoice` no longer derives `Document`. It has no base class, which contradicts the modelled Generalization.

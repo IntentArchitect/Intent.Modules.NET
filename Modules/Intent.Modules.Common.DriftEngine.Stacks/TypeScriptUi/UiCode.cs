@@ -398,10 +398,15 @@ internal static class UiCode
     /// never missing only when every route showing the page has it, and not as an optional one (<c>:id?</c>). The routes are
     /// the router's paths that show the page, in its own syntax (<c>/users/:id</c>).
     /// </summary>
+    /// <summary>A route parameter as the model writes it, anywhere in a segment: its name, then <c>?</c> when optional.</summary>
+    private static readonly Regex RouteParameter = new(@"\{\*?(\w+)(\?)?(?::[^}]*)?\}", RegexOptions.Compiled);
+
     public static ClaimReading RouterGivenNullable(ClaimContext context, string component, Span at, bool query, IReadOnlyCollection<string> routes)
     {
         var name = context.Element.Name;
-        List<string> without = query ? [] : routes.Where(x => !ModelRoute(x).Split('/').Any(s => s.StartsWith('{') && !s.EndsWith("?}", StringComparison.Ordinal) && Words(s) == Words(name))).ToList();
+        // A route has the parameter where {name} or :name is anywhere in a segment: ui-router joins a child's URL onto its
+        // parent's as written, so /tabs/{tabId} and changes-review are /tabs/{tabId}changes-review.
+        List<string> without = query ? [] : routes.Where(x => !RouteParameter.Matches(ModelRoute(x)).Any(m => m.Groups[2].Value != "?" && Words(m.Groups[1].Value) == Words(name))).ToList();
         var nullable = query || routes.Count == 0 || without.Count > 0;
         var actual = nullable ? "true" : "false";
         if (actual == context.Expected)

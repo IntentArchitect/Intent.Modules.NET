@@ -762,6 +762,383 @@ public class DocumentService(IDocumentRepository documents)
 }
 ```
 
+## receivers-typed-only-by-the-code
+
+What the code does to a Domain class, read for the model to state, is read only on receivers the code types: a declaration, a parameter, a field, a `new`, an in-scope method's declared return, a library method the engine knows, a lambda's parameter over a collection so typed. An adopted desktop backend's unchanged code had 70 Entity Actions asked for that aren't there, in three shapes. `Normalize` calls `System.IO.Path.GetFullPath(path)`: a namespace's static class, not the `Path` property `Mapping` holds its targets in. `ModeValue` looks a mode up in `agent.Options`, where `agent` is a library's and untyped, although `Catalog` has an `Options` list of `AcpMode`s. `Cached` asks a cache of modes to get or add one, which reads it. None is an Entity Action. `Export` makes an `OutputFile` and hands it to its repository: still a create, reported where it is made.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Agent.Domain",
+        "elements": [
+          { "id": "mapped-path-target", "type": "Class", "name": "MappedPathTarget" },
+          { "id": "acp-mode", "type": "Class", "name": "AcpMode" },
+          { "id": "output-file", "type": "Class", "name": "OutputFile" },
+          { "id": "output-files", "type": "Repository", "name": "IOutputFileRepository", "typeRef": { "element": "output-file" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Agent.Application",
+        "elements": [
+          { "id": "workspace", "type": "Service", "name": "WorkspaceService",
+            "children": [
+              { "id": "normalize", "type": "Operation", "name": "Normalize", "typeRef": { "type": "string" },
+                "children": [ { "id": "normalize-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "mode-value", "type": "Operation", "name": "ModeValue", "typeRef": { "type": "string", "nullable": true },
+                "children": [ { "id": "mode-value-agent", "type": "Parameter", "name": "agent", "typeRef": { "type": "object" } } ] },
+              { "id": "cached", "type": "Operation", "name": "Cached", "typeRef": { "type": "string" },
+                "children": [ { "id": "cached-key", "type": "Parameter", "name": "key", "typeRef": { "type": "string" } } ] },
+              { "id": "export", "type": "Operation", "name": "Export",
+                "children": [ { "id": "export-name", "type": "Parameter", "name": "name", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Model.cs
+namespace Agent.Domain;
+
+public class MappedPathTarget
+{
+    public string Path { get; set; } = "";
+}
+
+public class Mapping
+{
+    public List<MappedPathTarget> Path { get; } = [];
+}
+
+public class AcpMode
+{
+    public string Id { get; set; } = "";
+}
+
+public class Catalog
+{
+    public List<AcpMode> Options { get; } = [];
+}
+
+public class OutputFile
+{
+    public OutputFile(string name) => Name = name;
+
+    public string Name { get; }
+}
+
+public interface IOutputFileRepository
+{
+    void Add(OutputFile file);
+}
+```
+
+```csharp file src/Application/WorkspaceService.cs
+using System.Collections.Concurrent;
+using Agent.Domain;
+
+namespace Agent.Application;
+
+public class WorkspaceService(IOutputFileRepository files)
+{
+    private readonly ConcurrentDictionary<string, AcpMode> _modes = new();
+
+    public string Normalize(string path)
+    {
+        return System.IO.Path.GetFullPath(path).TrimEnd('/');
+    }
+
+    public string? ModeValue(Acp.Sdk.IAcpAgent agent)
+    {
+        var mode = agent.Options.FirstOrDefault(o => o.Id == "mode");
+        return mode?.Id;
+    }
+
+    public string Cached(string key)
+    {
+        return _modes.GetOrAdd(key, k => new AcpMode { Id = k }).Id;
+    }
+
+    public void Export(string name)
+    {
+        var file = new OutputFile(name);
+        files.Add(file);
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/WorkspaceService.cs:28", "messageContains": "`Export` creates `OutputFile`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
+## receivers-typed-only-by-the-code-in-every-language
+
+The same shapes in TypeScript, Java and Python, each a service of its own: a library's static path call (`path.resolve`, `Paths.get`, `os.path.abspath`), a lookup in an untyped receiver's `options` that a Domain class's `options` shares a name with, and a call of a method only the Domain class has, made on that lookup's untyped result. None is an Entity Action: only a receiver the code types is the entity.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions", "intent.java", "intent.python"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Agent.Domain",
+        "elements": [
+          { "id": "acp-mode", "type": "Class", "name": "AcpMode" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Agent.Application",
+        "elements": [
+          { "id": "ts-modes", "type": "Service", "name": "TsModes",
+            "children": [ { "id": "ts-resolve", "type": "Operation", "name": "resolve", "children": [ { "id": "ts-resolve-agent", "type": "Parameter", "name": "agent", "typeRef": { "type": "object" } } ] } ] },
+          { "id": "java-modes", "type": "Service", "name": "JavaModes",
+            "children": [ { "id": "java-resolve", "type": "Operation", "name": "resolve", "children": [ { "id": "java-resolve-agent", "type": "Parameter", "name": "agent", "typeRef": { "type": "object" } } ] } ] },
+          { "id": "python-modes", "type": "Service", "name": "PythonModes",
+            "children": [ { "id": "python-resolve", "type": "Operation", "name": "resolve", "children": [ { "id": "python-resolve-agent", "type": "Parameter", "name": "agent", "typeRef": { "type": "object" } } ] } ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/ts/domain.ts
+export class AcpMode {
+    id = "";
+
+    activate(): void {}
+}
+
+export class Catalog {
+    options: AcpMode[] = [];
+}
+```
+
+```typescript file src/ts/ts-modes.ts
+import * as path from "path";
+
+export class TsModes {
+    resolve(agent: any): string {
+        const mode = agent.options.find((o: any) => o.id === "mode");
+        mode.activate();
+        return path.resolve(mode.id);
+    }
+}
+```
+
+```java file src/java/agent/AcpMode.java
+package agent;
+
+public class AcpMode {
+    public String id;
+
+    public void activate() {
+    }
+}
+```
+
+```java file src/java/agent/Catalog.java
+package agent;
+
+import java.util.List;
+
+public class Catalog {
+    public List<AcpMode> options;
+}
+```
+
+```java file src/java/agent/JavaModes.java
+package agent;
+
+import java.nio.file.Paths;
+
+public class JavaModes {
+    public String resolve(Object agent) {
+        var mode = ((com.acp.Agent) agent).options.stream().filter(o -> o.id.equals("mode")).findFirst().orElseThrow();
+        mode.activate();
+        return Paths.get(mode.id).toAbsolutePath().toString();
+    }
+}
+```
+
+```python file src/python/agent/domain.py
+class AcpMode:
+    def __init__(self) -> None:
+        self.id = ""
+
+    def activate(self) -> None:
+        pass
+
+
+class Catalog:
+    def __init__(self) -> None:
+        self.options: list[AcpMode] = []
+```
+
+```python file src/python/agent/python_modes.py
+import os
+
+
+class PythonModes:
+    def resolve(self, agent):
+        mode = next(o for o in agent.options if o.id == "mode")
+        mode.activate()
+        return os.path.abspath(mode.id)
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
+## java-receivers-typed-through-library-results
+
+`cancelOrder` loads an `Order` and saves it back through a repository it fetches from Spring's container by its class (`context.getBean(OrderRepository.class)`), unwrapping the `Optional` the repository's `findById` returns with `get()`. The container gives what it is asked for, and an `Optional<Order>`'s `get()` an `Order`, so the code types every receiver: it updates `Order`, which no Update Entity Action states.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions", "intent.java", "intent.springmvc", "intent.jpa"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "eShop.Domain",
+        "elements": [
+          { "id": "order", "type": "Class", "name": "Order" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "eShop.Backend",
+        "elements": [
+          { "id": "orders-controller", "type": "Service", "name": "OrdersController",
+            "children": [
+              { "id": "cancel-order", "type": "Operation", "name": "CancelOrder",
+                "children": [ { "id": "cancel-order-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "guid" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "eShop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/eshop/backend/domain/Order.java
+package com.eshop.backend.domain;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+import java.util.UUID;
+
+@Entity
+public class Order {
+    @Id
+    private UUID id;
+
+    private String status;
+
+    public void cancel() {
+        this.status = "Cancelled";
+    }
+}
+```
+
+```java file src/main/java/com/eshop/backend/domain/OrderRepository.java
+package com.eshop.backend.domain;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface OrderRepository extends JpaRepository<Order, UUID> {
+    Optional<Order> findById(UUID id);
+}
+```
+
+```java file src/main/java/com/eshop/backend/api/OrdersController.java
+package com.eshop.backend.api;
+
+import com.eshop.backend.domain.OrderRepository;
+import org.springframework.context.ApplicationContext;
+
+import java.util.UUID;
+
+public class OrdersController {
+    private final ApplicationContext context;
+
+    public OrdersController(ApplicationContext context) {
+        this.context = context;
+    }
+
+    public void cancelOrder(UUID orderId) {
+        var order = context.getBean(OrderRepository.class).findById(orderId).get();
+        order.cancel();
+        context.getBean(OrderRepository.class).save(order);
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`CancelOrder` updates `Order` in the code" },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
 ## in-memory-objects-arent-created
 
 An object made with `new` only exists in memory until data access is handed it (user decision, 2026-12-11). `Describe` builds an `Order` and an `Agent` and adds the agent to a list of its own, to describe them: it creates neither. `Place` builds an `Order` and adds it to the orders repository: it creates one, reported where it makes it.
@@ -863,7 +1240,7 @@ public class OrderService(IOrderRepository orders)
 
 ## held-names-read-from-accesses-only
 
-A method that names a property of the code's own holding a Domain class reads it, as a cast of a context's `DbSet` does; the text doesn't say whose property it names, so only what every property of the name holds counts, and a call is no access. `Notify` calls a library's `Groups(id)` and reads `board.Items`, where `Board.Groups` holds `Group`s and both `Board.Items` and `Basket.Items` hold different things: it reads none of them. `Count` reads `board.Cards`, which only `Board` has, holding `Card`s: it only reads, and is reported for querying `Card`.
+A method reads a property of the code's own holding a Domain class where the code types the path to it, as a cast of a context's `DbSet` does; a name the text accesses on a value the code doesn't type isn't enough, and a call is no access. `Notify` calls a library's `Groups(id)`, which reads no `Board.Groups`, and reads `board.Items` of its `Board` parameter, holding `Item`s: it only reads, and is reported for querying `Item`, though `Basket.Items` holds `Line`s. `Count` reads `board.Cards`, holding `Card`s: reported for querying `Card`. `Total` reads `Items` of a `dynamic` value, which the code doesn't type: no read of `Item` or `Line`.
 
 ```json case
 { "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
@@ -891,7 +1268,9 @@ A method that names a property of the code's own holding a Domain class reads it
             "children": [
               { "id": "notify", "type": "Operation", "name": "Notify",
                 "children": [ { "id": "notify-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] },
-              { "id": "count", "type": "Operation", "name": "Count", "typeRef": { "type": "int" } }
+              { "id": "count", "type": "Operation", "name": "Count", "typeRef": { "type": "int" } },
+              { "id": "total", "type": "Operation", "name": "Total", "typeRef": { "type": "int" },
+                "children": [ { "id": "total-basket", "type": "Parameter", "name": "basket", "typeRef": { "type": "object" } } ] }
             ] }
         ]
       }]
@@ -950,6 +1329,8 @@ public class BoardNotifier(IHubContext<BoardHub> hub, Board board)
     }
 
     public int Count() => board.Cards.Count;
+
+    public int Total(dynamic basket) => basket.Items.Count;
 }
 
 public class BoardHub : Hub { }
@@ -958,8 +1339,9 @@ public class BoardHub : Hub { }
 ```json expect
 {
   "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/BoardNotifier.cs:8", "messageContains": "`Notify` only reads, querying `Item`" },
     { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/BoardNotifier.cs:14", "messageContains": "`Count` only reads, querying `Card`" },
-    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+    { "rule": "optin/unmodelled.entityAction", "count": 2 }
   ]
 }
 ```

@@ -97,9 +97,13 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
             x => (IReadOnlySet<string>)x.Value!.AsArray().Select(name => name!.GetValue<string>()).ToHashSet(StringComparer.Ordinal));
         // A model may say where Intent resolves a Codebase Structure element's folder, as a project's Relative Location does.
         var folderPaths = (input.Model["folderPaths"] as JsonObject)?.ToDictionary(x => x.Key, x => x.Value!.GetValue<string>()) ?? new Dictionary<string, string>();
+        // A model may say its references aren't handed to the engine ("referencesInjected": false), as in a Software Factory run,
+        // where Intent gives a designer only its own packages: the engine reaches them through what the model points into.
+        var injected = input.Model["referencesInjected"]?.GetValue<bool>() ?? true;
         var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions)
         {
-            References = references, KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode, FolderPaths = folderPaths
+            References = injected ? references : new Dictionary<string, IReadOnlyList<Intent.Metadata.Models.IPackage>>(),
+            KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode, FolderPaths = folderPaths
         });
         return JsonSerializer.SerializeToNode(result, Options)!;
     }

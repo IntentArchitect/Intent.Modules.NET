@@ -17,6 +17,8 @@ public sealed class FastApiExtension : IDriftExtension
 {
     public string Id => "intent.fastapi";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["python"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new FastApiReader()];
 
     public IEnumerable<IMemberRefiner> Refiners { get; } = [new FastApiParameters()];

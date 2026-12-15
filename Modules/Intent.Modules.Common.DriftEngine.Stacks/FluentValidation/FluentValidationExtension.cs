@@ -19,6 +19,8 @@ public sealed class FluentValidationExtension : IDriftExtension
 
     public string Id => "intent.fluentvalidation";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<Pack> Packs { get; } = [StockExtensions.LoadPack("intent.fluentvalidation")];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new FieldValidations(), new EntityConstraints()];

@@ -290,6 +290,89 @@ public class OrderViewModel
 }
 ```
 
+## told-apart-by-the-casing-of-its-path-or-file
+
+A component library keeps a `Badge` in `ui/Badge.tsx` and an older one in `legacy/badge.tsx`, and a `Chip` in each too. The model places neither component by a folder. `Chip`'s Implementation Path is `Chip.tsx`, which both files end with when case is ignored; the file of the Path's own casing is it. `Badge` has no path: of the files named for it, the one of its name's casing is it, as two files whose names differ only in case are two files. `SpawnParameters` is declared once in each of two services' files, and nothing the model states, nor either file's name, separates them, so it stays ambiguous, naming both.
+
+```json case
+{ "phase": 6, "cases": ["engine/ambiguous"], "requirements": ["R5", "R43"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "client-app", "type": "User Interface Package",
+        "elements": [
+          { "id": "badge", "type": "Component", "name": "Badge" },
+          { "id": "chip", "type": "Component", "name": "Chip", "stereotypes": { "Implementation": { "Path": "Chip.tsx" } } },
+          { "id": "spawn-parameters", "type": "Contract", "name": "SpawnParameters" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client-app", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```tsx file src/ui/Badge.tsx
+export function Badge({ text }: { text: string }) {
+    return <span className="badge">{text}</span>;
+}
+```
+
+```tsx file src/legacy/badge.tsx
+export function Badge({ text }: { text: string }) {
+    return <b>{text}</b>;
+}
+```
+
+```tsx file src/ui/Chip.tsx
+export function Chip({ text }: { text: string }) {
+    return <span className="chip">{text}</span>;
+}
+```
+
+```tsx file src/legacy/chip.tsx
+export function Chip({ text }: { text: string }) {
+    return <i>{text}</i>;
+}
+```
+
+```typescript file src/services/file-comparer-service.ts
+interface SpawnParameters {
+    command: string;
+}
+
+export function compare(parameters: SpawnParameters): string {
+    return parameters.command;
+}
+```
+
+```typescript file src/services/open-file-in-ide-service.ts
+interface SpawnParameters {
+    command: string;
+}
+
+export function open(parameters: SpawnParameters): string {
+    return parameters.command;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "badge", "outcome": "verified", "at": "src/ui/Badge.tsx:1" },
+    { "kind": "type.exists", "element": "chip", "outcome": "verified", "at": "src/ui/Chip.tsx:1" },
+    { "kind": "type.exists", "element": "spawn-parameters", "outcome": "cantVerify", "reason": "ambiguous" }
+  ]
+}
+```
+
 ## partial-type-is-one-type
 
 `Order` is declared in two files, as the two parts of one partial class. That is one type, not two candidates: the type claim is verified, and the operation in the second part is found in it.

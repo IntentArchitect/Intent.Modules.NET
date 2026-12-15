@@ -3103,3 +3103,311 @@ public class Queue
   ]
 }
 ```
+
+## services-members-no-construct-states
+
+An adopted desktop backend's Services designer was asked for members no construct of it can state. `MetadataService` holds a `const` message name and a static `Default`, and a Services Operation is never static; `RunDesignerQueryTool.NAME` beside its `Name` is one such constant. `GetMetadataExtensions` is a static class of extension methods, which add to another type. `Load(string id)` is modelled, so its overloads that state the same signature to the model, one taking a `CancellationToken` more, one a callback, aren't asked for. A Services Operation may declare generic types, so the generic `Find<T>` is still asked for, as is `Count`, a method the model leaves out.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Agent.Services",
+        "elements": [
+          { "id": "metadata-service", "type": "Service", "name": "MetadataService",
+            "children": [
+              { "id": "metadata-service-load", "type": "Operation", "name": "Load",
+                "children": [ { "id": "metadata-service-load-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Services/MetadataService.cs
+namespace Agent.Services;
+
+public class MetadataService
+{
+    public const string NAME = "metadata";
+
+    public static MetadataService Default { get; } = new();
+
+    public void Load(string id)
+    {
+    }
+
+    public void Load(string id, CancellationToken cancellationToken)
+    {
+    }
+
+    public void Load(string id, Func<string, bool> filter)
+    {
+    }
+
+    public T? Find<T>(string id) => default;
+
+    public int Count() => 0;
+}
+
+public static class GetMetadataExtensions
+{
+    public static string Describe(this MetadataService service) => "";
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`MetadataService.Find`" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`MetadataService.Count`" },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
+## domain-members-no-construct-states
+
+A Domain Data Contract's attributes take no Class, so `SettingsTemplate.AdditionalSettings`, a list of the entity `SettingsGroup`, can't be stated on it. `OutputCache.Groups` holds entities by a key, which no Attribute or association states, and its `Save` takes a Repository, which no Parameter is typed by. A Domain Service's members are never static. `OutputCache.Prune`, taking an `int`, is asked for.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Agent.Domain",
+        "elements": [
+          { "id": "settings-group", "type": "Class", "name": "SettingsGroup" },
+          { "id": "output-cache", "type": "Class", "name": "OutputCache" },
+          { "id": "settings-template", "type": "Data Contract", "name": "SettingsTemplate" },
+          { "id": "settings-repository", "type": "Repository", "name": "SettingsRepository" },
+          { "id": "settings-lookup", "type": "Domain Service", "name": "SettingsLookup" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Model.cs
+namespace Agent.Domain;
+
+public class SettingsGroup
+{
+}
+
+public class OutputCache
+{
+    public IDictionary<string, SettingsGroup> Groups { get; } = new Dictionary<string, SettingsGroup>();
+
+    public void Save(SettingsRepository repository)
+    {
+    }
+
+    public void Prune(int keep)
+    {
+    }
+}
+
+public class SettingsTemplate
+{
+    public List<SettingsGroup> AdditionalSettings { get; set; } = [];
+}
+
+public class SettingsRepository
+{
+}
+
+public class SettingsLookup
+{
+    public static SettingsLookup Instance { get; } = new();
+
+    public static string Folder(string root) => root;
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`OutputCache.Prune`" },
+    { "rule": "optin/unmodelled.member", "count": 1 }
+  ]
+}
+```
+
+## domain-member-typed-by-another-applications-class
+
+A packaging tool's Domain models its install request as a Data Contract, and works on the backend's persisted module configuration, which the backend's Domain models as Classes: its Domain Service's `Install` takes one, so the model points into the backend's package, the only way a Software Factory run reaches it. `ModuleToInstall.Settings` is typed by the backend's Class `ModuleInstallationSettings`, which no Data Contract attribute can be typed by, so it isn't asked for. `ModuleToInstall.Version`, a `string`, is, and so is `Tags`, a `List<string>`: the backend's `ModuleStore` has an operation named `List`, but an operation is no type. An adoption had eight such members asked for.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain"], "language": "csharp" }
+```
+
+```json model
+{
+  "referencesInjected": false,
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Packager.Domain",
+        "elements": [
+          { "id": "module-to-install", "type": "Data Contract", "name": "ModuleToInstall" },
+          { "id": "module-installer", "type": "Domain Service", "name": "ModuleInstaller",
+            "children": [
+              { "id": "install", "type": "Operation", "name": "Install",
+                "children": [ { "id": "install-configuration", "type": "Parameter", "name": "configuration", "typeRef": { "element": "module-configuration" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Packager", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  },
+  "references": {
+    "Domain": {
+      "packages": [{
+        "id": "backend-persistence", "name": "Backend.Persistence",
+        "elements": [
+          { "id": "module-configuration", "type": "Class", "name": "ModuleConfigurationPersistable" },
+          { "id": "installation-settings", "type": "Class", "name": "ModuleInstallationSettings" },
+          { "id": "module-store", "type": "Domain Service", "name": "ModuleStore",
+            "children": [ { "id": "module-store-list", "type": "Operation", "name": "List" } ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Packager/ModuleToInstall.cs
+using Backend.Persistence;
+
+namespace Packager.Domain;
+
+public class ModuleToInstall
+{
+    public ModuleInstallationSettings Settings { get; private set; }
+
+    public string Version { get; set; }
+
+    public List<string> Tags { get; set; } = [];
+}
+
+public class ModuleInstaller
+{
+    public void Install(ModuleConfigurationPersistable configuration)
+    {
+    }
+}
+```
+
+```csharp file src/Backend/Persistence.cs
+namespace Backend.Persistence;
+
+public class ModuleConfigurationPersistable
+{
+}
+
+public class ModuleInstallationSettings
+{
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`ModuleToInstall.Version`" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`ModuleToInstall.Tags`" },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
+## ui-members-typed-by-functions-shapes-and-promises
+
+A User Interface Property is a value the component holds: never a callback, an object type written in place, or a pending result. `TerminalPanel`'s `onResize`, `layout` and `loading` aren't asked for; `title`, a string, is.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "terminal-panel", "type": "Component", "name": "TerminalPanel" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/terminal/terminal-panel.ts
+export class TerminalPanel {
+    title: string = "";
+
+    onResize?: (width: number) => void;
+
+    layout: { rows: number; columns: number } = { rows: 0, columns: 0 };
+
+    loading: Promise<void> | null = null;
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`TerminalPanel.title`" },
+    { "rule": "optin/unmodelled.member", "count": 1 }
+  ]
+}
+```

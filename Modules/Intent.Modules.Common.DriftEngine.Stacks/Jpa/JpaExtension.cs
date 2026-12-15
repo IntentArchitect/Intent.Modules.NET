@@ -13,6 +13,8 @@ public sealed class JpaExtension : IDriftExtension
 {
     public string Id => "intent.jpa";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["java"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new JpaDetector()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new JpaClaims()];

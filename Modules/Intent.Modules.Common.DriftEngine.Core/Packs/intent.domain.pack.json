@@ -47,6 +47,7 @@
         { "kind": "type.exists", "for": { "element": "Domain Service" }, "value": "self", "bindings": { "Name": "name" }, "own": ["Name"], "source": "the domain service" },
         { "kind": "type.exists", "for": { "element": "Data Contract" }, "value": "self", "bindings": { "Name": "name" }, "own": ["Name"], "source": "the data contract" },
         { "kind": "type.kind", "for": { "element": "Data Contract" }, "dependsOn": "type.exists", "source": "the element type" },
+        { "kind": "type.generalization", "for": { "element": "Data Contract" }, "value": "join(map(where(associations('Data Contract Generalization'), isTarget), type.name), ', ')", "dependsOn": "type.exists", "source": "the data contract's Generalization" },
         { "kind": "type.exists", "for": { "element": "Repository" }, "value": "self", "bindings": { "Name": "name" }, "own": ["Name"], "source": "the repository" },
         { "kind": "repository.entity", "for": { "element": "Repository", "where": "exists(type.name)" }, "value": "type", "dependsOn": "type.exists", "source": "the repository's type" },
         { "kind": "repository.implementation", "for": { "element": "Repository" }, "value": "self", "dependsOn": "type.exists", "source": "the repository" }
@@ -60,13 +61,13 @@
     "Domain": {
       "designer": "Domain",
       "types": {
-        "Class": { "typeKinds": ["class", "record"], "states": ["property", "field", "constructor", "method"], "statics": ["method"], "typeParameters": true },
+        "Class": { "typeKinds": ["class", "record"], "states": ["property", "field", "constructor", "method"], "statics": ["method"], "typeParameters": true, "memberTypes": { "parameter": ["Enum", "Class", "Type-Definition", "Data Contract", "Value Object", "Domain Event"] } },
         "Enum": { "typeKinds": ["enum", "typeAlias"], "states": ["enumMember"] },
-        "Domain Event": { "typeKinds": ["class", "record"], "states": ["property", "field"], "typeParameters": false },
-        "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": false },
-        "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"], "typeParameters": false },
-        "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "typeParameters": false },
-        "Data Contract": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "typeParameters": true }
+        "Domain Event": { "typeKinds": ["class", "record"], "states": ["property", "field"], "statics": [], "typeParameters": false },
+        "Value Object": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "statics": [], "typeParameters": false },
+        "Repository": { "typeKinds": ["interface", "class", "module"], "states": ["method"], "statics": [], "typeParameters": false, "memberTypes": { "parameter": ["Enum", "Class", "Type-Definition", "Data Contract", "Value Object", "Domain Event"] } },
+        "Domain Service": { "typeKinds": ["class", "interface", "module"], "states": ["method"], "statics": [], "typeParameters": false, "memberTypes": { "parameter": ["Enum", "Class", "Type-Definition", "Data Contract", "Value Object", "Domain Event"] } },
+        "Data Contract": { "typeKinds": ["class", "record", "struct"], "states": ["property", "field"], "statics": [], "typeParameters": true, "memberTypes": { "property": ["Enum", "Type-Definition", "Data Contract", "Value Object"], "field": ["Enum", "Type-Definition", "Data Contract", "Value Object"] } }
       }
     }
   }

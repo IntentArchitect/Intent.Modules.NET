@@ -20,6 +20,8 @@ public sealed class ThymeleafExtension : IDriftExtension
 {
     public string Id => "intent.thymeleaf";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["java", "thymeleaf"];
+
     public IEnumerable<ILanguage> Languages { get; } = [new ThymeleafLanguage()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new ThymeleafRoutes()];

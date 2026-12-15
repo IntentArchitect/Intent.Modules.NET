@@ -16,6 +16,8 @@ public sealed class VueExtension : IDriftExtension
 {
     public string Id => "intent.vue";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript", "vue-markdown"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Components(), new Members(), new VueLinks(), new VueRegions()];
 }
 

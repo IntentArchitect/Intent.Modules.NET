@@ -19,6 +19,8 @@ public sealed class ReactExtension : IDriftExtension
 {
     public string Id => "intent.react";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Components(), new Members(), new CallbackProps(), new ReactLinks(), new ContextStores()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new ComponentMembers()];

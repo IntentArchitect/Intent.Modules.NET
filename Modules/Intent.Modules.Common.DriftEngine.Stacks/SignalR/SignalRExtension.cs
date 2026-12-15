@@ -19,6 +19,8 @@ public sealed class SignalRExtension : IDriftExtension
 {
     public string Id => "intent.signalr";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new HubInvocations(), new ClientMethods()];
 }
 

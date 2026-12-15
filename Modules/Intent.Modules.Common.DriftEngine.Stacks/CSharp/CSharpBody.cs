@@ -111,6 +111,14 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 })
                 .ToList(),
             Changes = inside.Select(Changed).OfType<ExpressionSyntax>().Select(Normalise).ToList(),
+            // Each property or field path the code types, read where written: board.Cards of a Board parameter is a List<Card>.
+            // Not a call's name (board.Clear()), nor what an assignment sets. Worked out only when asked.
+            ReadsOf = () => inside.OfType<MemberAccessExpressionSyntax>()
+                .Where(x => !(x.Parent is InvocationExpressionSyntax invoked && invoked.Expression == x)
+                            && !(x.Parent is AssignmentExpressionSyntax assigned && assigned.Left == x))
+                .Select(x => Value(x, x.SpanStart, sourced: false))
+                .Where(x => x.IsKnown)
+                .ToList(),
             // An expression body that throws (=> throw new NotSupportedException()) returns nothing.
             Returns = returned is ThrowExpressionSyntax ? []
                 : returned is not null ? [Value(returned, returned.SpanStart)]
@@ -242,7 +250,11 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
 
         var receiverType = receiver is null ? Unknown : TypesOf(receiver, before, depth);
         var typed = receiverType is { Known: true, Types: [var only] } ? only : null;
-        var written = receiver is null ? null : Normalise(Unsuppressed(receiver));
+        // The .Value of _conversation?.Value.Record(...) is written from what the ?. is applied to: _conversation?.Value.
+        var written = receiver is null ? null
+            : receiver is MemberBindingExpressionSyntax bound && bound.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>() is { } conditional
+                ? $"{Normalise(conditional.Expression)}?{Normalise(bound)}"
+                : Normalise(Unsuppressed(receiver));
         return (name, written, typed, graph.Targets(name, written, typed, arguments, owner));
     }
 
@@ -842,18 +854,25 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             {
                 // A property path through in-scope types: services.Mediator is OrderServices' Mediator; and a static member
                 // through its type's name: TeamWorkItemStore.Current.
+                // A well-known wrapper's property is what it holds: _orders.Value of a Lazy<IOrders> is an IOrders.
                 var (types, known) = TypesOf(access.Expression, before, depth + 1);
                 return known && types is [var only] && graph.TypeFor(only, owner) is { } type ? FieldOf(type, access.Name.Identifier.Text)
+                    : known && types is [var wrapper] && LibraryResults.Property(wrapper, access.Name.Identifier.Text) is { } held ? ([held], true)
                     : !known && NamedType(access.Expression, before) is { } declaring ? FieldOf(declaring, access.Name.Identifier.Text)
                     : Unknown;
             }
             // a?.M() is M()'s result, and a?.P a's P, when a isn't null: no deeper than a.M() and a.P.
             case ConditionalAccessExpressionSyntax conditional when depth < MaxDepth:
                 return Invoked(conditional) is { } invoked ? TypesOf(invoked, before, depth)
-                    : conditional.WhenNotNull is MemberBindingExpressionSyntax binding && TypesOf(conditional.Expression, before, depth + 1) is { Known: true, Types: [var held] }
-                      && graph.TypeFor(held, owner) is { } holder
-                        ? FieldOf(holder, binding.Name.Identifier.Text)
-                        : Unknown;
+                    : conditional.WhenNotNull is MemberBindingExpressionSyntax whenNotNull ? TypesOf(whenNotNull, before, depth)
+                    : Unknown;
+            // The .P of a?.P.M(): a's P, a call's receiver after the ?.
+            case MemberBindingExpressionSyntax binding when depth < MaxDepth
+                                                            && binding.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>() is { } conditional
+                                                            && TypesOf(conditional.Expression, before, depth + 1) is { Known: true, Types: [var on] }:
+                return graph.TypeFor(on, owner) is { } holder ? FieldOf(holder, binding.Name.Identifier.Text)
+                    : LibraryResults.Property(on, binding.Name.Identifier.Text) is { } wrapped ? ([wrapped], true)
+                    : Unknown;
             default:
                 return Unknown;
         }

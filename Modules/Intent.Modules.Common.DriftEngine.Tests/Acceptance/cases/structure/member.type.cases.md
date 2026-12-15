@@ -1727,6 +1727,126 @@ export function ProductCard({ productId, onSelected }) {
 }
 ```
 
+## typescript-initialised-property-untyped
+
+An Electron client's IPC messages are classes in a TypeScript namespace: each takes its data as constructor parameter properties and names itself in an initialised property, `eventIdentifier = "BrowserViewFocusedEvent"`, with no annotation. The model types `eventIdentifier` as `string`, as the initialiser states it. TypeScript infers the type the code leaves out, so the claim is can't verify, `unresolved`, with no finding of its own: the property is never typed as the class that holds it, or as the class its value names. `url`, annotated, verifies. Reproduced from an adoption's real file, which a fact extraction was taken to read as typed `IpcEvents.BrowserViewFocusedEvent`; the engine read it as here.
+
+```json case
+{ "phase": 6, "kinds": ["member.type"], "cases": ["engine/unresolved", "engine/notStated"], "requirements": ["R2", "R35"], "packs": ["intent.core", "intent.services", "intent.ui", "intent.messaging"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "events", "name": "Client.Messages", "type": "Eventing Package",
+        "elements": [
+          { "id": "focused", "type": "Message", "name": "BrowserViewFocusedEvent",
+            "children": [
+              { "id": "focused-url", "type": "Property", "name": "url", "typeRef": { "type": "string" } },
+              { "id": "focused-event-identifier", "type": "Property", "name": "eventIdentifier", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "wwwroot/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file wwwroot/App/Services/Ipc/IpcEvents.ts
+namespace IpcEvents {
+
+    export interface IIpcEvent {
+        eventIdentifier: string;
+    }
+
+    export class BrowserViewFocusedEvent implements IIpcEvent {
+        constructor(
+            public url: string,
+        ) { }
+
+        eventIdentifier = "BrowserViewFocusedEvent";
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "focused-url", "outcome": "verified", "at": "wwwroot/App/Services/Ipc/IpcEvents.ts:9" },
+    { "kind": "member.type", "element": "focused-event-identifier", "outcome": "cantVerify", "reason": "unresolved", "at": "wwwroot/App/Services/Ipc/IpcEvents.ts:12" }
+  ],
+  "findings": [
+    { "rule": "claim/member.type", "count": 0 }
+  ]
+}
+```
+
+## typescript-literal-alias-repeated-union-and-object-alias
+
+A terminal request's `kind` is typed by a named alias of string literals, `TerminalSessionKind`, which another file's namespace exports, and the model types it `string`: the alias's target is compared, and a `string` over a string-literal union is less precise, but true. `label` is written `string | null | string`, a union repeating a member, which is `string | null`. The request itself is an object type alias, `type TerminalRequest = { ... }`, which a DTO may be, as a UI Contract may. An adoption reported each of the three: an alias compared by its name, a repeated member never collapsed, and an object alias failing the DTO's kind.
+
+```json case
+{ "phase": 1, "kinds": ["member.type", "type.kind"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Terminals",
+        "elements": [
+          { "id": "terminal-request", "type": "DTO", "name": "TerminalRequest",
+            "children": [
+              { "id": "terminal-request-kind", "type": "DTO-Field", "name": "kind", "typeRef": { "type": "string" } },
+              { "id": "terminal-request-label", "type": "DTO-Field", "name": "label", "typeRef": { "type": "string", "nullable": true } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/terminals/kinds.ts
+namespace Terminals {
+    export type TerminalSessionKind = "shell" | "task";
+}
+```
+
+```typescript file src/terminals/requests.ts
+namespace Terminals {
+    export type TerminalRequest = {
+        kind: TerminalSessionKind;
+        label: string | null | string;
+    };
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.kind", "element": "terminal-request", "outcome": "verified", "actual": "typeAlias" },
+    { "kind": "member.type", "element": "terminal-request-kind", "outcome": "verified", "at": "src/terminals/requests.ts:3" },
+    { "kind": "member.type", "element": "terminal-request-label", "outcome": "verified", "at": "src/terminals/requests.ts:4" }
+  ],
+  "findings": [
+    { "rule": "claim/member.type", "count": 0 },
+    { "rule": "claim/type.kind", "count": 0 }
+  ]
+}
+```
+
 ## jsx-component-members-untyped-renamed
 
 The prop is renamed in the code: a type the code doesn't state never hides a member that isn't there, which is the member's own finding.

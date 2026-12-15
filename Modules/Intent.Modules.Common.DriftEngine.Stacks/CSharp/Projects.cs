@@ -16,6 +16,8 @@ public sealed class ProjectsExtension : IDriftExtension
 {
     public string Id => "intent.projects";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<KindDefinition> Kinds => [new KindDefinition(Projects.Kind, "project", ValueType: "presence", Comparer: "presence", Existence: true)];
 
     public IEnumerable<IClaimSource> ClaimSources => [new ProjectExistsSource()];

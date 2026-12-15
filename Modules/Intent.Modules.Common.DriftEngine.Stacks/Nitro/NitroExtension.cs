@@ -18,6 +18,8 @@ public sealed class NitroExtension : IDriftExtension
 {
     public string Id => "intent.nitro";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript"];
+
     public IEnumerable<IMemberRefiner> Refiners { get; } = [new NitroParameters()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new NitroClaims()];

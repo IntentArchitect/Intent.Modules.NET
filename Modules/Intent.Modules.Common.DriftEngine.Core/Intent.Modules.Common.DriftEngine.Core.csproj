@@ -21,6 +21,8 @@
     <InternalsVisibleTo Include="Intent.Modules.Common.DriftEngine.Tests" />
     <!-- The 2.0.0-pre.0 migration matches a rule's Filter as the engine does (GlobLine). -->
     <InternalsVisibleTo Include="Intent.Modules.Common.DriftEngine" />
+    <!-- The stock extensions list their opt-in rules among the stock ones (StockOptInRules). -->
+    <InternalsVisibleTo Include="Intent.Modules.Common.DriftEngine.Stacks" />
   </ItemGroup>
 
 </Project>

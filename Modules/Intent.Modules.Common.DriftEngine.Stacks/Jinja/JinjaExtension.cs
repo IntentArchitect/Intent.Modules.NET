@@ -20,6 +20,8 @@ public sealed class JinjaExtension : IDriftExtension
 {
     public string Id => "intent.jinja";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["python", "jinja"];
+
     public IEnumerable<ILanguage> Languages { get; } = [new JinjaLanguage()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new JinjaPageParameters()];

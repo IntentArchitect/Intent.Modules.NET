@@ -147,9 +147,16 @@ internal static class TypeScriptReader
             var templates = new Dictionary<string, IReadOnlyList<MarkupNode>>(StringComparer.Ordinal);
             var blocks = new Dictionary<string, IReadOnlyList<VueFile.Block>>(StringComparer.Ordinal);
             var vue = new HashSet<string>(StringComparer.Ordinal);
-            var scripts = files.Select(file =>
+            // A file the reader throws on, in any of its parts, is that file's failure, and the rest are still read.
+            var scripts = new List<(string Path, string Text, string Kind)>();
+            foreach (var file in files)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                _graph.ReadFile(file, () => scripts.Add(Script(file)));
+            }
+
+            (string Path, string Text, string Kind) Script(string file)
+            {
                 var text = File.ReadAllText(Path.Combine(_root, file));
                 if (markdown)
                 {
@@ -174,7 +181,7 @@ internal static class TypeScriptReader
                 }
 
                 return (file, text, ScriptKind(file));
-            }).ToList();
+            }
 
             // A Vite project's config says what its plugins make of the code, so it is parsed with the code, in scope or not.
             var viteConfigs = markdown ? [] : ViteProject.Find(_root, files);
@@ -237,11 +244,14 @@ internal static class TypeScriptReader
                 }
 
                 _syntax.Trees[file.Path] = file;
-                var config = TsConfig.For(_root, file.Path, _configs);
-                var module = new Module { File = file, Namespace = ModuleName(file.Path), Strict = config?.Strict, Config = config, Vue = vue.Contains(file.Path) };
-                _modules[file.Path] = module;
-                added.Add(module);
-                new Declarations(module, _graph).Read();
+                _graph.ReadFile(file.Path, () =>
+                {
+                    var config = TsConfig.For(_root, file.Path, _configs);
+                    var module = new Module { File = file, Namespace = ModuleName(file.Path), Strict = config?.Strict, Config = config, Vue = vue.Contains(file.Path) };
+                    _modules[file.Path] = module;
+                    added.Add(module);
+                    new Declarations(module, _graph).Read();
+                });
             }
 
             if (markdown)
@@ -282,24 +292,27 @@ internal static class TypeScriptReader
             {
                 module.Packages = _packages;
                 module.Nuxt = _nuxt?.For(module.File.Path);
-                new Declarations(module, _graph).Adapter(_modules);
-                if (IsBarrel(module))
+                _graph.ReadFile(module.File.Path, () =>
                 {
-                    _graph.NothingToState[module.File.Path] = "it only re-exports what other files declare, which the model describes where it is declared";
-                }
-                module.AutoImporter = module.Nuxt is { } app ? app
-                    : _vite?.For(module.File.Path)?.AutoImport is { } autoImport && autoImport.Includes(module.File.Path) ? autoImport
-                    : null;
-                if (module.AutoImporter is { } importer)
-                {
-                    Referenced(module, importer.InTemplates ? templates.GetValueOrDefault(module.File.Path) : null);
-                }
+                    new Declarations(module, _graph).Adapter(_modules);
+                    if (IsBarrel(module))
+                    {
+                        _graph.NothingToState[module.File.Path] = "it only re-exports what other files declare, which the model describes where it is declared";
+                    }
+                    module.AutoImporter = module.Nuxt is { } app ? app
+                        : _vite?.For(module.File.Path)?.AutoImport is { } autoImport && autoImport.Includes(module.File.Path) ? autoImport
+                        : null;
+                    if (module.AutoImporter is { } importer)
+                    {
+                        Referenced(module, importer.InTemplates ? templates.GetValueOrDefault(module.File.Path) : null);
+                    }
+                });
             }
 
             // An import names what another module declares, so imports are read once every module's declarations are.
             foreach (var module in added)
             {
-                module.Node = new FileNode
+                _graph.ReadFile(module.File.Path, () => module.Node = new FileNode
                 {
                     Path = module.File.Path,
                     Language = TypeScriptLanguage.LanguageName,
@@ -311,8 +324,11 @@ internal static class TypeScriptReader
                     SuppressionsOf = () => CodeComments.Suppressions(module.File.Comments, []),
                     // A Vue template's markup is read from its file; JSX's with the code, once every module is.
                     Markup = templates.GetValueOrDefault(module.File.Path) ?? module.Markup
-                };
-                _graph.Files.Add(module.Node);
+                });
+                if (module.Node is not null)
+                {
+                    _graph.Files.Add(module.Node);
+                }
             }
 
             // An initializer's names can be another module's, so initializers are read again once every module is, before the
@@ -343,9 +359,12 @@ internal static class TypeScriptReader
                     {
                         if (module.Initializers.TryGetValue(member, out var initializer))
                         {
-                            var body = new TypeScriptBody(module, owner, _modules, _graph);
-                            member.Value = body.Initializer(initializer);
-                            module.Markup.AddRange(body.Markup(initializer, built[module]));
+                            _graph.ReadFile(module.File.Path, () =>
+                            {
+                                var body = new TypeScriptBody(module, owner, _modules, _graph);
+                                member.Value = body.Initializer(initializer);
+                                module.Markup.AddRange(body.Markup(initializer, built[module]));
+                            });
                         }
                     }
                 }
@@ -357,19 +376,25 @@ internal static class TypeScriptReader
                 cancellationToken.ThrowIfCancellationRequested();
                 foreach (var (member, function, owner) in module.Bodies)
                 {
-                    var body = new TypeScriptBody(module, owner, _modules, _graph);
-                    member.Body = body.Function(function, member.Parameters);
-                    module.Markup.AddRange(body.Markup(function, built[module]));
+                    _graph.ReadFile(module.File.Path, () =>
+                    {
+                        var body = new TypeScriptBody(module, owner, _modules, _graph);
+                        member.Body = body.Function(function, member.Parameters);
+                        module.Markup.AddRange(body.Markup(function, built[module]));
+                    });
                 }
 
-                if (module is { TopLevel.Count: > 0, Owner: { } top })
+                if (module is { TopLevel.Count: > 0, Owner: { } top, Node: not null })
                 {
-                    var body = new TypeScriptBody(module, top, _modules, _graph);
-                    module.Node.TopLevel = body.TopLevel(module.TopLevel);
-                    foreach (var statement in module.TopLevel)
+                    _graph.ReadFile(module.File.Path, () =>
                     {
-                        module.Markup.AddRange(body.Markup(statement, built[module]));
-                    }
+                        var body = new TypeScriptBody(module, top, _modules, _graph);
+                        module.Node.TopLevel = body.TopLevel(module.TopLevel);
+                        foreach (var statement in module.TopLevel)
+                        {
+                            module.Markup.AddRange(body.Markup(statement, built[module]));
+                        }
+                    });
                 }
 
                 module.Markup.Sort((a, b) => (a.At.Line, a.At.Column ?? 0).CompareTo((b.At.Line, b.At.Column ?? 0)));
@@ -978,7 +1003,22 @@ internal static class TypeScriptReader
             {
                 Statement(statement, module.Namespace);
             }
+
+            // A declaration the module exports after it (export default OrderList, export { OrderList }) is as public as
+            // one written with export.
+            var exported = module.File.Root.List("statements")
+                .Where(x => x.Is("ExportDeclaration") && x["moduleSpecifier"] is null && x["exportClause"] is { Kind: "NamedExports" })
+                .SelectMany(x => x["exportClause"]!.List("elements").Select(e => e["propertyName"]?.Value ?? e["name"]?.Value))
+                .Append(module.Default)
+                .OfType<string>().ToHashSet(StringComparer.Ordinal);
+            foreach (var type in _added.Where(x => x.Access != "public" && exported.Contains(x.Name) && x.Namespace == module.Namespace))
+            {
+                type.Access = "public";
+            }
         }
+
+        /// <summary>The types this module declares, as it adds them.</summary>
+        private readonly List<TypeNode> _added = [];
 
         /// <summary>
         /// The module type of a module that declares nothing itself but re-exports a package's API as its own
@@ -1017,6 +1057,7 @@ internal static class TypeScriptReader
         {
             type.Files.Add(module.File.Path);
             graph.Types.Add(type);
+            _added.Add(type);
             if (type.Kind is not ("module" or "component"))
             {
                 module.Types.TryAdd(type.Name, type);

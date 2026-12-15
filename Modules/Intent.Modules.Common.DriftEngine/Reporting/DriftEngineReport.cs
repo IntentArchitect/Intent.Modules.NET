@@ -123,7 +123,8 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             var all = StockExtensions.With(node).Concat(extensions).ToList();
 
             // A module's own designer is read under the name its extension gives it. Packages another application owns are
-            // only references: read for what they say, never claimed on.
+            // only references: read for what they say, never claimed on. Intent gives a designer only its own packages, so in a
+            // run the engine finds them through what the model points into (DriftEngine.References).
             var designerIds = DesignerIds.Concat(all.SelectMany(x => x.Designers)).GroupBy(x => x.Key).Select(x => x.Last());
             // The module packages every designer's packages reference are found and read once for the run (ModuleStereotypes).
             var modulePackages = new ModulePackages(config, application.GetSolutionConfig().SolutionRootLocation);

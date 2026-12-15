@@ -102,7 +102,7 @@ internal sealed class UnmodelledEntityActions : IOptInRule
             var writes = new List<(IElement Entity, string Action, Span At)>();
             var reads = new List<(IElement Entity, Span At)>();
             // Every entity at once: each reached method is looked up once, not once per entity.
-            foreach (var (entity, acts) in entities.Zip(EntityActionReader.Act(reach, entities, null, application)))
+            foreach (var (entity, acts) in entities.Zip(EntityActionReader.Act(reach, entities, null, application, strict: true)))
             {
                 // Saving what it has just created is the create (JPA's save(order) after new Order(...)), not an update.
                 writes.AddRange(new[] { ("creates", acts.Created), ("updates", acts.Created is null ? acts.Updated : null), ("deletes", acts.Deleted) }
@@ -622,7 +622,13 @@ internal sealed class EntityActionReader : IClaimReader
     /// What the reached code does to each of the entities, in their order, as <see cref="Act(ReachContext, IElement, string?, IReadOnlyList{ValueTuple{TypeNode, MemberNode}})"/>
     /// reads it for one: each reached method is looked up once for all of them, and what it does to each is read once per run.
     /// </summary>
-    internal static IReadOnlyList<Acts> Act(ReachContext context, IReadOnlyList<IElement> entities, string? operation, IReadOnlyList<(TypeNode Type, MemberNode Member)> reached)
+    /// <param name="strict">
+    /// Reading what the code does for the model to state (<c>unmodelled.entityAction</c>), not verifying what it states: a
+    /// receiver is the entity only where the code types it (a declaration, a parameter, a field, a <c>new</c>, an in-scope
+    /// method's declared return, a library method the language knows, a lambda's parameter over a collection so typed), never
+    /// by a member name another type shares, nor a property the method's text names without saying whose.
+    /// </param>
+    internal static IReadOnlyList<Acts> Act(ReachContext context, IReadOnlyList<IElement> entities, string? operation, IReadOnlyList<(TypeNode Type, MemberNode Member)> reached, bool strict = false)
     {
         // The rule asks for the same entities for every element, so their facts are looked up once for the list.
         var memo = MemoOf(context.Code);
@@ -635,7 +641,7 @@ internal sealed class EntityActionReader : IClaimReader
         // What the operation's code saves whole, wherever in it: an add to, or removal from, a navigation no persistence
         // framework maps is saved with an owner of one of those types (conversation.TurnSnapshots.Add(snapshot) in a helper,
         // then SaveConversationSafelyAsync(conversation)).
-        var rows = reached.Select(x => RowOf(context.Code, operation, x.Type, x.Member)).ToList();
+        var rows = reached.Select(x => RowOf(context.Code, operation, x.Type, x.Member, strict)).ToList();
         var saved = new HashSet<string>(StringComparer.Ordinal);
         for (var r = 0; r < rows.Count; r++)
         {
@@ -653,7 +659,7 @@ internal sealed class EntityActionReader : IClaimReader
             var row = rows[r];
             for (var i = 0; i < facts.Length; i++)
             {
-                var acts = ActsOf(context.Code, row, facts[i], operation, type, member);
+                var acts = ActsOf(context.Code, row, facts[i], operation, type, member, strict);
                 if (ReferenceEquals(acts, MethodActs.None))
                 {
                     continue;
@@ -742,6 +748,9 @@ internal sealed class EntityActionReader : IClaimReader
         public Dictionary<IElement, EntityFacts> Facts { get; } = new(ReferenceEqualityComparer.Instance);
 
         public Dictionary<(MemberNode Member, TypeNode Type, string? Operation), Row> Rows { get; } = new(SameNodes.Instance);
+
+        /// <summary>The rows of the strict reading, what the code does for the model to state (<see cref="Act(ReachContext, IReadOnlyList{IElement}, string?, IReadOnlyList{ValueTuple{TypeNode, MemberNode}}, bool)"/>).</summary>
+        public Dictionary<(MemberNode Member, TypeNode Type, string? Operation), Row> StrictRows { get; } = new(SameNodes.Instance);
 
         /// <summary>The last list of entities read, with their facts in its order.</summary>
         public (IReadOnlyList<IElement>? Entities, EntityFacts[] Facts) FactsFor { get; set; } = (null, []);
@@ -869,20 +878,21 @@ internal sealed class EntityActionReader : IClaimReader
     }
 
     /// <summary>The row of what one reached method, of its type, does to each entity, for the operation looked for: all a scan reads but the entity.</summary>
-    private static Row RowOf(CodeGraph code, string? operation, TypeNode type, MemberNode member)
+    private static Row RowOf(CodeGraph code, string? operation, TypeNode type, MemberNode member, bool strict)
     {
         var memo = MemoOf(code);
+        var rows = strict ? memo.StrictRows : memo.Rows;
         var key = (member, type, operation);
-        if (!memo.Rows.TryGetValue(key, out var row))
+        if (!rows.TryGetValue(key, out var row))
         {
-            memo.Rows[key] = row = new Row(memo.Facts.Count);
+            rows[key] = row = new Row(memo.Facts.Count);
         }
 
         return row;
     }
 
     /// <summary>What one method of the reached code does to the entity (<see cref="Scan"/>), read once per run.</summary>
-    private static MethodActs ActsOf(CodeGraph code, Row row, EntityFacts facts, string? operation, TypeNode type, MemberNode member)
+    private static MethodActs ActsOf(CodeGraph code, Row row, EntityFacts facts, string? operation, TypeNode type, MemberNode member, bool strict)
     {
         if (facts.Ordinal >= row.Slots.Length)
         {
@@ -892,7 +902,7 @@ internal sealed class EntityActionReader : IClaimReader
         // A link to an operation looks for its call by name, which no entity's names cover, so that reading scans.
         return row.Slots[facts.Ordinal] ??= operation is null && !(row.Mentions ??= MentionsOf(code, type, member)).Names(facts)
             ? MethodActs.None
-            : Scan(code, facts, operation, type, member);
+            : Scan(code, facts, operation, type, member, strict);
     }
 
     private static readonly System.Text.RegularExpressions.Regex Identifier = new(@"[A-Za-z_]\w*");
@@ -1041,12 +1051,21 @@ internal sealed class EntityActionReader : IClaimReader
             }
         }
 
+        // What it reads through paths the code types (board.Items of a Board parameter, a List<Item>): what each holds.
+        foreach (var read in member.Body?.Reads ?? [])
+        {
+            foreach (var each in read.Types)
+            {
+                Type(each);
+            }
+        }
+
         types.UnionWith(HeldNames(code, member));
         return mentions;
     }
 
     /// <summary>Where one method of the reached code, of <paramref name="type"/>, first creates, deletes, updates, queries, changes or calls the entity.</summary>
-    private static MethodActs Scan(CodeGraph code, EntityFacts facts, string? operation, TypeNode type, MemberNode member)
+    private static MethodActs Scan(CodeGraph code, EntityFacts facts, string? operation, TypeNode type, MemberNode member, bool strict)
     {
         var (name, located, repositories, parts, owners) = (facts.Name, facts.Located, facts.Repositories, facts.Parts, facts.Owners);
         Span? created = null, deleted = null, updated = null, queried = null, changed = null, called = null, loadedWithOwner = null;
@@ -1072,7 +1091,7 @@ internal sealed class EntityActionReader : IClaimReader
             }
 
             var words = Reach.Words(call.Name);
-            var touch = Accessing(code, call, type, IsEntity, name, repositories);
+            var touch = Accessing(code, call, type, IsEntity, name, repositories, strict);
             var adds = words.Any(x => CreateVerbs.Contains(x) && x != "create" || CollectionAdds.Contains(x));
             var removes = words.Any(x => DeleteVerbs.Contains(x) || CollectionRemoves.Contains(x));
             var writes = adds || removes || words.Any(x => CreateVerbs.Contains(x) || UpdateVerbs.Contains(x));
@@ -1081,7 +1100,7 @@ internal sealed class EntityActionReader : IClaimReader
             // A part is loaded with its owner: any access of the owner's but a delete or a create of it.
             if (loadedWithOwner is null && !words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x))
                 && owners.Any(owner => Accessing(code, call, type,
-                    reference => reference.Name == owner.Name || code.TypeFor(reference, type)?.Name == owner.Name, owner.Name, owner.Repositories) == Touch.Accessed))
+                    reference => reference.Name == owner.Name || code.TypeFor(reference, type)?.Name == owner.Name, owner.Name, owner.Repositories, strict) == Touch.Accessed))
             {
                 loadedWithOwner = call.At;
             }
@@ -1134,7 +1153,8 @@ internal sealed class EntityActionReader : IClaimReader
             // through a navigation the persistence framework inserts through, as order.ShippingAddress = ... is; an object
             // only in memory stores nothing, and a reference it is given is only referred to (order.setBuyer(buyer) changes
             // the order).
-            else if (touch == Touch.Given && call.Arguments.Count == 1 && call.Receiver is not null && SetterOf(code, call.Name) is { } field)
+            else if (touch == Touch.Given && call.Arguments.Count == 1 && call.Receiver is not null && SetterOf(code, call.Name) is { } field
+                     && (!strict || call.ReceiverType is not null))
             {
                 if (created is null
                     && (call.ReceiverType is { } receiverType && code.TypeFor(receiverType, type) is { } held
@@ -1153,7 +1173,13 @@ internal sealed class EntityActionReader : IClaimReader
             // mapper's or a logger's, counts when it adds, changes or removes it: Insert(order), BulkInsert(orders).
             else if (touch == Touch.Accessed || touch == Touch.Given && words.Any(x => DeleteVerbs.Contains(x) || CreateVerbs.Contains(x) && x != "create" || UpdateVerbs.Contains(x)))
             {
-                if (words.Any(DeleteVerbs.Contains))
+                // Read for the model to state, a call whose name starts by reading (a cache's GetOrAdd, a find-or-create) reads
+                // what it returns, rather than writing it.
+                if (strict && Reads(words))
+                {
+                    queried ??= call.At;
+                }
+                else if (words.Any(DeleteVerbs.Contains))
                 {
                     deleted ??= call.At;
                 }
@@ -1179,7 +1205,7 @@ internal sealed class EntityActionReader : IClaimReader
                 }
             }
             else if (!Reads(words)
-                     && (call.ReceiverType is { } receiver ? IsEntity(receiver) : call.Receiver is not null && OwnMethod(code, located, call)))
+                     && (call.ReceiverType is { } receiver ? IsEntity(receiver) : !strict && call.Receiver is not null && OwnMethod(code, located, call)))
             {
                 // A method of the entity itself changes it: order.Cancel(). Made on what the code doesn't type, a load's
                 // result (var customer = customers.findById(id).orElseThrow()) or a lambda's parameter (s -> s.receive(n)),
@@ -1195,7 +1221,8 @@ internal sealed class EntityActionReader : IClaimReader
                     changed ??= call.At;
                 }
             }
-            else if (ThroughPart(code, located, parts, call.Receiver, call.ReceiverType is null ? null : [call.ReceiverType]) is { } part
+            else if ((!strict || call.ReceiverType is not null)
+                     && ThroughPart(code, located, parts, call.Receiver, call.ReceiverType is null ? null : [call.ReceiverType]) is { } part
                      && (part.Collection ? words.Any(CollectionChanges.Contains) : !Reads(words)))
             {
                 // A change made through the entity to a part it owns changes the aggregate: order.Payment.Fail(), or
@@ -1225,8 +1252,8 @@ internal sealed class EntityActionReader : IClaimReader
         foreach (var assignment in member.Body?.Assignments ?? [])
         {
             if (assignment.Receiver is { } receiver
-                && (receiver.Types.Any(IsEntity) || !receiver.IsKnown && OwnMember(code, located, assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..])
-                    || ThroughPart(code, located, parts, receiver.Text, receiver.IsKnown ? receiver.Types : null) is { Collection: false }))
+                && (receiver.Types.Any(IsEntity) || !strict && !receiver.IsKnown && OwnMember(code, located, assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..])
+                    || (!strict || receiver.IsKnown) && ThroughPart(code, located, parts, receiver.Text, receiver.IsKnown ? receiver.Types : null) is { Collection: false }))
             {
                 changed ??= assignment.At;
             }
@@ -1235,6 +1262,11 @@ internal sealed class EntityActionReader : IClaimReader
             // order.ShippingAddress = new Address(...) on a loaded EF Core order. Set on what the code doesn't type, every type
             // with a member of the name must insert through it.
             var set = assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..];
+            if (strict && assignment.Receiver is { IsKnown: false })
+            {
+                continue;
+            }
+
             if (created is null && assignment.Receiver is { } owner
                 && (owner.IsKnown
                     ? owner.Types.Any(x => code.TypeFor(x, type) is { } held && CascadeOf(code, held, set, [set]).HasFlag(Cascade.Inserts))
@@ -1252,7 +1284,12 @@ internal sealed class EntityActionReader : IClaimReader
             }
         }
 
-        var holds = HeldNames(code, member).Contains(name);
+        // A property holding the entity the method reads: read for the model to state, only a value the code types as holding
+        // it (services.Context.CatalogItems, a DbSet<CatalogItem> through its declared types), never a name the text accesses,
+        // which may be a namespace's or a static class's (System.IO.Path).
+        var holds = strict
+            ? (member.Body?.Reads ?? []).Any(x => x.Types.Any(t => t.Arguments.Any(a => Reach.Over(a, IsEntity))))
+            : HeldNames(code, member).Contains(name);
         return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null && !holds && addedTo is null && removedFrom is null
             ? MethodActs.None
             : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner, holds, addedTo, removedFrom);
@@ -1323,9 +1360,9 @@ internal sealed class EntityActionReader : IClaimReader
     /// model has it, or an interface the code gives it (IAccountRepository), accesses the entity whatever its methods are
     /// given: <c>_accountRepository.Delete(account.AccountId)</c>.
     /// </summary>
-    private static Touch Accessing(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity, IReadOnlyList<TypeNode> repositories)
+    private static Touch Accessing(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity, IReadOnlyList<TypeNode> repositories, bool strict)
     {
-        var touch = Touches(code, call, from, isEntity, entity);
+        var touch = Touches(code, call, from, isEntity, entity, strict);
         if (touch == Touch.None && repositories.Count > 0 && call.ReceiverType is { } held && code.TypeFor(held, from) is { } repository
             && repositories.Any(x => x == repository || code.Bases(x).Contains(repository)))
         {
@@ -1393,14 +1430,14 @@ internal sealed class EntityActionReader : IClaimReader
     private static IReadOnlyList<TypeNode> Repositories(ReachContext context, IElement entity) =>
         MemoOf(context.Code).RepositoriesOf?.GetValueOrDefault(entity.Id) ?? [];
 
-    private static Touch Touches(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity)
+    private static Touch Touches(CodeGraph code, CallNode call, TypeNode from, Func<TypeRefNode, bool> isEntity, string entity, bool strict)
     {
         if (call.TypeArguments.Any(x => Reach.Over(x, isEntity)))
         {
             return Touch.Accessed;
         }
 
-        if (ReceiverTypeOf(code, call, isEntity) is { } receiver)
+        if (ReceiverTypeOf(code, call, isEntity, strict) is { } receiver)
         {
             if (isEntity(receiver))
             {
@@ -1423,9 +1460,17 @@ internal sealed class EntityActionReader : IClaimReader
     /// chain ends with, a DbSet&lt;CatalogItem&gt; property of the code's own; or what a method of the code's own returns, a
     /// collection of the entity (wishlist.getItems().remove(item), an owned item's removal).
     /// </summary>
-    private static TypeRefNode? ReceiverTypeOf(CodeGraph code, CallNode call, Func<TypeRefNode, bool> isEntity)
+    private static TypeRefNode? ReceiverTypeOf(CodeGraph code, CallNode call, Func<TypeRefNode, bool> isEntity, bool strict = false)
     {
         var receiverType = call.ReceiverType;
+
+        // Read for the model to state, only what the code types: the receiver as declared, or what the in-scope method it is
+        // the result of declares it returns. Never a member another type has of the chain's last name.
+        if (strict)
+        {
+            return receiverType ?? (call.On is { Target.Returns: { } returned } ? returned : null);
+        }
+
         if (receiverType is null && call.Receiver?.Split('.') is { Length: > 1 } chain && MembersNamed(code).TryGetValue(chain[^1], out var types))
         {
             receiverType = types.FirstOrDefault(x => x.Arguments.Any(a => Reach.Over(a, isEntity)));

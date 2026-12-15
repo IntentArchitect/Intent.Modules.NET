@@ -13,5 +13,7 @@ public sealed class PipelinrExtension : IDriftExtension
 {
     public string Id => "intent.pipelinr";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["java"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new MarkerResultReader(MarkerFramework.Pipelinr), new MarkerHandlerReader(MarkerFramework.Pipelinr)];
 }

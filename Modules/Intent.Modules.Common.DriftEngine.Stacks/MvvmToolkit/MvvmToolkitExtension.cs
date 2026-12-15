@@ -18,6 +18,8 @@ public sealed class MvvmToolkitExtension : IDriftExtension
 {
     public string Id => "intent.mvvmtoolkit";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new MessageTypes(), new Commands()];
 
     /// <summary>

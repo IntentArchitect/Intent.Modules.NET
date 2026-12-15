@@ -16,6 +16,8 @@ public sealed class DependencyInjectionExtension : IDriftExtension
 {
     public string Id => "intent.dependencyinjection";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<Pack> Packs { get; } = [StockExtensions.LoadPack("intent.dependencyinjection")];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new ServiceLifetimes()];

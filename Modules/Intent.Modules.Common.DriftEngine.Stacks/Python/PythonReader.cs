@@ -32,16 +32,20 @@ internal static class PythonReader
         foreach (var path in files)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var source = File.ReadAllText(Path.Combine(root, path));
-            var (tree, issues, tokens) = PythonParser.Parse(source);
-            if (issues.Count > 0)
+            // A file the reader throws on, in any of its parts, is that file's failure, and the rest are still read.
+            graph.ReadFile(path, () =>
             {
-                graph.Failures.Add((path, string.Join("; ", issues)));
-            }
+                var source = File.ReadAllText(Path.Combine(root, path));
+                var (tree, issues, tokens) = PythonParser.Parse(source);
+                if (issues.Count > 0)
+                {
+                    graph.Failures.Add((path, string.Join("; ", issues)));
+                }
 
-            syntax.Trees[path] = tree;
-            syntax.Sources[path] = source;
-            parsed.Add(new PythonFile(path, source, tree, tokens));
+                syntax.Trees[path] = tree;
+                syntax.Sources[path] = source;
+                parsed.Add(new PythonFile(path, source, tree, tokens));
+            });
         }
 
         var project = new PythonProject(graph, ModuleNames(root, parsed));
@@ -50,26 +54,29 @@ internal static class PythonReader
         // Depends(...)]), which stand for their type wherever they annotate, are known before any module's declarations are read.
         foreach (var file in parsed)
         {
-            Bind(file);
-            foreach (var statement in file.Tree.Body)
+            graph.ReadFile(file.Path, () =>
             {
-                if (statement is PythonAssign { Targets: [PythonName name], Value: PythonSubscript value } && PythonTypes.TypeRef(value.Value).Name == "Annotated")
+                Bind(file);
+                foreach (var statement in file.Tree.Body)
                 {
-                    project.Aliases.TryAdd($"{file.Module}.{name.Id}", (value, file));
+                    if (statement is PythonAssign { Targets: [PythonName name], Value: PythonSubscript value } && PythonTypes.TypeRef(value.Value).Name == "Annotated")
+                    {
+                        project.Aliases.TryAdd($"{file.Module}.{name.Id}", (value, file));
+                    }
                 }
-            }
+            });
         }
 
         foreach (var file in parsed)
         {
             syntax.Modules[file.Path] = file.Module;
-            new Declarations(file, project).Read();
+            graph.ReadFile(file.Path, () => new Declarations(file, project).Read());
         }
 
         // An import names another module's file, so imports are read once every module's name is known.
         foreach (var file in parsed)
         {
-            graph.Files.Add(new FileNode
+            graph.ReadFile(file.Path, () => graph.Files.Add(new FileNode
             {
                 Path = file.Path,
                 Language = PythonLanguage.LanguageName,
@@ -81,7 +88,7 @@ internal static class PythonReader
                 CommentsOf = () => PythonComments.Of(file),
                 CatchesOf = () => PythonComments.Catches(file),
                 SuppressionsOf = () => PythonComments.Suppressions(file)
-            });
+            }));
         }
 
         // What a body's calls are made on, and what their arguments are, can depend on any module, so bodies and
@@ -90,7 +97,7 @@ internal static class PythonReader
         {
             foreach (var (member, value, owner) in file.Initializers)
             {
-                member.Value = new PythonBody(file, owner, project, [value], null, []).Value(value);
+                graph.ReadFile(file.Path, () => member.Value = new PythonBody(file, owner, project, [value], null, []).Value(value));
             }
         }
 
@@ -100,12 +107,12 @@ internal static class PythonReader
             cancellationToken.ThrowIfCancellationRequested();
             foreach (var (member, function, owner, parameters) in file.Bodies)
             {
-                member.Body = new PythonBody(file, owner, project, function.Body, function, parameters).Function(function);
+                graph.ReadFile(file.Path, () => member.Body = new PythonBody(file, owner, project, function.Body, function, parameters).Function(function));
             }
 
             if (file.TopLevel.Count > 0)
             {
-                nodes[file.Path].TopLevel = new PythonBody(file, file.ModuleOwner, project, file.TopLevel, null, []).TopLevel();
+                graph.ReadFile(file.Path, () => nodes[file.Path].TopLevel = new PythonBody(file, file.ModuleOwner, project, file.TopLevel, null, []).TopLevel());
             }
         }
     }

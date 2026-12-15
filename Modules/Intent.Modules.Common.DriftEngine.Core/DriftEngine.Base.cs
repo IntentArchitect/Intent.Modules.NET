@@ -41,18 +41,19 @@ public sealed partial class DriftEngine
     {
         if (!_otherModels.TryGetValue((application.Id, designer), out var model))
         {
-            IReadOnlyList<Intent.Metadata.Models.IPackage> packages;
             try
             {
-                packages = application.Designer(designer);
+                // Reading the packages resolves their type references, which throws for a package they reference that can't be
+                // loaded (a PackageReferenceException): as much a designer that can't be loaded as one GetDesigner refuses.
+                model = DesignerModel.Of(application.Designer(designer));
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
                 // An application whose designer can't be loaded says nothing of what it relies on.
-                packages = [];
+                model = DesignerModel.Of([]);
             }
 
-            _otherModels[(application.Id, designer)] = model = DesignerModel.Of(packages);
+            _otherModels[(application.Id, designer)] = model;
         }
 
         return model;

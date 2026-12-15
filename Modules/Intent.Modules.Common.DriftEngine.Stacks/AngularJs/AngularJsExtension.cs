@@ -21,6 +21,8 @@ public sealed class AngularJsExtension : IDriftExtension
 {
     public string Id => "intent.angularjs";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript", "angularjs"];
+
     public IEnumerable<ILanguage> Languages { get; } = [new AngularJsTemplates()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new AngularJsComponents(), new AngularJsMembers()];
@@ -79,6 +81,12 @@ public sealed record AngularJsState(string? Name, string? Path, IReadOnlyList<st
 
     /// <summary>Other states name it as their parent, so what it shows hosts theirs in its <c>ui-view</c>.</summary>
     public bool Parent { get; init; }
+
+    /// <summary>
+    /// The services its definition has AngularJS inject, by name: what its <c>resolve</c> functions and an inline
+    /// <c>controller</c> take, by their parameters' names or their injection array's (<c>['OrderService', (orders) =&gt; ...]</c>).
+    /// </summary>
+    public IReadOnlyList<(string Name, Span At)> Injects { get; init; } = [];
 }
 
 /// <summary>
@@ -99,6 +107,22 @@ public sealed class AngularJsSite
 
     /// <summary>The controllers a module registers by name (<c>.controller('OrderController', OrderController)</c>).</summary>
     public Dictionary<string, TypeNode> Controllers { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The services, factories, providers and filters a module registers by name, which AngularJS injects by that name: a class
+    /// (<c>.service('orderService', OrderService)</c>), or the type an inline function's registration declares
+    /// (<c>.service('ElectronIpcRenderer', () =&gt; ...)</c>), once <see cref="AngularJsComponents"/> has read it.
+    /// </summary>
+    public Dictionary<string, TypeNode> Services { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>The registrations made with an inline function, each of which declares the element its name is.</summary>
+    internal List<(string Name, CallNode Call, string File, ValueNode Given)> InlineServices { get; } = [];
+
+    /// <summary>The names AngularJS injects a type by: its own, and each a module registers it under.</summary>
+    public IReadOnlySet<string> NamesOf(TypeNode type) =>
+        Services.Where(x => x.Value == type).Select(x => x.Key)
+            .Concat(Controllers.Where(x => x.Value == type).Select(x => x.Key))
+            .Append(type.Name).ToHashSet(StringComparer.Ordinal);
 
     /// <summary>
     /// Every <c>templateUrl</c> the code writes, wherever (a popover's or a house dialog service's definition too), with the
@@ -174,6 +198,19 @@ public sealed class AngularJsSite
                 && AngularJsCode.Named(code, call.Arguments[0]) is { } controllerName && AngularJsCode.ClassOf(code, call.Arguments[1]) is { } controller)
             {
                 site.Controllers.TryAdd(controllerName, controller);
+            }
+            else if (call is { Name: "service" or "factory" or "provider" or "filter", Arguments.Count: >= 2 } && AngularJsCode.OnModule(code, call)
+                     && AngularJsCode.Named(code, call.Arguments[0]) is { } serviceName)
+            {
+                // A class it names is the service; an inline function (or an injection array ending in one) declares it.
+                if (AngularJsCode.ClassOf(code, call.Arguments[1]) is { } service)
+                {
+                    site.Services.TryAdd(serviceName, service);
+                }
+                else if (AngularJsCode.InlineFunction(call.Arguments[1]) is not null)
+                {
+                    site.InlineServices.Add((serviceName, call, call.At.File, call.Arguments[1]));
+                }
             }
         }
 
@@ -319,15 +356,23 @@ public sealed class AngularJsSite
                 views = [state.Config];
             }
 
+            // What the state's resolve functions have AngularJS inject, by name.
+            var resolved = (Member(state.Config, "resolve") is { } resolve ? AngularJsCode.ObjectOf(code, resolve) : [])
+                .SelectMany(x => AngularJsCode.Injected(x.Value)).ToList();
             foreach (var shown in views)
             {
                 var page = Member(shown, "controller") is { } controller ? AngularJsCode.ControllerOf(code, this, controller) : null;
                 page ??= state.Owner;
                 var template = Member(shown, "template") is { } inline && UiCode.Text(code.StringOf(inline)) is { } text && !text.Contains(UiCode.Hole) ? (text, inline.At) : ((string, Span)?)null;
+                // An inline controller (a function, or an injection array ending in one) is given what it names, as resolve's are.
+                var injects = Member(shown, "controller") is { } given && AngularJsCode.InlineFunction(given) is not null
+                    ? [.. resolved, .. AngularJsCode.Injected(given)]
+                    : resolved;
                 States.Add(new AngularJsState(state.Name, path, query, parameters.Except(query).ToList(), page, Text(code, shown, "templateUrl"), template, state.From, isAbstract, state.At)
                 {
                     Parents = parents,
-                    Parent = isParent
+                    Parent = isParent,
+                    Injects = injects
                 });
             }
         }
@@ -624,6 +669,25 @@ public static class AngularJsCode
         }
 
         return ClassOf(code, value);
+    }
+
+    /// <summary>The function a value gives inline: a function or lambda, or the last item of an injection array; null for anything else.</summary>
+    public static FunctionNode? InlineFunction(ValueNode value) =>
+        value.Function ?? (value.Items.Count > 0 ? value.Items[^1].Function : null);
+
+    /// <summary>
+    /// The names AngularJS injects into a function a value gives, as its injector reads them: an injection array's strings
+    /// (<c>['OrderService', '$state', (orders, state) =&gt; ...]</c>), else the function's parameters' names.
+    /// </summary>
+    public static IEnumerable<(string Name, Span At)> Injected(ValueNode value)
+    {
+        var named = value.Items.Where(x => x.Literal is { Kind: "string", Value: { } }).Select(x => (x.Literal!.Value!, x.At)).ToList();
+        if (named.Count > 0)
+        {
+            return named;
+        }
+
+        return InlineFunction(value)?.Parameters.Where(x => !x.Unnamed).Select(x => (x.Name, x.At)) ?? [];
     }
 
     /// <summary>The class a value names: <c>OrderController</c>, <c>App.Orders.OrderController</c>, or the last item of an injection array.</summary>
@@ -1114,6 +1178,32 @@ internal sealed class AngularJsComponents : ICodeReader
             created.Add(type);
         }
 
+        // A service, factory, provider or filter registered with an inline function declares the element its name is, as one
+        // registered with a class does: .service('ElectronIpcRenderer', () => ...) is ElectronIpcRenderer, an object whose
+        // members are what its function returns (a factory's object literal).
+        foreach (var (name, call, file, given) in site.InlineServices.Where(x => !site.Services.ContainsKey(x.Name)))
+        {
+            var type = new TypeNode { Name = name, Namespace = "", Kind = "object", At = call.At };
+            type.Files.Add(file);
+            foreach (var returned in AngularJsCode.InlineFunction(given)?.Returns ?? [])
+            {
+                foreach (var member in returned.Members.Where(x => type.Members.All(m => m.Name != x.Member)))
+                {
+                    type.Members.Add(new MemberNode
+                    {
+                        Name = member.Member,
+                        Kind = member.Value.Function is not null ? "method" : "property",
+                        Access = "public",
+                        Value = member.Value.Function is null ? member.Value : null,
+                        At = member.Value.At
+                    });
+                }
+            }
+
+            site.Services[name] = type;
+            created.Add(type);
+        }
+
         site.JoinDialogs();
         foreach (var state in site.States.Where(x => x.Page is not null))
         {
@@ -1315,7 +1405,16 @@ internal sealed class AngularJsInputs : IClaimReader
 
         var site = AngularJsSite.Of(code);
         var words = UiCode.Words(context.Element.Name);
-        var member = context.Member ?? owner.Members.FirstOrDefault(x => x.Kind is "property" or "field" or "event" && UiCode.Words(x.Name) == words);
+        // An Event Emitter is an & binding, the event a parent binds a handler to: Selected or OnSelected is onSelected.
+        var emitter = UiCode.Bound(context, "Event") is not null;
+        var member = context.Member ?? (emitter
+            ? owner.Members.Where(x => x.Kind == "event" && (UiCode.Words(x.Name) == words || UiCode.Words(x.Name) == "on" + words)).OrderByDescending(x => UiCode.Words(x.Name) == words).FirstOrDefault()
+            : owner.Members.FirstOrDefault(x => x.Kind is "property" or "field" or "event" && UiCode.Words(x.Name) == words));
+        if (emitter)
+        {
+            return context.Kind == "member.exists" && context.Member is null && member is not null ? ClaimReading.Found(member) : null;
+        }
+
         var name = member?.Name ?? context.Element.Name;
         var states = site.StatesOf(owner);
         var route = states.FirstOrDefault(x => x.Path is { } path && AngularJsSite.Parameters(path).Any(p => UiCode.Words(p) == words));
@@ -1427,7 +1526,50 @@ internal sealed class AngularJsLinks : ScriptLinks
 
     protected override bool Answers(TypeNode type) => AngularJsCode.IsRegistered(type);
 
-    protected override bool Answers(CodeGraph code, TypeNode type) => AngularJsSite.Of(code).Owns(type);
+    /// <summary>A component, page or dialog, and a service, factory, filter or controller a module registers: code AngularJS injects into.</summary>
+    protected override bool Answers(CodeGraph code, TypeNode type) =>
+        AngularJsSite.Of(code) is var site && (site.Owns(type) || site.Services.ContainsValue(type) || site.Controllers.ContainsValue(type));
+
+    /// <summary>
+    /// AngularJS's dependency injection, which gives the code a service by name: a constructor parameter (kept as a member
+    /// or not) typed by it or named as it is registered, a <c>static $inject</c> list naming it, what a state's <c>resolve</c>
+    /// and inline <c>controller</c> take, and what a registration's factory takes.
+    /// </summary>
+    protected override (object Value, Span At)? Injected(CodeGraph code, TypeNode type, TypeNode used)
+    {
+        var site = AngularJsSite.Of(code);
+        var names = site.NamesOf(used);
+        var registration = site.RegistrationOf(type);
+        foreach (var source in new[] { type, registration?.Controller }.OfType<TypeNode>().Distinct())
+        {
+            foreach (var parameter in source.Members.Where(x => x.Kind == "constructor").SelectMany(x => x.Parameters))
+            {
+                if (names.Contains(parameter.Name) || parameter.Type is { } typed && Mentions(code, source, typed, used))
+                {
+                    return (parameter, parameter.At);
+                }
+            }
+
+            if (source.Members.FirstOrDefault(x => x is { Name: "$inject", IsStatic: true })?.Value is { } inject
+                && inject.Items.FirstOrDefault(x => x.Literal is { Kind: "string", Value: { } name } && names.Contains(name)) is { } listed)
+            {
+                return (listed, listed.At);
+            }
+        }
+
+        if (registration is not null && AngularJsCode.Injected(registration.Given).FirstOrDefault(x => names.Contains(x.Name)) is { Name: not null } factory)
+        {
+            return (registration.Given, factory.At);
+        }
+
+        return site.StatesOf(type).SelectMany(x => x.Injects).FirstOrDefault(x => names.Contains(x.Name)) is { Name: not null } resolved
+            ? (resolved.Name, resolved.At)
+            : null;
+    }
+
+    /// <summary>A type written for the used type: it, as the code names it (<c>Auth.UserService</c>), in a union or as a type argument (<c>UserService | null</c>, <c>Pick&lt;UserService, 'name'&gt;</c>).</summary>
+    private static bool Mentions(CodeGraph code, TypeNode from, TypeRefNode written, TypeNode used) =>
+        code.TypeFor(written, from) == used || written.Union.Any(x => Mentions(code, from, x, used)) || written.Arguments.Any(x => Mentions(code, from, x, used));
 
     protected override IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> Units(CodeGraph code, FileNode file, TypeNode type) => AngularJsCode.Units(code, type);
 
@@ -1437,11 +1579,20 @@ internal sealed class AngularJsLinks : ScriptLinks
 
     protected override bool Tagged(MarkupNode tag, string name) => tag.Component?.Name == name || AngularJsCode.Normalized(tag.Tag) == UiCode.Camel(name);
 
-    /// <summary>A behaviour a module registers is used where the markup applies it: an attribute of its name (<c>&lt;div team-board-area&gt;</c>), or a tag.</summary>
-    protected override MarkupNode? Applied(CodeGraph code, IReadOnlyList<MarkupNode> markup, TypeNode used) =>
-        AngularJsCode.IsRegistered(used)
-            ? markup.FirstOrDefault(x => AngularJsCode.Normalized(x.Tag) == used.Name || x.Attributes.Any(a => a.Directive is null && AngularJsCode.Normalized(a.Name) == used.Name))
-            : null;
+    /// <summary>
+    /// A behaviour a module registers is used where the markup applies it: an attribute of its name (<c>&lt;div team-board-area&gt;</c>),
+    /// or a tag. So is the class that defines it or is its controller, which the model may state as the behaviour
+    /// (<c>.directive('ngCommand', () =&gt; new NgCommandDirective())</c>).
+    /// </summary>
+    protected override MarkupNode? Applied(CodeGraph code, IReadOnlyList<MarkupNode> markup, TypeNode used)
+    {
+        var name = AngularJsCode.IsRegistered(used)
+            ? used.Name
+            : AngularJsSite.Of(code).Registrations.FirstOrDefault(x => x.Controller == used || AngularJsCode.DefinitionClass(code, x.Given) == used)?.Name;
+        return name is null
+            ? null
+            : markup.FirstOrDefault(x => AngularJsCode.Normalized(x.Tag) == name || x.Attributes.Any(a => a.Directive is null && AngularJsCode.Normalized(a.Name) == name));
+    }
 
     protected override string Resolve(CodeGraph code, TypeNode type, string path) =>
         path.StartsWith("#!", StringComparison.Ordinal) ? path[2..] : path.StartsWith('#') ? path[1..] : path;

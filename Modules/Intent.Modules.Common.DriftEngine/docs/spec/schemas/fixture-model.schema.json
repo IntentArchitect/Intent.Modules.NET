@@ -16,6 +16,10 @@
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/designer" }
     },
+    "referencesInjected": {
+      "description": "False to run as a Software Factory run does, where Intent gives a designer only its own packages: the engine is given none of `references`, and reaches a package of it only through what the model points into. Default true.",
+      "type": "boolean"
+    },
     "stereotypesDefined": {
       "description": "The stereotypes each designer's installed modules define, by designer name, as Intent gives them: unmodelled.value asks only for a value a defined stereotype could state. Without it every stereotype is defined.",
       "type": "object",

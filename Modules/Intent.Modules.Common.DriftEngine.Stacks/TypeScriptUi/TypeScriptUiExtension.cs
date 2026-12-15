@@ -17,6 +17,8 @@ public sealed class TypeScriptUiExtension : IDriftExtension
 {
     public string Id => "intent.typescript.ui";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript", "vue-markdown"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new Modules(), new StoreMembers(), new ModuleLinks(), new Requests(), new BaseUrls(), new PersistedStores()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new ClassDependencies(), new StoreGetters(), new ProxyHelpers(), new OwnerStatedTypes()];

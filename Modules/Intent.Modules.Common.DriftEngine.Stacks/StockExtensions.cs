@@ -60,8 +60,18 @@ public static class StockExtensions
     /// <summary>The stock extensions, with TypeScript's parser run by the machine's <c>node</c>.</summary>
     public static IReadOnlyList<IDriftExtension> All { get; } = With(MachineNodeRunner.Instance);
 
-    /// <summary>The stock extensions, with TypeScript's parser run by the given Node.js: Intent Architect's own in a Software Factory run.</summary>
-    public static IReadOnlyList<IDriftExtension> With(INodeRunner node) =>
+    /// <summary>
+    /// The stock extensions, with TypeScript's parser run by the given Node.js: Intent Architect's own in a Software Factory run.
+    /// Their opt-in rules are stock ones too, so a module's rule finds them with <see cref="StockOptInRules.Find"/>.
+    /// </summary>
+    public static IReadOnlyList<IDriftExtension> With(INodeRunner node)
+    {
+        var extensions = Build(node);
+        StockOptInRules.Include(extensions.SelectMany(x => x.OptInRules));
+        return extensions;
+    }
+
+    private static IReadOnlyList<IDriftExtension> Build(INodeRunner node) =>
     [
         new CSharpExtension(),
         new ProjectsExtension(),

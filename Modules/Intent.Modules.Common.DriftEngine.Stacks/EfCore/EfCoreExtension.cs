@@ -13,6 +13,8 @@ public sealed class EfCoreExtension : IDriftExtension
 {
     public string Id => "intent.efcore";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<ICodeReader> Readers { get; } = [new EfCoreReader()];
 
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new EfCoreClaims()];

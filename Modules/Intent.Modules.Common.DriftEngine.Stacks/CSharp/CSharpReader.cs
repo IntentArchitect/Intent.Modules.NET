@@ -53,6 +53,10 @@ internal static class CSharpReader
             {
                 graph.Failures.Add((project, e.Message));
             }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                graph.Failed(project, e);
+            }
 
             projects[Path.GetDirectoryName(project)!.Replace('\\', '/')] = new Project(project, nullable, rootNamespace, addsImports, buildImports);
             graph.ProjectReferences[project] = references;
@@ -72,6 +76,12 @@ internal static class CSharpReader
         foreach (var file in razorFiles.Concat(files.Where(x => x.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))))
         {
             cancellationToken.ThrowIfCancellationRequested();
+            graph.ReadFile(file, () => Declare(file));
+        }
+
+        // One file's parse and declarations: a file the reader throws on is that file's failure, and the rest are still read.
+        void Declare(string file)
+        {
             var parse = Stopwatch.GetTimestamp();
             var governing = Governing(file, projects);
             if (governing is { Nullable: null })
@@ -98,7 +108,7 @@ internal static class CSharpReader
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
                 {
                     graph.Failures.Add((file, e.Message));
-                    continue;
+                    return;
                 }
 
                 tree = razor.Tree;
@@ -109,7 +119,7 @@ internal static class CSharpReader
                 {
                     syntax.Trees[file] = tree;
                     graph.Timed("parse", parse);
-                    continue;
+                    return;
                 }
             }
             else
@@ -191,7 +201,12 @@ internal static class CSharpReader
                 type.IsAbstract |= declaration.Modifiers.Any(SyntaxKind.AbstractKeyword);
                 type.IsStatic |= declaration.Modifiers.Any(SyntaxKind.StaticKeyword);
                 type.IsPartial |= declaration.Modifiers.Any(SyntaxKind.PartialKeyword);
-                if (AccessWritten(declaration.Modifiers) is { } access)
+                // A Razor component or view is the framework's to render, whatever access the class Razor generates for it has.
+                if (component)
+                {
+                    type.Access = "public";
+                }
+                else if (AccessWritten(declaration.Modifiers) is { } access)
                 {
                     type.Access = access;
                 }
@@ -218,6 +233,13 @@ internal static class CSharpReader
                 foreach (var (member, body) in Members(declaration, file, razor))
                 {
                     type.Members.Add(member);
+
+                    // An extension method adds to another type: no designer states it on the class that holds it, and what it
+                    // does is stated where the code calling it is described.
+                    if (body is MethodDeclarationSyntax { ParameterList.Parameters: [var first, ..] } && first.Modifiers.Any(SyntaxKind.ThisKeyword))
+                    {
+                        graph.Unmodellable[member] = "it is an extension method, which adds to another type: the model states what it does where the code calling it is described";
+                    }
                     if (body is not null)
                     {
                         bodies.Add((member, body, type, file));
@@ -259,14 +281,17 @@ internal static class CSharpReader
         foreach (var (member, body, owner, file) in bodies)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (body is EqualsValueClauseSyntax initializer)
+            graph.ReadFile(file, () =>
             {
-                member.Value = new CSharpBody([initializer], owner, file, graph).Initializer(initializer.Value);
-            }
-            else
-            {
-                member.Body = new CSharpBody([body], owner, file, graph).Member((BaseMethodDeclarationSyntax)body, member.Parameters);
-            }
+                if (body is EqualsValueClauseSyntax initializer)
+                {
+                    member.Value = new CSharpBody([initializer], owner, file, graph).Initializer(initializer.Value);
+                }
+                else
+                {
+                    member.Body = new CSharpBody([body], owner, file, graph).Member((BaseMethodDeclarationSyntax)body, member.Parameters);
+                }
+            });
         }
 
         graph.Timed("bodies", started);
@@ -277,7 +302,7 @@ internal static class CSharpReader
         {
             cancellationToken.ThrowIfCancellationRequested();
             var program = parts.GetValueOrDefault(".Program") ?? new TypeNode { Name = "Program", Namespace = "", Kind = "class", At = SpanOf(statements[0], file) };
-            node.TopLevel = new CSharpBody(statements, program, file, graph).TopLevel();
+            graph.ReadFile(file, () => node.TopLevel = new CSharpBody(statements, program, file, graph).TopLevel());
         }
 
         graph.Timed("top-level", started);
@@ -627,8 +652,10 @@ internal static class CSharpReader
             case QualifiedNameSyntax qualified:
             {
                 var right = TypeRef(qualified.Right);
-                // global:: names the global namespace, so global::Shop.IOrders is Shop.IOrders, as a using's target is.
-                var qualifiedName = text.Split('<')[0];
+                // The name its parts make, each without its type arguments: List<T>.Enumerator is List.Enumerator, as a nested
+                // type is named in the type that contains it. global:: names the global namespace, so global::Shop.IOrders is
+                // Shop.IOrders, as a using's target is.
+                var qualifiedName = $"{TypeRef(qualified.Left).QualifiedName}.{right.Name}";
                 qualifiedName = qualifiedName.StartsWith("global::", StringComparison.Ordinal) ? qualifiedName["global::".Length..] : qualifiedName;
                 return new TypeRefNode { Text = text, Name = right.Name, QualifiedName = qualifiedName, Arguments = right.Arguments, Language = CSharpLanguage.LanguageName };
             }

@@ -18,6 +18,8 @@ public sealed class BeanValidationExtension : IDriftExtension
 {
     public string Id => "intent.beanvalidation";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["java"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new BeanValidationClaims()];
 }
 

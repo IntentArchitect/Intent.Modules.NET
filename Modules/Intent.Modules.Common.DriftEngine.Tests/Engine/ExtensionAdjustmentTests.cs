@@ -75,6 +75,52 @@ public class ExtensionAdjustmentTests
     }
 
     [Fact]
+    public void ReadNext_gives_the_engines_own_reading_of_a_kind_it_reads_itself()
+    {
+        var model = JsonNode.Parse("""
+            {
+              "designers": {
+                "Domain": {
+                  "packages": [{
+                    "id": "domain", "name": "Shop.Domain",
+                    "elements": [
+                      { "id": "order-status", "type": "Enum", "name": "OrderStatus",
+                        "children": [ { "id": "order-status-paid", "type": "Enum-Literal", "name": "Paid", "value": "3" } ] }
+                    ]
+                  }]
+                },
+                "Codebase Structure": {
+                  "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+                    "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+                }
+              }
+            }
+            """)!;
+        var root = Directory.CreateTempSubdirectory("driftengine-adjust-").FullName;
+        try
+        {
+            Write(root, "src/Domain/OrderStatus.cs", "namespace Shop.Domain;\n\npublic enum OrderStatus\n{\n    Paid = 3\n}\n");
+            var packs = new[] { "intent.core", "intent.domain" }.Select(Pack.Stock).OfType<Pack>().ToList();
+            var with = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new AdjustingLiteral()).ToList();
+            var literal = DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, with)).Claims.Single(x => x.Kind == "enum.literal.value");
+            literal.Outcome.ShouldBe("verified");
+            literal.Reading!.Value.ShouldBe("3, read by the engine");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void The_stock_extensions_opt_in_rules_are_stock_rules_too()
+    {
+        _ = StockExtensions.All;
+        StockOptInRules.Find("unmodelled.entityAction").ShouldNotBeNull();
+        StockOptInRules.All.Select(x => x.Id).ShouldContain("unmodelled.member");
+    }
+
+    [Fact]
     public void A_house_convention_changes_one_field_and_keeps_the_stock_packs_others()
     {
         // The house says what a Class and a Repository state, and nothing of their type kinds: the stock pack's still apply,
@@ -261,6 +307,24 @@ public class ExtensionAdjustmentTests
     }
 
     /// <summary>Reports which row decides each file, so the test sees what <see cref="CodeScope.RowOf"/> says.</summary>
+    /// <summary>Adjusts what the engine itself reads of an enum literal's value, which only <see cref="ClaimContext.ReadNext"/> gives it.</summary>
+    private sealed class AdjustingLiteral : IDriftExtension
+    {
+        public string Id => "house.literal";
+
+        public IEnumerable<IClaimReader> ClaimReaders => [new Reader()];
+
+        private sealed class Reader : IClaimReader
+        {
+            public IReadOnlyCollection<string> Kinds { get; } = ["enum.literal.value"];
+
+            public ClaimReading? Read(ClaimContext context) =>
+                context.ReadNext() is { From: "compared:same", Value: { } value, At: { } at }
+                    ? ClaimReading.Compared($"{value}, read by the engine", at, true)
+                    : ClaimReading.CantVerify("noRule", "ReadNext gave nothing.");
+        }
+    }
+
     private sealed class RowsExtension : IDriftExtension
     {
         public string Id => "house.rows";

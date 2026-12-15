@@ -75,6 +75,12 @@ internal abstract class ScriptLinks : IClaimReader
     /// </summary>
     protected virtual MarkupNode? Applied(CodeGraph code, IReadOnlyList<MarkupNode> markup, TypeNode used) => null;
 
+    /// <summary>
+    /// Where the framework's injector gives the code the used type, though the code neither imports nor holds it: AngularJS
+    /// injects a service by name into a constructor, a <c>$inject</c> list, or a state's <c>resolve</c>. Null for none.
+    /// </summary>
+    protected virtual (object Value, Span At)? Injected(CodeGraph code, TypeNode type, TypeNode used) => null;
+
     public ClaimReading? Read(ClaimContext context)
     {
         // A link is an association, from the element at its source end, or an element its source holds and types by the target
@@ -156,6 +162,7 @@ internal abstract class ScriptLinks : IClaimReader
             return file.Imports.FirstOrDefault(x => !x.TypeOnly && x.File is { } imported && used.Files.Contains(imported) && x.File != file.Path) is { } import
                 ? ClaimReading.Found(import, import.At)
                 : Held(code, units, used) is { } held ? ClaimReading.Found(held.Value, held.At)
+                : Injected(code, type, used) is { } injected ? ClaimReading.Found(injected.Value, injected.At)
                 : ClaimReading.Absent(start);
         }
     }

@@ -17,5 +17,7 @@ public sealed class MediatorExtension : IDriftExtension
 {
     public string Id => "intent.mediator";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new MarkerResultReader(MarkerFramework.Mediator), new MarkerHandlerReader(MarkerFramework.Mediator)];
 }

@@ -47,6 +47,13 @@ internal static class LibraryResults
             return Keyword("string");
         }
 
+        // Service location: Microsoft.Extensions.DependencyInjection's GetService<T>() and GetRequiredService<T>(), and a
+        // container's Resolve<T>() (Unity, Autofac), give the T they are asked for.
+        if (name is "GetService" or "GetRequiredService" or "Resolve" && typeArguments is [var located] && arguments <= 1)
+        {
+            return located;
+        }
+
         return receiverType switch
         {
             { Name: "DateTime" or "DateTimeOffset", IsArray: false } when DateMethods.Contains(name) => receiverType,
@@ -54,6 +61,19 @@ internal static class LibraryResults
             _ => null
         };
     }
+
+    /// <summary>
+    /// What a well-known wrapper's property holds: a <c>Lazy&lt;T&gt;</c>'s <c>Value</c>, a <c>Task&lt;T&gt;</c>'s <c>Result</c>,
+    /// and the <c>T</c> an <c>IOptions&lt;T&gt;</c> (<c>Value</c>), <c>IOptionsSnapshot&lt;T&gt;</c> (<c>Value</c>) or
+    /// <c>IOptionsMonitor&lt;T&gt;</c> (<c>CurrentValue</c>) gives. Null for any other.
+    /// </summary>
+    public static TypeRefNode? Property(TypeRefNode on, string name) => on switch
+    {
+        { Name: "Lazy" or "IOptions" or "IOptionsSnapshot", Arguments: [var held] } when name == "Value" => held,
+        { Name: "IOptionsMonitor", Arguments: [var held] } when name == "CurrentValue" => held,
+        { Name: "Task" or "ValueTask", Arguments: [var held] } when name == "Result" => held,
+        _ => null
+    };
 
     private static TypeRefNode Keyword(string keyword) =>
         new() { Text = keyword, Name = keyword, QualifiedName = keyword, Language = CSharpLanguage.LanguageName };

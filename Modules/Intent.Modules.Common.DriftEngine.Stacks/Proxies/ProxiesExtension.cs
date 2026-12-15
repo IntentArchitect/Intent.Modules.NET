@@ -21,6 +21,8 @@ public sealed class ProxiesExtension : IDriftExtension
 {
     public string Id => "intent.proxies";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["csharp"];
+
     public IEnumerable<IClaimReader> ClaimReaders { get; } = [new ProxyRequests()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new ProxyMethods()];

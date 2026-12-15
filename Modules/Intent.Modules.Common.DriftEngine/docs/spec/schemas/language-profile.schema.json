@@ -20,6 +20,11 @@
       "items": { "type": "string", "pattern": "^[^<]+<[^>]*\\bT\\b[^>]*>$" },
       "description": "Forms holding many T by a key, which a collection of T in the model states, less precisely: Dictionary<K, T>. A collection the model states is matched by its values, and by their items when each value is a collection of them (Dictionary<K, List<T>>)."
     },
+    "functionTypes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Library types that hold a function, by name: C#'s Func and Action, Java's Function and Consumer, Python's Callable. A parameter typed by one is a callback, which no designer's Parameter takes, so overloads that differ only by one state the same signature to the model."
+    },
     "async": {
       "type": "array",
       "items": {

@@ -20,6 +20,8 @@ public sealed class AngularExtension : IDriftExtension
 {
     public string Id => "intent.angular";
 
+    public IReadOnlyCollection<string> ReadsLanguages { get; } = ["typescript", "angular"];
+
     public IEnumerable<ILanguage> Languages { get; } = [new AngularTemplates()];
 
     public IEnumerable<ICodeReader> Readers { get; } = [new AngularInlineTemplates(), new AngularMembers()];

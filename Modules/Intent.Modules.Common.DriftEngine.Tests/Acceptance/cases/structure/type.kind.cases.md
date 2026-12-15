@@ -368,9 +368,9 @@ public interface OrderDto
 ```json expect
 {
   "claims": [
-    { "kind": "type.kind", "element": "price-dto", "outcome": "verified", "expected": "class, record, struct", "actual": "struct",
+    { "kind": "type.kind", "element": "price-dto", "outcome": "verified", "expected": "class, record, struct, typeAlias", "actual": "struct",
       "at": "src/Application/PriceDto.cs:3" },
-    { "kind": "type.kind", "element": "order-dto", "outcome": "contradicted", "expected": "class, record, struct", "actual": "interface",
+    { "kind": "type.kind", "element": "order-dto", "outcome": "contradicted", "expected": "class, record, struct, typeAlias", "actual": "interface",
       "at": "src/Application/OrderDto.cs:3" }
   ],
   "findings": [

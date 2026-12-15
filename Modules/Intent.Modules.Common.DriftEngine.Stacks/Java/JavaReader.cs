@@ -44,6 +44,12 @@ internal static class JavaReader
         foreach (var file in files)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            graph.ReadFile(file, () => Declare(file));
+        }
+
+        // One file's parse and declarations: a file the reader throws on is that file's failure, and the rest are still read.
+        void Declare(string file)
+        {
             var (tree, tokens, errors) = Parse(File.ReadAllText(Path.Combine(root, file)));
             if (errors.Count > 0)
             {
@@ -75,7 +81,7 @@ internal static class JavaReader
         foreach (var (member, body, owner, file) in bodies)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            member.Body = new JavaBody(body, owner, file, graph).Member(member.Parameters);
+            graph.ReadFile(file, () => member.Body = new JavaBody(body, owner, file, graph).Member(member.Parameters));
         }
     }
 
