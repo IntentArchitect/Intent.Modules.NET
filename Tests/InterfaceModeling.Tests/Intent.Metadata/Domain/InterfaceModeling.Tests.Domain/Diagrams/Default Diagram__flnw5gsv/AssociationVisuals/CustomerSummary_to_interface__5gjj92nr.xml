@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<associationVisual id="9d05214f-34a0-4538-92cd-1c7163c082f6" zIndex="0">
+  <name>CustomerSummary_to_interface</name>
+  <sourceId>23b4e4c9-bff0-4bc0-8bf1-24d45d5fa80d</sourceId>
+  <targetId>eadbb853-8f2c-49a0-b223-cbdd9f948ec1</targetId>
+  <targetPrefPoint x="160" y="60" />
+</associationVisual>
