@@ -8,6 +8,8 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Auth
 {
     public partial class Register
     {
+        private MudForm _form;
+        private bool _onRegisterClickedProcessing = false;
         public RegisterModel Model { get; set; } = new();
 
         protected override async Task OnInitializedAsync()
@@ -16,6 +18,11 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Auth
 
         private async Task OnRegisterClicked()
         {
+            await _form!.Validate();
+            if (!_form.IsValid)
+            {
+                return;
+            }
         }
     }
 }

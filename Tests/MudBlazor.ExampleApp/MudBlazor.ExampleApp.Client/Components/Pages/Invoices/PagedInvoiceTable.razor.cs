@@ -11,6 +11,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Invoices
 {
     public partial class PagedInvoiceTable
     {
+        private bool _onPageChangedProcessing = false;
         public PagedResult<InvoiceDto>? Model { get; set; }
         public int PageSize { get; set; } = 20;
         public string OrderBy { get; set; } = "DueDate";
@@ -38,6 +39,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Invoices
         {
             try
             {
+                _onPageChangedProcessing = true;
                 await InvoiceService.GetInvoicesAsync(
                     pageNo,
                     PageSize,

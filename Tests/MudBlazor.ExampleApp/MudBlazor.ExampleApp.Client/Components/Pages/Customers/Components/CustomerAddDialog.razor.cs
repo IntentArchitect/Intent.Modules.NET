@@ -10,16 +10,26 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
 {
     public partial class CustomerAddDialog
     {
+        private MudForm _form;
+        private bool _onSaveClickedProcessing = false;
         public CustomerDto Model { get; set; } = new();
         [Inject]
         public ICustomersService CustomersService { get; set; } = default!;
         [Inject]
         public ISnackbar Snackbar { get; set; } = default!;
+        [CascadingParameter]
+        public IMudDialogInstance Dialog { get; set; }
 
         private async Task OnSaveClicked()
         {
             try
             {
+                _onSaveClickedProcessing = true;
+                await _form!.Validate();
+                if (!_form.IsValid)
+                {
+                    return;
+                }
                 await CustomersService.CreateCustomerAsync(new CreateCustomerCommand
                 {
                     Name = Model.Name,

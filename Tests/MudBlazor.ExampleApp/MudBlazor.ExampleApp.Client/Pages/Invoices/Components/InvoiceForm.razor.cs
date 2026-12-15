@@ -11,6 +11,9 @@ namespace MudBlazor.ExampleApp.Client.Pages.Invoices.Components
 {
     public partial class InvoiceForm
     {
+        private MudForm _form;
+        private bool _onSaveClickedProcessing = false;
+        private bool _onCancelClickedProcessing = false;
         [Parameter]
         public InvoiceModel Model { get; set; } = new();
         [Parameter]
@@ -46,6 +49,12 @@ namespace MudBlazor.ExampleApp.Client.Pages.Invoices.Components
         {
             try
             {
+                _onSaveClickedProcessing = true;
+                await _form!.Validate();
+                if (!_form.IsValid)
+                {
+                    return;
+                }
                 await SaveClicked.InvokeAsync();
             }
             catch (Exception e)
@@ -62,6 +71,7 @@ namespace MudBlazor.ExampleApp.Client.Pages.Invoices.Components
         {
             try
             {
+                _onCancelClickedProcessing = true;
                 await CancelClicked.InvokeAsync();
             }
             catch (Exception e)

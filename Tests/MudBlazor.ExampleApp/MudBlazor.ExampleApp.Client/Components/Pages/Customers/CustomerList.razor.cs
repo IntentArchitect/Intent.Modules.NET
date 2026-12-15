@@ -11,6 +11,8 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers
 {
     public partial class CustomerList
     {
+        private bool _addCustomerClickProcessing = false;
+        private bool _onDeleteClickProcessing = false;
         public PagedResult<CustomerDto>? Model { get; set; }
         public MudDataGrid<CustomerDto> DataGrid { get; set; }
         public string SearchText { get; set; }
@@ -41,6 +43,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers
         {
             try
             {
+                _addCustomerClickProcessing = true;
                 await DataGrid.ReloadServerData();
             }
             catch (Exception e)
@@ -69,6 +72,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers
         {
             try
             {
+                _onDeleteClickProcessing = true;
                 await CustomersService.DeleteCustomerAsync(rowId);
                 await DataGrid.ReloadServerData();
             }
@@ -84,6 +88,7 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers
 
         private async Task OnSearch(string value)
         {
+            SearchText = value;
 
             try
             {
@@ -93,6 +98,15 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers
             {
                 Snackbar.Add(e.Message, Severity.Error);
             }
+        }
+
+        private async Task<GridData<CustomerDto>> LoadDataGridData(GridState<CustomerDto> state)
+        {
+            var pageNo = state.Page + 1;
+            var pageSize = state.PageSize;
+            var sorting = string.Join(", ", state.SortDefinitions.Select(x => $"{x.SortBy} {(x.Descending ? "desc" : "asc")}"));
+            await FetchDataGridData(pageNo, pageSize, sorting);
+            return new GridData<CustomerDto>() { TotalItems = Model?.TotalCount ?? 0, Items = Model?.Data ?? [] };
         }
     }
 }
