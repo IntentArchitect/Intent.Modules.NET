@@ -14,10 +14,10 @@
   <file path="TrainingModel.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="TrainingModel.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="TrainingModel.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="TrainingModel.Tests.Api/Controllers/BrandsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="TrainingModel.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="TrainingModel.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="TrainingModel.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="TrainingModel.Tests.Api/Controllers/BrandsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8fa0f94a-6ad2-4aa0-86ac-9c06ec1f9363" />
+  <file path="TrainingModel.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="200ed056-4c02-4f19-a7bd-dcfc0b325582" />
+  <file path="TrainingModel.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fc94e527-44cc-4550-840d-1a9336701997" />
+  <file path="TrainingModel.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="473b0804-5620-494f-ba81-0cbbe57de140" />
   <file path="TrainingModel.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="TrainingModel.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="TrainingModel.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -28,28 +28,28 @@
   <file path="TrainingModel.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TrainingModel.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="TrainingModel.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="TrainingModel.Tests.Api/TrainingModel.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TrainingModel.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="TrainingModel.Tests.Application/Brands/BrandDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Brands/BrandDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQueryHandler.cs" deviationsHash="C253B691BBC99E61AA2034CAD2BCD71C6EC88BCDC2ABEA3F583561F24089F1E3" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="TrainingModel.Tests.Api/TrainingModel.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cdbc8c76-fa2e-4885-90b6-4aa819a08523" />
+  <file path="TrainingModel.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="TrainingModel.Tests.Application/Brands/BrandDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d3c20427-b165-4eae-a3bc-450193b17a47" />
+  <file path="TrainingModel.Tests.Application/Brands/BrandDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d3c20427-b165-4eae-a3bc-450193b17a47" />
+  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3daebd00-03d7-4fbe-b781-9b797480de6c" />
+  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3daebd00-03d7-4fbe-b781-9b797480de6c" />
+  <file path="TrainingModel.Tests.Application/Brands/CreateBrand/CreateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3daebd00-03d7-4fbe-b781-9b797480de6c" />
+  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c141a40e-1a77-4705-9431-e1b7a9369332" />
+  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c141a40e-1a77-4705-9431-e1b7a9369332" />
+  <file path="TrainingModel.Tests.Application/Brands/DeactivateBrand/DeactivateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c141a40e-1a77-4705-9431-e1b7a9369332" />
+  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="27be8728-7cc8-44e7-9358-ffae92ea8196" />
+  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="27be8728-7cc8-44e7-9358-ffae92ea8196" />
+  <file path="TrainingModel.Tests.Application/Brands/DeleteBrand/DeleteBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="27be8728-7cc8-44e7-9358-ffae92ea8196" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e67cfbde-299e-4aaf-9292-4f184b815cf3" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e67cfbde-299e-4aaf-9292-4f184b815cf3" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrandById/GetBrandByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e67cfbde-299e-4aaf-9292-4f184b815cf3" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="eb0819ed-0d3c-45a7-a3c9-38946c1d4401" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQueryHandler.cs" deviationsHash="C253B691BBC99E61AA2034CAD2BCD71C6EC88BCDC2ABEA3F583561F24089F1E3" templateId="Intent.Application.MediatR.QueryHandler" elementId="eb0819ed-0d3c-45a7-a3c9-38946c1d4401" />
+  <file path="TrainingModel.Tests.Application/Brands/GetBrands/GetBrandsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="eb0819ed-0d3c-45a7-a3c9-38946c1d4401" />
+  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="71327f26-0577-41b5-bda3-20b4136fe788" />
+  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="71327f26-0577-41b5-bda3-20b4136fe788" />
+  <file path="TrainingModel.Tests.Application/Brands/UpdateBrand/UpdateBrandCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="71327f26-0577-41b5-bda3-20b4136fe788" />
   <file path="TrainingModel.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="TrainingModel.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="TrainingModel.Tests.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -78,126 +78,126 @@
   <file path="TrainingModel.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="TrainingModel.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="TrainingModel.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" deviationsHash="1DC1AB8296E6CEBC0C334F882E800FF674858D5C303CD68E649D539871DBBB82" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/CreateCustomerCommandAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Customers/CreateCustomerCommandAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Customers/CustomerAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TrainingModel.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomerCommandAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomerCommandAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9409b535-ffd2-4679-ba77-ab8aa507c1a2" />
+  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9409b535-ffd2-4679-ba77-ab8aa507c1a2" />
+  <file path="TrainingModel.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" deviationsHash="1DC1AB8296E6CEBC0C334F882E800FF674858D5C303CD68E649D539871DBBB82" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9409b535-ffd2-4679-ba77-ab8aa507c1a2" />
+  <file path="TrainingModel.Tests.Application/Customers/CreateCustomerCommandAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="54b9f457-231c-4fb9-9850-2ed14b94f535" />
+  <file path="TrainingModel.Tests.Application/Customers/CreateCustomerCommandAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="54b9f457-231c-4fb9-9850-2ed14b94f535" />
+  <file path="TrainingModel.Tests.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9c35b2a8-9750-40f7-a287-01517d7282ee" />
+  <file path="TrainingModel.Tests.Application/Customers/CustomerAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9c35b2a8-9750-40f7-a287-01517d7282ee" />
+  <file path="TrainingModel.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="498d6161-aacc-4619-a2c3-4ea98d3df7a7" />
+  <file path="TrainingModel.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="498d6161-aacc-4619-a2c3-4ea98d3df7a7" />
+  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="23ebf2e3-20f0-4cf7-96a4-b1604f962e46" />
+  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="23ebf2e3-20f0-4cf7-96a4-b1604f962e46" />
+  <file path="TrainingModel.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="23ebf2e3-20f0-4cf7-96a4-b1604f962e46" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a760965f-796b-4b54-8702-79b7d48917ae" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a760965f-796b-4b54-8702-79b7d48917ae" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a760965f-796b-4b54-8702-79b7d48917ae" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4ac410f9-44dd-4220-8aef-8fb9f391eca1" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4ac410f9-44dd-4220-8aef-8fb9f391eca1" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4ac410f9-44dd-4220-8aef-8fb9f391eca1" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="862d4e0c-3448-459b-b6b9-fe17ad45b419" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="862d4e0c-3448-459b-b6b9-fe17ad45b419" />
+  <file path="TrainingModel.Tests.Application/Customers/GetCustomersPaginated/GetCustomersPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="862d4e0c-3448-459b-b6b9-fe17ad45b419" />
+  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d6fcf273-7476-4f4f-a209-0e764d2e2399" />
+  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d6fcf273-7476-4f4f-a209-0e764d2e2399" />
+  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d6fcf273-7476-4f4f-a209-0e764d2e2399" />
+  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomerCommandAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="732c3b51-fe69-42cd-8c3e-e1d78eb472b9" />
+  <file path="TrainingModel.Tests.Application/Customers/UpdateCustomerCommandAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="732c3b51-fe69-42cd-8c3e-e1d78eb472b9" />
   <file path="TrainingModel.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TrainingModel.Tests.Application/EventHandlers/BrandDeactivationEventHandler.cs" deviationsHash="4DA4BA4DCA52F95B2D2C2D63D1D6FB1DA8EC600289B1C983C13E5E2C4345F9C3" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQueryHandler.cs" deviationsHash="4406E3320EF7E0C13C908ACE7D1D30223A178BF6C3074D0B9C3C5F0A605D1B72" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TrainingModel.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TrainingModel.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TrainingModel.Tests.Application/TrainingModel.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TrainingModel.Tests.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" />
+  <file path="TrainingModel.Tests.Application/EventHandlers/BrandDeactivationEventHandler.cs" deviationsHash="4DA4BA4DCA52F95B2D2C2D63D1D6FB1DA8EC600289B1C983C13E5E2C4345F9C3" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="de698897-84fb-4a1e-a0dc-8d961d2c3688" />
+  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="068cdf76-868f-4abd-951f-f0a8b0b2117a" />
+  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="068cdf76-868f-4abd-951f-f0a8b0b2117a" />
+  <file path="TrainingModel.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="068cdf76-868f-4abd-951f-f0a8b0b2117a" />
+  <file path="TrainingModel.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ef7c269a-ae84-417a-8794-b3f05ca239e2" />
+  <file path="TrainingModel.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ef7c269a-ae84-417a-8794-b3f05ca239e2" />
+  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6a48cc37-19fa-4253-9271-196f57fc4330" />
+  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6a48cc37-19fa-4253-9271-196f57fc4330" />
+  <file path="TrainingModel.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6a48cc37-19fa-4253-9271-196f57fc4330" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="13a1204d-5b55-4b92-a249-3dcfec1c3e16" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="13a1204d-5b55-4b92-a249-3dcfec1c3e16" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="13a1204d-5b55-4b92-a249-3dcfec1c3e16" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8d2dd9c2-adf8-4edd-82a1-1abc5bef0d99" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8d2dd9c2-adf8-4edd-82a1-1abc5bef0d99" />
+  <file path="TrainingModel.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8d2dd9c2-adf8-4edd-82a1-1abc5bef0d99" />
+  <file path="TrainingModel.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="73982fa6-0792-488e-b5ef-314068921ba9" />
+  <file path="TrainingModel.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="73982fa6-0792-488e-b5ef-314068921ba9" />
+  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c438f67c-ba4c-4821-a618-2583feb301ed" />
+  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c438f67c-ba4c-4821-a618-2583feb301ed" />
+  <file path="TrainingModel.Tests.Application/Products/ActivateProduct/ActivateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c438f67c-ba4c-4821-a618-2583feb301ed" />
+  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1e8a823a-19a8-4462-8aec-eedd752573a1" />
+  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1e8a823a-19a8-4462-8aec-eedd752573a1" />
+  <file path="TrainingModel.Tests.Application/Products/AddPriceProduct/AddPriceProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1e8a823a-19a8-4462-8aec-eedd752573a1" />
+  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1916752f-cd5c-421f-a0de-41b7d1333a20" />
+  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1916752f-cd5c-421f-a0de-41b7d1333a20" />
+  <file path="TrainingModel.Tests.Application/Products/CaptureCategoriesProduct/CaptureCategoriesProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1916752f-cd5c-421f-a0de-41b7d1333a20" />
+  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ace6bae7-41aa-4440-a0e3-6ad6d6518666" />
+  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ace6bae7-41aa-4440-a0e3-6ad6d6518666" />
+  <file path="TrainingModel.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ace6bae7-41aa-4440-a0e3-6ad6d6518666" />
+  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fc37f922-56b5-454d-9acf-145d39be7e9b" />
+  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fc37f922-56b5-454d-9acf-145d39be7e9b" />
+  <file path="TrainingModel.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fc37f922-56b5-454d-9acf-145d39be7e9b" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="31a28a3d-a401-4ac5-81bc-804ebcdc5582" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="31a28a3d-a401-4ac5-81bc-804ebcdc5582" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="31a28a3d-a401-4ac5-81bc-804ebcdc5582" />
+  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2c040699-711d-4c7f-b5c3-4d072fdaebb8" />
+  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2c040699-711d-4c7f-b5c3-4d072fdaebb8" />
+  <file path="TrainingModel.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2c040699-711d-4c7f-b5c3-4d072fdaebb8" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d4c2591e-aadb-48e5-9453-3754b6c73ba9" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQueryHandler.cs" deviationsHash="4406E3320EF7E0C13C908ACE7D1D30223A178BF6C3074D0B9C3C5F0A605D1B72" templateId="Intent.Application.MediatR.QueryHandler" elementId="d4c2591e-aadb-48e5-9453-3754b6c73ba9" />
+  <file path="TrainingModel.Tests.Application/Products/GetProductsSearch/GetProductsSearchQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d4c2591e-aadb-48e5-9453-3754b6c73ba9" />
+  <file path="TrainingModel.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a4f21031-4638-4186-bff0-3ac8d7040664" />
+  <file path="TrainingModel.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a4f21031-4638-4186-bff0-3ac8d7040664" />
+  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ac2c9678-4888-464a-9eab-338f13f11920" />
+  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ac2c9678-4888-464a-9eab-338f13f11920" />
+  <file path="TrainingModel.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ac2c9678-4888-464a-9eab-338f13f11920" />
+  <file path="TrainingModel.Tests.Application/TrainingModel.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bbc0482f-8f23-46c6-be4e-c7c8c624f383" />
+  <file path="TrainingModel.Tests.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" elementId="c9a387df-7c12-420a-85f1-6a0416ea3920" />
   <file path="TrainingModel.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TrainingModel.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="TrainingModel.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="TrainingModel.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="TrainingModel.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="TrainingModel.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="TrainingModel.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Brand.cs" deviationsHash="34E47F56F0E346125356674007701F78193592C03C1E2E16660F081508867A96" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Preferences.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Price.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Entities/Product.cs" deviationsHash="0B5297F27BB3FF35378A375E6AC96B8608D1FC17B1C10A340531E579A076DA21" templateId="Intent.Entities.DomainEntity" />
-  <file path="TrainingModel.Tests.Domain/Events/BrandDeactivationEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="TrainingModel.Tests.Domain/Repositories/IBrandRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="TrainingModel.Tests.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="TrainingModel.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TrainingModel.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="3d89bd68-42d0-444d-b064-f8cf9a9526ec" />
+  <file path="TrainingModel.Tests.Domain/Entities/Brand.cs" deviationsHash="34E47F56F0E346125356674007701F78193592C03C1E2E16660F081508867A96" templateId="Intent.Entities.DomainEntity" elementId="0daeae1a-eaf1-4bee-8074-aac56af9ff2a" />
+  <file path="TrainingModel.Tests.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="8aac8181-3af7-49da-be8e-c6b027daf67d" />
+  <file path="TrainingModel.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="8c629227-e45a-42e7-afd9-e784fbf2b462" />
+  <file path="TrainingModel.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="30662904-bb11-4a65-bf46-23acb7f0be40" />
+  <file path="TrainingModel.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="721899de-825e-415d-8d9f-6ac7ba4b7769" />
+  <file path="TrainingModel.Tests.Domain/Entities/Preferences.cs" templateId="Intent.Entities.DomainEntity" elementId="50091b94-b72f-4f23-9d5c-1440fa03940d" />
+  <file path="TrainingModel.Tests.Domain/Entities/Price.cs" templateId="Intent.Entities.DomainEntity" elementId="2ab21f02-24a8-4c90-8f33-894a0207ba06" />
+  <file path="TrainingModel.Tests.Domain/Entities/Product.cs" deviationsHash="0B5297F27BB3FF35378A375E6AC96B8608D1FC17B1C10A340531E579A076DA21" templateId="Intent.Entities.DomainEntity" elementId="a8c0300d-5cac-4eb7-9134-94ad43f24faa" />
+  <file path="TrainingModel.Tests.Domain/Events/BrandDeactivationEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="de698897-84fb-4a1e-a0dc-8d961d2c3688" />
+  <file path="TrainingModel.Tests.Domain/Repositories/IBrandRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0daeae1a-eaf1-4bee-8074-aac56af9ff2a" />
+  <file path="TrainingModel.Tests.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8aac8181-3af7-49da-be8e-c6b027daf67d" />
+  <file path="TrainingModel.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8c629227-e45a-42e7-afd9-e784fbf2b462" />
   <file path="TrainingModel.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="TrainingModel.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TrainingModel.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="30662904-bb11-4a65-bf46-23acb7f0be40" />
   <file path="TrainingModel.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="TrainingModel.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TrainingModel.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a8c0300d-5cac-4eb7-9134-94ad43f24faa" />
   <file path="TrainingModel.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="TrainingModel.Tests.Domain/Services/CategoryService.cs" deviationsHash="249497A41657DB36ACAEA08226864A3EF6B7C39988DED70DAA07F894A8491F4D" templateId="Intent.DomainServices.DomainServiceImplementation" />
-  <file path="TrainingModel.Tests.Domain/Services/ICategoryService.cs" templateId="Intent.DomainServices.DomainServiceInterface" />
-  <file path="TrainingModel.Tests.Domain/TrainingModel.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TrainingModel.Tests.Domain/Services/CategoryService.cs" deviationsHash="249497A41657DB36ACAEA08226864A3EF6B7C39988DED70DAA07F894A8491F4D" templateId="Intent.DomainServices.DomainServiceImplementation" elementId="53ebb767-6a64-4d2a-a547-dd9e565899b6" />
+  <file path="TrainingModel.Tests.Domain/Services/ICategoryService.cs" templateId="Intent.DomainServices.DomainServiceInterface" elementId="53ebb767-6a64-4d2a-a547-dd9e565899b6" />
+  <file path="TrainingModel.Tests.Domain/TrainingModel.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5bbf0fa6-ba14-4889-b5e0-3a656a9d6860" />
   <file path="TrainingModel.Tests.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="TrainingModel.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="TrainingModel.Tests.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="TrainingModel.Tests.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="TrainingModel.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/BrandConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TrainingModel.Tests.Infrastructure/Repositories/BrandRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="TrainingModel.Tests.Infrastructure/Repositories/CategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="TrainingModel.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="TrainingModel.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="TrainingModel.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/BrandConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0daeae1a-eaf1-4bee-8074-aac56af9ff2a" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8aac8181-3af7-49da-be8e-c6b027daf67d" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8c629227-e45a-42e7-afd9-e784fbf2b462" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="30662904-bb11-4a65-bf46-23acb7f0be40" />
+  <file path="TrainingModel.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="a8c0300d-5cac-4eb7-9134-94ad43f24faa" />
+  <file path="TrainingModel.Tests.Infrastructure/Repositories/BrandRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="0daeae1a-eaf1-4bee-8074-aac56af9ff2a" />
+  <file path="TrainingModel.Tests.Infrastructure/Repositories/CategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8aac8181-3af7-49da-be8e-c6b027daf67d" />
+  <file path="TrainingModel.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8c629227-e45a-42e7-afd9-e784fbf2b462" />
+  <file path="TrainingModel.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="30662904-bb11-4a65-bf46-23acb7f0be40" />
+  <file path="TrainingModel.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="a8c0300d-5cac-4eb7-9134-94ad43f24faa" />
   <file path="TrainingModel.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="TrainingModel.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="TrainingModel.Tests.Infrastructure/TrainingModel.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TrainingModel.Tests.Infrastructure/TrainingModel.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="01483867-a07c-4def-865e-6784cdc1de8f" />
   <file path="TrainingModel.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

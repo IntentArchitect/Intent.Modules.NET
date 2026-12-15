@@ -8,17 +8,17 @@
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Configuration/OpenTelemetryConfiguration.cs" templateId="Intent.OpenTelemetry.OpenTelemetryConfiguration" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/OpenTelemetry.OpenTelemetryProtocol.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/OpenTelemetry.OpenTelemetryProtocol.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="62f5260a-5c14-4cd9-b7d7-460aaf62dd46" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -33,11 +33,11 @@
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/OpenTelemetry.OpenTelemetryProtocol.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Domain/OpenTelemetry.OpenTelemetryProtocol.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/OpenTelemetry.OpenTelemetryProtocol.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="34a85452-a91f-4b09-a512-cb4a941a2ca7" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f58b0bf0-6335-4d65-a6ee-df827c9ff629" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f58b0bf0-6335-4d65-a6ee-df827c9ff629" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Domain/OpenTelemetry.OpenTelemetryProtocol.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2c5ae6dd-3fa0-44fb-b6f7-a2ecd09da7ae" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.OpenTelemetryProtocol.Infrastructure/OpenTelemetry.OpenTelemetryProtocol.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.OpenTelemetryProtocol.Infrastructure/OpenTelemetry.OpenTelemetryProtocol.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a5aaa332-36d4-4065-b5d3-bc357c425413" />
   <file path="OpenTelemetry.OpenTelemetryProtocol.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

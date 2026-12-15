@@ -16,12 +16,18 @@ namespace Subscribe.MassTransit.DomainInteractionsRepro.Api.Filters
             {
                 if (context.Type == typeof(TimeSpan) || context.Type == typeof(TimeSpan?))
                 {
+#pragma warning disable CS0618 // Example is obsolete on Microsoft.OpenApi 3.x; the OpenAPI 3.0 writer still reads it.
                     concreteSchema.Example = JsonValue.Create("00:00:00");
+#pragma warning restore CS0618
+                    concreteSchema.Examples = [JsonValue.Create("00:00:00")];
                 }
 
                 if (context.Type == typeof(DateOnly) || context.Type == typeof(DateOnly?))
                 {
+#pragma warning disable CS0618 // Example is obsolete on Microsoft.OpenApi 3.x; the OpenAPI 3.0 writer still reads it.
                     concreteSchema.Example = JsonValue.Create(DateTime.Today.ToString("yyyy-MM-dd"));
+#pragma warning restore CS0618
+                    concreteSchema.Examples = [JsonValue.Create(DateTime.Today.ToString("yyyy-MM-dd"))];
                 }
             }
         }

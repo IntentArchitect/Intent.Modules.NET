@@ -6,27 +6,27 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="23a46d3d-308d-4966-bdd8-f72864f97054" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="N_ServiceBus.LearnerTransport.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="N_ServiceBus.LearnerTransport.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="N_ServiceBus.LearnerTransport.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="N_ServiceBus.LearnerTransport.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="28e6ca81-2f99-4065-ba13-f359e08a882a" />
+  <file path="N_ServiceBus.LearnerTransport.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="faf44b5e-7706-4136-957c-9f827ec4407d" />
   <file path="N_ServiceBus.LearnerTransport.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="N_ServiceBus.LearnerTransport.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="N_ServiceBus.LearnerTransport.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="N_ServiceBus.LearnerTransport.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="N_ServiceBus.LearnerTransport.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="N_ServiceBus.LearnerTransport.Api/N_ServiceBus.LearnerTransport.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.LearnerTransport.Api/N_ServiceBus.LearnerTransport.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9b01e39b-02da-4e73-b0ef-c1bf66a382f1" />
   <file path="N_ServiceBus.LearnerTransport.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="N_ServiceBus.LearnerTransport.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="N_ServiceBus.LearnerTransport.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="N_ServiceBus.LearnerTransport.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="N_ServiceBus.LearnerTransport.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="N_ServiceBus.LearnerTransport.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="N_ServiceBus.LearnerTransport.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="N_ServiceBus.LearnerTransport.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4750e862-d105-4e9d-8193-78e37a754780" />
+  <file path="N_ServiceBus.LearnerTransport.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4750e862-d105-4e9d-8193-78e37a754780" />
   <file path="N_ServiceBus.LearnerTransport.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="N_ServiceBus.LearnerTransport.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="N_ServiceBus.LearnerTransport.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -53,27 +53,27 @@
   <file path="N_ServiceBus.LearnerTransport.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="N_ServiceBus.LearnerTransport.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="N_ServiceBus.LearnerTransport.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="N_ServiceBus.LearnerTransport.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" deviationsHash="193A94A290F0E24B5FDFB72A7ECDFB866B678BFB1176765A6609EDA02465E790" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="EBBFB236BB56C45DA9FEFA923170F5C31977F5B0D06EF34DB317BFB72DF7447B" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="N_ServiceBus.LearnerTransport.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="N_ServiceBus.LearnerTransport.Application/N_ServiceBus.LearnerTransport.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fdbb4468-f377-42ec-a8de-4625748d7bae" />
+  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fdbb4468-f377-42ec-a8de-4625748d7bae" />
+  <file path="N_ServiceBus.LearnerTransport.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fdbb4468-f377-42ec-a8de-4625748d7bae" />
+  <file path="N_ServiceBus.LearnerTransport.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="28e6ca81-2f99-4065-ba13-f359e08a882a" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="beac2336-8a2d-4062-b97c-bc3ce54e78dd" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="97673633-9236-4dcf-9aae-80d5ef6edf38" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="658c593d-a468-4edc-8cde-d6e57c5ea9d1" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="72d54633-d6dd-488f-bdc1-244d5546fc73" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" deviationsHash="193A94A290F0E24B5FDFB72A7ECDFB866B678BFB1176765A6609EDA02465E790" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="85a62d36-5836-4d7f-b843-2ad8928a8ac8" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="EBBFB236BB56C45DA9FEFA923170F5C31977F5B0D06EF34DB317BFB72DF7447B" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="23554ea6-95ba-4819-aea6-0bd517db48ee" />
+  <file path="N_ServiceBus.LearnerTransport.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="09af8c88-f871-42c0-81ea-6c98c73ddf6a" />
+  <file path="N_ServiceBus.LearnerTransport.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="28e6ca81-2f99-4065-ba13-f359e08a882a" />
+  <file path="N_ServiceBus.LearnerTransport.Application/N_ServiceBus.LearnerTransport.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c96f5489-d786-4005-9604-bca6ca9e4b2d" />
+  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ef65a885-8a0f-414a-b529-3f3285c27c4a" />
+  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ef65a885-8a0f-414a-b529-3f3285c27c4a" />
+  <file path="N_ServiceBus.LearnerTransport.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ef65a885-8a0f-414a-b529-3f3285c27c4a" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="N_ServiceBus.LearnerTransport.Domain/N_ServiceBus.LearnerTransport.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.LearnerTransport.Domain/N_ServiceBus.LearnerTransport.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ff3b9026-17c9-4bca-b15a-36c3299e0493" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="N_ServiceBus.LearnerTransport.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -83,8 +83,8 @@
   <file path="N_ServiceBus.LearnerTransport.Infrastructure/Eventing/NServiceBusMessageBus.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageBus" />
   <file path="N_ServiceBus.LearnerTransport.Infrastructure/Eventing/NServiceBusMessageHandler.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageHandler" />
   <file path="N_ServiceBus.LearnerTransport.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="N_ServiceBus.LearnerTransport.Infrastructure/N_ServiceBus.LearnerTransport.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.LearnerTransport.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="N_ServiceBus.LearnerTransport.Infrastructure/N_ServiceBus.LearnerTransport.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a017dcd1-38e3-4dc5-a35c-8cc61be86269" />
+  <file path="N_ServiceBus.LearnerTransport.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="N_ServiceBus.LearnerTransport.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="N_ServiceBus.LearnerTransport.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

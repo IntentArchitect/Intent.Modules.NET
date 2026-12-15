@@ -6,25 +6,25 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="5b486c78-3124-47a6-befa-639dd0c5ce28" />
   <file path="JsonPatchRfc7396.Scalar.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="JsonPatchRfc7396.Scalar.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="JsonPatchRfc7396.Scalar.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="JsonPatchRfc7396.Scalar.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="JsonPatchRfc7396.Scalar.Api/Controllers/ConfigurationStoresController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="JsonPatchRfc7396.Scalar.Api/Controllers/DocumentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="JsonPatchRfc7396.Scalar.Api/Controllers/ConfigurationStoresController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d77d979c-33ba-493a-87f0-7bd073d9ad4b" />
+  <file path="JsonPatchRfc7396.Scalar.Api/Controllers/DocumentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="ebd335c9-dfea-4d72-ab25-5fdc32b991d9" />
   <file path="JsonPatchRfc7396.Scalar.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="JsonPatchRfc7396.Scalar.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="JsonPatchRfc7396.Scalar.Api/Filters/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
   <file path="JsonPatchRfc7396.Scalar.Api/Filters/JsonMergePatchOperationTransformer.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.JsonMergePatchOperationTransformer" />
-  <file path="JsonPatchRfc7396.Scalar.Api/JsonPatchRfc7396.Scalar.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="JsonPatchRfc7396.Scalar.Api/JsonPatchRfc7396.Scalar.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ab4680d1-8cb8-4ad2-a57d-94d5197454f9" />
   <file path="JsonPatchRfc7396.Scalar.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="JsonPatchRfc7396.Scalar.Api/Patching/JsonMergePatchExecutor.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.JsonMergePatchExecutor" />
   <file path="JsonPatchRfc7396.Scalar.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="JsonPatchRfc7396.Scalar.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="JsonPatchRfc7396.Scalar.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="JsonPatchRfc7396.Scalar.Api/Services/PatchIgnoreMetadataProvider.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.PatchIgnoreMetadataProvider" />
-  <file path="JsonPatchRfc7396.Scalar.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="JsonPatchRfc7396.Scalar.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -45,179 +45,179 @@
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="JsonPatchRfc7396.Scalar.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto1Validator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto1Validator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="eee14813-a87c-4477-bef1-56991188e972" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b6e18fa8-6853-48ab-a05c-d95fea1a51bd" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationChangeScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ee3a26f5-eb20-43b7-afb5-72ff7c186110" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3da06934-b215-4d4f-8399-4139d9e3f0f6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="312eadfc-5c67-442e-a113-6698a42be984" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationConfigurationItemScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="639b025e-9df2-4ea8-878e-0b95f09474df" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/ConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fc7293bb-ec87-4b0a-afca-5cbf580c0f65" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="dbbcc4de-5d8d-4d9c-a456-d1eacf0cc8f2" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="dbbcc4de-5d8d-4d9c-a456-d1eacf0cc8f2" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c70af04d-de59-4685-87cb-7d9375b9348b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c70af04d-de59-4685-87cb-7d9375b9348b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="28b1b045-1fdc-4784-bec1-d8805462ae66" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="28b1b045-1fdc-4784-bec1-d8805462ae66" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7b2a22a4-4caf-45d7-8c25-ebb5942ffafa" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="7b2a22a4-4caf-45d7-8c25-ebb5942ffafa" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="790771cb-4583-4942-bfb9-cbb0fcee1272" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/CreateConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="790771cb-4583-4942-bfb9-cbb0fcee1272" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5f6319b2-f188-46be-8938-6552c7754208" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="5f6319b2-f188-46be-8938-6552c7754208" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2debde92-acf1-46ba-af25-7d91e77c1b12" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="419e0bfb-34ea-400f-b0d9-b33043580da0" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemKeyDto1Validator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="419e0bfb-34ea-400f-b0d9-b33043580da0" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="221cde10-4f05-4258-b919-4e8eaebe045f" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d52c6ef2-f248-49f4-bc90-2ad2206a596c" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationItemScopeKeyDto1Validator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d52c6ef2-f248-49f4-bc90-2ad2206a596c" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c61096fa-b270-430c-b740-1fc74d2e7de8" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c61096fa-b270-430c-b740-1fc74d2e7de8" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9bb80510-07f3-41c8-8be9-a98524348cc2" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9bb80510-07f3-41c8-8be9-a98524348cc2" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e1a534d3-f436-4905-ad0c-d2750910a162" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e1a534d3-f436-4905-ad0c-d2750910a162" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e72b09f6-dd47-444d-9c83-a4daa0d0cd58" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e72b09f6-dd47-444d-9c83-a4daa0d0cd58" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="83df4c1c-5ab0-473b-98a2-aff5aed62348" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/PatchConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="83df4c1c-5ab0-473b-98a2-aff5aed62348" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d5e1c724-a6b1-4b8d-a021-346964484daa" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d5e1c724-a6b1-4b8d-a021-346964484daa" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b02fdb31-6092-4648-b6fc-a2c486b5f026" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b02fdb31-6092-4648-b6fc-a2c486b5f026" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3388532f-bb4a-40e8-aff3-e1a326c86d7d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3388532f-bb4a-40e8-aff3-e1a326c86d7d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7488ed66-092d-41c8-a773-6ef89658d9dc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="7488ed66-092d-41c8-a773-6ef89658d9dc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreScopeKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="71d325c8-c536-4b5b-ac47-afed8e1268f1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/ConfigurationStores/UpdateConfigurationStoreScopeKeyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="71d325c8-c536-4b5b-ac47-afed8e1268f1" />
   <file path="JsonPatchRfc7396.Scalar.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentCollaboratorSessionDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentChangeActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentPermissionDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionAuthorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChangeActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChangeActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Implementation/ConfigurationStoresService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Interfaces/IConfigurationStoresService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="JsonPatchRfc7396.Scalar.Application/JsonPatchRfc7396.Scalar.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeScopeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemScopeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationStoreDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentCollaboratorSessionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentContentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentChangeActorDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentChangeDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentPermissionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionAuthorDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionContentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentTitleDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/Actor.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentContent.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentRole.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentTitle.cs" templateId="Intent.ValueObjects.ValueObject" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2a4bc690-4a55-462d-9d98-a2f05a9b84d1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2a4bc690-4a55-462d-9d98-a2f05a9b84d1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocument/CreateDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2a4bc690-4a55-462d-9d98-a2f05a9b84d1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2bc44f63-3695-4382-8ac6-ce18dd21d5ed" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="2bc44f63-3695-4382-8ac6-ce18dd21d5ed" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9bad6381-5b4c-4a72-84ca-f8045f1a1905" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9bad6381-5b4c-4a72-84ca-f8045f1a1905" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="05ccf8bb-3491-42e4-b4f7-706814d89343" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="05ccf8bb-3491-42e4-b4f7-706814d89343" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5dbaa2f6-ec8b-46a9-98ca-17771e52a53e" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="5dbaa2f6-ec8b-46a9-98ca-17771e52a53e" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e48da3fb-56cd-4aee-9677-6bdb364ca875" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e48da3fb-56cd-4aee-9677-6bdb364ca875" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9516e3a1-bd79-43d3-a0bd-20ded1b9b202" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9516e3a1-bd79-43d3-a0bd-20ded1b9b202" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="42df10db-74f8-4ca0-945b-f0691f3e0bf8" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="42df10db-74f8-4ca0-945b-f0691f3e0bf8" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0c89dd33-e258-40c3-bafe-8743d43f0f6d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/CreateDocumentTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0c89dd33-e258-40c3-bafe-8743d43f0f6d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="83d39142-b67c-4508-a9e9-4c45eac69bb0" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="83d39142-b67c-4508-a9e9-4c45eac69bb0" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DeleteDocument/DeleteDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="83d39142-b67c-4508-a9e9-4c45eac69bb0" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentCollaboratorSessionDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1aa688a8-7c51-417a-9b4b-15b2bf88ea81" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b2455522-9f7d-469f-9133-2407fc20fb0d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentChangeActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a1ffa4cf-fd7b-4b3b-808d-76b1f58efec6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ee24ad4f-1919-442e-9bbe-3a8370e65a9d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentPermissionDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="373a3dad-0405-4042-ae7c-c0d1e41bfca4" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionAuthorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f5b81b1d-ae54-40f7-a68c-9b908b7817e6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="27c0906e-1c0d-4fe8-81c6-891ebcb08ebe" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDocumentRevisionDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f6e4c538-09a1-4de4-b66a-ea8a9d143f32" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="00b6a4d3-1610-42dd-aa4e-f5a8a8e943fc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/DocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1fadf300-f835-43ef-9e8c-96a44199afc2" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2aca0b4c-1e1e-426c-8128-9a1d13ed7a8b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2aca0b4c-1e1e-426c-8128-9a1d13ed7a8b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocumentById/GetDocumentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2aca0b4c-1e1e-426c-8128-9a1d13ed7a8b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e17cac5e-5394-4b19-b70c-1e7f8e6a866a" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e17cac5e-5394-4b19-b70c-1e7f8e6a866a" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/GetDocuments/GetDocumentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e17cac5e-5394-4b19-b70c-1e7f8e6a866a" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="047212fb-a5ee-4ee1-b470-5b5267bd3e20" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="047212fb-a5ee-4ee1-b470-5b5267bd3e20" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocument/PatchDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="047212fb-a5ee-4ee1-b470-5b5267bd3e20" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d739b348-0362-42f2-8ed6-0ef3a7c8c2a4" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d739b348-0362-42f2-8ed6-0ef3a7c8c2a4" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChange/PatchDocumentChangeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d739b348-0362-42f2-8ed6-0ef3a7c8c2a4" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChangeActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="022db843-3df6-4141-a6a5-507608dca9dc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentChangeActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="022db843-3df6-4141-a6a5-507608dca9dc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3b731af2-bbf9-40c5-8ddb-8d19912c1cbd" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3b731af2-bbf9-40c5-8ddb-8d19912c1cbd" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6bdb15d2-408f-4407-bca1-69e17b642829" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="6bdb15d2-408f-4407-bca1-69e17b642829" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="edc672a0-f1b5-4fb9-9b66-bea7775d9a25" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="edc672a0-f1b5-4fb9-9b66-bea7775d9a25" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="86048cd4-fa86-423f-9491-ba9013040e0c" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="86048cd4-fa86-423f-9491-ba9013040e0c" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="594a9544-8f65-4e0d-bf7f-275002d868ca" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="594a9544-8f65-4e0d-bf7f-275002d868ca" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="40984e07-6ea8-4341-af4f-a91327c4b141" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="40984e07-6ea8-4341-af4f-a91327c4b141" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="73e5d7cc-81b9-4255-a943-2e0c4698c2ee" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/PatchDocumentCommandTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="73e5d7cc-81b9-4255-a943-2e0c4698c2ee" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a8689fae-1a2a-40a6-a882-9e2c8eecbea1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a8689fae-1a2a-40a6-a882-9e2c8eecbea1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocument/UpdateDocumentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a8689fae-1a2a-40a6-a882-9e2c8eecbea1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandActorDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c21bdd0a-39e8-4039-a1bc-f77d1dbe4f2f" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandActorDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c21bdd0a-39e8-4039-a1bc-f77d1dbe4f2f" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandChangesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6c6043f7-d68c-4735-8ada-89c37789ef62" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandChangesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="6c6043f7-d68c-4735-8ada-89c37789ef62" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="10ada34e-b8e3-4986-abf3-87f2b73e9ff6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="10ada34e-b8e3-4986-abf3-87f2b73e9ff6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandPermissionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1ddb3183-2756-4861-99cb-b5ecaaca4fb1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandPermissionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1ddb3183-2756-4861-99cb-b5ecaaca4fb1" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandRevisionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ac0f66f9-0ede-4251-b013-17bb148f4ef9" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandRevisionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ac0f66f9-0ede-4251-b013-17bb148f4ef9" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandSessionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9a717d58-c675-4393-af98-c0cc8d2e0a19" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentCommandSessionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9a717d58-c675-4393-af98-c0cc8d2e0a19" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentContentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bb7cf87f-1df6-4bfb-a334-1890f9364b14" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentContentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="bb7cf87f-1df6-4bfb-a334-1890f9364b14" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentTitleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="25655022-157a-452e-b853-347e88c9e5cf" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Documents/UpdateDocumentTitleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="25655022-157a-452e-b853-347e88c9e5cf" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Implementation/ConfigurationStoresService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="d77d979c-33ba-493a-87f0-7bd073d9ad4b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Interfaces/IConfigurationStoresService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="d77d979c-33ba-493a-87f0-7bd073d9ad4b" />
+  <file path="JsonPatchRfc7396.Scalar.Application/JsonPatchRfc7396.Scalar.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="277bf606-e350-4b9f-b4c2-8b92ba93b88f" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="eee14813-a87c-4477-bef1-56991188e972" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="b6e18fa8-6853-48ab-a05c-d95fea1a51bd" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationChangeScopeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="ee3a26f5-eb20-43b7-afb5-72ff7c186110" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="3da06934-b215-4d4f-8399-4139d9e3f0f6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="312eadfc-5c67-442e-a113-6698a42be984" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationConfigurationItemScopeKeyDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="639b025e-9df2-4ea8-878e-0b95f09474df" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/ConfigurationStores/ConfigurationStoreDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="fc7293bb-ec87-4b0a-afca-5cbf580c0f65" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentCollaboratorSessionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="1aa688a8-7c51-417a-9b4b-15b2bf88ea81" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentContentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="b2455522-9f7d-469f-9133-2407fc20fb0d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentChangeActorDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="a1ffa4cf-fd7b-4b3b-808d-76b1f58efec6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentChangeDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="ee24ad4f-1919-442e-9bbe-3a8370e65a9d" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentPermissionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="373a3dad-0405-4042-ae7c-c0d1e41bfca4" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionAuthorDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="f5b81b1d-ae54-40f7-a68c-9b908b7817e6" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionContentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="27c0906e-1c0d-4fe8-81c6-891ebcb08ebe" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDocumentRevisionDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="f6e4c538-09a1-4de4-b66a-ea8a9d143f32" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="00b6a4d3-1610-42dd-aa4e-f5a8a8e943fc" />
+  <file path="JsonPatchRfc7396.Scalar.Application/Mappings/Documents/DocumentTitleDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="1fadf300-f835-43ef-9e8c-96a44199afc2" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/Actor.cs" templateId="Intent.ValueObjects.ValueObject" elementId="8a04d37e-c7b5-4999-8dd5-dd5286d97bbc" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentContent.cs" templateId="Intent.ValueObjects.ValueObject" elementId="d83c4da3-c5b6-4333-87a3-d431b9f438f2" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentRole.cs" templateId="Intent.Entities.DomainEnum" elementId="abf038ab-6e9b-49b2-bf2a-a8376e261f31" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="5d3a1bd2-7972-4f42-8ce4-41de718e6d8c" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/CollaborativeEditing/DocumentTitle.cs" templateId="Intent.ValueObjects.ValueObject" elementId="67f898a9-4562-480a-a944-c97c9c0608a8" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationKey.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationScope.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationScopeKey.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationValueType.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/CollaboratorSession.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/Document.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentChange.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentPermission.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentRevision.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationChange.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationStore.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/JsonPatchRfc7396.Scalar.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/CollaborativeEditing/IDocumentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Configuration/IConfigurationStoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IActor.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IDocumentContent.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" />
-  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IDocumentTitle.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationKey.cs" templateId="Intent.ValueObjects.ValueObject" elementId="952a0b4f-166a-4512-afe4-a8b8c69ef70c" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationScope.cs" templateId="Intent.Entities.DomainEnum" elementId="65337520-000d-4479-88ab-10cbc35a5730" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationScopeKey.cs" templateId="Intent.ValueObjects.ValueObject" elementId="0554eac7-f140-4624-a35b-2827f6e411c6" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Configuration/ConfigurationValueType.cs" templateId="Intent.Entities.DomainEnum" elementId="327e164c-73ad-4a64-97a8-73174204a8df" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/CollaboratorSession.cs" templateId="Intent.Entities.DomainEntity" elementId="f242fffa-220a-47de-a2ab-c76ef423c2fb" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/Document.cs" templateId="Intent.Entities.DomainEntity" elementId="c8247a82-8f91-4b18-9b8f-518ca4fa1b78" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentChange.cs" templateId="Intent.Entities.DomainEntity" elementId="82c4f816-52d3-4a8a-9aeb-c3228ab1e493" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentPermission.cs" templateId="Intent.Entities.DomainEntity" elementId="21237e65-395b-4ace-957c-c98252b2b46d" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/CollaborativeEditing/DocumentRevision.cs" templateId="Intent.Entities.DomainEntity" elementId="e10b1e98-81b8-4abf-ad12-2bbff2892b46" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationChange.cs" templateId="Intent.Entities.DomainEntity" elementId="4833f65c-0979-4313-ab77-51d1995fbff7" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationItem.cs" templateId="Intent.Entities.DomainEntity" elementId="0ed0b844-ea2a-4888-83d0-706d711caab2" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Entities/Configuration/ConfigurationStore.cs" templateId="Intent.Entities.DomainEntity" elementId="639fc9c4-3a80-4e89-895a-9a13c5c8536c" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/JsonPatchRfc7396.Scalar.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3c2d3861-27d2-4ab8-bfb7-baac7b543829" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/CollaborativeEditing/IDocumentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c8247a82-8f91-4b18-9b8f-518ca4fa1b78" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Configuration/IConfigurationStoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="639fc9c4-3a80-4e89-895a-9a13c5c8536c" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IActor.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" elementId="8a04d37e-c7b5-4999-8dd5-dd5286d97bbc" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IDocumentContent.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" elementId="d83c4da3-c5b6-4333-87a3-d431b9f438f2" />
+  <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/Documents/IDocumentTitle.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocumentInterface" elementId="67f898a9-4562-480a-a944-c97c9c0608a8" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="JsonPatchRfc7396.Scalar.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
@@ -225,20 +225,20 @@
   <file path="JsonPatchRfc7396.Scalar.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/JsonPatchRfc7396.Scalar.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/JsonPatchRfc7396.Scalar.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="91da2a8a-0068-438e-9008-bcd349ec951a" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationChangeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationItemConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationStoreConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/Actor.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/DocumentContent.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/DocumentTitle.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Mappings/CollaborativeEditing/DocumentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationChangeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="4833f65c-0979-4313-ab77-51d1995fbff7" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationItemConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0ed0b844-ea2a-4888-83d0-706d711caab2" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Configurations/Configuration/ConfigurationStoreConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="639fc9c4-3a80-4e89-895a-9a13c5c8536c" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/Actor.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" elementId="8a04d37e-c7b5-4999-8dd5-dd5286d97bbc" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/DocumentContent.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" elementId="d83c4da3-c5b6-4333-87a3-d431b9f438f2" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Documents/DocumentTitle.cs" templateId="Intent.MongoDb.MongoDbValueObjectDocument" elementId="67f898a9-4562-480a-a944-c97c9c0608a8" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Mappings/CollaborativeEditing/DocumentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="c8247a82-8f91-4b18-9b8f-518ca4fa1b78" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/CollaborativeEditing/DocumentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/Configuration/ConfigurationStoreRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/CollaborativeEditing/DocumentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="c8247a82-8f91-4b18-9b8f-518ca4fa1b78" />
+  <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/Configuration/ConfigurationStoreRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="639fc9c4-3a80-4e89-895a-9a13c5c8536c" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
   <file path="JsonPatchRfc7396.Scalar.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />

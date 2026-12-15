@@ -13,8 +13,8 @@
   <file path="SecurityConfig.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="SecurityConfig.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="SecurityConfig.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="SecurityConfig.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="SecurityConfig.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="SecurityConfig.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8e47b661-a285-4e8a-9212-405ea5d325fb" />
+  <file path="SecurityConfig.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="f0b1acfa-9934-4c81-abff-15d535ae852d" />
   <file path="SecurityConfig.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="SecurityConfig.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="SecurityConfig.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -23,10 +23,10 @@
   <file path="SecurityConfig.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="SecurityConfig.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SecurityConfig.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="SecurityConfig.Tests.Api/SecurityConfig.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SecurityConfig.Tests.Api/SecurityConfig.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5e0032ee-8c12-43a8-8a37-a04b29331a2d" />
   <file path="SecurityConfig.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="SecurityConfig.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SecurityConfig.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SecurityConfig.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SecurityConfig.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="SecurityConfig.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="SecurityConfig.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -54,68 +54,68 @@
   <file path="SecurityConfig.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="SecurityConfig.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="SecurityConfig.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SecurityConfig.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SecurityConfig.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="765c25f1-2cf1-4e38-9d1b-3e449019bbe3" />
+  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="765c25f1-2cf1-4e38-9d1b-3e449019bbe3" />
+  <file path="SecurityConfig.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="765c25f1-2cf1-4e38-9d1b-3e449019bbe3" />
+  <file path="SecurityConfig.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="276a7547-12d7-4807-ab71-fb6b42dc50ec" />
+  <file path="SecurityConfig.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="276a7547-12d7-4807-ab71-fb6b42dc50ec" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="465edb0b-1a5c-4f01-8844-427b686999c8" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="465edb0b-1a5c-4f01-8844-427b686999c8" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="465edb0b-1a5c-4f01-8844-427b686999c8" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="25d95ebe-22c5-4e2d-9ac6-ce6ef415b12c" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="25d95ebe-22c5-4e2d-9ac6-ce6ef415b12c" />
+  <file path="SecurityConfig.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="25d95ebe-22c5-4e2d-9ac6-ce6ef415b12c" />
+  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6effd8fe-7dc8-47e7-a8cb-3bb5e5d622af" />
+  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6effd8fe-7dc8-47e7-a8cb-3bb5e5d622af" />
+  <file path="SecurityConfig.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6effd8fe-7dc8-47e7-a8cb-3bb5e5d622af" />
   <file path="SecurityConfig.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SecurityConfig.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Domain/CustomerType.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/CustomerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/ICustomersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="SecurityConfig.Tests.Application/IntegrationServices/IProductsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="SecurityConfig.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SecurityConfig.Tests.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="SecurityConfig.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="f0b1acfa-9934-4c81-abff-15d535ae852d" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Domain/CustomerType.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" elementId="39c5849b-5353-4bdf-a0c4-ce36218e4463" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="765c25f1-2cf1-4e38-9d1b-3e449019bbe3" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/CustomerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="276a7547-12d7-4807-ab71-fb6b42dc50ec" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="6effd8fe-7dc8-47e7-a8cb-3bb5e5d622af" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f5c7a23d-6d6a-45e9-82f8-8e6c65ff643e" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="d506307b-5490-4661-8350-97c65d43729f" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/Contracts/Services/Products/ProductUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="fb82678f-c305-45f6-9107-59ff5ff6f751" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/ICustomersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="6215b2b6-800f-43eb-9df1-e76c9f11626f" />
+  <file path="SecurityConfig.Tests.Application/IntegrationServices/IProductsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="e9401b91-da5d-44f3-a2c3-8014d89f6f40" />
+  <file path="SecurityConfig.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="f0b1acfa-9934-4c81-abff-15d535ae852d" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f5c7a23d-6d6a-45e9-82f8-8e6c65ff643e" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f5c7a23d-6d6a-45e9-82f8-8e6c65ff643e" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d506307b-5490-4661-8350-97c65d43729f" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d506307b-5490-4661-8350-97c65d43729f" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fb82678f-c305-45f6-9107-59ff5ff6f751" />
+  <file path="SecurityConfig.Tests.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="fb82678f-c305-45f6-9107-59ff5ff6f751" />
   <file path="SecurityConfig.Tests.Application/Security/Permissions.cs" templateId="Intent.AspNetCore.Permissions" />
-  <file path="SecurityConfig.Tests.Application/SecurityConfig.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SecurityConfig.Tests.Application/SecurityConfig.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="35939061-0b77-464b-99ce-4dd7f1adc270" />
   <file path="SecurityConfig.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="SecurityConfig.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="SecurityConfig.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="SecurityConfig.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="SecurityConfig.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="SecurityConfig.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="SecurityConfig.Tests.Domain/CustomerType.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="SecurityConfig.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="SecurityConfig.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="SecurityConfig.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="SecurityConfig.Tests.Domain/CustomerType.cs" templateId="Intent.Entities.DomainEnum" elementId="39c5849b-5353-4bdf-a0c4-ce36218e4463" />
+  <file path="SecurityConfig.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="2326e47e-6a1f-40c6-b776-c6b5f8eb50ba" />
+  <file path="SecurityConfig.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="2e85f6ca-379e-4a69-9838-0253acd7db9c" />
+  <file path="SecurityConfig.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2326e47e-6a1f-40c6-b776-c6b5f8eb50ba" />
   <file path="SecurityConfig.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="SecurityConfig.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="SecurityConfig.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="SecurityConfig.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2e85f6ca-379e-4a69-9838-0253acd7db9c" />
   <file path="SecurityConfig.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="SecurityConfig.Tests.Domain/SecurityConfig.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SecurityConfig.Tests.Domain/SecurityConfig.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3ea645bd-e3f2-48b9-8a87-93df2d217a34" />
   <file path="SecurityConfig.Tests.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="SecurityConfig.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="SecurityConfig.Tests.Infrastructure/HttpClients/CustomersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="SecurityConfig.Tests.Infrastructure/HttpClients/CustomersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="6215b2b6-800f-43eb-9df1-e76c9f11626f" />
   <file path="SecurityConfig.Tests.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
-  <file path="SecurityConfig.Tests.Infrastructure/HttpClients/ProductsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="SecurityConfig.Tests.Infrastructure/HttpClients/ProductsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="e9401b91-da5d-44f3-a2c3-8014d89f6f40" />
   <file path="SecurityConfig.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="SecurityConfig.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="SecurityConfig.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="SecurityConfig.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="SecurityConfig.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="SecurityConfig.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="SecurityConfig.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="SecurityConfig.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="2326e47e-6a1f-40c6-b776-c6b5f8eb50ba" />
+  <file path="SecurityConfig.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="2e85f6ca-379e-4a69-9838-0253acd7db9c" />
+  <file path="SecurityConfig.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="2326e47e-6a1f-40c6-b776-c6b5f8eb50ba" />
+  <file path="SecurityConfig.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="2e85f6ca-379e-4a69-9838-0253acd7db9c" />
   <file path="SecurityConfig.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="SecurityConfig.Tests.Infrastructure/SecurityConfig.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SecurityConfig.Tests.Infrastructure/SecurityConfig.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d6405a58-7eb0-4cfb-8a9e-b63a07c77ef8" />
   <file path="SecurityConfig.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="SecurityConfig.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

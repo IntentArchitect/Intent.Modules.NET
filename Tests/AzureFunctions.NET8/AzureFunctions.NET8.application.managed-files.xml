@@ -7,62 +7,62 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path="AzureFunctions.NET8.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.NET8.Api/AzureFunctions.NET8.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.NET8.Api/AzureFunctions.NET8.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9466369f-8619-418f-972f-413e1ba6cf0e" />
   <file path="AzureFunctions.NET8.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunctions.NET8.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
-  <file path="AzureFunctions.NET8.Api/CosmosDB/ChangeHandlerService/AcceptChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/CosmosDB/CosmosChange.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/CosmosDB/NewAzureFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/CreateCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/DeleteCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/GetCustomerById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/GetCustomers.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/GetCustomersPaged.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/GetPagedWithParameters.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Customers/UpdateCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestHeaderEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestQueryEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestRouteEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/FunctionWithIgnoreInApi.cs" deviationsHash="3CE6C197F9A4F7BDC90D478F7CE297B42112D60ECD68610B8304289F1EC7984C" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Ignores/CommandWithIgnoreInApi.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Ignores/QueryWithIgnoreInApi.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.NET8.Api/CosmosDB/ChangeHandlerService/AcceptChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="decd7cea-fd44-47c9-a93f-04e90b998e60" />
+  <file path="AzureFunctions.NET8.Api/CosmosDB/CosmosChange.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="e168346d-6833-42a4-9d84-3df850071058" />
+  <file path="AzureFunctions.NET8.Api/CosmosDB/NewAzureFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="4dbd7f9c-7bf2-4541-8ff4-fffb6bbb2d5b" />
+  <file path="AzureFunctions.NET8.Api/Customers/CreateCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="f5f5c771-cf9d-4ef6-8071-1f532fc6b7a2" />
+  <file path="AzureFunctions.NET8.Api/Customers/DeleteCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="30029fad-9d4e-4b94-854a-b6b426a28b18" />
+  <file path="AzureFunctions.NET8.Api/Customers/GetCustomerById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="3d847d50-cd55-4778-930f-2d231412be09" />
+  <file path="AzureFunctions.NET8.Api/Customers/GetCustomers.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="b6345a10-400f-423c-97e9-e30ea079b2ca" />
+  <file path="AzureFunctions.NET8.Api/Customers/GetCustomersPaged.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="53463505-a292-44cf-9eb1-d6729db30602" />
+  <file path="AzureFunctions.NET8.Api/Customers/GetPagedWithParameters.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="c46b5b51-bc6f-4f45-bf94-7e6610874726" />
+  <file path="AzureFunctions.NET8.Api/Customers/UpdateCustomer.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="8077016b-525c-4ba2-ac04-09a1cd0814f1" />
+  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestHeaderEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="78a2b9b5-1a83-4033-8c00-49f3422a3a34" />
+  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestQueryEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="61915bbc-fc68-447d-952c-c95c7d4b13ba" />
+  <file path="AzureFunctions.NET8.Api/Enums/EnumService/TestRouteEnum.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="81b18e7d-a8db-4a92-a6eb-167a9e68ebf1" />
+  <file path="AzureFunctions.NET8.Api/FunctionWithIgnoreInApi.cs" deviationsHash="3CE6C197F9A4F7BDC90D478F7CE297B42112D60ECD68610B8304289F1EC7984C" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="386bb437-ea36-4345-8a68-22e9754475c1" />
+  <file path="AzureFunctions.NET8.Api/Ignores/CommandWithIgnoreInApi.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="6b3d5d23-2a03-4faf-83c9-cfb5a01177fc" />
+  <file path="AzureFunctions.NET8.Api/Ignores/QueryWithIgnoreInApi.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="6f7282a1-8e12-42e7-a8d0-be19d8bd2183" />
   <file path="AzureFunctions.NET8.Api/JwtClaimsMiddleware.cs" templateId="Intent.AzureFunctions.Jwt.JwtClaimsMiddleware" />
-  <file path="AzureFunctions.NET8.Api/ListedUnlistedServices/ListedServiceFunc.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/MappedAzureFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/NullableResult/GetCustomerNullable.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Params/FromBodyTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Params/GetByIdsHeadersTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Params/GetByIdsQueryTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.NET8.Api/ListedUnlistedServices/ListedServiceFunc.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="4260a48c-f8ed-476b-8909-1937cfff38ef" />
+  <file path="AzureFunctions.NET8.Api/MappedAzureFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="fc3b319b-351b-471f-ac44-e86381258b89" />
+  <file path="AzureFunctions.NET8.Api/NullableResult/GetCustomerNullable.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="28022ad8-0333-42eb-954a-36cf1dbdaf7d" />
+  <file path="AzureFunctions.NET8.Api/Params/FromBodyTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="cfb6e9cd-7769-43eb-9de9-ce70565392fe" />
+  <file path="AzureFunctions.NET8.Api/Params/GetByIdsHeadersTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="3a1d3670-3945-4d47-9b9b-47515bd1e8e4" />
+  <file path="AzureFunctions.NET8.Api/Params/GetByIdsQueryTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="579ab00b-0802-4e15-a4a5-b1fc196282ea" />
   <file path="AzureFunctions.NET8.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
-  <file path="AzureFunctions.NET8.Api/Queues/Bindings/Bind.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/Bindings/BindingService/BindingTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/Bindings/QueueClientBinding.cs" deviationsHash="31F9868BA60ECD3272883F1766070A6E164A3A00DAB1C28B0161F70876423059" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/CreateCustomerMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/CreateCustomerWrappedMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/QueueService/CreateCustomerOp.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Queues/QueueService/CreateCustomerOpWrapped.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/RabbitMQ Trigger/CommandForRabbitMQTrigger.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/RabbitMQ Trigger/RabbitMQTriggerFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/ResponseCodes/CreateResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/ResponseCodes/DeleteResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/ResponseCodes/GetResponseCodeById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/ResponseCodes/GetResponseCodes.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/ResponseCodes/UpdateResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.NET8.Api/Queues/Bindings/Bind.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="f44cf256-0f08-4c3b-924b-4fb554233080" />
+  <file path="AzureFunctions.NET8.Api/Queues/Bindings/BindingService/BindingTest.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="d4b60d9a-6eab-4a31-b96e-ae49a456e9ce" />
+  <file path="AzureFunctions.NET8.Api/Queues/Bindings/QueueClientBinding.cs" deviationsHash="31F9868BA60ECD3272883F1766070A6E164A3A00DAB1C28B0161F70876423059" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="0cc52610-4c2f-45e9-9283-922882c3ad18" />
+  <file path="AzureFunctions.NET8.Api/Queues/CreateCustomerMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="c218d795-3171-4cd1-8e35-2ea13b1087bc" />
+  <file path="AzureFunctions.NET8.Api/Queues/CreateCustomerWrappedMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="fd843a55-e102-424d-8e1d-da22a98ae87d" />
+  <file path="AzureFunctions.NET8.Api/Queues/QueueService/CreateCustomerOp.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="b80cb670-6c7f-4c71-8c06-b59dda0b65f7" />
+  <file path="AzureFunctions.NET8.Api/Queues/QueueService/CreateCustomerOpWrapped.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="d19638fd-7803-47b8-9259-6fbeb7da3852" />
+  <file path="AzureFunctions.NET8.Api/RabbitMQ Trigger/CommandForRabbitMQTrigger.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="417ba6bb-af98-4125-99f9-1d052fc6e674" />
+  <file path="AzureFunctions.NET8.Api/RabbitMQ Trigger/RabbitMQTriggerFunction.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="b8e5f357-00cc-499a-8c6b-dcd88f4e7187" />
+  <file path="AzureFunctions.NET8.Api/ResponseCodes/CreateResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="ef1a68c3-4fe3-4c9f-9ba6-b661d05735d9" />
+  <file path="AzureFunctions.NET8.Api/ResponseCodes/DeleteResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="82975732-4c16-478e-a2fb-cb2c78735d63" />
+  <file path="AzureFunctions.NET8.Api/ResponseCodes/GetResponseCodeById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="ffa03917-f9af-4f07-b824-631629a0ea6d" />
+  <file path="AzureFunctions.NET8.Api/ResponseCodes/GetResponseCodes.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="099025ff-0c03-4d91-a39b-84de139fb12f" />
+  <file path="AzureFunctions.NET8.Api/ResponseCodes/UpdateResponseCode.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="435d0a20-3714-4f04-8906-256816c23253" />
   <file path="AzureFunctions.NET8.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/CreateSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/DeleteSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomainById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomains.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomainsPaged.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/SampleDomainsService/UpdateSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/CreateSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="8b74d781-d50c-4f35-833b-bfe1bc13026c" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/DeleteSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="416196df-286d-40af-960a-29b0646acffc" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomainById.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="fb871417-c9d4-4942-ab42-4cd5dbe1e5b5" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomains.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="c8e1e6e6-659f-4a3d-9b4a-8e00c21b666e" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/FindSampleDomainsPaged.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="1d15dc90-312a-4874-9381-1cf22c954edb" />
+  <file path="AzureFunctions.NET8.Api/SampleDomainsService/UpdateSampleDomain.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="8f263703-d904-4888-a0f3-8d01e8ae09a7" />
   <file path="AzureFunctions.NET8.Api/Services/CurrentUser.cs" templateId="Intent.AzureFunctions.Jwt.CurrentUser" />
   <file path="AzureFunctions.NET8.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AzureFunctions.NET8.Api/UnMappedAzureFunction.cs" deviationsHash="5398976649ECAC5897CDF1278EEB2EAC04C72FE02907F06CD2979092872D3988" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Validation/InboundComVal.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.NET8.Api/Validation/InboundQueVal.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.NET8.Api/UnMappedAzureFunction.cs" deviationsHash="5398976649ECAC5897CDF1278EEB2EAC04C72FE02907F06CD2979092872D3988" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="9e636440-d5fd-4b08-ac78-47b0e306892b" />
+  <file path="AzureFunctions.NET8.Api/Validation/InboundComVal.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="cc509d59-db35-428a-a70a-1b0838332b28" />
+  <file path="AzureFunctions.NET8.Api/Validation/InboundQueVal.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="bfea3639-7499-41cb-a11b-dc0e1aac8811" />
   <file path="AzureFunctions.NET8.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.NET8.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
-  <file path="AzureFunctions.NET8.Application/AzureFunctions.NET8.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.NET8.Application/AzureFunctions.NET8.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eabb855e-a43c-4f98-af32-04abafc961bd" />
   <file path="AzureFunctions.NET8.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.NET8.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.NET8.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -86,173 +86,173 @@
   <file path="AzureFunctions.NET8.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="AzureFunctions.NET8.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AzureFunctions.NET8.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChange/CosmosChangeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChange/CosmosChangeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AzureFunctions.NET8.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetPagedWithParameters/GetPagedWithParameters.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/GetPagedWithParameters/GetPagedWithParametersHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChange/CosmosChangeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e168346d-6833-42a4-9d84-3df850071058" />
+  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChange/CosmosChangeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e168346d-6833-42a4-9d84-3df850071058" />
+  <file path="AzureFunctions.NET8.Application/CosmosDB/CosmosChangeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="478fb450-2a2d-462b-98c5-92ec09dd418e" />
+  <file path="AzureFunctions.NET8.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f5f5c771-cf9d-4ef6-8071-1f532fc6b7a2" />
+  <file path="AzureFunctions.NET8.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f5f5c771-cf9d-4ef6-8071-1f532fc6b7a2" />
+  <file path="AzureFunctions.NET8.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="729da320-1a7e-4314-98df-01c7562afe9a" />
+  <file path="AzureFunctions.NET8.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="729da320-1a7e-4314-98df-01c7562afe9a" />
+  <file path="AzureFunctions.NET8.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="30029fad-9d4e-4b94-854a-b6b426a28b18" />
+  <file path="AzureFunctions.NET8.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="30029fad-9d4e-4b94-854a-b6b426a28b18" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3d847d50-cd55-4778-930f-2d231412be09" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3d847d50-cd55-4778-930f-2d231412be09" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b6345a10-400f-423c-97e9-e30ea079b2ca" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b6345a10-400f-423c-97e9-e30ea079b2ca" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="53463505-a292-44cf-9eb1-d6729db30602" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="53463505-a292-44cf-9eb1-d6729db30602" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetPagedWithParameters/GetPagedWithParameters.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c46b5b51-bc6f-4f45-bf94-7e6610874726" />
+  <file path="AzureFunctions.NET8.Application/Customers/GetPagedWithParameters/GetPagedWithParametersHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c46b5b51-bc6f-4f45-bf94-7e6610874726" />
+  <file path="AzureFunctions.NET8.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8077016b-525c-4ba2-ac04-09a1cd0814f1" />
+  <file path="AzureFunctions.NET8.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8077016b-525c-4ba2-ac04-09a1cd0814f1" />
   <file path="AzureFunctions.NET8.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.NET8.Application/Enums/Company.cs" templateId="Intent.Application.Dtos.ContractEnumModel" />
+  <file path="AzureFunctions.NET8.Application/Enums/Company.cs" templateId="Intent.Application.Dtos.ContractEnumModel" elementId="d938afce-4f7e-46bc-ac67-0ffaa21a5f8d" />
   <file path="AzureFunctions.NET8.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="AzureFunctions.NET8.Application/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApi.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApiHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApi.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApiHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Implementation/CosmosDB/ChangeHandlerService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/Enums/EnumService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/ListedUnlistedServicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/NotificationService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/Queues/Bindings/BindingService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/Queues/QueueService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/Implementation/SampleDomainsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/PagedResult.cs" templateId="Intent.Application.Contracts.Clients.PagedResult" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/CustomerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Enums/Company.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/DummyResultDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/EnumDescriptions.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/InboundComValCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/ICustomersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/IEnumService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/IIgnoresService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/IListedUnlistedServicesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/INullableResultService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/IParamsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/ISampleDomainsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/IntegrationServices/IValidationService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/CosmosDB/IChangeHandlerService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/Enums/IEnumService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/IListedUnlistedServicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/INotificationService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/ISampleDomainsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/Queues/Bindings/IBindingService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/Interfaces/Queues/IQueueService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.NET8.Application/NullableResult/GetCustomerNullable/GetCustomerNullable.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/NullableResult/GetCustomerNullable/GetCustomerNullableHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Params/FromBodyTest/FromBodyTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Params/FromBodyTest/FromBodyTestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Params/GetByIdsHeadersTest/GetByIdsHeadersTest.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Params/GetByIdsHeadersTest/GetByIdsHeadersTestHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Params/GetByIdsQueryTest/GetByIdsQueryTest.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Params/GetByIdsQueryTest/GetByIdsQueryTestHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/Queues/Bindings/Bind/BindCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Queues/Bindings/Bind/BindCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerMessage/CreateCustomerMessage.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerMessage/CreateCustomerMessageHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessage.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessageHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTrigger.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTriggerHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="AzureFunctions.NET8.Application/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApi.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6b3d5d23-2a03-4faf-83c9-cfb5a01177fc" />
+  <file path="AzureFunctions.NET8.Application/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApiHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6b3d5d23-2a03-4faf-83c9-cfb5a01177fc" />
+  <file path="AzureFunctions.NET8.Application/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApi.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="6f7282a1-8e12-42e7-a8d0-be19d8bd2183" />
+  <file path="AzureFunctions.NET8.Application/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApiHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="6f7282a1-8e12-42e7-a8d0-be19d8bd2183" />
+  <file path="AzureFunctions.NET8.Application/Implementation/CosmosDB/ChangeHandlerService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="6078c0c2-19ff-4cb4-af21-c1cf0672fda3" />
+  <file path="AzureFunctions.NET8.Application/Implementation/Enums/EnumService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="347c7d33-6946-4cab-a3e3-8d682e575b06" />
+  <file path="AzureFunctions.NET8.Application/Implementation/ListedUnlistedServicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="4b2b5e97-94de-4c02-969f-4f2c754315f4" />
+  <file path="AzureFunctions.NET8.Application/Implementation/NotificationService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="8f064291-5a12-4f63-9a13-4626b67ad402" />
+  <file path="AzureFunctions.NET8.Application/Implementation/Queues/Bindings/BindingService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="398493fa-60d5-4242-a895-4e20eb24562a" />
+  <file path="AzureFunctions.NET8.Application/Implementation/Queues/QueueService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="01a19ccd-9aa4-41e6-878e-358892303f67" />
+  <file path="AzureFunctions.NET8.Application/Implementation/SampleDomainsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="4385c794-36f4-478f-a96f-17c1244c650b" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/PagedResult.cs" templateId="Intent.Application.Contracts.Clients.PagedResult" elementId="9204e067-bdc8-45e7-8970-8a833fdc5253" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f5f5c771-cf9d-4ef6-8071-1f532fc6b7a2" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/CustomerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="729da320-1a7e-4314-98df-01c7562afe9a" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="8077016b-525c-4ba2-ac04-09a1cd0814f1" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Enums/Company.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" elementId="d938afce-4f7e-46bc-ac67-0ffaa21a5f8d" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="d59572ba-0a5c-408c-9793-4dc885a4e347" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="31f4080b-77e4-4bd2-83cd-9ebef6bff4f1" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/SampleDomains/SampleDomainUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f784648e-ac13-4e81-a272-4e7c783a498e" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/DummyResultDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="392b086e-e503-40d5-b6ae-4e76111c5b73" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/EnumDescriptions.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" elementId="c26b48e5-bfdf-4f0a-9ad6-0b86654b195b" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/Contracts/Services/Validation/InboundComValCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="cc509d59-db35-428a-a70a-1b0838332b28" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/ICustomersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="de6eb156-b351-4817-8b5f-36e726b415b5" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/IEnumService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="0186f0dc-57eb-4807-8655-167af18d0b90" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/IIgnoresService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="1ef613d3-daf0-40ec-bf9b-c74a6235b126" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/IListedUnlistedServicesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="ecb6372d-5c41-49a5-8308-b0446585cc00" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/INullableResultService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="d23aa47c-3a78-4b0e-9ebd-03ceb8777730" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/IParamsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="52680c0d-d234-4193-8eca-72a8baab5e39" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/ISampleDomainsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="0cd43d06-cd71-446b-8bb2-7ae1e3c43755" />
+  <file path="AzureFunctions.NET8.Application/IntegrationServices/IValidationService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="802fa974-64d8-4496-92e8-52c0346caf6c" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/CosmosDB/IChangeHandlerService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="6078c0c2-19ff-4cb4-af21-c1cf0672fda3" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/Enums/IEnumService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="347c7d33-6946-4cab-a3e3-8d682e575b06" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/IListedUnlistedServicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="4b2b5e97-94de-4c02-969f-4f2c754315f4" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/INotificationService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="8f064291-5a12-4f63-9a13-4626b67ad402" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/ISampleDomainsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="4385c794-36f4-478f-a96f-17c1244c650b" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/Queues/Bindings/IBindingService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="398493fa-60d5-4242-a895-4e20eb24562a" />
+  <file path="AzureFunctions.NET8.Application/Interfaces/Queues/IQueueService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="01a19ccd-9aa4-41e6-878e-358892303f67" />
+  <file path="AzureFunctions.NET8.Application/NullableResult/GetCustomerNullable/GetCustomerNullable.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="28022ad8-0333-42eb-954a-36cf1dbdaf7d" />
+  <file path="AzureFunctions.NET8.Application/NullableResult/GetCustomerNullable/GetCustomerNullableHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="28022ad8-0333-42eb-954a-36cf1dbdaf7d" />
+  <file path="AzureFunctions.NET8.Application/Params/FromBodyTest/FromBodyTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="cfb6e9cd-7769-43eb-9de9-ce70565392fe" />
+  <file path="AzureFunctions.NET8.Application/Params/FromBodyTest/FromBodyTestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="cfb6e9cd-7769-43eb-9de9-ce70565392fe" />
+  <file path="AzureFunctions.NET8.Application/Params/GetByIdsHeadersTest/GetByIdsHeadersTest.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3a1d3670-3945-4d47-9b9b-47515bd1e8e4" />
+  <file path="AzureFunctions.NET8.Application/Params/GetByIdsHeadersTest/GetByIdsHeadersTestHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3a1d3670-3945-4d47-9b9b-47515bd1e8e4" />
+  <file path="AzureFunctions.NET8.Application/Params/GetByIdsQueryTest/GetByIdsQueryTest.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="579ab00b-0802-4e15-a4a5-b1fc196282ea" />
+  <file path="AzureFunctions.NET8.Application/Params/GetByIdsQueryTest/GetByIdsQueryTestHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="579ab00b-0802-4e15-a4a5-b1fc196282ea" />
+  <file path="AzureFunctions.NET8.Application/Queues/Bindings/Bind/BindCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f44cf256-0f08-4c3b-924b-4fb554233080" />
+  <file path="AzureFunctions.NET8.Application/Queues/Bindings/Bind/BindCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f44cf256-0f08-4c3b-924b-4fb554233080" />
+  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerMessage/CreateCustomerMessage.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c218d795-3171-4cd1-8e35-2ea13b1087bc" />
+  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerMessage/CreateCustomerMessageHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c218d795-3171-4cd1-8e35-2ea13b1087bc" />
+  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessage.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fd843a55-e102-424d-8e1d-da22a98ae87d" />
+  <file path="AzureFunctions.NET8.Application/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessageHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fd843a55-e102-424d-8e1d-da22a98ae87d" />
+  <file path="AzureFunctions.NET8.Application/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTrigger.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="417ba6bb-af98-4125-99f9-1d052fc6e674" />
+  <file path="AzureFunctions.NET8.Application/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTriggerHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="417ba6bb-af98-4125-99f9-1d052fc6e674" />
   <file path="AzureFunctions.NET8.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/CreateResponseCode/CreateResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/CreateResponseCode/CreateResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodes/GetResponseCodesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodes/GetResponseCodesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/ResponseCodeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/ResponseCodeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleMappedRequest.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/Validation/DummyResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.NET8.Application/Validation/EnumDescriptions.cs" templateId="Intent.Application.Dtos.ContractEnumModel" />
-  <file path="AzureFunctions.NET8.Application/Validation/InboundComVal/InboundComValCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.NET8.Application/Validation/InboundComVal/InboundComValCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.NET8.Application/Validation/InboundQueVal/InboundQueValQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.NET8.Application/Validation/InboundQueVal/InboundQueValQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/CreateResponseCode/CreateResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ef1a68c3-4fe3-4c9f-9ba6-b661d05735d9" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/CreateResponseCode/CreateResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ef1a68c3-4fe3-4c9f-9ba6-b661d05735d9" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="82975732-4c16-478e-a2fb-cb2c78735d63" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="82975732-4c16-478e-a2fb-cb2c78735d63" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ffa03917-f9af-4f07-b824-631629a0ea6d" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ffa03917-f9af-4f07-b824-631629a0ea6d" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodes/GetResponseCodesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="099025ff-0c03-4d91-a39b-84de139fb12f" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/GetResponseCodes/GetResponseCodesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="099025ff-0c03-4d91-a39b-84de139fb12f" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/ResponseCodeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0da350e3-663c-4c7c-80af-d36bc38d6125" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/ResponseCodeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0da350e3-663c-4c7c-80af-d36bc38d6125" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="435d0a20-3714-4f04-8906-256816c23253" />
+  <file path="AzureFunctions.NET8.Application/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="435d0a20-3714-4f04-8906-256816c23253" />
+  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d59572ba-0a5c-408c-9793-4dc885a4e347" />
+  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="31f4080b-77e4-4bd2-83cd-9ebef6bff4f1" />
+  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="31f4080b-77e4-4bd2-83cd-9ebef6bff4f1" />
+  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleDomainUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f784648e-ac13-4e81-a272-4e7c783a498e" />
+  <file path="AzureFunctions.NET8.Application/SampleDomains/SampleMappedRequest.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ee7d194f-7f63-4bff-9412-f080d620a5b4" />
+  <file path="AzureFunctions.NET8.Application/Validation/DummyResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="392b086e-e503-40d5-b6ae-4e76111c5b73" />
+  <file path="AzureFunctions.NET8.Application/Validation/EnumDescriptions.cs" templateId="Intent.Application.Dtos.ContractEnumModel" elementId="c26b48e5-bfdf-4f0a-9ad6-0b86654b195b" />
+  <file path="AzureFunctions.NET8.Application/Validation/InboundComVal/InboundComValCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="cc509d59-db35-428a-a70a-1b0838332b28" />
+  <file path="AzureFunctions.NET8.Application/Validation/InboundComVal/InboundComValCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="cc509d59-db35-428a-a70a-1b0838332b28" />
+  <file path="AzureFunctions.NET8.Application/Validation/InboundQueVal/InboundQueValQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="bfea3639-7499-41cb-a11b-dc0e1aac8811" />
+  <file path="AzureFunctions.NET8.Application/Validation/InboundQueVal/InboundQueValQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="bfea3639-7499-41cb-a11b-dc0e1aac8811" />
   <file path="AzureFunctions.NET8.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
-  <file path="AzureFunctions.NET8.Application/Validators/CosmosDB/CosmosChange/CosmosChangeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/CosmosDB/CosmosChangeDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/CustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetPagedWithParameters/GetPagedWithParametersValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApiValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApiValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/NullableResult/GetCustomerNullable/GetCustomerNullableValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Params/FromBodyTest/FromBodyTestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Params/GetByIdsHeadersTest/GetByIdsHeadersTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Params/GetByIdsQueryTest/GetByIdsQueryTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Queues/Bindings/Bind/BindCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Queues/CreateCustomerMessage/CreateCustomerMessageValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessageValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTriggerValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/CreateResponseCode/CreateResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/GetResponseCodes/GetResponseCodesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleDomainCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleDomainUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleMappedRequestValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Validation/InboundComVal/InboundComValCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.NET8.Application/Validators/Validation/InboundQueVal/InboundQueValQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AzureFunctions.NET8.Domain/AzureFunctions.NET8.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.NET8.Application/Validators/CosmosDB/CosmosChange/CosmosChangeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e168346d-6833-42a4-9d84-3df850071058" />
+  <file path="AzureFunctions.NET8.Application/Validators/CosmosDB/CosmosChangeDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="478fb450-2a2d-462b-98c5-92ec09dd418e" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f5f5c771-cf9d-4ef6-8071-1f532fc6b7a2" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/CustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="729da320-1a7e-4314-98df-01c7562afe9a" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="30029fad-9d4e-4b94-854a-b6b426a28b18" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3d847d50-cd55-4778-930f-2d231412be09" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b6345a10-400f-423c-97e9-e30ea079b2ca" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="53463505-a292-44cf-9eb1-d6729db30602" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/GetPagedWithParameters/GetPagedWithParametersValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c46b5b51-bc6f-4f45-bf94-7e6610874726" />
+  <file path="AzureFunctions.NET8.Application/Validators/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8077016b-525c-4ba2-ac04-09a1cd0814f1" />
+  <file path="AzureFunctions.NET8.Application/Validators/Ignores/CommandWithIgnoreInApi/CommandWithIgnoreInApiValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6b3d5d23-2a03-4faf-83c9-cfb5a01177fc" />
+  <file path="AzureFunctions.NET8.Application/Validators/Ignores/QueryWithIgnoreInApi/QueryWithIgnoreInApiValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="6f7282a1-8e12-42e7-a8d0-be19d8bd2183" />
+  <file path="AzureFunctions.NET8.Application/Validators/NullableResult/GetCustomerNullable/GetCustomerNullableValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="28022ad8-0333-42eb-954a-36cf1dbdaf7d" />
+  <file path="AzureFunctions.NET8.Application/Validators/Params/FromBodyTest/FromBodyTestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="cfb6e9cd-7769-43eb-9de9-ce70565392fe" />
+  <file path="AzureFunctions.NET8.Application/Validators/Params/GetByIdsHeadersTest/GetByIdsHeadersTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3a1d3670-3945-4d47-9b9b-47515bd1e8e4" />
+  <file path="AzureFunctions.NET8.Application/Validators/Params/GetByIdsQueryTest/GetByIdsQueryTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="579ab00b-0802-4e15-a4a5-b1fc196282ea" />
+  <file path="AzureFunctions.NET8.Application/Validators/Queues/Bindings/Bind/BindCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f44cf256-0f08-4c3b-924b-4fb554233080" />
+  <file path="AzureFunctions.NET8.Application/Validators/Queues/CreateCustomerMessage/CreateCustomerMessageValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c218d795-3171-4cd1-8e35-2ea13b1087bc" />
+  <file path="AzureFunctions.NET8.Application/Validators/Queues/CreateCustomerWrappedMessage/CreateCustomerWrappedMessageValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fd843a55-e102-424d-8e1d-da22a98ae87d" />
+  <file path="AzureFunctions.NET8.Application/Validators/RabbitMQ Trigger/CommandForRabbitMQTrigger/CommandForRabbitMQTriggerValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="417ba6bb-af98-4125-99f9-1d052fc6e674" />
+  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/CreateResponseCode/CreateResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ef1a68c3-4fe3-4c9f-9ba6-b661d05735d9" />
+  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/DeleteResponseCode/DeleteResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="82975732-4c16-478e-a2fb-cb2c78735d63" />
+  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/GetResponseCodeById/GetResponseCodeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ffa03917-f9af-4f07-b824-631629a0ea6d" />
+  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/GetResponseCodes/GetResponseCodesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="099025ff-0c03-4d91-a39b-84de139fb12f" />
+  <file path="AzureFunctions.NET8.Application/Validators/ResponseCodes/UpdateResponseCode/UpdateResponseCodeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="435d0a20-3714-4f04-8906-256816c23253" />
+  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleDomainCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d59572ba-0a5c-408c-9793-4dc885a4e347" />
+  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleDomainUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f784648e-ac13-4e81-a272-4e7c783a498e" />
+  <file path="AzureFunctions.NET8.Application/Validators/SampleDomains/SampleMappedRequestValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ee7d194f-7f63-4bff-9412-f080d620a5b4" />
+  <file path="AzureFunctions.NET8.Application/Validators/Validation/InboundComVal/InboundComValCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="cc509d59-db35-428a-a70a-1b0838332b28" />
+  <file path="AzureFunctions.NET8.Application/Validators/Validation/InboundQueVal/InboundQueValQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="bfea3639-7499-41cb-a11b-dc0e1aac8811" />
+  <file path="AzureFunctions.NET8.Domain/AzureFunctions.NET8.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1e5d3200-9e61-478e-ab3c-cfac8b793bbe" />
   <file path="AzureFunctions.NET8.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.NET8.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunctions.NET8.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AzureFunctions.NET8.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AzureFunctions.NET8.Domain/DomainNotificationType.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AzureFunctions.NET8.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.NET8.Domain/Entities/ResponseCode.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.NET8.Domain/Entities/SampleDomain.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.NET8.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AzureFunctions.NET8.Domain/DomainNotificationType.cs" templateId="Intent.Entities.DomainEnum" elementId="56136eaf-0a5e-4e56-9452-25cf80aa1135" />
+  <file path="AzureFunctions.NET8.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="7434dfda-7ada-49d6-8a4d-c50f345cc011" />
+  <file path="AzureFunctions.NET8.Domain/Entities/ResponseCode.cs" templateId="Intent.Entities.DomainEntity" elementId="e03b3456-5702-443d-9fdd-b3dacc7f260e" />
+  <file path="AzureFunctions.NET8.Domain/Entities/SampleDomain.cs" templateId="Intent.Entities.DomainEntity" elementId="35c4b661-3c5e-433c-9ec8-0a5d86e594fc" />
+  <file path="AzureFunctions.NET8.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7434dfda-7ada-49d6-8a4d-c50f345cc011" />
   <file path="AzureFunctions.NET8.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AzureFunctions.NET8.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunctions.NET8.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AzureFunctions.NET8.Domain/Repositories/IResponseCodeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.NET8.Domain/Repositories/ISampleDomainRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.NET8.Infrastructure/AzureFunctions.NET8.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.NET8.Domain/Repositories/IResponseCodeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e03b3456-5702-443d-9fdd-b3dacc7f260e" />
+  <file path="AzureFunctions.NET8.Domain/Repositories/ISampleDomainRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="35c4b661-3c5e-433c-9ec8-0a5d86e594fc" />
+  <file path="AzureFunctions.NET8.Infrastructure/AzureFunctions.NET8.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53ac4ed2-2438-49bf-b131-1ec31bcbe287" />
   <file path="AzureFunctions.NET8.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="AzureFunctions.NET8.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/CustomersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/EnumServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/IgnoresServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/CustomersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="de6eb156-b351-4817-8b5f-36e726b415b5" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/EnumServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="0186f0dc-57eb-4807-8655-167af18d0b90" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/IgnoresServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="1ef613d3-daf0-40ec-bf9b-c74a6235b126" />
   <file path="AzureFunctions.NET8.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ListedUnlistedServicesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/NullableResultServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ParamsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/SampleDomainsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ValidationServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ListedUnlistedServicesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="ecb6372d-5c41-49a5-8308-b0446585cc00" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/NullableResultServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="d23aa47c-3a78-4b0e-9ebd-03ceb8777730" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ParamsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="52680c0d-d234-4193-8eca-72a8baab5e39" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/SampleDomainsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="0cd43d06-cd71-446b-8bb2-7ae1e3c43755" />
+  <file path="AzureFunctions.NET8.Infrastructure/HttpClients/ValidationServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="802fa974-64d8-4496-92e8-52c0346caf6c" />
   <file path="AzureFunctions.NET8.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AzureFunctions.NET8.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/ResponseCodeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/SampleDomainConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="AzureFunctions.NET8.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="7434dfda-7ada-49d6-8a4d-c50f345cc011" />
+  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/ResponseCodeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="e03b3456-5702-443d-9fdd-b3dacc7f260e" />
+  <file path="AzureFunctions.NET8.Infrastructure/Persistence/Configurations/SampleDomainConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="35c4b661-3c5e-433c-9ec8-0a5d86e594fc" />
   <file path="AzureFunctions.NET8.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
-  <file path="AzureFunctions.NET8.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AzureFunctions.NET8.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="7434dfda-7ada-49d6-8a4d-c50f345cc011" />
   <file path="AzureFunctions.NET8.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="AzureFunctions.NET8.Infrastructure/Repositories/ResponseCodeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AzureFunctions.NET8.Infrastructure/Repositories/SampleDomainRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AzureFunctions.NET8.Infrastructure/Repositories/ResponseCodeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="e03b3456-5702-443d-9fdd-b3dacc7f260e" />
+  <file path="AzureFunctions.NET8.Infrastructure/Repositories/SampleDomainRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="35c4b661-3c5e-433c-9ec8-0a5d86e594fc" />
   <file path="AzureFunctions.NET8.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />
   <file path="AzureFunctions.NET8.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -8,16 +8,16 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="82874c9a-4f92-4af8-a425-cdb1739da71b" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="SharedKernel.Consumer.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="SharedKernel.Consumer.Tests.Api/Controllers/CountriesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="SharedKernel.Consumer.Tests.Api/Controllers/CurrenciesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="SharedKernel.Consumer.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="SharedKernel.Consumer.Tests.Api/Controllers/CountriesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3409af62-e620-4293-bc10-b7676e7a3fd9" />
+  <file path="SharedKernel.Consumer.Tests.Api/Controllers/CurrenciesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="cb5478bf-75af-4b91-8f6b-040a05f7667b" />
+  <file path="SharedKernel.Consumer.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="68e1c721-2623-4552-ae22-266443e841eb" />
   <file path="SharedKernel.Consumer.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="SharedKernel.Consumer.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="SharedKernel.Consumer.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -27,9 +27,9 @@
   <file path="SharedKernel.Consumer.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SharedKernel.Consumer.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SharedKernel.Consumer.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="SharedKernel.Consumer.Tests.Api/SharedKernel.Consumer.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SharedKernel.Consumer.Tests.Api/SharedKernel.Consumer.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a2eafd2b-f20b-46df-872e-138e6b457236" />
   <file path="SharedKernel.Consumer.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SharedKernel.Consumer.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SharedKernel.Consumer.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SharedKernel.Consumer.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="SharedKernel.Consumer.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="SharedKernel.Consumer.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -53,88 +53,88 @@
   <file path="SharedKernel.Consumer.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="SharedKernel.Consumer.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="SharedKernel.Consumer.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/CountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/CountryDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CurrencyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CurrencyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/CountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8254421c-b416-4f3f-a807-95f8bd4ad3a9" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/CountryDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="8254421c-b416-4f3f-a807-95f8bd4ad3a9" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d8c9f7f1-ee04-40c1-b3fc-f4d2da69311a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d8c9f7f1-ee04-40c1-b3fc-f4d2da69311a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/CreateCountry/CreateCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d8c9f7f1-ee04-40c1-b3fc-f4d2da69311a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a296d07b-a173-4d43-864b-a9eb7d2207b4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a296d07b-a173-4d43-864b-a9eb7d2207b4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/DeleteCountry/DeleteCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a296d07b-a173-4d43-864b-a9eb7d2207b4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="eb388264-3a7e-43b1-8d55-cf281d02e7fd" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="eb388264-3a7e-43b1-8d55-cf281d02e7fd" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountries/GetCountriesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="eb388264-3a7e-43b1-8d55-cf281d02e7fd" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="eea842bd-42de-42c4-b8e1-990b28f370f6" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="eea842bd-42de-42c4-b8e1-990b28f370f6" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/GetCountryById/GetCountryByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="eea842bd-42de-42c4-b8e1-990b28f370f6" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7526abb7-3df4-44f4-8bba-07d923bdfda4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7526abb7-3df4-44f4-8bba-07d923bdfda4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Countries/UpdateCountry/UpdateCountryCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7526abb7-3df4-44f4-8bba-07d923bdfda4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b19d833c-3c47-494a-a9e1-50a4d1ea347d" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b19d833c-3c47-494a-a9e1-50a4d1ea347d" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CreateCurrency/CreateCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b19d833c-3c47-494a-a9e1-50a4d1ea347d" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CurrencyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3f516292-46ce-4d62-94bc-3fbdca405ff4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/CurrencyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="3f516292-46ce-4d62-94bc-3fbdca405ff4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7f123a64-c63b-4276-85cf-ee12e899fb71" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7f123a64-c63b-4276-85cf-ee12e899fb71" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/DeleteCurrency/DeleteCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7f123a64-c63b-4276-85cf-ee12e899fb71" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2dda7d1c-9b75-4203-82b4-240457aecce8" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2dda7d1c-9b75-4203-82b4-240457aecce8" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencies/GetCurrenciesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2dda7d1c-9b75-4203-82b4-240457aecce8" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="09a205f9-e549-4111-8fae-08bcef336bb5" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="09a205f9-e549-4111-8fae-08bcef336bb5" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetCurrencyById/GetCurrencyByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="09a205f9-e549-4111-8fae-08bcef336bb5" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3c7b818c-14d7-4a79-990c-4ec13a159625" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3c7b818c-14d7-4a79-990c-4ec13a159625" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/GetDefaultCurrency/GetDefaultCurrencyQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3c7b818c-14d7-4a79-990c-4ec13a159625" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a2985c05-7720-4dc9-8c5c-6e4795f2fc8a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a2985c05-7720-4dc9-8c5c-6e4795f2fc8a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Currencies/UpdateCurrency/UpdateCurrencyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a2985c05-7720-4dc9-8c5c-6e4795f2fc8a" />
   <file path="SharedKernel.Consumer.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SharedKernel.Consumer.Tests.Application/EventHandlers/Countries/CountryCreatedHandler.cs" deviationsHash="E62D3AD33495121CB37640E2106CE7EC3EF87711678E9F2D38B7CEEF97F7A74C" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/EventHandlers/Orders/OrderCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCountryDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCurrencyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCurrencyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="SharedKernel.Consumer.Tests.Application/SharedKernel.Consumer.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SharedKernel.Consumer.Tests.Application/EventHandlers/Countries/CountryCreatedHandler.cs" deviationsHash="E62D3AD33495121CB37640E2106CE7EC3EF87711678E9F2D38B7CEEF97F7A74C" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="a461d437-a1ca-4d0d-b267-11f0658938bc" />
+  <file path="SharedKernel.Consumer.Tests.Application/EventHandlers/Orders/OrderCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="770108a3-abe8-46e4-924d-a829bf47b7ee" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9e760b79-b658-45ba-a32a-25d119b90f73" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9e760b79-b658-45ba-a32a-25d119b90f73" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9e760b79-b658-45ba-a32a-25d119b90f73" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3a414deb-952f-4d05-a7c4-88975eabee9a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3a414deb-952f-4d05-a7c4-88975eabee9a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3a414deb-952f-4d05-a7c4-88975eabee9a" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c557773f-ea5d-40fe-9d28-4497eaa27189" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c557773f-ea5d-40fe-9d28-4497eaa27189" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c557773f-ea5d-40fe-9d28-4497eaa27189" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="576f6038-b76b-473c-b069-5ac19e7decc4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="576f6038-b76b-473c-b069-5ac19e7decc4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="576f6038-b76b-473c-b069-5ac19e7decc4" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2027acd6-c4aa-4afb-93e9-c3ae9207f3bc" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCountryDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2027acd6-c4aa-4afb-93e9-c3ae9207f3bc" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCurrencyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="141071e6-abf8-4c64-87fa-156044d30569" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderCurrencyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="141071e6-abf8-4c64-87fa-156044d30569" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="697a086a-c513-4ea5-8e52-eed920b27098" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="697a086a-c513-4ea5-8e52-eed920b27098" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e3734cb7-e112-417b-a475-b6e4445fc70f" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e3734cb7-e112-417b-a475-b6e4445fc70f" />
+  <file path="SharedKernel.Consumer.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e3734cb7-e112-417b-a475-b6e4445fc70f" />
+  <file path="SharedKernel.Consumer.Tests.Application/SharedKernel.Consumer.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="108d6dba-b155-4093-94dc-14bbde10fb17" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="SharedKernel.Consumer.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="SharedKernel.Consumer.Tests.Domain/Entities/Order.cs" deviationsHash="433AD5808EE03C5A4597DCF5C8A7B689CA694FE005A95444A6912774BCAB9483" templateId="Intent.Entities.DomainEntity" />
-  <file path="SharedKernel.Consumer.Tests.Domain/Events/OrderCreated.cs" templateId="Intent.DomainEvents.DomainEvent" />
+  <file path="SharedKernel.Consumer.Tests.Domain/Entities/Order.cs" deviationsHash="433AD5808EE03C5A4597DCF5C8A7B689CA694FE005A95444A6912774BCAB9483" templateId="Intent.Entities.DomainEntity" elementId="b9fcab2e-f9b8-4ea5-9ab3-2e8b43758925" />
+  <file path="SharedKernel.Consumer.Tests.Domain/Events/OrderCreated.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="cd50a3e3-8409-438f-8d73-28eb2f7b9261" />
   <file path="SharedKernel.Consumer.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="SharedKernel.Consumer.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="SharedKernel.Consumer.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b9fcab2e-f9b8-4ea5-9ab3-2e8b43758925" />
   <file path="SharedKernel.Consumer.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="SharedKernel.Consumer.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="SharedKernel.Consumer.Tests.Domain/SharedKernel.Consumer.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SharedKernel.Consumer.Tests.Domain/SharedKernel.Consumer.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="41536e2a-85e5-4191-97ef-64f4ba571a64" />
   <file path="SharedKernel.Consumer.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="SharedKernel.Consumer.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="SharedKernel.Consumer.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="SharedKernel.Consumer.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="SharedKernel.Consumer.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="SharedKernel.Consumer.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="SharedKernel.Consumer.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="b9fcab2e-f9b8-4ea5-9ab3-2e8b43758925" />
+  <file path="SharedKernel.Consumer.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="b9fcab2e-f9b8-4ea5-9ab3-2e8b43758925" />
   <file path="SharedKernel.Consumer.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="SharedKernel.Consumer.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="SharedKernel.Consumer.Tests.Infrastructure/SharedKernel.Consumer.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SharedKernel.Consumer.Tests.Infrastructure/SharedKernel.Consumer.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8e7757d6-9eef-4159-872d-b2a2c643627a" />
   <file path="SharedKernel.Consumer.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

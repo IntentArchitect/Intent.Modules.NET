@@ -6,8 +6,8 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="CleanArchitecture.IdentityService.Api/CleanArchitecture.IdentityService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="0fa60511-ddc9-4192-84a2-a50c2eb4230d" />
+  <file path="CleanArchitecture.IdentityService.Api/CleanArchitecture.IdentityService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e538324d-b68a-4c74-b5ae-217dc1d493dc" />
   <file path="CleanArchitecture.IdentityService.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CleanArchitecture.IdentityService.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CleanArchitecture.IdentityService.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -17,7 +17,7 @@
   <file path="CleanArchitecture.IdentityService.Api/Configuration/IdentityServiceEmailSenderCollectionExtensions.cs" templateId="Intent.AspNetCore.IdentityService.IdentityServiceEmailSenderCollectionExtensions" />
   <file path="CleanArchitecture.IdentityService.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.IdentityService.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CleanArchitecture.IdentityService.Api/Controllers/IdentityController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.IdentityService.Api/Controllers/IdentityController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="876dd170-6f6c-48f6-865e-45f15be4d9f2" />
   <file path="CleanArchitecture.IdentityService.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CleanArchitecture.IdentityService.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CleanArchitecture.IdentityService.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -29,8 +29,8 @@
   <file path="CleanArchitecture.IdentityService.Api/Services/ITokenService.cs" templateId="Intent.AspNetCore.IdentityService.TokenServiceInterface" />
   <file path="CleanArchitecture.IdentityService.Api/Services/IdentityServiceManager.cs" templateId="Intent.AspNetCore.IdentityService.IdentityServiceManager" />
   <file path="CleanArchitecture.IdentityService.Api/Services/TokenService.cs" templateId="Intent.AspNetCore.IdentityService.TokenService" />
-  <file path="CleanArchitecture.IdentityService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.IdentityService.Application/CleanArchitecture.IdentityService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.IdentityService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.IdentityService.Application/CleanArchitecture.IdentityService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8ef58349-6821-41e5-91ca-543238751afe" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -38,7 +38,7 @@
   <file path="CleanArchitecture.IdentityService.Application/Common/Behaviours/UnitOfWorkBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnitOfWorkBehaviour" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.MediatR.FluentValidation.ValidationBehaviour" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
-  <file path="CleanArchitecture.IdentityService.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" />
+  <file path="CleanArchitecture.IdentityService.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" elementId="DefaultConnection" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Interfaces/IBypassPipelineValidation.cs" templateId="Intent.Application.MediatR.FluentValidation.BypassPipelineValidationInterface" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
@@ -54,47 +54,47 @@
   <file path="CleanArchitecture.IdentityService.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="CleanArchitecture.IdentityService.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.IdentityService.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/AccessTokenResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ForgotPasswordRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ForgotPasswordRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/LoginRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/LoginRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/RefreshRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/RefreshRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/RegisterRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/RegisterRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ResendConfirmationEmailRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ResendConfirmationEmailRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.IdentityService.Application/Implementation/IdentityService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/AccessTokenResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="41f4ec94-7700-4317-bc15-862dcde96d75" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ForgotPasswordRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0fb483ce-b561-46e8-b9b5-6d07082792e6" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ForgotPasswordRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0fb483ce-b561-46e8-b9b5-6d07082792e6" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d57d393c-507b-4c50-8eaf-6a5005787c08" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d57d393c-507b-4c50-8eaf-6a5005787c08" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/InfoResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8b6cbf88-5100-4505-b6ce-4a880dd55e2c" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/LoginRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3775e275-50c9-4fc9-b450-03d0386cdf91" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/LoginRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3775e275-50c9-4fc9-b450-03d0386cdf91" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/RefreshRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e68ed718-58c2-4fb9-953a-aa250d459321" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/RefreshRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e68ed718-58c2-4fb9-953a-aa250d459321" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/RegisterRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="34c256c7-379a-4d09-abe4-cced74dc1b83" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/RegisterRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="34c256c7-379a-4d09-abe4-cced74dc1b83" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ResendConfirmationEmailRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="83019f86-e9da-4a3b-8cf3-8489cfd88a9e" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ResendConfirmationEmailRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="83019f86-e9da-4a3b-8cf3-8489cfd88a9e" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="379bada3-e556-4918-983e-b0d67a68260f" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="379bada3-e556-4918-983e-b0d67a68260f" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94" />
+  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d26e5694-d249-43c8-95c9-2621a85b6ca4" />
+  <file path="CleanArchitecture.IdentityService.Application/Implementation/IdentityService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="876dd170-6f6c-48f6-865e-45f15be4d9f2" />
   <file path="CleanArchitecture.IdentityService.Application/Interfaces/IIdentityEmailSender.cs" templateId="Intent.AspNetCore.IdentityService.IdentityEmailSenderInterface" />
-  <file path="CleanArchitecture.IdentityService.Application/Interfaces/IIdentityService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
+  <file path="CleanArchitecture.IdentityService.Application/Interfaces/IIdentityService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="876dd170-6f6c-48f6-865e-45f15be4d9f2" />
   <file path="CleanArchitecture.IdentityService.Application/Interfaces/IIdentityServiceManager.cs" templateId="Intent.AspNetCore.IdentityService.IdentityServiceManagerInterface" />
-  <file path="CleanArchitecture.IdentityService.Domain/CleanArchitecture.IdentityService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.IdentityService.Domain/CleanArchitecture.IdentityService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c7614ad0-4dfc-4d17-be3b-1cf90ca77143" />
   <file path="CleanArchitecture.IdentityService.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.IdentityService.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CleanArchitecture.IdentityService.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.IdentityService.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.IdentityService.Domain/Entities/ApplicationIdentityUser.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.IdentityService.Domain/Repositories/IApplicationIdentityUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.IdentityService.Domain/Entities/ApplicationIdentityUser.cs" templateId="Intent.Entities.DomainEntity" elementId="be8d095d-36e8-43c2-aef0-c3ca7d943752" />
+  <file path="CleanArchitecture.IdentityService.Domain/Repositories/IApplicationIdentityUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="be8d095d-36e8-43c2-aef0-c3ca7d943752" />
   <file path="CleanArchitecture.IdentityService.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="CleanArchitecture.IdentityService.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CleanArchitecture.IdentityService.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.IdentityService.Infrastructure/CleanArchitecture.IdentityService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.IdentityService.Infrastructure/CleanArchitecture.IdentityService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ff221d1f-b4d0-4255-b26e-c71e2da2ddaa" />
   <file path="CleanArchitecture.IdentityService.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.IdentityService.Infrastructure/Implementation/Identity/IdentityEmailSender.cs" templateId="Intent.AspNetCore.IdentityService.IdentityEmailSender" />
   <file path="CleanArchitecture.IdentityService.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
   <file path="CleanArchitecture.IdentityService.Infrastructure/Options/EmailSenderOptions.cs" templateId="Intent.AspNetCore.IdentityService.EmailSenderOptions" />
-  <file path="CleanArchitecture.IdentityService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="CleanArchitecture.IdentityService.Infrastructure/Persistence/Configurations/ApplicationIdentityUserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="CleanArchitecture.IdentityService.Infrastructure/Repositories/ApplicationIdentityUserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="CleanArchitecture.IdentityService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="CleanArchitecture.IdentityService.Infrastructure/Persistence/Configurations/ApplicationIdentityUserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="be8d095d-36e8-43c2-aef0-c3ca7d943752" />
+  <file path="CleanArchitecture.IdentityService.Infrastructure/Repositories/ApplicationIdentityUserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="be8d095d-36e8-43c2-aef0-c3ca7d943752" />
   <file path="CleanArchitecture.IdentityService.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="CleanArchitecture.IdentityService.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

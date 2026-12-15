@@ -7,26 +7,26 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="29f75280-8e60-44be-9c01-0d2f8825aac7" />
   <file path="AzureFunctions.AppSettings.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.AppSettings.Api/AzureFunctions.AppSettings.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AppSettings.Api/AzureFunctions.AppSettings.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fa5db1f5-7302-4a9e-bbb6-c50b9f81ed3b" />
   <file path="AzureFunctions.AppSettings.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunctions.AppSettings.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
   <file path="AzureFunctions.AppSettings.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
   <file path="AzureFunctions.AppSettings.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
   <file path="AzureFunctions.AppSettings.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/GetStatus.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessCosmosChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessEventHubMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessPreResolvedQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessRabbitMQMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessServiceBusQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessServiceBusTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessStorageQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/RunSchedule.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/GetStatus.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="5b42c13e-b550-41be-8715-4c5143646b50" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessCosmosChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="2a770c29-1731-4cee-b6d4-ff4f1338747c" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessEventHubMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="55aaaa66-523f-4f39-9f05-db65d10232cd" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessPreResolvedQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="6356bad9-1975-4c8e-8ec4-d432ef03b0d7" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessRabbitMQMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="399e8d2e-f75d-4a58-ba52-34758dd4646e" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessServiceBusQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="4deac744-1f48-4b8d-a93d-0f0aaa07eb0a" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessServiceBusTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="cbdce029-155c-4833-a325-88811ba4e906" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/ProcessStorageQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="86d2c46b-1cdf-4e17-9fdd-97d171acdf62" />
+  <file path="AzureFunctions.AppSettings.Api/TriggerAppSettingsService/RunSchedule.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="c57352b5-08ff-495d-945c-64145cfd649d" />
   <file path="AzureFunctions.AppSettings.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.AppSettings.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
-  <file path="AzureFunctions.AppSettings.Application/AzureFunctions.AppSettings.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AppSettings.Application/AzureFunctions.AppSettings.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="58ec27ee-1d4b-494b-b0d7-157f72333d9c" />
   <file path="AzureFunctions.AppSettings.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.AppSettings.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.AppSettings.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,12 +49,12 @@
   <file path="AzureFunctions.AppSettings.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AzureFunctions.AppSettings.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AzureFunctions.AppSettings.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.AppSettings.Application/Implementation/TriggerAppSettingsService.cs" deviationsHash="16D57C36DD3B38FF278C8268533D7C1E5D5B835C3E279578C7EC186903636046" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.AppSettings.Application/Interfaces/ITriggerAppSettingsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.AppSettings.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.AppSettings.Application/PayloadDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="AzureFunctions.AppSettings.Application/Implementation/TriggerAppSettingsService.cs" deviationsHash="16D57C36DD3B38FF278C8268533D7C1E5D5B835C3E279578C7EC186903636046" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="1c3011b8-8276-40f9-bd77-918461c0fad2" />
+  <file path="AzureFunctions.AppSettings.Application/Interfaces/ITriggerAppSettingsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="1c3011b8-8276-40f9-bd77-918461c0fad2" />
+  <file path="AzureFunctions.AppSettings.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ae728828-f7e1-4235-99f9-ef4697ba65b4" />
+  <file path="AzureFunctions.AppSettings.Application/PayloadDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ae728828-f7e1-4235-99f9-ef4697ba65b4" />
   <file path="AzureFunctions.AppSettings.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.AppSettings.Domain/AzureFunctions.AppSettings.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AppSettings.Domain/AzureFunctions.AppSettings.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="db6caf2c-4133-477a-89a2-bd4b26d3e100" />
   <file path="AzureFunctions.AppSettings.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.AppSettings.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunctions.AppSettings.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -63,10 +63,10 @@
   <file path="AzureFunctions.AppSettings.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AzureFunctions.AppSettings.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunctions.AppSettings.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AzureFunctions.AppSettings.Infrastructure/AzureFunctions.AppSettings.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AppSettings.Infrastructure/AzureFunctions.AppSettings.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9b64d41d-a510-4651-995d-45e97585dc5d" />
   <file path="AzureFunctions.AppSettings.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AzureFunctions.AppSettings.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AzureFunctions.AppSettings.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="AzureFunctions.AppSettings.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="AzureFunctions.AppSettings.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="AzureFunctions.AppSettings.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AzureFunctions.AppSettings.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />

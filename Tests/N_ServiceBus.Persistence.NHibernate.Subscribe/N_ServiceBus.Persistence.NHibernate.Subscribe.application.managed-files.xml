@@ -6,7 +6,7 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="2d440f75-a817-4008-8467-dc0a52a949ed" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -18,11 +18,11 @@
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/N_ServiceBus.Persistence.NHibernate.Subscribe.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/N_ServiceBus.Persistence.NHibernate.Subscribe.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="94fdc7c6-cfb1-4e4b-bf74-8608d0dd37f2" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -47,18 +47,18 @@
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationCommands/TestCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/AnotherTestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/AnotherTestMessageHandler.cs" deviationsHash="B65AC3A60B3A14100E4CDD231A21EA158C22024E46DEBA21624E8493996FC524" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/TestCommandHandler.cs" deviationsHash="4CF66229129B090AFAAE1BBBFB8AABBCB165A8D50C900F332EF6AFA75FB2D6A1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/TestEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/TestEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/N_ServiceBus.Persistence.NHibernate.Subscribe.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationCommands/TestCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="071e5b6d-d05b-456f-85a6-c2759746a92e" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/AnotherTestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="8c874730-6ea7-458b-abf2-69631b625478" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/AnotherTestMessageHandler.cs" deviationsHash="B65AC3A60B3A14100E4CDD231A21EA158C22024E46DEBA21624E8493996FC524" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="5453c4b5-b63c-4ec8-ad42-1a6f5b7dfd3a" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/TestCommandHandler.cs" deviationsHash="4CF66229129B090AFAAE1BBBFB8AABBCB165A8D50C900F332EF6AFA75FB2D6A1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="51e11c37-3012-4da2-8818-cb511ee78388" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/EventHandlers/TestEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="9c06b673-3ab8-4b16-bae2-9e18d687f35a" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/IntegrationEvents/TestEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="79cc51c3-8daa-46bc-a540-cc15e6af9b16" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Application/N_ServiceBus.Persistence.NHibernate.Subscribe.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d78069e2-2c82-42da-8a76-7607f692f216" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/N_ServiceBus.Persistence.NHibernate.Subscribe.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/N_ServiceBus.Persistence.NHibernate.Subscribe.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d31379a4-64a6-4a75-afc4-3c8a6d46e229" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -68,8 +68,8 @@
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Eventing/NServiceBusMessageBus.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageBus" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Eventing/NServiceBusMessageHandler.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageHandler" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f345a1f3-469f-4ab0-b0dc-a6c8a726f3e7" />
+  <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="N_ServiceBus.Persistence.NHibernate.Subscribe.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

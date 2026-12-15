@@ -8,17 +8,17 @@
   <file path="OpenTelemetry.Console.Api/Configuration/OpenTelemetryConfiguration.cs" templateId="Intent.OpenTelemetry.OpenTelemetryConfiguration" />
   <file path="OpenTelemetry.Console.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="OpenTelemetry.Console.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="OpenTelemetry.Console.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="OpenTelemetry.Console.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="OpenTelemetry.Console.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="OpenTelemetry.Console.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="OpenTelemetry.Console.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="OpenTelemetry.Console.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="OpenTelemetry.Console.Api/OpenTelemetry.Console.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.Console.Api/OpenTelemetry.Console.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="35ea4510-0aca-4a31-9ff3-ce335ad9969d" />
   <file path="OpenTelemetry.Console.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="OpenTelemetry.Console.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="OpenTelemetry.Console.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="OpenTelemetry.Console.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="OpenTelemetry.Console.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="OpenTelemetry.Console.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="OpenTelemetry.Console.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="OpenTelemetry.Console.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="OpenTelemetry.Console.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -33,11 +33,11 @@
   <file path="OpenTelemetry.Console.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="OpenTelemetry.Console.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="OpenTelemetry.Console.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.Console.Application/OpenTelemetry.Console.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OpenTelemetry.Console.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OpenTelemetry.Console.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OpenTelemetry.Console.Domain/OpenTelemetry.Console.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.Console.Application/OpenTelemetry.Console.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="216aa99d-d19b-46f9-84ce-e6b7a6a2f0fa" />
+  <file path="OpenTelemetry.Console.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="18e3d942-6c7b-41f0-9259-2ec6ca83348c" />
+  <file path="OpenTelemetry.Console.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="18e3d942-6c7b-41f0-9259-2ec6ca83348c" />
+  <file path="OpenTelemetry.Console.Domain/OpenTelemetry.Console.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="12851d3a-1af6-4fd0-a1b7-fcdae271add6" />
   <file path="OpenTelemetry.Console.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.Console.Infrastructure/OpenTelemetry.Console.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.Console.Infrastructure/OpenTelemetry.Console.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="15a1bff3-9395-4649-9e6d-23c96ac6d7a9" />
   <file path="OpenTelemetry.Console.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

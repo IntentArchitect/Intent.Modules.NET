@@ -7,33 +7,33 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="47d78a6d-6a6c-41e0-8778-bbdc70d296d1" />
   <file path="AzureFunctions.AzureServiceBus.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.AzureServiceBus.Api/AzureFunctions.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AzureFunctions.AzureServiceBus.Api/Client/CreateClient.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AzureServiceBus.Api/AzureFunctions.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c1d87bb2-d2e7-473a-9fa2-cc5f3049b0f9" />
+  <file path="AzureFunctions.AzureServiceBus.Api/Client/CreateClient.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="e58bc5de-1e86-4ac4-950e-7f94ae202cc9" />
   <file path="AzureFunctions.AzureServiceBus.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunctions.AzureServiceBus.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
-  <file path="AzureFunctions.AzureServiceBus.Api/Org/CreateOrg.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AzureServiceBus.Api/Org/CreateOrg.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="068e9692-ba9d-465b-afab-376a83ee4a0d" />
   <file path="AzureFunctions.AzureServiceBus.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
   <file path="AzureFunctions.AzureServiceBus.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
-  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ProcessQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ProcessTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ServiceBusTriggerService/ProcessQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ServiceBusTriggerService/ProcessTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ProcessQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="a26f941a-934d-4a47-adb5-5551af1e5e20" />
+  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ProcessTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="96b97df4-9618-4a28-a220-320be62510c3" />
+  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ServiceBusTriggerService/ProcessQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="92050a62-9aac-4576-95b5-7ba43b6dd083" />
+  <file path="AzureFunctions.AzureServiceBus.Api/ServiceBusTriggers/ServiceBusTriggerService/ProcessTopicMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="d87752c4-f0e7-49e2-b776-c1aacf12467c" />
   <file path="AzureFunctions.AzureServiceBus.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AzureFunctions.AzureServiceBus.Api/SpecificQueueMessageConsumer.cs" templateId="Intent.AzureFunctions.AzureServiceBus.AzureFunctionConsumer" />
-  <file path="AzureFunctions.AzureServiceBus.Api/SpecificTopicMessageConsumer.cs" templateId="Intent.AzureFunctions.AzureServiceBus.AzureFunctionConsumer" />
-  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessCosmosChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessEventHubMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessRabbitMQMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessStorageQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/RunSchedule.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AzureServiceBus.Api/SpecificQueueMessageConsumer.cs" templateId="Intent.AzureFunctions.AzureServiceBus.AzureFunctionConsumer" elementId="b142d75d-46bd-40bd-8700-b73152b53cc0" />
+  <file path="AzureFunctions.AzureServiceBus.Api/SpecificTopicMessageConsumer.cs" templateId="Intent.AzureFunctions.AzureServiceBus.AzureFunctionConsumer" elementId="e3dedbc0-62cb-44b1-a6be-e9856462c369" />
+  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessCosmosChanges.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="1fb08c60-c049-443a-9169-40af5657d0ec" />
+  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessEventHubMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="104fd9fd-b718-4a56-9833-d1494f80403a" />
+  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessRabbitMQMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="ca03a8fd-3514-4b37-8ad8-aebe8c5108ee" />
+  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/ProcessStorageQueueMessage.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="2edea030-d07e-42ff-89d5-db2de314edb4" />
+  <file path="AzureFunctions.AzureServiceBus.Api/TriggerAppSettings/TriggerAppSettingsService/RunSchedule.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="8cbdf282-a1de-4e99-92ed-cbecc82526e0" />
   <file path="AzureFunctions.AzureServiceBus.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.AzureServiceBus.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
   <file path="AzureFunctions.AzureServiceBus.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="AzureFunctions.AzureServiceBus.Application/AzureFunctions.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Client/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Client/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="AzureFunctions.AzureServiceBus.Application/AzureFunctions.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c9e04d7a-4dc4-4735-b69c-ad7b4121b533" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Client/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e58bc5de-1e86-4ac4-950e-7f94ae202cc9" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Client/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e58bc5de-1e86-4ac4-950e-7f94ae202cc9" />
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -62,49 +62,49 @@
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AzureFunctions.AzureServiceBus.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AzureFunctions.AzureServiceBus.Application/CreateOrgCommandDepartmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="AzureFunctions.AzureServiceBus.Application/CreateOrgCommandDepartmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b062fdf6-599e-4f85-be63-e47a0cbc185a" />
   <file path="AzureFunctions.AzureServiceBus.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Implementation/ServiceBusTriggers/ServiceBusTriggerService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Implementation/TriggerAppSettings/TriggerAppSettingsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationCommands/CreateOrgIntegrationCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/EventHandlers/SpecificQueueMessageHandler.cs" deviationsHash="14BE7667A644763A3D6226A46BC037BE89BDADA25CCD2C9F905D96BBE328F14F" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/OrgDepartmentDto.cs" templateId="Intent.Eventing.Contracts.IntegrationEventDto" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificQueueOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificQueueTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificTopicTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Interfaces/ServiceBusTriggers/IServiceBusTriggerService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Interfaces/TriggerAppSettings/ITriggerAppSettingsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Org/CreateOrg/CreateOrgCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Org/CreateOrg/CreateOrgCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.AzureServiceBus.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AzureFunctions.AzureServiceBus.Application/ReceiveOrgCommandDepartmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Implementation/ServiceBusTriggers/ServiceBusTriggerService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="c8a583c7-ad44-415e-bcf6-21cd1829e105" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Implementation/TriggerAppSettings/TriggerAppSettingsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="6bf36a94-64ac-4bdb-ac9f-dda5126e9f71" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationCommands/CreateOrgIntegrationCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="c61289e8-ea3a-4dba-bc4f-c67efb4393c0" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="15910849-8a7b-46ed-af6d-4068859bbb31" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/EventHandlers/SpecificQueueMessageHandler.cs" deviationsHash="14BE7667A644763A3D6226A46BC037BE89BDADA25CCD2C9F905D96BBE328F14F" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="b142d75d-46bd-40bd-8700-b73152b53cc0" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="e3dedbc0-62cb-44b1-a6be-e9856462c369" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/OrgDepartmentDto.cs" templateId="Intent.Eventing.Contracts.IntegrationEventDto" elementId="a68dd160-4855-4604-b1e1-28dc0779cacd" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificQueueOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="2323ea94-d92c-40cc-89dc-65dc53ec2b52" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificQueueTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="59b0e3ed-6ce4-46a5-94c0-40122edee1a8" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5be63988-4280-41df-bed7-732d2ed15f7f" />
+  <file path="AzureFunctions.AzureServiceBus.Application/IntegrationEvents/SpecificTopicTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="32315582-1844-44fd-9b02-4e9546de3ff0" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Interfaces/ServiceBusTriggers/IServiceBusTriggerService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="c8a583c7-ad44-415e-bcf6-21cd1829e105" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Interfaces/TriggerAppSettings/ITriggerAppSettingsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="6bf36a94-64ac-4bdb-ac9f-dda5126e9f71" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Org/CreateOrg/CreateOrgCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="068e9692-ba9d-465b-afab-376a83ee4a0d" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Org/CreateOrg/CreateOrgCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="068e9692-ba9d-465b-afab-376a83ee4a0d" />
+  <file path="AzureFunctions.AzureServiceBus.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9a5baa79-3caa-4f8f-b246-010cbc5f22f8" />
+  <file path="AzureFunctions.AzureServiceBus.Application/ReceiveOrgCommandDepartmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7df680eb-b278-49c7-8bf3-6d1042410588" />
   <file path="AzureFunctions.AzureServiceBus.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/Client/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/CreateOrgCommandDepartmentsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/Org/CreateOrg/CreateOrgCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/PayloadDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Application/Validators/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureServiceBus.Domain/AzureFunctions.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a26f941a-934d-4a47-adb5-5551af1e5e20" />
+  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a26f941a-934d-4a47-adb5-5551af1e5e20" />
+  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="96b97df4-9618-4a28-a220-320be62510c3" />
+  <file path="AzureFunctions.AzureServiceBus.Application/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="96b97df4-9618-4a28-a220-320be62510c3" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/Client/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e58bc5de-1e86-4ac4-950e-7f94ae202cc9" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/CreateOrgCommandDepartmentsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b062fdf6-599e-4f85-be63-e47a0cbc185a" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/Org/CreateOrg/CreateOrgCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="068e9692-ba9d-465b-afab-376a83ee4a0d" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/PayloadDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9a5baa79-3caa-4f8f-b246-010cbc5f22f8" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/ServiceBusTriggers/ProcessQueueMessage/ProcessQueueMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a26f941a-934d-4a47-adb5-5551af1e5e20" />
+  <file path="AzureFunctions.AzureServiceBus.Application/Validators/ServiceBusTriggers/ProcessTopicMessage/ProcessTopicMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="96b97df4-9618-4a28-a220-320be62510c3" />
+  <file path="AzureFunctions.AzureServiceBus.Domain/AzureFunctions.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="162ca54a-5b2e-4949-afc5-3d5f9d307fca" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AzureFunctions.AzureServiceBus.Domain/OrgType.cs" templateId="Intent.Entities.DomainEnum" />
+  <file path="AzureFunctions.AzureServiceBus.Domain/OrgType.cs" templateId="Intent.Entities.DomainEnum" elementId="fc5d0936-a645-4c4f-98ee-b7678b44d28a" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunctions.AzureServiceBus.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="AzureFunctions.AzureServiceBus.GroupA.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="AzureFunctions.AzureServiceBus.Infrastructure/AzureFunctions.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureServiceBus.Infrastructure/AzureFunctions.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b114ae6a-002b-4cd8-8b99-bb73b2eab228" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Configuration/AzureServiceBusConfiguration.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusConfiguration" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Configuration/AzureServiceBusPublisherOptions.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusPublisherOptions" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Configuration/AzureServiceBusSubscriptionOptions.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusSubscriptionOptions" />
@@ -113,7 +113,7 @@
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Eventing/AzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcher" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Eventing/IAzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcherInterface" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AzureFunctions.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="AzureFunctions.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AzureFunctions.AzureServiceBus.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />

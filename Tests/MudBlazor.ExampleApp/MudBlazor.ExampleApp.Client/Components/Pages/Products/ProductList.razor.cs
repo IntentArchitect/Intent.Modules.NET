@@ -11,7 +11,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Products
 {
     public partial class ProductList
     {
-        private bool _addProductClickProcessing = false;
         public PagedResult<ProductDto>? Model { get; set; }
         public MudDataGrid<ProductDto> DataGrid { get; set; }
         public string SearchText { get; set; }
@@ -40,7 +39,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Products
         {
             try
             {
-                _addProductClickProcessing = true;
                 await DataGrid.ReloadServerData();
             }
             catch (Exception e)
@@ -67,7 +65,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Products
 
         private async Task OnSearch(string value)
         {
-            SearchText = value;
 
             try
             {
@@ -77,15 +74,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Products
             {
                 Snackbar.Add(e.Message, Severity.Error);
             }
-        }
-
-        private async Task<GridData<ProductDto>> LoadDataGridData(GridState<ProductDto> state)
-        {
-            var pageNo = state.Page + 1;
-            var pageSize = state.PageSize;
-            var sorting = string.Join(", ", state.SortDefinitions.Select(x => $"{x.SortBy} {(x.Descending ? "desc" : "asc")}"));
-            await FetchDataGridData(pageNo, pageSize, sorting);
-            return new GridData<ProductDto>() { TotalItems = Model?.TotalCount ?? 0, Items = Model?.Data ?? [] };
         }
     }
 }

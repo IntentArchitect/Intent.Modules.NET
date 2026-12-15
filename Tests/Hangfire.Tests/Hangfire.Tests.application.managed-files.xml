@@ -19,15 +19,15 @@
   <file path="Hangfire.Tests.Api/Filters/HangfireDashboardAuthFilter.cs" templateId="Intent.Hangfire.HangfireDashboardAuthFilter" />
   <file path="Hangfire.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Hangfire.Tests.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="Hangfire.Tests.Api/Hangfire.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Hangfire.Tests.Api/HangfireJobs/PriorityRecurring.cs" templateId="Intent.Hangfire.HangfireJobs" />
-  <file path="Hangfire.Tests.Api/HangfireJobs/PublishCommandJob.cs" templateId="Intent.Hangfire.HangfireJobs" />
-  <file path="Hangfire.Tests.Api/HangfireJobs/Recurring.cs" templateId="Intent.Hangfire.HangfireJobs" />
+  <file path="Hangfire.Tests.Api/Hangfire.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6964125b-0b54-4eab-a826-3ff7057b8a3b" />
+  <file path="Hangfire.Tests.Api/HangfireJobs/PriorityRecurring.cs" templateId="Intent.Hangfire.HangfireJobs" elementId="8824f057-df3c-42fa-a565-566a9f439897" />
+  <file path="Hangfire.Tests.Api/HangfireJobs/PublishCommandJob.cs" templateId="Intent.Hangfire.HangfireJobs" elementId="3ff3cb37-8e6c-451d-b780-cae9fa1f1b5b" />
+  <file path="Hangfire.Tests.Api/HangfireJobs/Recurring.cs" templateId="Intent.Hangfire.HangfireJobs" elementId="79f1421d-3ff6-4b12-a205-4cd020f29f1b" />
   <file path="Hangfire.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Hangfire.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Hangfire.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Hangfire.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Hangfire.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Hangfire.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Hangfire.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Hangfire.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Hangfire.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -52,24 +52,24 @@
   <file path="Hangfire.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Hangfire.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Hangfire.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Hangfire.Tests.Application/Hangfire.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Hangfire.Tests.Application/Job/JobCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Hangfire.Tests.Application/Job/JobCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Hangfire.Tests.Application/Job/JobCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Hangfire.Tests.Application/Hangfire.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a8d86d54-5af0-4b55-aad6-6ed4e2e52a3a" />
+  <file path="Hangfire.Tests.Application/Job/JobCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fe74d216-b1cb-4fae-be4d-dabc1441aca2" />
+  <file path="Hangfire.Tests.Application/Job/JobCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fe74d216-b1cb-4fae-be4d-dabc1441aca2" />
+  <file path="Hangfire.Tests.Application/Job/JobCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fe74d216-b1cb-4fae-be4d-dabc1441aca2" />
   <file path="Hangfire.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Hangfire.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Hangfire.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Hangfire.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Hangfire.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Hangfire.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Hangfire.Tests.Domain/Hangfire.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Hangfire.Tests.Domain/Hangfire.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5f0c44ad-ff9d-4108-88cf-0560e10e319b" />
   <file path="Hangfire.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Hangfire.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Hangfire.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Hangfire.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Hangfire.Tests.Infrastructure/Hangfire.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Hangfire.Tests.Infrastructure/Hangfire.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f4a64113-0a4d-4036-bac3-8b20a0e1e36c" />
   <file path="Hangfire.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Hangfire.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="Hangfire.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="Hangfire.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Hangfire.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Hangfire.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

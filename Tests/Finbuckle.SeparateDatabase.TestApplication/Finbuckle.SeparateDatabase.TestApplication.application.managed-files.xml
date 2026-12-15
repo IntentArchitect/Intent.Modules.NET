@@ -8,17 +8,17 @@
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Controllers/UsersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Controllers/UsersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="ab9a5f22-cb02-4278-9601-78b62bf6b96c" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Filters/TenantHeaderOperationFilter.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantHeaderOperationFilter" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Finbuckle.SeparateDatabase.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Finbuckle.SeparateDatabase.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b43a8811-a352-444f-a9b9-5fe6123085f4" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Common/Mappings/IMapFrom.cs" templateId="Intent.Application.AutoMapper.MapFromInterface" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Common/Mappings/MappingProfile.cs" templateId="Intent.Application.AutoMapper.MappingProfile" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
@@ -27,43 +27,43 @@
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Finbuckle.SeparateDatabase.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Finbuckle.SeparateDatabase.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b4856e43-4af7-4f3e-8b8d-607b825a245b" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Implementation/UsersService.cs" deviationsHash="2FD440A570E6F7273F1A069272D8D1A9379547F1CCF4B3F9AF0A0B56DF4261D1" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/CreateUserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/CreateUserRoleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UpdateUserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UpdateUserRoleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserRoleDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Implementation/UsersService.cs" deviationsHash="2FD440A570E6F7273F1A069272D8D1A9379547F1CCF4B3F9AF0A0B56DF4261D1" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="ab9a5f22-cb02-4278-9601-78b62bf6b96c" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="ab9a5f22-cb02-4278-9601-78b62bf6b96c" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/CreateUserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="14572c23-ab2f-4715-bf61-9d670635a412" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/CreateUserRoleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="14572c23-ab2f-4715-bf61-9d670635a412" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UpdateUserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0e464784-8b64-4220-b76e-8ec8afebaa82" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UpdateUserRoleDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0e464784-8b64-4220-b76e-8ec8afebaa82" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c7ea6c53-7819-4dd5-993d-72b6e298fbd0" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c7ea6c53-7819-4dd5-993d-72b6e298fbd0" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2c858e1e-459b-4004-acbf-750786391717" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2c858e1e-459b-4004-acbf-750786391717" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserRoleDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4a9865c6-c4d2-472b-92da-13b6404a7f05" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserRoleDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="4a9865c6-c4d2-472b-92da-13b6404a7f05" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="44993bcc-073d-4155-8467-0b29ff5322b1" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Application/Users/UserUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="44993bcc-073d-4155-8467-0b29ff5322b1" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Entities/Role.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Finbuckle.SeparateDatabase.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Entities/Role.cs" templateId="Intent.Entities.DomainEntity" elementId="18f64b88-752b-4182-8c80-9cf0e0f9f965" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" elementId="d55e1c6a-ef96-4fbc-9a1c-beba4b63e5f2" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Finbuckle.SeparateDatabase.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9c8b18ba-7991-49cf-8173-be72ddc4f1cf" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d55e1c6a-ef96-4fbc-9a1c-beba4b63e5f2" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Finbuckle.SeparateDatabase.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Finbuckle.SeparateDatabase.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="79aed21e-83fd-447e-8868-77d1825a25ec" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d55e1c6a-ef96-4fbc-9a1c-beba4b63e5f2" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Repositories/UserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/Repositories/UserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d55e1c6a-ef96-4fbc-9a1c-beba4b63e5f2" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />
   <file path="Finbuckle.SeparateDatabase.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -19,8 +19,8 @@
   <file path="Subscribe.CleanArchDapr.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Api/Subscribe.CleanArchDapr.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Api/Subscribe.CleanArchDapr.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e5a755d8-c526-4b5e-8b91-06a2e8187ace" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -52,13 +52,13 @@
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/CustomerCreatedHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/OrderCreatedEventHandler.cs" deviationsHash="60D36A63CC2A2936C4D3760D04B440D68A997E284E12E6D2E8C62D4792FF3D9F" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationServices/IMyProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationServices/Publish/CleanArchDapr/TestApplication/Services/Orders/OrderConfirmed.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Application/Subscribe.CleanArchDapr.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/CustomerCreatedHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="5744ece4-a6a6-490b-9a17-82f4186183a0" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/OrderCreatedEventHandler.cs" deviationsHash="60D36A63CC2A2936C4D3760D04B440D68A997E284E12E6D2E8C62D4792FF3D9F" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="eaf4ea64-a790-4498-87cf-c395d7a7f1ca" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="115837d7-a8d5-4f87-befe-c68fbab0d6f5" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="7b93e001-85a0-4e3d-8333-9777a4789c9e" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationServices/IMyProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="f46e4eb0-4f3b-437c-9696-c6369e467621" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/IntegrationServices/Publish/CleanArchDapr/TestApplication/Services/Orders/OrderConfirmed.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="92f79f57-e9f8-4c08-ba70-ec4cb7c440d7" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Application/Subscribe.CleanArchDapr.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dd65ae8d-acae-4555-af68-893ed7d51ace" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -71,21 +71,21 @@
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Subscribe.CleanArchDapr.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Domain/Subscribe.CleanArchDapr.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4cbe73d8-8bb3-4b59-81b9-a846c1210f0c" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientConfigurationTemplate" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Eventing/DaprMessageBus.cs" templateId="Intent.Dapr.AspNetCore.Pubsub.DaprMessageBus" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/HttpClients/MyProxyHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/HttpClients/MyProxyHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" elementId="f46e4eb0-4f3b-437c-9696-c6369e467621" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Subscribe.CleanArchDapr.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.CleanArchDapr.TestApplication.Infrastructure/Subscribe.CleanArchDapr.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9a02c2c1-32c1-4dfa-ad06-519222669804" />
   <file path="Subscribe.CleanArchDapr.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="dapr/components/pubsub.yaml" templateId="Intent.Modules.Dapr.AspNetCore.Templates.StaticContentTemplateRegistrations.DaprComponentFilesStaticContentTemplateRegistration" />
   <file path="dapr/components/statestore.yaml" templateId="Intent.Modules.Dapr.AspNetCore.Templates.StaticContentTemplateRegistrations.DaprComponentFilesStaticContentTemplateRegistration" />

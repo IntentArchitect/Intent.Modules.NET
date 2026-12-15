@@ -6,19 +6,19 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="AzureFunction.QueueStorage.Api/AzureFunction.QueueStorage.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="ba36d532-2c8f-4f7e-9293-d66fba35ff1e" />
+  <file path="AzureFunction.QueueStorage.Api/AzureFunction.QueueStorage.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4eb39fd6-d964-4449-aa59-ce6b236a8597" />
   <file path="AzureFunction.QueueStorage.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
   <file path="AzureFunction.QueueStorage.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunction.QueueStorage.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
-  <file path="AzureFunction.QueueStorage.Api/CreateProductCommandConsumer.cs" templateId="Intent.AzureFunctions.AzureQueueStorage.AzureFunctionConsumer" />
+  <file path="AzureFunction.QueueStorage.Api/CreateProductCommandConsumer.cs" templateId="Intent.AzureFunctions.AzureQueueStorage.AzureFunctionConsumer" elementId="ef91a593-3671-43ba-98b6-5cf9220e27cb" />
   <file path="AzureFunction.QueueStorage.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
   <file path="AzureFunction.QueueStorage.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
   <file path="AzureFunction.QueueStorage.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AzureFunction.QueueStorage.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunction.QueueStorage.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
   <file path="AzureFunction.QueueStorage.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="AzureFunction.QueueStorage.Application/AzureFunction.QueueStorage.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunction.QueueStorage.Application/AzureFunction.QueueStorage.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cfd12a48-5c82-44a2-999f-594e1b6aac35" />
   <file path="AzureFunction.QueueStorage.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunction.QueueStorage.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunction.QueueStorage.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -42,11 +42,11 @@
   <file path="AzureFunction.QueueStorage.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AzureFunction.QueueStorage.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AzureFunction.QueueStorage.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunction.QueueStorage.Application/IntegrationCommands/CreateProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="AzureFunction.QueueStorage.Application/IntegrationEvents/EventHandlers/CreateProductCommandHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="AzureFunction.QueueStorage.Application/IntegrationEvents/ProductCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
+  <file path="AzureFunction.QueueStorage.Application/IntegrationCommands/CreateProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="774101d4-168d-46bd-ae28-b52fc16651e5" />
+  <file path="AzureFunction.QueueStorage.Application/IntegrationEvents/EventHandlers/CreateProductCommandHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="ef91a593-3671-43ba-98b6-5cf9220e27cb" />
+  <file path="AzureFunction.QueueStorage.Application/IntegrationEvents/ProductCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ba7ce53b-48ee-473b-9824-5baa95e439c5" />
   <file path="AzureFunction.QueueStorage.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunction.QueueStorage.Domain/AzureFunction.QueueStorage.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunction.QueueStorage.Domain/AzureFunction.QueueStorage.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ca7dc446-05a7-4c46-9144-e8f73fb68307" />
   <file path="AzureFunction.QueueStorage.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunction.QueueStorage.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunction.QueueStorage.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -54,7 +54,7 @@
   <file path="AzureFunction.QueueStorage.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AzureFunction.QueueStorage.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunction.QueueStorage.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AzureFunction.QueueStorage.Infrastructure/AzureFunction.QueueStorage.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunction.QueueStorage.Infrastructure/AzureFunction.QueueStorage.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d6182297-d117-4af0-993c-2818b081a748" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Configuration/AzureQueueStorageConfiguration.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageConfiguration" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Configuration/AzureQueueStorageOptions.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageOptions" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Configuration/AzureQueueStorageSubscriptionOptions.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageSubscriptionOptions" />
@@ -64,7 +64,7 @@
   <file path="AzureFunction.QueueStorage.Infrastructure/Eventing/AzureQueueStorageMessageBus.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageMessageBus" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Eventing/IAzureQueueStorageEventDispatcher.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageEventDispatcherInterface" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AzureFunction.QueueStorage.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="AzureFunction.QueueStorage.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="AzureFunction.QueueStorage.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AzureFunction.QueueStorage.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />

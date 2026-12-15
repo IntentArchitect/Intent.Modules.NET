@@ -10,12 +10,12 @@
   <file path="SwashbuckleSettings.SimpleSchemaId.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SwashbuckleSettings.SimpleSchemaId.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SwashbuckleSettings.SimpleSchemaId.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SwashbuckleSettings.SimpleSchemaId.Api/SwashbuckleSettings.SimpleSchemaId.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.SimpleSchemaId.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SwashbuckleSettings.SimpleSchemaId.Api/SwashbuckleSettings.SimpleSchemaId.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3e6bfbf9-0b5d-407d-be75-96c1bfcf50a1" />
+  <file path="SwashbuckleSettings.SimpleSchemaId.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SwashbuckleSettings.SimpleSchemaId.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.SimpleSchemaId.Application/SwashbuckleSettings.SimpleSchemaId.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.SimpleSchemaId.Domain/SwashbuckleSettings.SimpleSchemaId.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.SimpleSchemaId.Application/SwashbuckleSettings.SimpleSchemaId.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1787aac3-9ee7-460b-a2a2-5c7e55ddb26e" />
+  <file path="SwashbuckleSettings.SimpleSchemaId.Domain/SwashbuckleSettings.SimpleSchemaId.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0281384a-2cd1-41e8-9851-be9a5f86a33d" />
   <file path="SwashbuckleSettings.SimpleSchemaId.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.SimpleSchemaId.Infrastructure/SwashbuckleSettings.SimpleSchemaId.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.SimpleSchemaId.Infrastructure/SwashbuckleSettings.SimpleSchemaId.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8285e72e-3d1c-4099-a3eb-b5bee1fa62d0" />
   <file path="SwashbuckleSettings.SimpleSchemaId.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

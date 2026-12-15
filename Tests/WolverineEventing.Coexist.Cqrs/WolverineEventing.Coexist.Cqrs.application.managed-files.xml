@@ -7,14 +7,14 @@
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="c6f58d2f-31d5-4e4e-8998-547af9909f01" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.Coexist.Cqrs.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.Coexist.Cqrs.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="26ff2be6-bd58-4b73-b099-05a68b81908c" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.Coexist.Cqrs.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.Coexist.Cqrs.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.Coexist.Cqrs.Api/WolverineEventing.Coexist.Cqrs.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.Coexist.Cqrs.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application.UnitTests/WolverineEventing.Coexist.Cqrs.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Coexist.Cqrs.Api/WolverineEventing.Coexist.Cqrs.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb0a4b22-7dc5-4110-aa63-711bcc1f901f" />
+  <file path="WolverineEventing.Coexist.Cqrs.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application.UnitTests/WolverineEventing.Coexist.Cqrs.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="576d5c21-fba7-4815-86fc-15b0654f9637" />
   <file path="WolverineEventing.Coexist.Cqrs.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.Coexist.Cqrs.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="WolverineEventing.Coexist.Cqrs.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -45,27 +45,27 @@
   <file path="WolverineEventing.Coexist.Cqrs.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="WolverineEventing.Coexist.Cqrs.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.Coexist.Cqrs.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="0CA9FF706075B1138FA629E08E8969D7DD0FF86276A819E0E84250DEEA539F5A" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQueryHandler.cs" deviationsHash="F50D3FEA616BF9E78238EA54423CA05F6254C5C410FBEC78973BC0605DAD2DEE" templateId="Intent.Application.Wolverine.QueryHandler" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="WolverineEventing.Coexist.Cqrs.Application/WolverineEventing.Coexist.Cqrs.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="0CA9FF706075B1138FA629E08E8969D7DD0FF86276A819E0E84250DEEA539F5A" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="fb0a8cf1-776e-4a02-8c35-abe492da2876" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="0cd71596-04d6-444a-a1b3-feb92d71d74e" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="b0d86b06-f776-4aa9-9c03-e045813af396" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="b0d86b06-f776-4aa9-9c03-e045813af396" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="b0d86b06-f776-4aa9-9c03-e045813af396" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" elementId="70af4817-c2d0-45ae-a9d0-00a4f9a215c6" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQueryHandler.cs" deviationsHash="F50D3FEA616BF9E78238EA54423CA05F6254C5C410FBEC78973BC0605DAD2DEE" templateId="Intent.Application.Wolverine.QueryHandler" elementId="70af4817-c2d0-45ae-a9d0-00a4f9a215c6" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/GetExistingOrder/GetExistingOrderQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" elementId="70af4817-c2d0-45ae-a9d0-00a4f9a215c6" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0210e385-484b-4ce8-aede-3789fdfc7b33" />
+  <file path="WolverineEventing.Coexist.Cqrs.Application/WolverineEventing.Coexist.Cqrs.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ebb48b0c-3f52-40c5-aad0-08c0516a0fb9" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="WolverineEventing.Coexist.Cqrs.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="WolverineEventing.Coexist.Cqrs.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="904c58ad-24f3-4ba3-ba06-2644e30ac6fd" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="WolverineEventing.Coexist.Cqrs.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="WolverineEventing.Coexist.Cqrs.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="904c58ad-24f3-4ba3-ba06-2644e30ac6fd" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.Coexist.Cqrs.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.Coexist.Cqrs.Domain/WolverineEventing.Coexist.Cqrs.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Coexist.Cqrs.Domain/WolverineEventing.Coexist.Cqrs.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ced6b595-b28b-41ed-97a5-5171a6aa1b84" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -78,10 +78,10 @@
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Dispatch/Middleware/ValidationMiddleware.cs" templateId="Intent.Application.Wolverine.ValidationMiddleware" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="904c58ad-24f3-4ba3-ba06-2644e30ac6fd" />
+  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="904c58ad-24f3-4ba3-ba06-2644e30ac6fd" />
   <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/WolverineEventing.Coexist.Cqrs.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Coexist.Cqrs.Infrastructure/WolverineEventing.Coexist.Cqrs.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bb504eff-c17f-4b14-8c32-40531f6d3d8a" />
   <file path="WolverineEventing.Coexist.Cqrs.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

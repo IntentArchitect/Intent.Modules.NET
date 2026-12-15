@@ -3,33 +3,33 @@
   <file path=".agents/skills/application-service-implementation/SKILL.md" templateId="Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="BugSnagTest.AspNetCore.Api/BugSnagTest.AspNetCore.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BugSnagTest.AspNetCore.Api/BugSnagTest.AspNetCore.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ec86453e-3687-49ef-bc6b-89cebfb86d04" />
   <file path="BugSnagTest.AspNetCore.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="BugSnagTest.AspNetCore.Api/Configuration/BugsnagConfiguration.cs" templateId="Intent.Bugsnag.BugsnagConfiguration" />
   <file path="BugSnagTest.AspNetCore.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="BugSnagTest.AspNetCore.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="BugSnagTest.AspNetCore.Api/Configuration/QuartzConfiguration.cs" templateId="Intent.QuartzScheduler.QuartzConfiguration" />
-  <file path="BugSnagTest.AspNetCore.Api/Controllers/TestController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="BugSnagTest.AspNetCore.Api/Controllers/TestController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="731ffab9-72e7-4d5a-8416-8f58a59973b7" />
   <file path="BugSnagTest.AspNetCore.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="BugSnagTest.AspNetCore.Api/Jobs/BugSnagQuartzJobListener.cs" templateId="Intent.Bugsnag.BugSnagQuartzJobListener" />
-  <file path="BugSnagTest.AspNetCore.Api/Jobs/ScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
+  <file path="BugSnagTest.AspNetCore.Api/Jobs/ScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="e354c480-7bd8-482b-95bd-8fa1f0628eb7" />
   <file path="BugSnagTest.AspNetCore.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="BugSnagTest.AspNetCore.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="BugSnagTest.AspNetCore.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="BugSnagTest.AspNetCore.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
   <file path="BugSnagTest.AspNetCore.Api/Transformers/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
-  <file path="BugSnagTest.AspNetCore.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="BugSnagTest.AspNetCore.Application/BugSnagTest.AspNetCore.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BugSnagTest.AspNetCore.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="BugSnagTest.AspNetCore.Application/BugSnagTest.AspNetCore.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e9f4a3cc-e325-49cc-a800-5b92f251cce1" />
   <file path="BugSnagTest.AspNetCore.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="BugSnagTest.AspNetCore.Application/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
   <file path="BugSnagTest.AspNetCore.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="BugSnagTest.AspNetCore.Application/Implementation/TestService.cs" deviationsHash="9A4F28CB2D01936616B79CCDF2240B3D649AC0B9CAB91ED7C448B21F6C203AA0" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="BugSnagTest.AspNetCore.Application/Interfaces/ITestService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="BugSnagTest.AspNetCore.Application/RequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="BugSnagTest.AspNetCore.Application/Scheduled/ScheduledCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="BugSnagTest.AspNetCore.Application/Scheduled/ScheduledCommandHandler.cs" deviationsHash="92816D5491586B49A5266A87F46AAB3F6292A8A51BA6AACF35039E83D4DBDD5B" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="BugSnagTest.AspNetCore.Domain/BugSnagTest.AspNetCore.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="BugSnagTest.AspNetCore.Infrastructure/BugSnagTest.AspNetCore.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BugSnagTest.AspNetCore.Application/Implementation/TestService.cs" deviationsHash="9A4F28CB2D01936616B79CCDF2240B3D649AC0B9CAB91ED7C448B21F6C203AA0" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="731ffab9-72e7-4d5a-8416-8f58a59973b7" />
+  <file path="BugSnagTest.AspNetCore.Application/Interfaces/ITestService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="731ffab9-72e7-4d5a-8416-8f58a59973b7" />
+  <file path="BugSnagTest.AspNetCore.Application/RequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c3b02ef3-ffe9-479e-8a08-f78e2bbe6f39" />
+  <file path="BugSnagTest.AspNetCore.Application/Scheduled/ScheduledCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b6f68119-7dfc-441a-848a-d18c2a0e7a09" />
+  <file path="BugSnagTest.AspNetCore.Application/Scheduled/ScheduledCommandHandler.cs" deviationsHash="92816D5491586B49A5266A87F46AAB3F6292A8A51BA6AACF35039E83D4DBDD5B" templateId="Intent.Application.MediatR.CommandHandler" elementId="b6f68119-7dfc-441a-848a-d18c2a0e7a09" />
+  <file path="BugSnagTest.AspNetCore.Domain/BugSnagTest.AspNetCore.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="12e0aaa8-e489-4854-83f9-e981b11f3510" />
+  <file path="BugSnagTest.AspNetCore.Infrastructure/BugSnagTest.AspNetCore.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="578111a3-b8a3-4a32-ba5a-bdff50405d25" />
   <file path="BugSnagTest.AspNetCore.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="BugSnagTest.AspNetCore.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

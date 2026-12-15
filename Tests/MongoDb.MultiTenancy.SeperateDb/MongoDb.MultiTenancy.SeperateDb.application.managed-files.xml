@@ -6,7 +6,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="e8101248-e0b5-412c-9dec-1ad0dc594204" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -14,7 +14,7 @@
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="731ac48a-dab7-4ab7-9184-4fe093bf9558" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -22,12 +22,12 @@
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Filters/TenantHeaderOperationFilter.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantHeaderOperationFilter" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Api/MongoDb.MultiTenancy.SeperateDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Api/MongoDb.MultiTenancy.SeperateDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fe63974f-7b83-4993-a508-0cd7d00c1694" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -50,25 +50,25 @@
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bcfa54e7-783a-49de-ac37-4b239e31e00f" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bcfa54e7-783a-49de-ac37-4b239e31e00f" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bcfa54e7-783a-49de-ac37-4b239e31e00f" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bfdc026a-4473-4d02-af7c-c595b669a169" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="bfdc026a-4473-4d02-af7c-c595b669a169" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="492c617d-fcd7-4dde-b2a4-257cd2d85914" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="492c617d-fcd7-4dde-b2a4-257cd2d85914" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="492c617d-fcd7-4dde-b2a4-257cd2d85914" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="497b5cd5-dca2-4e45-8f47-29cfdca1f56a" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="497b5cd5-dca2-4e45-8f47-29cfdca1f56a" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="497b5cd5-dca2-4e45-8f47-29cfdca1f56a" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="af74f4cc-aeea-4d40-bba7-c9e608151df5" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="af74f4cc-aeea-4d40-bba7-c9e608151df5" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="af74f4cc-aeea-4d40-bba7-c9e608151df5" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="094ba351-b3ca-47c4-93c7-98360e883b18" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="094ba351-b3ca-47c4-93c7-98360e883b18" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="094ba351-b3ca-47c4-93c7-98360e883b18" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Application/MongoDb.MultiTenancy.SeperateDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Application/MongoDb.MultiTenancy.SeperateDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ea1fbf0c-f0d9-42bb-abcf-64bba7ff2745" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -76,22 +76,22 @@
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/MongoDb.MultiTenancy.SeperateDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="7241012b-20e5-4aa3-94cc-0dc46cdb427f" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/MongoDb.MultiTenancy.SeperateDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="33321700-6f76-4e17-886f-2bc010ed9da1" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7241012b-20e5-4aa3-94cc-0dc46cdb427f" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/MongoDb.MultiTenancy.SeperateDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/MongoDb.MultiTenancy.SeperateDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3030cde6-7660-465b-a4ee-6ce1b87403b2" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/MultiTenant/ITenantConnections.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantConnectionsInterfaceTemplate" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Persistence/Mappings/CustomerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Persistence/Mappings/CustomerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="7241012b-20e5-4aa3-94cc-0dc46cdb427f" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Persistence/MongoDbMultiTenantConnectionFactory.cs" templateId="Intent.MongoDb.MongoDbMultiTenantConnectionFactory" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Repositories/CustomerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Repositories/CustomerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="7241012b-20e5-4aa3-94cc-0dc46cdb427f" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
   <file path="MongoDb.MultiTenancy.SeperateDb.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />

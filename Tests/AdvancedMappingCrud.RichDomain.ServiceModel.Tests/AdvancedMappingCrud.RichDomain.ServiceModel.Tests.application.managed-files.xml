@@ -8,18 +8,18 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="432f6f7c-2f63-4aa0-a90a-7a7bd164a081" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/CompaniesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/UsersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/CompaniesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e8425dc7-79d4-4901-99b2-fc1e5921cf3b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0e5fe0b0-1378-47bf-90a8-59662b0532ff" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="c9f959c5-9d23-499f-a446-0efdd0bc1d66" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="40c37331-cada-455b-a9e8-ff9d503d2147" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Controllers/UsersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0fa7c4cc-32eb-43b2-a98e-53e82b3fe213" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -29,8 +29,8 @@
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e46518f5-58d9-4cb7-a32a-0c07747e5064" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -56,202 +56,202 @@
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateCompanyContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateCompanyContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserAddressesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateCompanyContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fe929fd5-9dbf-4f58-8adf-eca2d4ceae35" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateCompanyContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="fe929fd5-9dbf-4f58-8adf-eca2d4ceae35" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="83ebd31b-913d-4066-971a-c7a5ac57551a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="83ebd31b-913d-4066-971a-c7a5ac57551a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cf9717cb-f6df-4e98-8421-144c4032d739" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Companies/CompanyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="cf9717cb-f6df-4e98-8421-144c4032d739" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="993c86aa-f0aa-43fe-a59a-3701700fafb7" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserAddressesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="993c86aa-f0aa-43fe-a59a-3701700fafb7" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6be36ad0-6a71-4479-977c-771e3d6f4bf3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="6be36ad0-6a71-4479-977c-771e3d6f4bf3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="70800f5f-c7df-4783-8594-9f49d2a0fd59" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateCustomerUserDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="70800f5f-c7df-4783-8594-9f49d2a0fd59" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a8ff5610-6b1d-44ff-bb27-3760bb1e25e5" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="a8ff5610-6b1d-44ff-bb27-3760bb1e25e5" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="66c37fdc-cc3d-4338-b1dd-f9f50beaa7b2" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="66c37fdc-cc3d-4338-b1dd-f9f50beaa7b2" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/OnAddressCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockBaseEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockCreatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockLevelUpdatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/CompaniesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/CustomersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/MixInvocations/MixService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/OrdersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/PeopleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/UsersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/ICompaniesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/ICustomersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IOrdersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IPeopleService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/MixInvocations/IMixService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsUpdateOrderItemUpdateDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsNameDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsNameDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsNameDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesAsyncDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesAsyncDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesSyncDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesSyncDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddAddressDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddAddressDCDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestAddressDCResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestAddressDCResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestCompanyResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestCompanyResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestContactDetailsVOResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestContactDetailsVOResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestVODto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserAddressDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserAddressDCDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/OnAddressCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="80e38ee6-d419-4abe-873f-bf66b8581c64" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockBaseEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="fbf5186b-cfd2-415f-8734-eb04b1ca6ed3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockCreatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="f795458e-fef9-4560-99c3-58014cdcbe1f" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/EventHandlers/StockLevelUpdatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="87405da1-e98f-4577-89d9-2b2b45b2132e" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/CompaniesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="e8425dc7-79d4-4901-99b2-fc1e5921cf3b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/CustomersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="0e5fe0b0-1378-47bf-90a8-59662b0532ff" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/MixInvocations/MixService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="92ac6aaf-f4b8-486b-88a3-57d3ddcfc847" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/OrdersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="1924dfc2-20e0-46d7-a021-eaf6f4fa2991" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/PeopleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="c9f959c5-9d23-499f-a446-0efdd0bc1d66" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="40c37331-cada-455b-a9e8-ff9d503d2147" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Implementation/UsersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="0fa7c4cc-32eb-43b2-a98e-53e82b3fe213" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/ICompaniesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="e8425dc7-79d4-4901-99b2-fc1e5921cf3b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/ICustomersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="0e5fe0b0-1378-47bf-90a8-59662b0532ff" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IOrdersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="1924dfc2-20e0-46d7-a021-eaf6f4fa2991" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IPeopleService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="c9f959c5-9d23-499f-a446-0efdd0bc1d66" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="40c37331-cada-455b-a9e8-ff9d503d2147" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="0fa7c4cc-32eb-43b2-a98e-53e82b3fe213" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Interfaces/MixInvocations/IMixService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="92ac6aaf-f4b8-486b-88a3-57d3ddcfc847" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c0ef29c0-3791-4a52-a024-d7ac436f36d6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c0ef29c0-3791-4a52-a024-d7ac436f36d6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/MixInvocations/CreateItem/CreateItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c0ef29c0-3791-4a52-a024-d7ac436f36d6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="00525543-cdf8-4610-bab8-02f0e7ff15d1" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="00525543-cdf8-4610-bab8-02f0e7ff15d1" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderCreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0636814a-0cc3-42ef-9ecf-c66ea246866a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="001df374-41ac-4eb0-bfc4-0597b0492403" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="001df374-41ac-4eb0-bfc4-0597b0492403" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c629eaf5-173b-4c62-8414-b14c5ad723f3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c629eaf5-173b-4c62-8414-b14c5ad723f3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Orders/UpdateOrderItemsUpdateOrderItemUpdateDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a1c8c135-b0ed-470b-97bb-6dc9f73aeb7b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="de51ca9a-a71d-4cfa-a9a3-75ca3d1b87dd" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="de51ca9a-a71d-4cfa-a9a3-75ca3d1b87dd" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d9b4db52-fd34-4cb0-be33-5532e5f4e4e4" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d9b4db52-fd34-4cb0-be33-5532e5f4e4e4" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ca806587-45be-492a-9c4d-6e9eaa10fedc" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonCreatePersonPersonDetailsNameDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ca806587-45be-492a-9c4d-6e9eaa10fedc" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="05468fe8-f3cf-43b0-bdaa-98dd01fe2268" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="05468fe8-f3cf-43b0-bdaa-98dd01fe2268" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="66b91284-fbb5-4a0e-83eb-f16fe8659ced" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDetailsNameDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="66b91284-fbb5-4a0e-83eb-f16fe8659ced" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="58dd4572-f5a8-46a8-9a47-d5bdc6457251" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="58dd4572-f5a8-46a8-9a47-d5bdc6457251" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4b2042c5-6f75-4d8e-a4f8-75dd3094dc1c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4b2042c5-6f75-4d8e-a4f8-75dd3094dc1c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="decb9cdb-5b23-40cc-adb1-e7bf9d6bbae8" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="decb9cdb-5b23-40cc-adb1-e7bf9d6bbae8" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsNameDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="90ff358f-38a7-4455-9a0c-ffcf7bafc5b5" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/People/UpdateUpdatePersonDetailsNameDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="90ff358f-38a7-4455-9a0c-ffcf7bafc5b5" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesAsyncDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c20fe999-3726-48ea-b915-1f6d095e38d4" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesAsyncDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c20fe999-3726-48ea-b915-1f6d095e38d4" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesSyncDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8cfaf028-2e05-47e6-a86c-a24b160ab040" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ChangeCategoriesSyncDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8cfaf028-2e05-47e6-a86c-a24b160ab040" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="122b3eb3-8cc8-4c82-b5d1-237e966b3de6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="122b3eb3-8cc8-4c82-b5d1-237e966b3de6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2620126f-6671-4f89-80ee-03b59ad98f0d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2620126f-6671-4f89-80ee-03b59ad98f0d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddAddressDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ef5283aa-6912-4c51-9857-9e2a10bc42c8" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddAddressDCDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ef5283aa-6912-4c51-9857-9e2a10bc42c8" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a4e686ff-d90a-49e0-b195-1f2f72b7bb9a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsAddContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="a4e686ff-d90a-49e0-b195-1f2f72b7bb9a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="610fff3d-83b4-41d8-9a35-8bc8cf5cb5d3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/AddCollectionsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="610fff3d-83b4-41d8-9a35-8bc8cf5cb5d3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestAddressDCResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="07a13504-16c3-4857-8914-57d8874f790b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestAddressDCResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="07a13504-16c3-4857-8914-57d8874f790b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestCompanyResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0c45dbb1-da82-47d7-963a-344f9e6ddbbd" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestCompanyResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0c45dbb1-da82-47d7-963a-344f9e6ddbbd" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestContactDetailsVOResultDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5f2b4f98-7156-4f78-9b4e-d6a43b57fdba" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestContactDetailsVOResultDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5f2b4f98-7156-4f78-9b4e-d6a43b57fdba" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f90d7eb2-52b2-4d41-a388-4a3b8e175dcf" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c0af7502-862d-437d-b7dc-8a5a4b436fa4" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/TestVODto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e34c7012-1c57-48be-8dd1-22ea01b973b9" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8965adf3-11b5-4275-a1f4-401f0322cb83" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8965adf3-11b5-4275-a1f4-401f0322cb83" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserAddressDCDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8a2fe0db-b91c-4115-9821-146b2d748519" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserAddressDCDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8a2fe0db-b91c-4115-9821-146b2d748519" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserContactDetailsVODto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="692af296-8f9e-4933-a183-ee44691c9cfc" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserCreateUserContactDetailsVODtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="692af296-8f9e-4933-a183-ee44691c9cfc" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c0be6ab0-c773-4402-a8fb-91966b0e0a1b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c0be6ab0-c773-4402-a8fb-91966b0e0a1b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" elementId="c3a552b8-fa14-4c11-9775-f0abc5d1d1ca" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="61ee8bc4-d54c-475c-937c-9fb1052c4357" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/ContactDetailsVO.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/AddressDC.cs" templateId="Intent.Entities.DataContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/ColumnDC.cs" templateId="Intent.Entities.DataContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/OrderItemUpdateDC.cs" templateId="Intent.Entities.DataContract" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/AddressDetails.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/BaseClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/ChildParentExcluded.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/ChildSimple.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Company.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/CustomConstructor.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilyComplex.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilyComplexSkipped.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilySimple.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Order.cs" deviationsHash="32CC589554AFDA05F3CEA1121D6B1A7CC1509119AB3DDFB2AB632CB843BD2330" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/SpecializedProduct.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Stock.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Super.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/OnAddressCreated.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockBaseEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockCreatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockLevelUpdatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Names.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/PersonDetails.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IChildParentExcludedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IChildSimpleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICompanyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICustomConstructorRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/ContactDetailsVO.cs" templateId="Intent.ValueObjects.ValueObject" elementId="abe0f2b6-900e-4212-b2bc-e36d5d8cd907" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/AddressDC.cs" templateId="Intent.Entities.DataContract" elementId="656e0f64-5e18-4a2e-8f0d-c318a1f87133" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/ColumnDC.cs" templateId="Intent.Entities.DataContract" elementId="90f9e3aa-7deb-4419-8250-f7c9454dee25" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Contracts/OrderItemUpdateDC.cs" templateId="Intent.Entities.DataContract" elementId="92073c93-626c-43e7-84fe-8b20c2686d98" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="3ecc716a-8ede-45fe-a235-d68ce85ded79" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/AddressDetails.cs" templateId="Intent.Entities.DomainEntity" elementId="1b0cf707-de02-47a0-abee-466ef6402a23" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/BaseClass.cs" templateId="Intent.Entities.DomainEntity" elementId="af8e372e-b3cd-4df9-bbe8-dac39a9795ba" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="d53bb23e-4305-43ac-a0cf-7480a156fff6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/ChildParentExcluded.cs" templateId="Intent.Entities.DomainEntity" elementId="accc8774-3e25-415d-970f-69ffa17a6533" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/ChildSimple.cs" templateId="Intent.Entities.DomainEntity" elementId="f61c0d1e-2cae-4540-b214-15121f04fa0c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Company.cs" templateId="Intent.Entities.DomainEntity" elementId="8251ab6c-2778-45a2-b726-6a11c7334e39" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/CustomConstructor.cs" templateId="Intent.Entities.DomainEntity" elementId="5da228cf-0ebe-4efa-810a-77f972fec2ae" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="7b7cb885-2885-4024-a748-e59f24729938" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilyComplex.cs" templateId="Intent.Entities.DomainEntity" elementId="964e783d-92c3-474b-896b-0ac33a9ad4a6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilyComplexSkipped.cs" templateId="Intent.Entities.DomainEntity" elementId="695aaf6d-dc55-485e-ba2e-b11b3945a3f9" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/FamilySimple.cs" templateId="Intent.Entities.DomainEntity" elementId="44cd8609-eb99-4802-9c0b-4d081f89c71a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Order.cs" deviationsHash="32CC589554AFDA05F3CEA1121D6B1A7CC1509119AB3DDFB2AB632CB843BD2330" templateId="Intent.Entities.DomainEntity" elementId="5a61799b-65bd-41cc-a32b-5312d2dc0734" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="7480f944-740e-497a-bf40-426b648db645" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="64543361-23ff-4f7f-bcbb-0134267aa08d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="fbac3fc1-8439-4d8a-835b-b57ecd8bf6de" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/SpecializedProduct.cs" templateId="Intent.Entities.DomainEntity" elementId="17c1dc46-9b80-4dfe-a6dd-3343b59b3737" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Stock.cs" templateId="Intent.Entities.DomainEntity" elementId="324d1cb5-f694-48bb-b758-494d14ba3b6b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/Super.cs" templateId="Intent.Entities.DomainEntity" elementId="cd227784-c6ba-4371-8113-7eb05b57c786" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" elementId="fb6bd8bf-0a84-43dd-83f9-3ad81eb99dbe" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/OnAddressCreated.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="80e38ee6-d419-4abe-873f-bf66b8581c64" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockBaseEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="fbf5186b-cfd2-415f-8734-eb04b1ca6ed3" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockCreatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="f795458e-fef9-4560-99c3-58014cdcbe1f" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Events/StockLevelUpdatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="87405da1-e98f-4577-89d9-2b2b45b2132e" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Names.cs" templateId="Intent.ValueObjects.ValueObject" elementId="d67532d7-c927-4a81-84b9-486e9dea4445" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/PersonDetails.cs" templateId="Intent.ValueObjects.ValueObject" elementId="f4184aa7-ffdc-4d69-9e44-6af6704fd16c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d53bb23e-4305-43ac-a0cf-7480a156fff6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IChildParentExcludedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="accc8774-3e25-415d-970f-69ffa17a6533" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IChildSimpleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f61c0d1e-2cae-4540-b214-15121f04fa0c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICompanyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8251ab6c-2778-45a2-b726-6a11c7334e39" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICustomConstructorRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5da228cf-0ebe-4efa-810a-77f972fec2ae" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7b7cb885-2885-4024-a748-e59f24729938" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilyComplexRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilyComplexSkippedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilySimpleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilyComplexRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="964e783d-92c3-474b-896b-0ac33a9ad4a6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilyComplexSkippedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="695aaf6d-dc55-485e-ba2e-b11b3945a3f9" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IFamilySimpleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="44cd8609-eb99-4802-9c0b-4d081f89c71a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5a61799b-65bd-41cc-a32b-5312d2dc0734" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="64543361-23ff-4f7f-bcbb-0134267aa08d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fbac3fc1-8439-4d8a-835b-b57ecd8bf6de" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ISpecializedProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IStockRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ISuperRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/CategoriesService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/ICategoriesService.cs" templateId="Intent.DomainServices.DomainServiceInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/IOrderDomainService.cs" templateId="Intent.DomainServices.DomainServiceInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/ISecondService.cs" templateId="Intent.DomainServices.DomainServiceInterface" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/OrderDomainService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/SecondService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ISpecializedProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="17c1dc46-9b80-4dfe-a6dd-3343b59b3737" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IStockRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="324d1cb5-f694-48bb-b758-494d14ba3b6b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/ISuperRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cd227784-c6ba-4371-8113-7eb05b57c786" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fb6bd8bf-0a84-43dd-83f9-3ad81eb99dbe" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/CategoriesService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" elementId="0b4fda89-35c9-4175-9009-f0150e36b42e" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/ICategoriesService.cs" templateId="Intent.DomainServices.DomainServiceInterface" elementId="0b4fda89-35c9-4175-9009-f0150e36b42e" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/IOrderDomainService.cs" templateId="Intent.DomainServices.DomainServiceInterface" elementId="acc745d6-ec06-41e3-9fbf-69905e229f95" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/ISecondService.cs" templateId="Intent.DomainServices.DomainServiceInterface" elementId="b7702185-6edf-4b9d-a006-8634a5e98986" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/OrderDomainService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" elementId="acc745d6-ec06-41e3-9fbf-69905e229f95" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/Services/SecondService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" elementId="b7702185-6edf-4b9d-a006-8634a5e98986" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="61c71e24-bfab-41c4-89bb-923c2dd28fc3" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ChildParentExcludedConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ChildSimpleConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CompanyConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CustomConstructorConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilyComplexConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilyComplexSkippedConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilySimpleConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/SpecializedProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/StockConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/SuperConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ChildParentExcludedRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ChildSimpleRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CompanyRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CustomConstructorRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilyComplexRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilyComplexSkippedRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilySimpleRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d53bb23e-4305-43ac-a0cf-7480a156fff6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ChildParentExcludedConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="accc8774-3e25-415d-970f-69ffa17a6533" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ChildSimpleConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="f61c0d1e-2cae-4540-b214-15121f04fa0c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CompanyConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8251ab6c-2778-45a2-b726-6a11c7334e39" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CustomConstructorConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5da228cf-0ebe-4efa-810a-77f972fec2ae" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="7b7cb885-2885-4024-a748-e59f24729938" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilyComplexConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="964e783d-92c3-474b-896b-0ac33a9ad4a6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilyComplexSkippedConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="695aaf6d-dc55-485e-ba2e-b11b3945a3f9" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/FamilySimpleConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="44cd8609-eb99-4802-9c0b-4d081f89c71a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5a61799b-65bd-41cc-a32b-5312d2dc0734" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="64543361-23ff-4f7f-bcbb-0134267aa08d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fbac3fc1-8439-4d8a-835b-b57ecd8bf6de" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/SpecializedProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="17c1dc46-9b80-4dfe-a6dd-3343b59b3737" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/StockConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="324d1cb5-f694-48bb-b758-494d14ba3b6b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/SuperConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="cd227784-c6ba-4371-8113-7eb05b57c786" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fb6bd8bf-0a84-43dd-83f9-3ad81eb99dbe" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d53bb23e-4305-43ac-a0cf-7480a156fff6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ChildParentExcludedRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="accc8774-3e25-415d-970f-69ffa17a6533" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ChildSimpleRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="f61c0d1e-2cae-4540-b214-15121f04fa0c" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CompanyRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8251ab6c-2778-45a2-b726-6a11c7334e39" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CustomConstructorRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5da228cf-0ebe-4efa-810a-77f972fec2ae" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="7b7cb885-2885-4024-a748-e59f24729938" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilyComplexRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="964e783d-92c3-474b-896b-0ac33a9ad4a6" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilyComplexSkippedRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="695aaf6d-dc55-485e-ba2e-b11b3945a3f9" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/FamilySimpleRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="44cd8609-eb99-4802-9c0b-4d081f89c71a" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5a61799b-65bd-41cc-a32b-5312d2dc0734" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="64543361-23ff-4f7f-bcbb-0134267aa08d" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fbac3fc1-8439-4d8a-835b-b57ecd8bf6de" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/SpecializedProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/StockRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/SuperRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/UserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/SpecializedProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="17c1dc46-9b80-4dfe-a6dd-3343b59b3737" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/StockRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="324d1cb5-f694-48bb-b758-494d14ba3b6b" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/SuperRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="cd227784-c6ba-4371-8113-7eb05b57c786" />
+  <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Repositories/UserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fb6bd8bf-0a84-43dd-83f9-3ad81eb99dbe" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="AdvancedMappingCrud.RichDomain.ServiceModel.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

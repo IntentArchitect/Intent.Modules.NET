@@ -13,19 +13,19 @@
   <file path="SignalR.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="SignalR.Api/Configuration/SignalRConfiguration.cs" templateId="Intent.AspNetCore.SignalR.SignalRConfiguration" />
   <file path="SignalR.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="SignalR.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="SignalR.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="SignalR.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="SignalR.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="SignalR.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="SignalR.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="SignalR.Api/Hubs/NotificationsHub.cs" templateId="Intent.AspNetCore.SignalR.Hub" />
-  <file path="SignalR.Api/Hubs/Services/NotificationsHubService.cs" templateId="Intent.AspNetCore.SignalR.HubService" />
+  <file path="SignalR.Api/Hubs/NotificationsHub.cs" templateId="Intent.AspNetCore.SignalR.Hub" elementId="fd8d6552-ed96-4b01-a270-e6a6d43ce5f2" />
+  <file path="SignalR.Api/Hubs/Services/NotificationsHubService.cs" templateId="Intent.AspNetCore.SignalR.HubService" elementId="fd8d6552-ed96-4b01-a270-e6a6d43ce5f2" />
   <file path="SignalR.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="SignalR.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SignalR.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SignalR.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="SignalR.Api/SignalR.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SignalR.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SignalR.Api/SignalR.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e2f72414-ebf2-49e1-9771-819c769203e8" />
+  <file path="SignalR.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SignalR.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="SignalR.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="SignalR.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -51,18 +51,18 @@
   <file path="SignalR.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="SignalR.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="SignalR.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="SignalR.Application/Interfaces/Hubs/INotificationsHub.cs" templateId="Intent.AspNetCore.SignalR.HubServiceInterface" />
-  <file path="SignalR.Application/MassageToClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToAllDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToGroupDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToGroupsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToUserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/MessageToUsersDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SignalR.Application/SignalR.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommandHandler.cs" deviationsHash="B54945EC4B4A5B43F80615F32955CC7DC5654B7D6E390425322E74DD2828CE8F" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="SignalR.Application/Interfaces/Hubs/INotificationsHub.cs" templateId="Intent.AspNetCore.SignalR.HubServiceInterface" elementId="fd8d6552-ed96-4b01-a270-e6a6d43ce5f2" />
+  <file path="SignalR.Application/MassageToClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f9dabcc0-d7e7-459e-938e-43878d4f40e7" />
+  <file path="SignalR.Application/MessageToAllDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="65a266b6-fa9f-4fbd-bf46-7d8fff731f00" />
+  <file path="SignalR.Application/MessageToClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="31a7edb3-be97-4c9b-aed2-234d47caccbe" />
+  <file path="SignalR.Application/MessageToGroupDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d29af056-dca2-4525-b8af-b5331bd45380" />
+  <file path="SignalR.Application/MessageToGroupsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="eeac4455-9094-4ea8-a4bd-fda4ffccd4b8" />
+  <file path="SignalR.Application/MessageToUserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cd8abdb7-6a5c-4dff-8de3-76f693891d86" />
+  <file path="SignalR.Application/MessageToUsersDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bdf57b47-c048-489b-b00d-e9477f2158ab" />
+  <file path="SignalR.Application/SignalR.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9b308bbb-dd11-4af2-a692-e3a183e3bdd8" />
+  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0057290f-7adb-4ab5-a6cd-e5e45b2de9d4" />
+  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommandHandler.cs" deviationsHash="B54945EC4B4A5B43F80615F32955CC7DC5654B7D6E390425322E74DD2828CE8F" templateId="Intent.Application.MediatR.CommandHandler" elementId="0057290f-7adb-4ab5-a6cd-e5e45b2de9d4" />
+  <file path="SignalR.Application/TestSendMessage/TestSendMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0057290f-7adb-4ab5-a6cd-e5e45b2de9d4" />
   <file path="SignalR.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="SignalR.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="SignalR.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
@@ -73,12 +73,12 @@
   <file path="SignalR.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="SignalR.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="SignalR.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="SignalR.Domain/SignalR.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SignalR.Domain/SignalR.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5e2bd3e5-5b84-4a67-878f-f6d82f83ca69" />
   <file path="SignalR.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="SignalR.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="SignalR.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="SignalR.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="SignalR.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="SignalR.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="SignalR.Infrastructure/SignalR.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SignalR.Infrastructure/SignalR.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="404a8dbd-1db7-48c3-b5ca-6b409a34abce" />
   <file path="SignalR.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

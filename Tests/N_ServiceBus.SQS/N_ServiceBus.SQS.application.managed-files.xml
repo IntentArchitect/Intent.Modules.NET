@@ -6,27 +6,27 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="139c2ca0-36a8-4b5c-a759-f83ee5f2e36b" />
   <file path="N_ServiceBus.SQS.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="N_ServiceBus.SQS.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="N_ServiceBus.SQS.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="N_ServiceBus.SQS.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="N_ServiceBus.SQS.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="N_ServiceBus.SQS.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="N_ServiceBus.SQS.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="N_ServiceBus.SQS.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="N_ServiceBus.SQS.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="f8784237-8d11-4202-8dd6-21873ec429cb" />
+  <file path="N_ServiceBus.SQS.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="26676bec-a1bd-40a6-8631-f24807d3cb66" />
   <file path="N_ServiceBus.SQS.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="N_ServiceBus.SQS.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="N_ServiceBus.SQS.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="N_ServiceBus.SQS.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="N_ServiceBus.SQS.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="N_ServiceBus.SQS.Api/N_ServiceBus.SQS.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.SQS.Api/N_ServiceBus.SQS.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a722f7d7-595d-4990-ab5c-526c3276b5aa" />
   <file path="N_ServiceBus.SQS.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="N_ServiceBus.SQS.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="N_ServiceBus.SQS.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="N_ServiceBus.SQS.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="N_ServiceBus.SQS.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="N_ServiceBus.SQS.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="N_ServiceBus.SQS.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="N_ServiceBus.SQS.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="834067fb-12f2-4cb6-8352-68470fd2995e" />
+  <file path="N_ServiceBus.SQS.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="834067fb-12f2-4cb6-8352-68470fd2995e" />
   <file path="N_ServiceBus.SQS.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="N_ServiceBus.SQS.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="N_ServiceBus.SQS.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -53,27 +53,27 @@
   <file path="N_ServiceBus.SQS.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="N_ServiceBus.SQS.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="N_ServiceBus.SQS.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="N_ServiceBus.SQS.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" deviationsHash="AEEBCDA7B7E98C845D4FA3F93687EFE60B3725A367CDB2794BD89410DA034CCA" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="80F41D5727207A729BA53FA1CBD4A6EF543F4615679BB8B4767A00FF764AB502" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="N_ServiceBus.SQS.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="N_ServiceBus.SQS.Application/N_ServiceBus.SQS.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="becb1ba6-7bb0-4b63-92dd-335973003428" />
+  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="becb1ba6-7bb0-4b63-92dd-335973003428" />
+  <file path="N_ServiceBus.SQS.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="becb1ba6-7bb0-4b63-92dd-335973003428" />
+  <file path="N_ServiceBus.SQS.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="f8784237-8d11-4202-8dd6-21873ec429cb" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="07cb8769-af6f-40b9-83b6-f16ca8f29c76" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="ec72e302-e254-4bae-ac71-fa77969aa0e0" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="46ec465b-ec3e-4cfb-a6b0-c10f82afb909" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="e170967c-116d-4ba9-983a-6444bc2ee31e" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" deviationsHash="AEEBCDA7B7E98C845D4FA3F93687EFE60B3725A367CDB2794BD89410DA034CCA" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="10cc409e-9a54-402f-883b-afb8b9e6011e" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="80F41D5727207A729BA53FA1CBD4A6EF543F4615679BB8B4767A00FF764AB502" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="94868c7f-48ac-4bcb-af08-9dd91136e977" />
+  <file path="N_ServiceBus.SQS.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="18bcb223-f34b-45f4-ba76-3dd78ed3e7f6" />
+  <file path="N_ServiceBus.SQS.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="f8784237-8d11-4202-8dd6-21873ec429cb" />
+  <file path="N_ServiceBus.SQS.Application/N_ServiceBus.SQS.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6f46ddb0-c49e-422d-96d2-c62c1b792155" />
+  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5cbee394-e267-4175-89a5-346ac5333823" />
+  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5cbee394-e267-4175-89a5-346ac5333823" />
+  <file path="N_ServiceBus.SQS.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5cbee394-e267-4175-89a5-346ac5333823" />
   <file path="N_ServiceBus.SQS.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="N_ServiceBus.SQS.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="N_ServiceBus.SQS.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="N_ServiceBus.SQS.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="N_ServiceBus.SQS.Domain/N_ServiceBus.SQS.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.SQS.Domain/N_ServiceBus.SQS.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="804c012f-748b-4fb6-be77-59db9e14f342" />
   <file path="N_ServiceBus.SQS.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="N_ServiceBus.SQS.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="N_ServiceBus.SQS.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -83,8 +83,8 @@
   <file path="N_ServiceBus.SQS.Infrastructure/Eventing/NServiceBusMessageBus.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageBus" />
   <file path="N_ServiceBus.SQS.Infrastructure/Eventing/NServiceBusMessageHandler.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageHandler" />
   <file path="N_ServiceBus.SQS.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="N_ServiceBus.SQS.Infrastructure/N_ServiceBus.SQS.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.SQS.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="N_ServiceBus.SQS.Infrastructure/N_ServiceBus.SQS.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="87d1a7b6-04b0-4351-a87e-15e71d878d16" />
+  <file path="N_ServiceBus.SQS.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="N_ServiceBus.SQS.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="N_ServiceBus.SQS.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

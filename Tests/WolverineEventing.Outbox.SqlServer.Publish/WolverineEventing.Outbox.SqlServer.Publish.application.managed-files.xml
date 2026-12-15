@@ -7,14 +7,14 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="4e1cb77c-860b-4fab-894e-bc6bd5916dcf" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="65564f74-22ba-4f26-847b-be5a10e74f48" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/WolverineEventing.Outbox.SqlServer.Publish.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application.UnitTests/WolverineEventing.Outbox.SqlServer.Publish.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/WolverineEventing.Outbox.SqlServer.Publish.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3d495fee-7c5b-41c9-afa7-7c2ef7053097" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application.UnitTests/WolverineEventing.Outbox.SqlServer.Publish.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4fb0082d-8ea2-486b-83a9-bbd6fdbcd759" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -50,11 +50,11 @@
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/WolverineEventing.Outbox.SqlServer.Publish.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="d4374f15-f024-4940-97e7-1de3cc1ece77" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b9f7323d-c385-412d-9bc0-4b1d61dd0156" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b9f7323d-c385-412d-9bc0-4b1d61dd0156" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b9f7323d-c385-412d-9bc0-4b1d61dd0156" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Application/WolverineEventing.Outbox.SqlServer.Publish.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2d9ab27d-dfdc-4bab-82fa-7a0750b0e421" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -63,13 +63,13 @@
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/WolverineEventing.Outbox.SqlServer.Publish.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Domain/WolverineEventing.Outbox.SqlServer.Publish.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dd6500e8-c93b-4991-b85b-65c77ca60335" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/WolverineEventing.Outbox.SqlServer.Publish.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Outbox.SqlServer.Publish.Infrastructure/WolverineEventing.Outbox.SqlServer.Publish.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3e08b409-5675-4c19-bb73-ed05f8b80b89" />
   <file path="WolverineEventing.Outbox.SqlServer.Publish.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

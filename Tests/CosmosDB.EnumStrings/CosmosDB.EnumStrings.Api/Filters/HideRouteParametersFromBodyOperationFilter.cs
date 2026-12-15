@@ -45,9 +45,7 @@ namespace CosmosDB.EnumStrings.Api.Filters
             // Process each content type in the request body
             foreach (var contentType in requestBodyContent.Keys.ToList())
             {
-                var content = requestBodyContent[contentType];
-
-                if (content == null)
+                if (requestBodyContent[contentType] is not OpenApiMediaType content)
                 {
                     continue;
                 }

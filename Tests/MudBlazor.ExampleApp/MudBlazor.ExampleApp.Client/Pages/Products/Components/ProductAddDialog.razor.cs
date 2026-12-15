@@ -10,15 +10,11 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
 {
     public partial class ProductAddDialog
     {
-        private MudForm _form;
-        private bool _onSaveClickedProcessing = false;
         public ProductDto Model { get; set; } = new();
         [Inject]
         public IProductsService ProductsService { get; set; } = default!;
         [Inject]
         public ISnackbar Snackbar { get; set; } = default!;
-        [CascadingParameter]
-        public IMudDialogInstance Dialog { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
@@ -28,12 +24,6 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
         {
             try
             {
-                _onSaveClickedProcessing = true;
-                await _form!.Validate();
-                if (!_form.IsValid)
-                {
-                    return;
-                }
                 await ProductsService.CreateProductAsync(new CreateProductCommand
                 {
                     Name = Model.Name,

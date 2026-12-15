@@ -6,28 +6,28 @@
   <file path="SwashbuckleSettings.All.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="SwashbuckleSettings.All.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="SwashbuckleSettings.All.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="SwashbuckleSettings.All.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="SwashbuckleSettings.All.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="SwashbuckleSettings.All.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="SwashbuckleSettings.All.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="SwashbuckleSettings.All.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="SwashbuckleSettings.All.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SwashbuckleSettings.All.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SwashbuckleSettings.All.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SwashbuckleSettings.All.Api/SwashbuckleSettings.All.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.All.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SwashbuckleSettings.All.Api/SwashbuckleSettings.All.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="92f884a5-5ccd-47f6-96b5-7f254a30ebee" />
+  <file path="SwashbuckleSettings.All.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SwashbuckleSettings.All.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="SwashbuckleSettings.All.Application/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
-  <file path="SwashbuckleSettings.All.Application/CreateWidget/CreateWidget.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SwashbuckleSettings.All.Application/CreateWidget/CreateWidgetHandler.cs" deviationsHash="ECEC3C8E396026FAC89CD692864CE17EAC52E0266203BBDBCBFBE8D092FCB251" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="SwashbuckleSettings.All.Application/CreateWidget/CreateWidget.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="abb0c14f-6c3d-443d-86bf-50030712783a" />
+  <file path="SwashbuckleSettings.All.Application/CreateWidget/CreateWidgetHandler.cs" deviationsHash="ECEC3C8E396026FAC89CD692864CE17EAC52E0266203BBDBCBFBE8D092FCB251" templateId="Intent.Application.MediatR.CommandHandler" elementId="abb0c14f-6c3d-443d-86bf-50030712783a" />
   <file path="SwashbuckleSettings.All.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.All.Application/ReplaceWidget/ReplaceWidget.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SwashbuckleSettings.All.Application/ReplaceWidget/ReplaceWidgetHandler.cs" deviationsHash="8C408883A1297389FBF6424C3557A41BCBB2D258A364CA2676672766B0D8BA2A" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SwashbuckleSettings.All.Application/SwashbuckleSettings.All.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.All.Application/UpdateWidget/UpdateWidget.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="SwashbuckleSettings.All.Application/UpdateWidget/UpdateWidgetHandler.cs" deviationsHash="1ACC853B21456541880B9D9206AA690B17B7ECD616F25030868A1EA0A93A6F78" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="SwashbuckleSettings.All.Application/WidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="SwashbuckleSettings.All.Domain/SwashbuckleSettings.All.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.All.Application/ReplaceWidget/ReplaceWidget.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="92ecda3f-e548-4062-b68c-b09c24e454c9" />
+  <file path="SwashbuckleSettings.All.Application/ReplaceWidget/ReplaceWidgetHandler.cs" deviationsHash="8C408883A1297389FBF6424C3557A41BCBB2D258A364CA2676672766B0D8BA2A" templateId="Intent.Application.MediatR.CommandHandler" elementId="92ecda3f-e548-4062-b68c-b09c24e454c9" />
+  <file path="SwashbuckleSettings.All.Application/SwashbuckleSettings.All.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7f4ddf17-6d9d-44d4-abde-709dd16ea791" />
+  <file path="SwashbuckleSettings.All.Application/UpdateWidget/UpdateWidget.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5a939c1b-d7b1-43ea-94de-4605232f2537" />
+  <file path="SwashbuckleSettings.All.Application/UpdateWidget/UpdateWidgetHandler.cs" deviationsHash="1ACC853B21456541880B9D9206AA690B17B7ECD616F25030868A1EA0A93A6F78" templateId="Intent.Application.MediatR.CommandHandler" elementId="5a939c1b-d7b1-43ea-94de-4605232f2537" />
+  <file path="SwashbuckleSettings.All.Application/WidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6e01afc9-2ae8-40ff-b747-0ded27de5fa8" />
+  <file path="SwashbuckleSettings.All.Domain/SwashbuckleSettings.All.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4e0ab309-5ad5-41ee-9b31-e2fad3b28c16" />
   <file path="SwashbuckleSettings.All.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.All.Infrastructure/SwashbuckleSettings.All.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.All.Infrastructure/SwashbuckleSettings.All.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="34a4299f-6385-4e23-a9c2-ae150c05b56a" />
   <file path="SwashbuckleSettings.All.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

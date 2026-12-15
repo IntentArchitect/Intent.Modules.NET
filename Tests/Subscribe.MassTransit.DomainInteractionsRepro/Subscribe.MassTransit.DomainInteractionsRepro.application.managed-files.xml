@@ -6,7 +6,7 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="74ca9183-3793-4c3b-9d64-a73881df4cca" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -21,11 +21,11 @@
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Subscribe.MassTransit.DomainInteractionsRepro.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/Subscribe.MassTransit.DomainInteractionsRepro.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5fc559eb-2746-4828-aff5-9acf0108742d" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CatalogueDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CatalogueItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CatalogueDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c00d76cb-c814-4081-ac2b-2f73a957ba10" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CatalogueItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bf421ef8-5537-4a4b-8dfc-58f0e96ac592" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -50,39 +50,39 @@
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogueItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogueItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="31512295-a165-480d-9ce1-93bdca828427" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="31512295-a165-480d-9ce1-93bdca828427" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogue/CreateCatalogueCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="31512295-a165-480d-9ce1-93bdca828427" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogueItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="389d2280-a0f9-4b36-8f90-129ee3f86a22" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/CreateCatalogueItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="389d2280-a0f9-4b36-8f90-129ee3f86a22" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/IntegrationEvents/CatalogueCreatedIntegrationEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/IntegrationEvents/EventHandlers/CatalogueCreatedIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Subscribe.MassTransit.DomainInteractionsRepro.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="36f8d1ad-231d-43a9-adfa-830616a2e968" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="36f8d1ad-231d-43a9-adfa-830616a2e968" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/GetCatalogueById/GetCatalogueByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="36f8d1ad-231d-43a9-adfa-830616a2e968" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/IntegrationEvents/CatalogueCreatedIntegrationEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="c85b2f3f-1105-496c-a06d-6aeed00003d8" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/IntegrationEvents/EventHandlers/CatalogueCreatedIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="d4166b0d-1c37-4501-8bcf-1207ec0fcd17" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Application/Subscribe.MassTransit.DomainInteractionsRepro.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53bda769-8dae-4338-b63e-e45126f47fc1" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Entities/Catalogue.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Entities/CatalogueItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Repositories/ICatalogueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Entities/Catalogue.cs" templateId="Intent.Entities.DomainEntity" elementId="04c4d548-a03d-4487-b5dc-3a2a61fd23fb" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Entities/CatalogueItem.cs" templateId="Intent.Entities.DomainEntity" elementId="e5e483ea-0a65-446a-a417-09ff44e16c37" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Repositories/ICatalogueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="04c4d548-a03d-4487-b5dc-3a2a61fd23fb" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Subscribe.MassTransit.DomainInteractionsRepro.Domain.csproj" deviationsHash="B16EFC317A3617A3CC9B01B6AF2D69EB8EF85605DC66F064EA9D0BF7E224FBAB" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/Subscribe.MassTransit.DomainInteractionsRepro.Domain.csproj" deviationsHash="B16EFC317A3617A3CC9B01B6AF2D69EB8EF85605DC66F064EA9D0BF7E224FBAB" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="508db2a2-7368-4014-973f-e3e5983f3f9a" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Persistence/Configurations/CatalogueConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Repositories/CatalogueRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Persistence/Configurations/CatalogueConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="04c4d548-a03d-4487-b5dc-3a2a61fd23fb" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Repositories/CatalogueRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="04c4d548-a03d-4487-b5dc-3a2a61fd23fb" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure/Subscribe.MassTransit.DomainInteractionsRepro.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a9f72e8c-b9d3-4892-a78f-b1312c28cc1b" />
   <file path="Subscribe.MassTransit.DomainInteractionsRepro.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

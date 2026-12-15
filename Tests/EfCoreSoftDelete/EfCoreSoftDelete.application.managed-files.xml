@@ -4,11 +4,11 @@
   <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="8d4db2e5-a2f4-44db-a815-d3d627d77dce" />
   <file path="EfCoreSoftDelete.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="EfCoreSoftDelete.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EfCoreSoftDelete.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EfCoreSoftDelete.Api/EfCoreSoftDelete.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EfCoreSoftDelete.Api/EfCoreSoftDelete.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8d97c8df-eebd-45b4-bfd2-c6b7921c23b4" />
   <file path="EfCoreSoftDelete.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EfCoreSoftDelete.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EfCoreSoftDelete.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -16,7 +16,7 @@
   <file path="EfCoreSoftDelete.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="EfCoreSoftDelete.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EfCoreSoftDelete.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="EfCoreSoftDelete.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EfCoreSoftDelete.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EfCoreSoftDelete.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EfCoreSoftDelete.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EfCoreSoftDelete.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -32,59 +32,59 @@
   <file path="EfCoreSoftDelete.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="EfCoreSoftDelete.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
   <file path="EfCoreSoftDelete.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherBuildingsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherBuildingsDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandPrimaryBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandPrimaryBuildingDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerPrimaryAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CustomerAddressBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetDeletedCustomerById/GetDeletedCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/GetDeletedCustomerById/GetDeletedCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherBuildingsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherBuildingsDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandPrimaryBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandPrimaryBuildingDto1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerPrimaryAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="57341433-25d6-42a4-9892-54c83f55354c" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="57341433-25d6-42a4-9892-54c83f55354c" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5b729a99-e67a-4e98-8055-7c750440f149" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherBuildingsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="15e3a5ab-0198-40dc-bee2-7fa9ee8cf981" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandOtherBuildingsDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5824680b-21a3-4889-aadc-5dca103a2bb2" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandPrimaryBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3030e42c-e88b-4dd2-8c0d-d86322e8c42d" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerCommandPrimaryBuildingDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="96e11cb0-8b21-4700-b759-09fcd2ce7971" />
+  <file path="EfCoreSoftDelete.Application/Customers/CreateCustomerPrimaryAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ec2c7cf7-b79b-4396-b1ca-1d25a3862637" />
+  <file path="EfCoreSoftDelete.Application/Customers/CustomerAddressBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ba6bc88f-3ad8-4e6f-8517-4113e256e81a" />
+  <file path="EfCoreSoftDelete.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="640b94f1-e0e9-47e0-97ec-73a354db26ed" />
+  <file path="EfCoreSoftDelete.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0a6929b6-076a-4672-b818-f76522900d7d" />
+  <file path="EfCoreSoftDelete.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2ebdc5c6-2853-402f-88a3-80ece736cc6f" />
+  <file path="EfCoreSoftDelete.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2ebdc5c6-2853-402f-88a3-80ece736cc6f" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="92c3e5fe-9646-48ad-a47c-77922e01a9b2" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="92c3e5fe-9646-48ad-a47c-77922e01a9b2" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2c3f0de3-d8c5-4efa-9b82-11e05213f66e" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2c3f0de3-d8c5-4efa-9b82-11e05213f66e" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetDeletedCustomerById/GetDeletedCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0344f213-4bcb-43cc-a114-fa6111aabe00" />
+  <file path="EfCoreSoftDelete.Application/Customers/GetDeletedCustomerById/GetDeletedCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0344f213-4bcb-43cc-a114-fa6111aabe00" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="152b248f-9941-4342-84c6-d5040bc504fb" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="152b248f-9941-4342-84c6-d5040bc504fb" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherAddressesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bfc8709f-6201-4b4b-8196-2f58f93c694b" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherBuildingsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5a27ce40-680f-41d0-bc86-e485e5605f11" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandOtherBuildingsDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3d2b9584-d8cd-447b-ae25-a58b63c1c3c7" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandPrimaryBuildingDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="40e2c0de-d5bb-48e4-a1ab-497a6b7d43a5" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerCommandPrimaryBuildingDto1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="aab7c48b-a905-4cae-9e90-f1dcedfe9f9e" />
+  <file path="EfCoreSoftDelete.Application/Customers/UpdateCustomerPrimaryAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1b1ee0f2-8ce4-4f0c-ad26-518a6811f1a4" />
   <file path="EfCoreSoftDelete.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EfCoreSoftDelete.Application/EfCoreSoftDelete.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerAddressBuildingDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerAddressDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="EfCoreSoftDelete.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="EfCoreSoftDelete.Domain/AddressBuilding.cs" templateId="Intent.ValueObjects.ValueObject" />
+  <file path="EfCoreSoftDelete.Application/EfCoreSoftDelete.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c9a0a847-426c-4ed3-9e85-021a70e42c6d" />
+  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerAddressBuildingDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="ba6bc88f-3ad8-4e6f-8517-4113e256e81a" />
+  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerAddressDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="640b94f1-e0e9-47e0-97ec-73a354db26ed" />
+  <file path="EfCoreSoftDelete.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="0a6929b6-076a-4672-b818-f76522900d7d" />
+  <file path="EfCoreSoftDelete.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" elementId="2aec1cd1-d74f-416a-9371-d8b94cab38c1" />
+  <file path="EfCoreSoftDelete.Domain/AddressBuilding.cs" templateId="Intent.ValueObjects.ValueObject" elementId="6c9755da-57f8-476a-a9ef-31ebeef738b2" />
   <file path="EfCoreSoftDelete.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EfCoreSoftDelete.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EfCoreSoftDelete.Domain/Common/Interfaces/ISoftDelete.cs" templateId="Intent.Entities.SoftDelete.SoftDeleteInterface" />
   <file path="EfCoreSoftDelete.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EfCoreSoftDelete.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EfCoreSoftDelete.Domain/EfCoreSoftDelete.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EfCoreSoftDelete.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EfCoreSoftDelete.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EfCoreSoftDelete.Domain/EfCoreSoftDelete.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0211b9a9-1d0b-44de-bb6a-f1ad7b1f4b20" />
+  <file path="EfCoreSoftDelete.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="2d2ea131-1be7-4b0e-b8c5-34ab2e848ad9" />
+  <file path="EfCoreSoftDelete.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2d2ea131-1be7-4b0e-b8c5-34ab2e848ad9" />
   <file path="EfCoreSoftDelete.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="EfCoreSoftDelete.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EfCoreSoftDelete.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EfCoreSoftDelete.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="EfCoreSoftDelete.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EfCoreSoftDelete.Infrastructure/EfCoreSoftDelete.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EfCoreSoftDelete.Infrastructure/EfCoreSoftDelete.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="861a62e8-4371-4cb5-880a-489c140c6eab" />
   <file path="EfCoreSoftDelete.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EfCoreSoftDelete.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EfCoreSoftDelete.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="EfCoreSoftDelete.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EfCoreSoftDelete.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="2d2ea131-1be7-4b0e-b8c5-34ab2e848ad9" />
   <file path="EfCoreSoftDelete.Infrastructure/Persistence/Interceptors/SoftDeleteInterceptor.cs" templateId="Intent.Entities.SoftDelete.SoftDeleteEFCoreInterceptor" />
-  <file path="EfCoreSoftDelete.Infrastructure/Repositories/CustomerRepository.cs" deviationsHash="D7ADF2767D19E95DC88C2BD4C7DEA85F28EAFC76ACB790C342B8EEF726C801E6" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EfCoreSoftDelete.Infrastructure/Repositories/CustomerRepository.cs" deviationsHash="D7ADF2767D19E95DC88C2BD4C7DEA85F28EAFC76ACB790C342B8EEF726C801E6" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="2d2ea131-1be7-4b0e-b8c5-34ab2e848ad9" />
   <file path="EfCoreSoftDelete.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EfCoreSoftDelete.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

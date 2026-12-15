@@ -6,17 +6,17 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="97f14b8c-2601-42d3-bdcd-d7a9299438f3" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFrameworkCore.SQLLite.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFrameworkCore.SQLLite.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="EntityFrameworkCore.SQLLite.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="EntityFrameworkCore.SQLLite.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="46a5c8fb-ea52-4644-b5e2-3447cc2edb11" />
+  <file path="EntityFrameworkCore.SQLLite.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b92dddea-a0d8-4fda-bebe-cc3063ce34f3" />
   <file path="EntityFrameworkCore.SQLLite.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="EntityFrameworkCore.SQLLite.Api/EntityFrameworkCore.SQLLite.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.SQLLite.Api/EntityFrameworkCore.SQLLite.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6a91bf54-fa9d-4eb1-a1cc-b6caaddedc99" />
   <file path="EntityFrameworkCore.SQLLite.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EntityFrameworkCore.SQLLite.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.SQLLite.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -25,7 +25,7 @@
   <file path="EntityFrameworkCore.SQLLite.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="EntityFrameworkCore.SQLLite.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.SQLLite.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="EntityFrameworkCore.SQLLite.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFrameworkCore.SQLLite.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -47,56 +47,56 @@
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="EntityFrameworkCore.SQLLite.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b361b249-b3d2-4fbd-93c0-5c800afce8ad" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b361b249-b3d2-4fbd-93c0-5c800afce8ad" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b361b249-b3d2-4fbd-93c0-5c800afce8ad" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f5792def-8350-4d4e-b8c4-3d5d32db66b3" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="25dd2ea5-830d-4874-bcb9-7629f1390e29" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="25dd2ea5-830d-4874-bcb9-7629f1390e29" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="25dd2ea5-830d-4874-bcb9-7629f1390e29" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="76c8aa5e-cfd9-4e9c-8fa9-37ecac5c1f09" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="76c8aa5e-cfd9-4e9c-8fa9-37ecac5c1f09" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="76c8aa5e-cfd9-4e9c-8fa9-37ecac5c1f09" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="af1eb2cf-8b50-4c5b-9735-b8ccc6c02e7d" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="af1eb2cf-8b50-4c5b-9735-b8ccc6c02e7d" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="af1eb2cf-8b50-4c5b-9735-b8ccc6c02e7d" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8a0466cb-bf2b-4612-b167-ec9041745e17" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8a0466cb-bf2b-4612-b167-ec9041745e17" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8a0466cb-bf2b-4612-b167-ec9041745e17" />
   <file path="EntityFrameworkCore.SQLLite.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.SQLLite.Application/EntityFrameworkCore.SQLLite.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Implementation/OrdersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Interfaces/IOrdersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Mappings/Orders/OrderDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Orders/CreateOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Orders/CreateOrderDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Orders/UpdateOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.SQLLite.Application/Orders/UpdateOrderDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="EntityFrameworkCore.SQLLite.Application/EntityFrameworkCore.SQLLite.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="59297be8-0027-453c-bcec-f7b360c996ec" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Implementation/OrdersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="b92dddea-a0d8-4fda-bebe-cc3063ce34f3" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Interfaces/IOrdersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="b92dddea-a0d8-4fda-bebe-cc3063ce34f3" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="f5792def-8350-4d4e-b8c4-3d5d32db66b3" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Mappings/Orders/OrderDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="347572f8-91ba-4fed-ba0c-b79ffe00adea" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Orders/CreateOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b8415d5c-15ee-43fd-b582-6f43043944b5" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Orders/CreateOrderDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b8415d5c-15ee-43fd-b582-6f43043944b5" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="347572f8-91ba-4fed-ba0c-b79ffe00adea" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Orders/UpdateOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8469b010-781a-4895-a2a6-0284d8d941e0" />
+  <file path="EntityFrameworkCore.SQLLite.Application/Orders/UpdateOrderDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8469b010-781a-4895-a2a6-0284d8d941e0" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/EntityFrameworkCore.SQLLite.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/Money.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/OrderLine.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="fe7aed22-656e-48b3-8f6f-f566c49288ed" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="c34a3a4d-fa3e-40f0-b94c-ffb9f47de0d9" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/EntityFrameworkCore.SQLLite.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="233a7e52-cd60-4b8f-af65-ade625500388" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/Money.cs" templateId="Intent.ValueObjects.ValueObject" elementId="550e25a2-afff-4373-abe0-e86fbdd6eab0" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/OrderLine.cs" templateId="Intent.ValueObjects.ValueObject" elementId="0e71e467-28a8-4a86-aa69-60fde36c6c1f" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fe7aed22-656e-48b3-8f6f-f566c49288ed" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c34a3a4d-fa3e-40f0-b94c-ffb9f47de0d9" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFrameworkCore.SQLLite.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFrameworkCore.SQLLite.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="EntityFrameworkCore.SQLLite.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/EntityFrameworkCore.SQLLite.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/EntityFrameworkCore.SQLLite.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2628206e-e983-454a-be6d-6d4ba123201f" />
   <file path="EntityFrameworkCore.SQLLite.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fe7aed22-656e-48b3-8f6f-f566c49288ed" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c34a3a4d-fa3e-40f0-b94c-ffb9f47de0d9" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fe7aed22-656e-48b3-8f6f-f566c49288ed" />
+  <file path="EntityFrameworkCore.SQLLite.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c34a3a4d-fa3e-40f0-b94c-ffb9f47de0d9" />
   <file path="EntityFrameworkCore.SQLLite.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFrameworkCore.SQLLite.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

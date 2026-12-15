@@ -5,40 +5,40 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Api/CleanArchitecture.Dapr.InvocationClient.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="4c969c1c-6b5f-43c5-8f17-97f9b1695cdf" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Api/CleanArchitecture.Dapr.InvocationClient.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d1cda199-3fb2-44a9-933c-7d0f6cfe42b4" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3c9d79eb-b7ff-4b55-a1b4-bab277824fdb" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/CleanArchitecture.Dapr.InvocationClient.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/CleanArchitecture.Dapr.InvocationClient.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cfece321-7a32-4a20-90fb-9d1ad89421d9" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9112f707-b38b-4c0a-aed6-ecf9e508dd39" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9112f707-b38b-4c0a-aed6-ecf9e508dd39" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallCreateClient/CallCreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9112f707-b38b-4c0a-aed6-ecf9e508dd39" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6ee56530-bbbe-451f-8529-102bca4043ca" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6ee56530-bbbe-451f-8529-102bca4043ca" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallDeleteClient/CallDeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6ee56530-bbbe-451f-8529-102bca4043ca" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="65940a59-0526-482d-9b67-25fc905f9ba0" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="65940a59-0526-482d-9b67-25fc905f9ba0" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClient/CallGetClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="65940a59-0526-482d-9b67-25fc905f9ba0" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="892afcd6-3b92-438e-bc3a-5a6e97d791cf" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="892afcd6-3b92-438e-bc3a-5a6e97d791cf" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClientExtraFields/CallGetClientExtraFieldsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="892afcd6-3b92-438e-bc3a-5a6e97d791cf" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2c6b1110-1946-4c70-bbcc-a963fbe8fc0d" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2c6b1110-1946-4c70-bbcc-a963fbe8fc0d" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallGetClients/CallGetClientsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2c6b1110-1946-4c70-bbcc-a963fbe8fc0d" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1e306bb1-585b-44e8-95e9-9ee005545a97" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1e306bb1-585b-44e8-95e9-9ee005545a97" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Clients/CallUpdateClient/CallUpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1e306bb1-585b-44e8-95e9-9ee005545a97" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -62,22 +62,22 @@
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Implementation/ClientsTraditionalService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/CreateClientCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/GetClientExtraFieldsQuery.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/UpdateClientCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Interfaces/IClientsTraditionalService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Domain/CleanArchitecture.Dapr.InvocationClient.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Implementation/ClientsTraditionalService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="c4675f6c-51f1-4727-95ed-ab6df0042777" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="981c709f-5edf-41f7-a521-6080901dd733" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/CreateClientCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="3582a501-d5f9-400d-b35c-4b36f5db383e" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/GetClientExtraFieldsQuery.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="cf440251-8be2-4de7-868a-7ee9c63d71c1" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/Contracts/Services/AdvancedMappingSystem/Clients/UpdateClientCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="ccbb300d-1b56-4e3f-a18e-952b9abab339" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="fbae979d-5945-4aac-83d9-624bf4477430" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Application/Interfaces/IClientsTraditionalService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="c4675f6c-51f1-4727-95ed-ab6df0042777" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Domain/CleanArchitecture.Dapr.InvocationClient.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4b79448f-78eb-4fad-9df5-a1dc3f92e6e1" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/CleanArchitecture.Dapr.InvocationClient.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/CleanArchitecture.Dapr.InvocationClient.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d42dd854-020c-4590-98cb-25d09ec40921" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientConfigurationTemplate" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/Eventing/DaprMessageBus.cs" templateId="Intent.Dapr.AspNetCore.Pubsub.DaprMessageBus" />
-  <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/HttpClients/AdvancedMappingSystem/Clients/ClientsServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" />
+  <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/HttpClients/AdvancedMappingSystem/Clients/ClientsServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" elementId="fbae979d-5945-4aac-83d9-624bf4477430" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
   <file path="CleanArchitecture.Dapr.InvocationClient.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.JsonResponse" />

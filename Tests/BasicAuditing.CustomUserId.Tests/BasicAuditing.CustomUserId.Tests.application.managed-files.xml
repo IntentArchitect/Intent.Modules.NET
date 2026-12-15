@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="BasicAuditing.CustomUserId.Tests.Api/BasicAuditing.CustomUserId.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BasicAuditing.CustomUserId.Tests.Api/BasicAuditing.CustomUserId.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ff784759-321c-4c05-87f8-57ad0752e1b7" />
   <file path="BasicAuditing.CustomUserId.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="BasicAuditing.CustomUserId.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="BasicAuditing.CustomUserId.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
@@ -20,8 +20,8 @@
   <file path="BasicAuditing.CustomUserId.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="BasicAuditing.CustomUserId.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
   <file path="BasicAuditing.CustomUserId.Tests.Api/Transformers/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
-  <file path="BasicAuditing.CustomUserId.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="BasicAuditing.CustomUserId.Tests.Application/BasicAuditing.CustomUserId.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BasicAuditing.CustomUserId.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="BasicAuditing.CustomUserId.Tests.Application/BasicAuditing.CustomUserId.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="30146331-9338-4942-a252-caa4edb5e791" />
   <file path="BasicAuditing.CustomUserId.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="BasicAuditing.CustomUserId.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="BasicAuditing.CustomUserId.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -46,7 +46,7 @@
   <file path="BasicAuditing.CustomUserId.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="BasicAuditing.CustomUserId.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/BasicAuditing.CustomUserId.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/BasicAuditing.CustomUserId.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="941429ba-7d1b-4834-ad37-21ff2b01e5f2" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -55,28 +55,28 @@
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/Documents/IAccountDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" elementId="ebd8141a-b01d-4e0a-9494-4c01ad647781" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="21495508-05bb-4402-808f-627e27590237" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/Documents/IAccountDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="ebd8141a-b01d-4e0a-9494-4c01ad647781" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ebd8141a-b01d-4e0a-9494-4c01ad647781" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="21495508-05bb-4402-808f-627e27590237" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/BasicAuditing.CustomUserId.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/BasicAuditing.CustomUserId.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="05f8c6ff-d528-408e-ac55-efad1bff6f94" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="21495508-05bb-4402-808f-627e27590237" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Documents/AccountDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Documents/AccountDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="ebd8141a-b01d-4e0a-9494-4c01ad647781" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/AccountCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/AccountCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="ebd8141a-b01d-4e0a-9494-4c01ad647781" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="21495508-05bb-4402-808f-627e27590237" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="BasicAuditing.CustomUserId.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="BasicAuditing.CustomUserId.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

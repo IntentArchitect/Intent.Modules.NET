@@ -4,14 +4,14 @@
   <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Api/AspNetCore.AzureServiceBus.GroupA.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="f2efc7a0-649f-4e03-b077-f04458e583ee" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Api/AspNetCore.AzureServiceBus.GroupA.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ba3a1e92-043b-4f6b-99da-2873d1c240fa" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -20,8 +20,8 @@
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Services/AzureServiceBusHostedService.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusHostedService" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Application/AspNetCore.AzureServiceBus.GroupA.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Application/AspNetCore.AzureServiceBus.GroupA.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="35409729-3b5b-473d-be91-7ead14df8347" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -41,11 +41,11 @@
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Application/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="660e5810-70a7-4cd9-b446-417a045c6a4d" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Application/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="660e5810-70a7-4cd9-b446-417a045c6a4d" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Domain/AspNetCore.AzureServiceBus.GroupA.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="fe4a8ea2-b1c0-43be-a35b-865238a01cfc" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Domain/AspNetCore.AzureServiceBus.GroupA.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7ced466b-68f0-4c76-bf92-c4e6fa08f889" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -53,7 +53,7 @@
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/AspNetCore.AzureServiceBus.GroupA.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/AspNetCore.AzureServiceBus.GroupA.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="47888d6c-0909-42e3-b676-d7b975768601" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Configuration/AzureServiceBusConfiguration.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusConfiguration" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Configuration/AzureServiceBusPublisherOptions.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusPublisherOptions" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Configuration/AzureServiceBusSubscriptionOptions.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusSubscriptionOptions" />
@@ -62,7 +62,7 @@
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Eventing/AzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcher" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Eventing/IAzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcherInterface" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="AspNetCore.AzureServiceBus.GroupA.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AspNetCore.AzureServiceBus.GroupA.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

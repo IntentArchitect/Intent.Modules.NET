@@ -7,7 +7,7 @@
   <file path="Standard.AspNetCore.Serilog.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Standard.AspNetCore.Serilog.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Standard.AspNetCore.Serilog.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Standard.AspNetCore.Serilog.Api/Controllers/TestingController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Standard.AspNetCore.Serilog.Api/Controllers/TestingController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0e442fb0-b481-4209-9e6e-bbf3a519fea2" />
   <file path="Standard.AspNetCore.Serilog.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Standard.AspNetCore.Serilog.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Standard.AspNetCore.Serilog.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -15,12 +15,12 @@
   <file path="Standard.AspNetCore.Serilog.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Standard.AspNetCore.Serilog.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Standard.AspNetCore.Serilog.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Standard.AspNetCore.Serilog.Api/Standard.AspNetCore.Serilog.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.Serilog.Api/Standard.AspNetCore.Serilog.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5647b8af-7a47-4482-91ba-d04fca2d56bc" />
   <file path="Standard.AspNetCore.Serilog.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Standard.AspNetCore.Serilog.Api/appsettings.Development.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Development" />
-  <file path="Standard.AspNetCore.Serilog.Api/appsettings.Production.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Production" />
-  <file path="Standard.AspNetCore.Serilog.Api/appsettings.UAT.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-UAT" />
-  <file path="Standard.AspNetCore.Serilog.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Standard.AspNetCore.Serilog.Api/appsettings.Development.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Standard.AspNetCore.Serilog.Api/appsettings.Production.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Standard.AspNetCore.Serilog.Api/appsettings.UAT.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Standard.AspNetCore.Serilog.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Standard.AspNetCore.Serilog.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Standard.AspNetCore.Serilog.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Standard.AspNetCore.Serilog.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -35,13 +35,13 @@
   <file path="Standard.AspNetCore.Serilog.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="Standard.AspNetCore.Serilog.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Standard.AspNetCore.Serilog.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Standard.AspNetCore.Serilog.Application/Standard.AspNetCore.Serilog.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformLargeObjectLogging/PerformLargeObjectLogging.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformLargeObjectLogging/PerformLargeObjectLoggingHandler.cs" deviationsHash="F28E4622F7CAA98DA8EF09A0FE24916DAAED2D7EBD2112EA15B16086A5DD83B6" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformSmallObjectLogging/PerformSmallObjectLogging.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformSmallObjectLogging/PerformSmallObjectLoggingHandler.cs" deviationsHash="EF4D7A840168BF6159E1A62E7225B77608A83D702795D547583C25BE1022C7E7" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Standard.AspNetCore.Serilog.Domain/Standard.AspNetCore.Serilog.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.Serilog.Application/Standard.AspNetCore.Serilog.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6b33fd3e-9263-4ca8-a555-99e32df4ea03" />
+  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformLargeObjectLogging/PerformLargeObjectLogging.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="74588452-13aa-421a-8433-c34e720119e2" />
+  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformLargeObjectLogging/PerformLargeObjectLoggingHandler.cs" deviationsHash="F28E4622F7CAA98DA8EF09A0FE24916DAAED2D7EBD2112EA15B16086A5DD83B6" templateId="Intent.Application.MediatR.CommandHandler" elementId="74588452-13aa-421a-8433-c34e720119e2" />
+  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformSmallObjectLogging/PerformSmallObjectLogging.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8772e743-5bf4-4405-bcac-9f10dd7e1a75" />
+  <file path="Standard.AspNetCore.Serilog.Application/Testing/PerformSmallObjectLogging/PerformSmallObjectLoggingHandler.cs" deviationsHash="EF4D7A840168BF6159E1A62E7225B77608A83D702795D547583C25BE1022C7E7" templateId="Intent.Application.MediatR.CommandHandler" elementId="8772e743-5bf4-4405-bcac-9f10dd7e1a75" />
+  <file path="Standard.AspNetCore.Serilog.Domain/Standard.AspNetCore.Serilog.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="46a67bbc-1d72-4a44-8ca6-cf99337d334a" />
   <file path="Standard.AspNetCore.Serilog.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Standard.AspNetCore.Serilog.Infrastructure/Standard.AspNetCore.Serilog.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.Serilog.Infrastructure/Standard.AspNetCore.Serilog.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="18eca6ae-2ffe-4f0c-a52f-edec5c9917d0" />
   <file path="Standard.AspNetCore.Serilog.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

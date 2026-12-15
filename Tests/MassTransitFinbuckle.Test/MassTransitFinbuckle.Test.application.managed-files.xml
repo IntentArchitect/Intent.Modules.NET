@@ -14,19 +14,19 @@
   <file path="MassTransitFinbuckle.Test.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="MassTransitFinbuckle.Test.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="MassTransitFinbuckle.Test.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="MassTransitFinbuckle.Test.Api/Controllers/RequestResponseController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="MassTransitFinbuckle.Test.Api/Controllers/RequestResponseController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d9a708f8-4ce9-488d-aa6a-173ee30b185b" />
   <file path="MassTransitFinbuckle.Test.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="MassTransitFinbuckle.Test.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="MassTransitFinbuckle.Test.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="MassTransitFinbuckle.Test.Api/Filters/TenantHeaderOperationFilter.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantHeaderOperationFilter" />
   <file path="MassTransitFinbuckle.Test.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MassTransitFinbuckle.Test.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MassTransitFinbuckle.Test.Api/MassTransitFinbuckle.Test.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransitFinbuckle.Test.Api/MassTransitFinbuckle.Test.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3c9062a3-83b2-44d6-8dce-ac88e0fedd13" />
   <file path="MassTransitFinbuckle.Test.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MassTransitFinbuckle.Test.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MassTransitFinbuckle.Test.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="MassTransitFinbuckle.Test.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MassTransitFinbuckle.Test.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MassTransitFinbuckle.Test.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MassTransitFinbuckle.Test.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MassTransitFinbuckle.Test.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="MassTransitFinbuckle.Test.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -54,22 +54,22 @@
   <file path="MassTransitFinbuckle.Test.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="MassTransitFinbuckle.Test.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="MassTransitFinbuckle.Test.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MassTransitFinbuckle.Test.Application/IntegrationServices/Contracts/Services/RequestResponse/TestCommand.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" />
-  <file path="MassTransitFinbuckle.Test.Application/IntegrationServices/IRequestResponseService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.ServiceContract" />
-  <file path="MassTransitFinbuckle.Test.Application/MassTransitFinbuckle.Test.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommandHandler.cs" deviationsHash="1015C5A9DA869632FA330AC12F25FAE6282C3747BA9BB199FCC7A5A9A47A6261" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommandHandler.cs" deviationsHash="5C6C422A1524DB43F6DAC04C61AE76879F7984BDB514CFAC785B0DC7DB54A94A" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="MassTransitFinbuckle.Test.Application/IntegrationServices/Contracts/Services/RequestResponse/TestCommand.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" elementId="af742b22-8708-48c2-92c4-3971a8d95e6e" />
+  <file path="MassTransitFinbuckle.Test.Application/IntegrationServices/IRequestResponseService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.ServiceContract" elementId="53f040d7-de99-4d5b-a00c-8eeab5e06c71" />
+  <file path="MassTransitFinbuckle.Test.Application/MassTransitFinbuckle.Test.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2204336b-62f6-4ab7-9e95-ec6134ca1d62" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="51087972-d88d-4eb7-97d4-3360b97ea019" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommandHandler.cs" deviationsHash="1015C5A9DA869632FA330AC12F25FAE6282C3747BA9BB199FCC7A5A9A47A6261" templateId="Intent.Application.MediatR.CommandHandler" elementId="51087972-d88d-4eb7-97d4-3360b97ea019" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Initial/InitialCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="51087972-d88d-4eb7-97d4-3360b97ea019" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="af742b22-8708-48c2-92c4-3971a8d95e6e" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommandHandler.cs" deviationsHash="5C6C422A1524DB43F6DAC04C61AE76879F7984BDB514CFAC785B0DC7DB54A94A" templateId="Intent.Application.MediatR.CommandHandler" elementId="af742b22-8708-48c2-92c4-3971a8d95e6e" />
+  <file path="MassTransitFinbuckle.Test.Application/RequestResponse/Test/TestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="af742b22-8708-48c2-92c4-3971a8d95e6e" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MassTransitFinbuckle.Test.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MassTransitFinbuckle.Test.Domain/MassTransitFinbuckle.Test.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransitFinbuckle.Test.Domain/MassTransitFinbuckle.Test.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2fb89767-76fd-408b-bea3-8087e5509297" />
   <file path="MassTransitFinbuckle.Test.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="MassTransitFinbuckle.Test.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="MassTransitFinbuckle.Test.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -85,12 +85,12 @@
   <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/MediatRConsumer.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.Consumers.MediatRConsumer" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/Messages/RequestCompletedMessage.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.RequestCompletedMessage" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/Messages/ResponseMappingFactory.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.ResponseMappingFactory" />
-  <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/Messages/Services/RequestResponse/TestCommand.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/RequestResponseService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientImplementations.ServiceRequestClient" />
-  <file path="MassTransitFinbuckle.Test.Infrastructure/MassTransitFinbuckle.Test.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/Messages/Services/RequestResponse/TestCommand.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="af742b22-8708-48c2-92c4-3971a8d95e6e" />
+  <file path="MassTransitFinbuckle.Test.Infrastructure/Eventing/RequestResponseService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientImplementations.ServiceRequestClient" elementId="53f040d7-de99-4d5b-a00c-8eeab5e06c71" />
+  <file path="MassTransitFinbuckle.Test.Infrastructure/MassTransitFinbuckle.Test.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5f54ca23-d142-4094-a2f0-9b4f6f532892" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
-  <file path="MassTransitFinbuckle.Test.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="MassTransitFinbuckle.Test.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="MassTransitFinbuckle.Test.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />

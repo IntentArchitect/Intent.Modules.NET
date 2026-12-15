@@ -17,12 +17,12 @@
   <file path="MultipleDocumentStores.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="MultipleDocumentStores.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MultipleDocumentStores.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MultipleDocumentStores.Api/MultipleDocumentStores.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MultipleDocumentStores.Api/MultipleDocumentStores.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="51943174-2235-4aa6-90a0-cacb540fefcc" />
   <file path="MultipleDocumentStores.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MultipleDocumentStores.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MultipleDocumentStores.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="MultipleDocumentStores.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MultipleDocumentStores.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MultipleDocumentStores.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MultipleDocumentStores.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MultipleDocumentStores.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="MultipleDocumentStores.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -46,7 +46,7 @@
   <file path="MultipleDocumentStores.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="MultipleDocumentStores.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="MultipleDocumentStores.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MultipleDocumentStores.Application/MultipleDocumentStores.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MultipleDocumentStores.Application/MultipleDocumentStores.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="05ad3928-787b-402d-86c3-46d14f58c8b6" />
   <file path="MultipleDocumentStores.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MultipleDocumentStores.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="MultipleDocumentStores.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -56,17 +56,17 @@
   <file path="MultipleDocumentStores.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="MultipleDocumentStores.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MultipleDocumentStores.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MultipleDocumentStores.Domain/Entities/CustomerCosmos.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MultipleDocumentStores.Domain/Entities/CustomerCustom.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MultipleDocumentStores.Domain/Entities/CustomerDapr.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MultipleDocumentStores.Domain/Entities/CustomerMongo.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MultipleDocumentStores.Domain/MultipleDocumentStores.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MultipleDocumentStores.Domain/Repositories/Documents/ICustomerCosmosDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="MultipleDocumentStores.Domain/Entities/CustomerCosmos.cs" templateId="Intent.Entities.DomainEntity" elementId="0fcbdf59-231a-426f-b338-58c8ac56cd60" />
+  <file path="MultipleDocumentStores.Domain/Entities/CustomerCustom.cs" templateId="Intent.Entities.DomainEntity" elementId="cc9458dc-2a40-45e2-bc35-de0f9b545f06" />
+  <file path="MultipleDocumentStores.Domain/Entities/CustomerDapr.cs" templateId="Intent.Entities.DomainEntity" elementId="288f35fe-f641-4299-b868-b34c4fccfaeb" />
+  <file path="MultipleDocumentStores.Domain/Entities/CustomerMongo.cs" templateId="Intent.Entities.DomainEntity" elementId="18c6cccc-4ef7-410c-8c2a-1c605648b39d" />
+  <file path="MultipleDocumentStores.Domain/MultipleDocumentStores.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="800b6cb0-84ff-456b-bf42-54bdfa83d0b7" />
+  <file path="MultipleDocumentStores.Domain/Repositories/Documents/ICustomerCosmosDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="0fcbdf59-231a-426f-b338-58c8ac56cd60" />
   <file path="MultipleDocumentStores.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerCosmosRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerCustomRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerDaprRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerMongoRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerCosmosRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0fcbdf59-231a-426f-b338-58c8ac56cd60" />
+  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerCustomRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cc9458dc-2a40-45e2-bc35-de0f9b545f06" />
+  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerDaprRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="288f35fe-f641-4299-b868-b34c4fccfaeb" />
+  <file path="MultipleDocumentStores.Domain/Repositories/ICustomerMongoRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="18c6cccc-4ef7-410c-8c2a-1c605648b39d" />
   <file path="MultipleDocumentStores.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="MultipleDocumentStores.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
   <file path="MultipleDocumentStores.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
@@ -74,20 +74,20 @@
   <file path="MultipleDocumentStores.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="MultipleDocumentStores.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="MultipleDocumentStores.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="MultipleDocumentStores.Infrastructure/MultipleDocumentStores.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MultipleDocumentStores.Infrastructure/MultipleDocumentStores.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="01f36a81-049b-44ef-87df-7408737258fb" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
-  <file path="MultipleDocumentStores.Infrastructure/Persistence/Documents/CustomerCosmosDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="MultipleDocumentStores.Infrastructure/Persistence/Documents/CustomerCosmosDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="0fcbdf59-231a-426f-b338-58c8ac56cd60" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
-  <file path="MultipleDocumentStores.Infrastructure/Persistence/Mappings/CustomerMongoMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="MultipleDocumentStores.Infrastructure/Persistence/Mappings/CustomerMongoMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="18c6cccc-4ef7-410c-8c2a-1c605648b39d" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
   <file path="MultipleDocumentStores.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
   <file path="MultipleDocumentStores.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="MultipleDocumentStores.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerCosmosCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerDaprDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
-  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerMongoMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerCosmosCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="0fcbdf59-231a-426f-b338-58c8ac56cd60" />
+  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerDaprDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="288f35fe-f641-4299-b868-b34c4fccfaeb" />
+  <file path="MultipleDocumentStores.Infrastructure/Repositories/CustomerMongoMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="18c6cccc-4ef7-410c-8c2a-1c605648b39d" />
   <file path="MultipleDocumentStores.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="MultipleDocumentStores.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
   <file path="MultipleDocumentStores.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />

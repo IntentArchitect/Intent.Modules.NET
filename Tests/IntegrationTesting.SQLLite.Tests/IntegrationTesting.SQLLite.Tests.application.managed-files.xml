@@ -8,14 +8,14 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="274565ca-2b9a-412c-81f2-06ecccf170d4" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="IntegrationTesting.SQLLite.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="IntegrationTesting.SQLLite.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="568287a9-4271-4a90-9238-4024c0eeaaf8" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Controllers/HttpQueryAttribute.cs" templateId="Intent.AspNetCore.Controllers.HttpQueryAttribute" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
@@ -24,25 +24,25 @@
   <file path="IntegrationTesting.SQLLite.Tests.Api/Filters/HttpQueryDocumentFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HttpQueryDocumentFilter" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Filters/OpenApi32DocumentSerializer.cs" templateId="Intent.AspNetCore.Swashbuckle.OpenApi32DocumentSerializer" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="IntegrationTesting.SQLLite.Tests.Api/IntegrationTesting.SQLLite.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="IntegrationTesting.SQLLite.Tests.Api/IntegrationTesting.SQLLite.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="35dd2f2c-e6be-4adf-8c0b-289e46bca6a7" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="IntegrationTesting.SQLLite.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="IntegrationTesting.SQLLite.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="IntegrationTesting.SQLLite.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/BaseIntegrationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.BaseIntegrationTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/CreateCustomerTests.cs" deviationsHash="CF87F2F738206C3C49292B6F7E657CA1772071FBB9FDB9F363E61B2E49DE3FA5" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/DeleteCustomerTests.cs" deviationsHash="4015AFBA6D357C935AE91153207045C1510B197815948E03E56ECCFBC0B242EB" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/GetCustomerByIdTests.cs" deviationsHash="2C722BB863B8B1B244FB316B0806B59EB6AA5BB351ECDFB6E27181450FEE27B9" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/GetCustomersTests.cs" deviationsHash="5788787062A81FA2242901BCF8E4C87832DB09FA3B26C5FA5FD23E53E6B6C762" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/SearchCustomersTests.cs" deviationsHash="CB5BA8657AB37345B999D5CF16BE93A63ED35626954C08CAFEC8709EE3E82319" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/UpdateCustomerTests.cs" deviationsHash="8162989B862B77389385886C99ECBC179C79DEE326D506036F58120E2257527B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/CreateCustomerTests.cs" deviationsHash="CF87F2F738206C3C49292B6F7E657CA1772071FBB9FDB9F363E61B2E49DE3FA5" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d662cfcd-ef05-4c57-97a6-71a35226f97a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/DeleteCustomerTests.cs" deviationsHash="4015AFBA6D357C935AE91153207045C1510B197815948E03E56ECCFBC0B242EB" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d0d98454-572b-49f2-9911-8d9c1834b389" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/GetCustomerByIdTests.cs" deviationsHash="2C722BB863B8B1B244FB316B0806B59EB6AA5BB351ECDFB6E27181450FEE27B9" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="b10daa94-663d-4322-9a30-519a3fe83230" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/GetCustomersTests.cs" deviationsHash="5788787062A81FA2242901BCF8E4C87832DB09FA3B26C5FA5FD23E53E6B6C762" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0de9eac5-82fa-4226-9758-f79e63fb2099" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/SearchCustomersTests.cs" deviationsHash="CB5BA8657AB37345B999D5CF16BE93A63ED35626954C08CAFEC8709EE3E82319" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="6eaa82d2-8425-4061-8023-ba9ace8cce12" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/Customers/UpdateCustomerTests.cs" deviationsHash="8162989B862B77389385886C99ECBC179C79DEE326D506036F58120E2257527B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="389850ac-8664-4866-bd67-d7b21a0308a6" />
   <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/EFContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.EFContainerFixture" />
   <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/GlobalUsings.cs" templateId="Intent.Modules.AspNetCore.IntegrationTesting.Templates.StaticContentTemplateRegistrations.StaticFilesStaticContentTemplateRegistration" />
   <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/IntegrationTestWebAppFactory.cs" templateId="Intent.AspNetCore.IntegrationTesting.IntegrationTestWebAppFactory" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/IntegrationTesting.SQLLite.Tests.Application.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/IntegrationTesting.SQLLite.Tests.Application.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9d358899-1d07-450c-a306-4de489eaf6f3" />
   <file path="IntegrationTesting.SQLLite.Tests.Application.IntegrationTests/SharedContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.SharedContainerFixture" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application.UnitTests/IntegrationTesting.SQLLite.Tests.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application.UnitTests/IntegrationTesting.SQLLite.Tests.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bb387ea2-26d0-4976-bf3d-ccbbf00fe76a" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -64,44 +64,44 @@
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" deviationsHash="0B37353CE0EB9D7A926B8E02743F3377AC25FE98FFB927E61A6386160714AE99" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" deviationsHash="9AF86BBECA9B6BE4F2CC57EE1A4919E7012E0ACBCC2ABA0DF002013274215737" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" deviationsHash="3004911F9D42642822B08E9F66B0BC74FBEC8BEB3D9B168B90A7FAAA50560CFE" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="2FCA2A8C696DBE677FE845863B8503B0894F71361D1C37EDD955E87684D03257" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryHandler.cs" deviationsHash="ADFA558B3DAA8290CC06AEBA067E6E34A14FE8BF107075A358CC2920D900C475" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" deviationsHash="900144CA1E90199974E9B448BE54681047BD08308B54C6644C22E0A90C840BAF" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d662cfcd-ef05-4c57-97a6-71a35226f97a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" deviationsHash="0B37353CE0EB9D7A926B8E02743F3377AC25FE98FFB927E61A6386160714AE99" templateId="Intent.Application.MediatR.CommandHandler" elementId="d662cfcd-ef05-4c57-97a6-71a35226f97a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d662cfcd-ef05-4c57-97a6-71a35226f97a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7b6cc8f6-a13d-4a0f-a613-292dfa4cd271" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d0d98454-572b-49f2-9911-8d9c1834b389" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" deviationsHash="9AF86BBECA9B6BE4F2CC57EE1A4919E7012E0ACBCC2ABA0DF002013274215737" templateId="Intent.Application.MediatR.CommandHandler" elementId="d0d98454-572b-49f2-9911-8d9c1834b389" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d0d98454-572b-49f2-9911-8d9c1834b389" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b10daa94-663d-4322-9a30-519a3fe83230" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" deviationsHash="3004911F9D42642822B08E9F66B0BC74FBEC8BEB3D9B168B90A7FAAA50560CFE" templateId="Intent.Application.MediatR.QueryHandler" elementId="b10daa94-663d-4322-9a30-519a3fe83230" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b10daa94-663d-4322-9a30-519a3fe83230" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0de9eac5-82fa-4226-9758-f79e63fb2099" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="2FCA2A8C696DBE677FE845863B8503B0894F71361D1C37EDD955E87684D03257" templateId="Intent.Application.MediatR.QueryHandler" elementId="0de9eac5-82fa-4226-9758-f79e63fb2099" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0de9eac5-82fa-4226-9758-f79e63fb2099" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="6eaa82d2-8425-4061-8023-ba9ace8cce12" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryHandler.cs" deviationsHash="ADFA558B3DAA8290CC06AEBA067E6E34A14FE8BF107075A358CC2920D900C475" templateId="Intent.Application.MediatR.QueryHandler" elementId="6eaa82d2-8425-4061-8023-ba9ace8cce12" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="6eaa82d2-8425-4061-8023-ba9ace8cce12" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="389850ac-8664-4866-bd67-d7b21a0308a6" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" deviationsHash="900144CA1E90199974E9B448BE54681047BD08308B54C6644C22E0A90C840BAF" templateId="Intent.Application.MediatR.CommandHandler" elementId="389850ac-8664-4866-bd67-d7b21a0308a6" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="389850ac-8664-4866-bd67-d7b21a0308a6" />
   <file path="IntegrationTesting.SQLLite.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="IntegrationTesting.SQLLite.Tests.Application/IntegrationTesting.SQLLite.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="IntegrationTesting.SQLLite.Tests.Application/IntegrationTesting.SQLLite.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4842a241-b0ec-416c-947f-28ac1ade5719" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="IntegrationTesting.SQLLite.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="IntegrationTesting.SQLLite.Tests.Domain/IntegrationTesting.SQLLite.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="IntegrationTesting.SQLLite.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="IntegrationTesting.SQLLite.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="e388554b-282d-40fb-8c26-892198d3ca9a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Domain/IntegrationTesting.SQLLite.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c36ac3b8-0ba1-4449-a1b9-49ae81ce130e" />
+  <file path="IntegrationTesting.SQLLite.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e388554b-282d-40fb-8c26-892198d3ca9a" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="IntegrationTesting.SQLLite.Tests.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/IntegrationTesting.SQLLite.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/IntegrationTesting.SQLLite.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e5bb1761-5a8f-49cc-b7d9-9a8453e0f4b8" />
   <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="e388554b-282d-40fb-8c26-892198d3ca9a" />
+  <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="e388554b-282d-40fb-8c26-892198d3ca9a" />
   <file path="IntegrationTesting.SQLLite.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="IntegrationTesting.SQLLite.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -12,9 +12,9 @@
   <file path="Dapper.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Dapper.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Dapper.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Dapper.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Dapper.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b5421a32-35f9-4f9f-bfa1-7d25b496e7fa" />
   <file path="Dapper.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="Dapper.Tests.Api/Dapper.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Dapper.Tests.Api/Dapper.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="851d211c-3146-4371-86b4-14145f3c4e1d" />
   <file path="Dapper.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Dapper.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Dapper.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -24,7 +24,7 @@
   <file path="Dapper.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Dapper.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Dapper.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Dapper.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Dapper.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Dapper.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Dapper.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Dapper.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -45,53 +45,53 @@
   <file path="Dapper.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Dapper.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Dapper.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Dapper.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Dapper.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Dapper.Tests.Application/Dapper.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="11f96b09-302d-4c8e-b03c-e78ca7d257c0" />
+  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="11f96b09-302d-4c8e-b03c-e78ca7d257c0" />
+  <file path="Dapper.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="11f96b09-302d-4c8e-b03c-e78ca7d257c0" />
+  <file path="Dapper.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="611e4c37-02d4-4cb0-ba85-098fb035c648" />
+  <file path="Dapper.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="611e4c37-02d4-4cb0-ba85-098fb035c648" />
+  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="44a91022-40e6-436c-ac70-d41f8e701974" />
+  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="44a91022-40e6-436c-ac70-d41f8e701974" />
+  <file path="Dapper.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="44a91022-40e6-436c-ac70-d41f8e701974" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="14b8c340-3573-4320-a777-8e682cfb2fd0" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="14b8c340-3573-4320-a777-8e682cfb2fd0" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="14b8c340-3573-4320-a777-8e682cfb2fd0" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="17edce3f-d0f2-4eeb-b3d5-daef0f101de7" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="17edce3f-d0f2-4eeb-b3d5-daef0f101de7" />
+  <file path="Dapper.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="17edce3f-d0f2-4eeb-b3d5-daef0f101de7" />
+  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="43af9b8a-7fa1-4d61-9732-b562651c709c" />
+  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="43af9b8a-7fa1-4d61-9732-b562651c709c" />
+  <file path="Dapper.Tests.Application/Customers/SearchCustomers/SearchCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="43af9b8a-7fa1-4d61-9732-b562651c709c" />
+  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b46017c9-1a92-4db9-bb77-398bc6579784" />
+  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b46017c9-1a92-4db9-bb77-398bc6579784" />
+  <file path="Dapper.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b46017c9-1a92-4db9-bb77-398bc6579784" />
+  <file path="Dapper.Tests.Application/Dapper.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb1bc09d-c3a8-45d4-8bb2-1878937a0ccd" />
   <file path="Dapper.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="Dapper.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Dapper.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Dapper.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Dapper.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Dapper.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Dapper.Tests.Domain/Contracts/CustomerSummaryDataContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="Dapper.Tests.Domain/Dapper.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Dapper.Tests.Domain/Entities/AuditLogEntry.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Dapper.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Dapper.Tests.Domain/Entities/DualGeneratedKeyEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Dapper.Tests.Domain/Entities/MixedKeyEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Dapper.Tests.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Dapper.Tests.Domain/Repositories/IAuditLogEntryRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" />
-  <file path="Dapper.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" />
+  <file path="Dapper.Tests.Domain/Contracts/CustomerSummaryDataContract.cs" templateId="Intent.Entities.DataContract" elementId="bcf359f4-cd44-44e5-aa45-8bb73b89a5d0" />
+  <file path="Dapper.Tests.Domain/Dapper.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb483e4e-13e1-40dd-a7b1-dcb079af819b" />
+  <file path="Dapper.Tests.Domain/Entities/AuditLogEntry.cs" templateId="Intent.Entities.DomainEntity" elementId="d9c98cda-d3e7-4a90-8252-0f578fca050d" />
+  <file path="Dapper.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="c16ca4ee-4b33-475b-9e2f-4f2061417308" />
+  <file path="Dapper.Tests.Domain/Entities/DualGeneratedKeyEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="179eed99-dd3f-4e05-87e9-da6193163b94" />
+  <file path="Dapper.Tests.Domain/Entities/MixedKeyEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="094c5cda-36d1-410f-970a-b0f1dcb5d1a1" />
+  <file path="Dapper.Tests.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" elementId="3281c162-3ebf-46cc-96fb-16e09f5f7679" />
+  <file path="Dapper.Tests.Domain/Repositories/IAuditLogEntryRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" elementId="d9c98cda-d3e7-4a90-8252-0f578fca050d" />
+  <file path="Dapper.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" elementId="c16ca4ee-4b33-475b-9e2f-4f2061417308" />
   <file path="Dapper.Tests.Domain/Repositories/IDapperRepository.cs" templateId="Intent.Dapper.RepositoryInterface" />
-  <file path="Dapper.Tests.Domain/Repositories/IDualGeneratedKeyEntityRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" />
-  <file path="Dapper.Tests.Domain/Repositories/IMixedKeyEntityRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" />
-  <file path="Dapper.Tests.Domain/Repositories/IOrderLineRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" />
-  <file path="Dapper.Tests.Infrastructure/Dapper.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Dapper.Tests.Domain/Repositories/IDualGeneratedKeyEntityRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" elementId="179eed99-dd3f-4e05-87e9-da6193163b94" />
+  <file path="Dapper.Tests.Domain/Repositories/IMixedKeyEntityRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" elementId="094c5cda-36d1-410f-970a-b0f1dcb5d1a1" />
+  <file path="Dapper.Tests.Domain/Repositories/IOrderLineRepository.cs" templateId="Intent.Dapper.EntityRepositoryInterface" elementId="3281c162-3ebf-46cc-96fb-16e09f5f7679" />
+  <file path="Dapper.Tests.Infrastructure/Dapper.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="06cd2fb4-9668-4578-9d45-b76b1c90f11d" />
   <file path="Dapper.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Dapper.Tests.Infrastructure/Repositories/AuditLogEntryRepository.cs" templateId="Intent.Dapper.Repository" />
-  <file path="Dapper.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.Dapper.Repository" />
-  <file path="Dapper.Tests.Infrastructure/Repositories/DualGeneratedKeyEntityRepository.cs" templateId="Intent.Dapper.Repository" />
-  <file path="Dapper.Tests.Infrastructure/Repositories/MixedKeyEntityRepository.cs" templateId="Intent.Dapper.Repository" />
-  <file path="Dapper.Tests.Infrastructure/Repositories/OrderLineRepository.cs" templateId="Intent.Dapper.Repository" />
+  <file path="Dapper.Tests.Infrastructure/Repositories/AuditLogEntryRepository.cs" templateId="Intent.Dapper.Repository" elementId="d9c98cda-d3e7-4a90-8252-0f578fca050d" />
+  <file path="Dapper.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.Dapper.Repository" elementId="c16ca4ee-4b33-475b-9e2f-4f2061417308" />
+  <file path="Dapper.Tests.Infrastructure/Repositories/DualGeneratedKeyEntityRepository.cs" templateId="Intent.Dapper.Repository" elementId="179eed99-dd3f-4e05-87e9-da6193163b94" />
+  <file path="Dapper.Tests.Infrastructure/Repositories/MixedKeyEntityRepository.cs" templateId="Intent.Dapper.Repository" elementId="094c5cda-36d1-410f-970a-b0f1dcb5d1a1" />
+  <file path="Dapper.Tests.Infrastructure/Repositories/OrderLineRepository.cs" templateId="Intent.Dapper.Repository" elementId="3281c162-3ebf-46cc-96fb-16e09f5f7679" />
   <file path="Dapper.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.Dapper.RepositoryBase" />
   <file path="Dapper.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Dapper.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

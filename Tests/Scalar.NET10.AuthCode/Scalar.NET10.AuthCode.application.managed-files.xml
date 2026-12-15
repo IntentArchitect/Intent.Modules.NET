@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="5159fdd6-5f13-4cb5-ac2e-3ccabd837119">
   <file path=".agents/skills/application-service-implementation/SKILL.md" templateId="Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="a37cc064-b4ed-42cb-b4c7-5c932fa84321" />
   <file path="Scalar.NET10.AuthCode.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Scalar.NET10.AuthCode.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="Scalar.NET10.AuthCode.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
@@ -9,12 +9,12 @@
   <file path="Scalar.NET10.AuthCode.Api/Filters/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
   <file path="Scalar.NET10.AuthCode.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Scalar.NET10.AuthCode.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Scalar.NET10.AuthCode.Api/Scalar.NET10.AuthCode.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Scalar.NET10.AuthCode.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Scalar.NET10.AuthCode.Api/Scalar.NET10.AuthCode.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8663f379-9ab1-47bd-9412-a5321c0627f6" />
+  <file path="Scalar.NET10.AuthCode.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Scalar.NET10.AuthCode.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Scalar.NET10.AuthCode.Application/Scalar.NET10.AuthCode.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Scalar.NET10.AuthCode.Domain/Scalar.NET10.AuthCode.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Scalar.NET10.AuthCode.Application/Scalar.NET10.AuthCode.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cec9fd3e-b899-4567-b41e-97c99fee2115" />
+  <file path="Scalar.NET10.AuthCode.Domain/Scalar.NET10.AuthCode.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e05d1c22-00c8-400e-bfc3-626c3364653c" />
   <file path="Scalar.NET10.AuthCode.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Scalar.NET10.AuthCode.Infrastructure/Scalar.NET10.AuthCode.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Scalar.NET10.AuthCode.Infrastructure/Scalar.NET10.AuthCode.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a9f67000-8d02-4e3b-b1c0-71d6fb2719ca" />
   <file path="Scalar.NET10.AuthCode.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

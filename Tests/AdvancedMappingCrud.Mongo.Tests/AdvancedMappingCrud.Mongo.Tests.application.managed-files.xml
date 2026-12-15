@@ -7,17 +7,17 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/AdvancedMappingCrudMongo.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/AdvancedMappingCrudMongo.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="83b96862-e1c4-4975-9c2e-11e40f6ff984" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/ExternalDocsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a59451e7-6a59-4de4-812c-ce1c5f74cc0f" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/ExternalDocsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e0248f89-9130-4361-b8c7-9a503f41c697" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="886ccdaf-5bb7-4cbf-ae63-09f7553eb495" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="84361afe-ab91-4078-84df-973851fdeec3" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -28,8 +28,8 @@
   <file path="AdvancedMappingCrudMongo.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AdvancedMappingCrudMongo.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AdvancedMappingCrudMongo.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/AdvancedMappingCrudMongo.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrudMongo.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/AdvancedMappingCrudMongo.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53131bc2-2986-4729-8e52-df872ae93ceb" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -54,98 +54,98 @@
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="65463453-bbdc-44a1-b21d-82b0b3e9c36f" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="65463453-bbdc-44a1-b21d-82b0b3e9c36f" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="65463453-bbdc-44a1-b21d-82b0b3e9c36f" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9c3df837-87ca-45f0-8f55-81a78f801ab0" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9c3df837-87ca-45f0-8f55-81a78f801ab0" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bbf58654-136e-478a-8e6b-b40fd8e5555d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bbf58654-136e-478a-8e6b-b40fd8e5555d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bbf58654-136e-478a-8e6b-b40fd8e5555d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="91103485-80e2-4efe-a77c-48553dfcc3b8" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="91103485-80e2-4efe-a77c-48553dfcc3b8" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="91103485-80e2-4efe-a77c-48553dfcc3b8" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d08bb4d2-0d58-4d54-be05-195b7be4e7a0" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d08bb4d2-0d58-4d54-be05-195b7be4e7a0" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d08bb4d2-0d58-4d54-be05-195b7be4e7a0" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4a8f7652-cc6f-46ab-879c-874adf2c96db" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4a8f7652-cc6f-46ab-879c-874adf2c96db" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4a8f7652-cc6f-46ab-879c-874adf2c96db" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="31cd0ea7-9c25-4ab1-83ce-7a2daccb1d03" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="31cd0ea7-9c25-4ab1-83ce-7a2daccb1d03" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="31cd0ea7-9c25-4ab1-83ce-7a2daccb1d03" />
   <file path="AdvancedMappingCrudMongo.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/ExternalDocDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/ExternalDocDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/AdvancedMappingCrudMongo.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1a0919bd-06c4-477a-b168-d0fecc5a6caa" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1a0919bd-06c4-477a-b168-d0fecc5a6caa" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/CreateExternalDoc/CreateExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1a0919bd-06c4-477a-b168-d0fecc5a6caa" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="55460346-13bc-4b98-b8b7-9802d75b8422" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="55460346-13bc-4b98-b8b7-9802d75b8422" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/DeleteExternalDoc/DeleteExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="55460346-13bc-4b98-b8b7-9802d75b8422" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/ExternalDocDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="72a84450-df6c-49d9-83bb-f98ece15eefe" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/ExternalDocDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="72a84450-df6c-49d9-83bb-f98ece15eefe" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c778b402-2151-4c99-867e-adeede6988ff" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c778b402-2151-4c99-867e-adeede6988ff" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocById/GetExternalDocByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c778b402-2151-4c99-867e-adeede6988ff" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d3f74db7-8fd8-46db-a246-151a1830ea26" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d3f74db7-8fd8-46db-a246-151a1830ea26" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/GetExternalDocs/GetExternalDocsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d3f74db7-8fd8-46db-a246-151a1830ea26" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="344ea5fd-dbb6-4dce-8153-5dc5d2ac56ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="344ea5fd-dbb6-4dce-8153-5dc5d2ac56ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/ExternalDocs/UpdateExternalDoc/UpdateExternalDocCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="344ea5fd-dbb6-4dce-8153-5dc5d2ac56ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="645fba76-3568-40ae-9728-8c09926c3d19" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="645fba76-3568-40ae-9728-8c09926c3d19" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="645fba76-3568-40ae-9728-8c09926c3d19" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="720eb598-bd7e-42cb-84ae-6f3a2f016851" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="720eb598-bd7e-42cb-84ae-6f3a2f016851" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d091ee4a-f54a-467f-95b8-80560dede630" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d091ee4a-f54a-467f-95b8-80560dede630" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d091ee4a-f54a-467f-95b8-80560dede630" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="14d014f4-9eae-4afe-b1fb-a233d2a2940a" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="14d014f4-9eae-4afe-b1fb-a233d2a2940a" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="14d014f4-9eae-4afe-b1fb-a233d2a2940a" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4dc65df6-e4cd-4cb2-87fd-2307519f03c6" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4dc65df6-e4cd-4cb2-87fd-2307519f03c6" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRef/GetOrderByRefQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4dc65df6-e4cd-4cb2-87fd-2307519f03c6" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="de8ac935-f6d9-4c95-a2c8-e18b076f2015" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="de8ac935-f6d9-4c95-a2c8-e18b076f2015" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrderByRefNo/GetOrderByRefNoQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="de8ac935-f6d9-4c95-a2c8-e18b076f2015" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0a3359b8-d665-461b-92a9-c8aef64c5722" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0a3359b8-d665-461b-92a9-c8aef64c5722" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0a3359b8-d665-461b-92a9-c8aef64c5722" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="04beb027-303c-4bd7-8136-dfe4536efb85" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="04beb027-303c-4bd7-8136-dfe4536efb85" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/GetOrdersByRefNo/GetOrdersByRefNoQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="04beb027-303c-4bd7-8136-dfe4536efb85" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="292b5341-7721-4ffe-b00d-378a8dfd14f5" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="292b5341-7721-4ffe-b00d-378a8dfd14f5" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="57f014bc-3ef9-4ee2-b0f1-90d6ee7a2163" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="57f014bc-3ef9-4ee2-b0f1-90d6ee7a2163" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4059a3ca-99ea-4a20-910a-99bf7d91e9a1" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="4059a3ca-99ea-4a20-910a-99bf7d91e9a1" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8c31c79d-83fc-4754-9396-6fa8648fdb54" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/OrderOrderItemProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="8c31c79d-83fc-4754-9396-6fa8648fdb54" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="83c5ee45-ee34-43cc-88af-a70d3f25f223" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="83c5ee45-ee34-43cc-88af-a70d3f25f223" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="83c5ee45-ee34-43cc-88af-a70d3f25f223" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1e21a7de-12f2-4ff8-9fc2-5fa80e3f6611" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Orders/UpdateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1e21a7de-12f2-4ff8-9fc2-5fa80e3f6611" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0d8e367d-fae8-44b9-ab7f-483c64b0f11d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0d8e367d-fae8-44b9-ab7f-483c64b0f11d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0d8e367d-fae8-44b9-ab7f-483c64b0f11d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bc493468-6ae9-4a05-a567-a9404dfd0989" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bc493468-6ae9-4a05-a567-a9404dfd0989" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bc493468-6ae9-4a05-a567-a9404dfd0989" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a636af85-75d1-4ab4-a081-5c2f18283664" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a636af85-75d1-4ab4-a081-5c2f18283664" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a636af85-75d1-4ab4-a081-5c2f18283664" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="73495ee4-25e1-4a78-9a8f-2039fff351ae" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="73495ee4-25e1-4a78-9a8f-2039fff351ae" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="73495ee4-25e1-4a78-9a8f-2039fff351ae" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6cc3c30f-85e4-40c7-9b4b-a9a26690f0dc" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6cc3c30f-85e4-40c7-9b4b-a9a26690f0dc" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b228ba79-3aab-49b7-8c40-aaa177aff0ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b228ba79-3aab-49b7-8c40-aaa177aff0ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b228ba79-3aab-49b7-8c40-aaa177aff0ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/AdvancedMappingCrudMongo.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="89533542-d32d-407b-8bcc-01335dc2afaf" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -153,110 +153,110 @@
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/ExternalDoc.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IExternalDocRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="a45dd931-55a8-4f02-8b91-bd479bd0359e" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/ExternalDoc.cs" templateId="Intent.Entities.DomainEntity" elementId="28874fb1-860d-4952-8441-9631dde3441c" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="2c0155e5-4d44-476b-b481-a3636c578f2d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="55603fbe-1de2-494e-b6f2-3d52ceb78294" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="566bc687-4fd4-4cda-aa03-d3edec8c482e" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a45dd931-55a8-4f02-8b91-bd479bd0359e" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IExternalDocRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="28874fb1-860d-4952-8441-9631dde3441c" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2c0155e5-4d44-476b-b481-a3636c578f2d" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="566bc687-4fd4-4cda-aa03-d3edec8c482e" />
   <file path="AdvancedMappingCrudMongo.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/AdvancedMappingCrudMongo.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/AdvancedMappingCrudMongo.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b891ab0e-cd77-4785-82cf-35b807d40c37" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/CustomerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/ExternalDocMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/CustomerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="a45dd931-55a8-4f02-8b91-bd479bd0359e" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/ExternalDocMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="28874fb1-860d-4952-8441-9631dde3441c" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/OrderMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/ProductMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/OrderMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="2c0155e5-4d44-476b-b481-a3636c578f2d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/Mappings/ProductMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="566bc687-4fd4-4cda-aa03-d3edec8c482e" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/CustomerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/ExternalDocMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/CustomerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="a45dd931-55a8-4f02-8b91-bd479bd0359e" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/ExternalDocMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="28874fb1-860d-4952-8441-9631dde3441c" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/OrderMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/ProductMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/OrderMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="2c0155e5-4d44-476b-b481-a3636c578f2d" />
+  <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Repositories/ProductMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="566bc687-4fd4-4cda-aa03-d3edec8c482e" />
   <file path="AdvancedMappingCrudMongo.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/AdvancedMappingCrudMongo.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/AdvancedMappingCrudMongo.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ab1d20bf-1f89-43fc-a5c0-32921e6d7b65" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/BaseIntegrationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.BaseIntegrationTest" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/GlobalUsings.cs" templateId="Intent.Modules.AspNetCore.IntegrationTesting.Templates.StaticContentTemplateRegistrations.StaticFilesStaticContentTemplateRegistration" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/ExternalDocs/ExternalDocsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/ExternalDocs/IExternalDocsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="a59451e7-6a59-4de4-812c-ce1c5f74cc0f" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="a59451e7-6a59-4de4-812c-ce1c5f74cc0f" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/ExternalDocs/ExternalDocsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="e0248f89-9130-4361-b8c7-9a503f41c697" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/ExternalDocs/IExternalDocsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="e0248f89-9130-4361-b8c7-9a503f41c697" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/HttpClientRequestException.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClientRequestException" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/JsonResponse.cs" templateId="Intent.AspNetCore.IntegrationTesting.JsonResponse" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="886ccdaf-5bb7-4cbf-ae63-09f7553eb495" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="886ccdaf-5bb7-4cbf-ae63-09f7553eb495" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/ProblemDetailsWithErrors.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProblemDetailsWithErrors" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="84361afe-ab91-4078-84df-973851fdeec3" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="84361afe-ab91-4078-84df-973851fdeec3" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/IntegrationTestWebAppFactory.cs" templateId="Intent.AspNetCore.IntegrationTesting.IntegrationTestWebAppFactory" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/MongoDbContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.MongoDbContainerFixture" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/PopulateIdsSpecimenBuilder.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.PopulateIdsSpecimenBuilder" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomersPagedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/CreateExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/DeleteExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/ExternalDocDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/GetExternalDocByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/GetExternalDocsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/UpdateExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByRefNoQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByRefQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrdersByRefNoQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderCustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderOrderItemProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/UpdateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="65463453-bbdc-44a1-b21d-82b0b3e9c36f" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9c3df837-87ca-45f0-8f55-81a78f801ab0" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="bbf58654-136e-478a-8e6b-b40fd8e5555d" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="91103485-80e2-4efe-a77c-48553dfcc3b8" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomersPagedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4a8f7652-cc6f-46ab-879c-874adf2c96db" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="d08bb4d2-0d58-4d54-be05-195b7be4e7a0" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="31cd0ea7-9c25-4ab1-83ce-7a2daccb1d03" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/CreateExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="1a0919bd-06c4-477a-b168-d0fecc5a6caa" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/DeleteExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="55460346-13bc-4b98-b8b7-9802d75b8422" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/ExternalDocDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="72a84450-df6c-49d9-83bb-f98ece15eefe" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/GetExternalDocByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="c778b402-2151-4c99-867e-adeede6988ff" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/GetExternalDocsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="d3f74db7-8fd8-46db-a246-151a1830ea26" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/ExternalDocs/UpdateExternalDocCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="344ea5fd-dbb6-4dce-8153-5dc5d2ac56ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="645fba76-3568-40ae-9728-8c09926c3d19" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="720eb598-bd7e-42cb-84ae-6f3a2f016851" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="d091ee4a-f54a-467f-95b8-80560dede630" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="14d014f4-9eae-4afe-b1fb-a233d2a2940a" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByRefNoQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="de8ac935-f6d9-4c95-a2c8-e18b076f2015" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrderByRefQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4dc65df6-e4cd-4cb2-87fd-2307519f03c6" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrdersByRefNoQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="04beb027-303c-4bd7-8136-dfe4536efb85" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0a3359b8-d665-461b-92a9-c8aef64c5722" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderCustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="292b5341-7721-4ffe-b00d-378a8dfd14f5" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="57f014bc-3ef9-4ee2-b0f1-90d6ee7a2163" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4059a3ca-99ea-4a20-910a-99bf7d91e9a1" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/OrderOrderItemProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="8c31c79d-83fc-4754-9396-6fa8648fdb54" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="83c5ee45-ee34-43cc-88af-a70d3f25f223" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Orders/UpdateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="1e21a7de-12f2-4ff8-9fc2-5fa80e3f6611" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" elementId="9204e067-bdc8-45e7-8970-8a833fdc5253" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0d8e367d-fae8-44b9-ab7f-483c64b0f11d" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="bc493468-6ae9-4a05-a567-a9404dfd0989" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="a636af85-75d1-4ab4-a081-5c2f18283664" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="73495ee4-25e1-4a78-9a8f-2039fff351ae" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="6cc3c30f-85e4-40c7-9b4b-a9a26690f0dc" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b228ba79-3aab-49b7-8c40-aaa177aff0ac" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/SharedContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.SharedContainerFixture" />
   <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/TestDataFactory.cs" deviationsHash="CBB46F6EBDEE4B1E44FCCE5A35080949D8DC99F13D981EB7893C9B4EF9EC75B8" templateId="Intent.AspNetCore.IntegrationTests.CRUD.TestDataFactory" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedTests.cs" deviationsHash="29D42796237680A81A1CB1C1074FA38D01C09A1184279730B6F6648E10A8D116" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/CreateExternalDocTests.cs" deviationsHash="379C36F7E9D61F78A44D86B1AD1DA66E170F95C9A23CCD55FC8D41AB5CE6CB4D" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/DeleteExternalDocTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/GetExternalDocByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/GetExternalDocsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/UpdateExternalDocTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByRefNoTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByRefTests.cs" deviationsHash="B7B6B33B0749438FF0832B2A15FD21655E0476C0493295860D7859BECC2C5E9B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrdersByRefNoTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" deviationsHash="36C38001896AFCB1751ED15E66727DA65FBDB37E9E88C35C327A7BB5BC8030AC" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="65463453-bbdc-44a1-b21d-82b0b3e9c36f" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="bbf58654-136e-478a-8e6b-b40fd8e5555d" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="91103485-80e2-4efe-a77c-48553dfcc3b8" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedTests.cs" deviationsHash="29D42796237680A81A1CB1C1074FA38D01C09A1184279730B6F6648E10A8D116" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4a8f7652-cc6f-46ab-879c-874adf2c96db" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d08bb4d2-0d58-4d54-be05-195b7be4e7a0" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="31cd0ea7-9c25-4ab1-83ce-7a2daccb1d03" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/CreateExternalDocTests.cs" deviationsHash="379C36F7E9D61F78A44D86B1AD1DA66E170F95C9A23CCD55FC8D41AB5CE6CB4D" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="1a0919bd-06c4-477a-b168-d0fecc5a6caa" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/DeleteExternalDocTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="55460346-13bc-4b98-b8b7-9802d75b8422" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/GetExternalDocByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c778b402-2151-4c99-867e-adeede6988ff" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/GetExternalDocsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d3f74db7-8fd8-46db-a246-151a1830ea26" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/ExternalDocs/UpdateExternalDocTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="344ea5fd-dbb6-4dce-8153-5dc5d2ac56ac" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="645fba76-3568-40ae-9728-8c09926c3d19" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d091ee4a-f54a-467f-95b8-80560dede630" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="14d014f4-9eae-4afe-b1fb-a233d2a2940a" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByRefNoTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="de8ac935-f6d9-4c95-a2c8-e18b076f2015" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrderByRefTests.cs" deviationsHash="B7B6B33B0749438FF0832B2A15FD21655E0476C0493295860D7859BECC2C5E9B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4dc65df6-e4cd-4cb2-87fd-2307519f03c6" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrdersByRefNoTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="04beb027-303c-4bd7-8136-dfe4536efb85" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0a3359b8-d665-461b-92a9-c8aef64c5722" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" deviationsHash="36C38001896AFCB1751ED15E66727DA65FBDB37E9E88C35C327A7BB5BC8030AC" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="83c5ee45-ee34-43cc-88af-a70d3f25f223" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0d8e367d-fae8-44b9-ab7f-483c64b0f11d" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="bc493468-6ae9-4a05-a567-a9404dfd0989" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="a636af85-75d1-4ab4-a081-5c2f18283664" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="73495ee4-25e1-4a78-9a8f-2039fff351ae" />
+  <file path="AdvancedMappingCrudMongo.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="b228ba79-3aab-49b7-8c40-aaa177aff0ac" />
   <file path="AdvancedMappingCrudMongo.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

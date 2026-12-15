@@ -7,7 +7,7 @@
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-domain-event-handler/SKILL.md" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="eb182f09-f9c3-462b-b7f8-6ec51138f8d9" />
   <file path="Wolverine.Mapperly.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Wolverine.Mapperly.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Wolverine.Mapperly.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -22,8 +22,8 @@
   <file path="Wolverine.Mapperly.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Wolverine.Mapperly.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Wolverine.Mapperly.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Wolverine.Mapperly.Api/Wolverine.Mapperly.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Wolverine.Mapperly.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Wolverine.Mapperly.Api/Wolverine.Mapperly.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e2c12bdc-0920-4f2c-8861-28c8e858f4f6" />
+  <file path="Wolverine.Mapperly.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Wolverine.Mapperly.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
   <file path="Wolverine.Mapperly.Application/Common/Interfaces/IBypassValidation.cs" templateId="Intent.Application.Wolverine.FluentValidation.BypassValidationInterface" />
   <file path="Wolverine.Mapperly.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.Wolverine.CommandInterface" />
@@ -39,25 +39,25 @@
   <file path="Wolverine.Mapperly.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Wolverine.Mapperly.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Wolverine.Mapperly.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Wolverine.Mapperly.Application/Mappings/Products/ProductDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductById.cs" templateId="Intent.Application.Wolverine.QueryModels" />
-  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductByIdHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" />
-  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductByIdValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
-  <file path="Wolverine.Mapperly.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Wolverine.Mapperly.Application/Wolverine.Mapperly.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.Mapperly.Application/Mappings/Products/ProductDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="11c9ff30-ea73-413d-bc2d-1441b5b85972" />
+  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductById.cs" templateId="Intent.Application.Wolverine.QueryModels" elementId="48430442-0f36-4b2e-acf3-49763500eda9" />
+  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductByIdHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" elementId="48430442-0f36-4b2e-acf3-49763500eda9" />
+  <file path="Wolverine.Mapperly.Application/Products/GetProductById/GetProductByIdValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" elementId="48430442-0f36-4b2e-acf3-49763500eda9" />
+  <file path="Wolverine.Mapperly.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="11c9ff30-ea73-413d-bc2d-1441b5b85972" />
+  <file path="Wolverine.Mapperly.Application/Wolverine.Mapperly.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="016bf62a-59c6-486d-b744-2c5dea083f3e" />
   <file path="Wolverine.Mapperly.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Wolverine.Mapperly.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Wolverine.Mapperly.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Wolverine.Mapperly.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Wolverine.Mapperly.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Wolverine.Mapperly.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Wolverine.Mapperly.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="Wolverine.Mapperly.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="267358c9-bb3d-42d2-8d82-2b04b6356d61" />
   <file path="Wolverine.Mapperly.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Wolverine.Mapperly.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Wolverine.Mapperly.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Wolverine.Mapperly.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="267358c9-bb3d-42d2-8d82-2b04b6356d61" />
   <file path="Wolverine.Mapperly.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Wolverine.Mapperly.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="Wolverine.Mapperly.Domain/Wolverine.Mapperly.Domain.csproj" deviationsHash="B16EFC317A3617A3CC9B01B6AF2D69EB8EF85605DC66F064EA9D0BF7E224FBAB" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.Mapperly.Domain/Wolverine.Mapperly.Domain.csproj" deviationsHash="B16EFC317A3617A3CC9B01B6AF2D69EB8EF85605DC66F064EA9D0BF7E224FBAB" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="63d44aec-e4e5-41a0-bf58-22684286bacc" />
   <file path="Wolverine.Mapperly.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="Wolverine.Mapperly.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Wolverine.Mapperly.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -68,11 +68,11 @@
   <file path="Wolverine.Mapperly.Infrastructure/Dispatch/Middleware/UnitOfWorkMiddleware.cs" templateId="Intent.Application.Wolverine.UnitOfWorkMiddleware" />
   <file path="Wolverine.Mapperly.Infrastructure/Dispatch/Middleware/ValidationMiddleware.cs" templateId="Intent.Application.Wolverine.ValidationMiddleware" />
   <file path="Wolverine.Mapperly.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Wolverine.Mapperly.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Wolverine.Mapperly.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Wolverine.Mapperly.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Wolverine.Mapperly.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Wolverine.Mapperly.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="267358c9-bb3d-42d2-8d82-2b04b6356d61" />
+  <file path="Wolverine.Mapperly.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="267358c9-bb3d-42d2-8d82-2b04b6356d61" />
   <file path="Wolverine.Mapperly.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Wolverine.Mapperly.Infrastructure/Services/DomainEventService.cs" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventService" />
-  <file path="Wolverine.Mapperly.Infrastructure/Wolverine.Mapperly.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.Mapperly.Infrastructure/Wolverine.Mapperly.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e88e1d08-61b6-4118-bc9d-4b20a0918228" />
   <file path="Wolverine.Mapperly.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

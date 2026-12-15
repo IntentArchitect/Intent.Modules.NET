@@ -6,450 +6,450 @@
   <file path="MongoDb.TestApplication.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="MongoDb.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="MongoDb.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/DerivedsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/IdTypeGuidsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/IdTypeOjectIdStrsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/MapperRootsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d99c16c1-4524-4f2c-9b00-0c81b6f0869a" />
+  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e1531427-9a58-4798-a351-cb17dcb8c08e" />
+  <file path="MongoDb.TestApplication.Api/Controllers/CompoundIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0975d0a0-5918-4e88-bb61-5cb50c82a178" />
+  <file path="MongoDb.TestApplication.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="97073e0d-69c1-4a18-8daa-324a8fafa3a7" />
+  <file path="MongoDb.TestApplication.Api/Controllers/DerivedsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="552f959d-ecda-4662-a078-c4ecd958cb1a" />
+  <file path="MongoDb.TestApplication.Api/Controllers/IdTypeGuidsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d5c5a09e-b98c-4cde-974e-aab350200f10" />
+  <file path="MongoDb.TestApplication.Api/Controllers/IdTypeOjectIdStrsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="586b8d05-adad-4590-8240-48130ff4dd78" />
+  <file path="MongoDb.TestApplication.Api/Controllers/MapperRootsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="17123ca5-91f9-4770-b547-69fe3f47627d" />
+  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="076aa47a-69b8-4ff5-8bec-ed1f395652ef" />
+  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="c621678a-7997-4f5b-94b7-c6e30cee016c" />
+  <file path="MongoDb.TestApplication.Api/Controllers/MultikeyIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="93d0943a-36fe-4f75-b2bc-f0f190158395" />
+  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="570be722-456c-4af9-b36c-9ca31eaba0b5" />
+  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="83e5ab97-e5ad-4f8e-bef1-b3bc6ff35bbb" />
+  <file path="MongoDb.TestApplication.Api/Controllers/SingleIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="064a2849-b281-4f99-872b-627c3259f526" />
+  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="efac8d47-6877-486e-a8e6-565c7f208637" />
+  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntityMultiParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e4d4643b-1262-4ed3-bb8c-273bda29e22b" />
+  <file path="MongoDb.TestApplication.Api/Controllers/TextIndexEntitySingleParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7e8c2eef-88de-4b6b-bd72-44d8ae291dd1" />
   <file path="MongoDb.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="MongoDb.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="MongoDb.TestApplication.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MongoDb.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MongoDb.TestApplication.Api/MongoDb.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MongoDb.TestApplication.Api/MongoDb.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="36f5ce7e-0227-40ed-81ec-f52dcb573920" />
   <file path="MongoDb.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MongoDb.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MongoDb.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MongoDb.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MongoDb.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MongoDb.TestApplication.Application/Common/Mappings/IMapFrom.cs" templateId="Intent.Application.AutoMapper.MapFromInterface" />
   <file path="MongoDb.TestApplication.Application/Common/Mappings/MappingProfile.cs" templateId="Intent.Application.AutoMapper.MappingProfile" />
   <file path="MongoDb.TestApplication.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="MongoDb.TestApplication.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
   <file path="MongoDb.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="MongoDb.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="918b58a6-2810-4d34-85bc-b9626fe8cfe7" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="918b58a6-2810-4d34-85bc-b9626fe8cfe7" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c353e78b-9485-4ce6-a78c-3dd8c3310c61" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c353e78b-9485-4ce6-a78c-3dd8c3310c61" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="57b4cc6d-513e-460e-8942-df6bb49c9fb9" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntities/CompoundIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="57b4cc6d-513e-460e-8942-df6bb49c9fb9" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="52a3d86f-01e6-4ec7-aae8-d0c925ef9081" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="52a3d86f-01e6-4ec7-aae8-d0c925ef9081" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="52a3d86f-01e6-4ec7-aae8-d0c925ef9081" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3153450e-5692-4db5-9dbd-71ae919377ae" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3153450e-5692-4db5-9dbd-71ae919377ae" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0548a6ca-520d-4275-adc3-9687c0a68e5e" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0548a6ca-520d-4275-adc3-9687c0a68e5e" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d90d6296-46e1-47b8-af4d-e7c4ee4ffd84" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntityMultiParents/CompoundIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d90d6296-46e1-47b8-af4d-e7c4ee4ffd84" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f7e171fa-dd5e-4d12-9e87-2395e68afeb4" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="f7e171fa-dd5e-4d12-9e87-2395e68afeb4" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f7e171fa-dd5e-4d12-9e87-2395e68afeb4" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="56a571cd-ded6-4124-a909-9de09e0360fc" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="56a571cd-ded6-4124-a909-9de09e0360fc" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="11248d11-a04a-465c-a983-2929191f7678" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="11248d11-a04a-465c-a983-2929191f7678" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="93ade859-d298-465a-9603-29037ce4e412" />
+  <file path="MongoDb.TestApplication.Application/CompoundIndexEntitySingleParents/CompoundIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="93ade859-d298-465a-9603-29037ce4e412" />
   <file path="MongoDb.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c4b1c513-38b4-4f12-97b0-61841643e4c3" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c4b1c513-38b4-4f12-97b0-61841643e4c3" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="13612990-0d94-4212-9743-523511a63ef7" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="13612990-0d94-4212-9743-523511a63ef7" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1b90e7ed-230c-476c-9e55-b70578e00b77" />
+  <file path="MongoDb.TestApplication.Application/DerivedOfTS/DerivedOfTUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1b90e7ed-230c-476c-9e55-b70578e00b77" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5b3a7cc4-d491-4828-b278-2fcb657b1834" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="5b3a7cc4-d491-4828-b278-2fcb657b1834" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="128f5534-4c27-4d04-82f7-a4fae96fb730" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="128f5534-4c27-4d04-82f7-a4fae96fb730" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="be32c58b-0b5c-4158-b0ff-aa35a4c6361a" />
+  <file path="MongoDb.TestApplication.Application/Deriveds/DerivedUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="be32c58b-0b5c-4158-b0ff-aa35a4c6361a" />
   <file path="MongoDb.TestApplication.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/DerivedOfTSService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/DerivedsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/IdTypeGuidsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/IdTypeOjectIdStrsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/MapperRootsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IDerivedOfTSService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IDerivedsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IIdTypeGuidsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IIdTypeOjectIdStrsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IMapperRootsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapAggChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapAggChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapMapMeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapMapMeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperM2MDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperM2MDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MongoDb.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8d80aff7-7ab9-4c98-a84a-06bcb227f96e" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8d80aff7-7ab9-4c98-a84a-06bcb227f96e" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="16499db0-ded9-4923-86ee-369015af5ead" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="16499db0-ded9-4923-86ee-369015af5ead" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b44e6e4e-c386-4dfd-b8c8-38ae9dffde34" />
+  <file path="MongoDb.TestApplication.Application/IdTypeGuids/IdTypeGuidUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b44e6e4e-c386-4dfd-b8c8-38ae9dffde34" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8d0ea138-e311-497b-90c5-b536b9f87b2e" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8d0ea138-e311-497b-90c5-b536b9f87b2e" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="343d0629-d001-4b9b-9e44-b2157cde4406" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="343d0629-d001-4b9b-9e44-b2157cde4406" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="169f49d7-a7f3-469f-868a-40c723ed30ce" />
+  <file path="MongoDb.TestApplication.Application/IdTypeOjectIdStrs/IdTypeOjectIdStrUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="169f49d7-a7f3-469f-868a-40c723ed30ce" />
+  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="d99c16c1-4524-4f2c-9b00-0c81b6f0869a" />
+  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="e1531427-9a58-4798-a351-cb17dcb8c08e" />
+  <file path="MongoDb.TestApplication.Application/Implementation/CompoundIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="0975d0a0-5918-4e88-bb61-5cb50c82a178" />
+  <file path="MongoDb.TestApplication.Application/Implementation/DerivedOfTSService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="97073e0d-69c1-4a18-8daa-324a8fafa3a7" />
+  <file path="MongoDb.TestApplication.Application/Implementation/DerivedsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="552f959d-ecda-4662-a078-c4ecd958cb1a" />
+  <file path="MongoDb.TestApplication.Application/Implementation/IdTypeGuidsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="d5c5a09e-b98c-4cde-974e-aab350200f10" />
+  <file path="MongoDb.TestApplication.Application/Implementation/IdTypeOjectIdStrsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="586b8d05-adad-4590-8240-48130ff4dd78" />
+  <file path="MongoDb.TestApplication.Application/Implementation/MapperRootsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="17123ca5-91f9-4770-b547-69fe3f47627d" />
+  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="076aa47a-69b8-4ff5-8bec-ed1f395652ef" />
+  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="c621678a-7997-4f5b-94b7-c6e30cee016c" />
+  <file path="MongoDb.TestApplication.Application/Implementation/MultikeyIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="93d0943a-36fe-4f75-b2bc-f0f190158395" />
+  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="570be722-456c-4af9-b36c-9ca31eaba0b5" />
+  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="83e5ab97-e5ad-4f8e-bef1-b3bc6ff35bbb" />
+  <file path="MongoDb.TestApplication.Application/Implementation/SingleIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="064a2849-b281-4f99-872b-627c3259f526" />
+  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntitiesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="efac8d47-6877-486e-a8e6-565c7f208637" />
+  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntityMultiParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="e4d4643b-1262-4ed3-bb8c-273bda29e22b" />
+  <file path="MongoDb.TestApplication.Application/Implementation/TextIndexEntitySingleParentsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="7e8c2eef-88de-4b6b-bd72-44d8ae291dd1" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="d99c16c1-4524-4f2c-9b00-0c81b6f0869a" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="e1531427-9a58-4798-a351-cb17dcb8c08e" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ICompoundIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="0975d0a0-5918-4e88-bb61-5cb50c82a178" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IDerivedOfTSService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="97073e0d-69c1-4a18-8daa-324a8fafa3a7" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IDerivedsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="552f959d-ecda-4662-a078-c4ecd958cb1a" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IIdTypeGuidsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="d5c5a09e-b98c-4cde-974e-aab350200f10" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IIdTypeOjectIdStrsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="586b8d05-adad-4590-8240-48130ff4dd78" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IMapperRootsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="17123ca5-91f9-4770-b547-69fe3f47627d" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="076aa47a-69b8-4ff5-8bec-ed1f395652ef" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="c621678a-7997-4f5b-94b7-c6e30cee016c" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/IMultikeyIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="93d0943a-36fe-4f75-b2bc-f0f190158395" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="570be722-456c-4af9-b36c-9ca31eaba0b5" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="83e5ab97-e5ad-4f8e-bef1-b3bc6ff35bbb" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ISingleIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="064a2849-b281-4f99-872b-627c3259f526" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntitiesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="efac8d47-6877-486e-a8e6-565c7f208637" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntityMultiParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="e4d4643b-1262-4ed3-bb8c-273bda29e22b" />
+  <file path="MongoDb.TestApplication.Application/Interfaces/ITextIndexEntitySingleParentsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="7e8c2eef-88de-4b6b-bd72-44d8ae291dd1" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapAggChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="63375f45-a84a-4768-bdc1-1bbf8248fe77" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapAggChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="63375f45-a84a-4768-bdc1-1bbf8248fe77" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapMapMeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3ee4c376-5a9b-478e-94b3-acb3fb4787a9" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapMapMeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="3ee4c376-5a9b-478e-94b3-acb3fb4787a9" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperM2MDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9a6cdc78-cdc2-427c-9d22-1238ae439aae" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperM2MDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9a6cdc78-cdc2-427c-9d22-1238ae439aae" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9b542bb4-83ba-4207-a48f-b25d6e83eb6e" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9b542bb4-83ba-4207-a48f-b25d6e83eb6e" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d7287311-b30d-4d1d-84a7-7431e6a18af6" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d7287311-b30d-4d1d-84a7-7431e6a18af6" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a3e9e887-f0d3-4caa-ad28-7014f6f1ef9d" />
+  <file path="MongoDb.TestApplication.Application/MapperRoots/MapperRootUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="a3e9e887-f0d3-4caa-ad28-7014f6f1ef9d" />
+  <file path="MongoDb.TestApplication.Application/MongoDb.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c5f10692-9990-468a-ad8c-f600cde465cd" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6671596e-7592-4fb0-96dc-88e1606c3616" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="6671596e-7592-4fb0-96dc-88e1606c3616" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="36723404-1a0d-4590-be47-6add5f0be61c" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="36723404-1a0d-4590-be47-6add5f0be61c" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f3fb5691-7332-4193-a648-642d1b240476" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntities/MultikeyIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f3fb5691-7332-4193-a648-642d1b240476" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0939cb68-d0bf-4574-b292-ab512f70cd72" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0939cb68-d0bf-4574-b292-ab512f70cd72" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0939cb68-d0bf-4574-b292-ab512f70cd72" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="586cb3a7-0ddb-48f8-8612-5d4535483aa2" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="586cb3a7-0ddb-48f8-8612-5d4535483aa2" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b3a48df3-25f6-4b98-90b1-ddc3389bfd53" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b3a48df3-25f6-4b98-90b1-ddc3389bfd53" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="de35b1c6-97aa-49df-a73b-1d64b1eae8fe" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntityMultiParents/MultikeyIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="de35b1c6-97aa-49df-a73b-1d64b1eae8fe" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="deca689c-fea9-40cf-865b-661a7f486f70" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="deca689c-fea9-40cf-865b-661a7f486f70" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="deca689c-fea9-40cf-865b-661a7f486f70" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="58068f22-d738-4758-9ba0-f26f53910536" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="58068f22-d738-4758-9ba0-f26f53910536" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bdf34edd-c582-45c7-898e-6b5c837a4c67" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="bdf34edd-c582-45c7-898e-6b5c837a4c67" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0a2ef785-73f7-4c0f-8fa9-3da736492906" />
+  <file path="MongoDb.TestApplication.Application/MultikeyIndexEntitySingleParents/MultikeyIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0a2ef785-73f7-4c0f-8fa9-3da736492906" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2ae2a267-7832-4791-8b6d-15b72fb0d3bf" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="2ae2a267-7832-4791-8b6d-15b72fb0d3bf" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="63543d39-481a-403c-9228-781798c930ac" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="63543d39-481a-403c-9228-781798c930ac" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e8f77801-92e0-4ce4-a3bf-bd57a68aee9b" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntities/SingleIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e8f77801-92e0-4ce4-a3bf-bd57a68aee9b" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a1d9a7a2-32d1-4347-b7b4-774fbd02b557" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a1d9a7a2-32d1-4347-b7b4-774fbd02b557" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="a1d9a7a2-32d1-4347-b7b4-774fbd02b557" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4e0651b3-a18e-4f18-873a-7d53b89bd434" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4e0651b3-a18e-4f18-873a-7d53b89bd434" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f547b8ef-5017-4e85-a600-9bf1bb7630b7" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="f547b8ef-5017-4e85-a600-9bf1bb7630b7" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5ada8931-7d91-45dd-bc65-12b20833328d" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntityMultiParents/SingleIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="5ada8931-7d91-45dd-bc65-12b20833328d" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="11bd0baa-8c06-4624-bbb5-b98debfd9f31" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="11bd0baa-8c06-4624-bbb5-b98debfd9f31" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="11bd0baa-8c06-4624-bbb5-b98debfd9f31" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ec13285b-354a-490f-b4be-8e19c232e1c3" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ec13285b-354a-490f-b4be-8e19c232e1c3" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="323ea5f8-2469-4e1c-8eb3-42a0878cd702" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="323ea5f8-2469-4e1c-8eb3-42a0878cd702" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d86ae495-5c30-48a2-8ca4-884a5ff0a445" />
+  <file path="MongoDb.TestApplication.Application/SingleIndexEntitySingleParents/SingleIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d86ae495-5c30-48a2-8ca4-884a5ff0a445" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0dcd8d87-5d4d-4010-b159-260665f08d21" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="0dcd8d87-5d4d-4010-b159-260665f08d21" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="aa9fd435-ba10-4298-9a3a-3c315d2a1631" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="aa9fd435-ba10-4298-9a3a-3c315d2a1631" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="51dae268-3601-47c2-8f83-4587bfacec92" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntities/TextIndexEntityUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="51dae268-3601-47c2-8f83-4587bfacec92" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b141b94d-ab61-4ebf-bea6-3d9dcd816b54" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b141b94d-ab61-4ebf-bea6-3d9dcd816b54" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b141b94d-ab61-4ebf-bea6-3d9dcd816b54" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="702251d7-618a-4317-a777-107db09ff053" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="702251d7-618a-4317-a777-107db09ff053" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="42759608-020f-4a95-9a07-10f7a1604c19" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="42759608-020f-4a95-9a07-10f7a1604c19" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4c194f01-590c-426f-a482-bfa7705f6ac9" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntityMultiParents/TextIndexEntityMultiParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4c194f01-590c-426f-a482-bfa7705f6ac9" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c53e9ab1-8551-4df6-87b1-6ea3cf194bc4" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c53e9ab1-8551-4df6-87b1-6ea3cf194bc4" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c53e9ab1-8551-4df6-87b1-6ea3cf194bc4" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="48033a62-7ecc-4de6-8254-a7f71d38e573" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="48033a62-7ecc-4de6-8254-a7f71d38e573" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="29438e97-fa60-4723-8c23-cb78b382ea23" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="29438e97-fa60-4723-8c23-cb78b382ea23" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ff610287-4211-40fe-93d2-efe1f679bbbf" />
+  <file path="MongoDb.TestApplication.Application/TextIndexEntitySingleParents/TextIndexEntitySingleParentUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ff610287-4211-40fe-93d2-efe1f679bbbf" />
   <file path="MongoDb.TestApplication.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="MongoDb.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MongoDb.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="MongoDb.TestApplication.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="MongoDb.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MongoDb.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/A_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/A_RequiredComposite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/B_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/B_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/C_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/C_RequireComposite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/D_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/D_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/E_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/E_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/F_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/F_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/G_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/G_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/H_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/H_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/I_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/I_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/J_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/J_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/K_MultipleAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Associations/K_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/BaseTypeOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Collections/CustomCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Collections/CustomCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/IdTypes/IdTypeGuid.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/IdTypes/IdTypeOjectIdStr.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/MapperM2M.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeerAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeerAggMore.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompOptional.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapImplyOptional.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapMapMe.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapPeerCompChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapPeerCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapperRoot.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/AggregateA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/AggregateB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/NestedCompositionA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyGuid.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyInt.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyLong.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManySource.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MongoDb.TestApplication.Domain/MongoDb.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IA_RequiredCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IB_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IB_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IC_RequireCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/ID_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/ID_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IE_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IF_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IF_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IG_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IH_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IH_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/II_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/II_RequiredDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IJ_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IJ_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IK_MultipleAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IK_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/ICustomCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/ICustomCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/IMapperM2MRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/A_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="c6c095da-6d75-4bc1-86be-e656107b2b1f" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/A_RequiredComposite.cs" templateId="Intent.Entities.DomainEntity" elementId="ca234e9b-c7c1-4b6e-b7fa-414325812901" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/B_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="9a3fa555-12fd-4b67-937e-bf35226bab57" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/B_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="33c7e3f9-0c88-4a1a-a6a9-bce6baa0a6cf" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/C_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="47c5fa04-547a-4c67-bbfd-edd89a9b1220" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/C_RequireComposite.cs" templateId="Intent.Entities.DomainEntity" elementId="e1ebc9b5-212a-4787-9c3a-69ab8e709cf1" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/D_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="80cc0805-3ecf-4497-b6be-73cb56cbab61" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/D_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="74631058-b663-4cee-9250-0ebf4b5372ef" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/E_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" elementId="cfae57ce-9dfc-48f0-a059-bafeca9c0f84" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/E_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="47eb4e60-9b41-4b30-a746-fbd9bae5cf2e" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/F_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="177cc203-7e34-407b-91d7-e4a70f5d7ca8" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/F_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="726fb9c5-c68b-473a-94ec-31f79b10e2e9" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/G_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="0f0a61b8-6ef4-4f3d-951e-a97fe5bd35db" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/G_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" elementId="e13b4898-d03a-40a2-88e9-1e00611444df" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/H_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="1e3a68a5-0dcb-43b2-81c7-2b11439183c1" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/H_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="2436173c-3d94-4f52-a2b1-af0dcb4b4467" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/I_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="3db6744f-16bf-4335-b5a2-600e25063d0a" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/I_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="b3545156-21c6-4459-aeb5-21d6c1761bc6" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/J_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="40627943-bca7-433e-946b-2aa46a62abf4" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/J_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="4dbd73d3-e4e5-43f7-a03b-796f03a5e075" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/K_MultipleAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="3c033932-75d2-4042-8e94-ff6e355c0d62" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Associations/K_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="db628487-abe6-48e0-9dcf-86f5311f8bd4" />
+  <file path="MongoDb.TestApplication.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" elementId="3cd1609c-35f1-449e-b083-5cdae7a71924" />
+  <file path="MongoDb.TestApplication.Domain/Entities/BaseTypeOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="5c6c7e1a-f40f-4219-ac21-a952d30a40d4" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Collections/CustomCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" elementId="b4687123-380b-42d6-bcdb-a63ca68e81ee" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Collections/CustomCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" elementId="efffa3ad-2052-4a23-869f-552305e16557" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" elementId="eeec88d3-0df3-4e81-a41a-f591eae1f2c6" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" elementId="7ff1262a-5e95-4ed8-aca1-5955609ff63d" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" elementId="64bdf338-b9fa-4f9e-8bef-c5a0970ab27c" />
+  <file path="MongoDb.TestApplication.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="60ca13ee-526e-4647-a92d-65d99c41a2ef" />
+  <file path="MongoDb.TestApplication.Domain/Entities/IdTypes/IdTypeGuid.cs" templateId="Intent.Entities.DomainEntity" elementId="b6ebb5b4-166f-4d74-81f6-ba36b1512407" />
+  <file path="MongoDb.TestApplication.Domain/Entities/IdTypes/IdTypeOjectIdStr.cs" templateId="Intent.Entities.DomainEntity" elementId="1e3f34eb-5f22-4b21-8ee4-3b978c3c09b9" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="02aa3d49-7f8d-4644-b3a1-6a60dcfc5a58" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="5663a7bd-193c-4619-8cd1-d1778e65b77b" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="b82b9031-b047-4dbf-8532-1fcb5a3ccab8" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="c7f164b6-9b77-4644-80eb-00cf80d72ff5" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/CompoundIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="45fcd780-781f-4c30-bfd1-22f1ef5f2c13" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="ce4ecac5-bb8e-45b8-89da-39102cff41d5" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="6227a520-3099-45e2-b263-d2ca9ce36da1" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="29e9a1bc-4600-40b9-b001-ddb36b6d0e5d" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="df08910f-40a5-4739-894e-b5afab0402bf" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/MultikeyIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="b797073b-c7e0-45b4-a504-f1a0265564d5" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="fc17ff7d-28cf-4859-a4ac-f8ef260de968" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="b66ba3a1-4bc9-47f2-b0ac-819231f82f4c" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="9bbd03ba-31a4-46fd-bbb5-391a0112b4d5" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="ebbbf7c4-5ae8-40d6-82df-5cec478449f5" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/SingleIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="5332ef6b-7a1b-4e41-b411-104132650cc9" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="80d4cb36-05a3-4664-b6ec-c2d0cf6dacaa" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="a836b29b-f28c-4466-8a1c-476e3bdffb5e" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="cd7ae909-e2cc-4b47-8f38-4e3bec054551" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="c089fb39-bc7f-4e10-b13b-ad16db9bb98c" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Indexes/TextIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="c2906918-efaf-41ec-9005-c70656a3ed77" />
+  <file path="MongoDb.TestApplication.Domain/Entities/MapperM2M.cs" templateId="Intent.Entities.DomainEntity" elementId="993d4727-86c5-4488-857a-83310b378be7" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggChild.cs" templateId="Intent.Entities.DomainEntity" elementId="e90f339a-6dae-4683-b9bb-fed0b2f099fe" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeer.cs" templateId="Intent.Entities.DomainEntity" elementId="0e3561f1-b7c1-4d20-89b9-3fabb2f2a79a" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeerAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="e4548a4d-0f5f-45ac-a4eb-51386fc10ec4" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapAggPeerAggMore.cs" templateId="Intent.Entities.DomainEntity" elementId="1f3098de-eb4e-481a-96b4-988fc18fccb7" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompChild.cs" templateId="Intent.Entities.DomainEntity" elementId="cf3f8146-c3e7-4875-9ca6-3305de7d9f31" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="e73bc95d-ce4f-4d18-a5c4-39b70c9e06d0" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapCompOptional.cs" templateId="Intent.Entities.DomainEntity" elementId="3e9e7cdd-c6dd-484a-b716-877f7f20e27e" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapImplyOptional.cs" templateId="Intent.Entities.DomainEntity" elementId="5a0c314c-d6e5-404f-bcc0-1fc1585bc60e" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapMapMe.cs" templateId="Intent.Entities.DomainEntity" elementId="aa1f16ff-9b95-4367-8a3f-06baf5e08cfb" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapPeerCompChild.cs" templateId="Intent.Entities.DomainEntity" elementId="1a15554b-65a1-4416-8904-11ba68d2fd16" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapPeerCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="6d2fd443-3ea0-4a80-a397-11c5363f0660" />
+  <file path="MongoDb.TestApplication.Domain/Entities/Mappings/MapperRoot.cs" templateId="Intent.Entities.DomainEntity" elementId="4a893db3-b806-4922-8dc0-41e37018b0da" />
+  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/AggregateA.cs" templateId="Intent.Entities.DomainEntity" elementId="15a20a84-ba00-4188-8fd1-298e0148b7a2" />
+  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/AggregateB.cs" templateId="Intent.Entities.DomainEntity" elementId="46c3e739-1c7a-4578-8d34-6200a7604df2" />
+  <file path="MongoDb.TestApplication.Domain/Entities/NestedAssociations/NestedCompositionA.cs" templateId="Intent.Entities.DomainEntity" elementId="3d1547cf-95f6-4993-8e48-8a138bd06000" />
+  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyGuid.cs" templateId="Intent.Entities.DomainEntity" elementId="6ccb0885-4c8c-442b-a8db-16decc807a27" />
+  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyInt.cs" templateId="Intent.Entities.DomainEntity" elementId="3ed0cb74-a536-4b05-abaa-a80326017571" />
+  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManyLong.cs" templateId="Intent.Entities.DomainEntity" elementId="f3d2107e-3d47-4974-888f-942fccce8b2f" />
+  <file path="MongoDb.TestApplication.Domain/Entities/ToManyIds/ToManySource.cs" templateId="Intent.Entities.DomainEntity" elementId="699599e1-e321-42d9-a4dd-e42e9eb1a734" />
+  <file path="MongoDb.TestApplication.Domain/MongoDb.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="29141d4a-66e3-4384-a3e6-f67448e4505b" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IA_RequiredCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ca234e9b-c7c1-4b6e-b7fa-414325812901" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IB_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9a3fa555-12fd-4b67-937e-bf35226bab57" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IB_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="33c7e3f9-0c88-4a1a-a6a9-bce6baa0a6cf" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IC_RequireCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e1ebc9b5-212a-4787-9c3a-69ab8e709cf1" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/ID_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="80cc0805-3ecf-4497-b6be-73cb56cbab61" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/ID_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="74631058-b663-4cee-9250-0ebf4b5372ef" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IE_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cfae57ce-9dfc-48f0-a059-bafeca9c0f84" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IF_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="177cc203-7e34-407b-91d7-e4a70f5d7ca8" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IF_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="726fb9c5-c68b-473a-94ec-31f79b10e2e9" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IG_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e13b4898-d03a-40a2-88e9-1e00611444df" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IH_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1e3a68a5-0dcb-43b2-81c7-2b11439183c1" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IH_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2436173c-3d94-4f52-a2b1-af0dcb4b4467" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/II_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3db6744f-16bf-4335-b5a2-600e25063d0a" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/II_RequiredDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b3545156-21c6-4459-aeb5-21d6c1761bc6" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IJ_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="40627943-bca7-433e-946b-2aa46a62abf4" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IJ_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4dbd73d3-e4e5-43f7-a03b-796f03a5e075" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IK_MultipleAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3c033932-75d2-4042-8e94-ff6e355c0d62" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Associations/IK_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="db628487-abe6-48e0-9dcf-86f5311f8bd4" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="eeec88d3-0df3-4e81-a41a-f591eae1f2c6" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7ff1262a-5e95-4ed8-aca1-5955609ff63d" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/ICustomCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b4687123-380b-42d6-bcdb-a63ca68e81ee" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Collections/ICustomCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="efffa3ad-2052-4a23-869f-552305e16557" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="60ca13ee-526e-4647-a92d-65d99c41a2ef" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="64bdf338-b9fa-4f9e-8bef-c5a0970ab27c" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/IMapperM2MRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="993d4727-86c5-4488-857a-83310b378be7" />
   <file path="MongoDb.TestApplication.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="MongoDb.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="MongoDb.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/IdTypes/IIdTypeGuidRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/IdTypes/IIdTypeOjectIdStrRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggChildRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerAggMoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapImplyOptionalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapMapMeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapPeerCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapperRootRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/NestedAssociations/IAggregateARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/NestedAssociations/IAggregateBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="MongoDb.TestApplication.Domain/Repositories/ToManyIds/IToManySourceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/IdTypes/IIdTypeGuidRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b6ebb5b4-166f-4d74-81f6-ba36b1512407" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/IdTypes/IIdTypeOjectIdStrRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1e3f34eb-5f22-4b21-8ee4-3b978c3c09b9" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b82b9031-b047-4dbf-8532-1fcb5a3ccab8" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="02aa3d49-7f8d-4644-b3a1-6a60dcfc5a58" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ICompoundIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="45fcd780-781f-4c30-bfd1-22f1ef5f2c13" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="29e9a1bc-4600-40b9-b001-ddb36b6d0e5d" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ce4ecac5-bb8e-45b8-89da-39102cff41d5" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/IMultikeyIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b797073b-c7e0-45b4-a504-f1a0265564d5" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9bbd03ba-31a4-46fd-bbb5-391a0112b4d5" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fc17ff7d-28cf-4859-a4ac-f8ef260de968" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ISingleIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5332ef6b-7a1b-4e41-b411-104132650cc9" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cd7ae909-e2cc-4b47-8f38-4e3bec054551" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="80d4cb36-05a3-4664-b6ec-c2d0cf6dacaa" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Indexes/ITextIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c2906918-efaf-41ec-9005-c70656a3ed77" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggChildRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e90f339a-6dae-4683-b9bb-fed0b2f099fe" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerAggMoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1f3098de-eb4e-481a-96b4-988fc18fccb7" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e4548a4d-0f5f-45ac-a4eb-51386fc10ec4" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapAggPeerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0e3561f1-b7c1-4d20-89b9-3fabb2f2a79a" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e73bc95d-ce4f-4d18-a5c4-39b70c9e06d0" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapImplyOptionalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5a0c314c-d6e5-404f-bcc0-1fc1585bc60e" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapMapMeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="aa1f16ff-9b95-4367-8a3f-06baf5e08cfb" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapPeerCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6d2fd443-3ea0-4a80-a397-11c5363f0660" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/Mappings/IMapperRootRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4a893db3-b806-4922-8dc0-41e37018b0da" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/NestedAssociations/IAggregateARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="15a20a84-ba00-4188-8fd1-298e0148b7a2" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/NestedAssociations/IAggregateBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="46c3e739-1c7a-4578-8d34-6200a7604df2" />
+  <file path="MongoDb.TestApplication.Domain/Repositories/ToManyIds/IToManySourceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="699599e1-e321-42d9-a4dd-e42e9eb1a734" />
   <file path="MongoDb.TestApplication.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="MongoDb.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="MongoDb.TestApplication.Infrastructure/MongoDb.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/A_RequiredCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/B_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/B_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/C_RequireCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/D_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/D_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/E_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/F_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/F_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/G_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/H_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/H_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/I_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/I_RequiredDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/J_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/J_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/K_MultipleAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/K_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/BaseTypeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/BaseTypeOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/DerivedMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/DerivedOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="MongoDb.TestApplication.Infrastructure/MongoDb.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="63ff75bf-b5a2-463e-9433-17de27f3bb32" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/A_RequiredCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="ca234e9b-c7c1-4b6e-b7fa-414325812901" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/B_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9a3fa555-12fd-4b67-937e-bf35226bab57" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/B_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="33c7e3f9-0c88-4a1a-a6a9-bce6baa0a6cf" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/C_RequireCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e1ebc9b5-212a-4787-9c3a-69ab8e709cf1" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/D_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="80cc0805-3ecf-4497-b6be-73cb56cbab61" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/D_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="74631058-b663-4cee-9250-0ebf4b5372ef" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/E_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="cfae57ce-9dfc-48f0-a059-bafeca9c0f84" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/F_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="177cc203-7e34-407b-91d7-e4a70f5d7ca8" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/F_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="726fb9c5-c68b-473a-94ec-31f79b10e2e9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/G_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e13b4898-d03a-40a2-88e9-1e00611444df" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/H_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1e3a68a5-0dcb-43b2-81c7-2b11439183c1" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/H_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="2436173c-3d94-4f52-a2b1-af0dcb4b4467" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/I_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="3db6744f-16bf-4335-b5a2-600e25063d0a" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/I_RequiredDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b3545156-21c6-4459-aeb5-21d6c1761bc6" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/J_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="40627943-bca7-433e-946b-2aa46a62abf4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/J_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="4dbd73d3-e4e5-43f7-a03b-796f03a5e075" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/K_MultipleAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="3c033932-75d2-4042-8e94-ff6e355c0d62" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Associations/K_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="db628487-abe6-48e0-9dcf-86f5311f8bd4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/BaseTypeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="3cd1609c-35f1-449e-b083-5cdae7a71924" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/BaseTypeOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5c6c7e1a-f40f-4219-ac21-a952d30a40d4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b4687123-380b-42d6-bcdb-a63ca68e81ee" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="efffa3ad-2052-4a23-869f-552305e16557" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="eeec88d3-0df3-4e81-a41a-f591eae1f2c6" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="7ff1262a-5e95-4ed8-aca1-5955609ff63d" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/DerivedMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="64bdf338-b9fa-4f9e-8bef-c5a0970ab27c" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/DerivedOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="60ca13ee-526e-4647-a92d-65d99c41a2ef" />
   <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IdTypes/IdTypeGuidMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IdTypes/IdTypeOjectIdStrMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/MapperM2MMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggChildMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMoreMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapImplyOptionalMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapMapMeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapPeerCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapperRootMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/ToManyIds/ToManySourceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IdTypes/IdTypeGuidMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b6ebb5b4-166f-4d74-81f6-ba36b1512407" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IdTypes/IdTypeOjectIdStrMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1e3f34eb-5f22-4b21-8ee4-3b978c3c09b9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="02aa3d49-7f8d-4644-b3a1-6a60dcfc5a58" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b82b9031-b047-4dbf-8532-1fcb5a3ccab8" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="45fcd780-781f-4c30-bfd1-22f1ef5f2c13" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="ce4ecac5-bb8e-45b8-89da-39102cff41d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="29e9a1bc-4600-40b9-b001-ddb36b6d0e5d" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b797073b-c7e0-45b4-a504-f1a0265564d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="fc17ff7d-28cf-4859-a4ac-f8ef260de968" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9bbd03ba-31a4-46fd-bbb5-391a0112b4d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5332ef6b-7a1b-4e41-b411-104132650cc9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="80d4cb36-05a3-4664-b6ec-c2d0cf6dacaa" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="cd7ae909-e2cc-4b47-8f38-4e3bec054551" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="c2906918-efaf-41ec-9005-c70656a3ed77" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/MapperM2MMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="993d4727-86c5-4488-857a-83310b378be7" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggChildMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e90f339a-6dae-4683-b9bb-fed0b2f099fe" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e4548a4d-0f5f-45ac-a4eb-51386fc10ec4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMoreMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1f3098de-eb4e-481a-96b4-988fc18fccb7" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="0e3561f1-b7c1-4d20-89b9-3fabb2f2a79a" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e73bc95d-ce4f-4d18-a5c4-39b70c9e06d0" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapImplyOptionalMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5a0c314c-d6e5-404f-bcc0-1fc1585bc60e" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapMapMeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="aa1f16ff-9b95-4367-8a3f-06baf5e08cfb" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapPeerCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="6d2fd443-3ea0-4a80-a397-11c5363f0660" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/Mappings/MapperRootMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="4a893db3-b806-4922-8dc0-41e37018b0da" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="15a20a84-ba00-4188-8fd1-298e0148b7a2" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="46c3e739-1c7a-4578-8d34-6200a7604df2" />
+  <file path="MongoDb.TestApplication.Infrastructure/Persistence/Mappings/ToManyIds/ToManySourceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="699599e1-e321-42d9-a4dd-e42e9eb1a734" />
   <file path="MongoDb.TestApplication.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/A_RequiredCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/B_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/B_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/C_RequireCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/D_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/D_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/E_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/F_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/F_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/G_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/H_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/H_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/I_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/I_RequiredDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/J_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/J_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/K_MultipleAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/K_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/CustomCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/CustomCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/DerivedMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/DerivedOfTMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/IdTypes/IdTypeGuidMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/IdTypes/IdTypeOjectIdStrMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/MapperM2MMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggChildMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerAggMoreMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapImplyOptionalMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapMapMeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapPeerCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapperRootMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/A_RequiredCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="ca234e9b-c7c1-4b6e-b7fa-414325812901" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/B_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="9a3fa555-12fd-4b67-937e-bf35226bab57" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/B_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="33c7e3f9-0c88-4a1a-a6a9-bce6baa0a6cf" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/C_RequireCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e1ebc9b5-212a-4787-9c3a-69ab8e709cf1" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/D_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="80cc0805-3ecf-4497-b6be-73cb56cbab61" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/D_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="74631058-b663-4cee-9250-0ebf4b5372ef" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/E_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="cfae57ce-9dfc-48f0-a059-bafeca9c0f84" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/F_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="177cc203-7e34-407b-91d7-e4a70f5d7ca8" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/F_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="726fb9c5-c68b-473a-94ec-31f79b10e2e9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/G_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e13b4898-d03a-40a2-88e9-1e00611444df" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/H_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1e3a68a5-0dcb-43b2-81c7-2b11439183c1" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/H_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="2436173c-3d94-4f52-a2b1-af0dcb4b4467" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/I_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="3db6744f-16bf-4335-b5a2-600e25063d0a" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/I_RequiredDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b3545156-21c6-4459-aeb5-21d6c1761bc6" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/J_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="40627943-bca7-433e-946b-2aa46a62abf4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/J_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="4dbd73d3-e4e5-43f7-a03b-796f03a5e075" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/K_MultipleAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="3c033932-75d2-4042-8e94-ff6e355c0d62" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Associations/K_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="db628487-abe6-48e0-9dcf-86f5311f8bd4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/CustomCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b4687123-380b-42d6-bcdb-a63ca68e81ee" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/CustomCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="efffa3ad-2052-4a23-869f-552305e16557" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="eeec88d3-0df3-4e81-a41a-f591eae1f2c6" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="7ff1262a-5e95-4ed8-aca1-5955609ff63d" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/DerivedMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="64bdf338-b9fa-4f9e-8bef-c5a0970ab27c" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/DerivedOfTMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="60ca13ee-526e-4647-a92d-65d99c41a2ef" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/IdTypes/IdTypeGuidMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b6ebb5b4-166f-4d74-81f6-ba36b1512407" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/IdTypes/IdTypeOjectIdStrMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1e3f34eb-5f22-4b21-8ee4-3b978c3c09b9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="02aa3d49-7f8d-4644-b3a1-6a60dcfc5a58" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b82b9031-b047-4dbf-8532-1fcb5a3ccab8" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/CompoundIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="45fcd780-781f-4c30-bfd1-22f1ef5f2c13" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="ce4ecac5-bb8e-45b8-89da-39102cff41d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="29e9a1bc-4600-40b9-b001-ddb36b6d0e5d" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/MultikeyIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b797073b-c7e0-45b4-a504-f1a0265564d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="fc17ff7d-28cf-4859-a4ac-f8ef260de968" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="9bbd03ba-31a4-46fd-bbb5-391a0112b4d5" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/SingleIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="5332ef6b-7a1b-4e41-b411-104132650cc9" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="80d4cb36-05a3-4664-b6ec-c2d0cf6dacaa" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="cd7ae909-e2cc-4b47-8f38-4e3bec054551" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Indexes/TextIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="c2906918-efaf-41ec-9005-c70656a3ed77" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/MapperM2MMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="993d4727-86c5-4488-857a-83310b378be7" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggChildMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e90f339a-6dae-4683-b9bb-fed0b2f099fe" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e4548a4d-0f5f-45ac-a4eb-51386fc10ec4" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerAggMoreMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1f3098de-eb4e-481a-96b4-988fc18fccb7" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapAggPeerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="0e3561f1-b7c1-4d20-89b9-3fabb2f2a79a" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e73bc95d-ce4f-4d18-a5c4-39b70c9e06d0" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapImplyOptionalMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="5a0c314c-d6e5-404f-bcc0-1fc1585bc60e" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapMapMeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="aa1f16ff-9b95-4367-8a3f-06baf5e08cfb" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapPeerCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="6d2fd443-3ea0-4a80-a397-11c5363f0660" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/Mappings/MapperRootMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="4a893db3-b806-4922-8dc0-41e37018b0da" />
   <file path="MongoDb.TestApplication.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="MongoDb.TestApplication.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/NestedAssociations/AggregateAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/NestedAssociations/AggregateBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="MongoDb.TestApplication.Infrastructure/Repositories/ToManyIds/ToManySourceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/NestedAssociations/AggregateAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="15a20a84-ba00-4188-8fd1-298e0148b7a2" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/NestedAssociations/AggregateBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="46c3e739-1c7a-4578-8d34-6200a7604df2" />
+  <file path="MongoDb.TestApplication.Infrastructure/Repositories/ToManyIds/ToManySourceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="699599e1-e321-42d9-a4dd-e42e9eb1a734" />
   <file path="MongoDb.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

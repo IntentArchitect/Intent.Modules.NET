@@ -4,58 +4,58 @@
   <file path=".agents/skills/domain-entity/SKILL.md" templateId="Intent.Entities.DomainEntitySkill" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Entities.PrivateSetters.MongoDb.Api/Controllers/InvoiceController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Entities.PrivateSetters.MongoDb.Api/Controllers/TagController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Entities.PrivateSetters.MongoDb.Api/Entities.PrivateSetters.MongoDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.PrivateSetters.MongoDb.Api/Controllers/InvoiceController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a73ec8e9-cb37-4274-82c2-e63449e28ab4" />
+  <file path="Entities.PrivateSetters.MongoDb.Api/Controllers/TagController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="006f0a75-21d7-4619-858e-10eac2a2e832" />
+  <file path="Entities.PrivateSetters.MongoDb.Api/Entities.PrivateSetters.MongoDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e46e7457-e8a9-470e-910a-d8342edad72d" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Entities.PrivateSetters.MongoDb.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Entities.PrivateSetters.MongoDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Entities.PrivateSetters.MongoDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Entities.PrivateSetters.MongoDb.Application/Common/Mappings/IMapFrom.cs" templateId="Intent.Application.AutoMapper.MapFromInterface" />
   <file path="Entities.PrivateSetters.MongoDb.Application/Common/Mappings/MappingProfile.cs" templateId="Intent.Application.AutoMapper.MappingProfile" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/CreateInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/CreateInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/CreateTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/CreateInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d889fa4f-2052-424a-bef4-b11d34e614ff" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/CreateInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9e3becde-ef8e-4eaf-850d-cec2fc079936" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/CreateTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="31fd49a4-ceec-45d7-b266-462e8a44c21c" />
   <file path="Entities.PrivateSetters.MongoDb.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/Entities.PrivateSetters.MongoDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/Implementation/InvoiceService.cs" deviationsHash="BD6F36DDCA41A836132F5E09EBD3A27807A834D0FBFA622F4048DD89D02690C5" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/Implementation/TagService.cs" deviationsHash="8B5BF31BDF829B4BB0060DD479EACF06379BD8EF44957E56F3F3DF2BE45AE17C" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/Interfaces/IInvoiceService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/Interfaces/ITagService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/LineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/LineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.MongoDb.Application/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/Entities.PrivateSetters.MongoDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f1637305-56c9-445e-87a0-b2c84e03c56d" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/Implementation/InvoiceService.cs" deviationsHash="BD6F36DDCA41A836132F5E09EBD3A27807A834D0FBFA622F4048DD89D02690C5" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="a73ec8e9-cb37-4274-82c2-e63449e28ab4" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/Implementation/TagService.cs" deviationsHash="8B5BF31BDF829B4BB0060DD479EACF06379BD8EF44957E56F3F3DF2BE45AE17C" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="006f0a75-21d7-4619-858e-10eac2a2e832" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/Interfaces/IInvoiceService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="a73ec8e9-cb37-4274-82c2-e63449e28ab4" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/Interfaces/ITagService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="006f0a75-21d7-4619-858e-10eac2a2e832" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fb818af1-c96e-42b0-948a-b36e7ea0d9a9" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="fb818af1-c96e-42b0-948a-b36e7ea0d9a9" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/LineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b0cffd73-7718-4156-a681-34f6df5d79dd" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/LineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b0cffd73-7718-4156-a681-34f6df5d79dd" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cf76f417-8b08-48ff-9c23-3ab40150aa36" />
+  <file path="Entities.PrivateSetters.MongoDb.Application/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="cf76f417-8b08-48ff-9c23-3ab40150aa36" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Contracts/LineDataContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities.PrivateSetters.MongoDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Invoice.cs" deviationsHash="A9A9523C97609238701ED2335813DB60488D9188BF7F67944CE7C38911C44040" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Line.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Contracts/LineDataContract.cs" templateId="Intent.Entities.DataContract" elementId="724eedae-8b61-4705-9a30-f9a2252a4671" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities.PrivateSetters.MongoDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5894092b-776d-46a6-88eb-ad407fc1a1fd" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Invoice.cs" deviationsHash="A9A9523C97609238701ED2335813DB60488D9188BF7F67944CE7C38911C44040" templateId="Intent.Entities.DomainEntity" elementId="1719967b-12e5-469c-b69d-689abe37aa89" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Line.cs" templateId="Intent.Entities.DomainEntity" elementId="294a9909-f28e-4ea2-973a-099a8db92b0a" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="5172bd1d-95a7-4911-a75d-2b817bc1e16f" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1719967b-12e5-469c-b69d-689abe37aa89" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.PrivateSetters.MongoDb.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5172bd1d-95a7-4911-a75d-2b817bc1e16f" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Entities.PrivateSetters.MongoDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Entities.PrivateSetters.MongoDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d2456abc-2856-441d-a9cc-d62503a92c5b" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/Mappings/InvoiceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/Mappings/TagMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/Mappings/InvoiceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1719967b-12e5-469c-b69d-689abe37aa89" />
+  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/Mappings/TagMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5172bd1d-95a7-4911-a75d-2b817bc1e16f" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/InvoiceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/InvoiceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1719967b-12e5-469c-b69d-689abe37aa89" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
-  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/TagMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="Entities.PrivateSetters.MongoDb.Infrastructure/Repositories/TagMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="5172bd1d-95a7-4911-a75d-2b817bc1e16f" />
   <file path="Entities.PrivateSetters.MongoDb.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

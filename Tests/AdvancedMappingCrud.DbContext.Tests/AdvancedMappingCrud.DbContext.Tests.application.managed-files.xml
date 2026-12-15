@@ -7,18 +7,18 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/AdvancedMappingCrud.DbContext.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/AdvancedMappingCrud.DbContext.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="43bf6301-655c-49fc-b80f-cf91357fb666" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ManyToMany/ProductItemController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ManyToManyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="391bdd9e-55c1-4ccb-881c-981b364d8124" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ManyToMany/ProductItemController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="5a8790be-6f98-40ef-b2dc-0b6b4b775bb2" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ManyToManyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="4af5dcb1-c6b0-48ab-ae99-7b7fdb91afa5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="488aa1b9-6c0e-4b95-8618-784468d93831" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="2262014b-21f6-451e-b3a8-e942df338cc8" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -29,8 +29,8 @@
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/AdvancedMappingCrud.DbContext.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/AdvancedMappingCrud.DbContext.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3c50f867-88d1-419e-8a2e-eed8d12e80f2" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -38,7 +38,7 @@
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Behaviours/UnitOfWorkBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnitOfWorkBehaviour" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.MediatR.FluentValidation.ValidationBehaviour" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" elementId="DefaultConnection" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Interfaces/IBypassPipelineValidation.cs" templateId="Intent.Application.MediatR.FluentValidation.BypassPipelineValidationInterface" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
@@ -57,231 +57,231 @@
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="afa81e09-9a9a-4eba-b2fb-71fe55b392f7" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="afa81e09-9a9a-4eba-b2fb-71fe55b392f7" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="afa81e09-9a9a-4eba-b2fb-71fe55b392f7" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="41cadb21-7365-4c6f-86d5-a70e0f0ced70" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="41cadb21-7365-4c6f-86d5-a70e0f0ced70" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9dbc696c-cc64-48a6-bb67-68455bdf635b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9dbc696c-cc64-48a6-bb67-68455bdf635b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9dbc696c-cc64-48a6-bb67-68455bdf635b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="93112065-4a4c-4cec-b416-2d393bba453c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="93112065-4a4c-4cec-b416-2d393bba453c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="93112065-4a4c-4cec-b416-2d393bba453c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5686b0df-cc1a-45ca-bdd2-af6e592daf4b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5686b0df-cc1a-45ca-bdd2-af6e592daf4b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5686b0df-cc1a-45ca-bdd2-af6e592daf4b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5f44a1f8-4d18-4f1b-aa93-21c80bed2bf3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5f44a1f8-4d18-4f1b-aa93-21c80bed2bf3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5f44a1f8-4d18-4f1b-aa93-21c80bed2bf3" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Implementation/ManyToMany/ProductItemService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Implementation/UsersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Interfaces/ManyToMany/IProductItemService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/NewDTO.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/NewDTOValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/AdvancedMappingCrud.DbContext.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Implementation/ManyToMany/ProductItemService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="5a8790be-6f98-40ef-b2dc-0b6b4b775bb2" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Implementation/UsersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="99f7485c-17b9-45da-8405-1bb5782967be" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Interfaces/IUsersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="99f7485c-17b9-45da-8405-1bb5782967be" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Interfaces/ManyToMany/IProductItemService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="5a8790be-6f98-40ef-b2dc-0b6b4b775bb2" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f67aea78-de61-4693-9b39-28b2d480a627" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f67aea78-de61-4693-9b39-28b2d480a627" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f67aea78-de61-4693-9b39-28b2d480a627" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9a04265f-f64b-45fa-8795-1673a106ddf0" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/CreateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9a04265f-f64b-45fa-8795-1673a106ddf0" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="66cc5cb7-cc0d-4754-9b03-94293213859e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="66cc5cb7-cc0d-4754-9b03-94293213859e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="66cc5cb7-cc0d-4754-9b03-94293213859e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3067c369-ec0a-4bf4-9832-3fdddbb9b147" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/ManyToMany/UpdateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3067c369-ec0a-4bf4-9832-3fdddbb9b147" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/NewDTO.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bb31c368-9bde-43f1-9759-9062216c9ec5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/NewDTOValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="bb31c368-9bde-43f1-9759-9062216c9ec5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5b4e7db9-9874-4299-97bc-5ead37c3f3c1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5b4e7db9-9874-4299-97bc-5ead37c3f3c1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5b4e7db9-9874-4299-97bc-5ead37c3f3c1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="42a62ab2-61bb-41e7-bde7-c4b98e039763" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="42a62ab2-61bb-41e7-bde7-c4b98e039763" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="42a62ab2-61bb-41e7-bde7-c4b98e039763" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="dff1ae3e-53b6-4f35-907e-5c4de76094ac" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="dff1ae3e-53b6-4f35-907e-5c4de76094ac" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="dff1ae3e-53b6-4f35-907e-5c4de76094ac" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c9969d29-2ea6-4e0e-acf5-90fe0095f02a" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c9969d29-2ea6-4e0e-acf5-90fe0095f02a" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c9969d29-2ea6-4e0e-acf5-90fe0095f02a" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f983015b-3214-4ed6-b746-c6c0cdf8ceeb" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f983015b-3214-4ed6-b746-c6c0cdf8ceeb" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f983015b-3214-4ed6-b746-c6c0cdf8ceeb" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="92d5396a-7c58-4fe9-9bdb-5aa19469c580" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="92d5396a-7c58-4fe9-9bdb-5aa19469c580" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="92d5396a-7c58-4fe9-9bdb-5aa19469c580" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cb3cc582-9535-4960-b9a6-1425aab873c6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cb3cc582-9535-4960-b9a6-1425aab873c6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cb3cc582-9535-4960-b9a6-1425aab873c6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="29067751-360c-4e90-97f5-4525288778a1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="29067751-360c-4e90-97f5-4525288778a1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="29067751-360c-4e90-97f5-4525288778a1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b35be41a-8faa-44e5-8277-cb9346f5a876" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b35be41a-8faa-44e5-8277-cb9346f5a876" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9c6cd103-3b9f-4cf8-91fd-9d570518aeef" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9c6cd103-3b9f-4cf8-91fd-9d570518aeef" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f52008d6-97cc-4449-a1a0-c407c8f41524" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f52008d6-97cc-4449-a1a0-c407c8f41524" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f52008d6-97cc-4449-a1a0-c407c8f41524" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1813b685-f8d5-4978-913c-e860832b3ddf" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1813b685-f8d5-4978-913c-e860832b3ddf" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1813b685-f8d5-4978-913c-e860832b3ddf" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d48f3b80-030b-4a99-bdea-4e5c6ef18273" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d48f3b80-030b-4a99-bdea-4e5c6ef18273" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d48f3b80-030b-4a99-bdea-4e5c6ef18273" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f5d8586f-c762-4415-a817-28a9c3594f28" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f5d8586f-c762-4415-a817-28a9c3594f28" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f5d8586f-c762-4415-a817-28a9c3594f28" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="77d43b4c-07e3-4c3b-9d0f-bbf7e768bd62" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="77d43b4c-07e3-4c3b-9d0f-bbf7e768bd62" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="77d43b4c-07e3-4c3b-9d0f-bbf7e768bd62" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cbf873a8-701c-423a-9bda-652ea778bc5d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cbf873a8-701c-423a-9bda-652ea778bc5d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cbf873a8-701c-423a-9bda-652ea778bc5d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="160c182a-cc8f-4f40-a1c8-1d7ffd77bb47" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="160c182a-cc8f-4f40-a1c8-1d7ffd77bb47" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginated/GetProductsPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="160c182a-cc8f-4f40-a1c8-1d7ffd77bb47" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="192e0e88-66c0-4da7-8434-700e3006d32b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="192e0e88-66c0-4da7-8434-700e3006d32b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByName/GetProductsPaginatedByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="192e0e88-66c0-4da7-8434-700e3006d32b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="48e84690-9c37-4663-b2fb-bdb3eab8cb79" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="48e84690-9c37-4663-b2fb-bdb3eab8cb79" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptional/GetProductsPaginatedByNameOptionalQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="48e84690-9c37-4663-b2fb-bdb3eab8cb79" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5879e97f-935c-4c46-863b-c176140d7ab4" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5879e97f-935c-4c46-863b-c176140d7ab4" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameOptionalWithOrder/GetProductsPaginatedByNameOptionalWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5879e97f-935c-4c46-863b-c176140d7ab4" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a32d6794-36bb-4fb1-a4c6-0c6de1f9a825" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a32d6794-36bb-4fb1-a4c6-0c6de1f9a825" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedByNameWithOrder/GetProductsPaginatedByNameWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a32d6794-36bb-4fb1-a4c6-0c6de1f9a825" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7ac5b75f-ff5f-4cc8-9c2b-d284e22d65de" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7ac5b75f-ff5f-4cc8-9c2b-d284e22d65de" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/GetProductsPaginatedWithOrder/GetProductsPaginatedWithOrderQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7ac5b75f-ff5f-4cc8-9c2b-d284e22d65de" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f46645db-5a6a-4031-8ab7-d5ab87a71c56" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="f46645db-5a6a-4031-8ab7-d5ab87a71c56" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="544b6348-f5f7-4cde-ac61-99ac37bfb494" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="544b6348-f5f7-4cde-ac61-99ac37bfb494" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="544b6348-f5f7-4cde-ac61-99ac37bfb494" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="91085527-979f-46df-8e2a-2776b4f291f5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="91085527-979f-46df-8e2a-2776b4f291f5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="729f34cd-d287-40c7-bbe8-19c405970e41" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="729f34cd-d287-40c7-bbe8-19c405970e41" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="13267faa-2141-4646-9ae2-a4aa79d42007" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Application/Users/UserUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="13267faa-2141-4646-9ae2-a4aa79d42007" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/AdvancedMappingCrud.DbContext.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="333ebc43-e65e-482f-9772-db8f55cacfa2" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/ProductItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/Tag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/EntityStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/AdvancedMappingCrud.DbContext.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="bf7282df-6d2e-4c30-86c6-b15c6cac1aca" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="efc7e5ea-e31d-496b-b6a9-5c6bd8f455b3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="b81d7ecf-2c44-4d1e-b66e-dac8f188e39c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/ProductItem.cs" templateId="Intent.Entities.DomainEntity" elementId="419046b5-ab47-41a7-924a-351f962b725e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/ManyToMany/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="0385bd0d-b1a5-41d5-b188-792af953c4e3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="d437a112-210e-4fdf-b8e5-147f14868319" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="cad1c1ca-6438-4a50-9271-c11f3f73bb20" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="49d6ee32-7e2b-4082-85cc-dda03e2eb756" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" elementId="371407a7-2f7c-4745-ab4a-6670a3422c68" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/EntityStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="6e24d900-4e8d-4bf4-ba74-c7273ca45ee0" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="34302a78-e6c1-4834-b38a-d6b1598cd0d6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/AdvancedMappingCrud.DbContext.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3042658d-5472-4c53-95da-0e7a3bde78e2" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/ProductItemConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="efc7e5ea-e31d-496b-b6a9-5c6bd8f455b3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/CategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="b81d7ecf-2c44-4d1e-b66e-dac8f188e39c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/ProductItemConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="419046b5-ab47-41a7-924a-351f962b725e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ManyToMany/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0385bd0d-b1a5-41d5-b188-792af953c4e3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d437a112-210e-4fdf-b8e5-147f14868319" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="49d6ee32-7e2b-4082-85cc-dda03e2eb756" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Persistence/Configurations/UserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="371407a7-2f7c-4745-ab4a-6670a3422c68" />
   <file path="AdvancedMappingCrud.DbContext.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/AdvancedMappingCrud.DbContext.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/AdvancedMappingCrud.DbContext.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d2049e4c-ea02-43c8-9986-8749080e35ec" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/BaseIntegrationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.BaseIntegrationTest" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/EFContainerFixture.cs" deviationsHash="0398FA3C0D76855C8DF279E628B41CDBD4E05BED1EDB8E25C8A39E0656570A66" templateId="Intent.AspNetCore.IntegrationTesting.EFContainerFixture" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/EntityStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/EntityStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" elementId="6e24d900-4e8d-4bf4-ba74-c7273ca45ee0" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/GlobalUsings.cs" templateId="Intent.Modules.AspNetCore.IntegrationTesting.Templates.StaticContentTemplateRegistrations.StaticFilesStaticContentTemplateRegistration" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="391bdd9e-55c1-4ccb-881c-981b364d8124" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="391bdd9e-55c1-4ccb-881c-981b364d8124" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/HttpClientRequestException.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClientRequestException" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/JsonResponse.cs" templateId="Intent.AspNetCore.IntegrationTesting.JsonResponse" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/IManyToManyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/IProductItemService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/ManyToManyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/ProductItemServiceHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/IManyToManyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="4af5dcb1-c6b0-48ab-ae99-7b7fdb91afa5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/IProductItemService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="5a8790be-6f98-40ef-b2dc-0b6b4b775bb2" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/ManyToManyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="4af5dcb1-c6b0-48ab-ae99-7b7fdb91afa5" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ManyToMany/ProductItemServiceHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="5a8790be-6f98-40ef-b2dc-0b6b4b775bb2" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="488aa1b9-6c0e-4b95-8618-784468d93831" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="488aa1b9-6c0e-4b95-8618-784468d93831" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/ProblemDetailsWithErrors.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProblemDetailsWithErrors" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="2262014b-21f6-451e-b3a8-e942df338cc8" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="2262014b-21f6-451e-b3a8-e942df338cc8" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/IntegrationTestWebAppFactory.cs" templateId="Intent.AspNetCore.IntegrationTesting.IntegrationTestWebAppFactory" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/OrderStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/OrderStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" elementId="34302a78-e6c1-4834-b38a-d6b1598cd0d6" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/PopulateIdsSpecimenBuilder.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.PopulateIdsSpecimenBuilder" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/CreateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/DeleteOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/UpdateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameOptionalQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameOptionalWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="afa81e09-9a9a-4eba-b2fb-71fe55b392f7" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="41cadb21-7365-4c6f-86d5-a70e0f0ced70" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9dbc696c-cc64-48a6-bb67-68455bdf635b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="93112065-4a4c-4cec-b416-2d393bba453c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5686b0df-cc1a-45ca-bdd2-af6e592daf4b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5f44a1f8-4d18-4f1b-aa93-21c80bed2bf3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f67aea78-de61-4693-9b39-28b2d480a627" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9a04265f-f64b-45fa-8795-1673a106ddf0" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="66cc5cb7-cc0d-4754-9b03-94293213859e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="3067c369-ec0a-4bf4-9832-3fdddbb9b147" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5b4e7db9-9874-4299-97bc-5ead37c3f3c1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/CreateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="42a62ab2-61bb-41e7-bde7-c4b98e039763" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="dff1ae3e-53b6-4f35-907e-5c4de76094ac" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/DeleteOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="c9969d29-2ea6-4e0e-acf5-90fe0095f02a" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f983015b-3214-4ed6-b746-c6c0cdf8ceeb" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="92d5396a-7c58-4fe9-9bdb-5aa19469c580" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="cb3cc582-9535-4960-b9a6-1425aab873c6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="29067751-360c-4e90-97f5-4525288778a1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b35be41a-8faa-44e5-8277-cb9346f5a876" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9c6cd103-3b9f-4cf8-91fd-9d570518aeef" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f52008d6-97cc-4449-a1a0-c407c8f41524" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Orders/UpdateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="1813b685-f8d5-4978-913c-e860832b3ddf" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" elementId="9204e067-bdc8-45e7-8970-8a833fdc5253" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="d48f3b80-030b-4a99-bdea-4e5c6ef18273" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f5d8586f-c762-4415-a817-28a9c3594f28" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="77d43b4c-07e3-4c3b-9d0f-bbf7e768bd62" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameOptionalQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="48e84690-9c37-4663-b2fb-bdb3eab8cb79" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameOptionalWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5879e97f-935c-4c46-863b-c176140d7ab4" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="192e0e88-66c0-4da7-8434-700e3006d32b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedByNameWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="a32d6794-36bb-4fb1-a4c6-0c6de1f9a825" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="160c182a-cc8f-4f40-a1c8-1d7ffd77bb47" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsPaginatedWithOrderQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7ac5b75f-ff5f-4cc8-9c2b-d284e22d65de" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="cbf873a8-701c-423a-9bda-652ea778bc5d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f46645db-5a6a-4031-8ab7-d5ab87a71c56" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="544b6348-f5f7-4cde-ac61-99ac37bfb494" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/SharedContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.SharedContainerFixture" />
   <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/TestDataFactory.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.TestDataFactory" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ManyToMany/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ManyToMany/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/CreateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/DeleteOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/UpdateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ProductItemService/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ProductItemService/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameOptionalTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameOptionalWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="afa81e09-9a9a-4eba-b2fb-71fe55b392f7" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="9dbc696c-cc64-48a6-bb67-68455bdf635b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="93112065-4a4c-4cec-b416-2d393bba453c" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="5686b0df-cc1a-45ca-bdd2-af6e592daf4b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="5f44a1f8-4d18-4f1b-aa93-21c80bed2bf3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ManyToMany/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="f67aea78-de61-4693-9b39-28b2d480a627" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ManyToMany/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="66cc5cb7-cc0d-4754-9b03-94293213859e" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/CreateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="42a62ab2-61bb-41e7-bde7-c4b98e039763" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="5b4e7db9-9874-4299-97bc-5ead37c3f3c1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/DeleteOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c9969d29-2ea6-4e0e-acf5-90fe0095f02a" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="dff1ae3e-53b6-4f35-907e-5c4de76094ac" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="f983015b-3214-4ed6-b746-c6c0cdf8ceeb" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="92d5396a-7c58-4fe9-9bdb-5aa19469c580" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="cb3cc582-9535-4960-b9a6-1425aab873c6" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="29067751-360c-4e90-97f5-4525288778a1" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/UpdateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="1813b685-f8d5-4978-913c-e860832b3ddf" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="f52008d6-97cc-4449-a1a0-c407c8f41524" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ProductItemService/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="5e3167a4-d71a-475e-99f0-08f0709141a3" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/ProductItemService/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="b09b64db-e167-4e2b-9f6b-03d60507b93d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="d48f3b80-030b-4a99-bdea-4e5c6ef18273" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="f5d8586f-c762-4415-a817-28a9c3594f28" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="77d43b4c-07e3-4c3b-9d0f-bbf7e768bd62" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameOptionalTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="48e84690-9c37-4663-b2fb-bdb3eab8cb79" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameOptionalWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="5879e97f-935c-4c46-863b-c176140d7ab4" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="192e0e88-66c0-4da7-8434-700e3006d32b" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedByNameWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="a32d6794-36bb-4fb1-a4c6-0c6de1f9a825" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="160c182a-cc8f-4f40-a1c8-1d7ffd77bb47" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsPaginatedWithOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7ac5b75f-ff5f-4cc8-9c2b-d284e22d65de" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="cbf873a8-701c-423a-9bda-652ea778bc5d" />
+  <file path="AdvancedMappingCrud.DbContext.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="544b6348-f5f7-4cde-ac61-99ac37bfb494" />
   <file path="AdvancedMappingCrud.DbContext.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

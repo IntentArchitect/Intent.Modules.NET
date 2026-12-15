@@ -10,12 +10,12 @@
   <file path="SwashbuckleSettings.NonNullableMandatory.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SwashbuckleSettings.NonNullableMandatory.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SwashbuckleSettings.NonNullableMandatory.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SwashbuckleSettings.NonNullableMandatory.Api/SwashbuckleSettings.NonNullableMandatory.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.NonNullableMandatory.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SwashbuckleSettings.NonNullableMandatory.Api/SwashbuckleSettings.NonNullableMandatory.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="aff5d001-2e0d-44db-a040-15cd5560480f" />
+  <file path="SwashbuckleSettings.NonNullableMandatory.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SwashbuckleSettings.NonNullableMandatory.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.NonNullableMandatory.Application/SwashbuckleSettings.NonNullableMandatory.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.NonNullableMandatory.Domain/SwashbuckleSettings.NonNullableMandatory.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.NonNullableMandatory.Application/SwashbuckleSettings.NonNullableMandatory.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="caa4da24-b537-4ce4-9838-c99137c5cc96" />
+  <file path="SwashbuckleSettings.NonNullableMandatory.Domain/SwashbuckleSettings.NonNullableMandatory.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5ea8f099-84de-4332-a6d9-3710b4a50b2a" />
   <file path="SwashbuckleSettings.NonNullableMandatory.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.NonNullableMandatory.Infrastructure/SwashbuckleSettings.NonNullableMandatory.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.NonNullableMandatory.Infrastructure/SwashbuckleSettings.NonNullableMandatory.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1d9568a5-958b-4acf-88c0-922483bd8c6f" />
   <file path="SwashbuckleSettings.NonNullableMandatory.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

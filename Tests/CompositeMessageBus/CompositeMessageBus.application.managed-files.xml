@@ -5,8 +5,8 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="CompositeMessageBus.Api/CompositeMessageBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="9a52b04d-64cf-4696-8779-9358623c2e54" />
+  <file path="CompositeMessageBus.Api/CompositeMessageBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9d4cdb1e-63ff-47f8-99fd-8b76d7179dd3" />
   <file path="CompositeMessageBus.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CompositeMessageBus.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CompositeMessageBus.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -22,7 +22,7 @@
   <file path="CompositeMessageBus.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CompositeMessageBus.Api/Services/AzureServiceBusHostedService.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusHostedService" />
   <file path="CompositeMessageBus.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="CompositeMessageBus.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CompositeMessageBus.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CompositeMessageBus.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="CompositeMessageBus.Application/BaseMessage.cs" templateId="Intent.Eventing.Solace.BaseMessage" />
   <file path="CompositeMessageBus.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
@@ -51,59 +51,59 @@
   <file path="CompositeMessageBus.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="CompositeMessageBus.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CompositeMessageBus.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CompositeMessageBus.Application/CompositeMessageBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CompositeMessageBus.Application/CompositeMessageBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="279649e9-5ab3-46a1-bc68-584286db72f3" />
   <file path="CompositeMessageBus.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgAzEvtGridEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgAzSrvBusEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgDaprEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgKafkaEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgMassTEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgNServiceBusEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgQStorageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgSolaceEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgSqsEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgWolverineEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CompositeMessageBus.Application/Test1/Test1Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test1/Test1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test1/Test1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test10/Test10Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test10/Test10CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test10/Test10CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test2/Test2Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test2/Test2CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test2/Test2CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test3/Test3Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test3/Test3CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test3/Test3CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test4/Test4Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test4/Test4CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test4/Test4CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test5/Test5Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test5/Test5CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test5/Test5CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test6/Test6Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test6/Test6CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test6/Test6CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test7/Test7Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test7/Test7CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test7/Test7CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test8/Test8Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test8/Test8CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test8/Test8CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CompositeMessageBus.Application/Test9/Test9Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CompositeMessageBus.Application/Test9/Test9CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CompositeMessageBus.Application/Test9/Test9CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgAzEvtGridEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="424987a5-8420-4bc8-b1b8-98f389eb591d" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgAzSrvBusEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="6e2fdc2b-384e-4ba0-93e4-b8c71160687d" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgDaprEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ffe154a1-a9bb-42f1-b52d-e3bafe501a2b" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgKafkaEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="4faa539c-5e51-4cf8-9e30-06149b23d0a1" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgMassTEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="483c5f36-9211-4fa8-a11b-9fff18b7edea" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgNServiceBusEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="c179f2c2-f534-4e20-8cf2-ae04246cb49f" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgQStorageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f713e216-3dcf-4eea-ac40-9745f73ea17e" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgSolaceEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="c765a546-19ad-49ab-8c3d-271ab11ef610" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgSqsEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1bf87c56-267b-4602-9144-5d0a73e3cc30" />
+  <file path="CompositeMessageBus.Application/IntegrationEvents/MsgWolverineEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="c8a6388d-2782-4847-9219-f21f2be7b508" />
+  <file path="CompositeMessageBus.Application/Test1/Test1Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="75338823-d0d2-407b-87d5-938a391958ff" />
+  <file path="CompositeMessageBus.Application/Test1/Test1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="75338823-d0d2-407b-87d5-938a391958ff" />
+  <file path="CompositeMessageBus.Application/Test1/Test1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="75338823-d0d2-407b-87d5-938a391958ff" />
+  <file path="CompositeMessageBus.Application/Test10/Test10Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="30505355-804b-4ddf-a45a-d26515a93853" />
+  <file path="CompositeMessageBus.Application/Test10/Test10CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="30505355-804b-4ddf-a45a-d26515a93853" />
+  <file path="CompositeMessageBus.Application/Test10/Test10CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="30505355-804b-4ddf-a45a-d26515a93853" />
+  <file path="CompositeMessageBus.Application/Test2/Test2Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e7758bef-9945-4615-ad22-d3c1739e4af6" />
+  <file path="CompositeMessageBus.Application/Test2/Test2CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e7758bef-9945-4615-ad22-d3c1739e4af6" />
+  <file path="CompositeMessageBus.Application/Test2/Test2CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e7758bef-9945-4615-ad22-d3c1739e4af6" />
+  <file path="CompositeMessageBus.Application/Test3/Test3Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="235f99b4-babf-4fd3-9b6d-252816921fef" />
+  <file path="CompositeMessageBus.Application/Test3/Test3CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="235f99b4-babf-4fd3-9b6d-252816921fef" />
+  <file path="CompositeMessageBus.Application/Test3/Test3CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="235f99b4-babf-4fd3-9b6d-252816921fef" />
+  <file path="CompositeMessageBus.Application/Test4/Test4Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="756254e0-53d6-44e2-8ebf-a8df167f5459" />
+  <file path="CompositeMessageBus.Application/Test4/Test4CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="756254e0-53d6-44e2-8ebf-a8df167f5459" />
+  <file path="CompositeMessageBus.Application/Test4/Test4CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="756254e0-53d6-44e2-8ebf-a8df167f5459" />
+  <file path="CompositeMessageBus.Application/Test5/Test5Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="51261088-eb81-4ee5-9412-955439d3b27e" />
+  <file path="CompositeMessageBus.Application/Test5/Test5CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="51261088-eb81-4ee5-9412-955439d3b27e" />
+  <file path="CompositeMessageBus.Application/Test5/Test5CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="51261088-eb81-4ee5-9412-955439d3b27e" />
+  <file path="CompositeMessageBus.Application/Test6/Test6Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b8feda8c-ca38-4dc8-ad71-cc7481f72a24" />
+  <file path="CompositeMessageBus.Application/Test6/Test6CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b8feda8c-ca38-4dc8-ad71-cc7481f72a24" />
+  <file path="CompositeMessageBus.Application/Test6/Test6CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b8feda8c-ca38-4dc8-ad71-cc7481f72a24" />
+  <file path="CompositeMessageBus.Application/Test7/Test7Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="79b48060-7804-4a02-856e-ea09acf7e409" />
+  <file path="CompositeMessageBus.Application/Test7/Test7CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="79b48060-7804-4a02-856e-ea09acf7e409" />
+  <file path="CompositeMessageBus.Application/Test7/Test7CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="79b48060-7804-4a02-856e-ea09acf7e409" />
+  <file path="CompositeMessageBus.Application/Test8/Test8Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="65fd4822-919a-4a5c-ae2f-49d2e081c02b" />
+  <file path="CompositeMessageBus.Application/Test8/Test8CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="65fd4822-919a-4a5c-ae2f-49d2e081c02b" />
+  <file path="CompositeMessageBus.Application/Test8/Test8CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="65fd4822-919a-4a5c-ae2f-49d2e081c02b" />
+  <file path="CompositeMessageBus.Application/Test9/Test9Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9cfdfa3c-7299-44c2-869b-b0bcfcf23332" />
+  <file path="CompositeMessageBus.Application/Test9/Test9CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9cfdfa3c-7299-44c2-869b-b0bcfcf23332" />
+  <file path="CompositeMessageBus.Application/Test9/Test9CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9cfdfa3c-7299-44c2-869b-b0bcfcf23332" />
   <file path="CompositeMessageBus.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CompositeMessageBus.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CompositeMessageBus.Domain/Common/Interfaces/IDaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWorkInterface" />
   <file path="CompositeMessageBus.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CompositeMessageBus.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CompositeMessageBus.Domain/CompositeMessageBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CompositeMessageBus.Domain/CompositeMessageBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="71883157-bdc6-41ec-819e-2acfeda1c513" />
   <file path="CompositeMessageBus.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="CompositeMessageBus.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
   <file path="CompositeMessageBus.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CompositeMessageBus.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CompositeMessageBus.Infrastructure/CompositeMessageBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CompositeMessageBus.Infrastructure/CompositeMessageBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="38b0db06-943d-4535-8c35-78e8ce1b13a1" />
   <file path="CompositeMessageBus.Infrastructure/Configuration/AwsConfiguration.cs" templateId="Intent.Aws.Common.AwsConfiguration" />
   <file path="CompositeMessageBus.Infrastructure/Configuration/AzureEventGridConfiguration.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridConfiguration" />
   <file path="CompositeMessageBus.Infrastructure/Configuration/AzureEventGridPublisherOptions.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridPublisherOptions" />
@@ -172,7 +172,7 @@
   <file path="CompositeMessageBus.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="CompositeMessageBus.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
   <file path="CompositeMessageBus.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="CompositeMessageBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="CompositeMessageBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="CompositeMessageBus.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
   <file path="CompositeMessageBus.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="CompositeMessageBus.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />

@@ -8,7 +8,7 @@
   <file path=".agents/skills/mediator-integration-event-handler/SKILL.md" templateId="Intent.Application.Mediator.IntegrationEventHandlerSkill" />
   <file path=".agents/skills/mediator-query-handler/SKILL.md" templateId="Intent.Application.Mediator.QueryHandlerSkill" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="70bcd548-7ec3-4c92-9c1f-1fe12720a7b7" />
   <file path="TestMediator.Nsb.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="TestMediator.Nsb.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="TestMediator.Nsb.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -23,9 +23,9 @@
   <file path="TestMediator.Nsb.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="TestMediator.Nsb.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TestMediator.Nsb.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="TestMediator.Nsb.Api/TestMediator.Nsb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.Nsb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="TestMediator.Nsb.Application.UnitTests/TestMediator.Nsb.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Nsb.Api/TestMediator.Nsb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f4565cba-a1a3-4116-a030-f1ce3a6b03ef" />
+  <file path="TestMediator.Nsb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="TestMediator.Nsb.Application.UnitTests/TestMediator.Nsb.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f5fed6a6-e7f9-4b2b-a5aa-6783409cd4e8" />
   <file path="TestMediator.Nsb.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="TestMediator.Nsb.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="TestMediator.Nsb.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -42,24 +42,24 @@
   <file path="TestMediator.Nsb.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="TestMediator.Nsb.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="TestMediator.Nsb.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TestMediator.Nsb.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderPlacedEventHandler.cs" deviationsHash="CF9C30A56B5C35733601CB5FF1F9A15EF3EB1952A66C19590D1E1D90DB67AAB1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="TestMediator.Nsb.Application/IntegrationEvents/OrderAcceptedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.Nsb.Application/IntegrationEvents/OrderPlacedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommandHandler.cs" deviationsHash="580D8ABC822C264FA78F349D60FBBBC3173FE03E619F46BD44D81D76E00C5ADA" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Nsb.Application/TestMediator.Nsb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Nsb.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderPlacedEventHandler.cs" deviationsHash="CF9C30A56B5C35733601CB5FF1F9A15EF3EB1952A66C19590D1E1D90DB67AAB1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="a1ff46df-b303-43b2-99bd-3d5063265085" />
+  <file path="TestMediator.Nsb.Application/IntegrationEvents/OrderAcceptedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="403fe9c6-6a2d-4b9b-9915-b576052f8866" />
+  <file path="TestMediator.Nsb.Application/IntegrationEvents/OrderPlacedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="e04cfb9d-6e6e-45b1-b60c-ad165cc0b0e5" />
+  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="7ea88f11-ecbd-4c77-bb0c-0295b756e098" />
+  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommandHandler.cs" deviationsHash="580D8ABC822C264FA78F349D60FBBBC3173FE03E619F46BD44D81D76E00C5ADA" templateId="Intent.Application.Mediator.CommandHandler" elementId="7ea88f11-ecbd-4c77-bb0c-0295b756e098" />
+  <file path="TestMediator.Nsb.Application/Orders/AcceptOrder/AcceptOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="7ea88f11-ecbd-4c77-bb0c-0295b756e098" />
+  <file path="TestMediator.Nsb.Application/TestMediator.Nsb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6d5952dc-8202-4dcd-9f92-2f3e08154229" />
   <file path="TestMediator.Nsb.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TestMediator.Nsb.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="TestMediator.Nsb.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="TestMediator.Nsb.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
   <file path="TestMediator.Nsb.Domain/Common/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="TestMediator.Nsb.Domain/Order.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="TestMediator.Nsb.Domain/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="08397b59-8bbf-46f2-9215-187c4acedda0" />
   <file path="TestMediator.Nsb.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="TestMediator.Nsb.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TestMediator.Nsb.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="08397b59-8bbf-46f2-9215-187c4acedda0" />
   <file path="TestMediator.Nsb.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="TestMediator.Nsb.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="TestMediator.Nsb.Domain/TestMediator.Nsb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Nsb.Domain/TestMediator.Nsb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="67db841b-9dad-492d-b515-936fdfe4ecbd" />
   <file path="TestMediator.Nsb.Infrastructure/Configuration/MediatorConfiguration.cs" templateId="Intent.Application.Mediator.MediatorConfiguration" />
   <file path="TestMediator.Nsb.Infrastructure/Configuration/NServiceBusConfiguration.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusConfiguration" />
   <file path="TestMediator.Nsb.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
@@ -74,10 +74,10 @@
   <file path="TestMediator.Nsb.Infrastructure/Eventing/NServiceBusMessageBus.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageBus" />
   <file path="TestMediator.Nsb.Infrastructure/Eventing/NServiceBusMessageHandler.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageHandler" />
   <file path="TestMediator.Nsb.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="TestMediator.Nsb.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="TestMediator.Nsb.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TestMediator.Nsb.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="TestMediator.Nsb.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="TestMediator.Nsb.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="08397b59-8bbf-46f2-9215-187c4acedda0" />
+  <file path="TestMediator.Nsb.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="08397b59-8bbf-46f2-9215-187c4acedda0" />
   <file path="TestMediator.Nsb.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="TestMediator.Nsb.Infrastructure/TestMediator.Nsb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Nsb.Infrastructure/TestMediator.Nsb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4f67fed9-7b0e-45c5-a7f2-a1dde2eebd48" />
   <file path="TestMediator.Nsb.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

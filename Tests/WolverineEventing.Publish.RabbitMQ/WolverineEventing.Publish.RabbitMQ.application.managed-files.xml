@@ -7,14 +7,14 @@
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="99b196ef-61d6-45bb-b2c3-81746c8ab2a6" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="1380a3f6-2e6d-4725-9a16-91a60caa48a1" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.Publish.RabbitMQ.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Api/WolverineEventing.Publish.RabbitMQ.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application.UnitTests/WolverineEventing.Publish.RabbitMQ.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Api/WolverineEventing.Publish.RabbitMQ.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dbfe1d10-0917-4db9-befc-e888d3ed5729" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application.UnitTests/WolverineEventing.Publish.RabbitMQ.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0073f21b-e53a-4968-b344-bde627a1dd9c" />
   <file path="WolverineEventing.Publish.RabbitMQ.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.Publish.RabbitMQ.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="WolverineEventing.Publish.RabbitMQ.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -45,19 +45,19 @@
   <file path="WolverineEventing.Publish.RabbitMQ.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.Publish.RabbitMQ.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.Publish.RabbitMQ.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationCommands/ProcessOrderCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationEvents/FailingOrderEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationEvents/OrderShippedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Application/WolverineEventing.Publish.RabbitMQ.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationCommands/ProcessOrderCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="39b07f07-4d7f-446f-a5a8-fbd4719d8022" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationEvents/FailingOrderEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5ebb606c-e195-44f1-b81f-5df8a30db34e" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/IntegrationEvents/OrderShippedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="4b63ffda-f315-4277-bf1b-edccbbde45c9" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="e52c6c3d-c2c7-4160-bd16-69bb9879ee2a" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="e52c6c3d-c2c7-4160-bd16-69bb9879ee2a" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/FailOrder/FailOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="e52c6c3d-c2c7-4160-bd16-69bb9879ee2a" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="90972957-08bd-4384-8282-8d2a19611ac3" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="90972957-08bd-4384-8282-8d2a19611ac3" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/RequestOrderProcessing/RequestOrderProcessingCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="90972957-08bd-4384-8282-8d2a19611ac3" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="3dc58890-dcb9-466f-9175-3f6bcaf9d7a4" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="3dc58890-dcb9-466f-9175-3f6bcaf9d7a4" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/Orders/ShipOrder/ShipOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="3dc58890-dcb9-466f-9175-3f6bcaf9d7a4" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Application/WolverineEventing.Publish.RabbitMQ.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7b6b3157-dabf-4554-b27e-67c695f3a9d9" />
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -66,7 +66,7 @@
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.Publish.RabbitMQ.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Domain/WolverineEventing.Publish.RabbitMQ.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Domain/WolverineEventing.Publish.RabbitMQ.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b3046e5d-fe0e-4b83-b9c3-9e7e35f212d3" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -80,8 +80,8 @@
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/WolverineEventing.Publish.RabbitMQ.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Publish.RabbitMQ.Infrastructure/WolverineEventing.Publish.RabbitMQ.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="81efbc5a-e7d8-4a8f-a3c7-af6b1e52a917" />
   <file path="WolverineEventing.Publish.RabbitMQ.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

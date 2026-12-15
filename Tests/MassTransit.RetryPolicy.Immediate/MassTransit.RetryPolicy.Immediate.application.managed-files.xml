@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="b86ee49d-5c65-47b8-ad9b-b99710c799ab">
   <file path="MassTransit.RetryPolicy.Immediate.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="MassTransit.RetryPolicy.Immediate.Api/MassTransit.RetryPolicy.Immediate.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.RetryPolicy.Immediate.Api/MassTransit.RetryPolicy.Immediate.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="27cbcca6-d040-4a6c-a96f-780edf3e1d36" />
   <file path="MassTransit.RetryPolicy.Immediate.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MassTransit.RetryPolicy.Immediate.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MassTransit.RetryPolicy.Immediate.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MassTransit.RetryPolicy.Immediate.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MassTransit.RetryPolicy.Immediate.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MassTransit.RetryPolicy.Immediate.Application/Common/Eventing/IEventBus.cs" templateId="Intent.Eventing.Contracts.EventBusInterface" />
   <file path="MassTransit.RetryPolicy.Immediate.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
-  <file path="MassTransit.RetryPolicy.Immediate.Application/MassTransit.RetryPolicy.Immediate.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransit.RetryPolicy.Immediate.Domain/MassTransit.RetryPolicy.Immediate.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.RetryPolicy.Immediate.Application/MassTransit.RetryPolicy.Immediate.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="56712bb1-92b2-4e46-8289-b5a76121ac06" />
+  <file path="MassTransit.RetryPolicy.Immediate.Domain/MassTransit.RetryPolicy.Immediate.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="58e2a99a-4408-442f-88b7-dac89b87d97b" />
   <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
-  <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/MassTransit.RetryPolicy.Immediate.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.RetryPolicy.Immediate.Infrastructure/MassTransit.RetryPolicy.Immediate.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3cc1c253-5fdd-45e3-a694-3685bf87651b" />
   <file path="MassTransit.RetryPolicy.Immediate.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

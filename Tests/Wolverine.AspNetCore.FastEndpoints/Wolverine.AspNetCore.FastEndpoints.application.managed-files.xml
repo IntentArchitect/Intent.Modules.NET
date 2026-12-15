@@ -7,26 +7,26 @@
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-domain-event-handler/SKILL.md" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="f98c2c04-e71c-4ac0-9b0f-484090132803" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.FastEndpoints.ApiVersioningConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/ExceptionProcessor.cs" templateId="Intent.FastEndpoints.ExceptionProcessorTemplate" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/ChangeProductProductCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/CreateProductCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/GetProductByIdQueryEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/GetProductsQueryEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/UpdateProductPriceCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/ChangeProductProductCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" elementId="f7cea53c-960b-4efa-a662-c20eb4acf416" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/CreateProductCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" elementId="487055a7-80bf-4051-8981-54c40db9970c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/GetProductByIdQueryEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" elementId="2287a7f0-36fe-4e28-950c-5ce1845bf296" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/GetProductsQueryEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" elementId="149034a9-79b2-42e6-8638-db70725488d8" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/Products/UpdateProductPriceCommandEndpoint.cs" templateId="Intent.FastEndpoints.EndpointTemplate" elementId="62e157d0-d24d-4949-abf5-39a176ba7db9" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/FastEndpoints/ResponseTypes/JsonResponse.cs" templateId="Intent.FastEndpoints.JsonResponseTemplate" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Filters/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/Wolverine.AspNetCore.FastEndpoints.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/Wolverine.AspNetCore.FastEndpoints.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d97872ec-fb35-4d66-ad11-00bcd40eecb0" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/Common/Interfaces/IBypassValidation.cs" templateId="Intent.Application.Wolverine.FluentValidation.BypassValidationInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.Wolverine.CommandInterface" />
@@ -42,41 +42,41 @@
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/EventHandlers/GlobalDomainEventHandler.cs" deviationsHash="0741077AA1D9EAD77A4D211927CC0BC946E2E3C264D5135CE13702262E22B5CB" templateId="Intent.Application.Wolverine.DomainEvents.DefaultDomainEventHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/EventHandlers/ProductChangedDomainEventHandler.cs" deviationsHash="9AE9993FC687346397965334CEB801043E02B61E629DA3FFD60715538999B1F5" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Wolverine.AspNetCore.FastEndpoints.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/EventHandlers/GlobalDomainEventHandler.cs" deviationsHash="0741077AA1D9EAD77A4D211927CC0BC946E2E3C264D5135CE13702262E22B5CB" templateId="Intent.Application.Wolverine.DomainEvents.DefaultDomainEventHandler" elementId="134b2f36-eb1d-446b-ba04-0a1b01d7e537" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/EventHandlers/ProductChangedDomainEventHandler.cs" deviationsHash="9AE9993FC687346397965334CEB801043E02B61E629DA3FFD60715538999B1F5" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventHandler" elementId="aa615da3-0001-4599-bdd3-6df8654364d9" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="450197f7-fb40-4b1c-bbe1-daf3e28b9ffd" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="f7cea53c-960b-4efa-a662-c20eb4acf416" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="f7cea53c-960b-4efa-a662-c20eb4acf416" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ChangeProductProduct/ChangeProductProductCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="f7cea53c-960b-4efa-a662-c20eb4acf416" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="487055a7-80bf-4051-8981-54c40db9970c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="487055a7-80bf-4051-8981-54c40db9970c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="487055a7-80bf-4051-8981-54c40db9970c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" elementId="2287a7f0-36fe-4e28-950c-5ce1845bf296" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" elementId="2287a7f0-36fe-4e28-950c-5ce1845bf296" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" elementId="2287a7f0-36fe-4e28-950c-5ce1845bf296" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.Wolverine.QueryModels" elementId="149034a9-79b2-42e6-8638-db70725488d8" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.Wolverine.QueryHandler" elementId="149034a9-79b2-42e6-8638-db70725488d8" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.QueryValidator" elementId="149034a9-79b2-42e6-8638-db70725488d8" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="450197f7-fb40-4b1c-bbe1-daf3e28b9ffd" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="62e157d0-d24d-4949-abf5-39a176ba7db9" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="62e157d0-d24d-4949-abf5-39a176ba7db9" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Products/UpdateProductPrice/UpdateProductPriceCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="62e157d0-d24d-4949-abf5-39a176ba7db9" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Application/Wolverine.AspNetCore.FastEndpoints.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="349f0752-f6d0-4e1a-8049-7b0b26e3f5dc" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Events/GlobalDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Events/ProductChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="b1698db1-9a8a-4b62-8a12-227f17699b0c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Events/GlobalDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="134b2f36-eb1d-446b-ba04-0a1b01d7e537" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Events/ProductChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="d36b4f49-3b98-43bd-a6af-c216275a176f" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b1698db1-9a8a-4b62-8a12-227f17699b0c" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Wolverine.AspNetCore.FastEndpoints.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Domain/Wolverine.AspNetCore.FastEndpoints.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="12483a45-75be-47c8-b21a-5f08ce3a1b3a" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -87,11 +87,11 @@
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Dispatch/Middleware/UnitOfWorkMiddleware.cs" templateId="Intent.Application.Wolverine.UnitOfWorkMiddleware" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Dispatch/Middleware/ValidationMiddleware.cs" templateId="Intent.Application.Wolverine.ValidationMiddleware" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="b1698db1-9a8a-4b62-8a12-227f17699b0c" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="b1698db1-9a8a-4b62-8a12-227f17699b0c" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Services/DomainEventService.cs" templateId="Intent.Application.Wolverine.DomainEvents.DomainEventService" />
-  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Wolverine.AspNetCore.FastEndpoints.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Wolverine.AspNetCore.FastEndpoints.Infrastructure/Wolverine.AspNetCore.FastEndpoints.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2a497152-9952-41f8-a7d7-27dd38022884" />
   <file path="Wolverine.AspNetCore.FastEndpoints.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

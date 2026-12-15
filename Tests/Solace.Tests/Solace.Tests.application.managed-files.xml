@@ -13,9 +13,9 @@
   <file path="Solace.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Solace.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Solace.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Solace.Tests.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Solace.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Solace.Tests.Api/Controllers/PurchasesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Solace.Tests.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="1b256576-d5dc-49ea-a17e-0edf462b0cff" />
+  <file path="Solace.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="548dfe43-7834-4de9-9000-583718ed67e5" />
+  <file path="Solace.Tests.Api/Controllers/PurchasesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="26676775-61c5-4ef8-9373-c69f4db223b7" />
   <file path="Solace.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Solace.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Solace.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -25,26 +25,26 @@
   <file path="Solace.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Solace.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Solace.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Solace.Tests.Api/Solace.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Solace.Tests.Api/Solace.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f52d9a18-55ff-498a-9a2c-7d158098e34a" />
   <file path="Solace.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Solace.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Solace.Tests.Application/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Solace.Tests.Application/Accounts/AccountDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Solace.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Solace.Tests.Application/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="34123f83-f096-4067-8ef0-e99b95f4653d" />
+  <file path="Solace.Tests.Application/Accounts/AccountDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="34123f83-f096-4067-8ef0-e99b95f4653d" />
+  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="cc3cac24-8c07-46cc-8a87-589b4147b13b" />
+  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="cc3cac24-8c07-46cc-8a87-589b4147b13b" />
+  <file path="Solace.Tests.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="cc3cac24-8c07-46cc-8a87-589b4147b13b" />
+  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="aa553eb2-13a4-4ef1-9f61-b9c537ed0181" />
+  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="aa553eb2-13a4-4ef1-9f61-b9c537ed0181" />
+  <file path="Solace.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="aa553eb2-13a4-4ef1-9f61-b9c537ed0181" />
+  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="01b3a05a-46b7-415a-a38f-d4638693b59b" />
+  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="01b3a05a-46b7-415a-a38f-d4638693b59b" />
+  <file path="Solace.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="01b3a05a-46b7-415a-a38f-d4638693b59b" />
+  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="08e79643-960d-46af-9f69-e491904e8493" />
+  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="08e79643-960d-46af-9f69-e491904e8493" />
+  <file path="Solace.Tests.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="08e79643-960d-46af-9f69-e491904e8493" />
+  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="32bef464-a1a5-4f3e-9301-fd677636d293" />
+  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="32bef464-a1a5-4f3e-9301-fd677636d293" />
+  <file path="Solace.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="32bef464-a1a5-4f3e-9301-fd677636d293" />
   <file path="Solace.Tests.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Solace.Tests.Application/BaseMessage.cs" templateId="Intent.Eventing.Solace.BaseMessage" />
   <file path="Solace.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
@@ -73,81 +73,81 @@
   <file path="Solace.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Solace.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Solace.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Customers/CustomerCustomDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Solace.Tests.Application/Customers/CustomerCustomDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Solace.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Solace.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b8339131-1940-4e03-ae26-e6aa0b6c13e1" />
+  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b8339131-1940-4e03-ae26-e6aa0b6c13e1" />
+  <file path="Solace.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b8339131-1940-4e03-ae26-e6aa0b6c13e1" />
+  <file path="Solace.Tests.Application/Customers/CustomerCustomDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="64720ac4-f0c7-44ee-8dd7-c4bfc6e5754e" />
+  <file path="Solace.Tests.Application/Customers/CustomerCustomDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="64720ac4-f0c7-44ee-8dd7-c4bfc6e5754e" />
+  <file path="Solace.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e8a0e03e-3cca-477c-ab17-fe76f23fb2d7" />
+  <file path="Solace.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e8a0e03e-3cca-477c-ab17-fe76f23fb2d7" />
+  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bbf1fa4a-187a-4b99-9f3d-eab54b13aade" />
+  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bbf1fa4a-187a-4b99-9f3d-eab54b13aade" />
+  <file path="Solace.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bbf1fa4a-187a-4b99-9f3d-eab54b13aade" />
+  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="96ac1588-3dd6-4d9e-9813-6418ae5a0ab3" />
+  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="96ac1588-3dd6-4d9e-9813-6418ae5a0ab3" />
+  <file path="Solace.Tests.Application/Customers/GetCustom/GetCustomQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="96ac1588-3dd6-4d9e-9813-6418ae5a0ab3" />
+  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b1feb46d-7690-4366-b187-1d1640fbace7" />
+  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b1feb46d-7690-4366-b187-1d1640fbace7" />
+  <file path="Solace.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b1feb46d-7690-4366-b187-1d1640fbace7" />
+  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cdb4af63-5ee4-4d70-b1ac-a5644ec35bb0" />
+  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cdb4af63-5ee4-4d70-b1ac-a5644ec35bb0" />
+  <file path="Solace.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cdb4af63-5ee4-4d70-b1ac-a5644ec35bb0" />
+  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fc2adc23-9a45-425d-8ebb-dc8c8f5b82ad" />
+  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fc2adc23-9a45-425d-8ebb-dc8c8f5b82ad" />
+  <file path="Solace.Tests.Application/Customers/GetDapper/GetDapperQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fc2adc23-9a45-425d-8ebb-dc8c8f5b82ad" />
+  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d87c26b5-ba9d-4839-b9aa-623c826a21d1" />
+  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d87c26b5-ba9d-4839-b9aa-623c826a21d1" />
+  <file path="Solace.Tests.Application/Customers/GetEFSql/GetEFSqlQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d87c26b5-ba9d-4839-b9aa-623c826a21d1" />
+  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9c8e3119-431d-4b46-a8df-68b06bec11d6" />
+  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9c8e3119-431d-4b46-a8df-68b06bec11d6" />
+  <file path="Solace.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9c8e3119-431d-4b46-a8df-68b06bec11d6" />
   <file path="Solace.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Solace.Tests.Application/IntegrationCommands/CreateLedger.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="Solace.Tests.Application/IntegrationCommands/NotMappedIC.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="Solace.Tests.Application/IntegrationCommands/PurchaseCreated.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="Solace.Tests.Application/IntegrationEvents/AccountCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Solace.Tests.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Solace.Tests.Application/IntegrationEvents/EventHandlers/Customers/CustomerCreatedHandler.cs" deviationsHash="34B83A65B64F8F7CC9F29FE82C740553DB19E658A5F867594B23B7865B984336" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Solace.Tests.Application/IntegrationEvents/EventHandlers/GeneralHandler.cs" deviationsHash="CD046D955634FB6876B842DF524A9AE609085A4884A47E2E6CE1A971F4EC34F0" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Solace.Tests.Application/IntegrationEvents/NotMappedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Solace.Tests.Application/Purchases/PurchaseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Solace.Tests.Application/Purchases/PurchaseDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Solace.Tests.Application/Solace.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Solace.Tests.Application/IntegrationCommands/CreateLedger.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="5ed061ef-88e6-4ecf-97c7-031c0277bbcc" />
+  <file path="Solace.Tests.Application/IntegrationCommands/NotMappedIC.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="f9f36366-c8df-48e9-a7df-394b9b3690d4" />
+  <file path="Solace.Tests.Application/IntegrationCommands/PurchaseCreated.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="5224d5a1-43a0-4b24-b287-4782cdb758ea" />
+  <file path="Solace.Tests.Application/IntegrationEvents/AccountCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1a30b1aa-5823-4810-9a23-302393d7d278" />
+  <file path="Solace.Tests.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5cc60622-97d5-4361-92c6-0fe2d7824e31" />
+  <file path="Solace.Tests.Application/IntegrationEvents/EventHandlers/Customers/CustomerCreatedHandler.cs" deviationsHash="34B83A65B64F8F7CC9F29FE82C740553DB19E658A5F867594B23B7865B984336" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="c22e8240-e744-4522-b39a-03e707054765" />
+  <file path="Solace.Tests.Application/IntegrationEvents/EventHandlers/GeneralHandler.cs" deviationsHash="CD046D955634FB6876B842DF524A9AE609085A4884A47E2E6CE1A971F4EC34F0" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="8912ca43-636f-429f-ae4e-bba36cca0173" />
+  <file path="Solace.Tests.Application/IntegrationEvents/NotMappedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="d2626e01-4def-4b32-9ba5-7b91fb0c9b23" />
+  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="11877fad-05ce-4655-92c8-d52c8480fad9" />
+  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="11877fad-05ce-4655-92c8-d52c8480fad9" />
+  <file path="Solace.Tests.Application/NotMapped/NotMappedTest/NotMappedTestCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="11877fad-05ce-4655-92c8-d52c8480fad9" />
+  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="dc6eaa4a-8f90-4916-b907-bd00678f1d5d" />
+  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="dc6eaa4a-8f90-4916-b907-bd00678f1d5d" />
+  <file path="Solace.Tests.Application/Purchases/CreatePurchase/CreatePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="dc6eaa4a-8f90-4916-b907-bd00678f1d5d" />
+  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c56117a5-ba0b-4f2c-bbd2-4cc437329dd8" />
+  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c56117a5-ba0b-4f2c-bbd2-4cc437329dd8" />
+  <file path="Solace.Tests.Application/Purchases/DeletePurchase/DeletePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c56117a5-ba0b-4f2c-bbd2-4cc437329dd8" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7e76b8fa-5bd2-483c-921d-bc33362f71e1" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7e76b8fa-5bd2-483c-921d-bc33362f71e1" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchaseById/GetPurchaseByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7e76b8fa-5bd2-483c-921d-bc33362f71e1" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8e0854ae-e5b2-4a84-89d2-776ae959b35f" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8e0854ae-e5b2-4a84-89d2-776ae959b35f" />
+  <file path="Solace.Tests.Application/Purchases/GetPurchases/GetPurchasesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8e0854ae-e5b2-4a84-89d2-776ae959b35f" />
+  <file path="Solace.Tests.Application/Purchases/PurchaseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5710eb4b-5211-4b67-9742-71a864c93061" />
+  <file path="Solace.Tests.Application/Purchases/PurchaseDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5710eb4b-5211-4b67-9742-71a864c93061" />
+  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b2f2173c-255e-4b81-86e4-f8f4c6a5e468" />
+  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b2f2173c-255e-4b81-86e4-f8f4c6a5e468" />
+  <file path="Solace.Tests.Application/Purchases/UpdatePurchase/UpdatePurchaseCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b2f2173c-255e-4b81-86e4-f8f4c6a5e468" />
+  <file path="Solace.Tests.Application/Solace.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b20a2672-f0fe-41aa-ab40-6e220d530595" />
   <file path="Solace.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Solace.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Solace.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Solace.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Solace.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Solace.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Solace.Tests.Domain/Contracts/CustomerCustom.cs" templateId="Intent.Entities.DataContract" />
-  <file path="Solace.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Solace.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Solace.Tests.Domain/Entities/Purchase.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Solace.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Solace.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Solace.Tests.Domain/Contracts/CustomerCustom.cs" templateId="Intent.Entities.DataContract" elementId="701df9ed-578e-4a3a-9b4b-664397aa0d54" />
+  <file path="Solace.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" elementId="456da770-d09e-4079-b15b-bf4744cd8bf6" />
+  <file path="Solace.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="add7afb7-e3ce-4b1d-a0fc-31296f8cb518" />
+  <file path="Solace.Tests.Domain/Entities/Purchase.cs" templateId="Intent.Entities.DomainEntity" elementId="7f1d4f99-16d0-4b8f-bc1e-987f800de505" />
+  <file path="Solace.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="456da770-d09e-4079-b15b-bf4744cd8bf6" />
+  <file path="Solace.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="add7afb7-e3ce-4b1d-a0fc-31296f8cb518" />
   <file path="Solace.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Solace.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Solace.Tests.Domain/Repositories/IPurchaseRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Solace.Tests.Domain/Repositories/IPurchaseRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7f1d4f99-16d0-4b8f-bc1e-987f800de505" />
   <file path="Solace.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Solace.Tests.Domain/Solace.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Solace.Tests.Domain/Solace.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="948c12f7-d770-482e-b29a-9444a6e0316b" />
   <file path="Solace.Tests.Infrastructure/Configuration/SolaceConfiguration.cs" templateId="Intent.Eventing.Solace.SolaceConfiguration" />
   <file path="Solace.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Solace.Tests.Infrastructure/Eventing/BaseMessageConverter.cs" templateId="Intent.Eventing.Solace.BaseMessageConverter" />
@@ -160,15 +160,15 @@
   <file path="Solace.Tests.Infrastructure/Eventing/SolaceEventDispatcher.cs" templateId="Intent.Eventing.Solace.SolaceEventDispatcher" />
   <file path="Solace.Tests.Infrastructure/Eventing/SolaceMessageBus.cs" templateId="Intent.Eventing.Solace.SolaceMessageBus" />
   <file path="Solace.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Solace.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/PurchaseConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Solace.Tests.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Solace.Tests.Infrastructure/Repositories/CustomerRepository.cs" deviationsHash="ABE90C4BFEADD40B843CB2D4FAD2DA8AC7721D1C11843B52C87C78DAA293A47F" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Solace.Tests.Infrastructure/Repositories/PurchaseRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Solace.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="456da770-d09e-4079-b15b-bf4744cd8bf6" />
+  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="add7afb7-e3ce-4b1d-a0fc-31296f8cb518" />
+  <file path="Solace.Tests.Infrastructure/Persistence/Configurations/PurchaseConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="7f1d4f99-16d0-4b8f-bc1e-987f800de505" />
+  <file path="Solace.Tests.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="456da770-d09e-4079-b15b-bf4744cd8bf6" />
+  <file path="Solace.Tests.Infrastructure/Repositories/CustomerRepository.cs" deviationsHash="ABE90C4BFEADD40B843CB2D4FAD2DA8AC7721D1C11843B52C87C78DAA293A47F" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="add7afb7-e3ce-4b1d-a0fc-31296f8cb518" />
+  <file path="Solace.Tests.Infrastructure/Repositories/PurchaseRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="7f1d4f99-16d0-4b8f-bc1e-987f800de505" />
   <file path="Solace.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Solace.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="Solace.Tests.Infrastructure/Solace.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Solace.Tests.Infrastructure/Solace.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="09a258ac-0d55-4b5b-b63d-9aa3cc8afa0e" />
   <file path="Solace.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

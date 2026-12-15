@@ -35,8 +35,8 @@
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/mudblazor-ux-theme-sync/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate" />
   <file path=".agents/skills/updating-styling/SKILL.md" templateId="Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="BlazorServerTests.Api/BlazorServerTests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="bc592eaf-b7b7-4bb0-a6af-4701984b6c64" />
+  <file path="BlazorServerTests.Api/BlazorServerTests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="23d60d6c-b9c2-47d2-9962-2107504028e2" />
   <file path="BlazorServerTests.Api/Common/AspNetCoreIdentityAuthServiceConcrete.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AspNetCoreIdentityAuthServiceConcreteTemplate" />
   <file path="BlazorServerTests.Api/Common/IAuthService.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AuthServiceInterfaceTemplate" />
   <file path="BlazorServerTests.Api/Common/ServerAuthorizationMessageHandler.cs" templateId="Intent.Blazor.Authentication.Templates.Server.ServerAuthorizationMessageHandlerTemplate" />
@@ -45,99 +45,99 @@
   <file path="BlazorServerTests.Api/Components/Account/IdentityRedirectManager.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRedirectManagerTemplate" />
   <file path="BlazorServerTests.Api/Components/Account/IdentityRevalidatingAuthenticationStateProvider.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRevalidatingAuthenticationStateProviderTemplate" />
   <file path="BlazorServerTests.Api/Components/Account/IdentityUserAccessor.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityUserAccessorTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/AccessDenied.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/AccessDenied.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailChange.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailChange.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ExternalLogin.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ExternalLogin.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordConfirmation.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidPasswordReset.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidPasswordReset.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidUser.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidUser.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Lockout.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Lockout.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWith2fa.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWith2fa.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWithRecoveryCode.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWithRecoveryCode.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ChangePassword.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ChangePassword.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/DeletePersonalData.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/DeletePersonalData.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Disable2fa.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Disable2fa.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Email.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Email.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/EnableAuthenticator.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/EnableAuthenticator.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ExternalLogins.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ExternalLogins.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/GenerateRecoveryCodes.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/GenerateRecoveryCodes.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Index.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Index.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/PersonalData.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/PersonalData.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ResetAuthenticator.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ResetAuthenticator.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/SetPassword.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/SetPassword.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/TwoFactorAuthentication.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/TwoFactorAuthentication.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/AccessDenied.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="8dc87e18-c2ee-4239-b877-b4a3a8adae0f" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/AccessDenied.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="8dc87e18-c2ee-4239-b877-b4a3a8adae0f" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailChange.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="b43b90a7-1a36-42a5-861b-c3cd118e1cd2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailChange.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="b43b90a7-1a36-42a5-861b-c3cd118e1cd2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="29f3a452-1c32-47f2-90f7-b247ef01002b" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ConfirmEmailIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="29f3a452-1c32-47f2-90f7-b247ef01002b" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ExternalLogin.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="e7809b4f-fc29-45e0-ad91-0b447b56c2a4" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ExternalLogin.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="e7809b4f-fc29-45e0-ad91-0b447b56c2a4" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="b30b6770-ede2-4377-819f-3dd6d50b7d47" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordConfirmation.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="b30b6770-ede2-4377-819f-3dd6d50b7d47" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="fb0cf6fb-c45b-48f2-bdad-aa97c4096154" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ForgotPasswordIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="fb0cf6fb-c45b-48f2-bdad-aa97c4096154" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidPasswordReset.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="2b46ee23-0639-4e08-8b70-d94f851f6cca" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidPasswordReset.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="2b46ee23-0639-4e08-8b70-d94f851f6cca" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidUser.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="56d52bd7-8ed9-4e2b-bc26-e98a1b4cf6b7" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/InvalidUser.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="56d52bd7-8ed9-4e2b-bc26-e98a1b4cf6b7" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Lockout.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="2975d22c-7950-423b-81b0-50f8b40c5cc2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Lockout.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="2975d22c-7950-423b-81b0-50f8b40c5cc2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="479e1a28-df9e-4c7a-a0b1-0292f62fb1d0" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="479e1a28-df9e-4c7a-a0b1-0292f62fb1d0" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWith2fa.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="58dc353a-0fc8-4a03-bbc4-e162e7bfa3ba" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWith2fa.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="58dc353a-0fc8-4a03-bbc4-e162e7bfa3ba" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWithRecoveryCode.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="01a60b05-4dfb-4953-aad2-e4d99bd35e25" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/LoginWithRecoveryCode.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="01a60b05-4dfb-4953-aad2-e4d99bd35e25" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ChangePassword.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="ee379a12-0dd7-48d1-9462-0f69a841121e" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ChangePassword.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="ee379a12-0dd7-48d1-9462-0f69a841121e" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/DeletePersonalData.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="d7373d84-448e-48df-824e-011cab9d11ec" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/DeletePersonalData.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="d7373d84-448e-48df-824e-011cab9d11ec" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Disable2fa.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="a988328a-97f7-4908-bffe-b8ce354ff055" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Disable2fa.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="a988328a-97f7-4908-bffe-b8ce354ff055" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Email.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="cc311f01-8b3a-4a77-bbf7-9dd1b2076eb1" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Email.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="cc311f01-8b3a-4a77-bbf7-9dd1b2076eb1" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/EnableAuthenticator.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="16fbbb7f-2a92-4644-a6cd-f0bd7ec17132" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/EnableAuthenticator.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="16fbbb7f-2a92-4644-a6cd-f0bd7ec17132" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ExternalLogins.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="3e4f7e9b-7370-4152-a4bf-0169ac86e580" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ExternalLogins.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="3e4f7e9b-7370-4152-a4bf-0169ac86e580" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/GenerateRecoveryCodes.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="da3c77c6-d52f-4716-b4b5-35b621aa778d" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/GenerateRecoveryCodes.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="da3c77c6-d52f-4716-b4b5-35b621aa778d" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Index.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="a3c065a6-2e2b-4f15-aa61-25b2648634b1" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/Index.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="a3c065a6-2e2b-4f15-aa61-25b2648634b1" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/PersonalData.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="94bd0324-a345-48f4-905e-0b999640f4be" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/PersonalData.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="94bd0324-a345-48f4-905e-0b999640f4be" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ResetAuthenticator.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="3cc6aafb-ebd8-4b23-b591-fb53177597ed" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/ResetAuthenticator.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="3cc6aafb-ebd8-4b23-b591-fb53177597ed" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/SetPassword.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="443e4562-412e-4fa3-a8a1-454a6f087152" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/SetPassword.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="443e4562-412e-4fa3-a8a1-454a6f087152" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/TwoFactorAuthentication.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="85452978-d907-4d81-a7f9-8dfaa5416e1a" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/TwoFactorAuthentication.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="85452978-d907-4d81-a7f9-8dfaa5416e1a" />
   <file path="BlazorServerTests.Api/Components/Account/Pages/Manage/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderPagesFolderFilesStaticContentTemplateRegistration" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterConfirmation.razor.cs" deviationsHash="07146C5525FF8BF4EA29D7CCCACA8B604D3B6C72C29EA5CD55E0E299068BBE8B" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResendEmailConfirmationIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResendEmailConfirmationIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordConfirmation.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="88c34cae-5420-4795-bcb5-08cf119d6fa2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterConfirmation.razor.cs" deviationsHash="07146C5525FF8BF4EA29D7CCCACA8B604D3B6C72C29EA5CD55E0E299068BBE8B" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="88c34cae-5420-4795-bcb5-08cf119d6fa2" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="adddac10-6cf3-4948-95ee-07d44dff5cf8" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/RegisterIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="adddac10-6cf3-4948-95ee-07d44dff5cf8" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResendEmailConfirmationIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="df735f47-4533-4382-bb64-662be6df23d5" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResendEmailConfirmationIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="df735f47-4533-4382-bb64-662be6df23d5" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordConfirmation.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="b43fd1a7-0f20-4c52-bfce-c3f8555550dc" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordConfirmation.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="b43fd1a7-0f20-4c52-bfce-c3f8555550dc" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordIdentity.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="a8a1e6cc-c278-4bd3-a4df-df15da4498d5" />
+  <file path="BlazorServerTests.Api/Components/Account/Pages/ResetPasswordIdentity.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="a8a1e6cc-c278-4bd3-a4df-df15da4498d5" />
   <file path="BlazorServerTests.Api/Components/Account/Pages/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderPagesFolderFilesStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/Account/Shared/AccountLayout.razor" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutTemplate" />
   <file path="BlazorServerTests.Api/Components/Account/Shared/AccountLayout.razor.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/ExternalLoginPicker.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/ExternalLoginPicker.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/ExternalLoginPicker.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" elementId="9069cc6a-7376-4547-af77-e4644f401a41" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/ExternalLoginPicker.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" elementId="9069cc6a-7376-4547-af77-e4644f401a41" />
   <file path="BlazorServerTests.Api/Components/Account/Shared/RedirectToLogin.razor" templateId="Intent.Blazor.Authentication.Templates.Client.RedirectToLoginTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/ShowRecoveryCodes.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/ShowRecoveryCodes.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/StatusMessage.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" />
-  <file path="BlazorServerTests.Api/Components/Account/Shared/StatusMessage.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/ShowRecoveryCodes.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" elementId="dd1fbbc1-df4d-49c2-b2d6-fc4d0d8f4387" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/ShowRecoveryCodes.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" elementId="dd1fbbc1-df4d-49c2-b2d6-fc4d0d8f4387" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/StatusMessage.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" elementId="479ca378-1893-44f8-bd33-712552882837" />
+  <file path="BlazorServerTests.Api/Components/Account/Shared/StatusMessage.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" elementId="479ca378-1893-44f8-bd33-712552882837" />
   <file path="BlazorServerTests.Api/Components/Account/Shared/UserInfo.cs" templateId="Intent.Blazor.Authentication.Templates.Client.UserInfoTemplate" />
   <file path="BlazorServerTests.Api/Components/Account/Shared/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderSharedFolderFilesStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/App.razor" deviationsHash="E0BE650613544298684B76B62018A23BD40969D3C357D30F70F63995683C981E" templateId="Intent.Blazor.Templates.Server.AppRazorTemplate" />
   <file path="BlazorServerTests.Api/Components/Layout/AppBrand.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/Layout/AppBrand.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayout.razor.cs" deviationsHash="25A7980DA429B76A2A0172F78AB0F860DACCCE8F8D945F3E5B136A73B3E3DBCB" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutProfile.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutProfileTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" />
-  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutSider.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderCodeBehindTemplate" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" elementId="7852dcac-7c72-4a20-8414-2cc4ff138147" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayout.razor.cs" deviationsHash="25A7980DA429B76A2A0172F78AB0F860DACCCE8F8D945F3E5B136A73B3E3DBCB" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" elementId="7852dcac-7c72-4a20-8414-2cc4ff138147" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" elementId="ae215662-5934-4ae9-ac87-3a7b4291a824" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" elementId="ae215662-5934-4ae9-ac87-3a7b4291a824" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutProfile.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutProfileTemplate" elementId="57e26017-fe23-40cb-894f-c5e8b2ed8983" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" elementId="c1d1d178-9b5e-46f6-b585-b371ee7e5ff8" />
+  <file path="BlazorServerTests.Api/Components/Layout/MainLayoutSider.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderCodeBehindTemplate" elementId="c1d1d178-9b5e-46f6-b585-b371ee7e5ff8" />
   <file path="BlazorServerTests.Api/Components/Layout/ThemeToggle.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/Layout/ThemeToggle.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/Layout/UserMenu.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/Components/Layout/UserMenu.razor.cs" templateId="Intent.Blazor.Templates.Common.UserMenuCodeBehindTemplate" />
   <file path="BlazorServerTests.Api/Components/Layout/UserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
-  <file path="BlazorServerTests.Api/Components/Pages/CustomerAdd.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/CustomerAdd.razor.cs" deviationsHash="E78D6D849DD0A7E4B036ED93FC76A0D91175BF6C010FBB6665E0E010BC785020" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/CustomerSearch.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/CustomerSearch.razor.cs" deviationsHash="6F6EE5E0C3B85BEA6AFFD7AF421F1C86A773B62330BCAB83C1C4B3F0C9BE5612" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
-  <file path="BlazorServerTests.Api/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" />
+  <file path="BlazorServerTests.Api/Components/Pages/CustomerAdd.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" elementId="652d23ee-b1ac-4feb-9a0e-cf502087631c" />
+  <file path="BlazorServerTests.Api/Components/Pages/CustomerAdd.razor.cs" deviationsHash="E78D6D849DD0A7E4B036ED93FC76A0D91175BF6C010FBB6665E0E010BC785020" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" elementId="652d23ee-b1ac-4feb-9a0e-cf502087631c" />
+  <file path="BlazorServerTests.Api/Components/Pages/CustomerSearch.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" elementId="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" />
+  <file path="BlazorServerTests.Api/Components/Pages/CustomerSearch.razor.cs" deviationsHash="6F6EE5E0C3B85BEA6AFFD7AF421F1C86A773B62330BCAB83C1C4B3F0C9BE5612" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" elementId="c470a7eb-507b-49d2-bb5e-c4dd47017fd3" />
+  <file path="BlazorServerTests.Api/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" elementId="2ba49984-8ab6-4a98-a312-ac594eaad5e4" />
+  <file path="BlazorServerTests.Api/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" elementId="2ba49984-8ab6-4a98-a312-ac594eaad5e4" />
+  <file path="BlazorServerTests.Api/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" elementId="2ba49984-8ab6-4a98-a312-ac594eaad5e4" />
   <file path="BlazorServerTests.Api/Components/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
   <file path="BlazorServerTests.Api/Components/Services/ThemeService.cs" templateId="Intent.Blazor.Templates.Common.ThemeServiceTemplate" />
   <file path="BlazorServerTests.Api/Components/_Imports.razor" templateId="Intent.Blazor.Templates.Server.ServerImportsRazorTemplate" />
@@ -150,7 +150,7 @@
   <file path="BlazorServerTests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="BlazorServerTests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="BlazorServerTests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="BlazorServerTests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="BlazorServerTests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="BlazorServerTests.Api/wwwroot/nav-drawer.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/wwwroot/theme-storage.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStorageStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/wwwroot/user-menu.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
@@ -159,7 +159,7 @@
   <file path="BlazorServerTests.Api/wwwroot/ux-components.css" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/wwwroot/ux-mudblazor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
   <file path="BlazorServerTests.Api/wwwroot/ux-tokens.css" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStylesheetsStaticContentTemplateRegistration" />
-  <file path="BlazorServerTests.Application/BlazorServerTests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BlazorServerTests.Application/BlazorServerTests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="057db982-e69c-40ad-b050-e2876e091394" />
   <file path="BlazorServerTests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="BlazorServerTests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="BlazorServerTests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -175,35 +175,35 @@
   <file path="BlazorServerTests.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="BlazorServerTests.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
   <file path="BlazorServerTests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
-  <file path="BlazorServerTests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="BlazorServerTests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="BlazorServerTests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="BlazorServerTests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="BlazorServerTests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="BlazorServerTests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="BlazorServerTests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="BlazorServerTests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="BlazorServerTests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="4AE4F47E254D984A58EDC54361924E71EA643671E2F38BB2FD9B1F50A049D759" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="BlazorServerTests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="BlazorServerTests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="BlazorServerTests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="05770ab1-b70d-4997-a2f8-c47b5b46156d" />
+  <file path="BlazorServerTests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="05770ab1-b70d-4997-a2f8-c47b5b46156d" />
+  <file path="BlazorServerTests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5df35b82-89e4-4883-a926-1fdcc079ea09" />
+  <file path="BlazorServerTests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1ebb9e55-2f97-4ed8-8cc1-90394292321e" />
+  <file path="BlazorServerTests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1ebb9e55-2f97-4ed8-8cc1-90394292321e" />
+  <file path="BlazorServerTests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="74adfe66-5574-4d1d-9b14-49a95ee9d8cd" />
+  <file path="BlazorServerTests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="74adfe66-5574-4d1d-9b14-49a95ee9d8cd" />
+  <file path="BlazorServerTests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3fb0e0c4-c238-4c6d-9123-fd7d8cd645a4" />
+  <file path="BlazorServerTests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="4AE4F47E254D984A58EDC54361924E71EA643671E2F38BB2FD9B1F50A049D759" templateId="Intent.Application.MediatR.QueryHandler" elementId="3fb0e0c4-c238-4c6d-9123-fd7d8cd645a4" />
+  <file path="BlazorServerTests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e7c98c23-8176-46c2-a406-f7bf6ea231cb" />
+  <file path="BlazorServerTests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e7c98c23-8176-46c2-a406-f7bf6ea231cb" />
   <file path="BlazorServerTests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="BlazorServerTests.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="BlazorServerTests.Domain/BlazorServerTests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BlazorServerTests.Application/Mappings/Customers/CustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="5df35b82-89e4-4883-a926-1fdcc079ea09" />
+  <file path="BlazorServerTests.Domain/BlazorServerTests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="00cd7a1b-00e0-45ea-9157-6d13aa9e689c" />
   <file path="BlazorServerTests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="BlazorServerTests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="BlazorServerTests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="BlazorServerTests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="BlazorServerTests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="BlazorServerTests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="BlazorServerTests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="79153315-b954-4d31-a2ed-f6e5a21995ff" />
+  <file path="BlazorServerTests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="79153315-b954-4d31-a2ed-f6e5a21995ff" />
   <file path="BlazorServerTests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="BlazorServerTests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="BlazorServerTests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="BlazorServerTests.Infrastructure/BlazorServerTests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="BlazorServerTests.Infrastructure/BlazorServerTests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b612434b-dd53-4075-b29c-35521444f9d9" />
   <file path="BlazorServerTests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="BlazorServerTests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="BlazorServerTests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="BlazorServerTests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="BlazorServerTests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="BlazorServerTests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="BlazorServerTests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="79153315-b954-4d31-a2ed-f6e5a21995ff" />
+  <file path="BlazorServerTests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="79153315-b954-4d31-a2ed-f6e5a21995ff" />
   <file path="BlazorServerTests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="BlazorServerTests.Infrastructure/Services/IScopedExecutor.cs" templateId="Intent.Blazor.Templates.Server.ScopedExecutorInterfaceTemplate" />
   <file path="BlazorServerTests.Infrastructure/Services/IScopedMediator.cs" templateId="Intent.Blazor.Templates.Server.ScopedMediatorInterfaceTemplate" />

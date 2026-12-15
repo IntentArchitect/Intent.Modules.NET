@@ -11,21 +11,21 @@
   <file path="MassTransit.RabbitMQ.Api/Configuration/OpenTelemetryConfiguration.cs" templateId="Intent.OpenTelemetry.OpenTelemetryConfiguration" />
   <file path="MassTransit.RabbitMQ.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="MassTransit.RabbitMQ.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="MassTransit.RabbitMQ.Api/Controllers/NamingOverridesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MassTransit.RabbitMQ.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="MassTransit.RabbitMQ.Api/Controllers/NamingOverridesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00e3c548-ee83-4dbd-857d-6c142318f600" />
+  <file path="MassTransit.RabbitMQ.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="62ed4c1c-0df7-4e5e-9191-c8efb7a5d90c" />
   <file path="MassTransit.RabbitMQ.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="MassTransit.RabbitMQ.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="MassTransit.RabbitMQ.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="MassTransit.RabbitMQ.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MassTransit.RabbitMQ.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MassTransit.RabbitMQ.Api/MassTransit.RabbitMQ.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.RabbitMQ.Api/MassTransit.RabbitMQ.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8cab7e82-ebd6-48fe-9fab-4903decafa34" />
   <file path="MassTransit.RabbitMQ.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MassTransit.RabbitMQ.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MassTransit.RabbitMQ.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="MassTransit.RabbitMQ.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MassTransit.RabbitMQ.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="MassTransit.RabbitMQ.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.RabbitMQ.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="MassTransit.RabbitMQ.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="MassTransit.RabbitMQ.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3326489d-6028-42a2-a1bc-3016661c684b" />
+  <file path="MassTransit.RabbitMQ.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3326489d-6028-42a2-a1bc-3016661c684b" />
   <file path="MassTransit.RabbitMQ.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="MassTransit.RabbitMQ.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MassTransit.RabbitMQ.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -56,72 +56,72 @@
   <file path="MassTransit.RabbitMQ.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="MassTransit.RabbitMQ.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="MassTransit.RabbitMQ.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MassTransit.RabbitMQ.Application/EventHandlers/Animals/AnimalSoundRequestedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="MassTransit.RabbitMQ.Application/EventHandlers/People/TalkToPersonRequestedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/Animals/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/Animals/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/People/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/People/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/NamingOverrides/StandardMessageCustomSubscribeHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/TestMessageEventHandler.cs" deviationsHash="F64553B96832C2116359B81A90BB9D18E9B1738F58406466B3BCE885B5D649DE" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/MessageInPackage2Event.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/MessageWithTopologyEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/OverrideMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/OverrideMessageStandardSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/StandardMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.RabbitMQ.Application/MassTransit.RabbitMQ.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnHandler.cs" deviationsHash="61F3A30D7BEE3E025BFCAD61E0EDF9928B95E44AF8D78FB91EB1C31EDF87AA8F" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParam.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturn.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturn.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
+  <file path="MassTransit.RabbitMQ.Application/EventHandlers/Animals/AnimalSoundRequestedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="7dde8913-9cbb-4f8e-8671-3a501be2619f" />
+  <file path="MassTransit.RabbitMQ.Application/EventHandlers/People/TalkToPersonRequestedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="246e8e98-2c5b-4881-8765-f79ab761f1ec" />
+  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ce68377a-4554-4cc0-b48f-a747619d59e6" />
+  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ce68377a-4554-4cc0-b48f-a747619d59e6" />
+  <file path="MassTransit.RabbitMQ.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ce68377a-4554-4cc0-b48f-a747619d59e6" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/Animals/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="55fd5346-5936-4b7f-bcea-cc4c70b4bd59" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/Animals/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="4f0f2ea0-4abe-4e7a-9b24-2fa0061e846b" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/People/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="e10e82b7-174d-4d6e-8054-3891737bddf6" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationCommands/People/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="a328603f-6198-4260-9f91-dffe794a6cc0" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="5d2c6008-6d5e-4892-a53f-4de2c4625916" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/NamingOverrides/StandardMessageCustomSubscribeHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="d0ffd2d0-a6ae-412e-9a51-6edfaef24a5c" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/EventHandlers/TestMessageEventHandler.cs" deviationsHash="F64553B96832C2116359B81A90BB9D18E9B1738F58406466B3BCE885B5D649DE" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="0b477704-dedd-41ef-87cf-b04ad7aca56d" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/MessageInPackage2Event.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="4bccd0f0-51fd-4e98-8b44-0c8078f68ceb" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/MessageWithTopologyEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="9dbf225e-a1c2-474e-b32d-a5c0c0d5ce8f" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/OverrideMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f02bffd4-76a9-439c-968e-85a2670f9eba" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/OverrideMessageStandardSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="21a5aeab-394d-4678-b56c-54ed6389acde" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/NamingOverrides/StandardMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="7c3f42be-642f-4c25-ba8a-bf49ba1297da" />
+  <file path="MassTransit.RabbitMQ.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5e2c82e2-52f3-4f0a-9f18-b5e0f6608eee" />
+  <file path="MassTransit.RabbitMQ.Application/MassTransit.RabbitMQ.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eee6378a-6323-4705-8a5a-f59bfe340e11" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f09967fa-3d05-488b-b650-fac3d1072a55" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f09967fa-3d05-488b-b650-fac3d1072a55" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/SendFromEventHandler/SendFromEventHandlerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f09967fa-3d05-488b-b650-fac3d1072a55" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2d5e799e-c7e0-4c31-a38b-7c9e5660f3fb" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2d5e799e-c7e0-4c31-a38b-7c9e5660f3fb" />
+  <file path="MassTransit.RabbitMQ.Application/NamingOverrides/TestOverride/TestOverrideCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2d5e799e-c7e0-4c31-a38b-7c9e5660f3fb" />
+  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bc4f8f6d-f6d6-4ec3-b091-9869186afb1e" />
+  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bc4f8f6d-f6d6-4ec3-b091-9869186afb1e" />
+  <file path="MassTransit.RabbitMQ.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bc4f8f6d-f6d6-4ec3-b091-9869186afb1e" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d6fbd90c-7f0d-4cab-9646-fa982d5d064a" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnHandler.cs" deviationsHash="61F3A30D7BEE3E025BFCAD61E0EDF9928B95E44AF8D78FB91EB1C31EDF87AA8F" templateId="Intent.Application.MediatR.CommandHandler" elementId="d6fbd90c-7f0d-4cab-9646-fa982d5d064a" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d6fbd90c-7f0d-4cab-9646-fa982d5d064a" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7f44d750-2f01-4b95-8b2d-87876840e06f" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7f44d750-2f01-4b95-8b2d-87876840e06f" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7f44d750-2f01-4b95-8b2d-87876840e06f" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParam.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2f58a8dd-e86f-46ed-86c3-46a7129c54b0" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2f58a8dd-e86f-46ed-86c3-46a7129c54b0" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2f58a8dd-e86f-46ed-86c3-46a7129c54b0" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="62105f8f-139a-4a0f-bc46-cbc6d41a69d1" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="11bb273c-e5f9-49a3-a035-4e98d3c66562" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="11bb273c-e5f9-49a3-a035-4e98d3c66562" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="11bb273c-e5f9-49a3-a035-4e98d3c66562" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturn.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d3f8951b-524e-4fa6-b5e3-69c71c1b2161" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d3f8951b-524e-4fa6-b5e3-69c71c1b2161" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d3f8951b-524e-4fa6-b5e3-69c71c1b2161" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a16f5896-0def-4855-9a64-319f63859ae6" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a16f5896-0def-4855-9a64-319f63859ae6" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a16f5896-0def-4855-9a64-319f63859ae6" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="dea34361-9f33-49b9-9354-3228ac2e711f" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturn.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b3410afe-2509-49fd-9047-7e497712bf0a" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b3410afe-2509-49fd-9047-7e497712bf0a" />
+  <file path="MassTransit.RabbitMQ.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b3410afe-2509-49fd-9047-7e497712bf0a" />
   <file path="MassTransit.RabbitMQ.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MassTransit.RabbitMQ.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="MassTransit.RabbitMQ.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="MassTransit.RabbitMQ.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="MassTransit.RabbitMQ.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MassTransit.RabbitMQ.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MassTransit.RabbitMQ.Domain/Entities/Animal.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MassTransit.RabbitMQ.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MassTransit.RabbitMQ.Domain/Events/AnimalSoundRequestedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="MassTransit.RabbitMQ.Domain/Events/TalkToPersonRequested.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="MassTransit.RabbitMQ.Domain/MassTransit.RabbitMQ.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransit.RabbitMQ.Domain/Repositories/IAnimalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MassTransit.RabbitMQ.Domain/Entities/Animal.cs" templateId="Intent.Entities.DomainEntity" elementId="d98f67a2-2d52-47cf-b019-17d83244e9ba" />
+  <file path="MassTransit.RabbitMQ.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="930f7229-7b1b-40f3-b4e7-de49bc30c8c2" />
+  <file path="MassTransit.RabbitMQ.Domain/Events/AnimalSoundRequestedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="14880fed-ddf6-4029-a8de-17923a6c6a86" />
+  <file path="MassTransit.RabbitMQ.Domain/Events/TalkToPersonRequested.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="31b635b7-35bf-456b-acb1-bf0365d5993c" />
+  <file path="MassTransit.RabbitMQ.Domain/MassTransit.RabbitMQ.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cd7b8ba4-ce26-4019-93b1-32d487100f43" />
+  <file path="MassTransit.RabbitMQ.Domain/Repositories/IAnimalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d98f67a2-2d52-47cf-b019-17d83244e9ba" />
   <file path="MassTransit.RabbitMQ.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="MassTransit.RabbitMQ.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="MassTransit.RabbitMQ.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MassTransit.RabbitMQ.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="930f7229-7b1b-40f3-b4e7-de49bc30c8c2" />
   <file path="MassTransit.RabbitMQ.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="MassTransit.RabbitMQ.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
@@ -131,22 +131,22 @@
   <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/MediatRConsumer.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.Consumers.MediatRConsumer" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/RequestCompletedMessage.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.RequestCompletedMessage" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/ResponseMappingFactory.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.ResponseMappingFactory" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandNoParam.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandVoidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/MassTransit.RabbitMQ.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="d6fbd90c-7f0d-4cab-9646-fa982d5d064a" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="7f44d750-2f01-4b95-8b2d-87876840e06f" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandNoParam.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="2f58a8dd-e86f-46ed-86c3-46a7129c54b0" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" elementId="62105f8f-139a-4a0f-bc46-cbc6d41a69d1" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandVoidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="11bb273c-e5f9-49a3-a035-4e98d3c66562" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="d3f8951b-524e-4fa6-b5e3-69c71c1b2161" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="a16f5896-0def-4855-9a64-319f63859ae6" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" elementId="dea34361-9f33-49b9-9354-3228ac2e711f" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="b3410afe-2509-49fd-9047-7e497712bf0a" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/MassTransit.RabbitMQ.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3f793bfe-f5bb-483d-ba0a-2e5bcbad85ea" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/Configurations/AnimalConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Repositories/AnimalRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="MassTransit.RabbitMQ.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/Configurations/AnimalConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d98f67a2-2d52-47cf-b019-17d83244e9ba" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="930f7229-7b1b-40f3-b4e7-de49bc30c8c2" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Repositories/AnimalRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d98f67a2-2d52-47cf-b019-17d83244e9ba" />
+  <file path="MassTransit.RabbitMQ.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="930f7229-7b1b-40f3-b4e7-de49bc30c8c2" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="MassTransit.RabbitMQ.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="MassTransit.RabbitMQ.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

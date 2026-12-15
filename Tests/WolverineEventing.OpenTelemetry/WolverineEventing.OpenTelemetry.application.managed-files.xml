@@ -7,7 +7,7 @@
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="fa16cb68-3180-4a20-9e75-82c87d3c425b" />
   <file path="WolverineEventing.OpenTelemetry.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.OpenTelemetry.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.OpenTelemetry.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.OpenTelemetry.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.OpenTelemetry.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.OpenTelemetry.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.OpenTelemetry.Api/WolverineEventing.OpenTelemetry.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.OpenTelemetry.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.OpenTelemetry.Application.UnitTests/WolverineEventing.OpenTelemetry.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.OpenTelemetry.Api/WolverineEventing.OpenTelemetry.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5d7761a5-c06d-464a-93d2-8c3a3a1b5fd5" />
+  <file path="WolverineEventing.OpenTelemetry.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.OpenTelemetry.Application.UnitTests/WolverineEventing.OpenTelemetry.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f1beffcb-03f7-4772-aa77-10732bd7b030" />
   <file path="WolverineEventing.OpenTelemetry.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="WolverineEventing.OpenTelemetry.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
   <file path="WolverineEventing.OpenTelemetry.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
@@ -42,7 +42,7 @@
   <file path="WolverineEventing.OpenTelemetry.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.OpenTelemetry.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.OpenTelemetry.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.OpenTelemetry.Application/WolverineEventing.OpenTelemetry.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.OpenTelemetry.Application/WolverineEventing.OpenTelemetry.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="898b847e-6459-4d0c-8735-a36e7b9a999d" />
   <file path="WolverineEventing.OpenTelemetry.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.OpenTelemetry.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.OpenTelemetry.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -51,7 +51,7 @@
   <file path="WolverineEventing.OpenTelemetry.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="WolverineEventing.OpenTelemetry.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.OpenTelemetry.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="WolverineEventing.OpenTelemetry.Domain/WolverineEventing.OpenTelemetry.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.OpenTelemetry.Domain/WolverineEventing.OpenTelemetry.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a4199a40-b3ac-43da-b8ac-858c9f8d7bae" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -65,8 +65,8 @@
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.OpenTelemetry.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.OpenTelemetry.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.OpenTelemetry.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.OpenTelemetry.Infrastructure/WolverineEventing.OpenTelemetry.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.OpenTelemetry.Infrastructure/WolverineEventing.OpenTelemetry.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="226025e7-7a55-4ac9-a6a6-b2e67eb0da5a" />
   <file path="WolverineEventing.OpenTelemetry.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

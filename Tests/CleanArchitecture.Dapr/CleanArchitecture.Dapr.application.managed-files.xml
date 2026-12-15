@@ -8,23 +8,23 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="CleanArchitecture.Dapr.Api/CleanArchitecture.Dapr.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.Api/CleanArchitecture.Dapr.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3894a0b4-8863-4325-9ff8-56672d827970" />
   <file path="CleanArchitecture.Dapr.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CleanArchitecture.Dapr.Api/Configuration/DaprConfigurationConfiguration.cs" templateId="Intent.Dapr.AspNetCore.Configuration.DaprConfigurationConfiguration" />
   <file path="CleanArchitecture.Dapr.Api/Configuration/DaprSecretsConfiguration.cs" templateId="Intent.Dapr.AspNetCore.Secrets.DaprSecretsConfiguration" />
   <file path="CleanArchitecture.Dapr.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.Dapr.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/AdvancedMappingSystem/AdvancedMappingSystemClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/NamedQueryStringsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemDerivedsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemTagsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/AdvancedMappingSystem/AdvancedMappingSystemClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fbae979d-5945-4aac-83d9-624bf4477430" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9940642e-d53c-4a67-aa50-0fca9405580c" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d5357c76-d451-4541-9061-7b0a3184ccf2" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/NamedQueryStringsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0b83da4d-f95e-4588-ab9e-eed511bba6cf" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="94a9c537-6e88-4b3b-a452-ff9fb9a9c2b3" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemDerivedsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0d79e7ba-b529-43cc-9ad9-d8a516bd1e55" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b72af0d7-599e-4fcf-b182-136baca46905" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/OldMappingSystem/OldMappingSystemTagsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="86c3def5-0662-4a0d-b98e-fe1c5b8985e9" />
   <file path="CleanArchitecture.Dapr.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/ScheduledController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.Dapr.Api/Controllers/SecuredProxyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/ScheduledController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fba727f3-d20d-4d9f-9ad8-1b940de5d65c" />
+  <file path="CleanArchitecture.Dapr.Api/Controllers/SecuredProxyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="48b44633-68b5-44f6-9954-cefa85850fb0" />
   <file path="CleanArchitecture.Dapr.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CleanArchitecture.Dapr.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CleanArchitecture.Dapr.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -34,34 +34,34 @@
   <file path="CleanArchitecture.Dapr.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.Dapr.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CleanArchitecture.Dapr.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CleanArchitecture.Dapr.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/CleanArchitecture.Dapr.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/Clients/ClientUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="CleanArchitecture.Dapr.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="981c709f-5edf-41f7-a521-6080901dd733" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="981c709f-5edf-41f7-a521-6080901dd733" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3582a501-d5f9-400d-b35c-4b36f5db383e" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3582a501-d5f9-400d-b35c-4b36f5db383e" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3582a501-d5f9-400d-b35c-4b36f5db383e" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="517dfb62-e912-4f59-bcae-e3d81ce28d08" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="517dfb62-e912-4f59-bcae-e3d81ce28d08" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="517dfb62-e912-4f59-bcae-e3d81ce28d08" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a3bdd6a0-0038-4d38-8d14-148f656583dd" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a3bdd6a0-0038-4d38-8d14-148f656583dd" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a3bdd6a0-0038-4d38-8d14-148f656583dd" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cf440251-8be2-4de7-868a-7ee9c63d71c1" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cf440251-8be2-4de7-868a-7ee9c63d71c1" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClientExtraFields/GetClientExtraFieldsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cf440251-8be2-4de7-868a-7ee9c63d71c1" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="956f521c-4c19-481b-b0b8-98286980ef87" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="956f521c-4c19-481b-b0b8-98286980ef87" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="956f521c-4c19-481b-b0b8-98286980ef87" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ccbb300d-1b56-4e3f-a18e-952b9abab339" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ccbb300d-1b56-4e3f-a18e-952b9abab339" />
+  <file path="CleanArchitecture.Dapr.Application/AdvancedMappingSystem/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ccbb300d-1b56-4e3f-a18e-952b9abab339" />
+  <file path="CleanArchitecture.Dapr.Application/CleanArchitecture.Dapr.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9fb3c05f-90b8-4765-91fc-b111ac34f8da" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="96d2594f-4bb0-4822-a83c-34b8a1493d7e" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="96d2594f-4bb0-4822-a83c-34b8a1493d7e" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="27418b06-a046-452f-aeea-2c3696d7526f" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="27418b06-a046-452f-aeea-2c3696d7526f" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="067d37a1-2928-4201-b978-5f361ac00de6" />
+  <file path="CleanArchitecture.Dapr.Application/Clients/ClientUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="067d37a1-2928-4201-b978-5f361ac00de6" />
   <file path="CleanArchitecture.Dapr.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.Dapr.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.Dapr.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -94,129 +94,129 @@
   <file path="CleanArchitecture.Dapr.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="CleanArchitecture.Dapr.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.Dapr.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="CleanArchitecture.Dapr.Application/IntegrationServices/INamedQueryStringsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="CleanArchitecture.Dapr.Application/IntegrationServices/ISecuredService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="CleanArchitecture.Dapr.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientTagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DerivedDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DerivedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceInvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.Dapr.Domain/CleanArchitecture.Dapr.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="da7a9046-7741-4362-88e7-a527ee20b5fd" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="da7a9046-7741-4362-88e7-a527ee20b5fd" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="da7a9046-7741-4362-88e7-a527ee20b5fd" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="99341199-ac94-4e34-8fa3-963c5cdcaf23" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="99341199-ac94-4e34-8fa3-963c5cdcaf23" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="99341199-ac94-4e34-8fa3-963c5cdcaf23" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3d4f78bc-3eca-4520-a2d8-8036a7b4e93d" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="3d4f78bc-3eca-4520-a2d8-8036a7b4e93d" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f76706e2-6da1-416f-b5f1-5f608b972640" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f76706e2-6da1-416f-b5f1-5f608b972640" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f76706e2-6da1-416f-b5f1-5f608b972640" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2b6c4e6f-f452-487d-b912-476abc806652" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2b6c4e6f-f452-487d-b912-476abc806652" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2b6c4e6f-f452-487d-b912-476abc806652" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b42c51ce-6491-4a99-879e-e22e1e5c3346" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b42c51ce-6491-4a99-879e-e22e1e5c3346" />
+  <file path="CleanArchitecture.Dapr.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b42c51ce-6491-4a99-879e-e22e1e5c3346" />
+  <file path="CleanArchitecture.Dapr.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="9940642e-d53c-4a67-aa50-0fca9405580c" />
+  <file path="CleanArchitecture.Dapr.Application/IntegrationServices/INamedQueryStringsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="818638bc-6f9c-466a-b4a6-86617b751e6c" />
+  <file path="CleanArchitecture.Dapr.Application/IntegrationServices/ISecuredService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="f90ff72d-ceee-4127-a291-2eef30e54bc5" />
+  <file path="CleanArchitecture.Dapr.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="9940642e-d53c-4a67-aa50-0fca9405580c" />
+  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="afaeab03-8c10-4943-b033-9a6d1b15eaca" />
+  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="afaeab03-8c10-4943-b033-9a6d1b15eaca" />
+  <file path="CleanArchitecture.Dapr.Application/NamedQueryStrings/NamedQueryStrings/NamedQueryStringsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="afaeab03-8c10-4943-b033-9a6d1b15eaca" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bbf954dc-a9e6-4c49-af8b-04cbf6e8859e" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="bbf954dc-a9e6-4c49-af8b-04cbf6e8859e" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cc1b077d-7172-47ed-9055-cda7a79f47b9" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/ClientTagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="cc1b077d-7172-47ed-9055-cda7a79f47b9" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3465eef6-9880-4c33-9578-4ca1763e7b57" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3465eef6-9880-4c33-9578-4ca1763e7b57" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3465eef6-9880-4c33-9578-4ca1763e7b57" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="86534d3d-f7d7-4301-8412-2583d06d059a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="86534d3d-f7d7-4301-8412-2583d06d059a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="86534d3d-f7d7-4301-8412-2583d06d059a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7b44dd72-69b4-49f3-8dfc-876a41d1d8b2" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7b44dd72-69b4-49f3-8dfc-876a41d1d8b2" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7b44dd72-69b4-49f3-8dfc-876a41d1d8b2" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="78b100b2-e54a-4824-bfe2-d36512c0633a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="78b100b2-e54a-4824-bfe2-d36512c0633a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="78b100b2-e54a-4824-bfe2-d36512c0633a" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="37d98021-8b9d-41b4-969e-c2103e3bd52f" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="37d98021-8b9d-41b4-969e-c2103e3bd52f" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="37d98021-8b9d-41b4-969e-c2103e3bd52f" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8716f54f-3117-4ad3-82a8-3f56e0f8d2b6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8716f54f-3117-4ad3-82a8-3f56e0f8d2b6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/CreateDerived/CreateDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8716f54f-3117-4ad3-82a8-3f56e0f8d2b6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6dd934cb-82cb-41be-bbc3-9e8306f8248b" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6dd934cb-82cb-41be-bbc3-9e8306f8248b" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DeleteDerived/DeleteDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6dd934cb-82cb-41be-bbc3-9e8306f8248b" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DerivedDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="88dc730c-8916-4f27-b475-323c18463a11" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/DerivedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="88dc730c-8916-4f27-b475-323c18463a11" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a410c202-6012-4ac4-807b-69207ceb05f6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a410c202-6012-4ac4-807b-69207ceb05f6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDerivedById/GetDerivedByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a410c202-6012-4ac4-807b-69207ceb05f6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="df962310-cd4d-400b-8603-bbf8de083d44" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="df962310-cd4d-400b-8603-bbf8de083d44" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/GetDeriveds/GetDerivedsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="df962310-cd4d-400b-8603-bbf8de083d44" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d00cbe7e-065d-4951-9129-5fc2af669abf" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d00cbe7e-065d-4951-9129-5fc2af669abf" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Deriveds/UpdateDerived/UpdateDerivedCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d00cbe7e-065d-4951-9129-5fc2af669abf" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6666456b-c288-4d56-91f0-47702f744ebe" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6666456b-c288-4d56-91f0-47702f744ebe" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6666456b-c288-4d56-91f0-47702f744ebe" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="44c97589-d356-4759-baae-1e7bac152cbd" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="44c97589-d356-4759-baae-1e7bac152cbd" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/CreateInvoiceInvoiceLine/CreateInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="44c97589-d356-4759-baae-1e7bac152cbd" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ccb8b3a5-5c3c-4bf6-aed4-d5b245f063ed" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ccb8b3a5-5c3c-4bf6-aed4-d5b245f063ed" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ccb8b3a5-5c3c-4bf6-aed4-d5b245f063ed" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8212d280-b40a-4583-a08d-1dd753a14967" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8212d280-b40a-4583-a08d-1dd753a14967" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/DeleteInvoiceInvoiceLine/DeleteInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8212d280-b40a-4583-a08d-1dd753a14967" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="21b450a9-8c24-4d5d-a506-245b7cd6d995" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="21b450a9-8c24-4d5d-a506-245b7cd6d995" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="21b450a9-8c24-4d5d-a506-245b7cd6d995" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1060dd19-daef-4159-833d-cbe3daadecf6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="1060dd19-daef-4159-833d-cbe3daadecf6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLineById/GetInvoiceInvoiceLineByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1060dd19-daef-4159-833d-cbe3daadecf6" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4e672cf4-97ec-4913-ba89-b9810b874409" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4e672cf4-97ec-4913-ba89-b9810b874409" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoiceInvoiceLines/GetInvoiceInvoiceLinesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4e672cf4-97ec-4913-ba89-b9810b874409" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2b693870-35d9-405d-9bbb-28e426123e65" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2b693870-35d9-405d-9bbb-28e426123e65" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2b693870-35d9-405d-9bbb-28e426123e65" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3da5f4e2-9c6e-421c-8cb0-fd68ba53f2a9" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="3da5f4e2-9c6e-421c-8cb0-fd68ba53f2a9" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e84b527d-8c72-4776-8747-8132cb211c48" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e84b527d-8c72-4776-8747-8132cb211c48" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="10fe43c3-7cff-4dff-9de8-0ab086620ec0" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/InvoiceInvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="10fe43c3-7cff-4dff-9de8-0ab086620ec0" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="233bb9e4-e467-4700-8aee-f0d559b39683" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="233bb9e4-e467-4700-8aee-f0d559b39683" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="233bb9e4-e467-4700-8aee-f0d559b39683" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c61d5235-428b-4c7f-b6a9-49daec01a0ea" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c61d5235-428b-4c7f-b6a9-49daec01a0ea" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Invoices/UpdateInvoiceInvoiceLine/UpdateInvoiceInvoiceLineCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c61d5235-428b-4c7f-b6a9-49daec01a0ea" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ef86a152-3fe6-48a8-94b1-00d811e9d5df" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ef86a152-3fe6-48a8-94b1-00d811e9d5df" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/CreateTag/CreateTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ef86a152-3fe6-48a8-94b1-00d811e9d5df" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ce170d6a-c939-4d6b-95a9-725b63c5a4f0" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ce170d6a-c939-4d6b-95a9-725b63c5a4f0" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/DeleteTag/DeleteTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ce170d6a-c939-4d6b-95a9-725b63c5a4f0" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="be905419-b481-497a-969d-053bd6de074c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="be905419-b481-497a-969d-053bd6de074c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTagById/GetTagByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="be905419-b481-497a-969d-053bd6de074c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4ecaa6cc-6e5b-4588-8307-a11fc8a77c8c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4ecaa6cc-6e5b-4588-8307-a11fc8a77c8c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/GetTags/GetTagsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4ecaa6cc-6e5b-4588-8307-a11fc8a77c8c" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="95bd12da-61a2-450b-b953-a8962aed3ccd" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="95bd12da-61a2-450b-b953-a8962aed3ccd" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="39db02b5-3a45-4ef1-adf6-c38487186af2" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="39db02b5-3a45-4ef1-adf6-c38487186af2" />
+  <file path="CleanArchitecture.Dapr.Application/OldMappingSystem/Tags/UpdateTag/UpdateTagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="39db02b5-3a45-4ef1-adf6-c38487186af2" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="89ef97be-06eb-4df7-866f-a0059cc81394" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="89ef97be-06eb-4df7-866f-a0059cc81394" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Daily/DailyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="89ef97be-06eb-4df7-866f-a0059cc81394" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6ee6d8af-8c79-4caa-97a2-1428ccf63990" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6ee6d8af-8c79-4caa-97a2-1428ccf63990" />
+  <file path="CleanArchitecture.Dapr.Application/Scheduled/Hourly/HourlyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6ee6d8af-8c79-4caa-97a2-1428ccf63990" />
+  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fd8bf7e5-55e1-4dd2-b6e6-571ab907ef81" />
+  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fd8bf7e5-55e1-4dd2-b6e6-571ab907ef81" />
+  <file path="CleanArchitecture.Dapr.Application/SecuredProxy/GetSecuredValue/GetSecuredValueQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fd8bf7e5-55e1-4dd2-b6e6-571ab907ef81" />
+  <file path="CleanArchitecture.Dapr.Domain/CleanArchitecture.Dapr.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4450620a-a704-4a68-9c0c-a8f804162b82" />
   <file path="CleanArchitecture.Dapr.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.Dapr.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="CleanArchitecture.Dapr.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -224,50 +224,50 @@
   <file path="CleanArchitecture.Dapr.Domain/Common/Interfaces/IDaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWorkInterface" />
   <file path="CleanArchitecture.Dapr.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.Dapr.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="df6f56e4-28b8-48e0-ae73-6d908c10d820" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" elementId="ce9ba206-d42b-46ba-a637-e6ed709a60f7" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="9257c32a-49d8-4f04-8e4b-840b89ebdf14" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" elementId="a67f11e1-6aa0-45bc-947d-07af215d33c4" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" elementId="dfebf1cd-ec0c-4a7b-9f51-005af2791470" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="32d8c096-18f3-40c9-945d-00f565c9cb47" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="43c8c723-0f27-4996-afb2-3e9b46c64415" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" elementId="e5e0e3ee-83d0-4c69-ab6c-58c39dad3587" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" elementId="687dc3fd-e929-4243-9849-b6a29670c99b" />
+  <file path="CleanArchitecture.Dapr.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="d68c2170-d19c-4e2a-90e4-52698a7b2db8" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9257c32a-49d8-4f04-8e4b-840b89ebdf14" />
   <file path="CleanArchitecture.Dapr.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="CleanArchitecture.Dapr.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="32d8c096-18f3-40c9-945d-00f565c9cb47" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="dfebf1cd-ec0c-4a7b-9f51-005af2791470" />
   <file path="CleanArchitecture.Dapr.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="43c8c723-0f27-4996-afb2-3e9b46c64415" />
   <file path="CleanArchitecture.Dapr.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="687dc3fd-e929-4243-9849-b6a29670c99b" />
   <file path="CleanArchitecture.Dapr.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.Dapr.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d68c2170-d19c-4e2a-90e4-52698a7b2db8" />
   <file path="CleanArchitecture.Dapr.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/CleanArchitecture.Dapr.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/CleanArchitecture.Dapr.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e5e38311-21d4-4c4e-907c-bf6e9f6f68c5" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientConfigurationTemplate" />
   <file path="CleanArchitecture.Dapr.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Eventing/DaprMessageBus.cs" templateId="Intent.Dapr.AspNetCore.Pubsub.DaprMessageBus" />
   <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/NamedQueryStringsServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/SecuredServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/NamedQueryStringsServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" elementId="818638bc-6f9c-466a-b4a6-86617b751e6c" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/HttpClients/SecuredServiceHttpClient.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClient" elementId="f90ff72d-ceee-4127-a291-2eef30e54bc5" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/ClientDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/ClientDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="9257c32a-49d8-4f04-8e4b-840b89ebdf14" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DerivedDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DerivedOfTDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/InvoiceDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/RegionDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DerivedDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="dfebf1cd-ec0c-4a7b-9f51-005af2791470" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/DerivedOfTDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="32d8c096-18f3-40c9-945d-00f565c9cb47" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/InvoiceDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="43c8c723-0f27-4996-afb2-3e9b46c64415" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/RegionDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="687dc3fd-e929-4243-9849-b6a29670c99b" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/TagDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
+  <file path="CleanArchitecture.Dapr.Infrastructure/Repositories/TagDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="d68c2170-d19c-4e2a-90e4-52698a7b2db8" />
   <file path="CleanArchitecture.Dapr.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="CleanArchitecture.Dapr.slnx" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="dapr/components/bindings.cron.api-scheduled-daily.yml" templateId="Intent.Dapr.AspNetCore.Bindings.Cron.CronBindingComponent" />
-  <file path="dapr/components/bindings.cron.api-scheduled-hourly.yml" templateId="Intent.Dapr.AspNetCore.Bindings.Cron.CronBindingComponent" />
+  <file path="dapr/components/bindings.cron.api-scheduled-daily.yml" templateId="Intent.Dapr.AspNetCore.Bindings.Cron.CronBindingComponent" elementId="89ef97be-06eb-4df7-866f-a0059cc81394" />
+  <file path="dapr/components/bindings.cron.api-scheduled-hourly.yml" templateId="Intent.Dapr.AspNetCore.Bindings.Cron.CronBindingComponent" elementId="6ee6d8af-8c79-4caa-97a2-1428ccf63990" />
   <file path="dapr/components/configuration-store.yaml" templateId="Intent.Dapr.AspNetCore.Configuration.DefaultLocalConfigurationStore" />
   <file path="dapr/components/pubsub.yaml" templateId="Intent.Modules.Dapr.AspNetCore.Templates.StaticContentTemplateRegistrations.DaprComponentFilesStaticContentTemplateRegistration" />
   <file path="dapr/components/secret-store.yaml" templateId="Intent.Dapr.AspNetCore.Secrets.DefaultLocalSecretStore" />

@@ -7,19 +7,19 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="0e5708d2-9ebc-430e-9b5f-3cddffcfc408" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/EntityFrameworkCore.CustomPrimaryConnectionString.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/EntityFrameworkCore.CustomPrimaryConnectionString.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="36940598-73dd-4fc2-8924-2ef502bb8036" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application.UnitTests/EntityFrameworkCore.CustomPrimaryConnectionString.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application.UnitTests/EntityFrameworkCore.CustomPrimaryConnectionString.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c975680d-de8b-4faa-9f84-e17b3107b74c" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -40,21 +40,21 @@
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/EntityFrameworkCore.CustomPrimaryConnectionString.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Application/EntityFrameworkCore.CustomPrimaryConnectionString.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ceba01f0-7e60-4599-903b-fd9dc9d87daa" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/EntityFrameworkCore.CustomPrimaryConnectionString.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/EntityFrameworkCore.CustomPrimaryConnectionString.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1a3aa19b-0632-4707-9b5d-459f7a6d269d" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f095240a-61e9-4c31-8161-faac23eddef8" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/EntityFrameworkCoreCustomPrimaryConnectionStringConstants.cs" templateId="Intent.Infrastructure.Constants.ConstantsTemplate" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="Custom Connection String" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFrameworkCore.CustomPrimaryConnectionString.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />

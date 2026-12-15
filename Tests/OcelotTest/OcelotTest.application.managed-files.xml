@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="25eb4e8d-4a70-467e-b2d9-677b96b4ed1a" />
   <file path="OcelotTest.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="OcelotTest.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="OcelotTest.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -20,12 +20,12 @@
   <file path="OcelotTest.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="OcelotTest.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="OcelotTest.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="OcelotTest.Api/OcelotTest.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OcelotTest.Api/OcelotTest.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6c9d5b5c-355f-4de2-8101-4b4dc7a62939" />
   <file path="OcelotTest.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="OcelotTest.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="OcelotTest.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="OcelotTest.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="OcelotTest.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="OcelotTest.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="OcelotTest.Api/ocelot.json" templateId="Intent.ApiGateway.Ocelot.OcelotJson" />
   <file path="OcelotTest.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="OcelotTest.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -51,21 +51,21 @@
   <file path="OcelotTest.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="OcelotTest.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="OcelotTest.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="OcelotTest.Application/OcelotTest.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OcelotTest.Application/OcelotTest.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="51d7eefa-73f7-4ddc-b53a-26cc228dd3f7" />
   <file path="OcelotTest.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="OcelotTest.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="OcelotTest.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="OcelotTest.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="OcelotTest.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="OcelotTest.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="OcelotTest.Domain/OcelotTest.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OcelotTest.Domain/OcelotTest.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f075b1b4-4a0f-4e4e-bb3e-01693e9696ba" />
   <file path="OcelotTest.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="OcelotTest.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="OcelotTest.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="OcelotTest.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="OcelotTest.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="OcelotTest.Infrastructure/OcelotTest.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OcelotTest.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="OcelotTest.Infrastructure/OcelotTest.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="46b6d6df-2675-44bc-a723-59e166cdd1a6" />
+  <file path="OcelotTest.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="OcelotTest.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="OcelotTest.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="OcelotTest.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

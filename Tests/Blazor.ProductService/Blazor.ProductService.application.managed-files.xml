@@ -6,8 +6,8 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="Blazor.ProductService.Api/Blazor.ProductService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="c98e3627-6515-48bf-bb3b-d45cdae7c671" />
+  <file path="Blazor.ProductService.Api/Blazor.ProductService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8e088b2f-10f2-47c1-a749-883cd6a2ae0d" />
   <file path="Blazor.ProductService.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Blazor.ProductService.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Blazor.ProductService.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,7 +15,7 @@
   <file path="Blazor.ProductService.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Blazor.ProductService.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Blazor.ProductService.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Blazor.ProductService.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Blazor.ProductService.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="Blazor.ProductService.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Blazor.ProductService.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Blazor.ProductService.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -25,8 +25,8 @@
   <file path="Blazor.ProductService.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Blazor.ProductService.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Blazor.ProductService.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Blazor.ProductService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Blazor.ProductService.Application/Blazor.ProductService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Blazor.ProductService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Blazor.ProductService.Application/Blazor.ProductService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="35b86f51-1159-4437-baf5-aa925a067bd5" />
   <file path="Blazor.ProductService.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Blazor.ProductService.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Blazor.ProductService.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -46,40 +46,40 @@
   <file path="Blazor.ProductService.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Blazor.ProductService.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Blazor.ProductService.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="001ec5e9-5617-4d8a-8ba2-69c7aaf0f244" />
+  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="001ec5e9-5617-4d8a-8ba2-69c7aaf0f244" />
+  <file path="Blazor.ProductService.Application/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="001ec5e9-5617-4d8a-8ba2-69c7aaf0f244" />
+  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5c9dc4e9-191c-423e-a0dc-c5d748038bdf" />
+  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5c9dc4e9-191c-423e-a0dc-c5d748038bdf" />
+  <file path="Blazor.ProductService.Application/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5c9dc4e9-191c-423e-a0dc-c5d748038bdf" />
   <file path="Blazor.ProductService.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Blazor.ProductService.Application/Mappings/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Blazor.ProductService.Application/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Blazor.ProductService.Domain/Blazor.ProductService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3edb204f-159d-4c5b-8abc-b4fe2368cb15" />
+  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3edb204f-159d-4c5b-8abc-b4fe2368cb15" />
+  <file path="Blazor.ProductService.Application/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3edb204f-159d-4c5b-8abc-b4fe2368cb15" />
+  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a4d0e7fc-942f-40ab-b4e5-6aa86a4a6440" />
+  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a4d0e7fc-942f-40ab-b4e5-6aa86a4a6440" />
+  <file path="Blazor.ProductService.Application/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a4d0e7fc-942f-40ab-b4e5-6aa86a4a6440" />
+  <file path="Blazor.ProductService.Application/Mappings/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="9466ab63-f6e9-42a3-ac8b-3470ba650a1d" />
+  <file path="Blazor.ProductService.Application/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9466ab63-f6e9-42a3-ac8b-3470ba650a1d" />
+  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9dedc8d4-f906-4bce-b553-a287d3f778a2" />
+  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9dedc8d4-f906-4bce-b553-a287d3f778a2" />
+  <file path="Blazor.ProductService.Application/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9dedc8d4-f906-4bce-b553-a287d3f778a2" />
+  <file path="Blazor.ProductService.Domain/Blazor.ProductService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0baf9e6f-5304-4d40-9054-ecc9f8933ab6" />
   <file path="Blazor.ProductService.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Blazor.ProductService.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Blazor.ProductService.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Blazor.ProductService.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Blazor.ProductService.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="Blazor.ProductService.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="7b568c33-eac0-42ad-adf8-c662d747c4fe" />
   <file path="Blazor.ProductService.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Blazor.ProductService.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Blazor.ProductService.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Blazor.ProductService.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7b568c33-eac0-42ad-adf8-c662d747c4fe" />
   <file path="Blazor.ProductService.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Blazor.ProductService.Infrastructure/Blazor.ProductService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Blazor.ProductService.Infrastructure/Blazor.ProductService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="350d260d-ce65-41fe-9d90-41fe9f8f749c" />
   <file path="Blazor.ProductService.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Blazor.ProductService.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Blazor.ProductService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Blazor.ProductService.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Blazor.ProductService.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Blazor.ProductService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Blazor.ProductService.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="7b568c33-eac0-42ad-adf8-c662d747c4fe" />
+  <file path="Blazor.ProductService.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="7b568c33-eac0-42ad-adf8-c662d747c4fe" />
   <file path="Blazor.ProductService.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Blazor.ProductService.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

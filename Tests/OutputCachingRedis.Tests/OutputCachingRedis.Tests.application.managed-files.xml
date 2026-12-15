@@ -14,12 +14,12 @@
   <file path="OutputCachingRedis.Tests.Api/Configuration/OutputCachingConfiguration.cs" templateId="Intent.AspNetCore.OutputCaching.Redis.OutputCachingConfiguration" />
   <file path="OutputCachingRedis.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="OutputCachingRedis.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="OutputCachingRedis.Tests.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="OutputCachingRedis.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="OutputCachingRedis.Tests.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="30f760be-2b16-4004-8335-c69a099c0ff1" />
+  <file path="OutputCachingRedis.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e5abf22d-82d1-4d08-aacc-e166e045b0c5" />
   <file path="OutputCachingRedis.Tests.Api/Controllers/FileTransfer/BinaryContentAttribute.cs" templateId="Intent.AspNetCore.Controllers.BinaryContentAttribute" />
-  <file path="OutputCachingRedis.Tests.Api/Controllers/FilesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="OutputCachingRedis.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="OutputCachingRedis.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="OutputCachingRedis.Tests.Api/Controllers/FilesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="de84305f-813e-4537-8157-e647dced249a" />
+  <file path="OutputCachingRedis.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="1c576cf1-d5ef-46c4-8288-6e3721dbfc86" />
+  <file path="OutputCachingRedis.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fe6acee4-b548-4b61-8f6d-ed756b8c7833" />
   <file path="OutputCachingRedis.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="OutputCachingRedis.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="OutputCachingRedis.Tests.Api/Filters/BinaryContentFilter.cs" templateId="Intent.AspNetCore.Controllers.BinaryContentFilter" />
@@ -27,29 +27,29 @@
   <file path="OutputCachingRedis.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="OutputCachingRedis.Tests.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="OutputCachingRedis.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="OutputCachingRedis.Tests.Api/OutputCachingRedis.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OutputCachingRedis.Tests.Api/OutputCachingRedis.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2e824bc0-2bc0-422c-bba4-da72a19ea1a1" />
   <file path="OutputCachingRedis.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="OutputCachingRedis.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="OutputCachingRedis.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="OutputCachingRedis.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="OutputCachingRedis.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/AccountDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="OutputCachingRedis.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="448d6e23-2935-4b34-affb-30c3e77946be" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/AccountDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="448d6e23-2935-4b34-affb-30c3e77946be" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="80437224-d82d-4b5d-9305-c4ffc4b9a775" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="80437224-d82d-4b5d-9305-c4ffc4b9a775" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="80437224-d82d-4b5d-9305-c4ffc4b9a775" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3310d34a-2467-4cef-a84d-aaea5dbbd2b3" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3310d34a-2467-4cef-a84d-aaea5dbbd2b3" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3310d34a-2467-4cef-a84d-aaea5dbbd2b3" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a4bd647e-7790-491d-a59b-3637aa8f96e6" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a4bd647e-7790-491d-a59b-3637aa8f96e6" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a4bd647e-7790-491d-a59b-3637aa8f96e6" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4cca0579-5044-44b4-a901-314dfe14a69f" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4cca0579-5044-44b4-a901-314dfe14a69f" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4cca0579-5044-44b4-a901-314dfe14a69f" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d6cc8a0a-92f0-4c15-9fcb-82ea0efee0ac" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d6cc8a0a-92f0-4c15-9fcb-82ea0efee0ac" />
+  <file path="OutputCachingRedis.Tests.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d6cc8a0a-92f0-4c15-9fcb-82ea0efee0ac" />
   <file path="OutputCachingRedis.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="OutputCachingRedis.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="OutputCachingRedis.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -57,7 +57,7 @@
   <file path="OutputCachingRedis.Tests.Application/Common/Behaviours/UnitOfWorkBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnitOfWorkBehaviour" />
   <file path="OutputCachingRedis.Tests.Application/Common/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.MediatR.FluentValidation.ValidationBehaviour" />
   <file path="OutputCachingRedis.Tests.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
-  <file path="OutputCachingRedis.Tests.Application/Common/FileDownloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="OutputCachingRedis.Tests.Application/Common/FileDownloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4aabafa6-d8c5-43a2-83b5-657c4d5f7f19" />
   <file path="OutputCachingRedis.Tests.Application/Common/Interfaces/IBypassPipelineValidation.cs" templateId="Intent.Application.MediatR.FluentValidation.BypassPipelineValidationInterface" />
   <file path="OutputCachingRedis.Tests.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="OutputCachingRedis.Tests.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
@@ -76,95 +76,95 @@
   <file path="OutputCachingRedis.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="OutputCachingRedis.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="OutputCachingRedis.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="44178390-1fda-4e27-9ffe-9ddd824fd169" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="44178390-1fda-4e27-9ffe-9ddd824fd169" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="44178390-1fda-4e27-9ffe-9ddd824fd169" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8934d400-5b88-43da-ba10-2fb1da1e690a" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="8934d400-5b88-43da-ba10-2fb1da1e690a" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0bba03c3-caf7-4420-9c9c-a308560f8e57" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0bba03c3-caf7-4420-9c9c-a308560f8e57" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0bba03c3-caf7-4420-9c9c-a308560f8e57" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3f3f3c8c-018e-4797-88a6-1ed7cb309a5f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3f3f3c8c-018e-4797-88a6-1ed7cb309a5f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3f3f3c8c-018e-4797-88a6-1ed7cb309a5f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="eb4d070f-b133-413e-93b5-84f206d40e2f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="eb4d070f-b133-413e-93b5-84f206d40e2f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="eb4d070f-b133-413e-93b5-84f206d40e2f" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2cc92b04-2fc7-4eab-bf2d-73fcade2158e" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2cc92b04-2fc7-4eab-bf2d-73fcade2158e" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/GetCustomersNoCache/GetCustomersNoCacheQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2cc92b04-2fc7-4eab-bf2d-73fcade2158e" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ff5f0460-77d9-4c51-920d-fee6969f3422" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ff5f0460-77d9-4c51-920d-fee6969f3422" />
+  <file path="OutputCachingRedis.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ff5f0460-77d9-4c51-920d-fee6969f3422" />
   <file path="OutputCachingRedis.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommandHandler.cs" deviationsHash="FF0A3838B648F384063DBDC90EA288CDCDA32E9269EEDB2F27B16D2B54043788" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Files/FilesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Files/FilesDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQueryHandler.cs" deviationsHash="72891819F5ABFE84515DC6E6DC148A16F9F17142720B624784BC2225954CD479" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="OutputCachingRedis.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="OutputCachingRedis.Tests.Application/OutputCachingRedis.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="OutputCachingRedis.Tests.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ef1d8324-00d9-4916-b4e0-c42e7684e91b" />
+  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommandHandler.cs" deviationsHash="FF0A3838B648F384063DBDC90EA288CDCDA32E9269EEDB2F27B16D2B54043788" templateId="Intent.Application.MediatR.CommandHandler" elementId="ef1d8324-00d9-4916-b4e0-c42e7684e91b" />
+  <file path="OutputCachingRedis.Tests.Application/Files/CreateFiles/CreateFilesCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ef1d8324-00d9-4916-b4e0-c42e7684e91b" />
+  <file path="OutputCachingRedis.Tests.Application/Files/FilesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5f72a532-17ef-4138-98ae-f07092bbfa86" />
+  <file path="OutputCachingRedis.Tests.Application/Files/FilesDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5f72a532-17ef-4138-98ae-f07092bbfa86" />
+  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d082fb9f-19b5-42bc-a86b-cf7f9e3530e0" />
+  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQueryHandler.cs" deviationsHash="72891819F5ABFE84515DC6E6DC148A16F9F17142720B624784BC2225954CD479" templateId="Intent.Application.MediatR.QueryHandler" elementId="d082fb9f-19b5-42bc-a86b-cf7f9e3530e0" />
+  <file path="OutputCachingRedis.Tests.Application/Files/GetFilesById/GetFilesByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d082fb9f-19b5-42bc-a86b-cf7f9e3530e0" />
+  <file path="OutputCachingRedis.Tests.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="fe6acee4-b548-4b61-8f6d-ed756b8c7833" />
+  <file path="OutputCachingRedis.Tests.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="fe6acee4-b548-4b61-8f6d-ed756b8c7833" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="24fa4391-096a-4d66-93b7-ad60934f7afd" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="24fa4391-096a-4d66-93b7-ad60934f7afd" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="24fa4391-096a-4d66-93b7-ad60934f7afd" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="36d94868-c776-4d3e-a107-237d3d3bb378" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="36d94868-c776-4d3e-a107-237d3d3bb378" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="36d94868-c776-4d3e-a107-237d3d3bb378" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="00964502-f625-47a3-bd57-5d3f556b1087" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="00964502-f625-47a3-bd57-5d3f556b1087" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="00964502-f625-47a3-bd57-5d3f556b1087" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0e0c654a-af2c-4458-bd75-8b5ffbd4a93f" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0e0c654a-af2c-4458-bd75-8b5ffbd4a93f" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0e0c654a-af2c-4458-bd75-8b5ffbd4a93f" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b1d3027d-25ea-4ec5-b661-1079b5049ec8" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b1d3027d-25ea-4ec5-b661-1079b5049ec8" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="30c62ec5-7a59-4204-a7da-9ded9ff0db29" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="30c62ec5-7a59-4204-a7da-9ded9ff0db29" />
+  <file path="OutputCachingRedis.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="30c62ec5-7a59-4204-a7da-9ded9ff0db29" />
+  <file path="OutputCachingRedis.Tests.Application/OutputCachingRedis.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b47ab40c-3e60-4441-9e11-49dce158014c" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f14a9a26-deff-46a0-902d-77982e99c608" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f14a9a26-deff-46a0-902d-77982e99c608" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a208ffe4-8956-4935-a54f-84ccfa634f6c" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a208ffe4-8956-4935-a54f-84ccfa634f6c" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="38f71df4-e069-46be-82b7-f75d7141877c" />
+  <file path="OutputCachingRedis.Tests.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="38f71df4-e069-46be-82b7-f75d7141877c" />
   <file path="OutputCachingRedis.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="OutputCachingRedis.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="OutputCachingRedis.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="OutputCachingRedis.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="OutputCachingRedis.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="OutputCachingRedis.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="OutputCachingRedis.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="OutputCachingRedis.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="OutputCachingRedis.Tests.Domain/Entities/Files.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="OutputCachingRedis.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="OutputCachingRedis.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="OutputCachingRedis.Tests.Domain/OutputCachingRedis.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OutputCachingRedis.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="OutputCachingRedis.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="OutputCachingRedis.Tests.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" elementId="62c60393-e005-4f94-9c7c-c8729f48be39" />
+  <file path="OutputCachingRedis.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="5385562b-8635-4601-978d-a7f20bd628d9" />
+  <file path="OutputCachingRedis.Tests.Domain/Entities/Files.cs" templateId="Intent.Entities.DomainEntity" elementId="c470149e-fa3f-491c-9462-b12f123c7582" />
+  <file path="OutputCachingRedis.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="98e99498-3dc3-4e87-b8ea-4704fe083923" />
+  <file path="OutputCachingRedis.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="ceef3ffe-6700-483d-8ebd-21db1d96e0aa" />
+  <file path="OutputCachingRedis.Tests.Domain/OutputCachingRedis.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d5370e2c-60b0-4b3d-a249-305efab634d8" />
+  <file path="OutputCachingRedis.Tests.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="62c60393-e005-4f94-9c7c-c8729f48be39" />
+  <file path="OutputCachingRedis.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5385562b-8635-4601-978d-a7f20bd628d9" />
   <file path="OutputCachingRedis.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="OutputCachingRedis.Tests.Domain/Repositories/IFilesRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="OutputCachingRedis.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="OutputCachingRedis.Tests.Domain/Repositories/IFilesRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c470149e-fa3f-491c-9462-b12f123c7582" />
+  <file path="OutputCachingRedis.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="98e99498-3dc3-4e87-b8ea-4704fe083923" />
   <file path="OutputCachingRedis.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="OutputCachingRedis.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="OutputCachingRedis.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ceef3ffe-6700-483d-8ebd-21db1d96e0aa" />
   <file path="OutputCachingRedis.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="OutputCachingRedis.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="OutputCachingRedis.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/OutputCachingRedis.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/FilesConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/FilesRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/OutputCachingRedis.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8f34dba5-a890-49d1-9de8-01b55baf5f48" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="62c60393-e005-4f94-9c7c-c8729f48be39" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5385562b-8635-4601-978d-a7f20bd628d9" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/FilesConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c470149e-fa3f-491c-9462-b12f123c7582" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="98e99498-3dc3-4e87-b8ea-4704fe083923" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ceef3ffe-6700-483d-8ebd-21db1d96e0aa" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="62c60393-e005-4f94-9c7c-c8729f48be39" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5385562b-8635-4601-978d-a7f20bd628d9" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/FilesRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c470149e-fa3f-491c-9462-b12f123c7582" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="98e99498-3dc3-4e87-b8ea-4704fe083923" />
+  <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ceef3ffe-6700-483d-8ebd-21db1d96e0aa" />
   <file path="OutputCachingRedis.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="OutputCachingRedis.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="OutputCachingRedis.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

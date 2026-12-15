@@ -7,14 +7,14 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="8465c0ba-2a97-4bd3-88ea-3263da2f2301" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.ErrorPolicy.None.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.ErrorPolicy.None.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a552e372-864f-4689-be44-dbe3da8ecb61" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.ErrorPolicy.None.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.ErrorPolicy.None.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.ErrorPolicy.None.Api/WolverineEventing.ErrorPolicy.None.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.ErrorPolicy.None.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application.UnitTests/WolverineEventing.ErrorPolicy.None.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.None.Api/WolverineEventing.ErrorPolicy.None.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0be6d832-4532-4179-a560-a2ef8f5b2673" />
+  <file path="WolverineEventing.ErrorPolicy.None.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application.UnitTests/WolverineEventing.ErrorPolicy.None.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="05f0af4f-bfe5-4daa-b88b-fccb90fa71b5" />
   <file path="WolverineEventing.ErrorPolicy.None.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.ErrorPolicy.None.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="WolverineEventing.ErrorPolicy.None.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -50,12 +50,12 @@
   <file path="WolverineEventing.ErrorPolicy.None.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.ErrorPolicy.None.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.ErrorPolicy.None.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="B0476213704477DCE15E2F145E5AFE644AB3684A2C34D7BF5FA287923284D2F6" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.ErrorPolicy.None.Application/WolverineEventing.ErrorPolicy.None.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="B0476213704477DCE15E2F145E5AFE644AB3684A2C34D7BF5FA287923284D2F6" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="b89f46e9-936e-4474-89f1-38b9a7970627" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="a2ae9bab-c9f0-4176-a272-cd2761c0e142" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3f009d8f-5a8e-4625-9927-02e742eba543" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3f009d8f-5a8e-4625-9927-02e742eba543" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3f009d8f-5a8e-4625-9927-02e742eba543" />
+  <file path="WolverineEventing.ErrorPolicy.None.Application/WolverineEventing.ErrorPolicy.None.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bf139032-b308-4925-8488-4980a9ad245c" />
   <file path="WolverineEventing.ErrorPolicy.None.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.ErrorPolicy.None.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.ErrorPolicy.None.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -64,14 +64,14 @@
   <file path="WolverineEventing.ErrorPolicy.None.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.ErrorPolicy.None.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.ErrorPolicy.None.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.ErrorPolicy.None.Domain/WolverineEventing.ErrorPolicy.None.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.None.Domain/WolverineEventing.ErrorPolicy.None.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1a8218b4-94d1-41ba-a4a9-df69914af10e" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/WolverineEventing.ErrorPolicy.None.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.None.Infrastructure/WolverineEventing.ErrorPolicy.None.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="33a30cb9-e3b1-4b71-9073-69ddf8fba152" />
   <file path="WolverineEventing.ErrorPolicy.None.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

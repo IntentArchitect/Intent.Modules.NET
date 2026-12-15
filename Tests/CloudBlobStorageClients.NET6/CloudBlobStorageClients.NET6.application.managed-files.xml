@@ -4,14 +4,14 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="CloudBlobStorageClients.Api/CloudBlobStorageClients.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CloudBlobStorageClients.Api/CloudBlobStorageClients.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a37d4c20-c284-4250-b74b-920bdb7141f5" />
   <file path="CloudBlobStorageClients.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CloudBlobStorageClients.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CloudBlobStorageClients.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CloudBlobStorageClients.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="CloudBlobStorageClients.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CloudBlobStorageClients.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CloudBlobStorageClients.Api/Controllers/TestsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CloudBlobStorageClients.Api/Controllers/TestsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9eaa02ba-a3dc-4136-8fcd-895612d2af99" />
   <file path="CloudBlobStorageClients.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CloudBlobStorageClients.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="CloudBlobStorageClients.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -20,8 +20,8 @@
   <file path="CloudBlobStorageClients.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CloudBlobStorageClients.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CloudBlobStorageClients.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CloudBlobStorageClients.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CloudBlobStorageClients.Application/CloudBlobStorageClients.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CloudBlobStorageClients.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CloudBlobStorageClients.Application/CloudBlobStorageClients.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6ab9d44f-4b2d-42fe-92e9-671e032c3ec3" />
   <file path="CloudBlobStorageClients.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CloudBlobStorageClients.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CloudBlobStorageClients.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -44,16 +44,16 @@
   <file path="CloudBlobStorageClients.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CloudBlobStorageClients.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CloudBlobStorageClients.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3CommandHandler.cs" deviationsHash="8460763BF24E725AFA388D0C439D97EF2271D5D9F9C76013660A1A56F2F059DE" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommandHandler.cs" deviationsHash="43E2803BE34885AFBA32E69E6988120ADA60B948219D5BA31698017EFB982017" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CloudBlobStorageClients.Domain/CloudBlobStorageClients.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0ba5eb08-edcc-4bb1-b333-62ea858c23df" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3CommandHandler.cs" deviationsHash="8460763BF24E725AFA388D0C439D97EF2271D5D9F9C76013660A1A56F2F059DE" templateId="Intent.Application.MediatR.CommandHandler" elementId="0ba5eb08-edcc-4bb1-b333-62ea858c23df" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAwsS3/TestAwsS3CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0ba5eb08-edcc-4bb1-b333-62ea858c23df" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="70c261a1-f949-4cc4-ae5b-7b0ffb7047a2" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommandHandler.cs" deviationsHash="43E2803BE34885AFBA32E69E6988120ADA60B948219D5BA31698017EFB982017" templateId="Intent.Application.MediatR.CommandHandler" elementId="70c261a1-f949-4cc4-ae5b-7b0ffb7047a2" />
+  <file path="CloudBlobStorageClients.Application/Tests/TestAzure/TestAzureCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="70c261a1-f949-4cc4-ae5b-7b0ffb7047a2" />
+  <file path="CloudBlobStorageClients.Domain/CloudBlobStorageClients.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6ba84fc1-6166-482f-aa0a-03297107648f" />
   <file path="CloudBlobStorageClients.Infrastructure/BlobStorage/AmazonS3ObjectStorage.cs" templateId="Intent.AmazonS3.ObjectStorage.AmazonS3ObjectStorageImplementation" />
   <file path="CloudBlobStorageClients.Infrastructure/BlobStorage/AzureBlobStorage.cs" templateId="Intent.Azure.BlobStorage.AzureBlobStorageImplementation" />
-  <file path="CloudBlobStorageClients.Infrastructure/CloudBlobStorageClients.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CloudBlobStorageClients.Infrastructure/CloudBlobStorageClients.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb3583a0-4159-472a-a493-6d8c8b4b1cd9" />
   <file path="CloudBlobStorageClients.Infrastructure/Configuration/AmazonS3ObjectStorageConfiguration.cs" templateId="Intent.AmazonS3.ObjectStorage.AmazonS3ObjectStorageConfiguration" />
   <file path="CloudBlobStorageClients.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CloudBlobStorageClients.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

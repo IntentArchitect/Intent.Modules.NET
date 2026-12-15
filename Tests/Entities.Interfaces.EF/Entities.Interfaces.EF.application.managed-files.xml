@@ -7,15 +7,15 @@
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path="Entities.Interfaces.EF.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Entities.Interfaces.EF.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="Entities.Interfaces.EF.Api/Entities.Interfaces.EF.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Interfaces.EF.Api/Entities.Interfaces.EF.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2a161dd9-1a52-4367-8655-40c25f8cb597" />
   <file path="Entities.Interfaces.EF.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Entities.Interfaces.EF.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Entities.Interfaces.EF.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Entities.Interfaces.EF.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Entities.Interfaces.EF.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Entities.Interfaces.EF.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Entities.Interfaces.EF.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Entities.Interfaces.EF.Application.Tests/Entities.Interfaces.EF.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Interfaces.EF.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Entities.Interfaces.EF.Application.Tests/Entities.Interfaces.EF.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dad92bb2-d61c-4e70-9ae5-9f7d558cb70b" />
   <file path="Entities.Interfaces.EF.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Entities.Interfaces.EF.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Entities.Interfaces.EF.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -38,70 +38,70 @@
   <file path="Entities.Interfaces.EF.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Entities.Interfaces.EF.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Entities.Interfaces.EF.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Entities.Interfaces.EF.Application/Entities.Interfaces.EF.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.Interfaces.EF.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Interfaces.EF.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.Interfaces.EF.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Entities.Interfaces.EF.Application/Entities.Interfaces.EF.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="014bebbb-edf8-4e3c-bb93-3cecbc260189" />
+  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="77952071-5423-4103-b6ef-2c438692888c" />
+  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="77952071-5423-4103-b6ef-2c438692888c" />
+  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="77952071-5423-4103-b6ef-2c438692888c" />
+  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9af114c8-69d9-4cf1-b694-754ee38fe10e" />
+  <file path="Entities.Interfaces.EF.Application/Orders/CreateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9af114c8-69d9-4cf1-b694-754ee38fe10e" />
+  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="83fd5994-eac8-487f-a3b1-e36c479ef4b3" />
+  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="83fd5994-eac8-487f-a3b1-e36c479ef4b3" />
+  <file path="Entities.Interfaces.EF.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="83fd5994-eac8-487f-a3b1-e36c479ef4b3" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="551f7294-107b-4532-9e87-388858d0ab0e" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="551f7294-107b-4532-9e87-388858d0ab0e" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="551f7294-107b-4532-9e87-388858d0ab0e" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2b401559-ea43-411f-9bc4-01adf1190a3d" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2b401559-ea43-411f-9bc4-01adf1190a3d" />
+  <file path="Entities.Interfaces.EF.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2b401559-ea43-411f-9bc4-01adf1190a3d" />
+  <file path="Entities.Interfaces.EF.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="47792c3d-65f8-4e37-8757-c52be78408bf" />
+  <file path="Entities.Interfaces.EF.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="47792c3d-65f8-4e37-8757-c52be78408bf" />
+  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="57bc5c40-c8fd-4942-8809-833a323fb7f4" />
+  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="57bc5c40-c8fd-4942-8809-833a323fb7f4" />
+  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="57bc5c40-c8fd-4942-8809-833a323fb7f4" />
+  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="463bae0b-f90c-4eba-94fc-c5645eb1bd4c" />
+  <file path="Entities.Interfaces.EF.Application/Orders/UpdateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="463bae0b-f90c-4eba-94fc-c5645eb1bd4c" />
+  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="300e026d-de94-47b1-8a2f-94d31d226415" />
+  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="300e026d-de94-47b1-8a2f-94d31d226415" />
+  <file path="Entities.Interfaces.EF.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="300e026d-de94-47b1-8a2f-94d31d226415" />
+  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="be24ca20-5f41-4cd3-bb1b-e6ba53f1b0db" />
+  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="be24ca20-5f41-4cd3-bb1b-e6ba53f1b0db" />
+  <file path="Entities.Interfaces.EF.Application/People/DeletePerson/DeletePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="be24ca20-5f41-4cd3-bb1b-e6ba53f1b0db" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="de3bea5e-25d1-4f2c-9f2c-a48448c5e78f" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="de3bea5e-25d1-4f2c-9f2c-a48448c5e78f" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPeople/GetPeopleQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="de3bea5e-25d1-4f2c-9f2c-a48448c5e78f" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5786f35e-fa58-4406-87bb-c0e703f000c5" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5786f35e-fa58-4406-87bb-c0e703f000c5" />
+  <file path="Entities.Interfaces.EF.Application/People/GetPersonById/GetPersonByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5786f35e-fa58-4406-87bb-c0e703f000c5" />
+  <file path="Entities.Interfaces.EF.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d3127fc6-045e-4026-8e53-700c83e46dcc" />
+  <file path="Entities.Interfaces.EF.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d3127fc6-045e-4026-8e53-700c83e46dcc" />
+  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0eabcabc-769d-4afc-9cc4-3f1f82206c3c" />
+  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0eabcabc-769d-4afc-9cc4-3f1f82206c3c" />
+  <file path="Entities.Interfaces.EF.Application/People/UpdatePerson/UpdatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0eabcabc-769d-4afc-9cc4-3f1f82206c3c" />
   <file path="Entities.Interfaces.EF.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Entities.Interfaces.EF.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Entities.Interfaces.EF.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Entities.Interfaces.EF.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Entities.Interfaces.EF.Domain/Entities.Interfaces.EF.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Interfaces.EF.Domain/Entities.Interfaces.EF.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6be437bc-e4b8-45e9-9871-d344315d2089" />
   <file path="Entities.Interfaces.EF.Domain/Entities/Common/CollectionWrapper.cs" templateId="Intent.Entities.CollectionWrapper" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/IOrder.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/IOrderItem.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/IPerson.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.Interfaces.EF.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/IOrder.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="fffea1a2-74cb-4819-8f2f-a89fdc9c1071" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/IOrderItem.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="40350a68-a5bf-42d2-9194-cfeb4b685bd6" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/IPerson.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="94a92a48-ec75-4a40-b869-db513da4dea7" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="fffea1a2-74cb-4819-8f2f-a89fdc9c1071" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="40350a68-a5bf-42d2-9194-cfeb4b685bd6" />
+  <file path="Entities.Interfaces.EF.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="94a92a48-ec75-4a40-b869-db513da4dea7" />
   <file path="Entities.Interfaces.EF.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Entities.Interfaces.EF.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.Interfaces.EF.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fffea1a2-74cb-4819-8f2f-a89fdc9c1071" />
   <file path="Entities.Interfaces.EF.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Entities.Interfaces.EF.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.Interfaces.EF.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="94a92a48-ec75-4a40-b869-db513da4dea7" />
   <file path="Entities.Interfaces.EF.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Entities.Interfaces.EF.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Entities.Interfaces.EF.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Entities.Interfaces.EF.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d05bde08-2b07-4f82-bc0d-fcd9d5203de7" />
   <file path="Entities.Interfaces.EF.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Entities.Interfaces.EF.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fffea1a2-74cb-4819-8f2f-a89fdc9c1071" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="94a92a48-ec75-4a40-b869-db513da4dea7" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fffea1a2-74cb-4819-8f2f-a89fdc9c1071" />
+  <file path="Entities.Interfaces.EF.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="94a92a48-ec75-4a40-b869-db513da4dea7" />
   <file path="Entities.Interfaces.EF.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Entities.Interfaces.EF.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

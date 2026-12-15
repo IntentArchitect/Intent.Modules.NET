@@ -3,17 +3,17 @@
   <file path=".agents/skills/domain-entity/SKILL.md" templateId="Intent.Entities.DomainEntitySkill" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="87529e73-96d6-4e6f-b249-2d0259df5fbf" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.Isolated.AppInsights.Api/AzureFunctions.Isolated.AppInsights.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.Isolated.AppInsights.Api/AzureFunctions.Isolated.AppInsights.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4bc76d19-7b0a-4186-8883-7f51578cd457" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
-  <file path="AzureFunctions.Isolated.AppInsights.Api/Diagnostics/GetPing.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.Isolated.AppInsights.Api/Diagnostics/GetPing.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="23c9b65f-d13f-4d2f-a5ac-7b3fd39e9444" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.Isolated.AppInsights.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
-  <file path="AzureFunctions.Isolated.AppInsights.Application/AzureFunctions.Isolated.AppInsights.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.Isolated.AppInsights.Application/AzureFunctions.Isolated.AppInsights.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8fad986d-38f0-451a-b7d7-6bea7d7da4f5" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -26,14 +26,14 @@
   <file path="AzureFunctions.Isolated.AppInsights.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.Isolated.AppInsights.Application/Diagnostics/GetPing/GetPingQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AzureFunctions.Isolated.AppInsights.Application/Diagnostics/GetPing/GetPingQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
+  <file path="AzureFunctions.Isolated.AppInsights.Application/Diagnostics/GetPing/GetPingQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="23c9b65f-d13f-4d2f-a5ac-7b3fd39e9444" />
+  <file path="AzureFunctions.Isolated.AppInsights.Application/Diagnostics/GetPing/GetPingQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="23c9b65f-d13f-4d2f-a5ac-7b3fd39e9444" />
   <file path="AzureFunctions.Isolated.AppInsights.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.Isolated.AppInsights.Domain/AzureFunctions.Isolated.AppInsights.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.Isolated.AppInsights.Domain/AzureFunctions.Isolated.AppInsights.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="64c4d880-28d0-493f-87b1-f949451cc1b0" />
   <file path="AzureFunctions.Isolated.AppInsights.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.Isolated.AppInsights.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunctions.Isolated.AppInsights.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AzureFunctions.Isolated.AppInsights.Infrastructure/AzureFunctions.Isolated.AppInsights.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.Isolated.AppInsights.Infrastructure/AzureFunctions.Isolated.AppInsights.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="69c2600b-ff00-440e-b222-8709477f0487" />
   <file path="AzureFunctions.Isolated.AppInsights.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AzureFunctions.Isolated.AppInsights.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

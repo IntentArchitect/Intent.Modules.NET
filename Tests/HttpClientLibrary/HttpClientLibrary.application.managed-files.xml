@@ -4,14 +4,14 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="f498ec26-4b46-4fd6-a720-6877960c50a7" />
   <file path="HttpClientLibrary.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="HttpClientLibrary.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="HttpClientLibrary.Api/HttpClientLibrary.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HttpClientLibrary.Api/HttpClientLibrary.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53313952-4851-487a-a9a0-da5c76a19099" />
   <file path="HttpClientLibrary.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="HttpClientLibrary.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="HttpClientLibrary.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="HttpClientLibrary.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="HttpClientLibrary.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="HttpClientLibrary.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="HttpClientLibrary.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="HttpClientLibrary.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -25,17 +25,17 @@
   <file path="HttpClientLibrary.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="HttpClientLibrary.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="HttpClientLibrary.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="HttpClientLibrary.Application/HttpClientLibrary.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="HttpClientLibrary.Domain/HttpClientLibrary.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HttpClientLibrary.Application/HttpClientLibrary.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="da269074-5c57-44a2-848f-818f90e21f9f" />
+  <file path="HttpClientLibrary.Domain/HttpClientLibrary.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1bc99c57-d42f-4268-8684-52b8615d5945" />
   <file path="HttpClientLibrary.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="HttpClientLibrary.Infrastructure/HttpClientLibrary.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HttpClientLibrary.Infrastructure/HttpClientLibrary.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="65f7635f-6318-4480-94a2-e87879203421" />
   <file path="HttpClientLibrary.Shared/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
-  <file path="HttpClientLibrary.Shared/Contracts/CleanArchitecture/SingleFiles/Services/AdvancedMappingCosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="HttpClientLibrary.Shared/Contracts/Test Clients/IAdvancedMappingCosmosInvoicesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
+  <file path="HttpClientLibrary.Shared/Contracts/CleanArchitecture/SingleFiles/Services/AdvancedMappingCosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="727eae08-b68b-4d72-a302-49dde4db311c" />
+  <file path="HttpClientLibrary.Shared/Contracts/Test Clients/IAdvancedMappingCosmosInvoicesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="70c58163-9d93-45d1-ba3d-3c654f132db6" />
   <file path="HttpClientLibrary.Shared/Exceptions/HttpClientRequestException.cs" templateId="Intent.Integration.HttpClients.HttpClientRequestException" />
   <file path="HttpClientLibrary.Shared/Exceptions/ProblemDetailsWithErrors.cs" templateId="Intent.Integration.HttpClients.ProblemDetailsWithErrors" />
-  <file path="HttpClientLibrary.Shared/HttpClientLibrary.Shared.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HttpClientLibrary.Shared/HttpClientLibrary.Shared.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="14269a0a-58fd-4d84-a98a-8722575ff93e" />
   <file path="HttpClientLibrary.Shared/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
-  <file path="HttpClientLibrary.Shared/HttpClients/Test Clients/AdvancedMappingCosmosInvoicesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="HttpClientLibrary.Shared/HttpClients/Test Clients/AdvancedMappingCosmosInvoicesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="70c58163-9d93-45d1-ba3d-3c654f132db6" />
   <file path="HttpClientLibrary.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

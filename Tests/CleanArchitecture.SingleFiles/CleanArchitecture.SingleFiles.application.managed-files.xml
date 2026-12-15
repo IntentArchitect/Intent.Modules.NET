@@ -7,21 +7,21 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="CleanArchitecture.SingleFiles.Api/CleanArchitecture.SingleFiles.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.SingleFiles.Api/CleanArchitecture.SingleFiles.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c65ee65d-b4c7-4bb2-bb59-72215705884b" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.SingleFiles.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingCosmosInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingDaprInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingEfInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingMongoInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/CosmosInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/DaprInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/EfInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CleanArchitecture.SingleFiles.Api/Controllers/MongoInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingCosmosInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="6cb5587f-a3e5-46b5-9489-158e0060bc74" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingDaprInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9d45a6c2-45fa-4768-aeb1-45f56a8265d8" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingEfInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d0123c0d-cb16-4960-ad56-06d73650492c" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/AdvancedMappingMongoInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="576c58ce-30d7-4b5d-9077-fa4c7c0b1c40" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/CosmosInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7a3eff35-877e-4ebc-bf0a-8cb0aeaaf425" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/DaprInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="505e6ca9-ca3d-496b-9e67-403ed56f586f" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/EfInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="5fbd39a9-cf54-4e6f-a7b2-18ec5bcc4dfc" />
+  <file path="CleanArchitecture.SingleFiles.Api/Controllers/MongoInvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="efa50b70-89f8-4212-b19b-907c595ac3d5" />
   <file path="CleanArchitecture.SingleFiles.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="CleanArchitecture.SingleFiles.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CleanArchitecture.SingleFiles.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -32,39 +32,39 @@
   <file path="CleanArchitecture.SingleFiles.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.SingleFiles.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CleanArchitecture.SingleFiles.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CleanArchitecture.SingleFiles.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceCosmosLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceCosmosLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/DeleteCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/GetCosmosInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/GetCosmosInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/UpdateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/CreateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DaprInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DaprInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DeleteDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/GetDaprInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/GetDaprInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/UpdateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/CreateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/DeleteEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/EfInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/EfInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/GetEfInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/GetEfInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/UpdateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/CreateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/DeleteMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/GetMongoInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/GetMongoInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/MongoInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/MongoInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/UpdateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
+  <file path="CleanArchitecture.SingleFiles.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceCosmosLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="69fa00fa-a3c0-4ae1-b1f1-d0ceec6111da" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceCosmosLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="69fa00fa-a3c0-4ae1-b1f1-d0ceec6111da" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c05d0317-70b3-404f-8e8f-eaa78dc1193e" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CosmosInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c05d0317-70b3-404f-8e8f-eaa78dc1193e" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="727eae08-b68b-4d72-a302-49dde4db311c" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/DeleteCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bebeaf29-7e8b-4180-a336-48fa76a1bc7d" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/GetCosmosInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cbfd5f80-351f-46d0-ba0e-8aa2e3d31fbb" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/GetCosmosInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="216efe54-d9d4-44c5-b6de-36f5a50c6283" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingCosmosInvoices/UpdateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f25ec1bf-8932-47a3-844c-0c19f0b6dc4a" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/CreateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c0cacd7d-d4e3-43c7-ab7c-6d439b800ca2" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DaprInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d5ff2369-8831-4026-bb84-839d5dac8ae3" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DaprInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d5ff2369-8831-4026-bb84-839d5dac8ae3" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/DeleteDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d97c6e8a-db3f-4c74-8e77-c05ceec8d879" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/GetDaprInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f316d295-9de2-49ce-bb2b-cf3502af6eee" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/GetDaprInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="09cb75ac-2226-4fd1-a8d7-679043d70900" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingDaprInvoices/UpdateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f715c495-8e59-42c0-84f3-800b4a2ebf4b" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/CreateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ea0bd238-8d5d-48a8-8c7c-17d7fd81d223" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/DeleteEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3a4afeb6-f447-4855-9385-a63c31648804" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/EfInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cf5fd8da-f11c-4938-9f10-7b8acaa3040b" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/EfInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="cf5fd8da-f11c-4938-9f10-7b8acaa3040b" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/GetEfInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ecade64d-e2f0-4e81-b220-9521ad265f4b" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/GetEfInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="21432c48-bec4-4397-98c0-995344f1e6ec" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingEfInvoices/UpdateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3f06b86d-99d6-429c-9985-7456192873d7" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/CreateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="67578f34-3bee-415b-a2f6-893fb9ffb40d" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/DeleteMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1f573b52-d396-483c-b145-7b1315f79d8c" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/GetMongoInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="26a90bf2-9d3b-4424-9e71-656da92a4fe4" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/GetMongoInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="05cb22c4-61d1-403e-8d3b-ca966fc7a1bb" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/MongoInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0eac58e3-413f-47a6-b430-07925b5499db" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/MongoInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0eac58e3-413f-47a6-b430-07925b5499db" />
+  <file path="CleanArchitecture.SingleFiles.Application/AdvancedMappingMongoInvoices/UpdateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5206e706-481f-4429-ab45-a4ea9ce12115" />
   <file path="CleanArchitecture.SingleFiles.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="CleanArchitecture.SingleFiles.Application/CleanArchitecture.SingleFiles.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.SingleFiles.Application/CleanArchitecture.SingleFiles.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1773a42c-b33a-400c-acbb-0b81956fcadd" />
   <file path="CleanArchitecture.SingleFiles.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.SingleFiles.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.SingleFiles.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -91,85 +91,85 @@
   <file path="CleanArchitecture.SingleFiles.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="CleanArchitecture.SingleFiles.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CleanArchitecture.SingleFiles.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceCosmosLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceCosmosLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CreateCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/DeleteCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/DeleteCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceCosmosLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceCosmosLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/UpdateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/UpdateCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/CreateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/CreateDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDaprLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDaprLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DeleteDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DeleteDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceDaprLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceDaprLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/UpdateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/UpdateDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceCosmosLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2cc74486-b30a-4830-97b7-b5d6f493ef6c" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceCosmosLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2cc74486-b30a-4830-97b7-b5d6f493ef6c" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6896a1d5-ef4c-4cc1-8cbe-8746968e8f9f" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CosmosInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6896a1d5-ef4c-4cc1-8cbe-8746968e8f9f" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CreateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5553b4a4-4731-4dab-8e70-1ce312fd2f61" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/CreateCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="db6f039f-ed7c-4354-8f5c-a4c90c70800d" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/DeleteCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="dc82554e-3bbd-4209-97d5-600aa4b541ca" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/DeleteCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c94e7989-c4a5-4347-ac05-803027b774ee" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="84e152f1-932d-4250-88ee-b5551803a81b" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceCosmosLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9aa8a4b7-1c55-4e2f-9f58-f107547d5972" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoiceCosmosLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b89dc741-d88a-410d-a5dd-c5368b208b18" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/GetCosmosInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="043337ab-a2de-481f-ad22-600f960caf0d" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/UpdateCosmosInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f3cd893a-d6d4-4631-856d-df183b4525d2" />
+  <file path="CleanArchitecture.SingleFiles.Application/CosmosInvoices/UpdateCosmosInvoiceCosmosLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="138ccbad-207c-424f-a32f-6edd308fc4f5" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/CreateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c1a24553-a2f3-4a70-a50b-2a6863813bef" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/CreateDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a5e98053-b07c-4d58-96d2-b513d73f096c" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDaprLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="78f322f1-dfc3-4177-ae90-744a8d868ee7" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDaprLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="78f322f1-dfc3-4177-ae90-744a8d868ee7" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d3bcb5c4-d294-4390-a01f-5685317e127e" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DaprInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d3bcb5c4-d294-4390-a01f-5685317e127e" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DeleteDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7fb71133-0616-4c42-a7c3-e8c674476a04" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/DeleteDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f4b5f684-0129-4fc8-bf57-0604259a6086" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="39d4b943-4b29-4a46-96f6-d5818b63f999" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceDaprLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="571e4f53-3dcb-462e-9024-58ee4bbcf87f" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoiceDaprLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="addce029-c7b6-4727-a1c3-7d37653b03e0" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/GetDaprInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="451e0e9c-fe73-4126-bfe8-caa2f7470845" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/UpdateDaprInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fe768ca5-b77f-48a0-948c-eed5a22b0e00" />
+  <file path="CleanArchitecture.SingleFiles.Application/DaprInvoices/UpdateDaprInvoiceDaprLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="66188b5b-6e41-41b3-addb-8514eb07785f" />
   <file path="CleanArchitecture.SingleFiles.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/CreateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/CreateEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/DeleteEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/DeleteEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceEfLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceEfLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceEfLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceEfLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/UpdateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/UpdateEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/AuditPingCommand.cs" deviationsHash="273F052DAAFEF0901F5860657701181CC790693A24E19829C729B4DFA571B1B6" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/BatchCommand.cs" deviationsHash="71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/GetOrderNameIdentifiedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/GetOrderNameQuery.cs" deviationsHash="02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/IdentifiedCommand.cs" deviationsHash="EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/IdentifiedQuery.cs" deviationsHash="4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ImportOrderNumbersCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/RetryAuditPingCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/RetryCommand.cs" deviationsHash="3A1AF4B0878EC7375F322A43A80606D18ED43B5891C6CFDB8615F11D14ECEC51" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderCommand.cs" deviationsHash="00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderIdentifiedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderOnceCommand.cs" deviationsHash="0E042B3D075193E0DABE6A018AE20BBB2DE816A3247FD510D5B551404EADC0F3" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/UrgentImportOrderNumbersCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/CosmosInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/CosmosInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/DaprInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/DaprInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/EfInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/EfInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/MongoInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/MongoInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/CreateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/CreateMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/DeleteMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/DeleteMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceMongoLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceMongoLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceMongoLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceMongoLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/UpdateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/UpdateMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.SingleFiles.Domain/CleanArchitecture.SingleFiles.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/CreateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a4d5526b-b280-407d-bbb9-2ef74af02dce" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/CreateEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="89f0ae15-2a71-4e7f-a040-1684c42076f0" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/DeleteEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0cfab711-1b0a-47d0-a332-8a0498608492" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/DeleteEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="59867f8e-8d59-47a7-889e-422a8e08473d" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="47f90053-acf5-4bf3-83e9-baba893bae35" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="47f90053-acf5-4bf3-83e9-baba893bae35" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceEfLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9b9b8e23-a59b-4ca4-8faa-47b23b2af732" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/EfInvoiceEfLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9b9b8e23-a59b-4ca4-8faa-47b23b2af732" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="39fb04c9-f14a-41d1-a1bc-6f5d48d2304b" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceEfLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d5c5ef73-3cd6-4b05-8afe-ca64e5f8f37e" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoiceEfLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2d292080-3b42-4bfc-b773-48e4af144377" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/GetEfInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c7b0876c-bfea-4823-b9c0-e5a345bdc624" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/UpdateEfInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="327a7db2-ee8c-4ca6-ab9b-2969c05cdc30" />
+  <file path="CleanArchitecture.SingleFiles.Application/EfInvoices/UpdateEfInvoiceEfLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b5ef0b76-477d-41e8-8c39-49bccdeb82df" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/AuditPingCommand.cs" deviationsHash="273F052DAAFEF0901F5860657701181CC790693A24E19829C729B4DFA571B1B6" templateId="Intent.Application.MediatR.CommandModels" elementId="70e2b786-3698-412a-9109-bd8ad25164be" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/BatchCommand.cs" deviationsHash="71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4" templateId="Intent.Application.MediatR.CommandModels" elementId="c31210d8-ecf0-4ae6-939c-7843b0ed9f36" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/GetOrderNameIdentifiedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9cb5bb4e-8795-4c50-a7c1-e928c41a00be" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/GetOrderNameQuery.cs" deviationsHash="02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF" templateId="Intent.Application.MediatR.QueryModels" elementId="e23ad3c1-8098-478f-8a1a-e84ef3f1e491" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/IdentifiedCommand.cs" deviationsHash="EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B" templateId="Intent.Application.MediatR.CommandModels" elementId="d87a0c13-380e-4345-9f97-06e613f804ed" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/IdentifiedQuery.cs" deviationsHash="4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C" templateId="Intent.Application.MediatR.QueryModels" elementId="a06f8999-8a44-4763-8a77-6420a33b70b9" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ImportOrderNumbersCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9cb1b116-bf9d-44d2-b02b-c7d55edbea5f" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/RetryAuditPingCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7481c04a-2df7-4ac4-bf43-ddb975d27c77" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/RetryCommand.cs" deviationsHash="3A1AF4B0878EC7375F322A43A80606D18ED43B5891C6CFDB8615F11D14ECEC51" templateId="Intent.Application.MediatR.CommandModels" elementId="c631146c-5cb4-4160-8d36-64e16e5e690b" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderCommand.cs" deviationsHash="00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261" templateId="Intent.Application.MediatR.CommandModels" elementId="a69be9bf-998b-420a-aac4-9e1343a3e41a" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderIdentifiedCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="865ed2fe-6ef4-4d4c-aa6d-3ddc2651ab0a" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/ShipOrderOnceCommand.cs" deviationsHash="0E042B3D075193E0DABE6A018AE20BBB2DE816A3247FD510D5B551404EADC0F3" templateId="Intent.Application.MediatR.CommandModels" elementId="354ea518-5069-4aa5-b2eb-5bb3527e2896" />
+  <file path="CleanArchitecture.SingleFiles.Application/GenericRequests/UrgentImportOrderNumbersCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6b3fa755-9bfa-4837-94eb-0956cfd17fac" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/CosmosInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="0816829f-fd3a-4d13-8cc5-d756de507ad9" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/CosmosInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="a835180b-d003-4096-8f3b-21c88fba18fc" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/DaprInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f92041e4-f3e7-4450-87c3-59408e696e5e" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/DaprInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="8847c5f9-5af3-4553-8f91-945aaea98eba" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/EfInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="7ad0a7a7-100d-4c04-9106-4feb25e8a53e" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/EfInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="e0796af3-4276-4bbf-a97b-f4f9052e0874" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/MongoInvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1a96190d-6c42-4ec1-abcc-7039ba2247d6" />
+  <file path="CleanArchitecture.SingleFiles.Application/IntegrationEvents/MongoInvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="e05fe85c-cbb1-47b6-b8aa-68a9cfbb530f" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/CreateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2cf346bf-1b38-4bfc-83f1-06f6551936b8" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/CreateMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1fd7d360-7c61-43c4-b77d-7dcee49eb056" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/DeleteMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9d7726a2-0195-45f9-b079-af67be38a2f8" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/DeleteMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9d132c9e-9b51-4e71-9ce2-118541a88e47" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b25b5677-0a6e-492d-a4b8-1ad2708bce5a" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceMongoLineByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="45168634-1cea-4980-b5fd-f0c486da848f" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoiceMongoLinesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e56830c0-a183-4da7-98db-8985d2dbc475" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/GetMongoInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="879c4dcb-90f5-4fa8-b22f-01c723e60968" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0ad87afb-a8ee-4a64-99a4-a902cca00e59" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0ad87afb-a8ee-4a64-99a4-a902cca00e59" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceMongoLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ff0d4b5a-6e20-4a22-bdc1-0ea608ea8a48" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/MongoInvoiceMongoLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="ff0d4b5a-6e20-4a22-bdc1-0ea608ea8a48" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/UpdateMongoInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d8591556-c290-4252-8e34-5f9166821c99" />
+  <file path="CleanArchitecture.SingleFiles.Application/MongoInvoices/UpdateMongoInvoiceMongoLineCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a6ed23cb-9855-4615-a9ab-dfd446223c13" />
+  <file path="CleanArchitecture.SingleFiles.Domain/CleanArchitecture.SingleFiles.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="297cbc28-89e8-401f-b071-188d67113822" />
   <file path="CleanArchitecture.SingleFiles.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.SingleFiles.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="CleanArchitecture.SingleFiles.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -179,53 +179,53 @@
   <file path="CleanArchitecture.SingleFiles.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/CosmosInvoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/CosmosLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/DaprInvoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/DaprLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/EfInvoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/EfLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/MongoInvoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Entities/MongoLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/Documents/ICosmosInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/Documents/ICosmosLineDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/CosmosInvoice.cs" templateId="Intent.Entities.DomainEntity" elementId="6788a348-5d20-4831-93c8-5872106be0a8" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/CosmosLine.cs" templateId="Intent.Entities.DomainEntity" elementId="55214b6c-f1eb-4ead-9151-99883b4f9a63" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/DaprInvoice.cs" templateId="Intent.Entities.DomainEntity" elementId="47198a38-4f68-4a44-852b-e3b12186852a" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/DaprLine.cs" templateId="Intent.Entities.DomainEntity" elementId="6c807d48-696a-4a34-9e65-90a3d4a1139c" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/EfInvoice.cs" templateId="Intent.Entities.DomainEntity" elementId="cf43c00d-8c52-4ee6-a0c8-3b98dffb3c9f" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/EfLine.cs" templateId="Intent.Entities.DomainEntity" elementId="b498eca6-fb81-4a0a-abd5-29e816201fe7" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/MongoInvoice.cs" templateId="Intent.Entities.DomainEntity" elementId="ce04f551-7e6b-4d47-9eba-48822fb12b65" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Entities/MongoLine.cs" templateId="Intent.Entities.DomainEntity" elementId="192560c4-b212-4688-a10c-23ed43800e32" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/Documents/ICosmosInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="6788a348-5d20-4831-93c8-5872106be0a8" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/Documents/ICosmosLineDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="55214b6c-f1eb-4ead-9151-99883b4f9a63" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/ICosmosInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IDaprInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/ICosmosInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6788a348-5d20-4831-93c8-5872106be0a8" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IDaprInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="47198a38-4f68-4a44-852b-e3b12186852a" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IEfInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IMongoInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IEfInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cf43c00d-8c52-4ee6-a0c8-3b98dffb3c9f" />
+  <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IMongoInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ce04f551-7e6b-4d47-9eba-48822fb12b65" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CleanArchitecture.SingleFiles.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/CleanArchitecture.SingleFiles.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/CleanArchitecture.SingleFiles.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f0db48f6-7aa9-4e05-91ea-04cc31380034" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Configurations/EfInvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Configurations/EfInvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="cf43c00d-8c52-4ee6-a0c8-3b98dffb3c9f" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/CosmosInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/CosmosLineDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/CosmosInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="6788a348-5d20-4831-93c8-5872106be0a8" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/CosmosLineDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="55214b6c-f1eb-4ead-9151-99883b4f9a63" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Mappings/MongoInvoiceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/Mappings/MongoInvoiceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="ce04f551-7e6b-4d47-9eba-48822fb12b65" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/CosmosInvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/CosmosInvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="6788a348-5d20-4831-93c8-5872106be0a8" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/DaprInvoiceDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/DaprInvoiceDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="47198a38-4f68-4a44-852b-e3b12186852a" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/EfInvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/MongoInvoiceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/EfInvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="cf43c00d-8c52-4ee6-a0c8-3b98dffb3c9f" />
+  <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/MongoInvoiceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="ce04f551-7e6b-4d47-9eba-48822fb12b65" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
   <file path="CleanArchitecture.SingleFiles.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />

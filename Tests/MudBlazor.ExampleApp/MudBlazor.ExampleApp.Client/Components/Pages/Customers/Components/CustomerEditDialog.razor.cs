@@ -10,9 +10,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
 {
     public partial class CustomerEditDialog
     {
-        private MudForm _form;
-        private bool _onSaveClickedProcessing = false;
-        private bool _onDeleteClickedProcessing = false;
         [Parameter]
         public Guid CustomerId { get; set; }
         public CustomerDto? Model { get; set; }
@@ -20,8 +17,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
         public ICustomersService CustomersService { get; set; } = default!;
         [Inject]
         public ISnackbar Snackbar { get; set; } = default!;
-        [CascadingParameter]
-        public IMudDialogInstance Dialog { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
@@ -39,12 +34,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
         {
             try
             {
-                _onSaveClickedProcessing = true;
-                await _form!.Validate();
-                if (!_form.IsValid)
-                {
-                    return;
-                }
                 await CustomersService.UpdateCustomerAsync(new UpdateCustomerCommand
                 {
                     Id = CustomerId,
@@ -80,7 +69,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
         {
             try
             {
-                _onDeleteClickedProcessing = true;
                 await CustomersService.DeleteCustomerAsync(CustomerId);
                 Dialog.Close(true);
             }

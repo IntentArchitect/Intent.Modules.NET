@@ -9,17 +9,17 @@
   <file path="GraphQL.MongoDb.TestApplication.Api/Configuration/GraphQLConfiguration.cs" templateId="Intent.HotChocolate.GraphQL.AspNetCore.GraphQLConfiguration" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL.MongoDb.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Mutations/PrivilegeMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Mutations/UserMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Queries/PrivilegeQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Queries/UserQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL.MongoDb.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8e7ffd1c-c720-4129-835c-461134115f05" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Mutations/PrivilegeMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="147229cf-7dc4-4b65-bb27-1cc0811c240a" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Mutations/UserMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="27d9f3d5-5f8a-4d6c-bc84-a38bb5f249ae" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Queries/PrivilegeQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="147229cf-7dc4-4b65-bb27-1cc0811c240a" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/GraphQL/Queries/UserQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="27d9f3d5-5f8a-4d6c-bc84-a38bb5f249ae" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="GraphQL.MongoDb.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="GraphQL.MongoDb.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="GraphQL.MongoDb.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="GraphQL.MongoDb.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="GraphQL.MongoDb.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="GraphQL.MongoDb.TestApplication.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -45,45 +45,45 @@
   <file path="GraphQL.MongoDb.TestApplication.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="GraphQL.MongoDb.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="GraphQL.MongoDb.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/GraphQL.MongoDb.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/PrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/PrivilegeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUserAssignedPrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUserAssignedPrivilegeDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserAssignedPrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserAssignedPrivilegeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/GraphQL.MongoDb.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8d09ad06-b56c-4f15-ac61-758ec2f477c7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="935aaf2b-05ff-483b-8d67-42ddbf441824" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="935aaf2b-05ff-483b-8d67-42ddbf441824" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/CreatePrivilege/CreatePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="935aaf2b-05ff-483b-8d67-42ddbf441824" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="99bcfcc7-0c3d-41c2-a2f7-e887cca43b22" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="99bcfcc7-0c3d-41c2-a2f7-e887cca43b22" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/DeletePrivilege/DeletePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="99bcfcc7-0c3d-41c2-a2f7-e887cca43b22" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="82aa11c9-f933-4579-8864-31340f8ccfbc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="82aa11c9-f933-4579-8864-31340f8ccfbc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivilegeById/GetPrivilegeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="82aa11c9-f933-4579-8864-31340f8ccfbc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2f2d1546-0b14-482b-a40e-d6f36a335d81" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2f2d1546-0b14-482b-a40e-d6f36a335d81" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/GetPrivileges/GetPrivilegesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2f2d1546-0b14-482b-a40e-d6f36a335d81" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/PrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="797fda93-2502-4bb2-9e66-c206a36206e5" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/PrivilegeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="797fda93-2502-4bb2-9e66-c206a36206e5" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fd351863-81a7-40be-8400-04341bff9ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fd351863-81a7-40be-8400-04341bff9ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Privileges/UpdatePrivilege/UpdatePrivilegeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fd351863-81a7-40be-8400-04341bff9ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b0a55bdd-de2f-4ea8-aad9-fddf94beb4bc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b0a55bdd-de2f-4ea8-aad9-fddf94beb4bc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUser/CreateUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b0a55bdd-de2f-4ea8-aad9-fddf94beb4bc" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUserAssignedPrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b2325920-627a-4848-a7eb-7b37495d19e1" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/CreateUserAssignedPrivilegeDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b2325920-627a-4848-a7eb-7b37495d19e1" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="70ca92ae-4256-4a81-ab5f-479156f0b786" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="70ca92ae-4256-4a81-ab5f-479156f0b786" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/DeleteUser/DeleteUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="70ca92ae-4256-4a81-ab5f-479156f0b786" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c6df6e3c-b454-45f9-8067-af0787da5036" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c6df6e3c-b454-45f9-8067-af0787da5036" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUserById/GetUserByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c6df6e3c-b454-45f9-8067-af0787da5036" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fef76538-26ab-4f9b-9c69-004b6fc0e95a" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fef76538-26ab-4f9b-9c69-004b6fc0e95a" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/GetUsers/GetUsersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fef76538-26ab-4f9b-9c69-004b6fc0e95a" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="33dbc155-17ce-48e3-9bb7-5e50885c6ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="33dbc155-17ce-48e3-9bb7-5e50885c6ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UpdateUser/UpdateUserCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="33dbc155-17ce-48e3-9bb7-5e50885c6ec7" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserAssignedPrivilegeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0fd176d5-2409-46df-8fa2-b94f5bdc725c" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserAssignedPrivilegeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0fd176d5-2409-46df-8fa2-b94f5bdc725c" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ae0d2e87-04ab-409a-b40b-f4f7080d66a9" />
+  <file path="GraphQL.MongoDb.TestApplication.Application/Users/UserDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="ae0d2e87-04ab-409a-b40b-f4f7080d66a9" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -91,26 +91,26 @@
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/AssignedPrivilege.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/Privilege.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/GraphQL.MongoDb.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/AssignedPrivilege.cs" templateId="Intent.Entities.DomainEntity" elementId="ebfaf6af-f22c-4d69-9444-3a6d4d62d845" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/Privilege.cs" templateId="Intent.Entities.DomainEntity" elementId="45508427-7011-4c62-a82a-52ce43058b9d" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/Entities/User.cs" templateId="Intent.Entities.DomainEntity" elementId="68bbd249-5ccc-40ab-841d-b646fe4a7abd" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/GraphQL.MongoDb.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8e12e4d0-abe2-4522-839b-b255a8a42cfa" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IPrivilegeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IPrivilegeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="45508427-7011-4c62-a82a-52ce43058b9d" />
   <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.MongoDb.TestApplication.Domain/Repositories/IUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="68bbd249-5ccc-40ab-841d-b646fe4a7abd" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/GraphQL.MongoDb.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/GraphQL.MongoDb.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4d4ae5a0-96f9-4915-97db-7bc5e91d7ee0" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/Mappings/PrivilegeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/Mappings/UserMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/Mappings/PrivilegeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="45508427-7011-4c62-a82a-52ce43058b9d" />
+  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/Mappings/UserMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="68bbd249-5ccc-40ab-841d-b646fe4a7abd" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
-  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/PrivilegeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/UserMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/PrivilegeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="45508427-7011-4c62-a82a-52ce43058b9d" />
+  <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Repositories/UserMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="68bbd249-5ccc-40ab-841d-b646fe4a7abd" />
   <file path="GraphQL.MongoDb.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="GraphQL.MongoDb.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

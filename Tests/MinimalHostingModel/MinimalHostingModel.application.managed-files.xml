@@ -23,11 +23,11 @@
   <file path="MinimalHostingModel.Api/Filters/TenantHeaderOperationFilter.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantHeaderOperationFilter" />
   <file path="MinimalHostingModel.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MinimalHostingModel.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MinimalHostingModel.Api/MinimalHostingModel.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.Api/MinimalHostingModel.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="06ff362e-48c0-4db7-8d1a-f7502dcab5b5" />
   <file path="MinimalHostingModel.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MinimalHostingModel.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MinimalHostingModel.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="MinimalHostingModel.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MinimalHostingModel.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MinimalHostingModel.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MinimalHostingModel.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="MinimalHostingModel.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -56,35 +56,35 @@
   <file path="MinimalHostingModel.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="MinimalHostingModel.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="MinimalHostingModel.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MinimalHostingModel.Application/MinimalHostingModel.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.Application/MinimalHostingModel.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9cd91bc2-ef57-44fd-a6da-a9f974177ddf" />
   <file path="MinimalHostingModel.BlazorClient/App.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/Client/Common/Validation/IValidatorProvider.cs" templateId="Intent.Blazor.FluentValidation.ValidatorProviderInterface" />
   <file path="MinimalHostingModel.BlazorClient/Client/Common/Validation/ValidatorProvider.cs" templateId="Intent.Blazor.FluentValidation.ValidatorProvider" />
   <file path="MinimalHostingModel.BlazorClient/Client/Program.cs" templateId="Intent.Blazor.WebAssembly.ProgramTemplate" />
   <file path="MinimalHostingModel.BlazorClient/HttpClients/Common/HttpClientRequestException.cs" templateId="Intent.Blazor.HttpClients.HttpClientRequestException" />
   <file path="MinimalHostingModel.BlazorClient/HttpClients/Common/ProblemDetailsWithErrors.cs" templateId="Intent.Blazor.HttpClients.ProblemDetailsWithErrors" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ConfirmEmailDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ConfirmEmailDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ForgotPasswordDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ForgotPasswordDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/InfoResponseDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/InfoResponseDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/LoginDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/LoginDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RefreshTokenDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RefreshTokenDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RegisterDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RegisterDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ResetPasswordDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ResetPasswordDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/TokenResultDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/TokenResultDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/UpdateInfoDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/UpdateInfoDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ConfirmEmailDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="9ac3d9a0-bcdc-4683-bc04-bb7bf7ecc964" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ConfirmEmailDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="9ac3d9a0-bcdc-4683-bc04-bb7bf7ecc964" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ForgotPasswordDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="de269ba0-c2b9-4e45-b375-b9513aa51d90" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ForgotPasswordDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="de269ba0-c2b9-4e45-b375-b9513aa51d90" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/InfoResponseDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="167bb89a-b893-4a1a-8786-51930080613d" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/InfoResponseDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="167bb89a-b893-4a1a-8786-51930080613d" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/LoginDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="791b60ad-83a6-4a95-9c86-27714f5d07c1" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/LoginDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="791b60ad-83a6-4a95-9c86-27714f5d07c1" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RefreshTokenDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="392d5963-ae56-4cda-bf30-c40bc611429e" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RefreshTokenDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="392d5963-ae56-4cda-bf30-c40bc611429e" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RegisterDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="678f8ea6-eecd-44df-9b35-ca0216311251" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/RegisterDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="678f8ea6-eecd-44df-9b35-ca0216311251" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ResetPasswordDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="4bef076a-3939-43d4-82da-d6ae877b37f3" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/ResetPasswordDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="4bef076a-3939-43d4-82da-d6ae877b37f3" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/TokenResultDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="f34dad62-e820-435e-bdb1-e85605aa6750" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/TokenResultDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="f34dad62-e820-435e-bdb1-e85605aa6750" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/UpdateInfoDto.cs" templateId="Intent.Blazor.HttpClients.DtoContract" elementId="c9c20044-8bb4-4cf7-add6-690fbdc04a7e" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Contracts/AspNetCore/Identity/AccountController/UpdateInfoDtoValidator.cs" templateId="Intent.Blazor.HttpClients.Dtos.FluentValidation.DtoValidator" elementId="c9c20044-8bb4-4cf7-add6-690fbdc04a7e" />
   <file path="MinimalHostingModel.BlazorClient/HttpClients/HttpClientConfiguration.cs" templateId="Intent.Blazor.HttpClients.HttpClientConfiguration" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/IAccountService.cs" templateId="Intent.Blazor.HttpClients.ServiceContract" />
-  <file path="MinimalHostingModel.BlazorClient/HttpClients/Implementations/AccountServiceHttpClient.cs" templateId="Intent.Blazor.HttpClients.HttpClient" />
-  <file path="MinimalHostingModel.BlazorClient/MinimalHostingModel.BlazorClient.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/IAccountService.cs" templateId="Intent.Blazor.HttpClients.ServiceContract" elementId="d579c418-d698-4b92-ac79-ac0f80745712" />
+  <file path="MinimalHostingModel.BlazorClient/HttpClients/Implementations/AccountServiceHttpClient.cs" templateId="Intent.Blazor.HttpClients.HttpClient" elementId="d579c418-d698-4b92-ac79-ac0f80745712" />
+  <file path="MinimalHostingModel.BlazorClient/MinimalHostingModel.BlazorClient.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4db14e1a-8b17-4990-bfef-8951cf818e01" />
   <file path="MinimalHostingModel.BlazorClient/Pages/Counter.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/Pages/FetchData.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/Pages/Index.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
@@ -95,7 +95,7 @@
   <file path="MinimalHostingModel.BlazorClient/Shared/NavMenu.razor.css" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/Shared/SurveyPrompt.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/_Imports.razor" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
-  <file path="MinimalHostingModel.BlazorClient/wwwroot/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="MinimalHostingModel.BlazorClient/wwwroot/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="MinimalHostingModel.BlazorClient/wwwroot/css/app.css" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/wwwroot/css/bootstrap/bootstrap.min.css" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
   <file path="MinimalHostingModel.BlazorClient/wwwroot/css/bootstrap/bootstrap.min.css.map" templateId="Intent.Modules.Blazor.WebAssembly.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
@@ -118,7 +118,7 @@
   <file path="MinimalHostingModel.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="MinimalHostingModel.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MinimalHostingModel.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MinimalHostingModel.Domain/MinimalHostingModel.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.Domain/MinimalHostingModel.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f9a42418-3753-4ff8-a160-0166c705c0e6" />
   <file path="MinimalHostingModel.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="MinimalHostingModel.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="MinimalHostingModel.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -132,11 +132,11 @@
   <file path="MinimalHostingModel.Infrastructure/Eventing/FinbuckleSendingFilter.cs" templateId="Intent.Eventing.MassTransit.FinbuckleSendingFilter" />
   <file path="MinimalHostingModel.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="MinimalHostingModel.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
-  <file path="MinimalHostingModel.Infrastructure/MinimalHostingModel.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.Infrastructure/MinimalHostingModel.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ab446e12-3ba4-46b6-9a71-b649eefab17e" />
   <file path="MinimalHostingModel.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
   <file path="MinimalHostingModel.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="MinimalHostingModel.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="MinimalHostingModel.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />
-  <file path="MinimalHostingModel.Tests/MinimalHostingModel.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MinimalHostingModel.Tests/MinimalHostingModel.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1cf87c41-b94e-43f0-a9b1-f0e4db4d366a" />
   <file path="MinimalHostingModel.slnx" deviationsHash="9F591651658B7A76F547CBDD7467C549303427C1E7D612B724EC5DA36865D534" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

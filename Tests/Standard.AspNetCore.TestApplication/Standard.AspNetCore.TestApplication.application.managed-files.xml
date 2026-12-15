@@ -10,16 +10,16 @@
   <file path="Standard.AspNetCore.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Standard.AspNetCore.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
   <file path="Standard.AspNetCore.TestApplication.Api/Controllers/HttpQueryAttribute.cs" templateId="Intent.AspNetCore.Controllers.HttpQueryAttribute" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/IntegrationController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/MultiVersionController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiIgnoreAllImplicitController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiIgnoreSingleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiOptOutSingleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/QueryStringNamesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/IntegrationController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="50e51363-aac1-4d50-b7cf-040716c7b4ef" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="99212438-4531-42b8-85fa-e9294e7b66e9" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/MultiVersionController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="f548406a-0688-4245-85b8-63a45f047168" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiIgnoreAllImplicitController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9a0e6ef1-b23c-4861-9c50-db1bada5047d" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiIgnoreSingleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3772d487-5440-4354-a2b7-25338cebbf1a" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/OpenApiOptOutSingleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a7880008-4c1a-4e08-a9cc-011db7515d2e" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/QueryStringNamesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b5e34b80-1fc3-4792-894f-3bfa0ae21fb7" />
   <file path="Standard.AspNetCore.TestApplication.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/ValidationTestingController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/VersionOneController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/ValidationTestingController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="de0ef5ea-a2d4-40b2-ab87-abbc6d150a03" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Controllers/VersionOneController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="867df351-f179-4b7a-9119-f6e24425f9dc" />
   <file path="Standard.AspNetCore.TestApplication.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Standard.AspNetCore.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Standard.AspNetCore.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -28,13 +28,13 @@
   <file path="Standard.AspNetCore.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Standard.AspNetCore.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Standard.AspNetCore.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Standard.AspNetCore.TestApplication.Api/Standard.AspNetCore.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.TestApplication.Api/Standard.AspNetCore.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4be3b157-cb12-4da1-9b19-7554493b017a" />
   <file path="Standard.AspNetCore.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Standard.AspNetCore.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Clients/Client.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientCreate.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientUpdate.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="Standard.AspNetCore.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Clients/Client.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ff936fb0-1766-4a86-b2a0-ccfebbb10503" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientCreate.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="afde208a-2dab-4e4c-8c3f-7515cb521cbc" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="ff936fb0-1766-4a86-b2a0-ccfebbb10503" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Clients/ClientUpdate.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7dc8c271-c214-438a-84fa-885eaf94c889" />
   <file path="Standard.AspNetCore.TestApplication.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
   <file path="Standard.AspNetCore.TestApplication.Application/Common/Exceptions/HttpClientRequestException.cs" templateId="Intent.Integration.HttpClients.HttpClientRequestException" />
   <file path="Standard.AspNetCore.TestApplication.Application/Common/Exceptions/ProblemDetailsWithErrors.cs" templateId="Intent.Integration.HttpClients.ProblemDetailsWithErrors" />
@@ -51,86 +51,86 @@
   <file path="Standard.AspNetCore.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Standard.AspNetCore.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="Standard.AspNetCore.TestApplication.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/IntegrationService.cs" deviationsHash="F7F36C8A1A60AE3EFE6807DAA6581E10C59448F51D8B7A28961474A9C0067FB6" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/InvoicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/MultiVersionService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiIgnoreAllImplicitService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiIgnoreSingleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiOptOutSingleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/PluralsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/QueryStringNamesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/ValidationTestingService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/VersionOneService.cs" deviationsHash="D48F82D456AE60C96C2F207E0F5A181E32C3EA2E1C3398FCDD5BA77E8FD4EF03" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Integration/CustomDTO.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Integration/CustomDTOValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IIntegrationServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IInvoiceServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IMultiVersionServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IQueryStringNamesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IVersionOneServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Integration/CustomDTO.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IIntegrationService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IInvoicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IMultiVersionService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiIgnoreAllImplicitService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiIgnoreSingleService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiOptOutSingleService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IPluralsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IQueryStringNamesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IValidationTestingService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IVersionOneService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Standard.AspNetCore.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Validation/EnumDescriptions.cs" templateId="Intent.Application.Dtos.ContractEnumModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Validation/InboundValidationDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.TestApplication.Application/Validation/InboundValidationDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="6570fe67-44fd-4887-8afe-8a6bf3ca86f8" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/IntegrationService.cs" deviationsHash="F7F36C8A1A60AE3EFE6807DAA6581E10C59448F51D8B7A28961474A9C0067FB6" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="50e51363-aac1-4d50-b7cf-040716c7b4ef" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/InvoicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="99212438-4531-42b8-85fa-e9294e7b66e9" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/MultiVersionService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="f548406a-0688-4245-85b8-63a45f047168" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiIgnoreAllImplicitService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="9a0e6ef1-b23c-4861-9c50-db1bada5047d" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiIgnoreSingleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="3772d487-5440-4354-a2b7-25338cebbf1a" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/OpenApiOptOutSingleService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="a7880008-4c1a-4e08-a9cc-011db7515d2e" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/PluralsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="7078d1c8-12f2-4827-a103-c16f2a6cd4f4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/QueryStringNamesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="b5e34b80-1fc3-4792-894f-3bfa0ae21fb7" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/ValidationTestingService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="de0ef5ea-a2d4-40b2-ab87-abbc6d150a03" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Implementation/VersionOneService.cs" deviationsHash="D48F82D456AE60C96C2F207E0F5A181E32C3EA2E1C3398FCDD5BA77E8FD4EF03" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="867df351-f179-4b7a-9119-f6e24425f9dc" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Integration/CustomDTO.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2ddf8f24-e1b0-43f0-9a37-3f68508f4d08" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Integration/CustomDTOValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="2ddf8f24-e1b0-43f0-9a37-3f68508f4d08" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IIntegrationServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="c3ae1723-54f0-4bcc-b0d1-a4507f314f8d" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IInvoiceServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="71b90e5e-74b1-4f4f-bd81-82b4a986b444" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IMultiVersionServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="0fde0689-99c0-47ef-a10f-763a160007f5" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IQueryStringNamesService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="94d5e299-01f5-4540-ada4-c15e182e5c78" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/IVersionOneServiceProxy.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="29a855bf-d3a8-4126-a2dd-da41b021b309" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Integration/CustomDTO.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="2ddf8f24-e1b0-43f0-9a37-3f68508f4d08" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="ebb59190-d2f8-420d-a929-7a8a736c7f47" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f4c37d49-8f76-4d39-a333-109b93d536a4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/IntegrationServices/Services/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f59ba1c8-1706-4569-8f1f-7a2b4cf5bbbd" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="6570fe67-44fd-4887-8afe-8a6bf3ca86f8" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IIntegrationService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="50e51363-aac1-4d50-b7cf-040716c7b4ef" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IInvoicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="99212438-4531-42b8-85fa-e9294e7b66e9" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IMultiVersionService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="f548406a-0688-4245-85b8-63a45f047168" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiIgnoreAllImplicitService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="9a0e6ef1-b23c-4861-9c50-db1bada5047d" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiIgnoreSingleService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="3772d487-5440-4354-a2b7-25338cebbf1a" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IOpenApiOptOutSingleService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="a7880008-4c1a-4e08-a9cc-011db7515d2e" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IPluralsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="7078d1c8-12f2-4827-a103-c16f2a6cd4f4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IQueryStringNamesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="b5e34b80-1fc3-4792-894f-3bfa0ae21fb7" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IValidationTestingService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="de0ef5ea-a2d4-40b2-ab87-abbc6d150a03" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Interfaces/IVersionOneService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="867df351-f179-4b7a-9119-f6e24425f9dc" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ebb59190-d2f8-420d-a929-7a8a736c7f47" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ebb59190-d2f8-420d-a929-7a8a736c7f47" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f4c37d49-8f76-4d39-a333-109b93d536a4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="f4c37d49-8f76-4d39-a333-109b93d536a4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f59ba1c8-1706-4569-8f1f-7a2b4cf5bbbd" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Invoices/InvoiceUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f59ba1c8-1706-4569-8f1f-7a2b4cf5bbbd" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="10156545-1e6c-4797-ac87-62fdd6eaefc5" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="64db448e-2f3d-44ec-b0af-86b6684c491a" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="64db448e-2f3d-44ec-b0af-86b6684c491a" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Plurals/PluralsUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6e5f3436-7cd2-4a98-a38e-ccec7ce923c8" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Standard.AspNetCore.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d7671391-0a4a-47ec-af21-137364618e92" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Validation/EnumDescriptions.cs" templateId="Intent.Application.Dtos.ContractEnumModel" elementId="6aa110ea-c7b4-4288-8ee8-c7cf35d74fd4" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Validation/InboundValidationDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3a22fed0-d654-4dfb-b3ab-86f09ae6f126" />
+  <file path="Standard.AspNetCore.TestApplication.Application/Validation/InboundValidationDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="3a22fed0-d654-4dfb-b3ab-86f09ae6f126" />
   <file path="Standard.AspNetCore.TestApplication.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Plurals.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="a7e85feb-529a-4079-aeda-5098c2e1996b" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="1f52458c-22a5-4dea-ab63-0776e26fa7b2" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" elementId="b490e065-23f7-4dda-92f8-ee0cfbffa88b" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Entities/Plurals.cs" templateId="Intent.Entities.DomainEntity" elementId="a6fac94f-2c7f-4638-9ae2-cb0400006809" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a7e85feb-529a-4079-aeda-5098c2e1996b" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1f52458c-22a5-4dea-ab63-0776e26fa7b2" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IPluralsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IPluralsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a6fac94f-2c7f-4638-9ae2-cb0400006809" />
   <file path="Standard.AspNetCore.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Standard.AspNetCore.TestApplication.Domain/Standard.AspNetCore.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.TestApplication.Domain/Standard.AspNetCore.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="982515f5-2c13-4943-800b-79ba701233e1" />
   <file path="Standard.AspNetCore.TestApplication.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="Standard.AspNetCore.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/IntegrationServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/InvoiceServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/IntegrationServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="c3ae1723-54f0-4bcc-b0d1-a4507f314f8d" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/InvoiceServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="71b90e5e-74b1-4f4f-bd81-82b4a986b444" />
   <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/MultiVersionServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/QueryStringNamesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/VersionOneServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/MultiVersionServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="0fde0689-99c0-47ef-a10f-763a160007f5" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/QueryStringNamesServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="94d5e299-01f5-4540-ada4-c15e182e5c78" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/HttpClients/VersionOneServiceProxyHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="29a855bf-d3a8-4126-a2dd-da41b021b309" />
   <file path="Standard.AspNetCore.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/PluralsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/PluralsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="a7e85feb-529a-4079-aeda-5098c2e1996b" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="1f52458c-22a5-4dea-ab63-0776e26fa7b2" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Persistence/Configurations/PluralsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="a6fac94f-2c7f-4638-9ae2-cb0400006809" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="a7e85feb-529a-4079-aeda-5098c2e1996b" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="1f52458c-22a5-4dea-ab63-0776e26fa7b2" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/PluralsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="a6fac94f-2c7f-4638-9ae2-cb0400006809" />
   <file path="Standard.AspNetCore.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Standard.AspNetCore.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.TestApplication.Infrastructure/Standard.AspNetCore.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="931f0fb9-48da-478e-a955-fcfcbe6afc93" />
   <file path="Standard.AspNetCore.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

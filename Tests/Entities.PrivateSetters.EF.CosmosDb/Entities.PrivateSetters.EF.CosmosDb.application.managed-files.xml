@@ -5,9 +5,9 @@
   <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Controllers/InvoiceController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Controllers/TagController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Entities.PrivateSetters.EF.CosmosDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Controllers/InvoiceController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="598f0e68-49ad-45ad-b1a7-2cea8ebba18c" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Controllers/TagController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7b885831-36a1-417a-800a-b68382ee3153" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Entities.PrivateSetters.EF.CosmosDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3c1ec598-dafc-4ef2-8251-f5e490d70ab4" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -15,49 +15,49 @@
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Api/StartupJobs/DbInitializationExtensions.cs" templateId="Intent.EntityFrameworkCore.DbInitializationExtensions" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Common/Mappings/IMapFrom.cs" templateId="Intent.Application.AutoMapper.MapFromInterface" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Common/Mappings/MappingProfile.cs" templateId="Intent.Application.AutoMapper.MappingProfile" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateInvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3fb30bec-0c20-44dd-aba2-d1fa3df8c3ad" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e3a388ff-8b04-449b-a506-3c6dc7d22c43" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/CreateTagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1edc6057-1bce-4272-903b-4a12b58c117a" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Entities.PrivateSetters.EF.CosmosDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Implementation/InvoiceService.cs" deviationsHash="BD6F36DDCA41A836132F5E09EBD3A27807A834D0FBFA622F4048DD89D02690C5" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Implementation/TagService.cs" deviationsHash="8B5BF31BDF829B4BB0060DD479EACF06379BD8EF44957E56F3F3DF2BE45AE17C" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Interfaces/IInvoiceService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Interfaces/ITagService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/LineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/LineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Entities.PrivateSetters.EF.CosmosDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="625fb4cc-631a-4d78-bd70-5d695b5ee971" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Implementation/InvoiceService.cs" deviationsHash="BD6F36DDCA41A836132F5E09EBD3A27807A834D0FBFA622F4048DD89D02690C5" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="598f0e68-49ad-45ad-b1a7-2cea8ebba18c" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Implementation/TagService.cs" deviationsHash="8B5BF31BDF829B4BB0060DD479EACF06379BD8EF44957E56F3F3DF2BE45AE17C" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="7b885831-36a1-417a-800a-b68382ee3153" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Interfaces/IInvoiceService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="598f0e68-49ad-45ad-b1a7-2cea8ebba18c" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/Interfaces/ITagService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="7b885831-36a1-417a-800a-b68382ee3153" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ac1f4582-9d88-4203-9e8c-614d34f99fe7" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="ac1f4582-9d88-4203-9e8c-614d34f99fe7" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/LineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="67b5a434-c90e-45e3-bd32-90d0f91b19ed" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/LineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="67b5a434-c90e-45e3-bd32-90d0f91b19ed" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/TagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="74b53cde-c677-4f7a-bb95-82bbf452098a" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Application/TagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="74b53cde-c677-4f7a-bb95-82bbf452098a" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Contracts/LineDataContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities.PrivateSetters.EF.CosmosDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Invoice.cs" deviationsHash="B0F05116FF7F884C1B33DBF6B886F71A8E2499BFDE0CB0FB12A23373D1833FDE" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Line.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Contracts/LineDataContract.cs" templateId="Intent.Entities.DataContract" elementId="d5fe313e-a00d-4214-bef0-05fbf4f23e59" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities.PrivateSetters.EF.CosmosDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8583540c-4bc8-4181-92b5-e42e7f676744" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Invoice.cs" deviationsHash="B0F05116FF7F884C1B33DBF6B886F71A8E2499BFDE0CB0FB12A23373D1833FDE" templateId="Intent.Entities.DomainEntity" elementId="87892ef1-c976-4169-b2f9-13f5338198f9" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Line.cs" templateId="Intent.Entities.DomainEntity" elementId="fc2ee315-c7a7-4245-9616-44bec1c9444e" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="63933d11-eec8-48b2-b105-e4d8895665c8" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="87892ef1-c976-4169-b2f9-13f5338198f9" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="63933d11-eec8-48b2-b105-e4d8895665c8" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Entities.PrivateSetters.EF.CosmosDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Entities.PrivateSetters.EF.CosmosDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="10646b37-332c-468f-b03c-7904547633a6" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/Configurations/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="87892ef1-c976-4169-b2f9-13f5338198f9" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Persistence/Configurations/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="63933d11-eec8-48b2-b105-e4d8895665c8" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="87892ef1-c976-4169-b2f9-13f5338198f9" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Repositories/TagRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Entities.PrivateSetters.EF.CosmosDb.Infrastructure/Repositories/TagRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="63933d11-eec8-48b2-b105-e4d8895665c8" />
   <file path="Entities.PrivateSetters.EF.CosmosDb.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

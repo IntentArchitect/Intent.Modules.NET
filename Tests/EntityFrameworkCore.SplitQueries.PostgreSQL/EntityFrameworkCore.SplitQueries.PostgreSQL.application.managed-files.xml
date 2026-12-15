@@ -5,8 +5,8 @@
   <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Controllers/Geometry/GeometryController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/EntityFrameworkCore.SplitQueries.PostgreSQL.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Controllers/Geometry/GeometryController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="12f9c4e2-88a2-49f9-9e82-63e4b917749a" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/EntityFrameworkCore.SplitQueries.PostgreSQL.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7db01ca0-64a2-4a48-960d-d7bd60012905" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Filters/GeoJsonSchemaFilter.cs" templateId="Intent.NetTopologySuite.GeoJsonSchemaSwaggerFilter" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -16,34 +16,34 @@
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/EntityFrameworkCore.SplitQueries.PostgreSQL.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Geometry/GeometryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Implementation/Geometry/GeometryService.cs" deviationsHash="CFD39356ECAB12CB1CEF33C3CB0B62D6C2675972D5729A308CF4F91D1AE869EF" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Interfaces/Geometry/IGeometryService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/EntityFrameworkCore.SplitQueries.PostgreSQL.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e6779bdd-c21f-480c-9395-2aea60701013" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Geometry/GeometryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="787b00fe-a5c8-4634-b1d2-85d3d4071a5a" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Implementation/Geometry/GeometryService.cs" deviationsHash="CFD39356ECAB12CB1CEF33C3CB0B62D6C2675972D5729A308CF4F91D1AE869EF" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="12f9c4e2-88a2-49f9-9e82-63e4b917749a" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Application/Interfaces/Geometry/IGeometryService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="12f9c4e2-88a2-49f9-9e82-63e4b917749a" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Entities/GeometryType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/EntityFrameworkCore.SplitQueries.PostgreSQL.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Entities/GeometryType.cs" templateId="Intent.Entities.DomainEntity" elementId="5fa56557-be5d-49ec-af68-f2357bcbfdd4" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="79500756-53d2-4052-b051-6a5a4d71daff" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/EntityFrameworkCore.SplitQueries.PostgreSQL.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ef13eaa4-48cf-455f-ab42-b4f4ee340f91" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IGeometryTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IGeometryTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5fa56557-be5d-49ec-af68-f2357bcbfdd4" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="79500756-53d2-4052-b051-6a5a4d71daff" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2f4ae803-44de-4abc-abf4-bfc4d2d1abcc" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/Configurations/Converters/UtcDateTimeOffsetConverter.cs" templateId="Intent.EntityFrameworkCore.UtcDateTimeOffsetConverter" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/Configurations/GeometryTypeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Repositories/GeometryTypeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/Configurations/GeometryTypeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5fa56557-be5d-49ec-af68-f2357bcbfdd4" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="79500756-53d2-4052-b051-6a5a4d71daff" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Repositories/GeometryTypeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5fa56557-be5d-49ec-af68-f2357bcbfdd4" />
+  <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="79500756-53d2-4052-b051-6a5a4d71daff" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFrameworkCore.SplitQueries.PostgreSQL.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

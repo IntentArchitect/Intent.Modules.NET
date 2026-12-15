@@ -13,7 +13,7 @@
   <file path="EntityFramework.SynchronousRepositories.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFramework.SynchronousRepositories.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFramework.SynchronousRepositories.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFramework.SynchronousRepositories.Api/EntityFramework.SynchronousRepositories.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.SynchronousRepositories.Api/EntityFramework.SynchronousRepositories.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="285eaee2-0667-405a-b5e7-f7317bf7e4eb" />
   <file path="EntityFramework.SynchronousRepositories.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EntityFramework.SynchronousRepositories.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFramework.SynchronousRepositories.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,7 +23,7 @@
   <file path="EntityFramework.SynchronousRepositories.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFramework.SynchronousRepositories.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EntityFramework.SynchronousRepositories.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EntityFramework.SynchronousRepositories.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFramework.SynchronousRepositories.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFramework.SynchronousRepositories.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFramework.SynchronousRepositories.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFramework.SynchronousRepositories.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -48,29 +48,29 @@
   <file path="EntityFramework.SynchronousRepositories.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFramework.SynchronousRepositories.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EntityFramework.SynchronousRepositories.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFramework.SynchronousRepositories.Application/EntityFramework.SynchronousRepositories.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.SynchronousRepositories.Application/EntityFramework.SynchronousRepositories.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c466b58b-e303-4dd4-aa75-a5af837aaf7a" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFramework.SynchronousRepositories.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFramework.SynchronousRepositories.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFramework.SynchronousRepositories.Domain/EntityFramework.SynchronousRepositories.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFramework.SynchronousRepositories.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="0bb1c8b9-abec-471e-8bd1-be94baa9903f" />
+  <file path="EntityFramework.SynchronousRepositories.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="a9016f7c-d3be-4a30-8a3c-5f0d847498c0" />
+  <file path="EntityFramework.SynchronousRepositories.Domain/EntityFramework.SynchronousRepositories.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7a289763-d956-4e6d-9929-ce4d563288a6" />
+  <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0bb1c8b9-abec-471e-8bd1-be94baa9903f" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a9016f7c-d3be-4a30-8a3c-5f0d847498c0" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFramework.SynchronousRepositories.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFramework.SynchronousRepositories.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/EntityFramework.SynchronousRepositories.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/EntityFramework.SynchronousRepositories.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1713e47c-03cf-4b7d-b29e-93dada666f65" />
   <file path="EntityFramework.SynchronousRepositories.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0bb1c8b9-abec-471e-8bd1-be94baa9903f" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="a9016f7c-d3be-4a30-8a3c-5f0d847498c0" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="0bb1c8b9-abec-471e-8bd1-be94baa9903f" />
+  <file path="EntityFramework.SynchronousRepositories.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="a9016f7c-d3be-4a30-8a3c-5f0d847498c0" />
   <file path="EntityFramework.SynchronousRepositories.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFramework.SynchronousRepositories.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="EntityFramework.SynchronousRepositories.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

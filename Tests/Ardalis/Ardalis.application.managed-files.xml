@@ -6,13 +6,13 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="Ardalis.Api/Ardalis.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Ardalis.Api/Ardalis.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4c1916a1-a656-487e-aff5-ad4d0ff2868a" />
   <file path="Ardalis.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Ardalis.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Ardalis.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Ardalis.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Ardalis.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Ardalis.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Ardalis.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="638963ee-9ccc-49bf-a535-b3b0ed7b570f" />
   <file path="Ardalis.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Ardalis.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Ardalis.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -22,28 +22,28 @@
   <file path="Ardalis.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Ardalis.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Ardalis.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Ardalis.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Ardalis.Application/Ardalis.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Ardalis.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Ardalis.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Ardalis.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Ardalis.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Ardalis.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Ardalis.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Ardalis.Application/Ardalis.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="724905e4-11d4-4e82-a8b6-222c65bfbd53" />
+  <file path="Ardalis.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="340c9c33-e3b6-48c2-bbda-25591a18fb04" />
+  <file path="Ardalis.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="340c9c33-e3b6-48c2-bbda-25591a18fb04" />
+  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="43f624db-4c27-4c63-9989-f28efb402b75" />
+  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="43f624db-4c27-4c63-9989-f28efb402b75" />
+  <file path="Ardalis.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="43f624db-4c27-4c63-9989-f28efb402b75" />
+  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9bbea999-dbb8-4151-be91-81c4c9942c97" />
+  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9bbea999-dbb8-4151-be91-81c4c9942c97" />
+  <file path="Ardalis.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9bbea999-dbb8-4151-be91-81c4c9942c97" />
+  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d13fe108-1c58-4c32-a405-a9630236469c" />
+  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d13fe108-1c58-4c32-a405-a9630236469c" />
+  <file path="Ardalis.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d13fe108-1c58-4c32-a405-a9630236469c" />
+  <file path="Ardalis.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a9717278-d047-4574-a2ce-b30bdc089081" />
+  <file path="Ardalis.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a9717278-d047-4574-a2ce-b30bdc089081" />
+  <file path="Ardalis.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a9717278-d047-4574-a2ce-b30bdc089081" />
+  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9826b95f-90ca-4113-a22a-89dc099ca1c2" />
+  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="9826b95f-90ca-4113-a22a-89dc099ca1c2" />
+  <file path="Ardalis.Application/Clients/GetClientsPaginated/GetClientsPaginatedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="9826b95f-90ca-4113-a22a-89dc099ca1c2" />
+  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="cf63590c-e2ef-46d3-a985-d8098660056e" />
+  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="cf63590c-e2ef-46d3-a985-d8098660056e" />
+  <file path="Ardalis.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="cf63590c-e2ef-46d3-a985-d8098660056e" />
   <file path="Ardalis.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Ardalis.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Ardalis.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -66,25 +66,25 @@
   <file path="Ardalis.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Ardalis.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Ardalis.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Ardalis.Domain/Ardalis.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Ardalis.Domain/Ardalis.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cea18431-54e0-4b93-821e-60980756e067" />
   <file path="Ardalis.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Ardalis.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Ardalis.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Ardalis.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Ardalis.Domain/Entities/Client.cs" deviationsHash="8FA55A00D618632F0DFAAE45A74318C1DBDFCEBE20C14E950E1C0B5264433A03" templateId="Intent.Entities.DomainEntity" />
-  <file path="Ardalis.Domain/Repositories/IClientReadRepository.cs" templateId="Intent.Ardalis.Repositories.ReadRepositoryInterface" />
-  <file path="Ardalis.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Ardalis.Domain/Entities/Client.cs" deviationsHash="8FA55A00D618632F0DFAAE45A74318C1DBDFCEBE20C14E950E1C0B5264433A03" templateId="Intent.Entities.DomainEntity" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
+  <file path="Ardalis.Domain/Repositories/IClientReadRepository.cs" templateId="Intent.Ardalis.Repositories.ReadRepositoryInterface" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
+  <file path="Ardalis.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
   <file path="Ardalis.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Ardalis.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Ardalis.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Ardalis.Domain/Specifications/ClientSpec.cs" templateId="Intent.Ardalis.Repositories.Specification" />
-  <file path="Ardalis.Infrastructure/Ardalis.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Ardalis.Domain/Specifications/ClientSpec.cs" templateId="Intent.Ardalis.Repositories.Specification" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
+  <file path="Ardalis.Infrastructure/Ardalis.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8f2dac92-e4b7-47e4-9db6-fd06d04e58dc" />
   <file path="Ardalis.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Ardalis.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Ardalis.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Ardalis.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Ardalis.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Ardalis.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Ardalis.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
+  <file path="Ardalis.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="bea45036-f306-433e-99e0-abeebfe8180f" />
   <file path="Ardalis.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Ardalis.IntegrationTests/Ardalis.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Ardalis.IntegrationTests/Ardalis.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="07472d48-4d45-418a-9655-f1c8604d38df" />
   <file path="Ardalis.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

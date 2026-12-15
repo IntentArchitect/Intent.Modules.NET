@@ -8,7 +8,7 @@
   <file path=".agents/skills/mediator-integration-event-handler/SKILL.md" templateId="Intent.Application.Mediator.IntegrationEventHandlerSkill" />
   <file path=".agents/skills/mediator-query-handler/SKILL.md" templateId="Intent.Application.Mediator.QueryHandlerSkill" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="64d0d796-0a3f-4211-979f-37c32390a64c" />
   <file path="TestMediator.WolverineEventing.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="TestMediator.WolverineEventing.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="TestMediator.WolverineEventing.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -23,9 +23,9 @@
   <file path="TestMediator.WolverineEventing.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="TestMediator.WolverineEventing.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TestMediator.WolverineEventing.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="TestMediator.WolverineEventing.Api/TestMediator.WolverineEventing.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.WolverineEventing.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="TestMediator.WolverineEventing.Application.UnitTests/TestMediator.WolverineEventing.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.WolverineEventing.Api/TestMediator.WolverineEventing.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="59db7a68-6283-4cc0-ad60-6d55a404eb0a" />
+  <file path="TestMediator.WolverineEventing.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="TestMediator.WolverineEventing.Application.UnitTests/TestMediator.WolverineEventing.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cf6b1ac4-2c4c-4eb5-a491-77c5fe32788a" />
   <file path="TestMediator.WolverineEventing.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="TestMediator.WolverineEventing.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="TestMediator.WolverineEventing.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -42,24 +42,24 @@
   <file path="TestMediator.WolverineEventing.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="TestMediator.WolverineEventing.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="TestMediator.WolverineEventing.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderPlacedEventHandler.cs" deviationsHash="CF9C30A56B5C35733601CB5FF1F9A15EF3EB1952A66C19590D1E1D90DB67AAB1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/OrderAcceptedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/OrderPlacedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommandHandler.cs" deviationsHash="580D8ABC822C264FA78F349D60FBBBC3173FE03E619F46BD44D81D76E00C5ADA" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.WolverineEventing.Application/TestMediator.WolverineEventing.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderPlacedEventHandler.cs" deviationsHash="CF9C30A56B5C35733601CB5FF1F9A15EF3EB1952A66C19590D1E1D90DB67AAB1" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="5321d9b7-1c63-4b23-a95c-e255bebec8bb" />
+  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/OrderAcceptedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="e6f3c930-d627-42be-aa9c-ea92d5bdbe80" />
+  <file path="TestMediator.WolverineEventing.Application/IntegrationEvents/OrderPlacedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="0bd73c6c-6eeb-410d-badc-ba6a93ec5fe2" />
+  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="fb80983e-c418-4e82-8878-a8a6553370d2" />
+  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommandHandler.cs" deviationsHash="580D8ABC822C264FA78F349D60FBBBC3173FE03E619F46BD44D81D76E00C5ADA" templateId="Intent.Application.Mediator.CommandHandler" elementId="fb80983e-c418-4e82-8878-a8a6553370d2" />
+  <file path="TestMediator.WolverineEventing.Application/Orders/AcceptOrder/AcceptOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="fb80983e-c418-4e82-8878-a8a6553370d2" />
+  <file path="TestMediator.WolverineEventing.Application/TestMediator.WolverineEventing.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3729ede5-89de-494a-998d-31119ed3e470" />
   <file path="TestMediator.WolverineEventing.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TestMediator.WolverineEventing.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="TestMediator.WolverineEventing.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="TestMediator.WolverineEventing.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
   <file path="TestMediator.WolverineEventing.Domain/Common/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="TestMediator.WolverineEventing.Domain/Order.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="TestMediator.WolverineEventing.Domain/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="40e860f8-cfca-4ea5-8c26-155cb31180b4" />
   <file path="TestMediator.WolverineEventing.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="TestMediator.WolverineEventing.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TestMediator.WolverineEventing.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="40e860f8-cfca-4ea5-8c26-155cb31180b4" />
   <file path="TestMediator.WolverineEventing.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="TestMediator.WolverineEventing.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="TestMediator.WolverineEventing.Domain/TestMediator.WolverineEventing.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.WolverineEventing.Domain/TestMediator.WolverineEventing.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="73fcfcb6-b464-4269-8f14-301dfcb0ab22" />
   <file path="TestMediator.WolverineEventing.Infrastructure/Configuration/MediatorConfiguration.cs" templateId="Intent.Application.Mediator.MediatorConfiguration" />
   <file path="TestMediator.WolverineEventing.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="TestMediator.WolverineEventing.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
@@ -73,10 +73,10 @@
   <file path="TestMediator.WolverineEventing.Infrastructure/Dispatch/SequentialNotificationPublisher.cs" templateId="Intent.Application.Mediator.SequentialNotificationPublisher" />
   <file path="TestMediator.WolverineEventing.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="TestMediator.WolverineEventing.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="TestMediator.WolverineEventing.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="TestMediator.WolverineEventing.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TestMediator.WolverineEventing.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="TestMediator.WolverineEventing.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="TestMediator.WolverineEventing.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="40e860f8-cfca-4ea5-8c26-155cb31180b4" />
+  <file path="TestMediator.WolverineEventing.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="40e860f8-cfca-4ea5-8c26-155cb31180b4" />
   <file path="TestMediator.WolverineEventing.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="TestMediator.WolverineEventing.Infrastructure/TestMediator.WolverineEventing.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.WolverineEventing.Infrastructure/TestMediator.WolverineEventing.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="772270f2-e2b8-4a4c-ae07-c8ef65f78b88" />
   <file path="TestMediator.WolverineEventing.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

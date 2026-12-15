@@ -8,8 +8,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Auth
 {
     public partial class Login
     {
-        private MudForm _form;
-        private bool _onLoginClickedProcessing = false;
         public string ErrorMessage { get; set; }
         public LoginModel Model { get; set; } = new();
 
@@ -19,11 +17,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Auth
 
         private async Task OnLoginClicked()
         {
-            await _form!.Validate();
-            if (!_form.IsValid)
-            {
-                return;
-            }
         }
 
         private void OnRegisterClicked()

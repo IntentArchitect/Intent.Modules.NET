@@ -8,17 +8,17 @@
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Configuration/OpenTelemetryConfiguration.cs" templateId="Intent.OpenTelemetry.OpenTelemetryConfiguration" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/OpenTelemetry.AzureMonitorOpentelemetryDistro.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/OpenTelemetry.AzureMonitorOpentelemetryDistro.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="62f5260a-5c14-4cd9-b7d7-460aaf62dd46" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -33,11 +33,11 @@
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/OpenTelemetry.AzureMonitorOpentelemetryDistro.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Domain/OpenTelemetry.AzureMonitorOpentelemetryDistro.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/OpenTelemetry.AzureMonitorOpentelemetryDistro.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="34a85452-a91f-4b09-a512-cb4a941a2ca7" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Test/TestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f58b0bf0-6335-4d65-a6ee-df827c9ff629" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Application/Test/TestCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f58b0bf0-6335-4d65-a6ee-df827c9ff629" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Domain/OpenTelemetry.AzureMonitorOpentelemetryDistro.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2c5ae6dd-3fa0-44fb-b6f7-a2ecd09da7ae" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Infrastructure/OpenTelemetry.AzureMonitorOpentelemetryDistro.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.Infrastructure/OpenTelemetry.AzureMonitorOpentelemetryDistro.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a5aaa332-36d4-4065-b5d3-bc357c425413" />
   <file path="OpenTelemetry.AzureMonitorOpentelemetryDistro.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

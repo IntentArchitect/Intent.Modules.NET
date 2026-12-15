@@ -15,23 +15,23 @@
   <file path="GraphQL.CQRS.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="GraphQL.CQRS.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="GraphQL.CQRS.TestApplication.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL.CQRS.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/CustomerMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/InvoiceMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/Mutation.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/ProductsMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/CustomerQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/InvoiceQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/NotificationsQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/ProductsQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/Query.cs" deviationsHash="216176936CB122A624A88578FAEFDAF78F03C01EEB69EDFE113F37E522017112" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Subscriptions/Subscription.cs" templateId="Intent.HotChocolate.GraphQL.SubscriptionType" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL.CQRS.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="11f87224-18c0-4eb4-96e5-4aa332934f70" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/CustomerMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="9ca9a958-f212-41d5-abae-d85292788baa" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/InvoiceMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="2ee06a54-b9f0-48b1-8af0-63ffc09b6f40" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/Mutation.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="8320d9fc-fb5b-4ba5-87c6-7a643173d30c" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Mutations/ProductsMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="c5dad6f1-8d21-4a45-8c4c-007b12fc8f00" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/CustomerQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="9ca9a958-f212-41d5-abae-d85292788baa" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/InvoiceQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="2ee06a54-b9f0-48b1-8af0-63ffc09b6f40" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/NotificationsQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="ba5289ff-15df-4454-8d99-a3fd4a8675d0" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/ProductsQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="c5dad6f1-8d21-4a45-8c4c-007b12fc8f00" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Queries/Query.cs" deviationsHash="216176936CB122A624A88578FAEFDAF78F03C01EEB69EDFE113F37E522017112" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="24b8387a-9c06-46cb-8c28-8c5264ade1a7" />
+  <file path="GraphQL.CQRS.TestApplication.Api/GraphQL/Subscriptions/Subscription.cs" templateId="Intent.HotChocolate.GraphQL.SubscriptionType" elementId="6e9aaaa0-46d3-439a-b9d7-bede17194b03" />
   <file path="GraphQL.CQRS.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="GraphQL.CQRS.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="GraphQL.CQRS.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="GraphQL.CQRS.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="GraphQL.CQRS.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="GraphQL.CQRS.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="GraphQL.CQRS.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -53,93 +53,93 @@
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="GraphQL.CQRS.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="22c57ce2-e013-4093-abc9-b9043ce459b8" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="22c57ce2-e013-4093-abc9-b9043ce459b8" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="22c57ce2-e013-4093-abc9-b9043ce459b8" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="be074957-2839-4681-8436-17dff12563d1" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="be074957-2839-4681-8436-17dff12563d1" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6c237b10-46e8-46b3-9067-0bfae3f45758" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6c237b10-46e8-46b3-9067-0bfae3f45758" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6c237b10-46e8-46b3-9067-0bfae3f45758" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="25432201-7330-41f7-8ed0-510f1e14222f" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="25432201-7330-41f7-8ed0-510f1e14222f" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="25432201-7330-41f7-8ed0-510f1e14222f" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5bd7cf9f-4d22-425b-abac-a1bfb54c4c6c" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5bd7cf9f-4d22-425b-abac-a1bfb54c4c6c" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5bd7cf9f-4d22-425b-abac-a1bfb54c4c6c" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="defcc51f-623c-433b-88b0-f128d26557cc" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="defcc51f-623c-433b-88b0-f128d26557cc" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="defcc51f-623c-433b-88b0-f128d26557cc" />
   <file path="GraphQL.CQRS.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.CQRS.TestApplication.Application/GraphQL.CQRS.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.CQRS.TestApplication.Application/GraphQL.CQRS.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="21b05f5f-f434-477a-98b4-a911cfead889" />
   <file path="GraphQL.CQRS.TestApplication.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Implementation/NotificationsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Interfaces/INotificationsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceInvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Implementation/NotificationsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="ba5289ff-15df-4454-8d99-a3fd4a8675d0" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Implementation/ProductsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="c5dad6f1-8d21-4a45-8c4c-007b12fc8f00" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Interfaces/INotificationsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="ba5289ff-15df-4454-8d99-a3fd4a8675d0" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Interfaces/IProductsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="c5dad6f1-8d21-4a45-8c4c-007b12fc8f00" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f9677e9b-b57e-4f67-9532-2b9a802b90ed" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f9677e9b-b57e-4f67-9532-2b9a802b90ed" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f9677e9b-b57e-4f67-9532-2b9a802b90ed" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ad78ff31-66b5-4bac-be96-5e275efff296" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ad78ff31-66b5-4bac-be96-5e275efff296" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ad78ff31-66b5-4bac-be96-5e275efff296" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5ef24f5e-600e-4d67-a30d-b081a94a8397" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5ef24f5e-600e-4d67-a30d-b081a94a8397" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5ef24f5e-600e-4d67-a30d-b081a94a8397" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d0e76c06-b1dd-4de8-b740-93f608e4fc2a" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d0e76c06-b1dd-4de8-b740-93f608e4fc2a" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d0e76c06-b1dd-4de8-b740-93f608e4fc2a" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5ae8d2d6-d4ae-47bc-933d-eb1b447a4fb9" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5ae8d2d6-d4ae-47bc-933d-eb1b447a4fb9" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesForCustomer/GetInvoicesForCustomerQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5ae8d2d6-d4ae-47bc-933d-eb1b447a4fb9" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e66052fc-e264-4b0e-aaa4-c9d734348d24" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e66052fc-e264-4b0e-aaa4-c9d734348d24" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/GetInvoicesPaged/GetInvoicesPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e66052fc-e264-4b0e-aaa4-c9d734348d24" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6ce28783-f5c3-400c-a1da-898cfc932eae" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6ce28783-f5c3-400c-a1da-898cfc932eae" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d0136969-4f0d-4b83-a8b0-9c8e7578a64e" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d0136969-4f0d-4b83-a8b0-9c8e7578a64e" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceInvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a888cb11-23fb-4c96-ac3a-79d33339b0bd" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/InvoiceInvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a888cb11-23fb-4c96-ac3a-79d33339b0bd" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="11ccd199-ff6c-4446-bb54-c5bd4892e7d2" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="11ccd199-ff6c-4446-bb54-c5bd4892e7d2" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="11ccd199-ff6c-4446-bb54-c5bd4892e7d2" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="41f828b2-4984-4fa8-9b61-5fc392e11ea4" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="41f828b2-4984-4fa8-9b61-5fc392e11ea4" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="80ca8299-2395-45f2-888e-5400970b8e4b" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="80ca8299-2395-45f2-888e-5400970b8e4b" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="17482f13-98d2-42b0-b2fe-dac20c18d8d3" />
+  <file path="GraphQL.CQRS.TestApplication.Application/Products/ProductUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="17482f13-98d2-42b0-b2fe-dac20c18d8d3" />
   <file path="GraphQL.CQRS.TestApplication.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/ProfitCenter.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/GraphQL.CQRS.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="73696d1b-c858-45bf-bb22-380d9e130b6f" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="e9295fd6-c250-428e-b4b2-3757104b45b8" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" elementId="4ac3bf2f-c6de-4a70-a5fa-750ee30786b7" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="9a276d44-9d3d-408b-a38f-9096f6f81035" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Entities/ProfitCenter.cs" templateId="Intent.Entities.DomainEntity" elementId="5f880285-e3d9-41e0-9b27-a424a903351c" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/GraphQL.CQRS.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0074d2b0-7ac9-42c4-9f32-6d181341a6db" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="73696d1b-c858-45bf-bb22-380d9e130b6f" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IEFRepository.cs" deviationsHash="10080B8CCB382A6B13EB78BDF31EC2B13FEDD9B6983CACFF1A74B0A75C92D64C" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e9295fd6-c250-428e-b4b2-3757104b45b8" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IProfitCenterRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9a276d44-9d3d-408b-a38f-9096f6f81035" />
+  <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IProfitCenterRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5f880285-e3d9-41e0-9b27-a424a903351c" />
   <file path="GraphQL.CQRS.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="GraphQL.CQRS.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/GraphQL.CQRS.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/GraphQL.CQRS.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3fb81f71-9ce2-463d-b586-c4026e6d58d2" />
   <file path="GraphQL.CQRS.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/ProfitCenterConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/ProfitCenterRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="73696d1b-c858-45bf-bb22-380d9e130b6f" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="e9295fd6-c250-428e-b4b2-3757104b45b8" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="9a276d44-9d3d-408b-a38f-9096f6f81035" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Persistence/Configurations/ProfitCenterConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5f880285-e3d9-41e0-9b27-a424a903351c" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="73696d1b-c858-45bf-bb22-380d9e130b6f" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="e9295fd6-c250-428e-b4b2-3757104b45b8" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="9a276d44-9d3d-408b-a38f-9096f6f81035" />
+  <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/ProfitCenterRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5f880285-e3d9-41e0-9b27-a424a903351c" />
   <file path="GraphQL.CQRS.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" deviationsHash="30C8109FF9C48AE9142C290731564BE643F05582FC0F653D3BC21429B114620B" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="GraphQL.CQRS.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

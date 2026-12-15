@@ -14,8 +14,6 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Customers.Components
         public string ButtonText { get; set; }
         [Parameter]
         public Color Color { get; set; }
-        [CascadingParameter]
-        public IMudDialogInstance Dialog { get; set; }
 
         private void Cancel()
         {

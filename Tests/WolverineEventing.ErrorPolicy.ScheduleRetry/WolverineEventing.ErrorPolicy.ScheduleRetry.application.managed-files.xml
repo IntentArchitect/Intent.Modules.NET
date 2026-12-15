@@ -7,14 +7,14 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="6231c235-1413-4e36-93c3-c0d6cb2b42d6" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3f2671f1-ee85-42d9-b5eb-ca600821487b" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/WolverineEventing.ErrorPolicy.ScheduleRetry.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application.UnitTests/WolverineEventing.ErrorPolicy.ScheduleRetry.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/WolverineEventing.ErrorPolicy.ScheduleRetry.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f11a5f42-1bf9-49df-a333-856d5845bc0c" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application.UnitTests/WolverineEventing.ErrorPolicy.ScheduleRetry.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bd3382a5-e62a-4b96-889b-87396be7a2e7" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -50,12 +50,12 @@
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="32B6E650AB5805C836AB55B3B3B9DCA57AC7E71968AC8331707DF75C0D2D74D4" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/WolverineEventing.ErrorPolicy.ScheduleRetry.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="32B6E650AB5805C836AB55B3B3B9DCA57AC7E71968AC8331707DF75C0D2D74D4" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="203cb445-ddec-495b-96ba-2c745a9a4699" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="9704fbf1-7258-4120-a542-e9247155e6f8" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="32c13c31-e5c4-473d-8489-5f1a42f25768" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="32c13c31-e5c4-473d-8489-5f1a42f25768" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="32c13c31-e5c4-473d-8489-5f1a42f25768" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Application/WolverineEventing.ErrorPolicy.ScheduleRetry.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0836cf1a-0f39-42b9-8eb8-924ec66982be" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -64,14 +64,14 @@
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/WolverineEventing.ErrorPolicy.ScheduleRetry.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Domain/WolverineEventing.ErrorPolicy.ScheduleRetry.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e3ee8305-2b07-4412-8fa1-bb3622948413" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure/WolverineEventing.ErrorPolicy.ScheduleRetry.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d7d35359-c80d-4399-852c-57277a6ec820" />
   <file path="WolverineEventing.ErrorPolicy.ScheduleRetry.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

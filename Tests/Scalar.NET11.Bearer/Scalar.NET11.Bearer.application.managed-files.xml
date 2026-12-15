@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="856b64e4-4f8c-43f5-97b0-75e4a7c691e1">
   <file path=".agents/skills/application-service-implementation/SKILL.md" templateId="Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="5779df6c-5be4-40db-a217-e751c83f56c0" />
   <file path="Scalar.NET11.Bearer.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="Scalar.NET11.Bearer.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Scalar.NET11.Bearer.Api/Controllers/FileTransfer/BinaryContentAttribute.cs" templateId="Intent.AspNetCore.Controllers.BinaryContentAttribute" />
   <file path="Scalar.NET11.Bearer.Api/Controllers/HttpQueryAttribute.cs" templateId="Intent.AspNetCore.Controllers.HttpQueryAttribute" />
-  <file path="Scalar.NET11.Bearer.Api/Controllers/WidgetController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Scalar.NET11.Bearer.Api/Controllers/WidgetController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="f0d9b552-4422-40e1-8547-9f2c5a929d8a" />
   <file path="Scalar.NET11.Bearer.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Scalar.NET11.Bearer.Api/Filters/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
   <file path="Scalar.NET11.Bearer.Api/Filters/JsonMergePatchOperationTransformer.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.JsonMergePatchOperationTransformer" />
   <file path="Scalar.NET11.Bearer.Api/Patching/JsonMergePatchExecutor.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.JsonMergePatchExecutor" />
   <file path="Scalar.NET11.Bearer.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="Scalar.NET11.Bearer.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Scalar.NET11.Bearer.Api/Scalar.NET11.Bearer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Scalar.NET11.Bearer.Api/Scalar.NET11.Bearer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dc115fb2-37a2-4dcb-9a47-f358c107ab0f" />
   <file path="Scalar.NET11.Bearer.Api/Services/PatchIgnoreMetadataProvider.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.PatchIgnoreMetadataProvider" />
-  <file path="Scalar.NET11.Bearer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Scalar.NET11.Bearer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Scalar.NET11.Bearer.Application/Common/Patching/IPatchExecutor.cs" templateId="Intent.AspNetCore.Controllers.JsonPatch.Templates.PatchExecutorInterface" />
   <file path="Scalar.NET11.Bearer.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Scalar.NET11.Bearer.Application/Implementation/WidgetService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Scalar.NET11.Bearer.Application/Interfaces/IWidgetService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Scalar.NET11.Bearer.Application/PatchWidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Scalar.NET11.Bearer.Application/Scalar.NET11.Bearer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Scalar.NET11.Bearer.Application/WidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Scalar.NET11.Bearer.Application/WidgetSearchCriteriaDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Scalar.NET11.Bearer.Domain/Scalar.NET11.Bearer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Scalar.NET11.Bearer.Application/Implementation/WidgetService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="f0d9b552-4422-40e1-8547-9f2c5a929d8a" />
+  <file path="Scalar.NET11.Bearer.Application/Interfaces/IWidgetService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="f0d9b552-4422-40e1-8547-9f2c5a929d8a" />
+  <file path="Scalar.NET11.Bearer.Application/PatchWidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cebeabb1-11f9-4851-97b6-3448a4240f01" />
+  <file path="Scalar.NET11.Bearer.Application/Scalar.NET11.Bearer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="372dca06-8a65-4d86-b4a3-355a99e3dffa" />
+  <file path="Scalar.NET11.Bearer.Application/WidgetDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7822d74d-21a6-455d-95b6-96f9dd121461" />
+  <file path="Scalar.NET11.Bearer.Application/WidgetSearchCriteriaDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6656eb58-3676-4f1d-bff8-b6188da63293" />
+  <file path="Scalar.NET11.Bearer.Domain/Scalar.NET11.Bearer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="67b250d1-1d29-4b7a-8cd6-8bab0d7e95cb" />
   <file path="Scalar.NET11.Bearer.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Scalar.NET11.Bearer.Infrastructure/Scalar.NET11.Bearer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Scalar.NET11.Bearer.Infrastructure/Scalar.NET11.Bearer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3a13ff2d-9caa-404e-90e0-efe6bb464ecf" />
   <file path="Scalar.NET11.Bearer.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

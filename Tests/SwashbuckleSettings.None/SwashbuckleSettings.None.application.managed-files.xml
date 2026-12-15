@@ -10,12 +10,12 @@
   <file path="SwashbuckleSettings.None.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="SwashbuckleSettings.None.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="SwashbuckleSettings.None.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="SwashbuckleSettings.None.Api/SwashbuckleSettings.None.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.None.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="SwashbuckleSettings.None.Api/SwashbuckleSettings.None.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="45efb7b0-17f3-4ce4-888a-4560e9e1bc80" />
+  <file path="SwashbuckleSettings.None.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="SwashbuckleSettings.None.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.None.Application/SwashbuckleSettings.None.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="SwashbuckleSettings.None.Domain/SwashbuckleSettings.None.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.None.Application/SwashbuckleSettings.None.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e3f753ba-008e-4005-b083-38a0195815f0" />
+  <file path="SwashbuckleSettings.None.Domain/SwashbuckleSettings.None.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="29970920-f52a-4ec1-8a26-ae44f92c04b6" />
   <file path="SwashbuckleSettings.None.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="SwashbuckleSettings.None.Infrastructure/SwashbuckleSettings.None.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="SwashbuckleSettings.None.Infrastructure/SwashbuckleSettings.None.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="421a435c-8947-439c-a837-56a160287c33" />
   <file path="SwashbuckleSettings.None.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

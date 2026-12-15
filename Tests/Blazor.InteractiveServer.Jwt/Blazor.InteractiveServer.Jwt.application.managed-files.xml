@@ -29,53 +29,53 @@
   <file path=".agents/skills/blazor-page-view-entity/view-entity-sample.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.MudBlazorPageViewEntitySkillSampleFilesStaticContentTemplateRegistration" />
   <file path=".agents/skills/mudblazor-ux-theme-sync/SKILL.md" templateId="Intent.Blazor.Components.MudBlazor.MudBlazorUxThemeSyncSkillTemplate" />
   <file path=".agents/skills/updating-styling/SKILL.md" templateId="Intent.Blazor.Templates.AI.BlazorUpdatingStylingSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="7d319e3a-883e-4539-b1a9-fb5198a479d3" />
   <file path="Blazor.InteractiveServer.Jwt.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Blazor.InteractiveServer.Jwt/Blazor.InteractiveServer.Jwt.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Blazor.InteractiveServer.Jwt/Blazor.InteractiveServer.Jwt.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8840a1e1-f6c0-4df8-9444-d1e629932d69" />
   <file path="Blazor.InteractiveServer.Jwt/Common/IAuthService.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AuthServiceInterfaceTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Common/JwtAuthService.cs" templateId="Intent.Blazor.Authentication.Templates.Server.JwtAuthServiceConcreteTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Common/ServerAuthorizationMessageHandler.cs" templateId="Intent.Blazor.Authentication.Templates.Server.ServerAuthorizationMessageHandlerTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/AccessTokenResponse.cs" templateId="Intent.Blazor.Authentication.Templates.Client.AccessTokenResponseTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/IdentityRedirectManager.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRedirectManagerTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/IdentityRevalidatingAuthenticationStateProvider.cs" templateId="Intent.Blazor.Authentication.Templates.Server.IdentityRevalidatingAuthenticationStateProviderTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ConfirmEmailJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ConfirmEmailJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ForgotPasswordJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ForgotPasswordJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/LoginJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/LoginJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/RegisterJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/RegisterJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResendEmailConfirmationJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResendEmailConfirmationJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResetPasswordJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResetPasswordJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ConfirmEmailJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="2eb929c7-edc3-4297-bd30-55db2d199376" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ConfirmEmailJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="2eb929c7-edc3-4297-bd30-55db2d199376" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ForgotPasswordJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="51e629ca-13bc-4bd0-8f3c-aedac8850fc9" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ForgotPasswordJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="51e629ca-13bc-4bd0-8f3c-aedac8850fc9" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/LoginJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="6e0ede2c-25ea-4ef8-9721-a431e496c164" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/LoginJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="6e0ede2c-25ea-4ef8-9721-a431e496c164" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/RegisterJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="e71a76ab-40ef-4809-bb14-374109ec516c" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/RegisterJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="e71a76ab-40ef-4809-bb14-374109ec516c" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResendEmailConfirmationJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="de7f246b-6395-49b5-a6d3-61d3eaea6e29" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResendEmailConfirmationJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="de7f246b-6395-49b5-a6d3-61d3eaea6e29" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResetPasswordJwt.razor" templateId="Intent.Blazor.Templates.Server.RazorServerPageTemplate" elementId="31030032-9a39-4363-8f20-d38bcc769e97" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/ResetPasswordJwt.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerPageCodeBehindTemplate" elementId="31030032-9a39-4363-8f20-d38bcc769e97" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Pages/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderPagesFolderFilesStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/AccountLayout.razor" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/AccountLayout.razor.cs" templateId="Intent.Blazor.Authentication.Templates.Server.AccountLayoutCodeBehindTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/RedirectToLogin.razor" templateId="Intent.Blazor.Authentication.Templates.Client.RedirectToLoginTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/StatusMessage.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/StatusMessage.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/StatusMessage.razor" templateId="Intent.Blazor.Templates.Server.RazorServerComponentTemplate" elementId="f23cef10-1c89-41f7-abd1-9eb93dc5c2d9" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/StatusMessage.razor.cs" templateId="Intent.Blazor.Templates.Server.RazorServerComponentCodeBehindTemplate" elementId="f23cef10-1c89-41f7-abd1-9eb93dc5c2d9" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/UserInfo.cs" templateId="Intent.Blazor.Authentication.Templates.Client.UserInfoTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Account/Shared/_Imports.razor" templateId="Intent.Modules.Blazor.Authentication.Templates.Templates.Server.StaticContentTemplateRegistrations.MudBlazorAccountFolderSharedFolderFilesStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/App.razor" deviationsHash="E0BE650613544298684B76B62018A23BD40969D3C357D30F70F63995683C981E" templateId="Intent.Blazor.Templates.Server.AppRazorTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/AppBrand.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/AppBrand.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayout.razor.cs" deviationsHash="25A7980DA429B76A2A0172F78AB0F860DACCCE8F8D945F3E5B136A73B3E3DBCB" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutProfile.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutProfileTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutSider.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderCodeBehindTemplate" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayout.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutTemplate" elementId="c314e6f2-7302-462b-adab-d0ea0f85a339" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayout.razor.cs" deviationsHash="25A7980DA429B76A2A0172F78AB0F860DACCCE8F8D945F3E5B136A73B3E3DBCB" templateId="Intent.Blazor.Templates.Client.RazorLayoutCodeBehindTemplate" elementId="c314e6f2-7302-462b-adab-d0ea0f85a339" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutHeader.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderTemplate" elementId="2479e5ad-3b1b-4b77-a6d4-4053a0974b38" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutHeader.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutHeaderCodeBehindTemplate" elementId="2479e5ad-3b1b-4b77-a6d4-4053a0974b38" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutProfile.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutProfileTemplate" elementId="332b9f55-bfd1-4444-80a5-c6d27afbb6dd" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutSider.razor" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderTemplate" elementId="4326acd5-bc12-4a11-b0b1-17600ced606c" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Layout/MainLayoutSider.razor.cs" templateId="Intent.Blazor.Templates.Client.RazorLayoutSiderCodeBehindTemplate" elementId="4326acd5-bc12-4a11-b0b1-17600ced606c" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/ThemeToggle.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/ThemeToggle.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeToggleStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/UserMenu.razor" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/UserMenu.razor.cs" templateId="Intent.Blazor.Templates.Common.UserMenuCodeBehindTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Layout/UserMenu.razor.css" templateId="Intent.Modules.Blazor.Components.MudBlazor.Templates.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" />
-  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor" templateId="Intent.Blazor.Templates.Client.PageTemplate" elementId="13d51d5d-200c-465e-ba2d-98e81bd47d3f" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor.cs" templateId="Intent.Blazor.Templates.Client.PageCodeBehindTemplate" elementId="13d51d5d-200c-465e-ba2d-98e81bd47d3f" />
+  <file path="Blazor.InteractiveServer.Jwt/Components/Pages/Home.razor.css" templateId="Intent.Blazor.Templates.Client.RazorComponentStyleTemplate" elementId="13d51d5d-200c-465e-ba2d-98e81bd47d3f" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Routes.razor" templateId="Intent.Blazor.Templates.Client.RoutesRazorTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/Services/ThemeService.cs" templateId="Intent.Blazor.Templates.Common.ThemeServiceTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Components/_Imports.razor" templateId="Intent.Blazor.Templates.Server.ServerImportsRazorTemplate" />
@@ -86,7 +86,7 @@
   <file path="Blazor.InteractiveServer.Jwt/Services/ISetUserContext.cs" templateId="Intent.Blazor.Authentication.Templates.Server.SetUserContextInterface" />
   <file path="Blazor.InteractiveServer.Jwt/Services/ScopedExecutor.cs" templateId="Intent.Blazor.Templates.Server.ScopedExecutorTemplate" />
   <file path="Blazor.InteractiveServer.Jwt/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Blazor.InteractiveServer.Jwt/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Blazor.InteractiveServer.Jwt/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Blazor.InteractiveServer.Jwt/wwwroot/nav-drawer.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/wwwroot/theme-storage.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeStorageStaticContentTemplateRegistration" />
   <file path="Blazor.InteractiveServer.Jwt/wwwroot/user-menu.js" templateId="Intent.Modules.Blazor.Templates.Templates.Common.StaticContentTemplateRegistrations.ThemeArtifactsStaticContentTemplateRegistration" />

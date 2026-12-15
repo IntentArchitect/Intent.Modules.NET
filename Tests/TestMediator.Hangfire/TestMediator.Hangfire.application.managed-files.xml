@@ -6,7 +6,7 @@
   <file path=".agents/skills/mediator-command-handler/SKILL.md" templateId="Intent.Application.Mediator.CommandHandlerSkill" />
   <file path=".agents/skills/mediator-query-handler/SKILL.md" templateId="Intent.Application.Mediator.QueryHandlerSkill" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="61a01b4c-daf3-41d8-8078-e924ab6239c9" />
   <file path="TestMediator.Hangfire.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="TestMediator.Hangfire.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="TestMediator.Hangfire.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -19,14 +19,14 @@
   <file path="TestMediator.Hangfire.Api/Filters/HangfireDashboardAuthFilter.cs" templateId="Intent.Hangfire.HangfireDashboardAuthFilter" />
   <file path="TestMediator.Hangfire.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="TestMediator.Hangfire.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="TestMediator.Hangfire.Api/HangfireJobs/Maintenance/PurgeExpiredSessionsJob.cs" templateId="Intent.Hangfire.HangfireJobs" />
+  <file path="TestMediator.Hangfire.Api/HangfireJobs/Maintenance/PurgeExpiredSessionsJob.cs" templateId="Intent.Hangfire.HangfireJobs" elementId="b520f246-784e-41d7-91c1-26334cffe019" />
   <file path="TestMediator.Hangfire.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="TestMediator.Hangfire.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="TestMediator.Hangfire.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TestMediator.Hangfire.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="TestMediator.Hangfire.Api/TestMediator.Hangfire.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.Hangfire.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="TestMediator.Hangfire.Application.UnitTests/TestMediator.Hangfire.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Hangfire.Api/TestMediator.Hangfire.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="66b10054-98d8-4271-aa1c-d6f776da1a83" />
+  <file path="TestMediator.Hangfire.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="TestMediator.Hangfire.Application.UnitTests/TestMediator.Hangfire.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3ec8283a-22fb-458c-8226-690e874e7a18" />
   <file path="TestMediator.Hangfire.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
   <file path="TestMediator.Hangfire.Application/Common/Interfaces/IBypassValidation.cs" templateId="Intent.Application.Mediator.FluentValidation.BypassValidationInterface" />
   <file path="TestMediator.Hangfire.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
@@ -37,15 +37,15 @@
   <file path="TestMediator.Hangfire.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="TestMediator.Hangfire.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="TestMediator.Hangfire.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandHandler.cs" deviationsHash="D16C0761C693DE42555697BC2E9092FC05CF71145E8384B768C8E7FB07EC62EF" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Hangfire.Application/TestMediator.Hangfire.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="abd86e94-fd2c-40bd-9bf1-63b7bdaf83dd" />
+  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandHandler.cs" deviationsHash="D16C0761C693DE42555697BC2E9092FC05CF71145E8384B768C8E7FB07EC62EF" templateId="Intent.Application.Mediator.CommandHandler" elementId="abd86e94-fd2c-40bd-9bf1-63b7bdaf83dd" />
+  <file path="TestMediator.Hangfire.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="abd86e94-fd2c-40bd-9bf1-63b7bdaf83dd" />
+  <file path="TestMediator.Hangfire.Application/TestMediator.Hangfire.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7a09d8d1-23de-470f-813e-6e3205f4fd5f" />
   <file path="TestMediator.Hangfire.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TestMediator.Hangfire.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="TestMediator.Hangfire.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
   <file path="TestMediator.Hangfire.Domain/Common/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="TestMediator.Hangfire.Domain/TestMediator.Hangfire.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Hangfire.Domain/TestMediator.Hangfire.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a716365b-3487-4688-a7d5-5cb132b2fbd6" />
   <file path="TestMediator.Hangfire.Infrastructure/Configuration/MediatorConfiguration.cs" templateId="Intent.Application.Mediator.MediatorConfiguration" />
   <file path="TestMediator.Hangfire.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="TestMediator.Hangfire.Infrastructure/Dispatch/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.Mediator.AuthorizationBehaviour" />
@@ -54,6 +54,6 @@
   <file path="TestMediator.Hangfire.Infrastructure/Dispatch/Behaviours/UnhandledExceptionBehaviour.cs" templateId="Intent.Application.Mediator.UnhandledExceptionBehaviour" />
   <file path="TestMediator.Hangfire.Infrastructure/Dispatch/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.Mediator.FluentValidation.ValidationBehaviour" />
   <file path="TestMediator.Hangfire.Infrastructure/Dispatch/SequentialNotificationPublisher.cs" templateId="Intent.Application.Mediator.SequentialNotificationPublisher" />
-  <file path="TestMediator.Hangfire.Infrastructure/TestMediator.Hangfire.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Hangfire.Infrastructure/TestMediator.Hangfire.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2be1d913-9f84-48ce-a19a-354755345ad7" />
   <file path="TestMediator.Hangfire.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

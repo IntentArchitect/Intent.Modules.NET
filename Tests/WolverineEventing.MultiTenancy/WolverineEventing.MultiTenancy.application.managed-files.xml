@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="5d90cb99-e997-4cf3-8e99-3e6430bbfb23" />
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,7 +15,7 @@
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.MultiTenancy.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.MultiTenancy.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.MultiTenancy.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="040e9d60-a812-4b57-9618-917cab6edbd3" />
   <file path="WolverineEventing.MultiTenancy.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.MultiTenancy.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.MultiTenancy.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -25,9 +25,9 @@
   <file path="WolverineEventing.MultiTenancy.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.MultiTenancy.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.MultiTenancy.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.MultiTenancy.Api/WolverineEventing.MultiTenancy.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.MultiTenancy.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.MultiTenancy.Application.UnitTests/WolverineEventing.MultiTenancy.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.MultiTenancy.Api/WolverineEventing.MultiTenancy.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ca8ee589-0273-41eb-bc1b-e4f4b977577f" />
+  <file path="WolverineEventing.MultiTenancy.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.MultiTenancy.Application.UnitTests/WolverineEventing.MultiTenancy.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ba45769c-3ddd-4e69-83d9-244fd2406db5" />
   <file path="WolverineEventing.MultiTenancy.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.MultiTenancy.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="WolverineEventing.MultiTenancy.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -52,11 +52,11 @@
   <file path="WolverineEventing.MultiTenancy.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.MultiTenancy.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.MultiTenancy.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.MultiTenancy.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.MultiTenancy.Application/WolverineEventing.MultiTenancy.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.MultiTenancy.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="97e0b8c2-4fac-45ac-8b03-a67358262646" />
+  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bcbb3010-4d7c-42e3-b6da-9897e2fc1fd2" />
+  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bcbb3010-4d7c-42e3-b6da-9897e2fc1fd2" />
+  <file path="WolverineEventing.MultiTenancy.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bcbb3010-4d7c-42e3-b6da-9897e2fc1fd2" />
+  <file path="WolverineEventing.MultiTenancy.Application/WolverineEventing.MultiTenancy.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3e4870c6-d7d1-4ba0-9420-453e7112a2c8" />
   <file path="WolverineEventing.MultiTenancy.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.MultiTenancy.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.MultiTenancy.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -65,7 +65,7 @@
   <file path="WolverineEventing.MultiTenancy.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.MultiTenancy.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.MultiTenancy.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.MultiTenancy.Domain/WolverineEventing.MultiTenancy.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.MultiTenancy.Domain/WolverineEventing.MultiTenancy.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2290dce2-4bec-47bc-a072-702814fc3fbd" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
@@ -74,10 +74,10 @@
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Eventing/WolverineTenantStrategy.cs" templateId="Intent.Eventing.Wolverine.WolverineTenantStrategy" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
-  <file path="WolverineEventing.MultiTenancy.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.MultiTenancy.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.MultiTenancy.Infrastructure/WolverineEventing.MultiTenancy.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.MultiTenancy.Infrastructure/WolverineEventing.MultiTenancy.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="02b64135-45d2-48c8-a3a8-d090d26a24b0" />
   <file path="WolverineEventing.MultiTenancy.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />
   <file path="WolverineEventing.MultiTenancy.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -5,7 +5,7 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediator-command-handler/SKILL.md" templateId="Intent.Application.Mediator.CommandHandlerSkill" />
   <file path=".agents/skills/mediator-query-handler/SKILL.md" templateId="Intent.Application.Mediator.QueryHandlerSkill" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="aff2e551-cb27-4345-807b-3104929600cc" />
   <file path="TestMediator.Quartz.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="TestMediator.Quartz.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="TestMediator.Quartz.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
@@ -14,18 +14,18 @@
   <file path="TestMediator.Quartz.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="TestMediator.Quartz.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="TestMediator.Quartz.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="TestMediator.Quartz.Api/Jobs/Maintenance/PurgeExpiredSessionsJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
+  <file path="TestMediator.Quartz.Api/Jobs/Maintenance/PurgeExpiredSessionsJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="54ea98a4-af57-4ddc-92dd-1c3a16671623" />
   <file path="TestMediator.Quartz.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="TestMediator.Quartz.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="TestMediator.Quartz.Api/TestMediator.Quartz.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.Quartz.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="TestMediator.Quartz.Api/TestMediator.Quartz.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f10e2f76-c629-485d-a23b-b5719bae85cc" />
+  <file path="TestMediator.Quartz.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="TestMediator.Quartz.Application/Common/Interfaces/IBypassValidation.cs" templateId="Intent.Application.Mediator.FluentValidation.BypassValidationInterface" />
   <file path="TestMediator.Quartz.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="TestMediator.Quartz.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Quartz.Application/TestMediator.Quartz.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="6429db6e-9735-473d-a4cf-f345025888cb" />
+  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" elementId="6429db6e-9735-473d-a4cf-f345025888cb" />
+  <file path="TestMediator.Quartz.Application/Maintenance/PurgeExpiredSessions/PurgeExpiredSessionsCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="6429db6e-9735-473d-a4cf-f345025888cb" />
+  <file path="TestMediator.Quartz.Application/TestMediator.Quartz.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1bebe950-cb09-412e-bd97-67c4c5f43d60" />
   <file path="TestMediator.Quartz.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TestMediator.Quartz.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="TestMediator.Quartz.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -34,7 +34,7 @@
   <file path="TestMediator.Quartz.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="TestMediator.Quartz.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="TestMediator.Quartz.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="TestMediator.Quartz.Domain/TestMediator.Quartz.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Quartz.Domain/TestMediator.Quartz.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bb6db982-99fa-43af-9b95-847f26ab15d8" />
   <file path="TestMediator.Quartz.Infrastructure/Configuration/MediatorConfiguration.cs" templateId="Intent.Application.Mediator.MediatorConfiguration" />
   <file path="TestMediator.Quartz.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="TestMediator.Quartz.Infrastructure/Dispatch/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.Mediator.AuthorizationBehaviour" />
@@ -45,8 +45,8 @@
   <file path="TestMediator.Quartz.Infrastructure/Dispatch/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.Mediator.FluentValidation.ValidationBehaviour" />
   <file path="TestMediator.Quartz.Infrastructure/Dispatch/SequentialNotificationPublisher.cs" templateId="Intent.Application.Mediator.SequentialNotificationPublisher" />
   <file path="TestMediator.Quartz.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="TestMediator.Quartz.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="TestMediator.Quartz.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="TestMediator.Quartz.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="TestMediator.Quartz.Infrastructure/TestMediator.Quartz.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Quartz.Infrastructure/TestMediator.Quartz.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="02b94fca-392a-4e4a-905a-a559abe6f993" />
   <file path="TestMediator.Quartz.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

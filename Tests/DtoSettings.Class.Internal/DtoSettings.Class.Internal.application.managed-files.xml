@@ -9,8 +9,8 @@
   <file path="DtoSettings.Class.Internal.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="DtoSettings.Class.Internal.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="DtoSettings.Class.Internal.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="DtoSettings.Class.Internal.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="DtoSettings.Class.Internal.Api/DtoSettings.Class.Internal.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="DtoSettings.Class.Internal.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="25cf2309-04af-435c-9882-8e4637235949" />
+  <file path="DtoSettings.Class.Internal.Api/DtoSettings.Class.Internal.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6eb376e8-1793-4e64-9bd3-def0e26045d2" />
   <file path="DtoSettings.Class.Internal.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="DtoSettings.Class.Internal.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="DtoSettings.Class.Internal.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -18,7 +18,7 @@
   <file path="DtoSettings.Class.Internal.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="DtoSettings.Class.Internal.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="DtoSettings.Class.Internal.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="DtoSettings.Class.Internal.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="DtoSettings.Class.Internal.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="DtoSettings.Class.Internal.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="DtoSettings.Class.Internal.Application/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
   <file path="DtoSettings.Class.Internal.Application/Common/Mappings/IMapFrom.cs" templateId="Intent.Application.AutoMapper.MapFromInterface" />
@@ -26,89 +26,89 @@
   <file path="DtoSettings.Class.Internal.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="DtoSettings.Class.Internal.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="DtoSettings.Class.Internal.Application/Common/Pagination/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValueDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/AllDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionInput/CollectionInputCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionInput/CollectionInputCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/EndDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Defaults/StartDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="52fee53c-8387-4ea5-9d9e-308136124fef" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="52fee53c-8387-4ea5-9d9e-308136124fef" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d49179be-3e48-44fe-8a27-95e3d9006c5d" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d49179be-3e48-44fe-8a27-95e3d9006c5d" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c4894fce-807a-46af-8feb-cbc51557a853" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c4894fce-807a-46af-8feb-cbc51557a853" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="75aba077-0e9f-48e5-a7a3-6235d8f3d12d" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="75aba077-0e9f-48e5-a7a3-6235d8f3d12d" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8c468f45-a71d-4389-a3fb-96039ff7a16c" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8c468f45-a71d-4389-a3fb-96039ff7a16c" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7abcb2d2-2890-4911-be7e-2685ac7d84c0" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="7abcb2d2-2890-4911-be7e-2685ac7d84c0" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a32684ed-3b40-400f-87b9-d82127423f4d" />
+  <file path="DtoSettings.Class.Internal.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a32684ed-3b40-400f-87b9-d82127423f4d" />
+  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bf72246c-e79d-4b8a-ac2b-67127d5fe42a" />
+  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bf72246c-e79d-4b8a-ac2b-67127d5fe42a" />
+  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5b9dddcd-44a5-4948-b317-dd1255ac24b9" />
+  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValue/DefaultValueQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5b9dddcd-44a5-4948-b317-dd1255ac24b9" />
+  <file path="DtoSettings.Class.Internal.Application/DefaultValues/DefaultValueDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2262a181-05fa-4109-aece-e457bd02c3d9" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/AllDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1ef16ffe-b2ba-434e-bc82-5521dd2fd5fe" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="93faa844-c17d-4d27-80c5-d8ca924351e7" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionInput/CollectionInputCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8e1f9d0e-b493-43a7-89b3-cf7a6f623e27" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/CollectionInput/CollectionInputCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8e1f9d0e-b493-43a7-89b3-cf7a6f623e27" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/EndDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bec638dc-c798-4dd4-89d6-6766d9926a73" />
+  <file path="DtoSettings.Class.Internal.Application/Defaults/StartDefaults.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="42952ff6-41b9-41a1-842a-a840a7181b8f" />
   <file path="DtoSettings.Class.Internal.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="DtoSettings.Class.Internal.Application/DtoSettings.Class.Internal.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="DtoSettings.Class.Internal.Application/Implementation/InvoicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="DtoSettings.Class.Internal.Application/Interfaces/IInvoicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/NewDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/NewDtoOfT.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/Invoices/OtherNewDtoOfTAndT1.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoiceCommandInvoiceLinesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="DtoSettings.Class.Internal.Application/DtoSettings.Class.Internal.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1af1e709-41f3-481a-bae4-96b4190516e4" />
+  <file path="DtoSettings.Class.Internal.Application/Implementation/InvoicesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="25cf2309-04af-435c-9882-8e4637235949" />
+  <file path="DtoSettings.Class.Internal.Application/Interfaces/IInvoicesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="25cf2309-04af-435c-9882-8e4637235949" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="135e1dd6-5533-4cd5-88d8-9767803b14f6" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="50f25776-d91d-4194-b859-fa9f3a098762" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="50f25776-d91d-4194-b859-fa9f3a098762" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a873cbe5-10d5-4778-85a7-d9b3faa1b04d" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="da6450ec-b5c5-436c-a3a8-6f9f4f5850ee" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="da6450ec-b5c5-436c-a3a8-6f9f4f5850ee" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/InvoiceUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0adf50e5-c4ac-41d6-9703-117fb55d2bf9" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/NewDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="286b58e1-af23-4199-8641-5aa2c8ca022f" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/NewDtoOfT.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f6ad98cd-9a37-4e9f-9036-82389d27cc4b" />
+  <file path="DtoSettings.Class.Internal.Application/Invoices/OtherNewDtoOfTAndT1.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b23dd6a6-45f4-4cb3-ba2a-0b467bd75f25" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f5a35859-2285-4f92-8db3-ec7b73d93169" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f5a35859-2285-4f92-8db3-ec7b73d93169" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/CreateInvoiceCommandInvoiceLinesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="52d62acf-81b8-4a21-9e82-c0e792ec5f57" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6a2305bc-c907-454f-b626-a5a472452c17" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6a2305bc-c907-454f-b626-a5a472452c17" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b0213542-79d2-40c1-a390-758a1a9ff141" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b0213542-79d2-40c1-a390-758a1a9ff141" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c1e08dc1-7fa5-4ac5-8da5-70043aa31f8f" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c1e08dc1-7fa5-4ac5-8da5-70043aa31f8f" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6ba3cb9f-dbfb-43d9-9161-bf6a35b6bd66" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6ba3cb9f-dbfb-43d9-9161-bf6a35b6bd66" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="65944888-c386-47bc-8053-515323d99c1f" />
+  <file path="DtoSettings.Class.Internal.Application/InvoicesAdvanced/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="65944888-c386-47bc-8053-515323d99c1f" />
   <file path="DtoSettings.Class.Internal.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="DtoSettings.Class.Internal.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="DtoSettings.Class.Internal.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="DtoSettings.Class.Internal.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="DtoSettings.Class.Internal.Domain/DefaultValueEnum.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="DtoSettings.Class.Internal.Domain/DtoSettings.Class.Internal.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/CollectionEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/DefaultValueEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="DtoSettings.Class.Internal.Domain/Repositories/ICollectionEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="DtoSettings.Class.Internal.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="DtoSettings.Class.Internal.Domain/Repositories/IDefaultValueEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="DtoSettings.Class.Internal.Domain/DefaultValueEnum.cs" templateId="Intent.Entities.DomainEnum" elementId="b6712b74-bf8a-46b9-91da-0cf5ff41aafe" />
+  <file path="DtoSettings.Class.Internal.Domain/DtoSettings.Class.Internal.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="12f3b11f-ff32-4619-a943-2342124afb50" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/CollectionEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="4c6857d4-119a-4c54-9903-a0afe90a3cf4" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="903959ee-06fa-4831-854d-531bb8ad9b4d" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/DefaultValueEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="1fe05f5e-b990-44b0-b302-b184db3c2bda" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="4db32430-16e4-4d67-90cc-5b283932c4fd" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/InvoiceLine.cs" templateId="Intent.Entities.DomainEntity" elementId="f95ddd47-82fb-48fa-b8a6-10190bb00420" />
+  <file path="DtoSettings.Class.Internal.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="84642d15-ee70-43ee-b5b2-0b06fa78079b" />
+  <file path="DtoSettings.Class.Internal.Domain/Repositories/ICollectionEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4c6857d4-119a-4c54-9903-a0afe90a3cf4" />
+  <file path="DtoSettings.Class.Internal.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="903959ee-06fa-4831-854d-531bb8ad9b4d" />
+  <file path="DtoSettings.Class.Internal.Domain/Repositories/IDefaultValueEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1fe05f5e-b990-44b0-b302-b184db3c2bda" />
   <file path="DtoSettings.Class.Internal.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="DtoSettings.Class.Internal.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="DtoSettings.Class.Internal.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4db32430-16e4-4d67-90cc-5b283932c4fd" />
   <file path="DtoSettings.Class.Internal.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="DtoSettings.Class.Internal.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="DtoSettings.Class.Internal.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/DtoSettings.Class.Internal.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/DtoSettings.Class.Internal.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ea896b97-95fc-4174-b76d-d8cf786aaff8" />
   <file path="DtoSettings.Class.Internal.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/CollectionEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/DefaultValueEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/CollectionEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/DefaultValueEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/CollectionEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="4c6857d4-119a-4c54-9903-a0afe90a3cf4" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="903959ee-06fa-4831-854d-531bb8ad9b4d" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/DefaultValueEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="1fe05f5e-b990-44b0-b302-b184db3c2bda" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="4db32430-16e4-4d67-90cc-5b283932c4fd" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/CollectionEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="4c6857d4-119a-4c54-9903-a0afe90a3cf4" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="903959ee-06fa-4831-854d-531bb8ad9b4d" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/DefaultValueEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="1fe05f5e-b990-44b0-b302-b184db3c2bda" />
+  <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="4db32430-16e4-4d67-90cc-5b283932c4fd" />
   <file path="DtoSettings.Class.Internal.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="DtoSettings.Class.Internal.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -6,27 +6,27 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="ea815840-cf9e-49dc-9100-b92e1fb68b74" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="N_ServiceBus.SqlServer.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="N_ServiceBus.SqlServer.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="N_ServiceBus.SqlServer.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="N_ServiceBus.SqlServer.Api/Controllers/Animals/AnimalsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="1f669341-823d-4ae9-92d9-d2091068414b" />
+  <file path="N_ServiceBus.SqlServer.Api/Controllers/ExternalMessagePublishController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="44dee5ac-10eb-4ac8-a4e2-662c3842fcef" />
   <file path="N_ServiceBus.SqlServer.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="N_ServiceBus.SqlServer.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="N_ServiceBus.SqlServer.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="N_ServiceBus.SqlServer.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="N_ServiceBus.SqlServer.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="N_ServiceBus.SqlServer.Api/N_ServiceBus.SqlServer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.SqlServer.Api/N_ServiceBus.SqlServer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3c02496a-fb87-4c95-88b3-3e571feba125" />
   <file path="N_ServiceBus.SqlServer.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="N_ServiceBus.SqlServer.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="N_ServiceBus.SqlServer.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="N_ServiceBus.SqlServer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="N_ServiceBus.SqlServer.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="N_ServiceBus.SqlServer.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="N_ServiceBus.SqlServer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="N_ServiceBus.SqlServer.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4a2f93d2-889e-4373-a563-f60731caf3f9" />
+  <file path="N_ServiceBus.SqlServer.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4a2f93d2-889e-4373-a563-f60731caf3f9" />
   <file path="N_ServiceBus.SqlServer.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="N_ServiceBus.SqlServer.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="N_ServiceBus.SqlServer.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -53,27 +53,27 @@
   <file path="N_ServiceBus.SqlServer.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="N_ServiceBus.SqlServer.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="N_ServiceBus.SqlServer.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="N_ServiceBus.SqlServer.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/EventHandlers/OrderAnimalHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="N_ServiceBus.SqlServer.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="N_ServiceBus.SqlServer.Application/N_ServiceBus.SqlServer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d6e35d37-676d-4e56-aed1-d5e23cd24b3a" />
+  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d6e35d37-676d-4e56-aed1-d5e23cd24b3a" />
+  <file path="N_ServiceBus.SqlServer.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d6e35d37-676d-4e56-aed1-d5e23cd24b3a" />
+  <file path="N_ServiceBus.SqlServer.Application/Implementation/Animals/AnimalsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="1f669341-823d-4ae9-92d9-d2091068414b" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="d82df410-0528-41f7-9434-7a503fb5151a" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="06ef3904-2f81-4d04-883e-e0e6be0689b4" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="3555a591-5b8d-485c-87ce-ddb846814900" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationCommands/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="83e0782e-96eb-465d-860c-6ad9bcc00287" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/EventHandlers/OrderAnimalHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="23a6cede-916c-4b95-b314-04afa1b4a940" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="110e5301-213d-4daa-85d6-75487f5804ec" />
+  <file path="N_ServiceBus.SqlServer.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f81535ce-5e3b-438b-89a9-92d3cf945691" />
+  <file path="N_ServiceBus.SqlServer.Application/Interfaces/Animals/IAnimalsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="1f669341-823d-4ae9-92d9-d2091068414b" />
+  <file path="N_ServiceBus.SqlServer.Application/N_ServiceBus.SqlServer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d0ff409e-bb03-479b-928e-45102832568d" />
+  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8bd06f42-218f-4c76-9f8d-ca474a7d5c3c" />
+  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8bd06f42-218f-4c76-9f8d-ca474a7d5c3c" />
+  <file path="N_ServiceBus.SqlServer.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8bd06f42-218f-4c76-9f8d-ca474a7d5c3c" />
   <file path="N_ServiceBus.SqlServer.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="N_ServiceBus.SqlServer.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="N_ServiceBus.SqlServer.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="N_ServiceBus.SqlServer.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="N_ServiceBus.SqlServer.Domain/N_ServiceBus.SqlServer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="N_ServiceBus.SqlServer.Domain/N_ServiceBus.SqlServer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ba83d8e7-5b02-415b-a7da-4c6f205f645a" />
   <file path="N_ServiceBus.SqlServer.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="N_ServiceBus.SqlServer.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="N_ServiceBus.SqlServer.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -83,8 +83,8 @@
   <file path="N_ServiceBus.SqlServer.Infrastructure/Eventing/NServiceBusMessageBus.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageBus" />
   <file path="N_ServiceBus.SqlServer.Infrastructure/Eventing/NServiceBusMessageHandler.cs" templateId="Intent.Eventing.NServiceBus.NServiceBusMessageHandler" />
   <file path="N_ServiceBus.SqlServer.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="N_ServiceBus.SqlServer.Infrastructure/N_ServiceBus.SqlServer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="N_ServiceBus.SqlServer.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="N_ServiceBus.SqlServer.Infrastructure/N_ServiceBus.SqlServer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="952815d4-6725-4609-a7c0-359692c63029" />
+  <file path="N_ServiceBus.SqlServer.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="N_ServiceBus.SqlServer.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="N_ServiceBus.SqlServer.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

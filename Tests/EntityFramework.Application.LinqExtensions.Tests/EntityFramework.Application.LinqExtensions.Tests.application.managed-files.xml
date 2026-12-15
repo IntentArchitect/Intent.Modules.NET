@@ -7,16 +7,16 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="a860546f-9172-452a-88d7-3c059e94fb8d" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="74b088b3-db70-4c76-9df5-e9e906984bdf" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/EntityFramework.Application.LinqExtensions.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/EntityFramework.Application.LinqExtensions.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="db089c63-043f-4050-aa05-a39d6f3a7744" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -25,7 +25,7 @@
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,28 +49,28 @@
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="AC33032FC5146701E431C5F0C81B8F9339E935202E6D4390EC91C7EA63DE848C" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQueryHandler.cs" deviationsHash="F0B87073AA5A455D1045A418E4C798B6DDC72DF8AB6F28E7CE53AFD4B66746EA" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e3626496-b5c3-4e2a-93c8-d4044181d65c" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e3626496-b5c3-4e2a-93c8-d4044181d65c" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e3626496-b5c3-4e2a-93c8-d4044181d65c" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b5415bea-5d47-4ad1-b878-1456e5e3bb34" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="b5415bea-5d47-4ad1-b878-1456e5e3bb34" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="629ae4fb-4771-40d7-8f01-27e7297eebe6" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="629ae4fb-4771-40d7-8f01-27e7297eebe6" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="629ae4fb-4771-40d7-8f01-27e7297eebe6" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7a34c7d3-7e80-4ba3-a305-738b3a8208f2" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7a34c7d3-7e80-4ba3-a305-738b3a8208f2" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7a34c7d3-7e80-4ba3-a305-738b3a8208f2" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="241c7e76-9428-4f77-b3f0-262d3b992c2b" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" deviationsHash="AC33032FC5146701E431C5F0C81B8F9339E935202E6D4390EC91C7EA63DE848C" templateId="Intent.Application.MediatR.QueryHandler" elementId="241c7e76-9428-4f77-b3f0-262d3b992c2b" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="241c7e76-9428-4f77-b3f0-262d3b992c2b" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1ae612ec-323a-4836-826f-b99fd0ab389d" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQueryHandler.cs" deviationsHash="F0B87073AA5A455D1045A418E4C798B6DDC72DF8AB6F28E7CE53AFD4B66746EA" templateId="Intent.Application.MediatR.QueryHandler" elementId="1ae612ec-323a-4836-826f-b99fd0ab389d" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/GetCustomersWithStatus/GetCustomersWithStatusQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1ae612ec-323a-4836-826f-b99fd0ab389d" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b66171db-df70-4b70-8726-54546eb43a1d" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b66171db-df70-4b70-8726-54546eb43a1d" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b66171db-df70-4b70-8726-54546eb43a1d" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/EntityFramework.Application.LinqExtensions.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Application/EntityFramework.Application.LinqExtensions.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e006cf51-6b9f-4532-b4f4-28a5758cd5d9" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Application/QueryableMarkerExtensions.cs" templateId="Intent.EntityFramework.Application.LinqExtensions.QueryableMarkerExtensions" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
@@ -78,18 +78,18 @@
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/EntityFramework.Application.LinqExtensions.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="bc78aa8f-6ea3-4c83-8179-24b537131c59" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/EntityFramework.Application.LinqExtensions.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1bd8e5ee-5970-4af8-9d08-0f60c4698340" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="bc78aa8f-6ea3-4c83-8179-24b537131c59" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/EntityFramework.Application.LinqExtensions.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/EntityFramework.Application.LinqExtensions.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="41e9b58e-a2dc-4eae-b38b-b71b08fe5c6e" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="bc78aa8f-6ea3-4c83-8179-24b537131c59" />
+  <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="bc78aa8f-6ea3-4c83-8179-24b537131c59" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Repositories/QueryableMarkerImplementation.cs" templateId="Intent.EntityFramework.Application.LinqExtensions.QueryableMarkerImplementation" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFramework.Application.LinqExtensions.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />

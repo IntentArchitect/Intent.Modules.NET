@@ -11,7 +11,7 @@
   <file path="RichDomain.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="RichDomain.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="RichDomain.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="RichDomain.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="RichDomain.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fd67dfed-5023-4ee1-b450-6bc8a1acd3c4" />
   <file path="RichDomain.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="RichDomain.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="RichDomain.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -19,11 +19,11 @@
   <file path="RichDomain.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="RichDomain.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="RichDomain.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="RichDomain.Api/RichDomain.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="RichDomain.Api/RichDomain.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="964cc32c-a63a-4fac-8a08-f440bfee912b" />
   <file path="RichDomain.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="RichDomain.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="RichDomain.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="RichDomain.Application.Tests/RichDomain.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="RichDomain.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="RichDomain.Application.Tests/RichDomain.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="327fe658-fe48-4c00-85ce-3edafab98268" />
   <file path="RichDomain.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="RichDomain.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="RichDomain.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -48,25 +48,25 @@
   <file path="RichDomain.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="RichDomain.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="RichDomain.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="RichDomain.Application/EventHandlers/PersonUpdatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="RichDomain.Application/People/GetPeople/GetPeopleQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="RichDomain.Application/People/GetPeople/GetPeopleQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="RichDomain.Application/People/GetPeople/GetPeopleQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="RichDomain.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="RichDomain.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="RichDomain.Application/RichDomain.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="RichDomain.Application/EventHandlers/PersonUpdatedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="28296d86-174b-447d-8945-241fc02ff073" />
+  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="71014629-4128-42fc-9f22-fde750c0c01f" />
+  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="71014629-4128-42fc-9f22-fde750c0c01f" />
+  <file path="RichDomain.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="71014629-4128-42fc-9f22-fde750c0c01f" />
+  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5bca6b10-3e0e-4145-9739-0d76e402ad7b" />
+  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5bca6b10-3e0e-4145-9739-0d76e402ad7b" />
+  <file path="RichDomain.Application/People/DeletePerson/DeletePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5bca6b10-3e0e-4145-9739-0d76e402ad7b" />
+  <file path="RichDomain.Application/People/GetPeople/GetPeopleQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8087eadd-f3d1-401a-9960-8041c361db61" />
+  <file path="RichDomain.Application/People/GetPeople/GetPeopleQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8087eadd-f3d1-401a-9960-8041c361db61" />
+  <file path="RichDomain.Application/People/GetPeople/GetPeopleQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8087eadd-f3d1-401a-9960-8041c361db61" />
+  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="79120673-385e-4972-87a6-22b59fa0773a" />
+  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="79120673-385e-4972-87a6-22b59fa0773a" />
+  <file path="RichDomain.Application/People/GetPersonById/GetPersonByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="79120673-385e-4972-87a6-22b59fa0773a" />
+  <file path="RichDomain.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="21e3f966-418d-474e-99a8-c2fd6eb4c4b6" />
+  <file path="RichDomain.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="21e3f966-418d-474e-99a8-c2fd6eb4c4b6" />
+  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4fb3dc12-e816-4e52-bd22-432863b3e3cb" />
+  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4fb3dc12-e816-4e52-bd22-432863b3e3cb" />
+  <file path="RichDomain.Application/People/UpdatePersonPerson/UpdatePersonPersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4fb3dc12-e816-4e52-bd22-432863b3e3cb" />
+  <file path="RichDomain.Application/RichDomain.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7523b3aa-ab87-45fe-adc9-365f5b100829" />
   <file path="RichDomain.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="RichDomain.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="RichDomain.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -74,57 +74,57 @@
   <file path="RichDomain.Domain/Common/Interfaces/IAuditable.cs" templateId="Intent.Entities.BasicAuditing.AuditableInterface" />
   <file path="RichDomain.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="RichDomain.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="RichDomain.Domain/Contracts/Inheritance/BaseContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="RichDomain.Domain/Contracts/Inheritance/SuperContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="RichDomain.Domain/Entities/AbstractBaseClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/AbstractBaseClassState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/BaseClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/BaseClassState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/Department.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/DepartmentState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/DerivedClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/DerivedClassState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/DerivedFromAbstractClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/DerivedFromAbstractClassState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/EntityWithAutoAppliedNewFields.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/EntityWithAutoAppliedNewFieldsState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Entities/IAbstractBaseClass.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IBaseClass.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IDepartment.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IDerivedClass.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IDerivedFromAbstractClass.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IEntityWithAutoAppliedNewFields.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/IPerson.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="RichDomain.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="RichDomain.Domain/Entities/PersonState.cs" templateId="Intent.Entities.DomainEntityState" />
-  <file path="RichDomain.Domain/Events/PersonUpdatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="RichDomain.Domain/Repositories/IBaseClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="RichDomain.Domain/Repositories/IDepartmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="RichDomain.Domain/Repositories/IDerivedClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="RichDomain.Domain/Repositories/IDerivedFromAbstractClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="RichDomain.Domain/Contracts/Inheritance/BaseContract.cs" templateId="Intent.Entities.DataContract" elementId="557064fb-9ebd-4361-9bfb-3b5bf69b7a3c" />
+  <file path="RichDomain.Domain/Contracts/Inheritance/SuperContract.cs" templateId="Intent.Entities.DataContract" elementId="612239a0-8eb2-4b6c-b572-c979b9e741d4" />
+  <file path="RichDomain.Domain/Entities/AbstractBaseClass.cs" templateId="Intent.Entities.DomainEntity" elementId="a91d6bef-daa7-4d29-ad49-66bb90eafed6" />
+  <file path="RichDomain.Domain/Entities/AbstractBaseClassState.cs" templateId="Intent.Entities.DomainEntityState" elementId="a91d6bef-daa7-4d29-ad49-66bb90eafed6" />
+  <file path="RichDomain.Domain/Entities/BaseClass.cs" templateId="Intent.Entities.DomainEntity" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Domain/Entities/BaseClassState.cs" templateId="Intent.Entities.DomainEntityState" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Domain/Entities/Department.cs" templateId="Intent.Entities.DomainEntity" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Domain/Entities/DepartmentState.cs" templateId="Intent.Entities.DomainEntityState" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Domain/Entities/DerivedClass.cs" templateId="Intent.Entities.DomainEntity" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Domain/Entities/DerivedClassState.cs" templateId="Intent.Entities.DomainEntityState" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Domain/Entities/DerivedFromAbstractClass.cs" templateId="Intent.Entities.DomainEntity" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
+  <file path="RichDomain.Domain/Entities/DerivedFromAbstractClassState.cs" templateId="Intent.Entities.DomainEntityState" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
+  <file path="RichDomain.Domain/Entities/EntityWithAutoAppliedNewFields.cs" templateId="Intent.Entities.DomainEntity" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
+  <file path="RichDomain.Domain/Entities/EntityWithAutoAppliedNewFieldsState.cs" templateId="Intent.Entities.DomainEntityState" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
+  <file path="RichDomain.Domain/Entities/IAbstractBaseClass.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="a91d6bef-daa7-4d29-ad49-66bb90eafed6" />
+  <file path="RichDomain.Domain/Entities/IBaseClass.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Domain/Entities/IDepartment.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Domain/Entities/IDerivedClass.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Domain/Entities/IDerivedFromAbstractClass.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
+  <file path="RichDomain.Domain/Entities/IEntityWithAutoAppliedNewFields.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
+  <file path="RichDomain.Domain/Entities/IPerson.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
+  <file path="RichDomain.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
+  <file path="RichDomain.Domain/Entities/PersonState.cs" templateId="Intent.Entities.DomainEntityState" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
+  <file path="RichDomain.Domain/Events/PersonUpdatedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="28296d86-174b-447d-8945-241fc02ff073" />
+  <file path="RichDomain.Domain/Repositories/IBaseClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Domain/Repositories/IDepartmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Domain/Repositories/IDerivedClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Domain/Repositories/IDerivedFromAbstractClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
   <file path="RichDomain.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="RichDomain.Domain/Repositories/IEntityWithAutoAppliedNewFieldsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="RichDomain.Domain/Repositories/IEntityWithAutoAppliedNewFieldsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
   <file path="RichDomain.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="RichDomain.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="RichDomain.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
   <file path="RichDomain.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="RichDomain.Domain/RichDomain.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="RichDomain.Domain/RichDomain.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="003e9a3f-0f5c-4539-bad0-e0fd72f11ede" />
   <file path="RichDomain.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="RichDomain.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="RichDomain.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/BaseClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/DepartmentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/DerivedClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/DerivedFromAbstractClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/EntityWithAutoAppliedNewFieldsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="RichDomain.Infrastructure/Repositories/BaseClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="RichDomain.Infrastructure/Repositories/DepartmentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="RichDomain.Infrastructure/Repositories/DerivedClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="RichDomain.Infrastructure/Repositories/DerivedFromAbstractClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="RichDomain.Infrastructure/Repositories/EntityWithAutoAppliedNewFieldsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="RichDomain.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="RichDomain.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/BaseClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/DepartmentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/DerivedClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/DerivedFromAbstractClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/EntityWithAutoAppliedNewFieldsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
+  <file path="RichDomain.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
+  <file path="RichDomain.Infrastructure/Repositories/BaseClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c62cdadc-a810-465d-ab90-106e87cdf444" />
+  <file path="RichDomain.Infrastructure/Repositories/DepartmentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="93d39159-a451-4130-b6d2-60fd2236ea41" />
+  <file path="RichDomain.Infrastructure/Repositories/DerivedClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="76ef7be5-167f-4675-9882-42831eaa0fd1" />
+  <file path="RichDomain.Infrastructure/Repositories/DerivedFromAbstractClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d6a02046-3378-4a7c-9d90-f53bdc23ebff" />
+  <file path="RichDomain.Infrastructure/Repositories/EntityWithAutoAppliedNewFieldsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c63ed2ed-49c6-499a-8bfe-ec129af893eb" />
+  <file path="RichDomain.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c2056685-3725-4ae1-a9cc-cc7621296e32" />
   <file path="RichDomain.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="RichDomain.Infrastructure/RichDomain.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="RichDomain.Infrastructure/RichDomain.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="49be393a-10a7-41c1-bef6-bcb2a646af31" />
   <file path="RichDomain.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="RichDomain.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

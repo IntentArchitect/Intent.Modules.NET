@@ -6,20 +6,20 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/AdvancedMapping.Repositories.Mapperly.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="887df0ee-d32a-4bed-bc61-88c1ff85da4a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/AdvancedMapping.Repositories.Mapperly.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2da7ab48-0251-4062-9b8c-c8b013350b56" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/ContainersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/CustomerSegmentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/ContainersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="abfe8f18-17d3-4ece-8eb7-ef3181c3c300" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/CustomerSegmentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="894b3de3-6466-4f25-89f6-6040f6603e4e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="c8afedca-2ff1-4bf5-9710-413df82a2408" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3aec9436-5815-4011-94d1-29ee83b6400e" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/SegmentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Controllers/SegmentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="ba18d7e5-c1af-4cea-8c7a-fdb94a5369c4" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -27,8 +27,8 @@
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/AdvancedMapping.Repositories.Mapperly.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/AdvancedMapping.Repositories.Mapperly.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="aa08f102-b2e6-4bab-bbc8-1d9b2c838129" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -50,177 +50,177 @@
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomerCommandPreferencesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomerCommandPreferencesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerLeanDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerPreferencesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerSummaryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a49afff6-4075-4281-8dc6-e4bfdd7ecc61" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a49afff6-4075-4281-8dc6-e4bfdd7ecc61" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateContainer/CreateContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a49afff6-4075-4281-8dc6-e4bfdd7ecc61" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="69b1fd36-d52d-4f7d-84c7-2f9495bd4349" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="69b1fd36-d52d-4f7d-84c7-2f9495bd4349" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Containers/CreateVessel/CreateVesselCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="69b1fd36-d52d-4f7d-84c7-2f9495bd4349" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8ecdb11c-7b79-4b0e-9a84-83bc8785efc7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8ecdb11c-7b79-4b0e-9a84-83bc8785efc7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegments/CreateCustomerSegmentsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8ecdb11c-7b79-4b0e-9a84-83bc8785efc7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CreateCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d3fb5013-e812-48f4-8e2e-8470a4a2e407" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/CustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3af8932b-09b5-483e-894e-024b0fc5b649" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="93ed8810-ff65-4666-bbc7-d7afc6691bf8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="93ed8810-ff65-4666-bbc7-d7afc6691bf8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegments/GetCustomerSegmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="93ed8810-ff65-4666-bbc7-d7afc6691bf8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e4d9286f-a355-4933-9879-5f8321195121" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e4d9286f-a355-4933-9879-5f8321195121" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/GetCustomerSegmentsById/GetCustomerSegmentsByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e4d9286f-a355-4933-9879-5f8321195121" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="abd0d38e-d24f-4827-bce0-99d6098d653f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="abd0d38e-d24f-4827-bce0-99d6098d653f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegments/UpdateCustomerSegmentsCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="abd0d38e-d24f-4827-bce0-99d6098d653f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/CustomerSegments/UpdateCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7825f639-16bf-496c-88f2-617fbf0b1afd" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6e50c390-e001-4b19-a285-abd1e438cc4e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6e50c390-e001-4b19-a285-abd1e438cc4e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6e50c390-e001-4b19-a285-abd1e438cc4e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomerCommandPreferencesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="25e670f9-92e4-4435-8e28-df2f461f3efd" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CreateCustomerCommandPreferencesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="25e670f9-92e4-4435-8e28-df2f461f3efd" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="063e8c2f-8d23-445f-ac80-fc0736e0c85b" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerLeanDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3136a364-0ea7-42fd-b0cf-3202c4075cb0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerPreferencesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="64838507-65a8-4eb0-90df-d26b0d7de11c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/CustomerSummaryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1fc03b79-56ea-482e-baa5-aebc9d1c03ac" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b79eeb99-bdfc-4bf1-95ae-a4323da1681f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b79eeb99-bdfc-4bf1-95ae-a4323da1681f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b79eeb99-bdfc-4bf1-95ae-a4323da1681f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f1788e6b-8717-4f6e-8355-70c8cde7207a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f1788e6b-8717-4f6e-8355-70c8cde7207a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f1788e6b-8717-4f6e-8355-70c8cde7207a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0405bd4d-4186-4356-aa2a-658ac5b0ad77" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0405bd4d-4186-4356-aa2a-658ac5b0ad77" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0405bd4d-4186-4356-aa2a-658ac5b0ad77" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c057025d-6775-459e-a276-a834b51a4dd4" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c057025d-6775-459e-a276-a834b51a4dd4" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersLean/GetCustomersLeanQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c057025d-6775-459e-a276-a834b51a4dd4" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b050c2bd-ef3d-4b7f-9d0d-606929eea9e8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b050c2bd-ef3d-4b7f-9d0d-606929eea9e8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b050c2bd-ef3d-4b7f-9d0d-606929eea9e8" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8ef784e8-206e-4ca5-ba17-2d4da731cfbb" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8ef784e8-206e-4ca5-ba17-2d4da731cfbb" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/GetCustomersPagedMapped/GetCustomersPagedMappedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8ef784e8-206e-4ca5-ba17-2d4da731cfbb" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="647198fd-e994-4816-84f3-ecdbf074a7a2" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="647198fd-e994-4816-84f3-ecdbf074a7a2" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="647198fd-e994-4816-84f3-ecdbf074a7a2" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/CustomerSegments/CustomerSegmentsDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerLeanDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerPreferencesDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerSummaryDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderAddressDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderCustomerDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderCustomerSegmentsDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderDiscountDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderOrderLineDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderPaymentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderProductCategoryDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderProductDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderShipmentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/ShipmentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/ShipmentVesselDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDocumentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDocumentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandShipmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandShipmentsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderDiscountDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderPaymentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderProductCategoryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderShipmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/ShipmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/ShipmentVesselDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/AdvancedMapping.Repositories.Mapperly.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/CustomerSegments/CustomerSegmentsDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="3af8932b-09b5-483e-894e-024b0fc5b649" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="063e8c2f-8d23-445f-ac80-fc0736e0c85b" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerLeanDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="3136a364-0ea7-42fd-b0cf-3202c4075cb0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerPreferencesDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="64838507-65a8-4eb0-90df-d26b0d7de11c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Customers/CustomerSummaryDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="1fc03b79-56ea-482e-baa5-aebc9d1c03ac" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderAddressDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="354f9a88-4310-4353-a4a9-78a00697ba6c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderCustomerDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="7eabbf20-7e08-4edd-beeb-6f01a5e63745" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderCustomerSegmentsDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="ecc25eee-a545-40d9-863f-e8f553891b42" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderDiscountDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="3198475b-561c-426c-96ea-3f0322116d5e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="c884278f-0415-4713-94b2-c53745f79f64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderOrderLineDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="8064d68c-5569-4d4e-b735-bf5968fe49c0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderPaymentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="2c37b75f-2865-4ee2-92aa-37912b3b9654" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderProductCategoryDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="468cde6d-6364-462c-97db-6cb1e569b9a7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderProductDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="663ae3da-495b-40c4-b604-4051959b50ab" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/OrderShipmentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="ad5a4709-ca8d-4cdb-8ece-3fe3cc93525f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/ShipmentDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="9191993f-ae8b-4010-acf8-a8e8dd35373c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Mappings/Orders/ShipmentVesselDtoMapper.cs" templateId="Intent.Application.Dtos.Mapperly.DtoMappingProfile" elementId="c767db51-5cde-42d7-8cad-f4f10da70b57" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ad74fddc-60c4-458d-8196-ae6d8cb7b7c5" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ad74fddc-60c4-458d-8196-ae6d8cb7b7c5" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ad74fddc-60c4-458d-8196-ae6d8cb7b7c5" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f2eb9e4d-78a8-4b88-9a1c-6de3a1ea6743" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDocumentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f2eb9e4d-78a8-4b88-9a1c-6de3a1ea6743" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1cd43428-af72-4eeb-86d2-0cf977aadf09" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandDispatchDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1cd43428-af72-4eeb-86d2-0cf977aadf09" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDocumentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="397c4059-529f-4ebd-9ede-35f690c36599" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDocumentDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="397c4059-529f-4ebd-9ede-35f690c36599" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="69c174d4-7229-4734-a5a2-70fe03d84b36" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandManifestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="69c174d4-7229-4734-a5a2-70fe03d84b36" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandShipmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8435d7e1-1d79-4273-89f8-2ee4a59befc3" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/CreateOrderCommandShipmentsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8435d7e1-1d79-4273-89f8-2ee4a59befc3" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ea04f270-5326-46be-8f8b-a4f51a62b87d" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ea04f270-5326-46be-8f8b-a4f51a62b87d" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ea04f270-5326-46be-8f8b-a4f51a62b87d" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ecea697f-e839-4d0d-8ecb-c15d0f44a4f9" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ecea697f-e839-4d0d-8ecb-c15d0f44a4f9" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ecea697f-e839-4d0d-8ecb-c15d0f44a4f9" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3715c777-df85-473b-9e67-478cea104199" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3715c777-df85-473b-9e67-478cea104199" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3715c777-df85-473b-9e67-478cea104199" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="db20e810-62a3-4c9d-bbcb-3ee43e8f5ac7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="db20e810-62a3-4c9d-bbcb-3ee43e8f5ac7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipmentById/GetShipmentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="db20e810-62a3-4c9d-bbcb-3ee43e8f5ac7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0fdd907b-e2d5-429a-a5af-632cff5f4f7a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0fdd907b-e2d5-429a-a5af-632cff5f4f7a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/GetShipments/GetShipmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0fdd907b-e2d5-429a-a5af-632cff5f4f7a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="354f9a88-4310-4353-a4a9-78a00697ba6c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7eabbf20-7e08-4edd-beeb-6f01a5e63745" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderCustomerSegmentsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ecc25eee-a545-40d9-863f-e8f553891b42" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderDiscountDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="3198475b-561c-426c-96ea-3f0322116d5e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c884278f-0415-4713-94b2-c53745f79f64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8064d68c-5569-4d4e-b735-bf5968fe49c0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderPaymentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2c37b75f-2865-4ee2-92aa-37912b3b9654" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderProductCategoryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="468cde6d-6364-462c-97db-6cb1e569b9a7" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="663ae3da-495b-40c4-b604-4051959b50ab" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/OrderShipmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ad5a4709-ca8d-4cdb-8ece-3fe3cc93525f" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/ShipmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9191993f-ae8b-4010-acf8-a8e8dd35373c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/ShipmentVesselDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c767db51-5cde-42d7-8cad-f4f10da70b57" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ac40280b-6810-4cbf-9af2-f2ee15e9bf14" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ac40280b-6810-4cbf-9af2-f2ee15e9bf14" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ac40280b-6810-4cbf-9af2-f2ee15e9bf14" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="342707de-c7e6-4429-ab99-9526ecf493c0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="342707de-c7e6-4429-ab99-9526ecf493c0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Application/Segments/CreateSegment/CreateSegmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="342707de-c7e6-4429-ab99-9526ecf493c0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/AdvancedMapping.Repositories.Mapperly.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c5dc92fc-9dc0-41c5-b51f-98a007c9091e" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Container.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/CustomerSegments.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Dispatch.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/DispatchDocument.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Manifest.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/ManifestDocument.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Preferences.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Discount.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Order.cs" deviationsHash="971056B202218148061999228F6F94581C9B9A210D3B17CE81EF61B2ADF452F6" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/OrderLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Payment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/ProductCategory.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Shipment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Segment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Vessel.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/IContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/ICustomerSegmentsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Container.cs" templateId="Intent.Entities.DomainEntity" elementId="d337194a-0c78-46a2-a492-cb6af8fb98fc" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/CustomerSegments.cs" templateId="Intent.Entities.DomainEntity" elementId="f5d179f1-a6ff-4d2a-827a-0d0d9faec695" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Dispatch.cs" templateId="Intent.Entities.DomainEntity" elementId="202c14e6-7556-4c33-bc66-099f8f272287" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/DispatchDocument.cs" templateId="Intent.Entities.DomainEntity" elementId="d2b652c6-b2a4-4890-a589-e181a109ef26" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Manifest.cs" templateId="Intent.Entities.DomainEntity" elementId="15cc0303-93ac-4b0a-bdbc-506b598f1cf6" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/ManifestDocument.cs" templateId="Intent.Entities.DomainEntity" elementId="e1451bae-f1eb-4e85-be0d-dc621d9c5467" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Preferences.cs" templateId="Intent.Entities.DomainEntity" elementId="67af50ae-bce4-468c-996c-d2cdd2743347" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="375dead4-7585-4247-9de8-d3181e2adbbb" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="8710f1f5-5778-466f-a69a-e7b4e5d1b3d6" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Discount.cs" templateId="Intent.Entities.DomainEntity" elementId="dcb0adf1-ae50-4795-96ad-4730537c98f0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Order.cs" deviationsHash="971056B202218148061999228F6F94581C9B9A210D3B17CE81EF61B2ADF452F6" templateId="Intent.Entities.DomainEntity" elementId="337519c7-8aeb-481f-aa3b-93d8ac11dc74" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/OrderLine.cs" templateId="Intent.Entities.DomainEntity" elementId="1729deb1-3dc8-41e1-91c3-9e1feca2378c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Payment.cs" templateId="Intent.Entities.DomainEntity" elementId="8028db9f-af27-418a-9352-cc24554a9a45" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="0363354e-a071-44e7-a330-ba91e9991b64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/ProductCategory.cs" templateId="Intent.Entities.DomainEntity" elementId="98258dc0-2e28-4077-8d0d-2210b7225d4a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Sales/Shipment.cs" templateId="Intent.Entities.DomainEntity" elementId="6b13f0ba-38d3-47c4-9999-935e3a5dabeb" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Segment.cs" templateId="Intent.Entities.DomainEntity" elementId="30e1b19e-ccc4-4b61-8465-926e6d41868c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Entities/Vessel.cs" templateId="Intent.Entities.DomainEntity" elementId="495b1c39-1870-4dba-b453-9e66a611a56a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/IContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d337194a-0c78-46a2-a492-cb6af8fb98fc" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/ICustomerSegmentsRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f5d179f1-a6ff-4d2a-827a-0d0d9faec695" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/ISegmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IDiscountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IProductCategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/SegmentType.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Theme.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/ISegmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="30e1b19e-ccc4-4b61-8465-926e6d41868c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8710f1f5-5778-466f-a69a-e7b4e5d1b3d6" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IDiscountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="dcb0adf1-ae50-4795-96ad-4730537c98f0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="337519c7-8aeb-481f-aa3b-93d8ac11dc74" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IProductCategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="98258dc0-2e28-4077-8d0d-2210b7225d4a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Repositories/Sales/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0363354e-a071-44e7-a330-ba91e9991b64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/SegmentType.cs" templateId="Intent.Entities.DomainEnum" elementId="938ffa6a-3fdd-4b18-a746-c3cea27b042e" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Domain/Theme.cs" templateId="Intent.Entities.DomainEnum" elementId="fc67e000-7769-41dd-83a8-01a9a67e9d33" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="766ec565-25d7-440e-ac07-3e8be5d287f9" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/ContainerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/CustomerSegmentsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/DiscountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/ProductCategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/SegmentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/ContainerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/CustomerSegmentsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/ContainerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d337194a-0c78-46a2-a492-cb6af8fb98fc" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/CustomerSegmentsConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="f5d179f1-a6ff-4d2a-827a-0d0d9faec695" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8710f1f5-5778-466f-a69a-e7b4e5d1b3d6" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/DiscountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="dcb0adf1-ae50-4795-96ad-4730537c98f0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="337519c7-8aeb-481f-aa3b-93d8ac11dc74" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/ProductCategoryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="98258dc0-2e28-4077-8d0d-2210b7225d4a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/Sales/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0363354e-a071-44e7-a330-ba91e9991b64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Persistence/Configurations/SegmentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="30e1b19e-ccc4-4b61-8465-926e6d41868c" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/ContainerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d337194a-0c78-46a2-a492-cb6af8fb98fc" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/CustomerSegmentsRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="f5d179f1-a6ff-4d2a-827a-0d0d9faec695" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/DiscountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/ProductCategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/SegmentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8710f1f5-5778-466f-a69a-e7b4e5d1b3d6" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/DiscountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="dcb0adf1-ae50-4795-96ad-4730537c98f0" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="337519c7-8aeb-481f-aa3b-93d8ac11dc74" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/ProductCategoryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="98258dc0-2e28-4077-8d0d-2210b7225d4a" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/Sales/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="0363354e-a071-44e7-a330-ba91e9991b64" />
+  <file path="AdvancedMapping.Repositories.Mapperly.Tests.Infrastructure/Repositories/SegmentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="30e1b19e-ccc4-4b61-8465-926e6d41868c" />
   <file path="AdvancedMapping.Repositories.Mapperly.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

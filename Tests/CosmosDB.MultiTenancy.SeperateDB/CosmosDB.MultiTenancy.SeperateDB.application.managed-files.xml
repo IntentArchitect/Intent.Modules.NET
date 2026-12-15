@@ -13,9 +13,9 @@
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0fc7ae67-ef44-426e-afd6-8c0df9dcb087" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/CosmosDB.MultiTenancy.SeperateDB.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/CosmosDB.MultiTenancy.SeperateDB.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d9a139b9-0f08-49cc-98ed-6f6e7470e887" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -26,7 +26,7 @@
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,24 +49,24 @@
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/CosmosDB.MultiTenancy.SeperateDB.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/CosmosDB.MultiTenancy.SeperateDB.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="40015115-dcf8-4fb3-90cc-fdf77ada70a1" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="79ca6718-0f8b-461b-a129-edb0cc893cfe" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="79ca6718-0f8b-461b-a129-edb0cc893cfe" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="79ca6718-0f8b-461b-a129-edb0cc893cfe" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="619d5b5a-19fb-45a8-b04b-89f3cf64435f" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="619d5b5a-19fb-45a8-b04b-89f3cf64435f" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="989585c1-fa49-4bd3-84cf-b1cc0348e3f1" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="989585c1-fa49-4bd3-84cf-b1cc0348e3f1" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="989585c1-fa49-4bd3-84cf-b1cc0348e3f1" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c138b569-db71-470e-aaca-1c5b39a0d024" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c138b569-db71-470e-aaca-1c5b39a0d024" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c138b569-db71-470e-aaca-1c5b39a0d024" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2699081f-50ba-4b94-af5e-f1f5c211f67e" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2699081f-50ba-4b94-af5e-f1f5c211f67e" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2699081f-50ba-4b94-af5e-f1f5c211f67e" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="15513a69-5ef7-4275-95b6-dd239217c8be" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="15513a69-5ef7-4275-95b6-dd239217c8be" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="15513a69-5ef7-4275-95b6-dd239217c8be" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
@@ -75,15 +75,15 @@
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/CosmosDB.MultiTenancy.SeperateDB.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/CosmosDB.MultiTenancy.SeperateDB.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7d997d44-5a93-4e39-89d7-4b1cdd9db56d" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="d7916913-fc81-4c07-94d9-75ad6f612166" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="d7916913-fc81-4c07-94d9-75ad6f612166" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d7916913-fc81-4c07-94d9-75ad6f612166" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Configuration/CosmosDBMultiTenancyConfiguration.cs" templateId="Intent.CosmosDB.CosmosDBMultiTenancyConfiguration" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/CosmosDB.MultiTenancy.SeperateDB.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/CosmosDB.MultiTenancy.SeperateDB.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d87b2cba-2801-42f5-a6e7-8636e0eb99bf" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/MultiTenant/ITenantConnections.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantConnectionsInterfaceTemplate" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
@@ -92,12 +92,12 @@
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/CosmosDBMultiTenantRepositoryOptions.cs" templateId="Intent.CosmosDB.CosmosDBMultiTenantRepositoryOptions" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/CosmosDBMultitenantContainerProvider.cs" templateId="Intent.CosmosDB.CosmosDBMultitenantContainerProvider" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="d7916913-fc81-4c07-94d9-75ad6f612166" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="d7916913-fc81-4c07-94d9-75ad6f612166" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="CosmosDB.MultiTenancy.SeperateDB.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

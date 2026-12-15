@@ -13,9 +13,9 @@
   <file path="CosmosDBMultiTenancy.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="CosmosDBMultiTenancy.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CosmosDBMultiTenancy.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CosmosDBMultiTenancy.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CosmosDBMultiTenancy.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="e1995940-0f73-4595-a5f2-47848cc5df81" />
   <file path="CosmosDBMultiTenancy.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="CosmosDBMultiTenancy.Api/CosmosDBMultiTenancy.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDBMultiTenancy.Api/CosmosDBMultiTenancy.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="acd17f06-2be3-45d8-a81f-50b2efc6c1a3" />
   <file path="CosmosDBMultiTenancy.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CosmosDBMultiTenancy.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CosmosDBMultiTenancy.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -26,7 +26,7 @@
   <file path="CosmosDBMultiTenancy.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CosmosDBMultiTenancy.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CosmosDBMultiTenancy.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CosmosDBMultiTenancy.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CosmosDBMultiTenancy.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CosmosDBMultiTenancy.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CosmosDBMultiTenancy.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CosmosDBMultiTenancy.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,25 +49,25 @@
   <file path="CosmosDBMultiTenancy.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="CosmosDBMultiTenancy.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CosmosDBMultiTenancy.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CosmosDBMultiTenancy.Application/CosmosDBMultiTenancy.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDBMultiTenancy.Application/CosmosDBMultiTenancy.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="acf214d7-23e0-4ee8-a01a-02faa394a221" />
   <file path="CosmosDBMultiTenancy.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3230861c-fd53-4028-a014-fe5d12a9667e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3230861c-fd53-4028-a014-fe5d12a9667e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3230861c-fd53-4028-a014-fe5d12a9667e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="00f58e56-a04e-4f7a-a88f-e8df7a632659" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="00f58e56-a04e-4f7a-a88f-e8df7a632659" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="00f58e56-a04e-4f7a-a88f-e8df7a632659" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7636651d-8c70-4597-8413-970b9823bf59" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7636651d-8c70-4597-8413-970b9823bf59" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7636651d-8c70-4597-8413-970b9823bf59" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1d163895-c15b-49b5-a677-b6ab1c6a9a3e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="1d163895-c15b-49b5-a677-b6ab1c6a9a3e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1d163895-c15b-49b5-a677-b6ab1c6a9a3e" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="671cbb69-ec16-4348-893f-e3f4139aff92" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="671cbb69-ec16-4348-893f-e3f4139aff92" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="54aedf31-a0d0-4a89-bcc8-ff1f094abb51" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="54aedf31-a0d0-4a89-bcc8-ff1f094abb51" />
+  <file path="CosmosDBMultiTenancy.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="54aedf31-a0d0-4a89-bcc8-ff1f094abb51" />
   <file path="CosmosDBMultiTenancy.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CosmosDBMultiTenancy.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="CosmosDBMultiTenancy.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -76,22 +76,22 @@
   <file path="CosmosDBMultiTenancy.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="CosmosDBMultiTenancy.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CosmosDBMultiTenancy.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CosmosDBMultiTenancy.Domain/CosmosDBMultiTenancy.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDBMultiTenancy.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDBMultiTenancy.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="CosmosDBMultiTenancy.Domain/CosmosDBMultiTenancy.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="850053ae-845e-498a-b889-fafb7e6c5e4d" />
+  <file path="CosmosDBMultiTenancy.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="db7bce5a-2ef8-4993-b8ac-d7a7f04e5460" />
+  <file path="CosmosDBMultiTenancy.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="db7bce5a-2ef8-4993-b8ac-d7a7f04e5460" />
   <file path="CosmosDBMultiTenancy.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="CosmosDBMultiTenancy.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDBMultiTenancy.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="db7bce5a-2ef8-4993-b8ac-d7a7f04e5460" />
   <file path="CosmosDBMultiTenancy.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CosmosDBMultiTenancy.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CosmosDBMultiTenancy.Infrastructure/CosmosDBMultiTenancy.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDBMultiTenancy.Infrastructure/CosmosDBMultiTenancy.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7005f66e-31f3-4140-af0e-130ef0af8b08" />
   <file path="CosmosDBMultiTenancy.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="CosmosDBMultiTenancy.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDBMultiTenancy.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="db7bce5a-2ef8-4993-b8ac-d7a7f04e5460" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CosmosDBMultiTenancy.Infrastructure/Repositories/InvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDBMultiTenancy.Infrastructure/Repositories/InvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="db7bce5a-2ef8-4993-b8ac-d7a7f04e5460" />
   <file path="CosmosDBMultiTenancy.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="CosmosDBMultiTenancy.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

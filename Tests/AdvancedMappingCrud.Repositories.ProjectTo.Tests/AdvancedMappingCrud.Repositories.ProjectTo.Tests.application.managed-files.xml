@@ -7,15 +7,15 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="08d9bf5d-cf9c-48cf-9d27-eba0dc9d0885" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a3bc9719-18ed-43f5-9b7a-edc7d18bf8a8" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="cb2377e7-3a32-4b43-9b56-6229f5f8b03c" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -26,8 +26,8 @@
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ed8b13ba-153a-413e-925f-de98ab05f409" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -51,54 +51,54 @@
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f17df453-d40d-4f4c-a965-4a8e4ff8cf6e" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f17df453-d40d-4f4c-a965-4a8e4ff8cf6e" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/ChangeEmailCustomer/ChangeEmailCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f17df453-d40d-4f4c-a965-4a8e4ff8cf6e" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fab08078-0a83-4372-9fc3-008587ecdc59" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fab08078-0a83-4372-9fc3-008587ecdc59" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fab08078-0a83-4372-9fc3-008587ecdc59" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2a77cf29-c3dc-4bd6-aac2-9e81ff2ac42b" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2a77cf29-c3dc-4bd6-aac2-9e81ff2ac42b" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="687c96b2-7890-4715-9972-122ebe391f38" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="687c96b2-7890-4715-9972-122ebe391f38" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="687c96b2-7890-4715-9972-122ebe391f38" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="bacc1063-56b5-462c-9cd7-fd331ccd4fd3" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="bacc1063-56b5-462c-9cd7-fd331ccd4fd3" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="bacc1063-56b5-462c-9cd7-fd331ccd4fd3" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="75fae3cd-9fde-43f6-8c97-6a6861a228b4" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="75fae3cd-9fde-43f6-8c97-6a6861a228b4" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="75fae3cd-9fde-43f6-8c97-6a6861a228b4" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="990ca7d1-8799-485a-aae8-6925d6c6a474" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="990ca7d1-8799-485a-aae8-6925d6c6a474" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomerBySearch/GetCustomerBySearchQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="990ca7d1-8799-485a-aae8-6925d6c6a474" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fd1ec1e8-6c5f-4944-8606-451ae075e55f" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fd1ec1e8-6c5f-4944-8606-451ae075e55f" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fd1ec1e8-6c5f-4944-8606-451ae075e55f" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7c393de5-1c8b-40f0-81f6-113ff3e10e09" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7c393de5-1c8b-40f0-81f6-113ff3e10e09" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7c393de5-1c8b-40f0-81f6-113ff3e10e09" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9b728c34-2bf4-446f-9ed1-89ec1ff47d84" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9b728c34-2bf4-446f-9ed1-89ec1ff47d84" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9b728c34-2bf4-446f-9ed1-89ec1ff47d84" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="82e8b6b7-334d-4c4d-9aee-fda5e1903d69" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Entities/Customer.cs" deviationsHash="22EA6FA615A6B4A3F7ADB914FA643652711BB39D066D8775C9EB03831C156FB7" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Entities/Customer.cs" deviationsHash="22EA6FA615A6B4A3F7ADB914FA643652711BB39D066D8775C9EB03831C156FB7" templateId="Intent.Entities.DomainEntity" elementId="ce9175d2-d5af-4cfb-9d1a-7661abe0002c" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ce9175d2-d5af-4cfb-9d1a-7661abe0002c" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6030b5f0-5f9b-4a7a-a458-36b6b213bd7a" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ce9175d2-d5af-4cfb-9d1a-7661abe0002c" />
+  <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ce9175d2-d5af-4cfb-9d1a-7661abe0002c" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="AdvancedMappingCrud.Repositories.ProjectTo.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

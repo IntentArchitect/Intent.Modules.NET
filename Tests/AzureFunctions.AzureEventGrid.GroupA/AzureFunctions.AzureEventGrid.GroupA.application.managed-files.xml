@@ -7,22 +7,22 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="5d590b2b-8923-441b-bebe-5691b9342965" />
   <file path="AzureFunctions.AzureEventGrid.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.AzureEventGrid.Api/AzureFunctions.AzureEventGrid.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureEventGrid.Api/AzureFunctions.AzureEventGrid.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="123230fb-082f-488b-8a13-63f10ce34188" />
   <file path="AzureFunctions.AzureEventGrid.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunctions.AzureEventGrid.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
-  <file path="AzureFunctions.AzureEventGrid.Api/CreateClient.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
-  <file path="AzureFunctions.AzureEventGrid.Api/CreateOrder.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" />
+  <file path="AzureFunctions.AzureEventGrid.Api/CreateClient.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="4af9acd7-dd01-4c7e-8390-4257615af688" />
+  <file path="AzureFunctions.AzureEventGrid.Api/CreateOrder.cs" templateId="Intent.AzureFunctions.AzureFunctionClass" elementId="1e88c249-cabf-4647-9660-8e1357bc5cf3" />
   <file path="AzureFunctions.AzureEventGrid.Api/GlobalExceptionMiddleware.cs" templateId="Intent.AzureFunctions.Isolated.GlobalExceptionMiddlewareTemplate" />
   <file path="AzureFunctions.AzureEventGrid.Api/Program.cs" templateId="Intent.AzureFunctions.Isolated.Program" />
   <file path="AzureFunctions.AzureEventGrid.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
   <file path="AzureFunctions.AzureEventGrid.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AzureFunctions.AzureEventGrid.Api/SpecificTopicMessageConsumer.cs" deviationsHash="C4CE52DF4C89E7974D7EC345253A62C6B24432BBA413FD4ACCEB8D91ABF489FB" templateId="Intent.AzureFunctions.AzureEventGrid.AzureFunctionConsumer" />
+  <file path="AzureFunctions.AzureEventGrid.Api/SpecificTopicMessageConsumer.cs" deviationsHash="C4CE52DF4C89E7974D7EC345253A62C6B24432BBA413FD4ACCEB8D91ABF489FB" templateId="Intent.AzureFunctions.AzureEventGrid.AzureFunctionConsumer" elementId="0dbad813-a470-45ec-8b8f-ead93d749ca0" />
   <file path="AzureFunctions.AzureEventGrid.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.AzureEventGrid.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
   <file path="AzureFunctions.AzureEventGrid.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="AzureFunctions.AzureEventGrid.Application/AzureFunctions.AzureEventGrid.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureEventGrid.Application/AzureFunctions.AzureEventGrid.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5a484fc2-eb94-438e-9fc8-8323b2723e13" />
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -52,21 +52,21 @@
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AzureFunctions.AzureEventGrid.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AzureFunctions.AzureEventGrid.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureEventGrid.Application/CreateClient/CreateClientCommandHandler.cs" deviationsHash="846450D4E9CC59739D35F57CC1BF083DDEC0D83AC394C7962906825C9A603A8E" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AzureFunctions.AzureEventGrid.Application/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AzureFunctions.AzureEventGrid.Application/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="AzureFunctions.AzureEventGrid.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4af9acd7-dd01-4c7e-8390-4257615af688" />
+  <file path="AzureFunctions.AzureEventGrid.Application/CreateClient/CreateClientCommandHandler.cs" deviationsHash="846450D4E9CC59739D35F57CC1BF083DDEC0D83AC394C7962906825C9A603A8E" templateId="Intent.Application.MediatR.CommandHandler" elementId="4af9acd7-dd01-4c7e-8390-4257615af688" />
+  <file path="AzureFunctions.AzureEventGrid.Application/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1e88c249-cabf-4647-9660-8e1357bc5cf3" />
+  <file path="AzureFunctions.AzureEventGrid.Application/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1e88c249-cabf-4647-9660-8e1357bc5cf3" />
   <file path="AzureFunctions.AzureEventGrid.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" deviationsHash="D21FE41CAF1E3840DFD33F62F99D8E1E5C279CAA6D6A83ED03F7A7D37C5E3FA8" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/SpecificTopicTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AzureFunctions.AzureEventGrid.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1a56a2eb-1642-43af-bff7-a99f62ed7ffd" />
+  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" deviationsHash="D21FE41CAF1E3840DFD33F62F99D8E1E5C279CAA6D6A83ED03F7A7D37C5E3FA8" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="0dbad813-a470-45ec-8b8f-ead93d749ca0" />
+  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f4ce0d72-9e34-492c-b7d3-e1e15c2dc395" />
+  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="0b75d2e1-5ba8-4c05-a8d6-b863725ae6ee" />
+  <file path="AzureFunctions.AzureEventGrid.Application/IntegrationEvents/SpecificTopicTwoMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="dbf559b7-be03-427c-9f16-41a3f76d98b6" />
+  <file path="AzureFunctions.AzureEventGrid.Application/PayloadDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c32af656-e7e2-4b42-831e-dfefb7f83857" />
   <file path="AzureFunctions.AzureEventGrid.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.AzureEventGrid.Application/Validators/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureEventGrid.Application/Validators/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AzureFunctions.AzureEventGrid.Domain/AzureFunctions.AzureEventGrid.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureEventGrid.Application/Validators/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4af9acd7-dd01-4c7e-8390-4257615af688" />
+  <file path="AzureFunctions.AzureEventGrid.Application/Validators/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1e88c249-cabf-4647-9660-8e1357bc5cf3" />
+  <file path="AzureFunctions.AzureEventGrid.Domain/AzureFunctions.AzureEventGrid.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="33432848-8a33-4d90-83db-6e32db54b454" />
   <file path="AzureFunctions.AzureEventGrid.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.AzureEventGrid.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AzureFunctions.AzureEventGrid.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -77,7 +77,7 @@
   <file path="AzureFunctions.AzureEventGrid.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunctions.AzureEventGrid.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="AzureFunctions.AzureEventGrid.GroupA.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="AzureFunctions.AzureEventGrid.Infrastructure/AzureFunctions.AzureEventGrid.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.AzureEventGrid.Infrastructure/AzureFunctions.AzureEventGrid.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53ddaa35-c94d-4f45-a584-723be91d5ea6" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Configuration/AzureEventGridConfiguration.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridConfiguration" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Configuration/AzureEventGridPublisherOptions.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridPublisherOptions" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Configuration/AzureEventGridSubscriptionOptions.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridSubscriptionOptions" />
@@ -90,7 +90,7 @@
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Eventing/EventContext.cs" templateId="Intent.Eventing.AzureEventGrid.EventContext" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Eventing/IAzureEventGridMessageDispatcher.cs" templateId="Intent.Eventing.AzureEventGrid.AzureEventGridMessageDispatcherInterface" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AzureFunctions.AzureEventGrid.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="AzureFunctions.AzureEventGrid.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AzureFunctions.AzureEventGrid.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />

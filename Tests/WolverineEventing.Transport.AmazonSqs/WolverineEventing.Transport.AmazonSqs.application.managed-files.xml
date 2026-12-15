@@ -7,14 +7,14 @@
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="8cc92d1b-cd6f-4f57-b666-1b3674f86221" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="2296d3e3-9512-4c84-922f-4140726d5d9d" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.Transport.AmazonSqs.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Api/WolverineEventing.Transport.AmazonSqs.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Api/appsettings.json" deviationsHash="999A06FE0CC888A8B87C8FB527B0BE76573F94DD28745127C437D815CBBB1989" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application.UnitTests/WolverineEventing.Transport.AmazonSqs.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Api/WolverineEventing.Transport.AmazonSqs.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="048cd60a-1984-407a-8ef6-88f7d9bb5f35" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Api/appsettings.json" deviationsHash="999A06FE0CC888A8B87C8FB527B0BE76573F94DD28745127C437D815CBBB1989" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application.UnitTests/WolverineEventing.Transport.AmazonSqs.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="58aa4a35-c2a7-4171-9451-d74e1048dde5" />
   <file path="WolverineEventing.Transport.AmazonSqs.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.Transport.AmazonSqs.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="WolverineEventing.Transport.AmazonSqs.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -43,12 +43,12 @@
   <file path="WolverineEventing.Transport.AmazonSqs.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.Transport.AmazonSqs.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.Transport.AmazonSqs.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/IntegrationEvents/EventHandlers/Orders/OrderCreatedEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Application/WolverineEventing.Transport.AmazonSqs.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/IntegrationEvents/EventHandlers/Orders/OrderCreatedEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="8b1aa74c-1f46-45f0-857a-ff1b11d415a2" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1b47ebad-c053-4153-9a4e-73a5975b1802" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="0f67d93e-81bd-4c75-bace-d7e5a2c65593" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="0f67d93e-81bd-4c75-bace-d7e5a2c65593" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="0f67d93e-81bd-4c75-bace-d7e5a2c65593" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Application/WolverineEventing.Transport.AmazonSqs.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9aaa5ce9-4d7f-4df5-873a-8b0a8a03f12e" />
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -57,7 +57,7 @@
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.Transport.AmazonSqs.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Domain/WolverineEventing.Transport.AmazonSqs.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Domain/WolverineEventing.Transport.AmazonSqs.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8322ae1d-8595-4763-8340-ee9fc66c3332" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -71,8 +71,8 @@
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/WolverineEventing.Transport.AmazonSqs.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AmazonSqs.Infrastructure/WolverineEventing.Transport.AmazonSqs.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a16b0187-b00b-4f5d-90c3-51aaf4d0c26e" />
   <file path="WolverineEventing.Transport.AmazonSqs.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

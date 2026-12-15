@@ -10,17 +10,17 @@
   <file path="HashiCorpVault.Api/Configuration/HashiCorpVaultOptions.cs" templateId="Intent.HashiCorp.Vault.HashiCorpVaultOptions" />
   <file path="HashiCorpVault.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="HashiCorpVault.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="HashiCorpVault.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="HashiCorpVault.Api/Controllers/DefaultController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="HashiCorpVault.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="HashiCorpVault.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="HashiCorpVault.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="HashiCorpVault.Api/HashiCorpVault.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HashiCorpVault.Api/HashiCorpVault.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3fb23e23-42e4-4e79-8e96-9ed5fed21502" />
   <file path="HashiCorpVault.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="HashiCorpVault.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="HashiCorpVault.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="HashiCorpVault.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="HashiCorpVault.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="HashiCorpVault.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="HashiCorpVault.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="HashiCorpVault.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="HashiCorpVault.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="HashiCorpVault.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -33,11 +33,11 @@
   <file path="HashiCorpVault.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="HashiCorpVault.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="HashiCorpVault.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="HashiCorpVault.Application/HashiCorpVault.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="HashiCorpVault.Application/VaultTest/VaultTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="HashiCorpVault.Application/VaultTest/VaultTestCommandHandler.cs" deviationsHash="3B6606D96CDD1D60E68B77ECA5AE9ED7EE51BA3A231285F04F24CEEBECC3D886" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="HashiCorpVault.Domain/HashiCorpVault.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HashiCorpVault.Application/HashiCorpVault.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0b24e966-4191-440c-9379-c1ccac85ae91" />
+  <file path="HashiCorpVault.Application/VaultTest/VaultTestCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f253e863-c39c-477b-896d-0fbc3999f0df" />
+  <file path="HashiCorpVault.Application/VaultTest/VaultTestCommandHandler.cs" deviationsHash="3B6606D96CDD1D60E68B77ECA5AE9ED7EE51BA3A231285F04F24CEEBECC3D886" templateId="Intent.Application.MediatR.CommandHandler" elementId="f253e863-c39c-477b-896d-0fbc3999f0df" />
+  <file path="HashiCorpVault.Domain/HashiCorpVault.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="65f3b0cd-9f71-4efe-8f7f-4d2f3f0ea429" />
   <file path="HashiCorpVault.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="HashiCorpVault.Infrastructure/HashiCorpVault.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="HashiCorpVault.Infrastructure/HashiCorpVault.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9412ca7e-1e7a-492a-b6de-87d15bc3f8db" />
   <file path="HashiCorpVault.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

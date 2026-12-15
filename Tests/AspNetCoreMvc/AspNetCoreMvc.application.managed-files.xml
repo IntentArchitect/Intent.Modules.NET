@@ -7,15 +7,15 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="AspNetCoreMvc.Api/AspNetCoreMvc.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="6ad6bdad-9a7c-4a03-8073-b2c549e8d4b2" />
+  <file path="AspNetCoreMvc.Api/AspNetCoreMvc.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a10bb0fe-3294-4eab-92e0-f5b265c0ad88" />
   <file path="AspNetCoreMvc.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AspNetCoreMvc.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AspNetCoreMvc.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AspNetCoreMvc.Api/Controllers/ClientsApiController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AspNetCoreMvc.Api/Controllers/ClientsController.cs" deviationsHash="F47E19BE72FFE1D2BAB49A3D40DBC236811943DDC5756FEF01C3349218A3AC1E" templateId="Intent.AspNetCore.Mvc.MvcController" />
+  <file path="AspNetCoreMvc.Api/Controllers/ClientsApiController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7c11d087-2588-4639-9b9a-c867119cc5df" />
+  <file path="AspNetCoreMvc.Api/Controllers/ClientsController.cs" deviationsHash="F47E19BE72FFE1D2BAB49A3D40DBC236811943DDC5756FEF01C3349218A3AC1E" templateId="Intent.AspNetCore.Mvc.MvcController" elementId="1ecbd030-9e2c-4232-bc27-0e29f6be2cdc" />
   <file path="AspNetCoreMvc.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="AspNetCoreMvc.Api/Controllers/SecuredController.cs" templateId="Intent.AspNetCore.Mvc.MvcController" />
+  <file path="AspNetCoreMvc.Api/Controllers/SecuredController.cs" templateId="Intent.AspNetCore.Mvc.MvcController" elementId="b66d3e18-c226-4248-97f7-66ba7a7fde9e" />
   <file path="AspNetCoreMvc.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AspNetCoreMvc.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="AspNetCoreMvc.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -25,31 +25,31 @@
   <file path="AspNetCoreMvc.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AspNetCoreMvc.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AspNetCoreMvc.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AspNetCoreMvc.Api/Views/Clients/FindClientById.cshtml" templateId="Intent.AspNetCore.Mvc.MvcViewStub" />
-  <file path="AspNetCoreMvc.Api/Views/Clients/FindClients.cshtml" templateId="Intent.AspNetCore.Mvc.MvcViewStub" />
-  <file path="AspNetCoreMvc.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AspNetCoreMvc.Application/AspNetCoreMvc.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCoreMvc.Application/ClientsService/ClientCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AspNetCoreMvc.Application/ClientsService/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AspNetCoreMvc.Application/ClientsService/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AspNetCoreMvc.Application/ClientsService/ClientUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="AspNetCoreMvc.Api/Views/Clients/FindClientById.cshtml" templateId="Intent.AspNetCore.Mvc.MvcViewStub" elementId="97514d6a-a7da-4ae6-91fc-5af57b1b795e" />
+  <file path="AspNetCoreMvc.Api/Views/Clients/FindClients.cshtml" templateId="Intent.AspNetCore.Mvc.MvcViewStub" elementId="1159d4f0-1d5c-4c0f-b3c1-e4f74238bfb8" />
+  <file path="AspNetCoreMvc.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AspNetCoreMvc.Application/AspNetCoreMvc.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0a7a6b05-4fe2-4186-bf89-e683f81e900a" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e5ace2b6-c12e-4d5e-bcbc-3fc699d4e50b" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e5ace2b6-c12e-4d5e-bcbc-3fc699d4e50b" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="603e0d63-f213-4ecb-9047-02baded7703f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="603e0d63-f213-4ecb-9047-02baded7703f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="603e0d63-f213-4ecb-9047-02baded7703f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c6ae4c98-b6aa-422e-b801-7dd765e26773" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c6ae4c98-b6aa-422e-b801-7dd765e26773" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c6ae4c98-b6aa-422e-b801-7dd765e26773" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5ffdbe31-7962-4336-89d7-91ebe4df520f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5ffdbe31-7962-4336-89d7-91ebe4df520f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5ffdbe31-7962-4336-89d7-91ebe4df520f" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f36d60d8-7fef-4137-bddf-8bc88c660636" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f36d60d8-7fef-4137-bddf-8bc88c660636" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f36d60d8-7fef-4137-bddf-8bc88c660636" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="83036f02-e6e5-49d3-9f2d-cb0bcf94cee8" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="83036f02-e6e5-49d3-9f2d-cb0bcf94cee8" />
+  <file path="AspNetCoreMvc.Application/ClientsApi/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="83036f02-e6e5-49d3-9f2d-cb0bcf94cee8" />
+  <file path="AspNetCoreMvc.Application/ClientsService/ClientCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4dcbbf94-eb31-4104-987e-fb734818045f" />
+  <file path="AspNetCoreMvc.Application/ClientsService/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bcf5228c-3395-4b15-8214-86ffaf2c7224" />
+  <file path="AspNetCoreMvc.Application/ClientsService/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="bcf5228c-3395-4b15-8214-86ffaf2c7224" />
+  <file path="AspNetCoreMvc.Application/ClientsService/ClientUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c8c35da6-5915-4c1e-a810-dbc90306feac" />
   <file path="AspNetCoreMvc.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AspNetCoreMvc.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AspNetCoreMvc.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -77,31 +77,31 @@
   <file path="AspNetCoreMvc.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AspNetCoreMvc.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AspNetCoreMvc.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AspNetCoreMvc.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AspNetCoreMvc.Application/Implementation/SecuredService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AspNetCoreMvc.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AspNetCoreMvc.Application/Interfaces/ISecuredService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AspNetCoreMvc.Domain/AspNetCoreMvc.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCoreMvc.Application/Implementation/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="1ecbd030-9e2c-4232-bc27-0e29f6be2cdc" />
+  <file path="AspNetCoreMvc.Application/Implementation/SecuredService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="b66d3e18-c226-4248-97f7-66ba7a7fde9e" />
+  <file path="AspNetCoreMvc.Application/Interfaces/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="1ecbd030-9e2c-4232-bc27-0e29f6be2cdc" />
+  <file path="AspNetCoreMvc.Application/Interfaces/ISecuredService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="b66d3e18-c226-4248-97f7-66ba7a7fde9e" />
+  <file path="AspNetCoreMvc.Domain/AspNetCoreMvc.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="341d9bc0-c504-4434-b88f-056993dcc6f2" />
   <file path="AspNetCoreMvc.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AspNetCoreMvc.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AspNetCoreMvc.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AspNetCoreMvc.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="AspNetCoreMvc.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AspNetCoreMvc.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AspNetCoreMvc.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AspNetCoreMvc.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AspNetCoreMvc.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="d1be0ca2-f4b8-409b-b162-a1557e005823" />
+  <file path="AspNetCoreMvc.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d1be0ca2-f4b8-409b-b162-a1557e005823" />
   <file path="AspNetCoreMvc.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="AspNetCoreMvc.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AspNetCoreMvc.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AspNetCoreMvc.Infrastructure/AspNetCoreMvc.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCoreMvc.Infrastructure/AspNetCoreMvc.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1dd61f4d-054f-4669-b2a2-0db2436f0ccd" />
   <file path="AspNetCoreMvc.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="AspNetCoreMvc.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AspNetCoreMvc.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="AspNetCoreMvc.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="AspNetCoreMvc.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AspNetCoreMvc.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AspNetCoreMvc.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AspNetCoreMvc.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AspNetCoreMvc.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AspNetCoreMvc.Infrastructure/Persistence/Configurations/ClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d1be0ca2-f4b8-409b-b162-a1557e005823" />
+  <file path="AspNetCoreMvc.Infrastructure/Repositories/ClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d1be0ca2-f4b8-409b-b162-a1557e005823" />
   <file path="AspNetCoreMvc.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AspNetCoreMvc.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="AspNetCoreMvc.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

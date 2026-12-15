@@ -12,10 +12,10 @@
   <file path="ProxyServiceTests.Proxy.TMS.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/ClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/DeleteAccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/DeleteClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b972a5a0-708a-458b-afca-3bf2082df0e9" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/ClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="0cbe3612-6cc1-4ed2-a286-1f8bcd14ae6e" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/DeleteAccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="07157103-05f1-46de-a04b-d4329338d3e5" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/DeleteClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="488b26b0-428a-4cec-aa00-2b2eda417f18" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -24,30 +24,30 @@
   <file path="ProxyServiceTests.Proxy.TMS.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/ProxyServiceTests.Proxy.TMS.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/ProxyServiceTests.Proxy.TMS.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cd55fa04-d785-460b-84e5-2fad89af8ddb" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="ProxyServiceTests.Proxy.TMS.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="ProxyServiceTests.Proxy.TMS.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="ProxyServiceTests.Proxy.TMS.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d32fa53d-2558-4eb7-8a24-d234c3ab20ff" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="d32fa53d-2558-4eb7-8a24-d234c3ab20ff" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9688b108-5d0a-43ce-9e34-c449c5abd8df" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/CreateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9688b108-5d0a-43ce-9e34-c449c5abd8df" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6159d99a-66fe-4437-8c23-967f63a30395" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="6159d99a-66fe-4437-8c23-967f63a30395" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f0c4f49b-e7f9-4052-84c0-420195870c3d" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/AccountsServices/UpdateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f0c4f49b-e7f9-4052-84c0-420195870c3d" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="db8ef7eb-3b1a-4248-b811-03d9b281867c" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="db8ef7eb-3b1a-4248-b811-03d9b281867c" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="db8ef7eb-3b1a-4248-b811-03d9b281867c" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d3b86f93-8fd2-4ed1-9425-b9bdef30fcc6" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d3b86f93-8fd2-4ed1-9425-b9bdef30fcc6" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClientById/FindClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d3b86f93-8fd2-4ed1-9425-b9bdef30fcc6" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8cb7c110-3b0c-4d34-8916-dc8038fd3a09" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8cb7c110-3b0c-4d34-8916-dc8038fd3a09" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/FindClients/FindClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8cb7c110-3b0c-4d34-8916-dc8038fd3a09" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6ea328e0-b629-418c-a3f8-9218cfff5a6b" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6ea328e0-b629-418c-a3f8-9218cfff5a6b" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ClientsServices/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6ea328e0-b629-418c-a3f8-9218cfff5a6b" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -73,48 +73,48 @@
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="408d9cc2-3e72-4370-b500-8cf8f28ea327" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="408d9cc2-3e72-4370-b500-8cf8f28ea327" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="408d9cc2-3e72-4370-b500-8cf8f28ea327" />
   <file path="ProxyServiceTests.Proxy.TMS.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/Implementation/AccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/Implementation/DeleteAccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Domain/Currency.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IDeleteClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/Interfaces/IAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/Interfaces/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.TMS.Application/ProxyServiceTests.Proxy.TMS.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/Implementation/AccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="b972a5a0-708a-458b-afca-3bf2082df0e9" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/Implementation/DeleteAccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="07157103-05f1-46de-a04b-d4329338d3e5" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Domain/Currency.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" elementId="eaeeeff2-761e-4ec8-9298-d63eff296f64" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="11751db8-d268-4e68-9407-4a3bbde142ce" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="b35cef2a-b80a-4a5c-9cf4-015d80e92f52" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="17474e7d-6631-495d-a0aa-ba048b114453" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="83e907f2-ebee-40ac-b438-47f2b04cf29f" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="b65cd6fd-9eac-4f8b-b0b4-97a00bf69e38" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f0c9738d-0270-4f9d-8f92-c3a3f36a06c5" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="8d11b072-9c6c-45be-981f-4e467df3897b" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="5a91102f-9206-4dfd-8f65-c02cf4b29080" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="3d5121d7-70ae-4812-9bbb-e82f81956739" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="7a4cbabb-62f2-4575-bc69-d636c734924b" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="81891887-9f6a-4867-992e-1c06614b0405" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="4625f7f1-515f-465f-b9a0-ac789f9670d1" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/IntegrationServices/IDeleteClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="8dff7e77-c84b-473b-8c9a-98fbc1fed6bd" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/Interfaces/IAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="b972a5a0-708a-458b-afca-3bf2082df0e9" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/Interfaces/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="07157103-05f1-46de-a04b-d4329338d3e5" />
+  <file path="ProxyServiceTests.Proxy.TMS.Application/ProxyServiceTests.Proxy.TMS.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3741f823-7755-468d-8830-87bdfc8e9b06" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="ProxyServiceTests.Proxy.TMS.Domain/ProxyServiceTests.Proxy.TMS.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.TMS.Domain/ProxyServiceTests.Proxy.TMS.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="26732266-f366-4b2c-a045-82e044c57d8b" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="ProxyServiceTests.Proxy.TMS.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/AccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/ClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/DeleteAccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/DeleteClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/AccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="7a4cbabb-62f2-4575-bc69-d636c734924b" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/ClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="81891887-9f6a-4867-992e-1c06614b0405" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/DeleteAccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="4625f7f1-515f-465f-b9a0-ac789f9670d1" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/DeleteClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="8dff7e77-c84b-473b-8c9a-98fbc1fed6bd" />
   <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
   <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/ProxyServiceTests.Proxy.TMS.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/ProxyServiceTests.Proxy.TMS.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fe688d06-442e-4f24-9aef-8d3f1c3ddbe8" />
   <file path="ProxyServiceTests.Proxy.TMS.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="ProxyServiceTests.Proxy.TMS.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

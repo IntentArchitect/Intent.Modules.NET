@@ -19,16 +19,16 @@
   <file path="WindowsServiceHost.Tests/Eventing/AzureServiceBusMessageBus.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageBus" />
   <file path="WindowsServiceHost.Tests/Eventing/AzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcher" />
   <file path="WindowsServiceHost.Tests/Eventing/IAzureServiceBusMessageDispatcher.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusMessageDispatcherInterface" />
-  <file path="WindowsServiceHost.Tests/Jobs/DispatchJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
-  <file path="WindowsServiceHost.Tests/Jobs/NonConcurrentJob.cs" deviationsHash="18EB6C32280C6971165F6AF9D5C3A6C457178CFB92C61E4A97C79AC471365D28" templateId="Intent.QuartzScheduler.ScheduledJob" />
-  <file path="WindowsServiceHost.Tests/Jobs/RunEvery15Seconds.cs" deviationsHash="A620B0FFAE841A20452E7C4A97A0284DAA212A72C89E966BCA6B237343AB490B" templateId="Intent.QuartzScheduler.ScheduledJob" />
-  <file path="WindowsServiceHost.Tests/Jobs/UnScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
-  <file path="WindowsServiceHost.Tests/MyScheduled/MyScheduledCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WindowsServiceHost.Tests/MyScheduled/MyScheduledCommandHandler.cs" deviationsHash="EE333E6C975F11C9F99BC531EDB7483E7EE8710A55E6DFDC6C78D2F75CAB509D" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WindowsServiceHost.Tests/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.VisualStudio.Projects.ServiceWorker.ServiceWorkerProgram" />
+  <file path="WindowsServiceHost.Tests/Jobs/DispatchJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="73d82674-483c-4ae8-a313-a1d45365abb8" />
+  <file path="WindowsServiceHost.Tests/Jobs/NonConcurrentJob.cs" deviationsHash="18EB6C32280C6971165F6AF9D5C3A6C457178CFB92C61E4A97C79AC471365D28" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="898b3d28-540a-4764-b4ba-482bb2014a00" />
+  <file path="WindowsServiceHost.Tests/Jobs/RunEvery15Seconds.cs" deviationsHash="A620B0FFAE841A20452E7C4A97A0284DAA212A72C89E966BCA6B237343AB490B" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="285a5c4a-203e-47ae-8c8a-fddc15c7b1c9" />
+  <file path="WindowsServiceHost.Tests/Jobs/UnScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="7e4cccb8-1498-42bb-a508-b09a5fe5be68" />
+  <file path="WindowsServiceHost.Tests/MyScheduled/MyScheduledCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bb6f5d37-756f-4127-8c9a-a832472aa945" />
+  <file path="WindowsServiceHost.Tests/MyScheduled/MyScheduledCommandHandler.cs" deviationsHash="EE333E6C975F11C9F99BC531EDB7483E7EE8710A55E6DFDC6C78D2F75CAB509D" templateId="Intent.Application.MediatR.CommandHandler" elementId="bb6f5d37-756f-4127-8c9a-a832472aa945" />
+  <file path="WindowsServiceHost.Tests/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.VisualStudio.Projects.ServiceWorker.ServiceWorkerProgram" elementId="0da1c5db-f98c-4823-b467-1708a6b3ce35" />
   <file path="WindowsServiceHost.Tests/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WindowsServiceHost.Tests/Services/AzureServiceBusHostedService.cs" templateId="Intent.Eventing.AzureServiceBus.AzureServiceBusHostedService" />
   <file path="WindowsServiceHost.Tests/WindowsBackgroundService.cs" templateId="Intent.WindowsServiceHost.WindowsBackgroundService" />
-  <file path="WindowsServiceHost.Tests/WindowsServiceHost.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WindowsServiceHost.Tests/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="WindowsServiceHost.Tests/WindowsServiceHost.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0da1c5db-f98c-4823-b467-1708a6b3ce35" />
+  <file path="WindowsServiceHost.Tests/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
 </managedFiles>

@@ -7,14 +7,14 @@
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
   <file path=".agents/skills/wolverine-command-handler/SKILL.md" templateId="Intent.Application.Wolverine.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/wolverine-query-handler/SKILL.md" templateId="Intent.Application.Wolverine.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="ded72f3f-ad9d-4121-b66d-c872119b2787" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="010114f3-0a0a-4505-aac6-409d7d5b50e0" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Api/WolverineEventing.Transport.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Api/appsettings.json" deviationsHash="B8A95146B8F4CEE88B02026A1F0EA12B80C2111A7A05E6BBBA4EBDA8F6E98049" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application.UnitTests/WolverineEventing.Transport.AzureServiceBus.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Api/WolverineEventing.Transport.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e1a7756e-730b-4428-afbd-8a4d64941c4c" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Api/appsettings.json" deviationsHash="B8A95146B8F4CEE88B02026A1F0EA12B80C2111A7A05E6BBBA4EBDA8F6E98049" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application.UnitTests/WolverineEventing.Transport.AzureServiceBus.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fcc4b2a3-f2db-472c-ab39-ca0b1345950e" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -43,11 +43,11 @@
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Application/WolverineEventing.Transport.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5cfd9ac8-e093-4718-9598-2076f12f7d99" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Wolverine.CommandModels" elementId="dd034b0e-9267-4d2d-9d48-b06f7fd0e82a" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.Wolverine.CommandHandler" elementId="dd034b0e-9267-4d2d-9d48-b06f7fd0e82a" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Wolverine.FluentValidation.CommandValidator" elementId="dd034b0e-9267-4d2d-9d48-b06f7fd0e82a" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Application/WolverineEventing.Transport.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="729f75b7-cb0e-40a6-b47b-b77439527730" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -56,7 +56,7 @@
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Domain/WolverineEventing.Transport.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Domain/WolverineEventing.Transport.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="94489d51-b88a-4cdc-861a-03493e3fbcd6" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Dispatch/Middleware/ApplicationHandlerPolicy.cs" templateId="Intent.Application.Wolverine.ApplicationHandlerPolicy" />
@@ -70,8 +70,8 @@
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/WolverineEventing.Transport.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.Transport.AzureServiceBus.Infrastructure/WolverineEventing.Transport.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="adbc256c-e86b-4bf4-bba9-ce20b6e4eedd" />
   <file path="WolverineEventing.Transport.AzureServiceBus.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

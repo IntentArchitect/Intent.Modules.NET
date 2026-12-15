@@ -10,8 +10,8 @@
   <file path="CosmosDB.EnumStrings.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CosmosDB.EnumStrings.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
   <file path="CosmosDB.EnumStrings.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="CosmosDB.EnumStrings.Api/Controllers/RootEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.EnumStrings.Api/CosmosDB.EnumStrings.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.EnumStrings.Api/Controllers/RootEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="be580d30-27b5-439e-97f1-f4f8c06caa0d" />
+  <file path="CosmosDB.EnumStrings.Api/CosmosDB.EnumStrings.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4764b9ad-e36c-40f8-9a1a-ebe79486aa2b" />
   <file path="CosmosDB.EnumStrings.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CosmosDB.EnumStrings.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="CosmosDB.EnumStrings.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -20,7 +20,7 @@
   <file path="CosmosDB.EnumStrings.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CosmosDB.EnumStrings.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CosmosDB.EnumStrings.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CosmosDB.EnumStrings.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CosmosDB.EnumStrings.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CosmosDB.EnumStrings.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CosmosDB.EnumStrings.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CosmosDB.EnumStrings.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -41,67 +41,67 @@
   <file path="CosmosDB.EnumStrings.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CosmosDB.EnumStrings.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="CosmosDB.EnumStrings.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CosmosDB.EnumStrings.Application/CosmosDB.EnumStrings.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.EnumStrings.Application/CosmosDB.EnumStrings.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b1a3dd6c-cc86-45ed-bd04-b67e0a654ef5" />
   <file path="CosmosDB.EnumStrings.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityCommandNestedEntitiesDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityCommandNestedEntitiesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityEmbeddedObjectDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityEmbeddedObjectDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootRootEntityEmbeddedObjectDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntityEmbeddedObjectDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="34803921-d282-4433-abcc-52161730f373" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="34803921-d282-4433-abcc-52161730f373" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntity/CreateRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="34803921-d282-4433-abcc-52161730f373" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityCommandNestedEntitiesDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="21573bdf-ab49-4eae-b691-3f59e3b3f8c0" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityCommandNestedEntitiesDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="21573bdf-ab49-4eae-b691-3f59e3b3f8c0" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="42b94e44-93e5-4700-98fe-e4772aeb8e2f" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/CreateRootEntityEmbeddedObjectDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="42b94e44-93e5-4700-98fe-e4772aeb8e2f" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1d77d6d4-9c1b-43a8-9dc7-7feff9e0b737" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1d77d6d4-9c1b-43a8-9dc7-7feff9e0b737" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/DeleteRootEntity/DeleteRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1d77d6d4-9c1b-43a8-9dc7-7feff9e0b737" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="993ba3ea-55e8-4759-b473-7df52f414336" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="993ba3ea-55e8-4759-b473-7df52f414336" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntities/GetRootEntitiesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="993ba3ea-55e8-4759-b473-7df52f414336" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cd1a18a1-e410-426c-aa0d-9d73ad74102c" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cd1a18a1-e410-426c-aa0d-9d73ad74102c" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/GetRootEntityById/GetRootEntityByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cd1a18a1-e410-426c-aa0d-9d73ad74102c" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="44cc615a-fc1d-4789-8cfb-360e8dbb5c00" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="44cc615a-fc1d-4789-8cfb-360e8dbb5c00" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="539b0cdb-ee85-423d-b4ae-4d3a52270ba5" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="539b0cdb-ee85-423d-b4ae-4d3a52270ba5" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="33b7b6b5-4be8-465c-8c5c-0a4bab1e1fbb" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootEntityNestedEntityEmbeddedObjectDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="33b7b6b5-4be8-465c-8c5c-0a4bab1e1fbb" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6eb6649f-7516-476c-b814-c3b210cfe867" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/RootRootEntityEmbeddedObjectDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6eb6649f-7516-476c-b814-c3b210cfe867" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="07a12827-d421-4869-b3bf-08524accf745" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="07a12827-d421-4869-b3bf-08524accf745" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntity/UpdateRootEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="07a12827-d421-4869-b3bf-08524accf745" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntityEmbeddedObjectDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1f6192cf-8397-4224-8b50-6eb9c7c28e43" />
+  <file path="CosmosDB.EnumStrings.Application/RootEntities/UpdateRootEntityEmbeddedObjectDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1f6192cf-8397-4224-8b50-6eb9c7c28e43" />
   <file path="CosmosDB.EnumStrings.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CosmosDB.EnumStrings.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CosmosDB.EnumStrings.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="CosmosDB.EnumStrings.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CosmosDB.EnumStrings.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CosmosDB.EnumStrings.Domain/CosmosDB.EnumStrings.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.EnumStrings.Domain/EmbeddedObject.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.EnumStrings.Domain/Entities/NestedEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.EnumStrings.Domain/Entities/RootEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.EnumStrings.Domain/EnumExample.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/IEmbeddedObjectDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/INestedEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/IRootEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="CosmosDB.EnumStrings.Domain/CosmosDB.EnumStrings.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="715ed393-70c4-4807-a4c8-205b4aa19938" />
+  <file path="CosmosDB.EnumStrings.Domain/EmbeddedObject.cs" templateId="Intent.ValueObjects.ValueObject" elementId="e855d906-4a42-401d-86d4-323f03e7262d" />
+  <file path="CosmosDB.EnumStrings.Domain/Entities/NestedEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="a6d9ddeb-375d-4088-94d2-bee2f3dc6029" />
+  <file path="CosmosDB.EnumStrings.Domain/Entities/RootEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="df7ec9ee-84bb-41c6-aaa6-fa08bcc4ef72" />
+  <file path="CosmosDB.EnumStrings.Domain/EnumExample.cs" templateId="Intent.Entities.DomainEnum" elementId="e4724af2-8e9b-40e4-9794-176e08cacc2b" />
+  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/IEmbeddedObjectDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="e855d906-4a42-401d-86d4-323f03e7262d" />
+  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/INestedEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="a6d9ddeb-375d-4088-94d2-bee2f3dc6029" />
+  <file path="CosmosDB.EnumStrings.Domain/Repositories/Documents/IRootEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="df7ec9ee-84bb-41c6-aaa6-fa08bcc4ef72" />
   <file path="CosmosDB.EnumStrings.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
   <file path="CosmosDB.EnumStrings.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CosmosDB.EnumStrings.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CosmosDB.EnumStrings.Domain/Repositories/IRootEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.EnumStrings.Domain/Repositories/IRootEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="df7ec9ee-84bb-41c6-aaa6-fa08bcc4ef72" />
   <file path="CosmosDB.EnumStrings.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="CosmosDB.EnumStrings.Infrastructure/CosmosDB.EnumStrings.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.EnumStrings.Infrastructure/CosmosDB.EnumStrings.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fc2a122b-0c24-4d0f-ac3f-243bc85f7566" />
   <file path="CosmosDB.EnumStrings.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/EmbeddedObjectDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
+  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/EmbeddedObjectDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="e855d906-4a42-401d-86d4-323f03e7262d" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/EnumJsonConverter.cs" templateId="Intent.CosmosDB.EnumJsonConverter" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/NestedEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/NestedEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="a6d9ddeb-375d-4088-94d2-bee2f3dc6029" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/ReflectionHelper.cs" templateId="Intent.CosmosDB.ReflectionHelper" />
-  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/RootEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/RootEntityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="df7ec9ee-84bb-41c6-aaa6-fa08bcc4ef72" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CosmosDB.EnumStrings.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CosmosDB.EnumStrings.Infrastructure/Repositories/RootEntityCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDB.EnumStrings.Infrastructure/Repositories/RootEntityCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="df7ec9ee-84bb-41c6-aaa6-fa08bcc4ef72" />
   <file path="CosmosDB.EnumStrings.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

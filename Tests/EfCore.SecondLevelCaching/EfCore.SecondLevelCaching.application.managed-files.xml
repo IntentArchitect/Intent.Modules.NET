@@ -10,9 +10,9 @@
   <file path="EfCore.SecondLevelCaching.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EfCore.SecondLevelCaching.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EfCore.SecondLevelCaching.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EfCore.SecondLevelCaching.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="EfCore.SecondLevelCaching.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9ff6c725-bc62-4080-8248-b4c1a2072590" />
   <file path="EfCore.SecondLevelCaching.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="EfCore.SecondLevelCaching.Api/EfCore.SecondLevelCaching.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EfCore.SecondLevelCaching.Api/EfCore.SecondLevelCaching.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2a301170-1c87-45c6-ae94-b787325ccf08" />
   <file path="EfCore.SecondLevelCaching.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EfCore.SecondLevelCaching.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="EfCore.SecondLevelCaching.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -21,8 +21,8 @@
   <file path="EfCore.SecondLevelCaching.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EfCore.SecondLevelCaching.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EfCore.SecondLevelCaching.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EfCore.SecondLevelCaching.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="EfCore.SecondLevelCaching.Application.UnitTests/EfCore.SecondLevelCaching.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EfCore.SecondLevelCaching.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="EfCore.SecondLevelCaching.Application.UnitTests/EfCore.SecondLevelCaching.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="371b3389-3aa9-406f-ae69-49190b18f4b5" />
   <file path="EfCore.SecondLevelCaching.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EfCore.SecondLevelCaching.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EfCore.SecondLevelCaching.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -45,42 +45,42 @@
   <file path="EfCore.SecondLevelCaching.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EfCore.SecondLevelCaching.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EfCore.SecondLevelCaching.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EfCore.SecondLevelCaching.Application/EfCore.SecondLevelCaching.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" deviationsHash="D9C964C9B31CB5C75C727AA3BDC909A4775B9AC5E8680EBD114794A2E42702EC" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="EfCore.SecondLevelCaching.Application/EfCore.SecondLevelCaching.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a985fc56-b25c-46f5-a6af-06ff47bf1647" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="99e9120a-fb67-4768-83ce-ab48c66d61d2" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="99e9120a-fb67-4768-83ce-ab48c66d61d2" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="99e9120a-fb67-4768-83ce-ab48c66d61d2" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bf224e97-bef9-401c-b80e-4009eaa0fbad" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bf224e97-bef9-401c-b80e-4009eaa0fbad" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bf224e97-bef9-401c-b80e-4009eaa0fbad" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2b6688e4-2dd2-457c-b26b-5b6768b2d4fb" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2b6688e4-2dd2-457c-b26b-5b6768b2d4fb" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2b6688e4-2dd2-457c-b26b-5b6768b2d4fb" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1ed6ced4-2fa2-4126-a5de-743b1288fe7b" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" deviationsHash="D9C964C9B31CB5C75C727AA3BDC909A4775B9AC5E8680EBD114794A2E42702EC" templateId="Intent.Application.MediatR.QueryHandler" elementId="1ed6ced4-2fa2-4126-a5de-743b1288fe7b" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1ed6ced4-2fa2-4126-a5de-743b1288fe7b" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="89048c82-62f6-4dfe-8102-d6d980538821" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="89048c82-62f6-4dfe-8102-d6d980538821" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e204784d-21ea-40dc-a394-e7e782868541" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e204784d-21ea-40dc-a394-e7e782868541" />
+  <file path="EfCore.SecondLevelCaching.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e204784d-21ea-40dc-a394-e7e782868541" />
   <file path="EfCore.SecondLevelCaching.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EfCore.SecondLevelCaching.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EfCore.SecondLevelCaching.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EfCore.SecondLevelCaching.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EfCore.SecondLevelCaching.Domain/EfCore.SecondLevelCaching.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EfCore.SecondLevelCaching.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="EfCore.SecondLevelCaching.Domain/EfCore.SecondLevelCaching.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="adc9e97f-a834-43f7-b061-4508705a1ed6" />
+  <file path="EfCore.SecondLevelCaching.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="e16737a1-3f42-4f22-a9b1-7cee4792284b" />
   <file path="EfCore.SecondLevelCaching.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EfCore.SecondLevelCaching.Domain/Repositories/IInvoiceRepository.cs" deviationsHash="B6F2C15909B065DCE4FE36C0E28A80CA9AFF39B4130DD1D0394135078F18C808" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EfCore.SecondLevelCaching.Domain/Repositories/IInvoiceRepository.cs" deviationsHash="B6F2C15909B065DCE4FE36C0E28A80CA9AFF39B4130DD1D0394135078F18C808" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e16737a1-3f42-4f22-a9b1-7cee4792284b" />
   <file path="EfCore.SecondLevelCaching.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EfCore.SecondLevelCaching.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EfCore.SecondLevelCaching.Infrastructure/Caching/DistributedCacheServiceProvider.cs" templateId="Intent.EntityFrameworkCore.SecondLevelCaching.DistributedCacheServiceProvider" />
   <file path="EfCore.SecondLevelCaching.Infrastructure/Caching/DistributedCacheWithUnitOfWork.cs" templateId="Intent.AspNetCore.DistributedCaching.DistributedCacheWithUnitOfWork" />
   <file path="EfCore.SecondLevelCaching.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EfCore.SecondLevelCaching.Infrastructure/EfCore.SecondLevelCaching.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EfCore.SecondLevelCaching.Infrastructure/EfCore.SecondLevelCaching.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4e8768c2-035d-4a34-aff6-37d3af9abcd2" />
   <file path="EfCore.SecondLevelCaching.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EfCore.SecondLevelCaching.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EfCore.SecondLevelCaching.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EfCore.SecondLevelCaching.Infrastructure/Repositories/InvoiceRepository.cs" deviationsHash="CE6E84496E392D069E534245D501A77D9BF57EF365CEF5159CBA92F988A88539" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EfCore.SecondLevelCaching.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EfCore.SecondLevelCaching.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="e16737a1-3f42-4f22-a9b1-7cee4792284b" />
+  <file path="EfCore.SecondLevelCaching.Infrastructure/Repositories/InvoiceRepository.cs" deviationsHash="CE6E84496E392D069E534245D501A77D9BF57EF365CEF5159CBA92F988A88539" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="e16737a1-3f42-4f22-a9b1-7cee4792284b" />
   <file path="EfCore.SecondLevelCaching.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EfCore.SecondLevelCaching.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

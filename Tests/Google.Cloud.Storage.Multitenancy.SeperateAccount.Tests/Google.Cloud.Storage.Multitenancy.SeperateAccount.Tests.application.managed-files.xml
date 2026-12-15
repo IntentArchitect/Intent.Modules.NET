@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="0817eb43-8784-4667-8f18-a0fe062ed9bd" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,20 +15,20 @@
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/MultiTenancyConfiguration.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.MultiTenancyConfiguration" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="817dcc1b-abc0-4cba-9cb7-530bc08fa1af" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Filters/TenantHeaderOperationFilter.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantHeaderOperationFilter" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5baff1a0-d29a-483a-8ed6-a47bc761a044" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -54,22 +54,22 @@
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Storage/ICloudStorage.cs" templateId="Intent.Google.CloudStorage.CloudStorageInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="37d41d14-157b-44ae-a748-8f3a77d68b60" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="37d41d14-157b-44ae-a748-8f3a77d68b60" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="37d41d14-157b-44ae-a748-8f3a77d68b60" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c5782ebc-3f5e-43f5-9ad3-0491f153e946" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c5782ebc-3f5e-43f5-9ad3-0491f153e946" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="df672bfe-5754-472d-bd86-390b643661c8" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain.csproj" deviationsHash="78615CE5B080C00B61560F3EB48D4A4118B9DD39E75E0EC3876D6609F7EE2E6A" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="caa85a9d-ee26-4ced-bef9-2aa2018564f0" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain.csproj" deviationsHash="78615CE5B080C00B61560F3EB48D4A4118B9DD39E75E0EC3876D6609F7EE2E6A" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ce615823-7e8d-4473-aa02-8d9854224291" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="caa85a9d-ee26-4ced-bef9-2aa2018564f0" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
@@ -77,14 +77,14 @@
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/CloudStorage/GoogleCloudStorageMultiTenantConnectionFactory.cs" templateId="Intent.Google.CloudStorage.GoogleCloudStorageMultiTenantConnectionFactory" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Configuration/GoogleCloudStorageConfiguration.cs" templateId="Intent.Google.CloudStorage.GoogleCloudStorageConfiguration" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1fcbe360-16f9-4655-96d3-a51e7307f344" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/MultiTenant/ITenantConnections.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantConnectionsInterfaceTemplate" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/MultiTenant/TenantExtendedInfo.cs" templateId="Intent.Modules.AspNetCore.MultiTenancy.TenantExtendedInfo" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="caa85a9d-ee26-4ced-bef9-2aa2018564f0" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
-  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="caa85a9d-ee26-4ced-bef9-2aa2018564f0" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Google.Cloud.Storage.Multitenancy.SeperateAccount.Tests.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />

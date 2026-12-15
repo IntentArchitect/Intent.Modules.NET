@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/AdvancedMappingCrud.Cosmos.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/AdvancedMappingCrud.Cosmos.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="96fe8fb6-d4fd-4352-9bca-58fd6a6146f0" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,48 +15,48 @@
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/QuartzConfiguration.cs" templateId="Intent.QuartzScheduler.QuartzConfiguration" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/BasicOrderBiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ConcurrencyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ExplicitETagsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ManyToMany/ProductItemController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ManyToManyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/BasicOrderBiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="bb505216-6a5f-4ae6-8872-1118f716f7f9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ConcurrencyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="eb7f7fa2-29f6-42b1-9b59-88375dd585ae" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a40b89e9-1e83-4f3a-8366-0068e9ea1958" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ExplicitETagsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d739bee4-ce9a-4c71-8524-4dbe1593caaf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ManyToMany/ProductItemController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="38127a9e-39ac-4dfb-b7aa-f5b093299a60" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ManyToManyController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="07561480-c563-4062-b3a2-b2ade7f12c44" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="c5c7590b-668d-4237-9ad4-a2df580080b2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ParentsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="4e95f4ca-d8e9-4937-b571-7656334af32d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a8729734-3d09-4e83-86cb-220ac8910248" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/SimpleOdataController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Controllers/SimpleOdataController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="fce94966-2afc-4bfa-b7cb-8abb7f54905c" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Filters/ODataQueryFilter.cs" templateId="Intent.AspNetCore.ODataQuery.ODataQuerySwaggerFilter" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Jobs/CommandDelegateJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Jobs/NewScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Jobs/CommandDelegateJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="7ffbcf5f-6361-4f26-8dd4-ec39b739ba45" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Jobs/NewScheduledJob.cs" templateId="Intent.QuartzScheduler.ScheduledJob" elementId="4ed2eac1-67c2-472a-8666-be1254d7c6b6" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Program.Partial.cs" templateId="Intent.AspNetCore.ProgramPartial" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/AdvancedMappingCrud.Cosmos.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/BasicOrderByDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/BasicOrderByDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/AdvancedMappingCrud.Cosmos.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ac728b60-fca0-4dd9-ba43-5bb11239aa88" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/BasicOrderByDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0f68f133-909a-4c65-8d6d-6f3493fc9eda" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/BasicOrderByDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0f68f133-909a-4c65-8d6d-6f3493fc9eda" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="eb40429b-4804-45ad-97c5-21e3bd5d75a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="eb40429b-4804-45ad-97c5-21e3bd5d75a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/CreateBasicOrderBy/CreateBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="eb40429b-4804-45ad-97c5-21e3bd5d75a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6145dab3-d2c0-4b52-9fd1-a8c3c951666c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6145dab3-d2c0-4b52-9fd1-a8c3c951666c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/DeleteBasicOrderBy/DeleteBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6145dab3-d2c0-4b52-9fd1-a8c3c951666c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7859b2cd-726c-4600-bb8d-82f186bdcee4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7859b2cd-726c-4600-bb8d-82f186bdcee4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderBy/GetBasicOrderByQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7859b2cd-726c-4600-bb8d-82f186bdcee4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f53f3574-2190-4437-8f3d-7ce8e15c33ea" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f53f3574-2190-4437-8f3d-7ce8e15c33ea" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/GetBasicOrderByById/GetBasicOrderByByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f53f3574-2190-4437-8f3d-7ce8e15c33ea" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6cfddee6-f7c8-437e-a21b-e2603f933639" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6cfddee6-f7c8-437e-a21b-e2603f933639" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/BasicOrderBies/UpdateBasicOrderBy/UpdateBasicOrderByCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6cfddee6-f7c8-437e-a21b-e2603f933639" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -81,207 +81,207 @@
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTest.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTestHandler.cs" deviationsHash="DCB4B38D8F27B5D868FF84A861A026450DDDD09EBA831901E3BA5EDD93DC4830" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQueryHandler.cs" deviationsHash="1DD2CD11E96187A184504D8FA0B044C86385F5A62521D7168F6FD0096D1DD89C" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQueryHandler.cs" deviationsHash="2429753ACAB5FEE88524A43A969D22EC08D602C070BD3D9BF489E1992CD7DD70" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" deviationsHash="3BB3D5EBFE7D7F38CDD776D9AE6F47BAB1A64336AFDDD8431D64C02D2015CB73" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTest.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="15993c7a-81ca-444f-a754-70f5b6220ce9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTestHandler.cs" deviationsHash="DCB4B38D8F27B5D868FF84A861A026450DDDD09EBA831901E3BA5EDD93DC4830" templateId="Intent.Application.MediatR.CommandHandler" elementId="15993c7a-81ca-444f-a754-70f5b6220ce9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest/UpdateEntityAfterEtagWasChangedByPreviousOperationTestValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="15993c7a-81ca-444f-a754-70f5b6220ce9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8d1b2d5e-92bb-4a86-b610-d7fbf94a937d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8d1b2d5e-92bb-4a86-b610-d7fbf94a937d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8d1b2d5e-92bb-4a86-b610-d7fbf94a937d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="23cf2587-c715-479d-88f9-36209075000a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="23cf2587-c715-479d-88f9-36209075000a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2da1a373-c3b3-47d1-b203-5d53e2c0628c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2da1a373-c3b3-47d1-b203-5d53e2c0628c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="207fc1e7-10e2-4f31-9671-ef2c98306c49" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="207fc1e7-10e2-4f31-9671-ef2c98306c49" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="207fc1e7-10e2-4f31-9671-ef2c98306c49" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="068f65de-3c4a-47b5-9adc-76946b204372" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="068f65de-3c4a-47b5-9adc-76946b204372" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByName/FindCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="068f65de-3c4a-47b5-9adc-76946b204372" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="59027c95-28c7-4012-bf97-5b301e23d8fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQueryHandler.cs" deviationsHash="1DD2CD11E96187A184504D8FA0B044C86385F5A62521D7168F6FD0096D1DD89C" templateId="Intent.Application.MediatR.QueryHandler" elementId="59027c95-28c7-4012-bf97-5b301e23d8fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/FindCustomerByNameOrSurname/FindCustomerByNameOrSurnameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="59027c95-28c7-4012-bf97-5b301e23d8fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="be81e3f5-693e-415e-8242-5c2812791579" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="be81e3f5-693e-415e-8242-5c2812791579" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="be81e3f5-693e-415e-8242-5c2812791579" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="791f5d6f-213c-450a-97d8-1d53ceede750" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="791f5d6f-213c-450a-97d8-1d53ceede750" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomerByName/GetCustomerByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="791f5d6f-213c-450a-97d8-1d53ceede750" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="399237ee-9bcf-4102-84be-bad1f945e6fd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="399237ee-9bcf-4102-84be-bad1f945e6fd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="399237ee-9bcf-4102-84be-bad1f945e6fd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c0652db6-5aab-463c-9f1e-29453ffbbd82" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQueryHandler.cs" deviationsHash="2429753ACAB5FEE88524A43A969D22EC08D602C070BD3D9BF489E1992CD7DD70" templateId="Intent.Application.MediatR.QueryHandler" elementId="c0652db6-5aab-463c-9f1e-29453ffbbd82" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersLinq/GetCustomersLinqQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c0652db6-5aab-463c-9f1e-29453ffbbd82" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c9e6d676-0a31-4177-9d15-97c992c4dce5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryHandler.cs" deviationsHash="3BB3D5EBFE7D7F38CDD776D9AE6F47BAB1A64336AFDDD8431D64C02D2015CB73" templateId="Intent.Application.MediatR.QueryHandler" elementId="c9e6d676-0a31-4177-9d15-97c992c4dce5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPaged/GetCustomersPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c9e6d676-0a31-4177-9d15-97c992c4dce5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7539897e-1f89-47f1-a01f-d3d1308106b1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7539897e-1f89-47f1-a01f-d3d1308106b1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/GetCustomersPagedFiltered/GetCustomersPagedFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7539897e-1f89-47f1-a01f-d3d1308106b1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fbc46db2-f2b4-4e0f-b28b-c53e643efb13" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fbc46db2-f2b4-4e0f-b28b-c53e643efb13" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fbc46db2-f2b4-4e0f-b28b-c53e643efb13" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParentEmbeddedChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedEmbeddedParentEmbeddedChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParentEmbeddedChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/ExplicitETagDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/ExplicitETagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Implementation/ManyToMany/ProductItemService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Interfaces/ManyToMany/IProductItemService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderTagsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderCommandOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderCommandOrderTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandChildrenDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandChildrenDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentSubDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentSubDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/ParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/ParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandChildrenDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandChildrenDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentSubDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentSubDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/SimpleOdataDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/SimpleOdataDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/AdvancedMappingCrud.Cosmos.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d2b7b99c-3f09-402f-ae7b-bf92cd56f6a5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d2b7b99c-3f09-402f-ae7b-bf92cd56f6a5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParent/CreateEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d2b7b99c-3f09-402f-ae7b-bf92cd56f6a5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cbb14a2b-b12b-4881-8781-27cbb4a1779c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/CreateEmbeddedParentEmbeddedChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="cbb14a2b-b12b-4881-8781-27cbb4a1779c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ad80cd59-3c53-4595-9ba8-a151a33398a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ad80cd59-3c53-4595-9ba8-a151a33398a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/DeleteEmbeddedParent/DeleteEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ad80cd59-3c53-4595-9ba8-a151a33398a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="43c3e793-31e0-4829-bd7a-7450a1edfe6d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedEmbeddedParentEmbeddedChildDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="43c3e793-31e0-4829-bd7a-7450a1edfe6d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="60246354-3bc6-46bf-bb85-f90a9f76675d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/EmbeddedParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="60246354-3bc6-46bf-bb85-f90a9f76675d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3221a7f6-71d5-4219-bd90-6ac763b09223" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3221a7f6-71d5-4219-bd90-6ac763b09223" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParentById/GetEmbeddedParentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3221a7f6-71d5-4219-bd90-6ac763b09223" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cb7b9267-981b-4214-8cff-606c9f2db1c6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cb7b9267-981b-4214-8cff-606c9f2db1c6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/GetEmbeddedParents/GetEmbeddedParentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cb7b9267-981b-4214-8cff-606c9f2db1c6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="518cc2d4-e6e0-4f83-a007-798986dd3136" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="518cc2d4-e6e0-4f83-a007-798986dd3136" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParent/UpdateEmbeddedParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="518cc2d4-e6e0-4f83-a007-798986dd3136" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParentEmbeddedChildDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9df8bfa0-d25a-42a0-bd29-a1cb6839d8ad" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/EmbeddedParents/UpdateEmbeddedParentEmbeddedChildDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9df8bfa0-d25a-42a0-bd29-a1cb6839d8ad" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8acab6b3-9b05-4dc9-ac2b-c868221cfc09" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8acab6b3-9b05-4dc9-ac2b-c868221cfc09" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/CreateExplicitETag/CreateExplicitETagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8acab6b3-9b05-4dc9-ac2b-c868221cfc09" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/ExplicitETagDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="282f360c-1c5d-443f-a505-5b662ec98e7b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/ExplicitETagDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="282f360c-1c5d-443f-a505-5b662ec98e7b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3a0276f4-621c-4eda-a6b7-2830efe0343a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3a0276f4-621c-4eda-a6b7-2830efe0343a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/GetExplicitETagById/GetExplicitETagByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3a0276f4-621c-4eda-a6b7-2830efe0343a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="964f72f6-6eff-495c-84a9-8017b11c7184" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="964f72f6-6eff-495c-84a9-8017b11c7184" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ExplicitETags/UpdateExplicitETag/UpdateExplicitETagCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="964f72f6-6eff-495c-84a9-8017b11c7184" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Implementation/ManyToMany/ProductItemService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="38127a9e-39ac-4dfb-b7aa-f5b093299a60" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Interfaces/ManyToMany/IProductItemService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="38127a9e-39ac-4dfb-b7aa-f5b093299a60" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d2b4bece-d699-4e2e-88d8-ccab8ce507bd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d2b4bece-d699-4e2e-88d8-ccab8ce507bd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Jobs/MyTimedJob/MyTimedJobCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d2b4bece-d699-4e2e-88d8-ccab8ce507bd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4ac145ac-84e1-4a59-9faa-9da33e444e66" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4ac145ac-84e1-4a59-9faa-9da33e444e66" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItem/CreateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4ac145ac-84e1-4a59-9faa-9da33e444e66" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4d9d965c-9a26-4087-8e16-62f8971320d8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/CreateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4d9d965c-9a26-4087-8e16-62f8971320d8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="048fca1b-7366-4bfe-83da-efe8be46940b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="048fca1b-7366-4bfe-83da-efe8be46940b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItem/UpdateProductItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="048fca1b-7366-4bfe-83da-efe8be46940b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8d760645-a309-4c56-9c9b-d824ff548e84" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/ManyToMany/UpdateProductItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8d760645-a309-4c56-9c9b-d824ff548e84" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3b9af875-1b2b-4771-8ebb-bc6df395cdcb" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3b9af875-1b2b-4771-8ebb-bc6df395cdcb" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3b9af875-1b2b-4771-8ebb-bc6df395cdcb" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="81eff4f9-6f04-44b4-8d67-a613e66939ba" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderItemsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="81eff4f9-6f04-44b4-8d67-a613e66939ba" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="087e4df3-c7fa-4176-86cc-68d2f9a25e86" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderCommandOrderTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="087e4df3-c7fa-4176-86cc-68d2f9a25e86" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3cd02d1b-5fe8-44ed-99ad-b6432a63e822" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3cd02d1b-5fe8-44ed-99ad-b6432a63e822" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3cd02d1b-5fe8-44ed-99ad-b6432a63e822" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="71a49715-7ffe-45c4-a0f5-bdf749e71a2f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="71a49715-7ffe-45c4-a0f5-bdf749e71a2f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="71a49715-7ffe-45c4-a0f5-bdf749e71a2f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="28127f97-206f-47b3-8bee-45cf1d32a8d5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="28127f97-206f-47b3-8bee-45cf1d32a8d5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="28127f97-206f-47b3-8bee-45cf1d32a8d5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b2de6da6-4269-4016-9443-7490b70ae662" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b2de6da6-4269-4016-9443-7490b70ae662" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b2de6da6-4269-4016-9443-7490b70ae662" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ad5a1005-da19-4fc8-90c8-b46b9156e87a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ad5a1005-da19-4fc8-90c8-b46b9156e87a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ad5a1005-da19-4fc8-90c8-b46b9156e87a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="eff64b0b-c132-4c37-85b1-a83fa3f0d52b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="eff64b0b-c132-4c37-85b1-a83fa3f0d52b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="eff64b0b-c132-4c37-85b1-a83fa3f0d52b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7a3e82de-e1ed-4f02-8ab1-6ef5406137e3" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7a3e82de-e1ed-4f02-8ab1-6ef5406137e3" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7a3e82de-e1ed-4f02-8ab1-6ef5406137e3" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="22c9cec8-e0ab-4c9e-b62a-29158aec76d0" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="22c9cec8-e0ab-4c9e-b62a-29158aec76d0" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="dc175e3b-4d0b-40d1-8e8c-b16f36b13af2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="dc175e3b-4d0b-40d1-8e8c-b16f36b13af2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="167b7c44-4447-49b0-8e74-88551754173f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/OrderOrderTagsDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="167b7c44-4447-49b0-8e74-88551754173f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4c2ce237-6ad2-44f0-a115-5881ba8c1d4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4c2ce237-6ad2-44f0-a115-5881ba8c1d4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4c2ce237-6ad2-44f0-a115-5881ba8c1d4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderCommandOrderTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5143abc3-560d-419d-98c8-81a2d170f2ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderCommandOrderTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="5143abc3-560d-419d-98c8-81a2d170f2ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c5471d8f-ca36-4d2e-b755-a6ceb98a4c18" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c5471d8f-ca36-4d2e-b755-a6ceb98a4c18" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c5471d8f-ca36-4d2e-b755-a6ceb98a4c18" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0ed34d0a-5198-4bfd-acae-ec193f1c9130" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0ed34d0a-5198-4bfd-acae-ec193f1c9130" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParent/CreateParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0ed34d0a-5198-4bfd-acae-ec193f1c9130" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandChildrenDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fd89b1c7-d53b-4c71-bdf9-a9a213fe9284" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandChildrenDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="fd89b1c7-d53b-4c71-bdf9-a9a213fe9284" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="87b955d1-7d26-485a-b7fa-2f880bccae10" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="87b955d1-7d26-485a-b7fa-2f880bccae10" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cfaca4e5-d0e7-48cf-b3d5-638cdf628901" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentDetailsTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="cfaca4e5-d0e7-48cf-b3d5-638cdf628901" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentSubDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="45a2dd49-f36b-4344-b958-70937713be07" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/CreateParentCommandParentSubDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="45a2dd49-f36b-4344-b958-70937713be07" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="26759905-0c23-4734-acf7-fa82fad550bf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="26759905-0c23-4734-acf7-fa82fad550bf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/DeleteParent/DeleteParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="26759905-0c23-4734-acf7-fa82fad550bf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e543e8b1-9ed9-47f2-ba3a-28f7640814fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e543e8b1-9ed9-47f2-ba3a-28f7640814fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParentById/GetParentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e543e8b1-9ed9-47f2-ba3a-28f7640814fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7c2f5971-7be6-48eb-8496-e845e0d4d707" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7c2f5971-7be6-48eb-8496-e845e0d4d707" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/GetParents/GetParentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7c2f5971-7be6-48eb-8496-e845e0d4d707" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/ParentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="da7d915b-bcab-45f9-8d12-73380f2b8cf1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/ParentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="da7d915b-bcab-45f9-8d12-73380f2b8cf1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a2164dbe-ebe9-4b56-bff0-b4122484afb2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a2164dbe-ebe9-4b56-bff0-b4122484afb2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParent/UpdateParentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a2164dbe-ebe9-4b56-bff0-b4122484afb2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandChildrenDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9d6200e4-9428-4908-a336-f4a2013a90c1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandChildrenDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="9d6200e4-9428-4908-a336-f4a2013a90c1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b677b506-d067-4b2f-9e26-7649651236ed" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b677b506-d067-4b2f-9e26-7649651236ed" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsTagsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b21bfe7a-038f-418e-a8d1-476d9d58ff4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentDetailsTagsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b21bfe7a-038f-418e-a8d1-476d9d58ff4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentSubDetailsDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2bd7c670-c709-4eca-baae-103100b83086" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Parents/UpdateParentCommandParentSubDetailsDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="2bd7c670-c709-4eca-baae-103100b83086" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b86b9019-9354-4cbe-b2a8-8391903ef4dd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b86b9019-9354-4cbe-b2a8-8391903ef4dd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b86b9019-9354-4cbe-b2a8-8391903ef4dd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ebebee3a-5aff-4f2a-944e-d3125a520668" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ebebee3a-5aff-4f2a-944e-d3125a520668" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ebebee3a-5aff-4f2a-944e-d3125a520668" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7f6eb8c7-2479-4e67-b804-30fa3cdb6d96" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7f6eb8c7-2479-4e67-b804-30fa3cdb6d96" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7f6eb8c7-2479-4e67-b804-30fa3cdb6d96" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0468f7dc-40bc-4e80-bd4b-070548d58c35" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0468f7dc-40bc-4e80-bd4b-070548d58c35" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0468f7dc-40bc-4e80-bd4b-070548d58c35" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="954e91b2-bb49-4074-9326-a67d05701d6a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="954e91b2-bb49-4074-9326-a67d05701d6a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9e767707-8c1f-46fc-afb1-853834f53de1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9e767707-8c1f-46fc-afb1-853834f53de1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9e767707-8c1f-46fc-afb1-853834f53de1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8d627b45-e2f5-4703-ab62-f8dc71e40f32" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8d627b45-e2f5-4703-ab62-f8dc71e40f32" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/CreateSimpleOdata/CreateSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8d627b45-e2f5-4703-ab62-f8dc71e40f32" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4f890465-409a-4cdd-971b-bb6b51f89ff2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4f890465-409a-4cdd-971b-bb6b51f89ff2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/DeleteSimpleOdata/DeleteSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4f890465-409a-4cdd-971b-bb6b51f89ff2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="615a7f36-1051-4dfe-9cf1-86d6123530b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="615a7f36-1051-4dfe-9cf1-86d6123530b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdata/GetSimpleOdataQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="615a7f36-1051-4dfe-9cf1-86d6123530b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fc2af2ae-768c-4fb9-81eb-0840be91ee8c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fc2af2ae-768c-4fb9-81eb-0840be91ee8c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/GetSimpleOdataById/GetSimpleOdataByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fc2af2ae-768c-4fb9-81eb-0840be91ee8c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/SimpleOdataDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ef67db8d-096d-4947-a2a0-4c5887ec67de" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/SimpleOdataDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="ef67db8d-096d-4947-a2a0-4c5887ec67de" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9738b09f-c69a-4c3d-b0cb-0d6a71dd4fac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9738b09f-c69a-4c3d-b0cb-0d6a71dd4fac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Application/SimpleOdata/UpdateSimpleOdata/UpdateSimpleOdataCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9738b09f-c69a-4c3d-b0cb-0d6a71dd4fac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" elementId="568546e5-201f-4aa8-b6d4-7dbc99c2c969" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/AdvancedMappingCrud.Cosmos.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f3853c95-c817-43e2-bf36-aafb6221c7aa" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -289,263 +289,263 @@
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/EmbeddedChild.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/BasicOrderBy.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Child.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/EmbeddedParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ExplicitETag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/ProductItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/Tag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Parent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentDetails.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentDetailsTags.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentSubDetails.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/SimpleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/SimpleOdata.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Stock.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/StockDocument.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/OrderTags.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IBasicOrderByDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IEmbeddedChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IEmbeddedParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IExplicitETagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDetailsTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentSubDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ISimpleChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ISimpleOdataDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IStockDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IStockDocumentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/ICategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/IProductItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/ITagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IBasicOrderByRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/EmbeddedChild.cs" templateId="Intent.ValueObjects.ValueObject" elementId="bcaef3eb-1dc5-4444-acfd-9ddd83f52585" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/BasicOrderBy.cs" templateId="Intent.Entities.DomainEntity" elementId="ba238544-c312-43a9-8e6c-65010bd8d715" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Child.cs" templateId="Intent.Entities.DomainEntity" elementId="5a4fc4f5-0a2c-4a43-9a66-d558e961863c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="41461520-9a59-4626-b0e9-2926ac9540a4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/EmbeddedParent.cs" templateId="Intent.Entities.DomainEntity" elementId="56b8e8e8-e7a1-403c-bb38-6991f3505e76" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ExplicitETag.cs" templateId="Intent.Entities.DomainEntity" elementId="70f0a999-14c1-4507-af61-899454a66c1c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="5b4b56d9-34f1-4119-9074-aeb0acd8357c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/ProductItem.cs" templateId="Intent.Entities.DomainEntity" elementId="2c0377b2-30db-4496-b23d-f2dcbd7028ac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ManyToMany/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="9cbb06fa-01a2-442a-bd51-312f72b13829" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="40a608b5-7171-4e71-99b3-6bce641aa33b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="df8b665b-ecc0-47de-b754-60d3b35fdc4b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Parent.cs" templateId="Intent.Entities.DomainEntity" elementId="d0a1a195-c746-42f4-b069-2882a5f701c8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentDetails.cs" templateId="Intent.Entities.DomainEntity" elementId="038f0b5f-2733-4bc5-b2ab-eb773282091f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentDetailsTags.cs" templateId="Intent.Entities.DomainEntity" elementId="1838eb36-d150-47f0-8113-fd32b17bb70b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/ParentSubDetails.cs" templateId="Intent.Entities.DomainEntity" elementId="a2c524c4-6b6a-413c-ab51-6b18ee1d9fbd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="af9b5e7b-6122-4dc7-b0e9-412260df74b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/SimpleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="8f91838c-a846-4b97-8b2e-4fcea50f655c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/SimpleOdata.cs" templateId="Intent.Entities.DomainEntity" elementId="67c1fc69-6c78-4b42-a090-4b1c06e719ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/Stock.cs" templateId="Intent.Entities.DomainEntity" elementId="55fed8d6-495e-4f66-b173-7831c5f535e8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Entities/StockDocument.cs" templateId="Intent.Entities.DomainEntity" elementId="0a67a269-563c-4253-a396-bb7e90ef49ce" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="eee3c040-e9d7-44b1-8602-6ad78bf6db1c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/OrderTags.cs" templateId="Intent.ValueObjects.ValueObject" elementId="f0b94a07-ebce-47df-8aae-969790b3329a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="568546e5-201f-4aa8-b6d4-7dbc99c2c969" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IBasicOrderByDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="ba238544-c312-43a9-8e6c-65010bd8d715" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="5a4fc4f5-0a2c-4a43-9a66-d558e961863c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="41461520-9a59-4626-b0e9-2926ac9540a4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IEmbeddedChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="bcaef3eb-1dc5-4444-acfd-9ddd83f52585" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IEmbeddedParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="56b8e8e8-e7a1-403c-bb38-6991f3505e76" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IExplicitETagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="70f0a999-14c1-4507-af61-899454a66c1c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="40a608b5-7171-4e71-99b3-6bce641aa33b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="df8b665b-ecc0-47de-b754-60d3b35fdc4b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IOrderTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="f0b94a07-ebce-47df-8aae-969790b3329a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="038f0b5f-2733-4bc5-b2ab-eb773282091f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDetailsTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="1838eb36-d150-47f0-8113-fd32b17bb70b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="d0a1a195-c746-42f4-b069-2882a5f701c8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IParentSubDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="a2c524c4-6b6a-413c-ab51-6b18ee1d9fbd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="af9b5e7b-6122-4dc7-b0e9-412260df74b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ISimpleChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="8f91838c-a846-4b97-8b2e-4fcea50f655c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ISimpleOdataDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="67c1fc69-6c78-4b42-a090-4b1c06e719ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IStockDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="55fed8d6-495e-4f66-b173-7831c5f535e8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/IStockDocumentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="0a67a269-563c-4253-a396-bb7e90ef49ce" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/ICategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="5b4b56d9-34f1-4119-9074-aeb0acd8357c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/IProductItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="2c0377b2-30db-4496-b23d-f2dcbd7028ac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/Documents/ManyToMany/ITagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="9cbb06fa-01a2-442a-bd51-312f72b13829" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IBasicOrderByRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ba238544-c312-43a9-8e6c-65010bd8d715" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ICustomRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IEmbeddedParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IExplicitETagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ICustomRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" elementId="d79899c9-6cea-44e6-b44d-7f5db5b74548" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="41461520-9a59-4626-b0e9-2926ac9540a4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IEmbeddedParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="56b8e8e8-e7a1-403c-bb38-6991f3505e76" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IExplicitETagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="70f0a999-14c1-4507-af61-899454a66c1c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="40a608b5-7171-4e71-99b3-6bce641aa33b" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d0a1a195-c746-42f4-b069-2882a5f701c8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="af9b5e7b-6122-4dc7-b0e9-412260df74b5" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ISimpleOdataRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IStockDocumentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IStockRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/IProductItemRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ISimpleOdataRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="67c1fc69-6c78-4b42-a090-4b1c06e719ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IStockDocumentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0a67a269-563c-4253-a396-bb7e90ef49ce" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/IStockRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="55fed8d6-495e-4f66-b173-7831c5f535e8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5b4b56d9-34f1-4119-9074-aeb0acd8357c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/IProductItemRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2c0377b2-30db-4496-b23d-f2dcbd7028ac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/Repositories/ManyToMany/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9cbb06fa-01a2-442a-bd51-312f72b13829" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/AdvancedMappingCrud.Cosmos.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/AdvancedMappingCrud.Cosmos.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d4eeffac-8fb8-4bb3-a1b2-235ce87f7be2" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/BasicOrderByDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/EmbeddedChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/EmbeddedParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ExplicitETagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="568546e5-201f-4aa8-b6d4-7dbc99c2c969" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/BasicOrderByDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="ba238544-c312-43a9-8e6c-65010bd8d715" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="5a4fc4f5-0a2c-4a43-9a66-d558e961863c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="41461520-9a59-4626-b0e9-2926ac9540a4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/EmbeddedChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="bcaef3eb-1dc5-4444-acfd-9ddd83f52585" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/EmbeddedParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="56b8e8e8-e7a1-403c-bb38-6991f3505e76" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ExplicitETagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="70f0a999-14c1-4507-af61-899454a66c1c" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/CategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/ProductItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/TagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDetailsTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentSubDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/CategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="5b4b56d9-34f1-4119-9074-aeb0acd8357c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/ProductItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="2c0377b2-30db-4496-b23d-f2dcbd7028ac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ManyToMany/TagDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="9cbb06fa-01a2-442a-bd51-312f72b13829" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="40a608b5-7171-4e71-99b3-6bce641aa33b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="df8b665b-ecc0-47de-b754-60d3b35fdc4b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/OrderTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="f0b94a07-ebce-47df-8aae-969790b3329a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="038f0b5f-2733-4bc5-b2ab-eb773282091f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDetailsTagsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="1838eb36-d150-47f0-8113-fd32b17bb70b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="d0a1a195-c746-42f4-b069-2882a5f701c8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ParentSubDetailsDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="a2c524c4-6b6a-413c-ab51-6b18ee1d9fbd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="af9b5e7b-6122-4dc7-b0e9-412260df74b5" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/ReflectionHelper.cs" templateId="Intent.CosmosDB.ReflectionHelper" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/SimpleChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/SimpleOdataDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/StockDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/StockDocumentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/SimpleChildDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="8f91838c-a846-4b97-8b2e-4fcea50f655c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/SimpleOdataDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="67c1fc69-6c78-4b42-a090-4b1c06e719ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/StockDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="55fed8d6-495e-4f66-b173-7831c5f535e8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/StockDocumentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="0a67a269-563c-4253-a396-bb7e90ef49ce" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/BasicOrderByCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/BasicOrderByCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="ba238544-c312-43a9-8e6c-65010bd8d715" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CustomRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/EmbeddedParentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ExplicitETagCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/CategoryCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/ProductItemCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/TagCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ParentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/SimpleOdataCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/StockCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/StockDocumentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CustomRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" elementId="d79899c9-6cea-44e6-b44d-7f5db5b74548" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="41461520-9a59-4626-b0e9-2926ac9540a4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/EmbeddedParentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="56b8e8e8-e7a1-403c-bb38-6991f3505e76" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ExplicitETagCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="70f0a999-14c1-4507-af61-899454a66c1c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/CategoryCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="5b4b56d9-34f1-4119-9074-aeb0acd8357c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/ProductItemCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="2c0377b2-30db-4496-b23d-f2dcbd7028ac" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ManyToMany/TagCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="9cbb06fa-01a2-442a-bd51-312f72b13829" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="40a608b5-7171-4e71-99b3-6bce641aa33b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ParentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="d0a1a195-c746-42f4-b069-2882a5f701c8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="af9b5e7b-6122-4dc7-b0e9-412260df74b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/SimpleOdataCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="67c1fc69-6c78-4b42-a090-4b1c06e719ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/StockCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="55fed8d6-495e-4f66-b173-7831c5f535e8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Repositories/StockDocumentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="0a67a269-563c-4253-a396-bb7e90ef49ce" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/AdvancedMappingCrud.Cosmos.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/AdvancedMappingCrud.Cosmos.Tests.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f6c2ba26-f45b-416d-9e71-86ab3a6b1be7" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/BaseIntegrationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.BaseIntegrationTest" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/ContainerCosmosClientProvider.cs" templateId="Intent.AspNetCore.IntegrationTesting.ContainerCosmosClientProvider" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/CosmosContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.CosmosContainerFixture" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/GlobalUsings.cs" templateId="Intent.Modules.AspNetCore.IntegrationTesting.Templates.StaticContentTemplateRegistrations.StaticFilesStaticContentTemplateRegistration" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/BasicOrderBies/BasicOrderBiesHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/BasicOrderBies/IBasicOrderBiesService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Concurrency/ConcurrencyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Concurrency/IConcurrencyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ExplicitETags/ExplicitETagsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ExplicitETags/IExplicitETagsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/BasicOrderBies/BasicOrderBiesHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="bb505216-6a5f-4ae6-8872-1118f716f7f9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/BasicOrderBies/IBasicOrderBiesService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="bb505216-6a5f-4ae6-8872-1118f716f7f9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Concurrency/ConcurrencyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="eb7f7fa2-29f6-42b1-9b59-88375dd585ae" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Concurrency/IConcurrencyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="eb7f7fa2-29f6-42b1-9b59-88375dd585ae" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Customers/CustomersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="a40b89e9-1e83-4f3a-8366-0068e9ea1958" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Customers/ICustomersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="a40b89e9-1e83-4f3a-8366-0068e9ea1958" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ExplicitETags/ExplicitETagsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="d739bee4-ce9a-4c71-8524-4dbe1593caaf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ExplicitETags/IExplicitETagsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="d739bee4-ce9a-4c71-8524-4dbe1593caaf" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/HttpClientRequestException.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClientRequestException" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/JsonResponse.cs" templateId="Intent.AspNetCore.IntegrationTesting.JsonResponse" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/IManyToManyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/IProductItemService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/ManyToManyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/ProductItemServiceHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Parents/IParentsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Parents/ParentsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/IManyToManyService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="07561480-c563-4062-b3a2-b2ade7f12c44" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/IProductItemService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="38127a9e-39ac-4dfb-b7aa-f5b093299a60" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/ManyToManyHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="07561480-c563-4062-b3a2-b2ade7f12c44" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ManyToMany/ProductItemServiceHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="38127a9e-39ac-4dfb-b7aa-f5b093299a60" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Orders/IOrdersService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="c5c7590b-668d-4237-9ad4-a2df580080b2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Orders/OrdersHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="c5c7590b-668d-4237-9ad4-a2df580080b2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Parents/IParentsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="4e95f4ca-d8e9-4937-b571-7656334af32d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Parents/ParentsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="4e95f4ca-d8e9-4937-b571-7656334af32d" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/ProblemDetailsWithErrors.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProblemDetailsWithErrors" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/SimpleOdata/ISimpleOdataService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/SimpleOdata/SimpleOdataHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Products/IProductsService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="a8729734-3d09-4e83-86cb-220ac8910248" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/Products/ProductsHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="a8729734-3d09-4e83-86cb-220ac8910248" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/SimpleOdata/ISimpleOdataService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="fce94966-2afc-4bfa-b7cb-8abb7f54905c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/HttpClients/SimpleOdata/SimpleOdataHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="fce94966-2afc-4bfa-b7cb-8abb7f54905c" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/IntegrationTestWebAppFactory.cs" templateId="Intent.AspNetCore.IntegrationTesting.IntegrationTestWebAppFactory" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/OrderStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/OrderStatus.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" elementId="eee3c040-e9d7-44b1-8602-6ad78bf6db1c" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/PopulateIdsSpecimenBuilder.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.PopulateIdsSpecimenBuilder" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/BasicOrderByDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/CreateBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/DeleteBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/GetBasicOrderByByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/GetBasicOrderByQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/UpdateBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CustomerAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/FindCustomerByNameOrSurnameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/FindCustomerByNameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersLinqQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersPagedFilteredQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersPagedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/CreateExplicitETagCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/ExplicitETagDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/GetExplicitETagByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/UpdateExplicitETagCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/DeleteOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderCommandOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandChildrenDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentDetailsTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentSubDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/DeleteParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/GetParentByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/GetParentsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/ParentDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandChildrenDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentDetailsTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentSubDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/CreateSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/DeleteSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/GetSimpleOdataByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/GetSimpleOdataQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/SimpleOdataDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/UpdateSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/BasicOrderByDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0f68f133-909a-4c65-8d6d-6f3493fc9eda" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/CreateBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="eb40429b-4804-45ad-97c5-21e3bd5d75a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/DeleteBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="6145dab3-d2c0-4b52-9fd1-a8c3c951666c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/GetBasicOrderByByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="f53f3574-2190-4437-8f3d-7ce8e15c33ea" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/GetBasicOrderByQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7859b2cd-726c-4600-bb8d-82f186bdcee4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/BasicOrderBies/UpdateBasicOrderByCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="6cfddee6-f7c8-437e-a21b-e2603f933639" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="15993c7a-81ca-444f-a754-70f5b6220ce9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CreateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="8d1b2d5e-92bb-4a86-b610-d7fbf94a937d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CustomerAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="23cf2587-c715-479d-88f9-36209075000a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/CustomerDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="2da1a373-c3b3-47d1-b203-5d53e2c0628c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/DeleteCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="207fc1e7-10e2-4f31-9671-ef2c98306c49" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/FindCustomerByNameOrSurnameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="59027c95-28c7-4012-bf97-5b301e23d8fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/FindCustomerByNameQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="068f65de-3c4a-47b5-9adc-76946b204372" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomerByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="be81e3f5-693e-415e-8242-5c2812791579" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersLinqQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="c0652db6-5aab-463c-9f1e-29453ffbbd82" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersPagedFilteredQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7539897e-1f89-47f1-a01f-d3d1308106b1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersPagedQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="c9e6d676-0a31-4177-9d15-97c992c4dce5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/GetCustomersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="399237ee-9bcf-4102-84be-bad1f945e6fd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Customers/UpdateCustomerCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="fbc46db2-f2b4-4e0f-b28b-c53e643efb13" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/CreateExplicitETagCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="8acab6b3-9b05-4dc9-ac2b-c868221cfc09" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/ExplicitETagDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="282f360c-1c5d-443f-a505-5b662ec98e7b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/GetExplicitETagByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="3a0276f4-621c-4eda-a6b7-2830efe0343a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ExplicitETags/UpdateExplicitETagCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="964f72f6-6eff-495c-84a9-8017b11c7184" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4ac145ac-84e1-4a59-9faa-9da33e444e66" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/CreateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4d9d965c-9a26-4087-8e16-62f8971320d8" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="048fca1b-7366-4bfe-83da-efe8be46940b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/ManyToMany/UpdateProductItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="8d760645-a309-4c56-9c9b-d824ff548e84" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="3b9af875-1b2b-4771-8ebb-bc6df395cdcb" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderItemsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="81eff4f9-6f04-44b4-8d67-a613e66939ba" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderCommandOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="087e4df3-c7fa-4176-86cc-68d2f9a25e86" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/CreateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="3cd02d1b-5fe8-44ed-99ad-b6432a63e822" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/DeleteOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="71a49715-7ffe-45c4-a0f5-bdf749e71a2f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/DeleteOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="28127f97-206f-47b3-8bee-45cf1d32a8d5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b2de6da6-4269-4016-9443-7490b70ae662" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="ad5a1005-da19-4fc8-90c8-b46b9156e87a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrderOrderItemsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="eff64b0b-c132-4c37-85b1-a83fa3f0d52b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/GetOrdersQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7a3e82de-e1ed-4f02-8ab1-6ef5406137e3" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="22c9cec8-e0ab-4c9e-b62a-29158aec76d0" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderOrderItemDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="dc175e3b-4d0b-40d1-8e8c-b16f36b13af2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/OrderOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="167b7c44-4447-49b0-8e74-88551754173f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4c2ce237-6ad2-44f0-a115-5881ba8c1d4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderCommandOrderTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5143abc3-560d-419d-98c8-81a2d170f2ec" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Orders/UpdateOrderOrderItemCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="c5471d8f-ca36-4d2e-b755-a6ceb98a4c18" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" elementId="9204e067-bdc8-45e7-8970-8a833fdc5253" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0ed34d0a-5198-4bfd-acae-ec193f1c9130" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandChildrenDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="fd89b1c7-d53b-4c71-bdf9-a9a213fe9284" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="87b955d1-7d26-485a-b7fa-2f880bccae10" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentDetailsTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="cfaca4e5-d0e7-48cf-b3d5-638cdf628901" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/CreateParentCommandParentSubDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="45a2dd49-f36b-4344-b958-70937713be07" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/DeleteParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="26759905-0c23-4734-acf7-fa82fad550bf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/GetParentByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="e543e8b1-9ed9-47f2-ba3a-28f7640814fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/GetParentsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7c2f5971-7be6-48eb-8496-e845e0d4d707" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/ParentDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="da7d915b-bcab-45f9-8d12-73380f2b8cf1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="a2164dbe-ebe9-4b56-bff0-b4122484afb2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandChildrenDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9d6200e4-9428-4908-a336-f4a2013a90c1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b677b506-d067-4b2f-9e26-7649651236ed" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentDetailsTagsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b21bfe7a-038f-418e-a8d1-476d9d58ff4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Parents/UpdateParentCommandParentSubDetailsDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="2bd7c670-c709-4eca-baae-103100b83086" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/CreateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b86b9019-9354-4cbe-b2a8-8391903ef4dd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/DeleteProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="ebebee3a-5aff-4f2a-944e-d3125a520668" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/GetProductByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="7f6eb8c7-2479-4e67-b804-30fa3cdb6d96" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/GetProductsQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0468f7dc-40bc-4e80-bd4b-070548d58c35" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/ProductDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="954e91b2-bb49-4074-9326-a67d05701d6a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/Products/UpdateProductCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9e767707-8c1f-46fc-afb1-853834f53de1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/CreateSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="8d627b45-e2f5-4703-ab62-f8dc71e40f32" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/DeleteSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4f890465-409a-4cdd-971b-bb6b51f89ff2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/GetSimpleOdataByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="fc2af2ae-768c-4fb9-81eb-0840be91ee8c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/GetSimpleOdataQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="615a7f36-1051-4dfe-9cf1-86d6123530b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/SimpleOdataDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="ef67db8d-096d-4947-a2a0-4c5887ec67de" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Services/SimpleOdata/UpdateSimpleOdataCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="9738b09f-c69a-4c3d-b0cb-0d6a71dd4fac" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/SharedContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.SharedContainerFixture" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/TestDataFactory.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.TestDataFactory" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/CreateBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/DeleteBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/GetBasicOrderByByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/GetBasicOrderByTests.cs" deviationsHash="234FF2F1625108739CC88D2DAD933CAAA3E4B9D22BFCF55ABA2E0D7367B6D933" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/UpdateBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTestTests.cs" deviationsHash="F739E4FCA29BC5E235BA80FE3240A8F8109AD4003374F1084E572790C340E3FC" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/FindCustomerByNameOrSurnameTests.cs" deviationsHash="29E9F2CE0436A1FB5BE20C54360E043048E9DCD2C657B67CC05D8D581152493A" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/FindCustomerByNameTests.cs" deviationsHash="988B8DD94523B7E14EAB42BEF7E28E9A0968CFB7205685922A72B4337B151085" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersLinqTests.cs" deviationsHash="B7D1BEDE4FC9F98720292E14AA38B886AC9E18B4D21E6DA837830792494595E1" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedFilteredTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedTests.cs" deviationsHash="9B43C30A95B0CDF9F632A33A6FA1B4DE9AFB301BFD5064D13F755578727BAAC0" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/CreateExplicitETagTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/GetExplicitETagByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/UpdateExplicitETagTests.cs" deviationsHash="372648361FB79DB20A7ED2F3F5381D98A00CEE608495AE334F2C86DAB0CBF70B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ManyToMany/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ManyToMany/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/CreateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/DeleteOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/UpdateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/CreateParentTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/DeleteParentTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/GetParentByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/GetParentsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/UpdateParentTests.cs" deviationsHash="535B20C44F8D5188DBC3EBF8A29D03519F77B574B4329BE2C120F0D0101255F5" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ProductItemService/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ProductItemService/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/CreateSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/DeleteSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/GetSimpleOdataByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/GetSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/UpdateSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/CreateBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="eb40429b-4804-45ad-97c5-21e3bd5d75a6" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/DeleteBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="6145dab3-d2c0-4b52-9fd1-a8c3c951666c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/GetBasicOrderByByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="f53f3574-2190-4437-8f3d-7ce8e15c33ea" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/GetBasicOrderByTests.cs" deviationsHash="234FF2F1625108739CC88D2DAD933CAAA3E4B9D22BFCF55ABA2E0D7367B6D933" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7859b2cd-726c-4600-bb8d-82f186bdcee4" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/BasicOrderBies/UpdateBasicOrderByTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="6cfddee6-f7c8-437e-a21b-e2603f933639" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Concurrency/UpdateEntityAfterEtagWasChangedByPreviousOperationTestTests.cs" deviationsHash="F739E4FCA29BC5E235BA80FE3240A8F8109AD4003374F1084E572790C340E3FC" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="15993c7a-81ca-444f-a754-70f5b6220ce9" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/CreateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="8d1b2d5e-92bb-4a86-b610-d7fbf94a937d" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/DeleteCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="207fc1e7-10e2-4f31-9671-ef2c98306c49" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/FindCustomerByNameOrSurnameTests.cs" deviationsHash="29E9F2CE0436A1FB5BE20C54360E043048E9DCD2C657B67CC05D8D581152493A" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="59027c95-28c7-4012-bf97-5b301e23d8fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/FindCustomerByNameTests.cs" deviationsHash="988B8DD94523B7E14EAB42BEF7E28E9A0968CFB7205685922A72B4337B151085" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="068f65de-3c4a-47b5-9adc-76946b204372" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomerByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="be81e3f5-693e-415e-8242-5c2812791579" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersLinqTests.cs" deviationsHash="B7D1BEDE4FC9F98720292E14AA38B886AC9E18B4D21E6DA837830792494595E1" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c0652db6-5aab-463c-9f1e-29453ffbbd82" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedFilteredTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7539897e-1f89-47f1-a01f-d3d1308106b1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersPagedTests.cs" deviationsHash="9B43C30A95B0CDF9F632A33A6FA1B4DE9AFB301BFD5064D13F755578727BAAC0" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c9e6d676-0a31-4177-9d15-97c992c4dce5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/GetCustomersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="399237ee-9bcf-4102-84be-bad1f945e6fd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Customers/UpdateCustomerTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="fbc46db2-f2b4-4e0f-b28b-c53e643efb13" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/CreateExplicitETagTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="8acab6b3-9b05-4dc9-ac2b-c868221cfc09" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/GetExplicitETagByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="3a0276f4-621c-4eda-a6b7-2830efe0343a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ExplicitETags/UpdateExplicitETagTests.cs" deviationsHash="372648361FB79DB20A7ED2F3F5381D98A00CEE608495AE334F2C86DAB0CBF70B" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="964f72f6-6eff-495c-84a9-8017b11c7184" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ManyToMany/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4ac145ac-84e1-4a59-9faa-9da33e444e66" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ManyToMany/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="048fca1b-7366-4bfe-83da-efe8be46940b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/CreateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="3cd02d1b-5fe8-44ed-99ad-b6432a63e822" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/CreateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="3b9af875-1b2b-4771-8ebb-bc6df395cdcb" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/DeleteOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="28127f97-206f-47b3-8bee-45cf1d32a8d5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/DeleteOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="71a49715-7ffe-45c4-a0f5-bdf749e71a2f" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="b2de6da6-4269-4016-9443-7490b70ae662" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="ad5a1005-da19-4fc8-90c8-b46b9156e87a" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrderOrderItemsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="eff64b0b-c132-4c37-85b1-a83fa3f0d52b" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/GetOrdersTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7a3e82de-e1ed-4f02-8ab1-6ef5406137e3" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/UpdateOrderOrderItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c5471d8f-ca36-4d2e-b755-a6ceb98a4c18" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Orders/UpdateOrderTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4c2ce237-6ad2-44f0-a115-5881ba8c1d4c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/CreateParentTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0ed34d0a-5198-4bfd-acae-ec193f1c9130" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/DeleteParentTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="26759905-0c23-4734-acf7-fa82fad550bf" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/GetParentByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="e543e8b1-9ed9-47f2-ba3a-28f7640814fc" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/GetParentsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7c2f5971-7be6-48eb-8496-e845e0d4d707" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Parents/UpdateParentTests.cs" deviationsHash="535B20C44F8D5188DBC3EBF8A29D03519F77B574B4329BE2C120F0D0101255F5" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="a2164dbe-ebe9-4b56-bff0-b4122484afb2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ProductItemService/CreateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0fa66542-718e-4922-933c-ec7b26467569" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/ProductItemService/UpdateProductItemTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="c06c44e6-d3dd-478e-a243-e381844670f2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/CreateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="b86b9019-9354-4cbe-b2a8-8391903ef4dd" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/DeleteProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="ebebee3a-5aff-4f2a-944e-d3125a520668" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/GetProductByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="7f6eb8c7-2479-4e67-b804-30fa3cdb6d96" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/GetProductsTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0468f7dc-40bc-4e80-bd4b-070548d58c35" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/Products/UpdateProductTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="9e767707-8c1f-46fc-afb1-853834f53de1" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/CreateSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="8d627b45-e2f5-4703-ab62-f8dc71e40f32" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/DeleteSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4f890465-409a-4cdd-971b-bb6b51f89ff2" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/GetSimpleOdataByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="fc2af2ae-768c-4fb9-81eb-0840be91ee8c" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/GetSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="615a7f36-1051-4dfe-9cf1-86d6123530b5" />
+  <file path="AdvancedMappingCrud.Cosmos.Tests.IntegrationTests/Tests/SimpleOdata/UpdateSimpleOdataTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="9738b09f-c69a-4c3d-b0cb-0d6a71dd4fac" />
   <file path="AdvancedMappingCrud.Cosmos.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

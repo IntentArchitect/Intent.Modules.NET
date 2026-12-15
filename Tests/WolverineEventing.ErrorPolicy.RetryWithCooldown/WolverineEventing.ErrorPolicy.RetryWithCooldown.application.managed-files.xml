@@ -7,14 +7,14 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="3b4799d9-0c57-4f76-9217-5c87532e8402" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="f9c24fc2-eb9c-438c-bc13-936008690086" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,9 +23,9 @@
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/WolverineEventing.ErrorPolicy.RetryWithCooldown.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.UnitTests/WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/WolverineEventing.ErrorPolicy.RetryWithCooldown.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="085e85d3-bc23-4a89-838d-aaf471764dca" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.UnitTests/WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f6ac022e-ca2f-4a90-b7c2-64a9cb96680c" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -50,12 +50,12 @@
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="D83E79C39545AAE479641BE734E6C1BEC91A73A6061328EEE57B9142BA4AFF12" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/IntegrationEvents/EventHandlers/OrderCreatedEventHandler.cs" deviationsHash="D83E79C39545AAE479641BE734E6C1BEC91A73A6061328EEE57B9142BA4AFF12" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="3ad7371d-8acf-4ddd-8a63-93b7a187c612" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ecc0b03c-7e81-49c7-b2ab-d0f197107600" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="bc840d91-6f57-4514-92b6-fe4325118946" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="bc840d91-6f57-4514-92b6-fe4325118946" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="bc840d91-6f57-4514-92b6-fe4325118946" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Application/WolverineEventing.ErrorPolicy.RetryWithCooldown.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5573bb51-c4d3-4dd1-8f70-0da1d4813d8c" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
@@ -64,14 +64,14 @@
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain/WolverineEventing.ErrorPolicy.RetryWithCooldown.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f746f2e4-86b3-43cf-868d-1a53d3d1709a" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Configuration/WolverineConfiguration.cs" templateId="Intent.Wolverine.Common.WolverineConfiguration" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Eventing/WolverineIntegrationEventMiddleware.cs" templateId="Intent.Eventing.Wolverine.WolverineIntegrationEventMiddleware" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Eventing/WolverineMessageBus.cs" templateId="Intent.Eventing.Wolverine.WolverineMessageBus" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure/WolverineEventing.ErrorPolicy.RetryWithCooldown.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7c5b3505-4596-47b8-bf1f-e98c97700f82" />
   <file path="WolverineEventing.ErrorPolicy.RetryWithCooldown.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

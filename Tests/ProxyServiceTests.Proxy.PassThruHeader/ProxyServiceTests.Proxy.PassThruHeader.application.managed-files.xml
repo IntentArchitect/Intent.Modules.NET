@@ -12,11 +12,11 @@
   <file path="ProxyServiceTests.Proxy.PTH.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/ClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/DeleteAccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/DeleteClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/FileController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b329a494-73a4-42df-b1d4-43d89d01b676" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/ClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="4acc76f5-0df9-4247-8486-6eb19637302d" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/DeleteAccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8472cade-28b1-4afc-bec1-6ec8d70d6fd8" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/DeleteClientsServicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="a10ad459-d770-4456-ba30-43d35a06f70c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/FileController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8df6ca1f-6027-408d-bf39-c449d9a9b050" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/FileTransfer/BinaryContentAttribute.cs" templateId="Intent.AspNetCore.Controllers.BinaryContentAttribute" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
@@ -27,30 +27,30 @@
   <file path="ProxyServiceTests.Proxy.PTH.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/ProxyServiceTests.Proxy.PTH.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/ProxyServiceTests.Proxy.PTH.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cd55fa04-d785-460b-84e5-2fad89af8ddb" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="ProxyServiceTests.Proxy.PTH.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="ProxyServiceTests.Proxy.PTH.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="ProxyServiceTests.Proxy.PTH.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7eacf686-11ae-407a-baf1-642cdc09c44c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="7eacf686-11ae-407a-baf1-642cdc09c44c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="38b4509f-6feb-4190-9e31-f941a77f572b" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/CreateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="38b4509f-6feb-4190-9e31-f941a77f572b" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountCommand.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2d63fd3f-f98d-4062-b8d1-c967ffe241cd" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountCommandValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="2d63fd3f-f98d-4062-b8d1-c967ffe241cd" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="dd8b402a-02e0-4074-801c-88385c6fed81" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/AccountsServices/UpdateAccountMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="dd8b402a-02e0-4074-801c-88385c6fed81" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3c54fdbd-b333-4680-b100-dc1ef4ed7b2c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3c54fdbd-b333-4680-b100-dc1ef4ed7b2c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3c54fdbd-b333-4680-b100-dc1ef4ed7b2c" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fc7469e0-a406-4af5-a526-34f7fa563620" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fc7469e0-a406-4af5-a526-34f7fa563620" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClientById/FindClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fc7469e0-a406-4af5-a526-34f7fa563620" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f60475d2-0803-4523-970e-ca6d1593c587" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f60475d2-0803-4523-970e-ca6d1593c587" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/FindClients/FindClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f60475d2-0803-4523-970e-ca6d1593c587" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b5e9ecc3-5cd3-4635-ba29-6d2184dbe512" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b5e9ecc3-5cd3-4635-ba29-6d2184dbe512" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ClientsServices/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b5e9ecc3-5cd3-4635-ba29-6d2184dbe512" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -76,55 +76,55 @@
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="87533f07-2eb3-43ec-a836-d4f16f4b93ac" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="87533f07-2eb3-43ec-a836-d4f16f4b93ac" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/DeleteClientsServices/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="87533f07-2eb3-43ec-a836-d4f16f4b93ac" />
   <file path="ProxyServiceTests.Proxy.PTH.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/Implementation/AccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/Implementation/DeleteAccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Domain/Currency.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/File/FileUploadCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IDeleteClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IFileService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/Interfaces/IAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/Interfaces/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="ProxyServiceTests.Proxy.PTH.Application/ProxyServiceTests.Proxy.PTH.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="88f2e76b-ee77-4f33-9efc-bbd14b8b3f8d" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="88f2e76b-ee77-4f33-9efc-bbd14b8b3f8d" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/File/FileUpload/FileUploadCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="88f2e76b-ee77-4f33-9efc-bbd14b8b3f8d" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/Implementation/AccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="b329a494-73a4-42df-b1d4-43d89d01b676" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/Implementation/DeleteAccountsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="8472cade-28b1-4afc-bec1-6ec8d70d6fd8" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Domain/Currency.cs" templateId="Intent.Application.Contracts.Clients.EnumContract" elementId="eaeeeff2-761e-4ec8-9298-d63eff296f64" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="11751db8-d268-4e68-9407-4a3bbde142ce" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/AccountDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="b35cef2a-b80a-4a5c-9cf4-015d80e92f52" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="17474e7d-6631-495d-a0aa-ba048b114453" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/CreateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="83e907f2-ebee-40ac-b438-47f2b04cf29f" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="b65cd6fd-9eac-4f8b-b0b4-97a00bf69e38" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Accounts/UpdateAccountMoneyDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="f0c9738d-0270-4f9d-8f92-c3a3f36a06c5" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientCreateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="8d11b072-9c6c-45be-981f-4e467df3897b" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="5a91102f-9206-4dfd-8f65-c02cf4b29080" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/Clients/ClientUpdateDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="3d5121d7-70ae-4812-9bbb-e82f81956739" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/Contracts/OriginalServices/Services/File/FileUploadCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="c332c382-fee8-45a9-b946-7ca164155a01" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="0071dfa3-d943-46e2-b8b2-6169060e3dd8" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="0fd7d558-631c-4cee-a410-c13d77c22331" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="d365a3d5-e3a5-4b91-a16b-de559f40fac3" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IDeleteClientsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="3560edc8-0de2-4510-a4aa-08d3bb543eb6" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/IntegrationServices/IFileService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="d5e9cd30-4437-4c69-9fdf-5ee5936f3634" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/Interfaces/IAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="b329a494-73a4-42df-b1d4-43d89d01b676" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/Interfaces/IDeleteAccountsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="8472cade-28b1-4afc-bec1-6ec8d70d6fd8" />
+  <file path="ProxyServiceTests.Proxy.PTH.Application/ProxyServiceTests.Proxy.PTH.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3741f823-7755-468d-8830-87bdfc8e9b06" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="ProxyServiceTests.Proxy.PTH.Domain/ProxyServiceTests.Proxy.PTH.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.PTH.Domain/ProxyServiceTests.Proxy.PTH.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="26732266-f366-4b2c-a045-82e044c57d8b" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="ProxyServiceTests.Proxy.PTH.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/AccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/ClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/DeleteAccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/DeleteClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/FileServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/AccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="0071dfa3-d943-46e2-b8b2-6169060e3dd8" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/ClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="0fd7d558-631c-4cee-a410-c13d77c22331" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/DeleteAccountsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="d365a3d5-e3a5-4b91-a16b-de559f40fac3" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/DeleteClientsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="3560edc8-0de2-4510-a4aa-08d3bb543eb6" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/FileServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="d5e9cd30-4437-4c69-9fdf-5ee5936f3634" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Integration.HttpClients.HttpClientHeaderHandlerTemplate" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/ProxyServiceTests.Proxy.PTH.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/ProxyServiceTests.Proxy.PTH.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fe688d06-442e-4f24-9aef-8d3f1c3ddbe8" />
   <file path="ProxyServiceTests.Proxy.PTH.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="ProxyServiceTests.Proxy.PTH.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -6,15 +6,15 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="CleanArchitecture.QueueStorage.Api/CleanArchitecture.QueueStorage.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="fb872551-1c17-44e0-b43d-b7d97302eb82" />
+  <file path="CleanArchitecture.QueueStorage.Api/CleanArchitecture.QueueStorage.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="26da8983-8b9d-4511-8871-ae7315bac3ac" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.QueueStorage.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CleanArchitecture.QueueStorage.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CleanArchitecture.QueueStorage.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d8b99360-08c6-46a1-9638-40710d74e209" />
   <file path="CleanArchitecture.QueueStorage.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="CleanArchitecture.QueueStorage.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CleanArchitecture.QueueStorage.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -24,9 +24,9 @@
   <file path="CleanArchitecture.QueueStorage.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="CleanArchitecture.QueueStorage.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.QueueStorage.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="CleanArchitecture.QueueStorage.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CleanArchitecture.QueueStorage.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CleanArchitecture.QueueStorage.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="CleanArchitecture.QueueStorage.Application/CleanArchitecture.QueueStorage.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.QueueStorage.Application/CleanArchitecture.QueueStorage.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0e88941a-e9ad-4b5a-b7b9-1a007955bbc0" />
   <file path="CleanArchitecture.QueueStorage.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.QueueStorage.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.QueueStorage.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -50,39 +50,39 @@
   <file path="CleanArchitecture.QueueStorage.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CleanArchitecture.QueueStorage.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.QueueStorage.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.QueueStorage.Application/IntegrationCommands/CreateProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="CleanArchitecture.QueueStorage.Application/IntegrationCommands/CreateStockForProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/EventHandlers/CreateStockForProductCommandHandler.cs" deviationsHash="F3DC86F2E49B924323D565972F1B35EF10B8C5E305CC2C0EA8D2899E6233F497" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/EventHandlers/ProductCreatedEventHandler.cs" deviationsHash="DB4B299D9C181B193297D60F2AB2611C9BC06EBC89AA1C2343AF0C589A82E6B8" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/ProductCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="CleanArchitecture.QueueStorage.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CleanArchitecture.QueueStorage.Domain/CleanArchitecture.QueueStorage.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.QueueStorage.Application/IntegrationCommands/CreateProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="774101d4-168d-46bd-ae28-b52fc16651e5" />
+  <file path="CleanArchitecture.QueueStorage.Application/IntegrationCommands/CreateStockForProductCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="e3b07a3b-b6f3-44dd-8d68-707a4241ec6c" />
+  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/EventHandlers/CreateStockForProductCommandHandler.cs" deviationsHash="F3DC86F2E49B924323D565972F1B35EF10B8C5E305CC2C0EA8D2899E6233F497" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="0cf8eb47-836a-488a-befe-832160c19e8c" />
+  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/EventHandlers/ProductCreatedEventHandler.cs" deviationsHash="DB4B299D9C181B193297D60F2AB2611C9BC06EBC89AA1C2343AF0C589A82E6B8" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="6d1546f9-a8e4-43e1-8255-08ac9e7cca18" />
+  <file path="CleanArchitecture.QueueStorage.Application/IntegrationEvents/ProductCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ba7ce53b-48ee-473b-9824-5baa95e439c5" />
+  <file path="CleanArchitecture.QueueStorage.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="50d51af0-0765-4732-855a-ef862c91e73c" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="961b2bc7-e91d-473e-bb5f-5d9d433c525a" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="961b2bc7-e91d-473e-bb5f-5d9d433c525a" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="961b2bc7-e91d-473e-bb5f-5d9d433c525a" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="3c297b12-3ef4-4be1-8914-555bb7a3e1ea" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="3c297b12-3ef4-4be1-8914-555bb7a3e1ea" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="3c297b12-3ef4-4be1-8914-555bb7a3e1ea" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1a588eab-8b54-4a7c-b875-920a2b8ec562" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="1a588eab-8b54-4a7c-b875-920a2b8ec562" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1a588eab-8b54-4a7c-b875-920a2b8ec562" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3c532039-8d1c-4b71-91a1-c7350225503f" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3c532039-8d1c-4b71-91a1-c7350225503f" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3c532039-8d1c-4b71-91a1-c7350225503f" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="50d51af0-0765-4732-855a-ef862c91e73c" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="dec7e8ed-e633-4c7e-9735-42ec017503df" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="dec7e8ed-e633-4c7e-9735-42ec017503df" />
+  <file path="CleanArchitecture.QueueStorage.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="dec7e8ed-e633-4c7e-9735-42ec017503df" />
+  <file path="CleanArchitecture.QueueStorage.Domain/CleanArchitecture.QueueStorage.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="93bd70fa-5abc-490a-a244-32f200c8b1aa" />
   <file path="CleanArchitecture.QueueStorage.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.QueueStorage.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CleanArchitecture.QueueStorage.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.QueueStorage.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.QueueStorage.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="CleanArchitecture.QueueStorage.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="05c0fe2c-7275-40d3-b291-e7d90b7265a6" />
   <file path="CleanArchitecture.QueueStorage.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="CleanArchitecture.QueueStorage.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="CleanArchitecture.QueueStorage.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.QueueStorage.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="05c0fe2c-7275-40d3-b291-e7d90b7265a6" />
   <file path="CleanArchitecture.QueueStorage.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.QueueStorage.Infrastructure/CleanArchitecture.QueueStorage.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.QueueStorage.Infrastructure/CleanArchitecture.QueueStorage.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="082f3062-cfe8-46d6-b99f-611fd5e4c3ce" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Configuration/AzureQueueStorageConfiguration.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageConfiguration" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Configuration/AzureQueueStorageOptions.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageOptions" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Configuration/AzureQueueStorageSubscriptionOptions.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageSubscriptionOptions" />
@@ -95,9 +95,9 @@
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Eventing/IAzureQueueStorageConsumer.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageConsumerInterface" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Eventing/IAzureQueueStorageEventDispatcher.cs" templateId="Intent.Eventing.AzureQueueStorage.AzureQueueStorageEventDispatcherInterface" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="CleanArchitecture.QueueStorage.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="CleanArchitecture.QueueStorage.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="CleanArchitecture.QueueStorage.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="CleanArchitecture.QueueStorage.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="CleanArchitecture.QueueStorage.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="05c0fe2c-7275-40d3-b291-e7d90b7265a6" />
+  <file path="CleanArchitecture.QueueStorage.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="05c0fe2c-7275-40d3-b291-e7d90b7265a6" />
   <file path="CleanArchitecture.QueueStorage.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="CleanArchitecture.QueueStorage.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

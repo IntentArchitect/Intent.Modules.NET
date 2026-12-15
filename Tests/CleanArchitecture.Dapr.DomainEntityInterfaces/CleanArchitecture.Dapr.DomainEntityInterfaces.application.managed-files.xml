@@ -5,16 +5,16 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/CleanArchitecture.Dapr.DomainEntityInterfaces.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="07b2c093-12f6-4668-9941-2147242e1303" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/CleanArchitecture.Dapr.DomainEntityInterfaces.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f6865de7-f1d0-4eb2-836c-97cd23ac766f" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/CleanArchitecture.Dapr.DomainEntityInterfaces.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/CleanArchitecture.Dapr.DomainEntityInterfaces.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="858d06ec-24e3-447c-b9e7-ce56d3af8902" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -42,28 +42,28 @@
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/CleanArchitecture.Dapr.DomainEntityInterfaces.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/CleanArchitecture.Dapr.DomainEntityInterfaces.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="88bf7b17-055c-4f53-80c2-5766f467842b" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Common/Interfaces/IDaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWorkInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="b14ee2aa-9e23-405f-a3ed-8b611c7e9cb5" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Entities/Common/CollectionWrapper.cs" templateId="Intent.Entities.CollectionWrapper" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Entities/IClient.cs" templateId="Intent.Entities.DomainEntityInterface" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Entities/IClient.cs" templateId="Intent.Entities.DomainEntityInterface" elementId="b14ee2aa-9e23-405f-a3ed-8b611c7e9cb5" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b14ee2aa-9e23-405f-a3ed-8b611c7e9cb5" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1faabcc7-ce8f-46df-ae73-7a789489497c" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientConfigurationTemplate" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Eventing/DaprMessageBus.cs" templateId="Intent.Dapr.AspNetCore.Pubsub.DaprMessageBus" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
-  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Repositories/ClientDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" />
+  <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Repositories/ClientDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepository" elementId="b14ee2aa-9e23-405f-a3ed-8b611c7e9cb5" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
   <file path="CleanArchitecture.Dapr.DomainEntityInterfaces.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

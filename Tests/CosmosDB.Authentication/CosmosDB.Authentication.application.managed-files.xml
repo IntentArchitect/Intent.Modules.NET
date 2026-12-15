@@ -5,14 +5,14 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="7c60ad63-a00f-4c6d-b69e-f9fe5c0a2cd6" />
   <file path="CosmosDB.Authentication.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CosmosDB.Authentication.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CosmosDB.Authentication.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="CosmosDB.Authentication.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="CosmosDB.Authentication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="CosmosDB.Authentication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="CosmosDB.Authentication.Api/CosmosDB.Authentication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.Authentication.Api/CosmosDB.Authentication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8cbb067e-a22f-4419-adc4-2ffc850495e5" />
   <file path="CosmosDB.Authentication.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="CosmosDB.Authentication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CosmosDB.Authentication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -21,7 +21,7 @@
   <file path="CosmosDB.Authentication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="CosmosDB.Authentication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CosmosDB.Authentication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="CosmosDB.Authentication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="CosmosDB.Authentication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CosmosDB.Authentication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CosmosDB.Authentication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CosmosDB.Authentication.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -40,30 +40,30 @@
   <file path="CosmosDB.Authentication.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="CosmosDB.Authentication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CosmosDB.Authentication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CosmosDB.Authentication.Application/CosmosDB.Authentication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.Authentication.Application/CosmosDB.Authentication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6f1867af-45ee-4b30-a455-1945fcffbba5" />
   <file path="CosmosDB.Authentication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.Authentication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CosmosDB.Authentication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="CosmosDB.Authentication.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="CosmosDB.Authentication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CosmosDB.Authentication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CosmosDB.Authentication.Domain/CosmosDB.Authentication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.Authentication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Authentication.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
+  <file path="CosmosDB.Authentication.Domain/CosmosDB.Authentication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5d8fa2b5-22a1-40c7-bec0-d65e4be1e0d1" />
+  <file path="CosmosDB.Authentication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="eeeb1a97-7a20-447b-8885-103cfa954224" />
+  <file path="CosmosDB.Authentication.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="eeeb1a97-7a20-447b-8885-103cfa954224" />
   <file path="CosmosDB.Authentication.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
   <file path="CosmosDB.Authentication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="CosmosDB.Authentication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.Authentication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="eeeb1a97-7a20-447b-8885-103cfa954224" />
   <file path="CosmosDB.Authentication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="CosmosDB.Authentication.Infrastructure/Configuration/CosmosConfiguration.cs" templateId="Intent.CosmosDB.CosmosDBConfiguration" />
-  <file path="CosmosDB.Authentication.Infrastructure/CosmosDB.Authentication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.Authentication.Infrastructure/CosmosDB.Authentication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b0ae8797-0e17-495b-9723-bd8fe36ef84f" />
   <file path="CosmosDB.Authentication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.Authentication.Infrastructure/Options/CosmosRepositoryOptions.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryOptions" />
   <file path="CosmosDB.Authentication.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
   <file path="CosmosDB.Authentication.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="CosmosDB.Authentication.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.Authentication.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="eeeb1a97-7a20-447b-8885-103cfa954224" />
   <file path="CosmosDB.Authentication.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
   <file path="CosmosDB.Authentication.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CosmosDB.Authentication.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CosmosDB.Authentication.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDB.Authentication.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="eeeb1a97-7a20-447b-8885-103cfa954224" />
   <file path="CosmosDB.Authentication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

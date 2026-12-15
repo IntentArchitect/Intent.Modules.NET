@@ -13,9 +13,9 @@
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="98fade60-2eae-4dc2-a948-9a12b28a9607" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/EntityFrameworkCore.Oracle.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/EntityFrameworkCore.Oracle.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d110e403-24d4-43fa-b63a-f175475c915a" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -24,7 +24,7 @@
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,43 +49,43 @@
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/EntityFrameworkCore.Oracle.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/EntityFrameworkCore.Oracle.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b7f8bb0a-30a9-4464-ada1-85a8f95ae87a" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="555e4160-0f7e-48d4-b78a-5f1ff8acef68" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="555e4160-0f7e-48d4-b78a-5f1ff8acef68" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="555e4160-0f7e-48d4-b78a-5f1ff8acef68" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="08fdd31c-af13-4329-9122-1b4f327536fd" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="08fdd31c-af13-4329-9122-1b4f327536fd" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="08fdd31c-af13-4329-9122-1b4f327536fd" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="81395ff1-6ba6-48b4-9b34-b084ab483c3d" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="81395ff1-6ba6-48b4-9b34-b084ab483c3d" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="81395ff1-6ba6-48b4-9b34-b084ab483c3d" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7f951c5c-fc7e-4ae5-8e07-f486ce2f45b1" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7f951c5c-fc7e-4ae5-8e07-f486ce2f45b1" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7f951c5c-fc7e-4ae5-8e07-f486ce2f45b1" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="76bbf5d8-b7e5-49d9-a2d4-1df3bb83bc99" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="76bbf5d8-b7e5-49d9-a2d4-1df3bb83bc99" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="047d297c-ea98-48f0-a5cb-f1121bce969f" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="047d297c-ea98-48f0-a5cb-f1121bce969f" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="047d297c-ea98-48f0-a5cb-f1121bce969f" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/EntityFrameworkCore.Oracle.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="d294b302-812d-4a36-8a45-fb98f8d00a9e" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" elementId="8c8cd870-835a-4ac7-ae16-0dbda7abbe65" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/EntityFrameworkCore.Oracle.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e803e790-9c49-4cbb-9ad7-73bc0584b834" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d294b302-812d-4a36-8a45-fb98f8d00a9e" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/EntityFrameworkCore.Oracle.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/EntityFrameworkCore.Oracle.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="48d284c2-d41e-47eb-b2b1-09b8f16a2d51" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d294b302-812d-4a36-8a45-fb98f8d00a9e" />
+  <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d294b302-812d-4a36-8a45-fb98f8d00a9e" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="EntityFrameworkCore.Oracle.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

@@ -4,23 +4,23 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="56af84b9-7b2d-49bf-a49f-08f6eb15cccc" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/AssemblyAttributes.cs" templateId="Intent.Aws.Lambda.Functions.AssemblyAttributes" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Api/AwsLambdaFunction.Sqs.GroupA.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Api/AwsLambdaFunction.Sqs.GroupA.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6685d6ee-c91e-4025-937c-ac965185d2c5" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Api/DefaultFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Api/DefaultFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" elementId="00000000-0000-0000-0000-000000000000" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/Helpers/ExceptionHandlerHelper.cs" templateId="Intent.Aws.Lambda.Functions.ExceptionHandlerHelper" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/README.md" templateId="Intent.Aws.Lambda.Functions.AwsLambdaReadMeTemplate" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.Aws.Lambda.Functions.JsonResponse" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Api/SpecificTopicMessageConsumer.cs" templateId="Intent.Aws.Lambda.Functions.Sqs.LambdaFunctionConsumer" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Api/SpecificTopicMessageConsumer.cs" templateId="Intent.Aws.Lambda.Functions.Sqs.LambdaFunctionConsumer" elementId="c36a9dbc-5874-4916-b37d-d760c136fdd8" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/Startup.cs" templateId="Intent.Aws.Lambda.Functions.StartupTemplate" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/aws-lambda-tools-defaults.json" templateId="Intent.Aws.Lambda.Functions.AwsLambdaToolsDefaultsTemplate" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Api/samconfig.toml" templateId="Intent.Aws.Lambda.Functions.SamConfigTemplate" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/AwsLambdaFunction.Sqs.GroupA.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/AwsLambdaFunction.Sqs.GroupA.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e0df6bca-a2d4-400d-aab9-bdd013571444" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -40,20 +40,20 @@
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="291bf3d9-238a-454f-a0ae-25c49a1fccb2" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="291bf3d9-238a-454f-a0ae-25c49a1fccb2" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="291bf3d9-238a-454f-a0ae-25c49a1fccb2" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="e8f3abb1-9dc8-4509-a620-257eb6629f03" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="e8f3abb1-9dc8-4509-a620-257eb6629f03" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="e8f3abb1-9dc8-4509-a620-257eb6629f03" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationCommands/CreateOrderCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationCommands/SpecificTopicTwoMessage.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Domain/AwsLambdaFunction.Sqs.GroupA.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AwsLambdaFunction.Sqs.GroupA.Infrastructure/AwsLambdaFunction.Sqs.GroupA.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationCommands/CreateOrderCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="375bd728-cded-4c2b-84d2-95a2f670644c" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationCommands/SpecificTopicTwoMessage.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="b33d2b59-5994-413a-846a-96fc3de29482" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/ClientCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="dcaf0832-e87a-4a99-a2df-6cd653dc131f" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/EventHandlers/SpecificTopicMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="c36a9dbc-5874-4916-b37d-d760c136fdd8" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Application/IntegrationEvents/SpecificTopicOneMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="a0e57598-a5e7-4152-b295-49341f1c10dc" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Domain/AwsLambdaFunction.Sqs.GroupA.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3cd089c7-0c1c-425c-b137-0a0b8d203556" />
+  <file path="AwsLambdaFunction.Sqs.GroupA.Infrastructure/AwsLambdaFunction.Sqs.GroupA.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="00e94649-e040-437e-8b5f-850d16d9fe34" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Infrastructure/Configuration/AwsConfiguration.cs" templateId="Intent.Aws.Common.AwsConfiguration" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Infrastructure/Configuration/SqsConfiguration.cs" templateId="Intent.Aws.Sqs.SqsConfiguration" />
   <file path="AwsLambdaFunction.Sqs.GroupA.Infrastructure/Configuration/SqsPublisherOptions.cs" templateId="Intent.Aws.Sqs.SqsPublisherOptions" />

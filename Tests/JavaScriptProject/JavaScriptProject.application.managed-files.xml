@@ -2,5 +2,5 @@
 <managedFiles version="1" applicationId="f30a8ca0-4346-4589-a466-22bc302e8f67">
   <file path="JavaScriptProject.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="JavaScriptProject/Folder1/azure-pipelines.yaml" templateId="Intent.ContinuousIntegration.AzurePipelines.azure-pipelines" />
-  <file path="JavaScriptProject/JavaScriptProject.esproj" templateId="Intent.VisualStudio.Projects.JavaScriptProject" />
+  <file path="JavaScriptProject/JavaScriptProject.esproj" templateId="Intent.VisualStudio.Projects.JavaScriptProject" elementId="5701d30d-bc62-4413-8090-fadeb2263308" />
 </managedFiles>

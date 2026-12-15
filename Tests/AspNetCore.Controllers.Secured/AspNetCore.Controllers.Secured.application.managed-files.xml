@@ -6,14 +6,14 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="AspNetCore.Controllers.Secured.Api/AspNetCore.Controllers.Secured.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.Controllers.Secured.Api/AspNetCore.Controllers.Secured.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="74162273-252b-4ff5-a465-58a9e2689749" />
   <file path="AspNetCore.Controllers.Secured.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="AspNetCore.Controllers.Secured.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="AspNetCore.Controllers.Secured.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AspNetCore.Controllers.Secured.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="AspNetCore.Controllers.Secured.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="AspNetCore.Controllers.Secured.Api/Controllers/BuyersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="AspNetCore.Controllers.Secured.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="AspNetCore.Controllers.Secured.Api/Controllers/BuyersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="12a7337f-1096-407c-b8f0-c3d5974158c8" />
+  <file path="AspNetCore.Controllers.Secured.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3bceaba7-3cce-4ed5-83f9-d6db313712cb" />
   <file path="AspNetCore.Controllers.Secured.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="AspNetCore.Controllers.Secured.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="AspNetCore.Controllers.Secured.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -24,25 +24,25 @@
   <file path="AspNetCore.Controllers.Secured.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AspNetCore.Controllers.Secured.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AspNetCore.Controllers.Secured.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="AspNetCore.Controllers.Secured.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="AspNetCore.Controllers.Secured.Application/AspNetCore.Controllers.Secured.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/BuyerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/BuyerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AspNetCore.Controllers.Secured.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="AspNetCore.Controllers.Secured.Application/AspNetCore.Controllers.Secured.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="81b821c1-376d-4f02-99de-314d55437d8c" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/BuyerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="0b593d32-97b7-440c-b97c-701119128ee1" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/BuyerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="0b593d32-97b7-440c-b97c-701119128ee1" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9c796b65-626b-4b8a-aaab-9fd5eb26e88c" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9c796b65-626b-4b8a-aaab-9fd5eb26e88c" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/CreateBuyer/CreateBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9c796b65-626b-4b8a-aaab-9fd5eb26e88c" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f37c8013-7ec7-4464-9027-9178c5bd87a1" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f37c8013-7ec7-4464-9027-9178c5bd87a1" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/DeleteBuyer/DeleteBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f37c8013-7ec7-4464-9027-9178c5bd87a1" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1d581f63-444e-478f-8d2d-6a1766aafbd0" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="1d581f63-444e-478f-8d2d-6a1766aafbd0" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyerById/GetBuyerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1d581f63-444e-478f-8d2d-6a1766aafbd0" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d2d3a575-4d3a-484a-ac61-c293dae2a235" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d2d3a575-4d3a-484a-ac61-c293dae2a235" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/GetBuyers/GetBuyersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d2d3a575-4d3a-484a-ac61-c293dae2a235" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9c66cc17-b3bf-423a-bc55-9bd5b85f9ad3" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9c66cc17-b3bf-423a-bc55-9bd5b85f9ad3" />
+  <file path="AspNetCore.Controllers.Secured.Application/Buyers/UpdateBuyer/UpdateBuyerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9c66cc17-b3bf-423a-bc55-9bd5b85f9ad3" />
   <file path="AspNetCore.Controllers.Secured.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AspNetCore.Controllers.Secured.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AspNetCore.Controllers.Secured.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -67,61 +67,61 @@
   <file path="AspNetCore.Controllers.Secured.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="AspNetCore.Controllers.Secured.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AspNetCore.Controllers.Secured.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/BuyerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/CreateBuyerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/UpdateBuyerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/CreateProductCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/ProductDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/UpdateProductCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/IBuyersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/IProductsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/BuyerDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="0b593d32-97b7-440c-b97c-701119128ee1" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/CreateBuyerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="9c796b65-626b-4b8a-aaab-9fd5eb26e88c" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/PackageLevelSecurity/Buyers/UpdateBuyerCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="9c66cc17-b3bf-423a-bc55-9bd5b85f9ad3" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/CreateProductCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="a9c77f8a-6aa5-4119-97b8-9ea150f503e7" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/ProductDto.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="5c8ad975-7f07-489c-82e4-6fdf43393244" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/Contracts/Services/Products/UpdateProductCommand.cs" templateId="Intent.Application.Contracts.Clients.DtoContract" elementId="7b1061af-31a7-442e-9188-8d2d894e6ed2" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/IBuyersService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="faa43300-73dc-4623-99f0-d90d8cf7755f" />
+  <file path="AspNetCore.Controllers.Secured.Application/IntegrationServices/IProductsService.cs" templateId="Intent.Application.Contracts.Clients.ServiceContract" elementId="5aed86f0-2fcb-4f67-b587-d9617f96074e" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a9c77f8a-6aa5-4119-97b8-9ea150f503e7" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a9c77f8a-6aa5-4119-97b8-9ea150f503e7" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a9c77f8a-6aa5-4119-97b8-9ea150f503e7" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4833ed2d-0f07-4066-9deb-e7dfc8b2aa85" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4833ed2d-0f07-4066-9deb-e7dfc8b2aa85" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4833ed2d-0f07-4066-9deb-e7dfc8b2aa85" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d547a720-3c5c-4dc4-8c45-ac13c770ba2d" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d547a720-3c5c-4dc4-8c45-ac13c770ba2d" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d547a720-3c5c-4dc4-8c45-ac13c770ba2d" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8741299a-9c28-4fed-b5d8-768205a295b3" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8741299a-9c28-4fed-b5d8-768205a295b3" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8741299a-9c28-4fed-b5d8-768205a295b3" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5c8ad975-7f07-489c-82e4-6fdf43393244" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5c8ad975-7f07-489c-82e4-6fdf43393244" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7b1061af-31a7-442e-9188-8d2d894e6ed2" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7b1061af-31a7-442e-9188-8d2d894e6ed2" />
+  <file path="AspNetCore.Controllers.Secured.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7b1061af-31a7-442e-9188-8d2d894e6ed2" />
   <file path="AspNetCore.Controllers.Secured.Application/Security/Permissions.cs" templateId="Intent.AspNetCore.Permissions" />
-  <file path="AspNetCore.Controllers.Secured.Domain/AspNetCore.Controllers.Secured.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.Controllers.Secured.Domain/AspNetCore.Controllers.Secured.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8c82fe85-afc7-487f-898e-7ee6e87ab407" />
   <file path="AspNetCore.Controllers.Secured.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AspNetCore.Controllers.Secured.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AspNetCore.Controllers.Secured.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AspNetCore.Controllers.Secured.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Buyer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IBuyerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Buyer.cs" templateId="Intent.Entities.DomainEntity" elementId="70e5734e-33ee-465f-bc96-336bf12f7e3e" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="82e11769-f346-4e4a-92d1-6f01a81e4707" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" elementId="0a6dea13-3add-4a80-ae27-c14d996d4852" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="9dcd5a82-3da2-499f-915e-b505da352e83" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IBuyerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="70e5734e-33ee-465f-bc96-336bf12f7e3e" />
   <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="82e11769-f346-4e4a-92d1-6f01a81e4707" />
   <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9dcd5a82-3da2-499f-915e-b505da352e83" />
   <file path="AspNetCore.Controllers.Secured.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/AspNetCore.Controllers.Secured.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/AspNetCore.Controllers.Secured.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a8609a21-d0c4-4fb7-8480-106a534628d1" />
   <file path="AspNetCore.Controllers.Secured.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Integration.HttpClients.HttpClientConfiguration" />
   <file path="AspNetCore.Controllers.Secured.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/HttpClients/BuyersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/HttpClients/BuyersServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="faa43300-73dc-4623-99f0-d90d8cf7755f" />
   <file path="AspNetCore.Controllers.Secured.Infrastructure/HttpClients/JsonResponse.cs" templateId="Intent.Integration.HttpClients.JsonResponse" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/HttpClients/ProductsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/HttpClients/ProductsServiceHttpClient.cs" templateId="Intent.Integration.HttpClients.HttpClient" elementId="5aed86f0-2fcb-4f67-b587-d9617f96074e" />
   <file path="AspNetCore.Controllers.Secured.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/BuyerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/BuyerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/BuyerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="70e5734e-33ee-465f-bc96-336bf12f7e3e" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="82e11769-f346-4e4a-92d1-6f01a81e4707" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="9dcd5a82-3da2-499f-915e-b505da352e83" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/BuyerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="70e5734e-33ee-465f-bc96-336bf12f7e3e" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="82e11769-f346-4e4a-92d1-6f01a81e4707" />
+  <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="9dcd5a82-3da2-499f-915e-b505da352e83" />
   <file path="AspNetCore.Controllers.Secured.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AspNetCore.Controllers.Secured.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

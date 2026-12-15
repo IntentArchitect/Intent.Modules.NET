@@ -13,8 +13,8 @@
   <file path="TableStorage.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="TableStorage.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="TableStorage.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="TableStorage.Tests.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="TableStorage.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="TableStorage.Tests.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="05edd62a-330b-4ad9-b4c4-f5eed25b8225" />
+  <file path="TableStorage.Tests.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9a724053-3030-404d-890d-cd2096975c61" />
   <file path="TableStorage.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="TableStorage.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="TableStorage.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -24,8 +24,8 @@
   <file path="TableStorage.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TableStorage.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="TableStorage.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="TableStorage.Tests.Api/TableStorage.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TableStorage.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="TableStorage.Tests.Api/TableStorage.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3effcde8-f393-4220-9420-7d63ed5bc58d" />
+  <file path="TableStorage.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="TableStorage.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="TableStorage.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="TableStorage.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -55,60 +55,60 @@
   <file path="TableStorage.Tests.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="TableStorage.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="TableStorage.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrderCustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/CreateOrderOrderLineDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQueryHandler.cs" deviationsHash="C0BBDB42DAEEB7F2FD59E4224ADDA5360F674F299071B60BE4C9243BDB78A2EC" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="TableStorage.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/OrderCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TableStorage.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TableStorage.Tests.Application/Orders/OrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/OrderOrderLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="TableStorage.Tests.Application/Orders/UpdateOrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="TableStorage.Tests.Application/Orders/UpdateOrderCustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="TableStorage.Tests.Application/TableStorage.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a9b66d73-adf4-43e2-8b65-f2f7e4544601" />
+  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a9b66d73-adf4-43e2-8b65-f2f7e4544601" />
+  <file path="TableStorage.Tests.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a9b66d73-adf4-43e2-8b65-f2f7e4544601" />
+  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2ef2cc4d-1ea1-492c-9af9-7ba89867591b" />
+  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2ef2cc4d-1ea1-492c-9af9-7ba89867591b" />
+  <file path="TableStorage.Tests.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2ef2cc4d-1ea1-492c-9af9-7ba89867591b" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="39afd20f-2829-4604-bbe7-db4ceeff9995" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="39afd20f-2829-4604-bbe7-db4ceeff9995" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="39afd20f-2829-4604-bbe7-db4ceeff9995" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8f000cc5-e7ba-45ef-bbd1-4d497af95292" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8f000cc5-e7ba-45ef-bbd1-4d497af95292" />
+  <file path="TableStorage.Tests.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8f000cc5-e7ba-45ef-bbd1-4d497af95292" />
+  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7156e1e3-13cc-4c77-95d7-0aea729af733" />
+  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7156e1e3-13cc-4c77-95d7-0aea729af733" />
+  <file path="TableStorage.Tests.Application/Invoices/GetPagedInvoices/GetPagedInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7156e1e3-13cc-4c77-95d7-0aea729af733" />
+  <file path="TableStorage.Tests.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f3da5f00-e30a-4b11-8174-b9e2269a5ab5" />
+  <file path="TableStorage.Tests.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="f3da5f00-e30a-4b11-8174-b9e2269a5ab5" />
+  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c3ee32ce-e383-40d0-ae22-64bd34b568d4" />
+  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c3ee32ce-e383-40d0-ae22-64bd34b568d4" />
+  <file path="TableStorage.Tests.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c3ee32ce-e383-40d0-ae22-64bd34b568d4" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c91dd0b2-1570-4fe7-804b-124d84370f8d" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c91dd0b2-1570-4fe7-804b-124d84370f8d" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c91dd0b2-1570-4fe7-804b-124d84370f8d" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fd222aa9-d8b0-4815-ae45-303997e775d3" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrderCustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="fd222aa9-d8b0-4815-ae45-303997e775d3" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c3ec31b5-df4d-4e92-8fc3-d2f80e592f3a" />
+  <file path="TableStorage.Tests.Application/Orders/CreateOrderOrderLineDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c3ec31b5-df4d-4e92-8fc3-d2f80e592f3a" />
+  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4bb150ad-938c-415d-a92d-1029210387a2" />
+  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4bb150ad-938c-415d-a92d-1029210387a2" />
+  <file path="TableStorage.Tests.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4bb150ad-938c-415d-a92d-1029210387a2" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a6d7417e-8a3e-4098-b18f-6fa559daaa4d" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a6d7417e-8a3e-4098-b18f-6fa559daaa4d" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a6d7417e-8a3e-4098-b18f-6fa559daaa4d" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="e03b8ccb-7aec-4636-b2a2-9d08bb66cf5c" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="e03b8ccb-7aec-4636-b2a2-9d08bb66cf5c" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="e03b8ccb-7aec-4636-b2a2-9d08bb66cf5c" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="440f408b-9796-4f8f-8781-a18645425ddc" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQueryHandler.cs" deviationsHash="C0BBDB42DAEEB7F2FD59E4224ADDA5360F674F299071B60BE4C9243BDB78A2EC" templateId="Intent.Application.MediatR.QueryHandler" elementId="440f408b-9796-4f8f-8781-a18645425ddc" />
+  <file path="TableStorage.Tests.Application/Orders/GetOrdersFiltered/GetOrdersFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="440f408b-9796-4f8f-8781-a18645425ddc" />
+  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="da911766-eeed-4a7e-993d-d94ee0bcc8ce" />
+  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="da911766-eeed-4a7e-993d-d94ee0bcc8ce" />
+  <file path="TableStorage.Tests.Application/Orders/GetPagedOrders/GetPagedOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="da911766-eeed-4a7e-993d-d94ee0bcc8ce" />
+  <file path="TableStorage.Tests.Application/Orders/OrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e572a34b-cd69-437a-b4c4-8728b0d4f169" />
+  <file path="TableStorage.Tests.Application/Orders/OrderCustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e572a34b-cd69-437a-b4c4-8728b0d4f169" />
+  <file path="TableStorage.Tests.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e9297d6b-fb2e-4244-a951-e5bc348111c3" />
+  <file path="TableStorage.Tests.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e9297d6b-fb2e-4244-a951-e5bc348111c3" />
+  <file path="TableStorage.Tests.Application/Orders/OrderOrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="2a44f496-4940-46b9-a5c4-cbfcf5982fd0" />
+  <file path="TableStorage.Tests.Application/Orders/OrderOrderLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="2a44f496-4940-46b9-a5c4-cbfcf5982fd0" />
+  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7b5944c6-09a8-4652-a20d-d6a6c931e729" />
+  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7b5944c6-09a8-4652-a20d-d6a6c931e729" />
+  <file path="TableStorage.Tests.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7b5944c6-09a8-4652-a20d-d6a6c931e729" />
+  <file path="TableStorage.Tests.Application/Orders/UpdateOrderCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="94fbc674-7482-4231-8a0f-885cdeac12d5" />
+  <file path="TableStorage.Tests.Application/Orders/UpdateOrderCustomerDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="94fbc674-7482-4231-8a0f-885cdeac12d5" />
+  <file path="TableStorage.Tests.Application/TableStorage.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb64e2c0-b031-4c65-9304-acf8ccbe389c" />
   <file path="TableStorage.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TableStorage.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="TableStorage.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -116,30 +116,30 @@
   <file path="TableStorage.Tests.Domain/Common/Interfaces/ITableStorageUnitOfWork.cs" templateId="Intent.Azure.TableStorage.TableStorageUnitOfWorkInterface" />
   <file path="TableStorage.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="TableStorage.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="TableStorage.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TableStorage.Tests.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TableStorage.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="TableStorage.Tests.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="TableStorage.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="e32ceb58-9f27-4ea2-b703-f075c9307b6a" />
+  <file path="TableStorage.Tests.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="d2bce3e0-08f3-42ec-a4df-f03d7dfa8f79" />
+  <file path="TableStorage.Tests.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="20e1d859-198e-4570-b6bb-565dd2986020" />
+  <file path="TableStorage.Tests.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" elementId="29b97a89-24da-4432-ac2a-35a5ed012e54" />
   <file path="TableStorage.Tests.Domain/Repositories/ICursorPagedList.cs" templateId="Intent.Entities.Repositories.Api.CursorPagedListInterface" />
   <file path="TableStorage.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="TableStorage.Tests.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="TableStorage.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TableStorage.Tests.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d2bce3e0-08f3-42ec-a4df-f03d7dfa8f79" />
+  <file path="TableStorage.Tests.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="20e1d859-198e-4570-b6bb-565dd2986020" />
   <file path="TableStorage.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="TableStorage.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="TableStorage.Tests.Domain/Repositories/ITableStorageRepository.cs" templateId="Intent.Azure.TableStorage.TableStorageRepositoryInterface" />
-  <file path="TableStorage.Tests.Domain/Repositories/TableEntities/IInvoiceTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntityInterface" />
-  <file path="TableStorage.Tests.Domain/Repositories/TableEntities/IOrderTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntityInterface" />
-  <file path="TableStorage.Tests.Domain/TableStorage.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TableStorage.Tests.Domain/Repositories/TableEntities/IInvoiceTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntityInterface" elementId="d2bce3e0-08f3-42ec-a4df-f03d7dfa8f79" />
+  <file path="TableStorage.Tests.Domain/Repositories/TableEntities/IOrderTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntityInterface" elementId="20e1d859-198e-4570-b6bb-565dd2986020" />
+  <file path="TableStorage.Tests.Domain/TableStorage.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4e188162-14f3-45e8-bdd1-a9c7ccfbfbf7" />
   <file path="TableStorage.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="TableStorage.Tests.Infrastructure/Persistence/TableStorageUnitOfWork.cs" templateId="Intent.Azure.TableStorage.TableStorageUnitOfWork" />
   <file path="TableStorage.Tests.Infrastructure/Persistence/Tables/ITableAdapter.cs" templateId="Intent.Azure.TableStorage.TableStorageTableAdapterInterface" />
-  <file path="TableStorage.Tests.Infrastructure/Persistence/Tables/InvoiceTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntity" />
-  <file path="TableStorage.Tests.Infrastructure/Persistence/Tables/OrderTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntity" />
-  <file path="TableStorage.Tests.Infrastructure/Repositories/InvoiceTableStorageRepository.cs" templateId="Intent.Azure.TableStorage.TableStorageRepository" />
-  <file path="TableStorage.Tests.Infrastructure/Repositories/OrderTableStorageRepository.cs" templateId="Intent.Azure.TableStorage.TableStorageRepository" />
+  <file path="TableStorage.Tests.Infrastructure/Persistence/Tables/InvoiceTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntity" elementId="d2bce3e0-08f3-42ec-a4df-f03d7dfa8f79" />
+  <file path="TableStorage.Tests.Infrastructure/Persistence/Tables/OrderTableEntity.cs" templateId="Intent.Azure.TableStorage.TableStorageTableEntity" elementId="20e1d859-198e-4570-b6bb-565dd2986020" />
+  <file path="TableStorage.Tests.Infrastructure/Repositories/InvoiceTableStorageRepository.cs" templateId="Intent.Azure.TableStorage.TableStorageRepository" elementId="d2bce3e0-08f3-42ec-a4df-f03d7dfa8f79" />
+  <file path="TableStorage.Tests.Infrastructure/Repositories/OrderTableStorageRepository.cs" templateId="Intent.Azure.TableStorage.TableStorageRepository" elementId="20e1d859-198e-4570-b6bb-565dd2986020" />
   <file path="TableStorage.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="TableStorage.Tests.Infrastructure/Repositories/TableStorageRepositoryBase.cs" templateId="Intent.Azure.TableStorage.TableStorageRepositoryBase" />
   <file path="TableStorage.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="TableStorage.Tests.Infrastructure/TableStorage.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TableStorage.Tests.Infrastructure/TableStorage.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="14784b90-f6bc-4fd7-aca7-f05fb9e3540e" />
   <file path="TableStorage.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="a42903d8-3abe-4396-8fa4-9e0868b303f0" />
   <file path="ObjectMapping.Lenient.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="ObjectMapping.Lenient.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="ObjectMapping.Lenient.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -19,12 +19,12 @@
   <file path="ObjectMapping.Lenient.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="ObjectMapping.Lenient.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="ObjectMapping.Lenient.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="ObjectMapping.Lenient.Api/ObjectMapping.Lenient.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ObjectMapping.Lenient.Api/ObjectMapping.Lenient.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c65310a7-b3ba-4762-930c-e1c64a5e0274" />
   <file path="ObjectMapping.Lenient.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="ObjectMapping.Lenient.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="ObjectMapping.Lenient.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="ObjectMapping.Lenient.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="ObjectMapping.Lenient.Application.Tests/ObjectMapping.Lenient.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ObjectMapping.Lenient.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="ObjectMapping.Lenient.Application.Tests/ObjectMapping.Lenient.Application.Tests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="837a85ce-ab47-4563-8f3d-6f51315b51ec" />
   <file path="ObjectMapping.Lenient.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="ObjectMapping.Lenient.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="ObjectMapping.Lenient.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -45,68 +45,68 @@
   <file path="ObjectMapping.Lenient.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="ObjectMapping.Lenient.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="ObjectMapping.Lenient.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CardPaymentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CouponDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/OrderLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/PaymentMethodDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" />
-  <file path="ObjectMapping.Lenient.Application/ObjectMapping.Lenient.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ObjectMapping.Lenient.Application/Orders/CardPaymentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/CouponDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderById.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderByIdHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderByIdValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNull.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNullHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNullValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrders.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrdersHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrdersValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPaged.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPagedHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPagedValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ObjectMapping.Lenient.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/OrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/OrderStatusDto.cs" templateId="Intent.Application.Dtos.ContractEnumModel" />
-  <file path="ObjectMapping.Lenient.Application/Orders/PaymentMethodDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CardPaymentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="bef35a46-4765-4522-8a1d-aa7cf4bc60a6" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CouponDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="da6fd1e1-c2f3-4f18-8143-4dd0283a6041" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="4083554c-8777-4449-81e3-876c97aae4b4" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="d6192916-823f-454a-ac94-79584cc8effe" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/OrderLineDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="b0f7188a-48e5-4891-a6df-1910436d88ae" />
+  <file path="ObjectMapping.Lenient.Application/Mappings/Orders/PaymentMethodDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.ObjectMapping.MappingExtensions" elementId="224608aa-5d4a-4f85-bde4-a2a10f60209d" />
+  <file path="ObjectMapping.Lenient.Application/ObjectMapping.Lenient.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ef5f86e6-12b1-416d-95e8-2fa61408ec3d" />
+  <file path="ObjectMapping.Lenient.Application/Orders/CardPaymentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="bef35a46-4765-4522-8a1d-aa7cf4bc60a6" />
+  <file path="ObjectMapping.Lenient.Application/Orders/CouponDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="da6fd1e1-c2f3-4f18-8143-4dd0283a6041" />
+  <file path="ObjectMapping.Lenient.Application/Orders/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4083554c-8777-4449-81e3-876c97aae4b4" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderById.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7a1faa67-7f7d-41fe-acfe-fa66a2cd5f2d" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderByIdHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7a1faa67-7f7d-41fe-acfe-fa66a2cd5f2d" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderById/GetOrderByIdValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7a1faa67-7f7d-41fe-acfe-fa66a2cd5f2d" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNull.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3bd41b8a-41b2-4749-bf77-39d3e09821b0" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNullHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3bd41b8a-41b2-4749-bf77-39d3e09821b0" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrderOrNull/GetOrderOrNullValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3bd41b8a-41b2-4749-bf77-39d3e09821b0" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrders.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5208d23c-f718-4223-b91c-899da8fb9cc9" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrdersHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5208d23c-f718-4223-b91c-899da8fb9cc9" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrders/GetOrdersValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5208d23c-f718-4223-b91c-899da8fb9cc9" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPaged.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8eeb47de-e8bb-427c-be3d-5d8163a4d8fd" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPagedHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8eeb47de-e8bb-427c-be3d-5d8163a4d8fd" />
+  <file path="ObjectMapping.Lenient.Application/Orders/GetOrdersPaged/GetOrdersPagedValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8eeb47de-e8bb-427c-be3d-5d8163a4d8fd" />
+  <file path="ObjectMapping.Lenient.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d6192916-823f-454a-ac94-79584cc8effe" />
+  <file path="ObjectMapping.Lenient.Application/Orders/OrderLineDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b0f7188a-48e5-4891-a6df-1910436d88ae" />
+  <file path="ObjectMapping.Lenient.Application/Orders/OrderStatusDto.cs" templateId="Intent.Application.Dtos.ContractEnumModel" elementId="b8048bb2-cda3-4b62-bec7-c4df3d3b0ad0" />
+  <file path="ObjectMapping.Lenient.Application/Orders/PaymentMethodDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="224608aa-5d4a-4f85-bde4-a2a10f60209d" />
   <file path="ObjectMapping.Lenient.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="ObjectMapping.Lenient.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="ObjectMapping.Lenient.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="ObjectMapping.Lenient.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="ObjectMapping.Lenient.Domain/CouponKind.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="ObjectMapping.Lenient.Domain/CustomerTier.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/CardPayment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/Coupon.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/Order.cs" deviationsHash="F4B74C440615BD9900E8AC3C328E756447DFE0544F562DFE49C70D0F68A80F62" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/PaymentMethod.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ObjectMapping.Lenient.Domain/ObjectMapping.Lenient.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ObjectMapping.Lenient.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="ObjectMapping.Lenient.Domain/Repositories/ICardPaymentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="ObjectMapping.Lenient.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="ObjectMapping.Lenient.Domain/CouponKind.cs" templateId="Intent.Entities.DomainEnum" elementId="235acb73-7b3f-4a06-90c7-d1b88ed6f7d1" />
+  <file path="ObjectMapping.Lenient.Domain/CustomerTier.cs" templateId="Intent.Entities.DomainEnum" elementId="248f4bb6-742a-4909-9ba6-201ee7a88d79" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="96e83cdd-f975-407d-bee7-d5b054d5146f" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/CardPayment.cs" templateId="Intent.Entities.DomainEntity" elementId="ae7eb91e-d699-4057-9116-496f0903d6e0" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/Coupon.cs" templateId="Intent.Entities.DomainEntity" elementId="4d59400d-6c15-44e3-aa1c-53749a280022" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="0d17216f-06aa-4ad9-a8c1-7d8db4a1cd19" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/Order.cs" deviationsHash="F4B74C440615BD9900E8AC3C328E756447DFE0544F562DFE49C70D0F68A80F62" templateId="Intent.Entities.DomainEntity" elementId="fd664642-2aa7-40b9-90b3-74efd2da5769" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/OrderLine.cs" templateId="Intent.Entities.DomainEntity" elementId="93d0972f-f8cb-43f3-a7d7-656f142a2a98" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/PaymentMethod.cs" templateId="Intent.Entities.DomainEntity" elementId="08b08f56-35ac-4f40-b042-b882bafa6b17" />
+  <file path="ObjectMapping.Lenient.Domain/Entities/Tag.cs" templateId="Intent.Entities.DomainEntity" elementId="03e87141-61c1-4e67-8ded-5014f9d21ad8" />
+  <file path="ObjectMapping.Lenient.Domain/ObjectMapping.Lenient.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="516ffc4d-6092-4a4d-9923-5f617b268d9f" />
+  <file path="ObjectMapping.Lenient.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="4922e115-14f8-4947-a359-be1484d53204" />
+  <file path="ObjectMapping.Lenient.Domain/Repositories/ICardPaymentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ae7eb91e-d699-4057-9116-496f0903d6e0" />
+  <file path="ObjectMapping.Lenient.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0d17216f-06aa-4ad9-a8c1-7d8db4a1cd19" />
   <file path="ObjectMapping.Lenient.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="ObjectMapping.Lenient.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="ObjectMapping.Lenient.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fd664642-2aa7-40b9-90b3-74efd2da5769" />
   <file path="ObjectMapping.Lenient.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="ObjectMapping.Lenient.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="ObjectMapping.Lenient.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="ObjectMapping.Lenient.Domain/Repositories/ITagRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="03e87141-61c1-4e67-8ded-5014f9d21ad8" />
   <file path="ObjectMapping.Lenient.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="ObjectMapping.Lenient.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="ObjectMapping.Lenient.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="ObjectMapping.Lenient.Infrastructure/ObjectMapping.Lenient.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/CardPaymentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/CardPaymentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="ObjectMapping.Lenient.Infrastructure/ObjectMapping.Lenient.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b7b51a95-3bf1-4deb-a981-31b708e43f23" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/CardPaymentConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ae7eb91e-d699-4057-9116-496f0903d6e0" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="0d17216f-06aa-4ad9-a8c1-7d8db4a1cd19" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fd664642-2aa7-40b9-90b3-74efd2da5769" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Persistence/Configurations/TagConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="03e87141-61c1-4e67-8ded-5014f9d21ad8" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/CardPaymentRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ae7eb91e-d699-4057-9116-496f0903d6e0" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="0d17216f-06aa-4ad9-a8c1-7d8db4a1cd19" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fd664642-2aa7-40b9-90b3-74efd2da5769" />
   <file path="ObjectMapping.Lenient.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/TagRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="ObjectMapping.Lenient.Infrastructure/Repositories/TagRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="03e87141-61c1-4e67-8ded-5014f9d21ad8" />
   <file path="ObjectMapping.Lenient.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

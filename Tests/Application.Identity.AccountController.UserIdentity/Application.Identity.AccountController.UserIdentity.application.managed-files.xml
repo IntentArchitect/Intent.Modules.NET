@@ -3,7 +3,7 @@
   <file path=".agents/skills/domain-entity/SKILL.md" templateId="Intent.Entities.DomainEntitySkill" />
   <file path=".agents/skills/ef-repository/SKILL.md" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositorySkillTemplate" />
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
-  <file path="Application.Identity.AccountController.UserIdentity.Api/Application.Identity.AccountController.UserIdentity.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Application.Identity.AccountController.UserIdentity.Api/Application.Identity.AccountController.UserIdentity.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c0d9f34c-ca8f-4889-a63f-440b7b7813f2" />
   <file path="Application.Identity.AccountController.UserIdentity.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Application.Identity.AccountController.UserIdentity.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Application.Identity.AccountController.UserIdentity.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -23,10 +23,10 @@
   <file path="Application.Identity.AccountController.UserIdentity.Api/Services/ITokenService.cs" templateId="Intent.AspNetCore.Identity.AccountController.TokenServiceInterface" />
   <file path="Application.Identity.AccountController.UserIdentity.Api/Services/TokenService.cs" templateId="Intent.AspNetCore.Identity.AccountController.TokenServiceConcrete" />
   <file path="Application.Identity.AccountController.UserIdentity.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Application.Identity.AccountController.UserIdentity.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Application.Identity.AccountController.UserIdentity.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Account/AccountEmailSender.cs" templateId="Intent.AspNetCore.Identity.AccountController.AccountEmailSender" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Account/IAccountEmailSender.cs" templateId="Intent.AspNetCore.Identity.AccountController.AccountEmailSenderInterface" />
-  <file path="Application.Identity.AccountController.UserIdentity.Application/Application.Identity.AccountController.UserIdentity.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Application.Identity.AccountController.UserIdentity.Application/Application.Identity.AccountController.UserIdentity.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="739d9876-ff70-4bab-bfdb-427aed0625fe" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Common/Interfaces/ICurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserServiceInterface" />
@@ -34,22 +34,22 @@
   <file path="Application.Identity.AccountController.UserIdentity.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Application.Identity.AccountController.UserIdentity.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Application.Identity.AccountController.UserIdentity.Domain/Application.Identity.AccountController.UserIdentity.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Application.Identity.AccountController.UserIdentity.Domain/Application.Identity.AccountController.UserIdentity.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9a8779f5-92cc-42ef-9987-450ba0dbf76d" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Application.Identity.AccountController.UserIdentity.Domain/Entities/BespokeUser.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Application.Identity.AccountController.UserIdentity.Domain/Repositories/IBespokeUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Application.Identity.AccountController.UserIdentity.Domain/Entities/BespokeUser.cs" templateId="Intent.Entities.DomainEntity" elementId="9fe2721b-43d7-48f8-a49c-ffdbf9c64a9d" />
+  <file path="Application.Identity.AccountController.UserIdentity.Domain/Repositories/IBespokeUserRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9fe2721b-43d7-48f8-a49c-ffdbf9c64a9d" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Application.Identity.AccountController.UserIdentity.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Application.Identity.AccountController.UserIdentity.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Application.Identity.AccountController.UserIdentity.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a876db5d-ac22-48ed-8284-24a83efe792e" />
   <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Persistence/Configurations/BespokeUserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Repositories/BespokeUserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Persistence/Configurations/BespokeUserConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="9fe2721b-43d7-48f8-a49c-ffdbf9c64a9d" />
+  <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Repositories/BespokeUserRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="9fe2721b-43d7-48f8-a49c-ffdbf9c64a9d" />
   <file path="Application.Identity.AccountController.UserIdentity.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Application.Identity.AccountController.UserIdentity.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

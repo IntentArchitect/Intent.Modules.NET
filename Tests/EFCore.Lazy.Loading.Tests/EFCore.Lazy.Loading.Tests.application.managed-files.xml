@@ -13,7 +13,7 @@
   <file path="EFCore.Lazy.Loading.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EFCore.Lazy.Loading.Tests.Api/EFCore.Lazy.Loading.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EFCore.Lazy.Loading.Tests.Api/EFCore.Lazy.Loading.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="757ff4f1-cead-4c9f-b603-d11e6ef44c87" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,7 +23,7 @@
   <file path="EFCore.Lazy.Loading.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EFCore.Lazy.Loading.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EFCore.Lazy.Loading.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EFCore.Lazy.Loading.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EFCore.Lazy.Loading.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EFCore.Lazy.Loading.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EFCore.Lazy.Loading.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -48,26 +48,26 @@
   <file path="EFCore.Lazy.Loading.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EFCore.Lazy.Loading.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EFCore.Lazy.Loading.Tests.Application/EFCore.Lazy.Loading.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EFCore.Lazy.Loading.Tests.Application/EFCore.Lazy.Loading.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2ec764fd-21ed-45aa-9e58-a22ef35f700c" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EFCore.Lazy.Loading.Tests.Domain/EFCore.Lazy.Loading.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EFCore.Lazy.Loading.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EFCore.Lazy.Loading.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EFCore.Lazy.Loading.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EFCore.Lazy.Loading.Tests.Domain/EFCore.Lazy.Loading.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5e45446c-55f7-4365-a827-013ca8e69bfd" />
+  <file path="EFCore.Lazy.Loading.Tests.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="b064522f-f9e0-492e-8d44-b02acacf5f0f" />
+  <file path="EFCore.Lazy.Loading.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="ab0cbacc-349c-41fd-92f0-6008bf9eed6b" />
+  <file path="EFCore.Lazy.Loading.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ab0cbacc-349c-41fd-92f0-6008bf9eed6b" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EFCore.Lazy.Loading.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/EFCore.Lazy.Loading.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/EFCore.Lazy.Loading.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="201055d9-cb0f-48c1-9cf6-a80523c5666d" />
   <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ab0cbacc-349c-41fd-92f0-6008bf9eed6b" />
+  <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ab0cbacc-349c-41fd-92f0-6008bf9eed6b" />
   <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EFCore.Lazy.Loading.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="EFCore.Lazy.Loading.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

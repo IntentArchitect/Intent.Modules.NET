@@ -10,11 +10,11 @@
   <file path="GraphQL.AzureFunction.TestApplication.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="GraphQL.AzureFunction.TestApplication.Api/Configuration/GraphQLConfiguration.cs" templateId="Intent.HotChocolate.GraphQL.AzureFunctions.GraphQLConfigTemplate" />
   <file path="GraphQL.AzureFunction.TestApplication.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
-  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL.AzureFunction.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Mutations/CustomersMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Mutations/ProductMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" />
-  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Queries/CustomersQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
-  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Queries/ProductQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" />
+  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL.AzureFunction.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5c72c7f5-5a19-4034-8f19-3d5633ef2694" />
+  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Mutations/CustomersMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="ddffe1ac-5b36-4498-a7cd-48c451d88f29" />
+  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Mutations/ProductMutations.cs" templateId="Intent.HotChocolate.GraphQL.MutationType" elementId="b8d31b25-f23d-4dfe-a613-4583f5299ecc" />
+  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Queries/CustomersQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="ddffe1ac-5b36-4498-a7cd-48c451d88f29" />
+  <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQL/Queries/ProductQueries.cs" templateId="Intent.HotChocolate.GraphQL.QueryType" elementId="b8d31b25-f23d-4dfe-a613-4583f5299ecc" />
   <file path="GraphQL.AzureFunction.TestApplication.Api/GraphQLFunction.cs" templateId="Intent.HotChocolate.GraphQL.AzureFunctions.GraphQLFunctionTemplate" />
   <file path="GraphQL.AzureFunction.TestApplication.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.AzureFunctions.ReturnTypes.JsonResponse" />
   <file path="GraphQL.AzureFunction.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
@@ -42,56 +42,56 @@
   <file path="GraphQL.AzureFunction.TestApplication.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="defad67b-95af-4436-af24-514d8ae266ed" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7d7e6630-73d5-4352-8825-6f219f34987f" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="7d7e6630-73d5-4352-8825-6f219f34987f" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Customers/CustomerUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e24b9578-de20-41b6-a64a-8489eaf84d0b" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/GraphQL.AzureFunction.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/GraphQL.AzureFunction.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="420f0338-67c2-4b08-b5e4-933122198fb5" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/IValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationServiceInterface" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Implementation/CustomersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Interfaces/ICustomersService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Implementation/CustomersService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="ddffe1ac-5b36-4498-a7cd-48c451d88f29" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Interfaces/ICustomersService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="ddffe1ac-5b36-4498-a7cd-48c451d88f29" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8269acf9-51dd-4327-b68b-5a57ec168cc0" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8269acf9-51dd-4327-b68b-5a57ec168cc0" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="afea2217-eb2b-4dc6-bbab-52deeef252d2" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="afea2217-eb2b-4dc6-bbab-52deeef252d2" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0642cec8-5948-462a-baa2-806e01d50c6f" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0642cec8-5948-462a-baa2-806e01d50c6f" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ef643498-90ca-4440-b993-49b95d9c4498" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ef643498-90ca-4440-b993-49b95d9c4498" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="687df041-6471-4fbb-8c89-92885e4d1af3" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/ProductDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="687df041-6471-4fbb-8c89-92885e4d1af3" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d3203a02-665d-4a6a-ab18-85773dc241cc" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d3203a02-665d-4a6a-ab18-85773dc241cc" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
   <file path="GraphQL.AzureFunction.TestApplication.Application/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Customers/CustomerCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Customers/CustomerUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Customers/CustomerCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="defad67b-95af-4436-af24-514d8ae266ed" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Customers/CustomerUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="e24b9578-de20-41b6-a64a-8489eaf84d0b" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8269acf9-51dd-4327-b68b-5a57ec168cc0" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="afea2217-eb2b-4dc6-bbab-52deeef252d2" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0642cec8-5948-462a-baa2-806e01d50c6f" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ef643498-90ca-4440-b993-49b95d9c4498" />
+  <file path="GraphQL.AzureFunction.TestApplication.Application/Validators/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d3203a02-665d-4a6a-ab18-85773dc241cc" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="GraphQL.AzureFunction.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.AzureFunction.TestApplication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="GraphQL.AzureFunction.TestApplication.Domain/GraphQL.AzureFunction.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.AzureFunction.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="ba543ef9-e47f-4690-beaf-8130e13a100a" />
+  <file path="GraphQL.AzureFunction.TestApplication.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="e4113997-4ee8-4994-b5ad-06c354cde970" />
+  <file path="GraphQL.AzureFunction.TestApplication.Domain/GraphQL.AzureFunction.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="36ed3db0-71de-4180-bbb0-9833b1499a1e" />
+  <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ba543ef9-e47f-4690-beaf-8130e13a100a" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e4113997-4ee8-4994-b5ad-06c354cde970" />
   <file path="GraphQL.AzureFunction.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/GraphQL.AzureFunction.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/GraphQL.AzureFunction.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fcfefd1b-d39c-4a8e-9d46-5cb00c02ddfb" />
   <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ba543ef9-e47f-4690-beaf-8130e13a100a" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="e4113997-4ee8-4994-b5ad-06c354cde970" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ba543ef9-e47f-4690-beaf-8130e13a100a" />
+  <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="e4113997-4ee8-4994-b5ad-06c354cde970" />
   <file path="GraphQL.AzureFunction.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="GraphQL.AzureFunction.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -8,9 +8,9 @@
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/Addresses/AddressServiceCustomController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/AddressesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/Addresses/AddressServiceCustomController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="9e94734b-d097-448c-b1f1-474caac5b3e9" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/AddressesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="631209c7-2ce5-4504-beb2-6a37e1b928d5" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="d065ffc7-1701-4c3d-83fa-dbda3fb52c67" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -18,15 +18,15 @@
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Standard.AspNetCore.ServiceCallHandlers.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Standard.AspNetCore.ServiceCallHandlers.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2af5ed02-28e9-4e02-a5f1-c067f5f47bdc" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/AddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/AddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/CreateAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/CreateAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/UpdateAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/UpdateAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/AddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="024fbe75-0d35-4f50-a381-db7c1e095271" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/AddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="024fbe75-0d35-4f50-a381-db7c1e095271" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/CreateAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="97243dfd-2b4e-4611-9ce5-7b42032db7c1" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/CreateAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="97243dfd-2b4e-4611-9ce5-7b42032db7c1" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/UpdateAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b2de2976-ef4a-4b57-a840-6cff0c7d06f4" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Addresses/UpdateAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b2de2976-ef4a-4b57-a840-6cff0c7d06f4" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Common/Eventing/IEventBus.cs" templateId="Intent.Eventing.Contracts.EventBusInterface" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
@@ -40,57 +40,57 @@
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressServiceCustomHandlers/CreateAddressNoTokenSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressServiceCustomHandlers/UpdateAddressSyncSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/Addresses/AddressServiceCustomService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/CreateAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/DeleteAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/FindAddressByIdSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/FindAddressesSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/UpdateAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleService.cs" deviationsHash="CFB86576FC2B7FF157F25AEC40CF22455E4A30F865D1C0B070BD00A1C10B6379" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/CreatePersonSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/DeletePersonSCH.cs" deviationsHash="47F62150B11D1CEA495E0DF5FCD684BF13BEA5EADB2C96F614E16F0678762D10" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/FindPeopleSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/FindPersonByIdSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/UpdatePersonSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonDeletedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/Addresses/IAddressServiceCustomService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/IAddressesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/IPeopleService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Standard.AspNetCore.ServiceCallHandlers.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressServiceCustomHandlers/CreateAddressNoTokenSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="2963e91c-dbdc-40a3-94d5-e415ea17509a" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressServiceCustomHandlers/UpdateAddressSyncSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="7e6e438e-578d-43da-ad3f-f59add849318" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/Addresses/AddressServiceCustomService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="9e94734b-d097-448c-b1f1-474caac5b3e9" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="631209c7-2ce5-4504-beb2-6a37e1b928d5" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/CreateAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="73b3a3a3-2134-46d6-aed2-bc9911c0a511" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/DeleteAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="31214801-6ca7-4f27-ad71-8d9852246bf6" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/FindAddressByIdSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="08f7d0b6-245f-46a4-a34d-b4184290155c" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/FindAddressesSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="79bece27-19d0-4d64-8ce2-bd61c1418415" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/AddressesServiceHandlers/UpdateAddressSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="727c218a-a83f-42f9-a995-a0f458c2f253" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleService.cs" deviationsHash="CFB86576FC2B7FF157F25AEC40CF22455E4A30F865D1C0B070BD00A1C10B6379" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="d065ffc7-1701-4c3d-83fa-dbda3fb52c67" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/CreatePersonSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="2a8432bd-728d-476a-892a-fda3858db898" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/DeletePersonSCH.cs" deviationsHash="47F62150B11D1CEA495E0DF5FCD684BF13BEA5EADB2C96F614E16F0678762D10" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="2fa830ef-492e-4f75-9f27-c76f2ea47bdd" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/FindPeopleSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="7b96ac22-f8e7-4eea-8abb-68c592777833" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/FindPersonByIdSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="140ea21b-ea5d-40bf-8a2b-f34b4074830c" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Implementation/PeopleServiceHandlers/UpdatePersonSCH.cs" templateId="Intent.Application.ServiceCallHandlers.ServiceCallHandlerImplementation" elementId="86476342-6e20-42a1-9f64-1b30bd29245f" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="f5c80641-83ea-485b-8db4-a06cbec0a425" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonDeletedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="da0b23e2-7bc7-4d69-9929-9295a540fdb0" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/IntegrationEvents/PersonUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="aa8cb996-35f7-4602-90e9-da48c8d3c0d3" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/Addresses/IAddressServiceCustomService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="9e94734b-d097-448c-b1f1-474caac5b3e9" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/IAddressesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="631209c7-2ce5-4504-beb2-6a37e1b928d5" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Interfaces/IPeopleService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="d065ffc7-1701-4c3d-83fa-dbda3fb52c67" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonCreateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="97efecc0-591c-4150-9992-47e121a7e4b5" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonCreateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="97efecc0-591c-4150-9992-47e121a7e4b5" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8e896297-f0e3-4f6c-a661-ec390244cef9" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="8e896297-f0e3-4f6c-a661-ec390244cef9" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonUpdateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="23cb65ab-4c94-4416-8f2e-a08504328ccf" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/People/PersonUpdateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="23cb65ab-4c94-4416-8f2e-a08504328ccf" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Application/Standard.AspNetCore.ServiceCallHandlers.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6e063b21-0902-4e72-8a91-b01a2ec5e662" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IAddressRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Entities/Address.cs" templateId="Intent.Entities.DomainEntity" elementId="ef23b9e6-fc55-43e5-8c72-1c88edf99a5b" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="dae4966e-ded7-4c54-9362-332816989698" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IAddressRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ef23b9e6-fc55-43e5-8c72-1c88edf99a5b" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="dae4966e-ded7-4c54-9362-332816989698" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Standard.AspNetCore.ServiceCallHandlers.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Domain/Standard.AspNetCore.ServiceCallHandlers.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ca3bb162-2e92-42ab-8332-5c767a9c9524" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/Configurations/AddressConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Repositories/AddressRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/Configurations/AddressConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ef23b9e6-fc55-43e5-8c72-1c88edf99a5b" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="dae4966e-ded7-4c54-9362-332816989698" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Repositories/AddressRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ef23b9e6-fc55-43e5-8c72-1c88edf99a5b" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="dae4966e-ded7-4c54-9362-332816989698" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Standard.AspNetCore.ServiceCallHandlers.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Standard.AspNetCore.ServiceCallHandlers.Infrastructure/Standard.AspNetCore.ServiceCallHandlers.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="41664478-7414-4e9a-b1fa-7d80f9d94c36" />
   <file path="Standard.AspNetCore.ServiceCallHandlers.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

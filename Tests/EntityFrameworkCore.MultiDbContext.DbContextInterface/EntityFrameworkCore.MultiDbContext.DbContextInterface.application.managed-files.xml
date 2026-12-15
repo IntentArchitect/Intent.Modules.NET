@@ -13,7 +13,7 @@
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/EntityFrameworkCore.MultiDbContext.DbContextInterface.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/EntityFrameworkCore.MultiDbContext.DbContextInterface.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8ec6dd55-39fd-408b-9e82-0ddca15be7f0" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -22,7 +22,7 @@
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -30,10 +30,10 @@
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Behaviours/UnitOfWorkBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.UnitOfWorkBehaviour" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.MediatR.FluentValidation.ValidationBehaviour" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" elementId="DefaultConnection" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IBypassPipelineValidation.cs" templateId="Intent.Application.MediatR.FluentValidation.BypassPipelineValidationInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IConnStrDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IConnStrDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContextInterface" elementId="ConnStr" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/ICurrentUser.cs" templateId="Intent.Application.Identity.CurrentUserInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/ICurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserServiceInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Interfaces/IDomainEventService.cs" templateId="Intent.DomainEvents.DomainEventServiceInterface" />
@@ -49,7 +49,7 @@
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/EntityFrameworkCore.MultiDbContext.DbContextInterface.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Application/EntityFrameworkCore.MultiDbContext.DbContextInterface.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6976eb09-ccef-42eb-90b5-cf0e03843d1a" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -59,47 +59,47 @@
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/Interfaces/ISoftDelete.cs" templateId="Intent.Entities.SoftDelete.SoftDeleteInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/AppDbDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/AppDbEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/ConnstrDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/ConnstrEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/DefaultDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/DefaultEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IAppDbDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IAppDbEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IConnstrDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IConnstrEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomAppDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomConnStrRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IDefaultDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IDefaultEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/AppDbDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" elementId="6696c5bc-e411-4f48-9757-99ab09a4b239" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/AppDbEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="d1061b3c-9087-41c3-bba8-ca0547c4434f" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/ConnstrDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" elementId="6eb41354-c505-4d71-9780-b6222505066e" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/ConnstrEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="186aedfc-1244-4ac1-8d75-ab8220861b9a" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/DefaultDomainPackageAuditLog.cs" templateId="Intent.Entities.DomainEntity" elementId="3a156f0f-e78d-4250-b05b-b2dc04b58bb3" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Entities/DefaultEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="fa297844-9549-43ff-bac0-3ceb3a225c68" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9234e3b1-1a01-4c4a-a3dd-57eb9040afc4" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IAppDbDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6696c5bc-e411-4f48-9757-99ab09a4b239" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IAppDbEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d1061b3c-9087-41c3-bba8-ca0547c4434f" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IConnstrDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6eb41354-c505-4d71-9780-b6222505066e" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IConnstrEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="186aedfc-1244-4ac1-8d75-ab8220861b9a" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomAppDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" elementId="7748e93b-086c-485b-83a8-8e11af46dad8" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomConnStrRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" elementId="ee226a92-60df-4510-8c25-17ddd81f0d45" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/ICustomDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepositoryInterface" elementId="af47008e-eeae-48b5-8143-f02368fb3513" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IDefaultDomainPackageAuditLogRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3a156f0f-e78d-4250-b05b-b2dc04b58bb3" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IDefaultEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fa297844-9549-43ff-bac0-3ceb3a225c68" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ab61b175-b85a-4593-9ba0-7fd4c37386c7" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/EntityFrameworkCoreMultiDbContextDbContextInterfaceConstants.cs" templateId="Intent.Infrastructure.Constants.ConstantsTemplate" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/AppDbDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/AppDbEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/ConnstrDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/ConnstrEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/DefaultDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/DefaultEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/ConnStrDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/AppDbDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="6696c5bc-e411-4f48-9757-99ab09a4b239" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/AppDbEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d1061b3c-9087-41c3-bba8-ca0547c4434f" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/ConnstrDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="6eb41354-c505-4d71-9780-b6222505066e" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/ConnstrEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="186aedfc-1244-4ac1-8d75-ab8220861b9a" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/DefaultDomainPackageAuditLogConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="3a156f0f-e78d-4250-b05b-b2dc04b58bb3" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Configurations/DefaultEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="fa297844-9549-43ff-bac0-3ceb3a225c68" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/ConnStrDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="ConnStr" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Persistence/Interceptors/SoftDeleteInterceptor.cs" templateId="Intent.Entities.SoftDelete.SoftDeleteEFCoreInterceptor" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/AppDbDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/AppDbEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/ConnstrDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/ConnstrEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomAppDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomConnStrRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/DefaultDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/DefaultEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/AppDbDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="6696c5bc-e411-4f48-9757-99ab09a4b239" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/AppDbEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d1061b3c-9087-41c3-bba8-ca0547c4434f" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/ConnstrDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="6eb41354-c505-4d71-9780-b6222505066e" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/ConnstrEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="186aedfc-1244-4ac1-8d75-ab8220861b9a" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomAppDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" elementId="7748e93b-086c-485b-83a8-8e11af46dad8" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomConnStrRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" elementId="ee226a92-60df-4510-8c25-17ddd81f0d45" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/CustomDefaultRepository.cs" templateId="Intent.Entities.Repositories.Api.CustomRepository" elementId="af47008e-eeae-48b5-8143-f02368fb3513" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/DefaultDomainPackageAuditLogRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="3a156f0f-e78d-4250-b05b-b2dc04b58bb3" />
+  <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/DefaultEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="fa297844-9549-43ff-bac0-3ceb3a225c68" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="EntityFrameworkCore.MultiDbContext.DbContextInterface.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

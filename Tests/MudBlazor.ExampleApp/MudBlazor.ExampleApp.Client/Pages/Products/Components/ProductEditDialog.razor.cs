@@ -10,9 +10,6 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
 {
     public partial class ProductEditDialog
     {
-        private MudForm _form;
-        private bool _onSaveClickedProcessing = false;
-        private bool _onDeleteClickProcessing = false;
         [Parameter]
         public Guid ProductId { get; set; }
         public ProductDto? Model { get; set; }
@@ -22,8 +19,6 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
         public ISnackbar Snackbar { get; set; } = default!;
         [Inject]
         public IDummyService DummyService { get; set; } = default!;
-        [CascadingParameter]
-        public IMudDialogInstance Dialog { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
@@ -41,12 +36,6 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
         {
             try
             {
-                _onSaveClickedProcessing = true;
-                await _form!.Validate();
-                if (!_form.IsValid)
-                {
-                    return;
-                }
                 await ProductsService.UpdateProductAsync(ProductId, new UpdateProductCommand
                 {
                     Name = Model.Name,
@@ -76,7 +65,6 @@ namespace MudBlazor.ExampleApp.Client.Pages.Products.Components
         {
             try
             {
-                _onDeleteClickProcessing = true;
                 await ProductsService.DeleteProductAsync(ProductId);
                 Dialog.Close();
             }

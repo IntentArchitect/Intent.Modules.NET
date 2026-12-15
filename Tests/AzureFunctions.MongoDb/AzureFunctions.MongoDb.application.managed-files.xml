@@ -5,9 +5,9 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="f4d6f37c-6e6c-4b64-94ff-bb2c5de2b7ab" />
   <file path="AzureFunctions.MongoDb.Api/AzureFunctionHelper.cs" templateId="Intent.AzureFunctions.AzureFunctionClassHelper" />
-  <file path="AzureFunctions.MongoDb.Api/AzureFunctions.MongoDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.MongoDb.Api/AzureFunctions.MongoDb.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ca9e32ad-791e-4266-935b-29822353de51" />
   <file path="AzureFunctions.MongoDb.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="AzureFunctions.MongoDb.Api/Configuration/AzureKeyVaultConfiguration.cs" templateId="Intent.Azure.KeyVault.AzureKeyVaultConfiguration" />
   <file path="AzureFunctions.MongoDb.Api/Configuration/OpenApiConfigurationOptions.cs" templateId="Intent.AzureFunctions.OpenApi.OpenApiConfigurationTemplate" />
@@ -16,7 +16,7 @@
   <file path="AzureFunctions.MongoDb.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AzureFunctions.MongoDb.Api/host.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.HostJson" />
   <file path="AzureFunctions.MongoDb.Api/local.settings.json" templateId="Intent.VisualStudio.Projects.AzureFunctions.LocalSettingsJson" />
-  <file path="AzureFunctions.MongoDb.Application/AzureFunctions.MongoDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.MongoDb.Application/AzureFunctions.MongoDb.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7fe75b1f-709e-446f-8567-dfbb4ac89818" />
   <file path="AzureFunctions.MongoDb.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AzureFunctions.MongoDb.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AzureFunctions.MongoDb.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -37,248 +37,248 @@
   <file path="AzureFunctions.MongoDb.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AzureFunctions.MongoDb.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
   <file path="AzureFunctions.MongoDb.Application/ResourceLocation.cs" templateId="Intent.AzureFunctions.ReturnTypes.ResourceLocationClass" />
-  <file path="AzureFunctions.MongoDb.Domain/AzureFunctions.MongoDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.MongoDb.Domain/AzureFunctions.MongoDb.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="12e1926f-900b-4bd5-88f5-8dc190b301a9" />
   <file path="AzureFunctions.MongoDb.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AzureFunctions.MongoDb.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AzureFunctions.MongoDb.Domain/Common/Interfaces/IMongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWorkInterface" />
   <file path="AzureFunctions.MongoDb.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AzureFunctions.MongoDb.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/A_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/A_RequiredComposite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/B_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/B_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/C_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/C_RequireComposite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/D_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/D_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/E_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/E_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/F_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/F_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/G_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/G_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/H_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/H_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/I_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/I_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/J_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/J_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/K_MultipleAggregateNav.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/K_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/BaseTypeOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/CustomCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/CustomCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/IdTypes/IdTypeGuid.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/IdTypes/IdTypeOjectIdStr.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/MapperM2M.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeerAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeerAggMore.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompOptional.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapImplyOptional.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapMapMe.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapPeerCompChild.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapPeerCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapperRoot.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/AggregateA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/AggregateB.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/NestedCompositionA.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyGuid.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyInt.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyLong.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManySource.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IA_RequiredCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IB_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IB_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IC_RequireCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/ID_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/ID_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IE_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IF_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IF_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IG_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IH_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IH_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/II_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/II_RequiredDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IJ_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IJ_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IK_MultipleAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IK_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/ICustomCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/ICustomCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/IMapperM2MRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/A_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="e14f6347-a7f4-487d-b507-2005e1460991" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/A_RequiredComposite.cs" templateId="Intent.Entities.DomainEntity" elementId="5c1e7b97-238e-48ae-8269-09604d8eb65b" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/B_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="79fde5d8-82b7-46e8-a49f-eaa37d94cca9" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/B_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="d60b3922-d211-4203-9531-7ecc95f58399" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/C_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="df723175-6a1e-4e45-ba40-ea7e2db3b4e2" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/C_RequireComposite.cs" templateId="Intent.Entities.DomainEntity" elementId="1979b6a1-4852-4d5c-8be4-33e07939aee6" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/D_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="17b5d606-042e-485b-8ef3-77ad2781b3b9" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/D_OptionalAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="6c82f6e1-fc8d-4b0f-aeec-07311bec66f8" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/E_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" elementId="624106e1-81eb-4964-9989-79088b0df9c3" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/E_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="3303cfa6-36d0-4563-8f9d-6bdfc3ce6f70" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/F_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="bbe01ef2-8f01-4aeb-85b0-ca6f22f71a4f" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/F_OptionalDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="938a40a6-b645-4a83-8d14-b4d1db9ffa46" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/G_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="6ea379b1-093d-4672-b3ae-60ce0ab1eeee" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/G_RequiredCompositeNav.cs" templateId="Intent.Entities.DomainEntity" elementId="08502a27-f457-48dd-87f2-2630b0c49893" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/H_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="47315bde-bf1a-4fa6-b25a-dda52c78e583" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/H_OptionalAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="6a29cc9e-d989-4fd7-8e28-61dfce3a6e08" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/I_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="c93124ee-3d2d-4a54-bbf1-30e1afc18a84" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/I_RequiredDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="c9dc6606-4818-4b39-aec0-292bdd0b8923" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/J_MultipleAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="d72b31e9-9269-4790-afb1-c2d56905d4af" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/J_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="e5b07823-9e9e-443d-b1ec-4ee6572929aa" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/K_MultipleAggregateNav.cs" templateId="Intent.Entities.DomainEntity" elementId="dc8172e0-214c-4c4f-8aa4-bb40826e8e6f" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Associations/K_MultipleDependent.cs" templateId="Intent.Entities.DomainEntity" elementId="8633d07b-5a37-4180-acf5-764fcc1ca1fa" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" elementId="9c3fb670-3ffb-4011-879b-148f24a0cb8d" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/BaseTypeOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="d42ed6bc-01b7-444b-a566-205e4d58af65" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/CustomCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" elementId="8869a3ca-faac-4a9f-a243-ae449ae8973c" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/CustomCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" elementId="4c0629b6-3311-4d28-9a15-c0bcdff17d19" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityA.cs" templateId="Intent.Entities.DomainEntity" elementId="db864197-ca84-46a3-b561-36e14edd63be" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Collections/FolderCollection/FolderCollectionEntityB.cs" templateId="Intent.Entities.DomainEntity" elementId="f93a01fd-9987-486a-8977-3182c0ab9ac3" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Derived.cs" templateId="Intent.Entities.DomainEntity" elementId="1c83d1df-70c6-4505-8eaa-849adf62ddfb" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="9ba53068-2224-40f6-86bd-18228da8a91a" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/IdTypes/IdTypeGuid.cs" templateId="Intent.Entities.DomainEntity" elementId="047e3273-9445-4423-b71f-bbc6f70cde55" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/IdTypes/IdTypeOjectIdStr.cs" templateId="Intent.Entities.DomainEntity" elementId="caf06c0b-c8b0-4404-9a50-02dfba3bf2fd" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="f608d727-2283-482e-8517-0f9e01196eaf" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="327a8f53-71a1-486e-ab3e-f9f02a397c3a" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="43a72482-9a21-42fe-9e7d-72a643771092" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="e319d565-d086-41c7-831c-172cd22c9d15" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/CompoundIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="e8bdf5fa-14e9-4fdc-9f88-8df01e699805" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="78a73013-d478-45ec-ad57-5c8a20ed6652" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="b8a8a60c-e07f-4a0d-9802-e07aa8008e6b" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="1680fec2-1c69-4d06-8213-f4465a66de0a" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="d148faea-8f35-4ad6-bbef-28616084fe67" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/MultikeyIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="cbc925d3-d7a4-4ed1-88e7-cef597ed7f9c" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="989ca05b-2842-42dc-890e-d6be3ec7cf6a" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="05d4edfb-16c4-4d26-953b-2ba4e2f716ea" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="9bfbecba-33bd-44c4-b2d2-85fe918d0a49" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="5ad89a0b-9243-417b-9d47-bfe4538f4b74" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/SingleIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="f2675899-7095-4147-a920-f177e09f03d8" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="8a86d056-7547-4543-87bd-86fc1e39c46c" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntityMultiChild.cs" templateId="Intent.Entities.DomainEntity" elementId="c4ace787-ba28-4e5b-862b-35fdc194c108" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntityMultiParent.cs" templateId="Intent.Entities.DomainEntity" elementId="63e1ef10-e635-4785-8e8a-36be0e3ad84a" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntitySingleChild.cs" templateId="Intent.Entities.DomainEntity" elementId="0984b417-793e-40a1-8a1c-1e45859f0cbf" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Indexes/TextIndexEntitySingleParent.cs" templateId="Intent.Entities.DomainEntity" elementId="2383c45a-0afa-4142-ac30-23eedc578b95" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/MapperM2M.cs" templateId="Intent.Entities.DomainEntity" elementId="a2a2c652-e89f-49bf-a61b-bb9a4a2d340c" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggChild.cs" templateId="Intent.Entities.DomainEntity" elementId="a6536bc8-2b83-400f-bb54-cf359319d6ba" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeer.cs" templateId="Intent.Entities.DomainEntity" elementId="f5b9a2e5-0fac-4720-ac7c-f80aca732e1e" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeerAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="94264039-a5ce-49f1-9927-304a755a8781" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapAggPeerAggMore.cs" templateId="Intent.Entities.DomainEntity" elementId="d3979967-1d96-4bc3-805a-c1fdfe19460f" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompChild.cs" templateId="Intent.Entities.DomainEntity" elementId="077baad1-15f9-4636-b7d7-9383f73c5bb2" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="5d985292-a1b1-4723-b5b5-360e43a64812" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapCompOptional.cs" templateId="Intent.Entities.DomainEntity" elementId="6f023d45-d665-4d51-b82e-c21142f5f43e" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapImplyOptional.cs" templateId="Intent.Entities.DomainEntity" elementId="7e1d7321-9217-4451-b9f4-69bb7fa8e143" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapMapMe.cs" templateId="Intent.Entities.DomainEntity" elementId="19dba8eb-6e4b-4ff2-bb9d-a66c29bc17fe" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapPeerCompChild.cs" templateId="Intent.Entities.DomainEntity" elementId="a9200d66-9ab3-49e9-b992-50936b48ec10" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapPeerCompChildAgg.cs" templateId="Intent.Entities.DomainEntity" elementId="9214441c-9f58-4898-90b5-01414c575eaa" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/Mappings/MapperRoot.cs" templateId="Intent.Entities.DomainEntity" elementId="0a2df6d3-bfb0-4c1e-8631-6285bbe0892b" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/AggregateA.cs" templateId="Intent.Entities.DomainEntity" elementId="6815df99-37d0-4686-be8b-0930887b792c" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/AggregateB.cs" templateId="Intent.Entities.DomainEntity" elementId="3d1b3cb0-13a0-4b77-9d3e-8f60b6e38579" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/NestedAssociations/NestedCompositionA.cs" templateId="Intent.Entities.DomainEntity" elementId="7e8b323a-420d-4e9a-8678-01ed92101a6e" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyGuid.cs" templateId="Intent.Entities.DomainEntity" elementId="6e5b74c8-e170-448d-ae7e-a868f3efc537" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyInt.cs" templateId="Intent.Entities.DomainEntity" elementId="fc2c16df-87c2-4e6f-b8db-85c62c922142" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManyLong.cs" templateId="Intent.Entities.DomainEntity" elementId="d67eb383-d713-4fe8-ae0d-09a00295e984" />
+  <file path="AzureFunctions.MongoDb.Domain/Entities/ToManyIds/ToManySource.cs" templateId="Intent.Entities.DomainEntity" elementId="b6401b80-cd51-498f-878c-e51b9a716636" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IA_RequiredCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5c1e7b97-238e-48ae-8269-09604d8eb65b" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IB_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="79fde5d8-82b7-46e8-a49f-eaa37d94cca9" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IB_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d60b3922-d211-4203-9531-7ecc95f58399" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IC_RequireCompositeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1979b6a1-4852-4d5c-8be4-33e07939aee6" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/ID_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="17b5d606-042e-485b-8ef3-77ad2781b3b9" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/ID_OptionalAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6c82f6e1-fc8d-4b0f-aeec-07311bec66f8" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IE_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="624106e1-81eb-4964-9989-79088b0df9c3" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IF_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="bbe01ef2-8f01-4aeb-85b0-ca6f22f71a4f" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IF_OptionalDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="938a40a6-b645-4a83-8d14-b4d1db9ffa46" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IG_RequiredCompositeNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="08502a27-f457-48dd-87f2-2630b0c49893" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IH_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="47315bde-bf1a-4fa6-b25a-dda52c78e583" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IH_OptionalAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6a29cc9e-d989-4fd7-8e28-61dfce3a6e08" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/II_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c93124ee-3d2d-4a54-bbf1-30e1afc18a84" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/II_RequiredDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c9dc6606-4818-4b39-aec0-292bdd0b8923" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IJ_MultipleAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d72b31e9-9269-4790-afb1-c2d56905d4af" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IJ_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e5b07823-9e9e-443d-b1ec-4ee6572929aa" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IK_MultipleAggregateNavRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="dc8172e0-214c-4c4f-8aa4-bb40826e8e6f" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Associations/IK_MultipleDependentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8633d07b-5a37-4180-acf5-764fcc1ca1fa" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="db864197-ca84-46a3-b561-36e14edd63be" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/FolderCollection/IFolderCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f93a01fd-9987-486a-8977-3182c0ab9ac3" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/ICustomCollectionEntityARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8869a3ca-faac-4a9f-a243-ae449ae8973c" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Collections/ICustomCollectionEntityBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4c0629b6-3311-4d28-9a15-c0bcdff17d19" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9ba53068-2224-40f6-86bd-18228da8a91a" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/IDerivedRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1c83d1df-70c6-4505-8eaa-849adf62ddfb" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/IMapperM2MRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a2a2c652-e89f-49bf-a61b-bb9a4a2d340c" />
   <file path="AzureFunctions.MongoDb.Domain/Repositories/IMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepositoryInterface" />
   <file path="AzureFunctions.MongoDb.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AzureFunctions.MongoDb.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/IdTypes/IIdTypeGuidRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/IdTypes/IIdTypeOjectIdStrRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggChildRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerAggMoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapImplyOptionalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapMapMeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapPeerCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapperRootRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/NestedAssociations/IAggregateARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/NestedAssociations/IAggregateBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Domain/Repositories/ToManyIds/IToManySourceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/AzureFunctions.MongoDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/IdTypes/IIdTypeGuidRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="047e3273-9445-4423-b71f-bbc6f70cde55" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/IdTypes/IIdTypeOjectIdStrRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="caf06c0b-c8b0-4404-9a50-02dfba3bf2fd" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="43a72482-9a21-42fe-9e7d-72a643771092" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f608d727-2283-482e-8517-0f9e01196eaf" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ICompoundIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e8bdf5fa-14e9-4fdc-9f88-8df01e699805" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1680fec2-1c69-4d06-8213-f4465a66de0a" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="78a73013-d478-45ec-ad57-5c8a20ed6652" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/IMultikeyIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cbc925d3-d7a4-4ed1-88e7-cef597ed7f9c" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9bfbecba-33bd-44c4-b2d2-85fe918d0a49" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="989ca05b-2842-42dc-890e-d6be3ec7cf6a" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ISingleIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f2675899-7095-4147-a920-f177e09f03d8" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntityMultiParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="63e1ef10-e635-4785-8e8a-36be0e3ad84a" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8a86d056-7547-4543-87bd-86fc1e39c46c" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Indexes/ITextIndexEntitySingleParentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2383c45a-0afa-4142-ac30-23eedc578b95" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggChildRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a6536bc8-2b83-400f-bb54-cf359319d6ba" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerAggMoreRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d3979967-1d96-4bc3-805a-c1fdfe19460f" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="94264039-a5ce-49f1-9927-304a755a8781" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapAggPeerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f5b9a2e5-0fac-4720-ac7c-f80aca732e1e" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5d985292-a1b1-4723-b5b5-360e43a64812" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapImplyOptionalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7e1d7321-9217-4451-b9f4-69bb7fa8e143" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapMapMeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="19dba8eb-6e4b-4ff2-bb9d-a66c29bc17fe" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapPeerCompChildAggRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9214441c-9f58-4898-90b5-01414c575eaa" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/Mappings/IMapperRootRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0a2df6d3-bfb0-4c1e-8631-6285bbe0892b" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/NestedAssociations/IAggregateARepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6815df99-37d0-4686-be8b-0930887b792c" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/NestedAssociations/IAggregateBRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3d1b3cb0-13a0-4b77-9d3e-8f60b6e38579" />
+  <file path="AzureFunctions.MongoDb.Domain/Repositories/ToManyIds/IToManySourceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b6401b80-cd51-498f-878c-e51b9a716636" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/AzureFunctions.MongoDb.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="eb158201-8bba-437e-b9e7-7dab6730db05" />
   <file path="AzureFunctions.MongoDb.Infrastructure/Configuration/MongoConfigurationExtensions.cs" templateId="Intent.MongoDb.MongoConfigurationExtensions" />
   <file path="AzureFunctions.MongoDb.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/A_RequiredCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/B_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/B_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/C_RequireCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/D_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/D_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/E_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/F_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/F_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/G_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/H_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/H_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/I_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/I_RequiredDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/J_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/J_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/K_MultipleAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/K_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/BaseTypeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/BaseTypeOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/DerivedMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/DerivedOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/A_RequiredCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5c1e7b97-238e-48ae-8269-09604d8eb65b" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/B_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="79fde5d8-82b7-46e8-a49f-eaa37d94cca9" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/B_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="d60b3922-d211-4203-9531-7ecc95f58399" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/C_RequireCompositeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1979b6a1-4852-4d5c-8be4-33e07939aee6" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/D_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="17b5d606-042e-485b-8ef3-77ad2781b3b9" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/D_OptionalAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="6c82f6e1-fc8d-4b0f-aeec-07311bec66f8" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/E_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="624106e1-81eb-4964-9989-79088b0df9c3" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/F_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="bbe01ef2-8f01-4aeb-85b0-ca6f22f71a4f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/F_OptionalDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="938a40a6-b645-4a83-8d14-b4d1db9ffa46" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/G_RequiredCompositeNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="08502a27-f457-48dd-87f2-2630b0c49893" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/H_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="47315bde-bf1a-4fa6-b25a-dda52c78e583" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/H_OptionalAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="6a29cc9e-d989-4fd7-8e28-61dfce3a6e08" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/I_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="c93124ee-3d2d-4a54-bbf1-30e1afc18a84" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/I_RequiredDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="c9dc6606-4818-4b39-aec0-292bdd0b8923" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/J_MultipleAggregateMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="d72b31e9-9269-4790-afb1-c2d56905d4af" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/J_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e5b07823-9e9e-443d-b1ec-4ee6572929aa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/K_MultipleAggregateNavMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="dc8172e0-214c-4c4f-8aa4-bb40826e8e6f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Associations/K_MultipleDependentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="8633d07b-5a37-4180-acf5-764fcc1ca1fa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/BaseTypeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9c3fb670-3ffb-4011-879b-148f24a0cb8d" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/BaseTypeOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="d42ed6bc-01b7-444b-a566-205e4d58af65" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="8869a3ca-faac-4a9f-a243-ae449ae8973c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/CustomCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="4c0629b6-3311-4d28-9a15-c0bcdff17d19" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="db864197-ca84-46a3-b561-36e14edd63be" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Collections/FolderCollection/FolderCollectionEntityBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="f93a01fd-9987-486a-8977-3182c0ab9ac3" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/DerivedMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1c83d1df-70c6-4505-8eaa-849adf62ddfb" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/DerivedOfTMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9ba53068-2224-40f6-86bd-18228da8a91a" />
   <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/IMongoMappingConfiguration.cs" templateId="Intent.MongoDb.MongoMappingConfigurationInterface" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/IdTypes/IdTypeGuidMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/IdTypes/IdTypeOjectIdStrMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/MapperM2MMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggChildMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMoreMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapImplyOptionalMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapMapMeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapPeerCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapperRootMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/ToManyIds/ToManySourceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/IdTypes/IdTypeGuidMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="047e3273-9445-4423-b71f-bbc6f70cde55" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/IdTypes/IdTypeOjectIdStrMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="caf06c0b-c8b0-4404-9a50-02dfba3bf2fd" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="f608d727-2283-482e-8517-0f9e01196eaf" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="43a72482-9a21-42fe-9e7d-72a643771092" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/CompoundIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="e8bdf5fa-14e9-4fdc-9f88-8df01e699805" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="78a73013-d478-45ec-ad57-5c8a20ed6652" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="1680fec2-1c69-4d06-8213-f4465a66de0a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/MultikeyIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="cbc925d3-d7a4-4ed1-88e7-cef597ed7f9c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="989ca05b-2842-42dc-890e-d6be3ec7cf6a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9bfbecba-33bd-44c4-b2d2-85fe918d0a49" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/SingleIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="f2675899-7095-4147-a920-f177e09f03d8" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="8a86d056-7547-4543-87bd-86fc1e39c46c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntityMultiParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="63e1ef10-e635-4785-8e8a-36be0e3ad84a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Indexes/TextIndexEntitySingleParentMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="2383c45a-0afa-4142-ac30-23eedc578b95" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/MapperM2MMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="a2a2c652-e89f-49bf-a61b-bb9a4a2d340c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggChildMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="a6536bc8-2b83-400f-bb54-cf359319d6ba" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="94264039-a5ce-49f1-9927-304a755a8781" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerAggMoreMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="d3979967-1d96-4bc3-805a-c1fdfe19460f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapAggPeerMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="f5b9a2e5-0fac-4720-ac7c-f80aca732e1e" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="5d985292-a1b1-4723-b5b5-360e43a64812" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapImplyOptionalMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="7e1d7321-9217-4451-b9f4-69bb7fa8e143" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapMapMeMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="19dba8eb-6e4b-4ff2-bb9d-a66c29bc17fe" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapPeerCompChildAggMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="9214441c-9f58-4898-90b5-01414c575eaa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/Mappings/MapperRootMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="0a2df6d3-bfb0-4c1e-8631-6285bbe0892b" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateAMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="6815df99-37d0-4686-be8b-0930887b792c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/NestedAssociations/AggregateBMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="3d1b3cb0-13a0-4b77-9d3e-8f60b6e38579" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/Mappings/ToManyIds/ToManySourceMapping.cs" templateId="Intent.MongoDb.MongoDbMapping" elementId="b6401b80-cd51-498f-878c-e51b9a716636" />
   <file path="AzureFunctions.MongoDb.Infrastructure/Persistence/MongoDbUnitOfWork.cs" templateId="Intent.MongoDb.MongoDbUnitOfWork" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/A_RequiredCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/B_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/B_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/C_RequireCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/D_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/D_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/E_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/F_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/F_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/G_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/H_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/H_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/I_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/I_RequiredDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/J_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/J_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/K_MultipleAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/K_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/CustomCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/CustomCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/DerivedMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/DerivedOfTMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/IdTypes/IdTypeGuidMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/IdTypes/IdTypeOjectIdStrMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/MapperM2MMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggChildMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerAggMoreMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapImplyOptionalMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapMapMeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapPeerCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapperRootMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/A_RequiredCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="5c1e7b97-238e-48ae-8269-09604d8eb65b" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/B_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="79fde5d8-82b7-46e8-a49f-eaa37d94cca9" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/B_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="d60b3922-d211-4203-9531-7ecc95f58399" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/C_RequireCompositeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1979b6a1-4852-4d5c-8be4-33e07939aee6" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/D_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="17b5d606-042e-485b-8ef3-77ad2781b3b9" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/D_OptionalAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="6c82f6e1-fc8d-4b0f-aeec-07311bec66f8" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/E_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="624106e1-81eb-4964-9989-79088b0df9c3" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/F_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="bbe01ef2-8f01-4aeb-85b0-ca6f22f71a4f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/F_OptionalDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="938a40a6-b645-4a83-8d14-b4d1db9ffa46" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/G_RequiredCompositeNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="08502a27-f457-48dd-87f2-2630b0c49893" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/H_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="47315bde-bf1a-4fa6-b25a-dda52c78e583" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/H_OptionalAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="6a29cc9e-d989-4fd7-8e28-61dfce3a6e08" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/I_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="c93124ee-3d2d-4a54-bbf1-30e1afc18a84" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/I_RequiredDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="c9dc6606-4818-4b39-aec0-292bdd0b8923" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/J_MultipleAggregateMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="d72b31e9-9269-4790-afb1-c2d56905d4af" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/J_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e5b07823-9e9e-443d-b1ec-4ee6572929aa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/K_MultipleAggregateNavMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="dc8172e0-214c-4c4f-8aa4-bb40826e8e6f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Associations/K_MultipleDependentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="8633d07b-5a37-4180-acf5-764fcc1ca1fa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/CustomCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="8869a3ca-faac-4a9f-a243-ae449ae8973c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/CustomCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="4c0629b6-3311-4d28-9a15-c0bcdff17d19" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="db864197-ca84-46a3-b561-36e14edd63be" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Collections/FolderCollection/FolderCollectionEntityBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="f93a01fd-9987-486a-8977-3182c0ab9ac3" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/DerivedMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1c83d1df-70c6-4505-8eaa-849adf62ddfb" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/DerivedOfTMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="9ba53068-2224-40f6-86bd-18228da8a91a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/IdTypes/IdTypeGuidMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="047e3273-9445-4423-b71f-bbc6f70cde55" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/IdTypes/IdTypeOjectIdStrMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="caf06c0b-c8b0-4404-9a50-02dfba3bf2fd" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="f608d727-2283-482e-8517-0f9e01196eaf" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="43a72482-9a21-42fe-9e7d-72a643771092" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/CompoundIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="e8bdf5fa-14e9-4fdc-9f88-8df01e699805" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="78a73013-d478-45ec-ad57-5c8a20ed6652" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="1680fec2-1c69-4d06-8213-f4465a66de0a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/MultikeyIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="cbc925d3-d7a4-4ed1-88e7-cef597ed7f9c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="989ca05b-2842-42dc-890e-d6be3ec7cf6a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="9bfbecba-33bd-44c4-b2d2-85fe918d0a49" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/SingleIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="f2675899-7095-4147-a920-f177e09f03d8" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntityMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="8a86d056-7547-4543-87bd-86fc1e39c46c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntityMultiParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="63e1ef10-e635-4785-8e8a-36be0e3ad84a" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Indexes/TextIndexEntitySingleParentMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="2383c45a-0afa-4142-ac30-23eedc578b95" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/MapperM2MMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="a2a2c652-e89f-49bf-a61b-bb9a4a2d340c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggChildMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="a6536bc8-2b83-400f-bb54-cf359319d6ba" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="94264039-a5ce-49f1-9927-304a755a8781" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerAggMoreMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="d3979967-1d96-4bc3-805a-c1fdfe19460f" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapAggPeerMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="f5b9a2e5-0fac-4720-ac7c-f80aca732e1e" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="5d985292-a1b1-4723-b5b5-360e43a64812" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapImplyOptionalMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="7e1d7321-9217-4451-b9f4-69bb7fa8e143" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapMapMeMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="19dba8eb-6e4b-4ff2-bb9d-a66c29bc17fe" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapPeerCompChildAggMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="9214441c-9f58-4898-90b5-01414c575eaa" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/Mappings/MapperRootMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="0a2df6d3-bfb0-4c1e-8631-6285bbe0892b" />
   <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/MongoPagedList.cs" templateId="Intent.MongoDb.MongoDbPagedList" />
   <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/MongoRepositoryBase.cs" templateId="Intent.MongoDb.MongoDbRepositoryBase" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/NestedAssociations/AggregateAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/NestedAssociations/AggregateBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
-  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/ToManyIds/ToManySourceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/NestedAssociations/AggregateAMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="6815df99-37d0-4686-be8b-0930887b792c" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/NestedAssociations/AggregateBMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="3d1b3cb0-13a0-4b77-9d3e-8f60b6e38579" />
+  <file path="AzureFunctions.MongoDb.Infrastructure/Repositories/ToManyIds/ToManySourceMongoRepository.cs" templateId="Intent.MongoDb.MongoDbRepository" elementId="b6401b80-cd51-498f-878c-e51b9a716636" />
   <file path="AzureFunctions.MongoDb.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

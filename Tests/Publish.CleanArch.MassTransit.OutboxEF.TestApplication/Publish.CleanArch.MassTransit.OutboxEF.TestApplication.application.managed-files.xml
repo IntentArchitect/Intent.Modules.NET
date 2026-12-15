@@ -9,7 +9,7 @@
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="1f68e265-bb5d-46ef-8593-14b2ffdfd3db" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -18,10 +18,10 @@
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1d500ecb-2723-4efc-a42f-5ec6d64dd058" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -52,49 +52,49 @@
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderDeletedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderItemDto.cs" templateId="Intent.Eventing.Contracts.IntegrationEventDto" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/People/PersonCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="83d7f774-bef9-4411-a728-614c1c39e77d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderDeletedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="649c4a3e-bd59-4af6-b858-5a452cf6fda0" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderItemDto.cs" templateId="Intent.Eventing.Contracts.IntegrationEventDto" elementId="a4470d5a-1d53-43c0-89d2-cf6cddfb31ba" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/Orders/OrderUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="8e8e4bc1-77e4-48f4-8c05-0ee3ec5bb8ed" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/IntegrationEvents/People/PersonCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="23b21ef2-4707-4723-8a26-525b29c672de" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a8bba7cd-3196-4264-8a58-2e5093eb05c9" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a8bba7cd-3196-4264-8a58-2e5093eb05c9" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a8bba7cd-3196-4264-8a58-2e5093eb05c9" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="be1cfea8-a07b-4637-8529-cc719088d22d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/CreateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="be1cfea8-a07b-4637-8529-cc719088d22d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b8fd830b-c7f2-4fb0-abb5-a488b59a5bc2" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b8fd830b-c7f2-4fb0-abb5-a488b59a5bc2" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b8fd830b-c7f2-4fb0-abb5-a488b59a5bc2" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fb0f5c28-272b-4485-a20b-41745ce9313d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fb0f5c28-272b-4485-a20b-41745ce9313d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fb0f5c28-272b-4485-a20b-41745ce9313d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f6049f06-ccbd-4c1a-a66e-6a8fa2ae1e35" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f6049f06-ccbd-4c1a-a66e-6a8fa2ae1e35" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f6049f06-ccbd-4c1a-a66e-6a8fa2ae1e35" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="def978d5-6e0d-41b5-b634-b9f158b14681" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="def978d5-6e0d-41b5-b634-b9f158b14681" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d7d02358-2a08-4f8f-90d0-f07bd1d3ff5c" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="d7d02358-2a08-4f8f-90d0-f07bd1d3ff5c" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fc38edd7-56f0-4d61-ae4b-08f4ed576679" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fc38edd7-56f0-4d61-ae4b-08f4ed576679" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fc38edd7-56f0-4d61-ae4b-08f4ed576679" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="51815cda-f305-416c-a92f-9d93a559fa67" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Orders/UpdateOrderOrderItemDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="51815cda-f305-416c-a92f-9d93a559fa67" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6f116147-1f7c-4359-a0d1-bb21d3a8ea26" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6f116147-1f7c-4359-a0d1-bb21d3a8ea26" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6f116147-1f7c-4359-a0d1-bb21d3a8ea26" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1f09bfc0-3422-4043-84cf-cee8727c188b" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="f742cf87-1a4a-4b0e-a3bc-2b495809270d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="fb0d368b-7ee5-45f9-a26e-1cb7e529a751" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="add0349a-c6b4-4cce-a8db-d193c08f029c" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f742cf87-1a4a-4b0e-a3bc-2b495809270d" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
@@ -102,10 +102,10 @@
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="f742cf87-1a4a-4b0e-a3bc-2b495809270d" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="db35443b-a4fc-4dae-8aa9-7d1219f48d19" />
+  <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="f742cf87-1a4a-4b0e-a3bc-2b495809270d" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Publish.CleanArch.MassTransit.OutboxEF.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

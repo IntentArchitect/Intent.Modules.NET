@@ -9,7 +9,7 @@
   <file path="Entities.Constants.TestApplication.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Entities.Constants.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Entities.Constants.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Entities.Constants.TestApplication.Api/Entities.Constants.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Constants.TestApplication.Api/Entities.Constants.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="660b593c-705a-4e57-94c3-ff918dba4ccd" />
   <file path="Entities.Constants.TestApplication.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Entities.Constants.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Entities.Constants.TestApplication.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -19,7 +19,7 @@
   <file path="Entities.Constants.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Entities.Constants.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Entities.Constants.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Entities.Constants.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Entities.Constants.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Entities.Constants.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Entities.Constants.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Entities.Constants.TestApplication.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -44,46 +44,46 @@
   <file path="Entities.Constants.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Entities.Constants.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Entities.Constants.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Entities.Constants.TestApplication.Application/Entities.Constants.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestClassDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestClassDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Entities.Constants.TestApplication.Application/Entities.Constants.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ce288898-1970-4c99-8235-5bc78bea6c3b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="55b435be-0557-4f7e-a2e1-8c65e903a943" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="55b435be-0557-4f7e-a2e1-8c65e903a943" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/CreateTestClass/CreateTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="55b435be-0557-4f7e-a2e1-8c65e903a943" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a083a10d-c36c-45e6-acca-ff2a583772db" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a083a10d-c36c-45e6-acca-ff2a583772db" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/DeleteTestClass/DeleteTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a083a10d-c36c-45e6-acca-ff2a583772db" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="cef72cb2-5187-4477-aad9-20c2b561f90b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="cef72cb2-5187-4477-aad9-20c2b561f90b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClassById/GetTestClassByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="cef72cb2-5187-4477-aad9-20c2b561f90b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="3e7ceaa6-978a-463d-950a-d6da07946a0b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="3e7ceaa6-978a-463d-950a-d6da07946a0b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/GetTestClasses/GetTestClassesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="3e7ceaa6-978a-463d-950a-d6da07946a0b" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestClassDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="e227ba85-5c50-4f46-829d-245378d34177" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestClassDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="e227ba85-5c50-4f46-829d-245378d34177" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="91dab03e-f9e7-4d16-a631-c7028962a11a" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="91dab03e-f9e7-4d16-a631-c7028962a11a" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/TestValidation/TestValidationQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="91dab03e-f9e7-4d16-a631-c7028962a11a" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a08106ca-a389-4afc-a3b2-856ec8d336fa" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a08106ca-a389-4afc-a3b2-856ec8d336fa" />
+  <file path="Entities.Constants.TestApplication.Application/TestClasses/UpdateTestClass/UpdateTestClassCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a08106ca-a389-4afc-a3b2-856ec8d336fa" />
   <file path="Entities.Constants.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Entities.Constants.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Entities.Constants.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Entities.Constants.TestApplication.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Entities.Constants.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Entities.Constants.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Entities.Constants.TestApplication.Domain/Entities.Constants.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Entities.Constants.TestApplication.Domain/Entities/TestClass.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="Entities.Constants.TestApplication.Domain/Entities.Constants.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1b1410dc-9fe7-4cee-912e-c335a2899773" />
+  <file path="Entities.Constants.TestApplication.Domain/Entities/TestClass.cs" templateId="Intent.Entities.DomainEntity" elementId="53e18689-4c30-4115-802d-f37f305a0294" />
   <file path="Entities.Constants.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Entities.Constants.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Entities.Constants.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="Entities.Constants.TestApplication.Domain/Repositories/ITestClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Entities.Constants.TestApplication.Domain/Repositories/ITestClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="53e18689-4c30-4115-802d-f37f305a0294" />
   <file path="Entities.Constants.TestApplication.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Entities.Constants.TestApplication.Infrastructure/Entities.Constants.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Entities.Constants.TestApplication.Infrastructure/Entities.Constants.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="525fbf51-667b-40d0-aa63-5439d8a602c8" />
   <file path="Entities.Constants.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Entities.Constants.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Entities.Constants.TestApplication.Infrastructure/Persistence/Configurations/TestClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="Entities.Constants.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Entities.Constants.TestApplication.Infrastructure/Persistence/Configurations/TestClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="53e18689-4c30-4115-802d-f37f305a0294" />
   <file path="Entities.Constants.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="Entities.Constants.TestApplication.Infrastructure/Repositories/TestClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Entities.Constants.TestApplication.Infrastructure/Repositories/TestClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="53e18689-4c30-4115-802d-f37f305a0294" />
   <file path="Entities.Constants.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Entities.Constants.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

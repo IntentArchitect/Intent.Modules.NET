@@ -6,24 +6,24 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="e5aaa638-6b22-4cc2-ac38-6c11168fe20c" />
   <file path="AwsLambdaFunction.Api/AssemblyAttributes.cs" templateId="Intent.Aws.Lambda.Functions.AssemblyAttributes" />
-  <file path="AwsLambdaFunction.Api/AwsLambdaFunction.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Api/AwsLambdaFunction.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0da59add-1612-4134-9e19-6d58aff31d28" />
   <file path="AwsLambdaFunction.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
-  <file path="AwsLambdaFunction.Api/DynAffiliatesFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" />
-  <file path="AwsLambdaFunction.Api/DynClientsFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" />
-  <file path="AwsLambdaFunction.Api/EfAffiliatesFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" />
-  <file path="AwsLambdaFunction.Api/EfClientsFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" />
+  <file path="AwsLambdaFunction.Api/DynAffiliatesFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" elementId="fd17eec2-d3a6-4b50-b029-86f4e0baeb5b" />
+  <file path="AwsLambdaFunction.Api/DynClientsFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" elementId="48ba97f1-eaa5-44f7-983d-dad517910729" />
+  <file path="AwsLambdaFunction.Api/EfAffiliatesFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" elementId="4384d811-da2e-4b65-b544-566772ec14e2" />
+  <file path="AwsLambdaFunction.Api/EfClientsFunctions.cs" templateId="Intent.Aws.Lambda.Functions.LambdaFunctionClassTemplate" elementId="54b84d1b-647f-458a-83be-5224851eeb3b" />
   <file path="AwsLambdaFunction.Api/Helpers/ExceptionHandlerHelper.cs" templateId="Intent.Aws.Lambda.Functions.ExceptionHandlerHelper" />
   <file path="AwsLambdaFunction.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="AwsLambdaFunction.Api/README.md" templateId="Intent.Aws.Lambda.Functions.AwsLambdaReadMeTemplate" />
   <file path="AwsLambdaFunction.Api/ResponseTypes/JsonResponse.cs" templateId="Intent.Aws.Lambda.Functions.JsonResponse" />
   <file path="AwsLambdaFunction.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="AwsLambdaFunction.Api/Startup.cs" templateId="Intent.Aws.Lambda.Functions.StartupTemplate" />
-  <file path="AwsLambdaFunction.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="AwsLambdaFunction.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="AwsLambdaFunction.Api/aws-lambda-tools-defaults.json" templateId="Intent.Aws.Lambda.Functions.AwsLambdaToolsDefaultsTemplate" />
   <file path="AwsLambdaFunction.Api/samconfig.toml" templateId="Intent.Aws.Lambda.Functions.SamConfigTemplate" />
-  <file path="AwsLambdaFunction.Application/AwsLambdaFunction.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Application/AwsLambdaFunction.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="995d270b-e2ea-47c5-8004-f50202d367d8" />
   <file path="AwsLambdaFunction.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="AwsLambdaFunction.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="AwsLambdaFunction.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -46,98 +46,98 @@
   <file path="AwsLambdaFunction.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="AwsLambdaFunction.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="AwsLambdaFunction.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="AwsLambdaFunction.Application/DynAffiliates/CreateDynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/DynAffiliates/CreateDynAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AwsLambdaFunction.Application/DynAffiliates/DynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/DynAffiliates/UpdateDynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/DynAffiliates/UpdateDynAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/DynClients/DynClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/EfAffiliates/CreateEfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/EfAffiliates/CreateEfAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AwsLambdaFunction.Application/EfAffiliates/EfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/EfAffiliates/UpdateEfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/EfAffiliates/UpdateEfAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/EfClients/EfClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="AwsLambdaFunction.Application/Implementation/DynAffiliatesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AwsLambdaFunction.Application/Implementation/EfAffiliatesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="AwsLambdaFunction.Application/Interfaces/IDynAffiliatesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AwsLambdaFunction.Application/Interfaces/IEfAffiliatesService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="AwsLambdaFunction.Application/Mappings/DynAffiliates/DynAffiliateDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="AwsLambdaFunction.Application/Mappings/DynClients/DynClientDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="AwsLambdaFunction.Application/Mappings/EfAffiliates/EfAffiliateDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="AwsLambdaFunction.Application/Mappings/EfClients/EfClientDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="AwsLambdaFunction.Domain/AwsLambdaFunction.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Application/DynAffiliates/CreateDynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="09c49931-d0b5-4bec-9504-b30f2044ae92" />
+  <file path="AwsLambdaFunction.Application/DynAffiliates/CreateDynAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="09c49931-d0b5-4bec-9504-b30f2044ae92" />
+  <file path="AwsLambdaFunction.Application/DynAffiliates/DynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f07a42a6-f189-4ff1-b8a4-eb327d0cdab4" />
+  <file path="AwsLambdaFunction.Application/DynAffiliates/UpdateDynAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="29f784ab-b39b-4181-8ebf-d03e92f4816d" />
+  <file path="AwsLambdaFunction.Application/DynAffiliates/UpdateDynAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="29f784ab-b39b-4181-8ebf-d03e92f4816d" />
+  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="98b0bf1f-5181-48b6-bbc1-c83402be0d38" />
+  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="98b0bf1f-5181-48b6-bbc1-c83402be0d38" />
+  <file path="AwsLambdaFunction.Application/DynClients/CreateDynClient/CreateDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="98b0bf1f-5181-48b6-bbc1-c83402be0d38" />
+  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="676cd7eb-1434-4aa3-94fe-30b892303572" />
+  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="676cd7eb-1434-4aa3-94fe-30b892303572" />
+  <file path="AwsLambdaFunction.Application/DynClients/DeleteDynClient/DeleteDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="676cd7eb-1434-4aa3-94fe-30b892303572" />
+  <file path="AwsLambdaFunction.Application/DynClients/DynClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="367e7312-841f-4f31-8596-53d050adf8ef" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f97119b2-352f-4be5-babb-0c1d95813a32" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f97119b2-352f-4be5-babb-0c1d95813a32" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClientById/GetDynClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f97119b2-352f-4be5-babb-0c1d95813a32" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ea117238-9bb4-413b-b322-c85735b7d8f7" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ea117238-9bb4-413b-b322-c85735b7d8f7" />
+  <file path="AwsLambdaFunction.Application/DynClients/GetDynClients/GetDynClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ea117238-9bb4-413b-b322-c85735b7d8f7" />
+  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6dcdd6a1-bd68-4b73-a7dc-a345dfcee55e" />
+  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6dcdd6a1-bd68-4b73-a7dc-a345dfcee55e" />
+  <file path="AwsLambdaFunction.Application/DynClients/UpdateDynClient/UpdateDynClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6dcdd6a1-bd68-4b73-a7dc-a345dfcee55e" />
+  <file path="AwsLambdaFunction.Application/EfAffiliates/CreateEfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f74b81ee-3d6c-486c-9fca-d51c51ea0749" />
+  <file path="AwsLambdaFunction.Application/EfAffiliates/CreateEfAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="f74b81ee-3d6c-486c-9fca-d51c51ea0749" />
+  <file path="AwsLambdaFunction.Application/EfAffiliates/EfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="40d97cb3-1da1-44d4-9939-9bfa6db37f5c" />
+  <file path="AwsLambdaFunction.Application/EfAffiliates/UpdateEfAffiliateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="81175115-98bb-4fc7-99c4-7f1908275773" />
+  <file path="AwsLambdaFunction.Application/EfAffiliates/UpdateEfAffiliateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="81175115-98bb-4fc7-99c4-7f1908275773" />
+  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8a2bbeb4-bdc7-419c-b0fd-569bd0b790ae" />
+  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8a2bbeb4-bdc7-419c-b0fd-569bd0b790ae" />
+  <file path="AwsLambdaFunction.Application/EfClients/CreateEfClient/CreateEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8a2bbeb4-bdc7-419c-b0fd-569bd0b790ae" />
+  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="678dd4c7-3ceb-4d5f-b2c6-566b6b71fda3" />
+  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="678dd4c7-3ceb-4d5f-b2c6-566b6b71fda3" />
+  <file path="AwsLambdaFunction.Application/EfClients/DeleteEfClient/DeleteEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="678dd4c7-3ceb-4d5f-b2c6-566b6b71fda3" />
+  <file path="AwsLambdaFunction.Application/EfClients/EfClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d7ed59ca-8f5c-4ba8-a9e6-00dde6d64ee5" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b2c99b98-2f49-4ad5-b4fe-03a01014ab7f" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b2c99b98-2f49-4ad5-b4fe-03a01014ab7f" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClientById/GetEfClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b2c99b98-2f49-4ad5-b4fe-03a01014ab7f" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ce3e47fc-2148-4c43-9819-27ee43dd0588" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ce3e47fc-2148-4c43-9819-27ee43dd0588" />
+  <file path="AwsLambdaFunction.Application/EfClients/GetEfClients/GetEfClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ce3e47fc-2148-4c43-9819-27ee43dd0588" />
+  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f4f3f4ce-11ab-428d-adc2-24874898c4bd" />
+  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f4f3f4ce-11ab-428d-adc2-24874898c4bd" />
+  <file path="AwsLambdaFunction.Application/EfClients/UpdateEfClient/UpdateEfClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f4f3f4ce-11ab-428d-adc2-24874898c4bd" />
+  <file path="AwsLambdaFunction.Application/Implementation/DynAffiliatesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="fd17eec2-d3a6-4b50-b029-86f4e0baeb5b" />
+  <file path="AwsLambdaFunction.Application/Implementation/EfAffiliatesService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="4384d811-da2e-4b65-b544-566772ec14e2" />
+  <file path="AwsLambdaFunction.Application/Interfaces/IDynAffiliatesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="fd17eec2-d3a6-4b50-b029-86f4e0baeb5b" />
+  <file path="AwsLambdaFunction.Application/Interfaces/IEfAffiliatesService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="4384d811-da2e-4b65-b544-566772ec14e2" />
+  <file path="AwsLambdaFunction.Application/Mappings/DynAffiliates/DynAffiliateDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="f07a42a6-f189-4ff1-b8a4-eb327d0cdab4" />
+  <file path="AwsLambdaFunction.Application/Mappings/DynClients/DynClientDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="367e7312-841f-4f31-8596-53d050adf8ef" />
+  <file path="AwsLambdaFunction.Application/Mappings/EfAffiliates/EfAffiliateDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="40d97cb3-1da1-44d4-9939-9bfa6db37f5c" />
+  <file path="AwsLambdaFunction.Application/Mappings/EfClients/EfClientDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="d7ed59ca-8f5c-4ba8-a9e6-00dde6d64ee5" />
+  <file path="AwsLambdaFunction.Domain/AwsLambdaFunction.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ccfb7b66-d66f-49b4-bafa-226b538c3e98" />
   <file path="AwsLambdaFunction.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="AwsLambdaFunction.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="AwsLambdaFunction.Domain/Common/Interfaces/IDynamoDBUnitOfWork.cs" templateId="Intent.Aws.DynamoDB.DynamoDBUnitOfWorkInterface" />
   <file path="AwsLambdaFunction.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="AwsLambdaFunction.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="AwsLambdaFunction.Domain/Entities/DynAffiliate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/DynClient.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/DynDepartment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/DynSite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/EfAffiliate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/EfClient.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/EfDepartment.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Entities/EfSite.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="AwsLambdaFunction.Domain/Repositories/IDynAffiliateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AwsLambdaFunction.Domain/Repositories/IDynClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AwsLambdaFunction.Domain/Entities/DynAffiliate.cs" templateId="Intent.Entities.DomainEntity" elementId="adf3554c-19fc-4cb9-bfa9-4f903b695ee6" />
+  <file path="AwsLambdaFunction.Domain/Entities/DynClient.cs" templateId="Intent.Entities.DomainEntity" elementId="7834e231-847c-41d4-9358-523f94b3e7a4" />
+  <file path="AwsLambdaFunction.Domain/Entities/DynDepartment.cs" templateId="Intent.Entities.DomainEntity" elementId="a51d55c6-13ee-4685-84fe-d5129ff71056" />
+  <file path="AwsLambdaFunction.Domain/Entities/DynSite.cs" templateId="Intent.Entities.DomainEntity" elementId="948bff2f-1487-4729-abe6-1247e499179f" />
+  <file path="AwsLambdaFunction.Domain/Entities/EfAffiliate.cs" templateId="Intent.Entities.DomainEntity" elementId="5b563434-1e11-4540-ba10-6b8defa8e525" />
+  <file path="AwsLambdaFunction.Domain/Entities/EfClient.cs" templateId="Intent.Entities.DomainEntity" elementId="12c1e06b-4a66-46bc-98e5-ac05727b6069" />
+  <file path="AwsLambdaFunction.Domain/Entities/EfDepartment.cs" templateId="Intent.Entities.DomainEntity" elementId="f2c41ece-d0c9-4a91-8f95-e551ff4b5a2d" />
+  <file path="AwsLambdaFunction.Domain/Entities/EfSite.cs" templateId="Intent.Entities.DomainEntity" elementId="f04ab1bc-dd79-4c10-8483-ba7c85a54fc3" />
+  <file path="AwsLambdaFunction.Domain/Repositories/IDynAffiliateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="adf3554c-19fc-4cb9-bfa9-4f903b695ee6" />
+  <file path="AwsLambdaFunction.Domain/Repositories/IDynClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7834e231-847c-41d4-9358-523f94b3e7a4" />
   <file path="AwsLambdaFunction.Domain/Repositories/IDynamoDBRepository.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepositoryInterface" />
   <file path="AwsLambdaFunction.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="AwsLambdaFunction.Domain/Repositories/IEfAffiliateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="AwsLambdaFunction.Domain/Repositories/IEfClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="AwsLambdaFunction.Domain/Repositories/IEfAffiliateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5b563434-1e11-4540-ba10-6b8defa8e525" />
+  <file path="AwsLambdaFunction.Domain/Repositories/IEfClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="12c1e06b-4a66-46bc-98e5-ac05727b6069" />
   <file path="AwsLambdaFunction.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="AwsLambdaFunction.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="AwsLambdaFunction.Infrastructure/AwsLambdaFunction.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="AwsLambdaFunction.Infrastructure/AwsLambdaFunction.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1418507d-6f95-4bcc-a8c5-50cbd49d78fd" />
   <file path="AwsLambdaFunction.Infrastructure/Configuration/AwsConfiguration.cs" templateId="Intent.Aws.Common.AwsConfiguration" />
   <file path="AwsLambdaFunction.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="AwsLambdaFunction.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Configurations/EfAffiliateConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Configurations/EfClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Configurations/EfAffiliateConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="5b563434-1e11-4540-ba10-6b8defa8e525" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Configurations/EfClientConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="12c1e06b-4a66-46bc-98e5-ac05727b6069" />
   <file path="AwsLambdaFunction.Infrastructure/Persistence/DesignTimeDbContextFactory.cs" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.DesignTimeDbContextFactory" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynAffiliateDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynClientDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynDepartmentDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" />
-  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynSiteDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynAffiliateDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" elementId="adf3554c-19fc-4cb9-bfa9-4f903b695ee6" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynClientDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" elementId="7834e231-847c-41d4-9358-523f94b3e7a4" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynDepartmentDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" elementId="a51d55c6-13ee-4685-84fe-d5129ff71056" />
+  <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/DynSiteDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocument" elementId="948bff2f-1487-4729-abe6-1247e499179f" />
   <file path="AwsLambdaFunction.Infrastructure/Persistence/Documents/IDynamoDBDocument.cs" templateId="Intent.Aws.DynamoDB.DynamoDBDocumentOfTInterface" />
   <file path="AwsLambdaFunction.Infrastructure/Persistence/DynamoDBTableInitializer.cs" templateId="Intent.Aws.DynamoDB.DynamoDBTableInitializer" />
   <file path="AwsLambdaFunction.Infrastructure/Persistence/DynamoDBUnitOfWork.cs" templateId="Intent.Aws.DynamoDB.DynamoDBUnitOfWork" />
-  <file path="AwsLambdaFunction.Infrastructure/Repositories/DynAffiliateDynamoDBRepository.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepository" />
-  <file path="AwsLambdaFunction.Infrastructure/Repositories/DynClientDynamoDBRepository.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepository" />
+  <file path="AwsLambdaFunction.Infrastructure/Repositories/DynAffiliateDynamoDBRepository.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepository" elementId="adf3554c-19fc-4cb9-bfa9-4f903b695ee6" />
+  <file path="AwsLambdaFunction.Infrastructure/Repositories/DynClientDynamoDBRepository.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepository" elementId="7834e231-847c-41d4-9358-523f94b3e7a4" />
   <file path="AwsLambdaFunction.Infrastructure/Repositories/DynamoDBRepositoryBase.cs" templateId="Intent.Aws.DynamoDB.DynamoDBRepositoryBase" />
-  <file path="AwsLambdaFunction.Infrastructure/Repositories/EfAffiliateRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="AwsLambdaFunction.Infrastructure/Repositories/EfClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="AwsLambdaFunction.Infrastructure/Repositories/EfAffiliateRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="5b563434-1e11-4540-ba10-6b8defa8e525" />
+  <file path="AwsLambdaFunction.Infrastructure/Repositories/EfClientRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="12c1e06b-4a66-46bc-98e5-ac05727b6069" />
   <file path="AwsLambdaFunction.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="AwsLambdaFunction.Infrastructure/appsettings.json" templateId="Intent.EntityFrameworkCore.DesignTimeDbContextFactory.ApplicationSettingsJson" />
   <file path="AwsLambdaFunction.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

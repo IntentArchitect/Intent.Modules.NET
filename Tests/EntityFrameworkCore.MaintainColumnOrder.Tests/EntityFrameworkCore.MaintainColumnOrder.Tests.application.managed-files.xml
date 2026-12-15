@@ -13,7 +13,7 @@
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/EntityFrameworkCore.MaintainColumnOrder.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/EntityFrameworkCore.MaintainColumnOrder.Tests.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3ed91ddc-157f-49cf-a43e-cdcc8f62327a" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -23,7 +23,7 @@
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -48,56 +48,56 @@
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/EntityFrameworkCore.MaintainColumnOrder.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Application/EntityFrameworkCore.MaintainColumnOrder.Tests.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="aeaae54c-5a03-4b8f-adfe-47eebd0c6d95" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/BaseWithLast.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Basic.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/InLineVo.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/NewClass.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/VOAssociation.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/WithKeyConfig.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/EntityFrameworkCore.MaintainColumnOrder.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/InLineColumns.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IBaseWithLastRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IBasicRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/BaseWithLast.cs" templateId="Intent.Entities.DomainEntity" elementId="52d9aac0-7a29-4477-b107-633da4b32fa9" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Basic.cs" templateId="Intent.Entities.DomainEntity" elementId="d2387325-5270-4da5-8234-7ddee2fad3c7" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="a1e49931-0ca9-40c9-8d10-787b469a3b01" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/InLineVo.cs" templateId="Intent.Entities.DomainEntity" elementId="8a0dc868-6d61-489f-adb4-982a4be7e8b4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/NewClass.cs" templateId="Intent.Entities.DomainEntity" elementId="50246957-d5f9-4d9c-924a-62767ff185b0" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="cee2224e-6f82-4fe5-b101-7991308b2db4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/VOAssociation.cs" templateId="Intent.Entities.DomainEntity" elementId="8bde8abf-425c-4c77-b4eb-e4969599abba" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Entities/WithKeyConfig.cs" templateId="Intent.Entities.DomainEntity" elementId="990c106f-b57f-4241-900b-40b59531d034" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/EntityFrameworkCore.MaintainColumnOrder.Tests.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="658647d9-e36e-4489-a64b-f5c4c715c4af" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/InLineColumns.cs" templateId="Intent.ValueObjects.ValueObject" elementId="c9de9d81-ed07-454e-b128-95a8313a6781" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IBaseWithLastRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="52d9aac0-7a29-4477-b107-633da4b32fa9" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IBasicRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d2387325-5270-4da5-8234-7ddee2fad3c7" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a1e49931-0ca9-40c9-8d10-787b469a3b01" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IInLineVoRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/INewClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IInLineVoRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8a0dc868-6d61-489f-adb4-982a4be7e8b4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/INewClassRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="50246957-d5f9-4d9c-924a-62767ff185b0" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cee2224e-6f82-4fe5-b101-7991308b2db4" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IVOAssociationRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IWithKeyConfigRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IVOAssociationRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8bde8abf-425c-4c77-b4eb-e4969599abba" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/Repositories/IWithKeyConfigRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="990c106f-b57f-4241-900b-40b59531d034" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b142b197-1adb-4bc8-a505-0fb99cfb117e" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/BaseWithLastConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/BasicConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/InLineVoConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/NewClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/VOAssociationConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/WithKeyConfigConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/BaseWithLastRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/BasicRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/InLineVoRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/NewClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/BaseWithLastConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="52d9aac0-7a29-4477-b107-633da4b32fa9" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/BasicConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="d2387325-5270-4da5-8234-7ddee2fad3c7" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="a1e49931-0ca9-40c9-8d10-787b469a3b01" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/InLineVoConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8a0dc868-6d61-489f-adb4-982a4be7e8b4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/NewClassConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="50246957-d5f9-4d9c-924a-62767ff185b0" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="cee2224e-6f82-4fe5-b101-7991308b2db4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/VOAssociationConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8bde8abf-425c-4c77-b4eb-e4969599abba" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Persistence/Configurations/WithKeyConfigConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="990c106f-b57f-4241-900b-40b59531d034" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/BaseWithLastRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="52d9aac0-7a29-4477-b107-633da4b32fa9" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/BasicRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="d2387325-5270-4da5-8234-7ddee2fad3c7" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="a1e49931-0ca9-40c9-8d10-787b469a3b01" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/InLineVoRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8a0dc868-6d61-489f-adb4-982a4be7e8b4" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/NewClassRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="50246957-d5f9-4d9c-924a-62767ff185b0" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="cee2224e-6f82-4fe5-b101-7991308b2db4" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/VOAssociationRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/WithKeyConfigRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/VOAssociationRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8bde8abf-425c-4c77-b4eb-e4969599abba" />
+  <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Repositories/WithKeyConfigRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="990c106f-b57f-4241-900b-40b59531d034" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="EntityFrameworkCore.MaintainColumnOrder.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

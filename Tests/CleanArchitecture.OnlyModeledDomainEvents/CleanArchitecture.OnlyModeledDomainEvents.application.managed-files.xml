@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/CleanArchitecture.OnlyModeledDomainEvents.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/CleanArchitecture.OnlyModeledDomainEvents.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="66ada38c-0c1e-4cf2-9d83-6b9b49dba031" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -23,8 +23,8 @@
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/CleanArchitecture.OnlyModeledDomainEvents.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/CleanArchitecture.OnlyModeledDomainEvents.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="92de15cc-9b5d-4ccf-a146-ed2264a003e2" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -49,9 +49,9 @@
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/EventHandlers/Agg1EventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/EventHandlers/CustomerCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/CleanArchitecture.OnlyModeledDomainEvents.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/EventHandlers/Agg1EventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="f2cc25f0-a1cd-478b-8a1b-5ba1591def25" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Application/EventHandlers/CustomerCreatedHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="26ca65e9-89c6-43f7-875b-3c17c00ccc64" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/CleanArchitecture.OnlyModeledDomainEvents.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dbd1894e-bdee-4802-8443-4a98b970827d" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -59,39 +59,39 @@
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/Interfaces/ICosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWorkInterface" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Agg1.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Agg2.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Events/Agg1Event.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Events/CustomerCreated.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IAgg1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IAgg2Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Agg1.cs" templateId="Intent.Entities.DomainEntity" elementId="f1f1f711-b258-47bc-a842-1eb6fe3079a9" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Agg2.cs" templateId="Intent.Entities.DomainEntity" elementId="708fe9f3-3ce1-4274-83aa-c9fc2cc7062b" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="05474087-10ef-41ee-8b05-60b55f312da2" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="d097ebe4-9569-404e-98de-cb39147fac2a" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Events/Agg1Event.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="f2cc25f0-a1cd-478b-8a1b-5ba1591def25" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Events/CustomerCreated.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="26ca65e9-89c6-43f7-875b-3c17c00ccc64" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="05474087-10ef-41ee-8b05-60b55f312da2" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="d097ebe4-9569-404e-98de-cb39147fac2a" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IAgg1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="f1f1f711-b258-47bc-a842-1eb6fe3079a9" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IAgg2Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="708fe9f3-3ce1-4274-83aa-c9fc2cc7062b" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="05474087-10ef-41ee-8b05-60b55f312da2" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d097ebe4-9569-404e-98de-cb39147fac2a" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/CleanArchitecture.OnlyModeledDomainEvents.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/CleanArchitecture.OnlyModeledDomainEvents.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="68eb7a68-637e-41a5-8947-d84ee8a46c94" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Configurations/Agg1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Configurations/Agg2Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Configurations/Agg1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="f1f1f711-b258-47bc-a842-1eb6fe3079a9" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Configurations/Agg2Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="708fe9f3-3ce1-4274-83aa-c9fc2cc7062b" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="05474087-10ef-41ee-8b05-60b55f312da2" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="d097ebe4-9569-404e-98de-cb39147fac2a" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/Agg1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/Agg2Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/Agg1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="f1f1f711-b258-47bc-a842-1eb6fe3079a9" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/Agg2Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="708fe9f3-3ce1-4274-83aa-c9fc2cc7062b" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="05474087-10ef-41ee-8b05-60b55f312da2" />
+  <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="d097ebe4-9569-404e-98de-cb39147fac2a" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="CleanArchitecture.OnlyModeledDomainEvents.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

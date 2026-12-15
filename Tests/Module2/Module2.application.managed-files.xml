@@ -7,48 +7,48 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-domain-event-handler/SKILL.md" templateId="Intent.MediatR.DomainEvents.DomainEventHandlerSkill" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="c47141f4-9296-4678-81a2-b6e9e96bdb05" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Eventing/IEventBus.cs" templateId="Intent.Eventing.Contracts.EventBusInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Interfaces/ICommand.cs" templateId="Intent.Application.MediatR.CommandInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
-  <file path="Intent.Modules.NET.Tests.Application.Core/Intent.Modules.NET.Tests.Application.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Application.Core/Intent.Modules.NET.Tests.Application.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="34ee9d16-3274-4758-831c-eb1a8ee14d99" />
   <file path="Intent.Modules.NET.Tests.Domain.Core/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
-  <file path="Intent.Modules.NET.Tests.Domain.Core/Intent.Modules.NET.Tests.Domain.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Domain.Core/Intent.Modules.NET.Tests.Domain.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53026006-6a96-41ed-9982-330e9265a1fd" />
   <file path="Intent.Modules.NET.Tests.Host/Configuration/ModuleInstallerFactory.cs" deviationsHash="E92E8A0C42BCC8453838D258CB4657F9991C002B755B2FF796521BEA6666CD37" templateId="Intent.ModularMonolith.Host.ModuleConfiguration" />
-  <file path="Intent.Modules.NET.Tests.Host/Intent.Modules.NET.Tests.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Host/Intent.Modules.NET.Tests.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="107af919-93c8-48cf-9d66-e61e2468eee1" />
   <file path="Intent.Modules.NET.Tests.Host/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Intent.Modules.NET.Tests.Host/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Intent.Modules.NET.Tests.Host/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
-  <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Intent.Modules.NET.Tests.Infrastructure.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Intent.Modules.NET.Tests.Infrastructure.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d3cefc1f-7aa2-44be-9e30-323f6678e43f" />
   <file path="Intent.Modules.NET.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Controllers/MyCustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Controllers/AccountsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="beec728e-1e0e-4939-8909-f8d6100d3d9d" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Controllers/MyCustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8c3b663b-3715-4e52-aafb-7462e894229d" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Intent.Modules.NET.Tests.Module2.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/Intent.Modules.NET.Tests.Module2.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e4d8bd66-a79a-4f15-8ab4-dadb48292726" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Api/ModuleInstaller.cs" templateId="Intent.ModularMonolith.Module.ModuleInstallerTemplate" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/IntegrationEvents/AccountCreatedIEEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Intent.Modules.NET.Tests.Module2.Application.Contracts.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/GetMyCustomers/GetMyCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/MyCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/AccountDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d049cceb-cbf4-441a-90eb-efc0135f4da2" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/CreateAccount/CreateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a343716f-4eec-4ef1-9ca7-673d827fff7f" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/DeleteAccount/DeleteAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="018bcc14-2e75-4f8f-9734-b90a9f7de092" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/GetAccountById/GetAccountByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9d161696-02e2-475f-95b5-5f3974b939e1" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/GetAccounts/GetAccountsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5c99b647-03de-4b28-a5d1-89ff218ac117" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Accounts/UpdateAccount/UpdateAccountCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="be27204f-e104-481e-8e59-b3e6eac94b07" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/IntegrationEvents/AccountCreatedIEEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="21d8681d-70fd-4065-b22a-8daeb022f958" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/Intent.Modules.NET.Tests.Module2.Application.Contracts.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f411c188-d744-433f-9f11-7ed2430bf8d3" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="4821920f-7868-49c0-9c57-b7555f4a53fb" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/GetMyCustomers/GetMyCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="13574f3a-21df-4da9-9c0a-9ded1635ddb6" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application.Contracts/MyCustomers/MyCustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1e1b839d-f05a-4319-88b1-b2e24e20ea59" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/CreateAccount/CreateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a343716f-4eec-4ef1-9ca7-673d827fff7f" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/CreateAccount/CreateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a343716f-4eec-4ef1-9ca7-673d827fff7f" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/DeleteAccount/DeleteAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="018bcc14-2e75-4f8f-9734-b90a9f7de092" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/DeleteAccount/DeleteAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="018bcc14-2e75-4f8f-9734-b90a9f7de092" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccountById/GetAccountByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="9d161696-02e2-475f-95b5-5f3974b939e1" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccountById/GetAccountByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="9d161696-02e2-475f-95b5-5f3974b939e1" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccounts/GetAccountsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5c99b647-03de-4b28-a5d1-89ff218ac117" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/GetAccounts/GetAccountsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5c99b647-03de-4b28-a5d1-89ff218ac117" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/UpdateAccount/UpdateAccountCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="be27204f-e104-481e-8e59-b3e6eac94b07" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Accounts/UpdateAccount/UpdateAccountCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="be27204f-e104-481e-8e59-b3e6eac94b07" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Common/Behaviours/ValidationBehaviour.cs" templateId="Intent.Application.MediatR.FluentValidation.ValidationBehaviour" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Common/Interfaces/IBypassPipelineValidation.cs" templateId="Intent.Application.MediatR.FluentValidation.BypassPipelineValidationInterface" />
@@ -57,44 +57,44 @@
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/IntegrationEvents/EventHandlers/CustomerCreatedIEHandler.cs" deviationsHash="DB7C8738520DDD4FBD1DD569A64627DA2619C8FA2DCA3FB8BECD21E0ED4A0AFC" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Intent.Modules.NET.Tests.Module2.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/IntegrationEvents/EventHandlers/CustomerCreatedIEHandler.cs" deviationsHash="DB7C8738520DDD4FBD1DD569A64627DA2619C8FA2DCA3FB8BECD21E0ED4A0AFC" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="b20e9df4-1f8d-4297-bc0c-944d873f93e8" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Intent.Modules.NET.Tests.Module2.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="be3e88f5-aab2-4e59-bdf8-9b50543e3996" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Interfaces/IDomainEventService.cs" templateId="Intent.DomainEvents.DomainEventServiceInterface" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Mappings/Accounts/AccountDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Mappings/MyCustomers/MyCustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomers/GetMyCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomers/GetMyCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Mappings/Accounts/AccountDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="d049cceb-cbf4-441a-90eb-efc0135f4da2" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/Mappings/MyCustomers/MyCustomerDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="1e1b839d-f05a-4319-88b1-b2e24e20ea59" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="4821920f-7868-49c0-9c57-b7555f4a53fb" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomerById/GetMyCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="4821920f-7868-49c0-9c57-b7555f4a53fb" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomers/GetMyCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="13574f3a-21df-4da9-9c0a-9ded1635ddb6" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/MyCustomers/GetMyCustomers/GetMyCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="13574f3a-21df-4da9-9c0a-9ded1635ddb6" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Application/PagedResultMappingExtensions.cs" templateId="Intent.Application.Dtos.Pagination.PagedResultMappingExtensions" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain.Enums/Intent.Modules.NET.Tests.Module2.Domain.Enums.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain.Enums/Intent.Modules.NET.Tests.Module2.Domain.Enums.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="502be48d-8c82-44d2-8255-81f1942e662f" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/MyCustomer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Intent.Modules.NET.Tests.Module2.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/Account.cs" templateId="Intent.Entities.DomainEntity" elementId="b6b74caa-042f-47ae-8a89-2cc6adef9448" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="be2946be-55ea-4d38-8a3d-568a33d1956d" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Entities/MyCustomer.cs" templateId="Intent.Entities.DomainEntity" elementId="c74de081-ad52-4e7c-9284-5296089e5994" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Intent.Modules.NET.Tests.Module2.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4e25bf7f-dc58-484d-b151-ba3e8c7db633" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IAccountRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b6b74caa-042f-47ae-8a89-2cc6adef9448" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IMyCustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="be2946be-55ea-4d38-8a3d-568a33d1956d" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IMyCustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c74de081-ad52-4e7c-9284-5296089e5994" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Intent.Modules.NET.Tests.Module2.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Intent.Modules.NET.Tests.Module2.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="bd0e00c4-9a27-4679-a847-855d1a090436" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/MyCustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Module2DbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/MyCustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/AccountConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="b6b74caa-042f-47ae-8a89-2cc6adef9448" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="be2946be-55ea-4d38-8a3d-568a33d1956d" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Configurations/MyCustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="c74de081-ad52-4e7c-9284-5296089e5994" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Persistence/Module2DbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="Module2" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/AccountRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="b6b74caa-042f-47ae-8a89-2cc6adef9448" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="be2946be-55ea-4d38-8a3d-568a33d1956d" />
+  <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/MyCustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="c74de081-ad52-4e7c-9284-5296089e5994" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Modules/Module2/Intent.Modules.NET.Tests.Module2.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
 </managedFiles>

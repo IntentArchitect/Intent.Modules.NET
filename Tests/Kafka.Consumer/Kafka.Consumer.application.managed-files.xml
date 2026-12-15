@@ -13,19 +13,19 @@
   <file path="Kafka.Consumer.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Kafka.Consumer.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Kafka.Consumer.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Kafka.Consumer.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Kafka.Consumer.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="4f85ef20-35a2-46f6-8a77-3f1d623327a3" />
   <file path="Kafka.Consumer.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Kafka.Consumer.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Kafka.Consumer.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Kafka.Consumer.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Kafka.Consumer.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="Kafka.Consumer.Api/Kafka.Consumer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Kafka.Consumer.Api/Kafka.Consumer.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d443f015-cee5-46b0-ab6a-c99f83af09bb" />
   <file path="Kafka.Consumer.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Kafka.Consumer.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Kafka.Consumer.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Kafka.Consumer.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Kafka.Consumer.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Kafka.Consumer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Kafka.Consumer.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Kafka.Consumer.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Kafka.Consumer.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Kafka.Consumer.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -54,37 +54,37 @@
   <file path="Kafka.Consumer.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Kafka.Consumer.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Kafka.Consumer.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Kafka.Consumer.Application/IntegrationEvents/EventHandlers/Invoices/InvoiceIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Kafka.Consumer.Application/IntegrationEvents/InvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Kafka.Consumer.Application/IntegrationEvents/InvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Kafka.Consumer.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Kafka.Consumer.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Kafka.Consumer.Application/Kafka.Consumer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Kafka.Consumer.Application/IntegrationEvents/EventHandlers/Invoices/InvoiceIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="44ef1dfe-6d90-4661-a437-590cf676f143" />
+  <file path="Kafka.Consumer.Application/IntegrationEvents/InvoiceCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="3ff76d11-9f7f-4ad8-8e50-67da63bbaa28" />
+  <file path="Kafka.Consumer.Application/IntegrationEvents/InvoiceUpdatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="d0135111-9cd4-4e55-b527-2f3033767c16" />
+  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b33c4231-db53-4fa3-8d5d-0ab78785748e" />
+  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b33c4231-db53-4fa3-8d5d-0ab78785748e" />
+  <file path="Kafka.Consumer.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b33c4231-db53-4fa3-8d5d-0ab78785748e" />
+  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="719bf858-605f-4901-87b6-424c6348769a" />
+  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="719bf858-605f-4901-87b6-424c6348769a" />
+  <file path="Kafka.Consumer.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="719bf858-605f-4901-87b6-424c6348769a" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f4e0a7ce-955a-49fe-a247-eaded5db7cbb" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f4e0a7ce-955a-49fe-a247-eaded5db7cbb" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f4e0a7ce-955a-49fe-a247-eaded5db7cbb" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="6180ff82-a64d-410b-8873-00dcdacc5a93" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="6180ff82-a64d-410b-8873-00dcdacc5a93" />
+  <file path="Kafka.Consumer.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="6180ff82-a64d-410b-8873-00dcdacc5a93" />
+  <file path="Kafka.Consumer.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="9f208bec-55b3-49b3-bf7f-332f0400ef73" />
+  <file path="Kafka.Consumer.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="9f208bec-55b3-49b3-bf7f-332f0400ef73" />
+  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c0e2d473-e2e0-440a-a199-322fcb3d31ab" />
+  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c0e2d473-e2e0-440a-a199-322fcb3d31ab" />
+  <file path="Kafka.Consumer.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c0e2d473-e2e0-440a-a199-322fcb3d31ab" />
+  <file path="Kafka.Consumer.Application/Kafka.Consumer.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="903dc353-d19b-4d90-9469-f5d3f316c551" />
   <file path="Kafka.Consumer.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Kafka.Consumer.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Kafka.Consumer.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Kafka.Consumer.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="Kafka.Consumer.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Kafka.Consumer.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Kafka.Consumer.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Kafka.Consumer.Domain/Kafka.Consumer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Kafka.Consumer.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="36fe654d-f983-4baa-bf05-465e1e13e0fd" />
+  <file path="Kafka.Consumer.Domain/Kafka.Consumer.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="efe0d88a-15ec-4844-bee2-6aac8058e6e5" />
   <file path="Kafka.Consumer.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Kafka.Consumer.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Kafka.Consumer.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="36fe654d-f983-4baa-bf05-465e1e13e0fd" />
   <file path="Kafka.Consumer.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Kafka.Consumer.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Kafka.Consumer.Infrastructure/Configuration/KafkaConfiguration.cs" templateId="Intent.Eventing.Kafka.KafkaConfiguration" />
@@ -97,11 +97,11 @@
   <file path="Kafka.Consumer.Infrastructure/Eventing/KafkaEventDispatcher.cs" templateId="Intent.Eventing.Kafka.KafkaEventDispatcher" />
   <file path="Kafka.Consumer.Infrastructure/Eventing/KafkaMessageBus.cs" templateId="Intent.Eventing.Kafka.KafkaMessageBus" />
   <file path="Kafka.Consumer.Infrastructure/Eventing/KafkaProducer.cs" templateId="Intent.Eventing.Kafka.KafkaProducer" />
-  <file path="Kafka.Consumer.Infrastructure/Kafka.Consumer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Kafka.Consumer.Infrastructure/Kafka.Consumer.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fa987292-61ec-4c58-a1e0-96a58ca49c3e" />
   <file path="Kafka.Consumer.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Kafka.Consumer.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Kafka.Consumer.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Kafka.Consumer.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Kafka.Consumer.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Kafka.Consumer.Infrastructure/Persistence/Configurations/InvoiceConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="36fe654d-f983-4baa-bf05-465e1e13e0fd" />
+  <file path="Kafka.Consumer.Infrastructure/Repositories/InvoiceRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="36fe654d-f983-4baa-bf05-465e1e13e0fd" />
   <file path="Kafka.Consumer.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Kafka.Consumer.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Kafka.Consumer.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

@@ -10,14 +10,14 @@
   <file path="CosmosDB.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="CosmosDB.Api/Configuration/OpenApiConfiguration.cs" templateId="Intent.AspNetCore.Scalar.OpenApiConfiguration" />
   <file path="CosmosDB.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
-  <file path="CosmosDB.Api/Controllers/ClassContainersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.Api/Controllers/RegionsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="CosmosDB.Api/Controllers/ClassContainersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="ae594016-62df-4e73-8c64-c019fea90652" />
+  <file path="CosmosDB.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="adec6d11-2f01-457e-b36d-c135cbfb4af1" />
+  <file path="CosmosDB.Api/Controllers/DerivedOfTSController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="96b84ccf-eeea-4a97-ba82-6a45a5ae4e58" />
+  <file path="CosmosDB.Api/Controllers/InvoicesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="36254441-1c68-40a7-ad6c-cec8f051ae63" />
+  <file path="CosmosDB.Api/Controllers/RegionsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7d0e9a61-01dd-4de3-89e6-971584fc087c" />
   <file path="CosmosDB.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="CosmosDB.Api/Controllers/ServiceTesting/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="CosmosDB.Api/CosmosDB.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.Api/Controllers/ServiceTesting/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7408993a-3a25-47f0-9b28-5ed5ff021925" />
+  <file path="CosmosDB.Api/CosmosDB.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="07e37433-d16d-4131-a898-e2d85f366b82" />
   <file path="CosmosDB.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="CosmosDB.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="CosmosDB.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
@@ -25,59 +25,59 @@
   <file path="CosmosDB.Api/Services/CurrentUserService.cs" deviationsHash="52854E362061F84EA28B67EE80FC7EB755F9DB97A20757D4196A1AC90E52348C" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CosmosDB.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
   <file path="CosmosDB.Api/Transformers/HideRouteParametersFromBodyOperationTransformer.cs" templateId="Intent.AspNetCore.Scalar.HideRouteParametersFromBodyOperationTransformer" />
-  <file path="CosmosDB.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="CosmosDB.Application/ClassContainers/ClassContainerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/ClassContainers/ClassContainerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQueryHandler.cs" deviationsHash="50449F6383DAF63204575F77E1428B315D711F1B934CA100B05E7F5800516AD3" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQueryHandler.cs" deviationsHash="F89EC4D1AFFEF76262A1B95D7EC3E9D3C38B79430BF321ED4CC960F2AFFBB3F3" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CosmosDB.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="CosmosDB.Application/ClassContainers/ClassContainerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="44764a3b-8a8d-4e7b-b34e-76b6bc6f2f2b" />
+  <file path="CosmosDB.Application/ClassContainers/ClassContainerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="44764a3b-8a8d-4e7b-b34e-76b6bc6f2f2b" />
+  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="688a74ef-08a1-4ebe-8aaf-78f010a6b327" />
+  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="688a74ef-08a1-4ebe-8aaf-78f010a6b327" />
+  <file path="CosmosDB.Application/ClassContainers/CreateClassContainer/CreateClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="688a74ef-08a1-4ebe-8aaf-78f010a6b327" />
+  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5f9b7fd5-bd86-41b0-8f68-866eefe464b3" />
+  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5f9b7fd5-bd86-41b0-8f68-866eefe464b3" />
+  <file path="CosmosDB.Application/ClassContainers/DeleteClassContainer/DeleteClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5f9b7fd5-bd86-41b0-8f68-866eefe464b3" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ded770e4-8a40-427e-9eed-5d16b0623d4c" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ded770e4-8a40-427e-9eed-5d16b0623d4c" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainerById/GetClassContainerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ded770e4-8a40-427e-9eed-5d16b0623d4c" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="88416aa1-f432-4d4c-8996-5efaadf53d00" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="88416aa1-f432-4d4c-8996-5efaadf53d00" />
+  <file path="CosmosDB.Application/ClassContainers/GetClassContainers/GetClassContainersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="88416aa1-f432-4d4c-8996-5efaadf53d00" />
+  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="086355aa-c24c-43d1-a3ac-a9f63f8090a6" />
+  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="086355aa-c24c-43d1-a3ac-a9f63f8090a6" />
+  <file path="CosmosDB.Application/ClassContainers/UpdateClassContainer/UpdateClassContainerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="086355aa-c24c-43d1-a3ac-a9f63f8090a6" />
+  <file path="CosmosDB.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a9f819a1-bd04-4406-91d1-59cfb2b3c57f" />
+  <file path="CosmosDB.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a9f819a1-bd04-4406-91d1-59cfb2b3c57f" />
+  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0a48e0e7-cbd4-49cc-a052-c3e0a2ec6072" />
+  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0a48e0e7-cbd4-49cc-a052-c3e0a2ec6072" />
+  <file path="CosmosDB.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0a48e0e7-cbd4-49cc-a052-c3e0a2ec6072" />
+  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8048b7d9-c47e-48a4-989a-6acfa6868ddc" />
+  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="8048b7d9-c47e-48a4-989a-6acfa6868ddc" />
+  <file path="CosmosDB.Application/Clients/CreateClientByCtor/CreateClientByCtorCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8048b7d9-c47e-48a4-989a-6acfa6868ddc" />
+  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2f442040-97ea-470e-83c5-cdaaa9f023ad" />
+  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2f442040-97ea-470e-83c5-cdaaa9f023ad" />
+  <file path="CosmosDB.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2f442040-97ea-470e-83c5-cdaaa9f023ad" />
+  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5eb2b104-74cb-464a-995f-cce32e627cea" />
+  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5eb2b104-74cb-464a-995f-cce32e627cea" />
+  <file path="CosmosDB.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5eb2b104-74cb-464a-995f-cce32e627cea" />
+  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7021eb2e-a354-48fa-8806-80fe2f872557" />
+  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQueryHandler.cs" deviationsHash="50449F6383DAF63204575F77E1428B315D711F1B934CA100B05E7F5800516AD3" templateId="Intent.Application.MediatR.QueryHandler" elementId="7021eb2e-a354-48fa-8806-80fe2f872557" />
+  <file path="CosmosDB.Application/Clients/GetClientByName/GetClientByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7021eb2e-a354-48fa-8806-80fe2f872557" />
+  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="fff0fb87-3aae-479a-a5c6-e217fc10d60a" />
+  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="fff0fb87-3aae-479a-a5c6-e217fc10d60a" />
+  <file path="CosmosDB.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="fff0fb87-3aae-479a-a5c6-e217fc10d60a" />
+  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9acb2a7b-1bb6-44b8-8bcb-1707fccd2ec0" />
+  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQueryHandler.cs" deviationsHash="F89EC4D1AFFEF76262A1B95D7EC3E9D3C38B79430BF321ED4CC960F2AFFBB3F3" templateId="Intent.Application.MediatR.QueryHandler" elementId="9acb2a7b-1bb6-44b8-8bcb-1707fccd2ec0" />
+  <file path="CosmosDB.Application/Clients/GetClientsByIds/GetClientsByIdsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="9acb2a7b-1bb6-44b8-8bcb-1707fccd2ec0" />
+  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c9a47494-b81c-40a6-94f0-858efabbba42" />
+  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c9a47494-b81c-40a6-94f0-858efabbba42" />
+  <file path="CosmosDB.Application/Clients/GetClientsFiltered/GetClientsFilteredQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c9a47494-b81c-40a6-94f0-858efabbba42" />
+  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="67eddab2-86b5-4abe-abcc-56835f7c3f2c" />
+  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="67eddab2-86b5-4abe-abcc-56835f7c3f2c" />
+  <file path="CosmosDB.Application/Clients/GetClientsPaged/GetClientsPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="67eddab2-86b5-4abe-abcc-56835f7c3f2c" />
+  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f806aae9-cddd-4090-8ae4-d6f20cdc3dc8" />
+  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f806aae9-cddd-4090-8ae4-d6f20cdc3dc8" />
+  <file path="CosmosDB.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f806aae9-cddd-4090-8ae4-d6f20cdc3dc8" />
+  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f490f5af-27f0-45c1-acf7-e3c37f1d37c6" />
+  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f490f5af-27f0-45c1-acf7-e3c37f1d37c6" />
+  <file path="CosmosDB.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f490f5af-27f0-45c1-acf7-e3c37f1d37c6" />
   <file path="CosmosDB.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="CosmosDB.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="CosmosDB.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -102,189 +102,189 @@
   <file path="CosmosDB.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="CosmosDB.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="CosmosDB.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="CosmosDB.Application/CosmosDB.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Customers/CreateCustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Customers/CreateCustomerAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CosmosDB.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Customers/UpdateCustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Customers/UpdateCustomerAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Departments/DepartmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Departments/DepartmentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Departments/DepartmentUniversityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Departments/DepartmentUniversityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="CosmosDB.Application/CosmosDB.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b7a6db15-e1c5-461c-a475-981a79392809" />
+  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="fa01eadc-3f19-4ed2-9bb4-54c68e8639c3" />
+  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="fa01eadc-3f19-4ed2-9bb4-54c68e8639c3" />
+  <file path="CosmosDB.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="fa01eadc-3f19-4ed2-9bb4-54c68e8639c3" />
+  <file path="CosmosDB.Application/Customers/CreateCustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8f13480d-480b-4ea2-97d6-ef6fa608c65d" />
+  <file path="CosmosDB.Application/Customers/CreateCustomerAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8f13480d-480b-4ea2-97d6-ef6fa608c65d" />
+  <file path="CosmosDB.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4daaca5e-4285-48dc-bd15-38e8039edca7" />
+  <file path="CosmosDB.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="4daaca5e-4285-48dc-bd15-38e8039edca7" />
+  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="50d58aa9-9ea6-4184-bfab-09e56a361c75" />
+  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="50d58aa9-9ea6-4184-bfab-09e56a361c75" />
+  <file path="CosmosDB.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="50d58aa9-9ea6-4184-bfab-09e56a361c75" />
+  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="c2a9f89b-b8e0-4ed2-8a3e-eca400e8c0ac" />
+  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="c2a9f89b-b8e0-4ed2-8a3e-eca400e8c0ac" />
+  <file path="CosmosDB.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="c2a9f89b-b8e0-4ed2-8a3e-eca400e8c0ac" />
+  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="90432f40-3a1d-411f-b8e4-872ce977d3bd" />
+  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="90432f40-3a1d-411f-b8e4-872ce977d3bd" />
+  <file path="CosmosDB.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="90432f40-3a1d-411f-b8e4-872ce977d3bd" />
+  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="ff28460d-c171-4913-a870-07fdf874ce72" />
+  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="ff28460d-c171-4913-a870-07fdf874ce72" />
+  <file path="CosmosDB.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="ff28460d-c171-4913-a870-07fdf874ce72" />
+  <file path="CosmosDB.Application/Customers/UpdateCustomerAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b9b69d20-27c4-48a8-b876-6f7a91d49df4" />
+  <file path="CosmosDB.Application/Customers/UpdateCustomerAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b9b69d20-27c4-48a8-b876-6f7a91d49df4" />
+  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5ff2f835-41f6-4ef4-992c-b255ae9e2fb1" />
+  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5ff2f835-41f6-4ef4-992c-b255ae9e2fb1" />
+  <file path="CosmosDB.Application/Departments/CreateDepartment/CreateDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5ff2f835-41f6-4ef4-992c-b255ae9e2fb1" />
+  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="d29eb2e4-66ed-48ba-a570-0d0e602a0ab6" />
+  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="d29eb2e4-66ed-48ba-a570-0d0e602a0ab6" />
+  <file path="CosmosDB.Application/Departments/DeleteDepartment/DeleteDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="d29eb2e4-66ed-48ba-a570-0d0e602a0ab6" />
+  <file path="CosmosDB.Application/Departments/DepartmentDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6e5f6798-4216-4a16-a523-6cc80867dbe3" />
+  <file path="CosmosDB.Application/Departments/DepartmentDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6e5f6798-4216-4a16-a523-6cc80867dbe3" />
+  <file path="CosmosDB.Application/Departments/DepartmentUniversityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="96d49d3a-438d-416d-a5b5-230fd19d38ee" />
+  <file path="CosmosDB.Application/Departments/DepartmentUniversityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="96d49d3a-438d-416d-a5b5-230fd19d38ee" />
+  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="912f192c-ddce-4064-883c-36215ab2297c" />
+  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="912f192c-ddce-4064-883c-36215ab2297c" />
+  <file path="CosmosDB.Application/Departments/GetDepartmentById/GetDepartmentByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="912f192c-ddce-4064-883c-36215ab2297c" />
+  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b6a27406-8def-45aa-b0d1-e360833201fd" />
+  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b6a27406-8def-45aa-b0d1-e360833201fd" />
+  <file path="CosmosDB.Application/Departments/GetDepartments/GetDepartmentsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b6a27406-8def-45aa-b0d1-e360833201fd" />
+  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6cf996a4-7e4e-4518-939d-a84cf7ce21e9" />
+  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6cf996a4-7e4e-4518-939d-a84cf7ce21e9" />
+  <file path="CosmosDB.Application/Departments/UpdateDepartment/UpdateDepartmentCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6cf996a4-7e4e-4518-939d-a84cf7ce21e9" />
   <file path="CosmosDB.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/EventHandlers/RegionManager.cs" templateId="Intent.MediatR.DomainEvents.AggregateManager" />
-  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQueryHandler.cs" deviationsHash="B0F1240205CB270C66A63458998111B612E166BEE04DA231CA36D1F9EB806A1F" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetallimplementationCustomerGetallimplementationOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetallimplementationCustomerGetallimplementationOrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Implementation/ServiceTesting/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="CosmosDB.Application/Interfaces/ServiceTesting/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Invoices/InvoiceClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Invoices/InvoiceClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Invoices/InvoiceLineItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Invoices/InvoiceLineItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQueryHandler.cs" deviationsHash="23491A8D218F7C03AAF83080B1EFBC029D4DF9F2D434062D322CAACE99771F0A" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/NonStringPartitionKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/NonStringPartitionKeyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" deviationsHash="ABBB02FB947FD73B7E93AFDB740DDCBBAC5BC8B6415D49CE32AC137770E47767" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Orders/OrderCreatedDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Orders/OrderCreatedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Regions/CreateRegionCountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Regions/CreateRegionCountryDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQueryHandler.cs" deviationsHash="404BFECC708EC66922B2A0E44BE458655F54D6D823D6D00602E02686F58D369D" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="CosmosDB.Application/Regions/RegionDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="CosmosDB.Application/Regions/RegionDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="CosmosDB.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.Domain/ClientType.cs" templateId="Intent.Entities.DomainEnum" />
+  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="51ac0294-6be5-4f29-9d36-76f0470d49ad" />
+  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="51ac0294-6be5-4f29-9d36-76f0470d49ad" />
+  <file path="CosmosDB.Application/DerivedOfTS/CreateDerivedOfT/CreateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="51ac0294-6be5-4f29-9d36-76f0470d49ad" />
+  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2c1faf5d-7549-45ad-bc3f-59d7f511c4d0" />
+  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2c1faf5d-7549-45ad-bc3f-59d7f511c4d0" />
+  <file path="CosmosDB.Application/DerivedOfTS/DeleteDerivedOfT/DeleteDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2c1faf5d-7549-45ad-bc3f-59d7f511c4d0" />
+  <file path="CosmosDB.Application/DerivedOfTS/DerivedOfTDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1a2a6518-914c-4ef3-8984-f6d9c0f84ff3" />
+  <file path="CosmosDB.Application/DerivedOfTS/DerivedOfTDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="1a2a6518-914c-4ef3-8984-f6d9c0f84ff3" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="6d1c5289-db44-4e8b-90b2-146f17cbd9be" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="6d1c5289-db44-4e8b-90b2-146f17cbd9be" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTById/GetDerivedOfTByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="6d1c5289-db44-4e8b-90b2-146f17cbd9be" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="04392180-ec8e-4a46-bf91-2271642502a5" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="04392180-ec8e-4a46-bf91-2271642502a5" />
+  <file path="CosmosDB.Application/DerivedOfTS/GetDerivedOfTS/GetDerivedOfTSQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="04392180-ec8e-4a46-bf91-2271642502a5" />
+  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="16ec2d6c-74aa-467b-8fc5-f2cadc4454cf" />
+  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="16ec2d6c-74aa-467b-8fc5-f2cadc4454cf" />
+  <file path="CosmosDB.Application/DerivedOfTS/UpdateDerivedOfT/UpdateDerivedOfTCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="16ec2d6c-74aa-467b-8fc5-f2cadc4454cf" />
+  <file path="CosmosDB.Application/EventHandlers/RegionManager.cs" templateId="Intent.MediatR.DomainEvents.AggregateManager" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
+  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7cdfd277-2f95-40c5-89c7-c957eb651078" />
+  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQueryHandler.cs" deviationsHash="B0F1240205CB270C66A63458998111B612E166BEE04DA231CA36D1F9EB806A1F" templateId="Intent.Application.MediatR.QueryHandler" elementId="7cdfd277-2f95-40c5-89c7-c957eb651078" />
+  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetGetallimplementationCustomerGetallimplementationOrders/GetGetallimplementationCustomerGetallimplementationOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7cdfd277-2f95-40c5-89c7-c957eb651078" />
+  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetallimplementationCustomerGetallimplementationOrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="dba02325-3ea2-4465-a28d-e74ec0872238" />
+  <file path="CosmosDB.Application/GetAllImplementation.Customers/GetallimplementationCustomerGetallimplementationOrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="dba02325-3ea2-4465-a28d-e74ec0872238" />
+  <file path="CosmosDB.Application/Implementation/ServiceTesting/ClientsService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="7408993a-3a25-47f0-9b28-5ed5ff021925" />
+  <file path="CosmosDB.Application/Interfaces/ServiceTesting/IClientsService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="7408993a-3a25-47f0-9b28-5ed5ff021925" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="26e29abb-d35e-4719-95d9-8171c6c70958" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="26e29abb-d35e-4719-95d9-8171c6c70958" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoice/CreateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="26e29abb-d35e-4719-95d9-8171c6c70958" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b05cf9ac-6bfd-4d2e-a341-1c44b34ca743" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b05cf9ac-6bfd-4d2e-a341-1c44b34ca743" />
+  <file path="CosmosDB.Application/Invoices/CreateInvoiceLineItem/CreateInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b05cf9ac-6bfd-4d2e-a341-1c44b34ca743" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="243230b7-c2d4-43c5-a9d1-b69e5a5940bc" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="243230b7-c2d4-43c5-a9d1-b69e5a5940bc" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoice/DeleteInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="243230b7-c2d4-43c5-a9d1-b69e5a5940bc" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9e0e3fa2-9817-4419-83b4-f483800685ce" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9e0e3fa2-9817-4419-83b4-f483800685ce" />
+  <file path="CosmosDB.Application/Invoices/DeleteInvoiceLineItem/DeleteInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9e0e3fa2-9817-4419-83b4-f483800685ce" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="dfad015d-effe-49c3-a654-66b1a7389250" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="dfad015d-effe-49c3-a654-66b1a7389250" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceById/GetInvoiceByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="dfad015d-effe-49c3-a654-66b1a7389250" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="631996d0-8ad3-47f8-ac56-8312e3a9201a" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="631996d0-8ad3-47f8-ac56-8312e3a9201a" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItemById/GetInvoiceLineItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="631996d0-8ad3-47f8-ac56-8312e3a9201a" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="8e2ef66c-caff-4b5f-8860-708beb2ffd62" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="8e2ef66c-caff-4b5f-8860-708beb2ffd62" />
+  <file path="CosmosDB.Application/Invoices/GetInvoiceLineItems/GetInvoiceLineItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="8e2ef66c-caff-4b5f-8860-708beb2ffd62" />
+  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d79aa109-f320-4734-94a6-6442ddc784d5" />
+  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d79aa109-f320-4734-94a6-6442ddc784d5" />
+  <file path="CosmosDB.Application/Invoices/GetInvoices/GetInvoicesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d79aa109-f320-4734-94a6-6442ddc784d5" />
+  <file path="CosmosDB.Application/Invoices/InvoiceClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="15546c01-9a02-4fdf-89ab-278d065fc325" />
+  <file path="CosmosDB.Application/Invoices/InvoiceClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="15546c01-9a02-4fdf-89ab-278d065fc325" />
+  <file path="CosmosDB.Application/Invoices/InvoiceDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="56ea3ab1-6488-4bab-8320-4dc25d408ca6" />
+  <file path="CosmosDB.Application/Invoices/InvoiceDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="56ea3ab1-6488-4bab-8320-4dc25d408ca6" />
+  <file path="CosmosDB.Application/Invoices/InvoiceLineItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a2705948-2e7b-43fb-8c34-fee4472a1615" />
+  <file path="CosmosDB.Application/Invoices/InvoiceLineItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a2705948-2e7b-43fb-8c34-fee4472a1615" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9cd8097c-3ff3-4521-99b4-96394513e8f6" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9cd8097c-3ff3-4521-99b4-96394513e8f6" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoice/UpdateInvoiceCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9cd8097c-3ff3-4521-99b4-96394513e8f6" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="328c19d7-c0e9-4e04-ac40-43b4a59ec66d" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="328c19d7-c0e9-4e04-ac40-43b4a59ec66d" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceByOp/UpdateInvoiceByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="328c19d7-c0e9-4e04-ac40-43b4a59ec66d" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="595a929b-0271-4e48-9ae1-2e1c05728c6f" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="595a929b-0271-4e48-9ae1-2e1c05728c6f" />
+  <file path="CosmosDB.Application/Invoices/UpdateInvoiceLineItem/UpdateInvoiceLineItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="595a929b-0271-4e48-9ae1-2e1c05728c6f" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="97eb55e7-67ae-41a6-af65-763575232b45" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="97eb55e7-67ae-41a6-af65-763575232b45" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/CreateNonStringPartitionKey/CreateNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="97eb55e7-67ae-41a6-af65-763575232b45" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1ab91803-03d4-4d31-bdea-1996175e6b31" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1ab91803-03d4-4d31-bdea-1996175e6b31" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/DeleteNonStringPartitionKey/DeleteNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1ab91803-03d4-4d31-bdea-1996175e6b31" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="45d7b2ee-dc1d-435f-ab00-f7a7a22ba6ae" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="45d7b2ee-dc1d-435f-ab00-f7a7a22ba6ae" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeyById/GetNonStringPartitionKeyByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="45d7b2ee-dc1d-435f-ab00-f7a7a22ba6ae" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="186212bb-6446-4e40-aca3-403cffd5c127" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQueryHandler.cs" deviationsHash="23491A8D218F7C03AAF83080B1EFBC029D4DF9F2D434062D322CAACE99771F0A" templateId="Intent.Application.MediatR.QueryHandler" elementId="186212bb-6446-4e40-aca3-403cffd5c127" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/GetNonStringPartitionKeys/GetNonStringPartitionKeysQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="186212bb-6446-4e40-aca3-403cffd5c127" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/NonStringPartitionKeyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a3d7871d-f471-4cfd-adb3-48471ff50946" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/NonStringPartitionKeyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="a3d7871d-f471-4cfd-adb3-48471ff50946" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1c6130b8-463e-4354-ab3b-ef4e4559e5f5" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1c6130b8-463e-4354-ab3b-ef4e4559e5f5" />
+  <file path="CosmosDB.Application/NonStringPartitionKeys/UpdateNonStringPartitionKey/UpdateNonStringPartitionKeyCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1c6130b8-463e-4354-ab3b-ef4e4559e5f5" />
+  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="8f4a4531-8e2f-4ee7-82c9-2995410241fc" />
+  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" deviationsHash="ABBB02FB947FD73B7E93AFDB740DDCBBAC5BC8B6415D49CE32AC137770E47767" templateId="Intent.Application.MediatR.CommandHandler" elementId="8f4a4531-8e2f-4ee7-82c9-2995410241fc" />
+  <file path="CosmosDB.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="8f4a4531-8e2f-4ee7-82c9-2995410241fc" />
+  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1f9412e5-f31b-4de0-a7ea-e2a229c56271" />
+  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1f9412e5-f31b-4de0-a7ea-e2a229c56271" />
+  <file path="CosmosDB.Application/Orders/CreateOrderOrderItem/CreateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1f9412e5-f31b-4de0-a7ea-e2a229c56271" />
+  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="7f1ac5f6-63ac-475e-8623-3934e361c53a" />
+  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="7f1ac5f6-63ac-475e-8623-3934e361c53a" />
+  <file path="CosmosDB.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="7f1ac5f6-63ac-475e-8623-3934e361c53a" />
+  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4771244c-a7b2-470c-aa16-756bb8abea6a" />
+  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4771244c-a7b2-470c-aa16-756bb8abea6a" />
+  <file path="CosmosDB.Application/Orders/DeleteOrderOrderItem/DeleteOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4771244c-a7b2-470c-aa16-756bb8abea6a" />
+  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="1adb270a-da81-4ea1-9465-7e85c112fd82" />
+  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="1adb270a-da81-4ea1-9465-7e85c112fd82" />
+  <file path="CosmosDB.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="1adb270a-da81-4ea1-9465-7e85c112fd82" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5eb6479b-eba5-43f5-86fd-6c063e9570f5" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5eb6479b-eba5-43f5-86fd-6c063e9570f5" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItemById/GetOrderOrderItemByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5eb6479b-eba5-43f5-86fd-6c063e9570f5" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="760af5ec-5d4f-47d8-8d25-41e74bcdba3a" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="760af5ec-5d4f-47d8-8d25-41e74bcdba3a" />
+  <file path="CosmosDB.Application/Orders/GetOrderOrderItems/GetOrderOrderItemsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="760af5ec-5d4f-47d8-8d25-41e74bcdba3a" />
+  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="77226b25-d5e4-435c-aaf2-9c9f9decae23" />
+  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="77226b25-d5e4-435c-aaf2-9c9f9decae23" />
+  <file path="CosmosDB.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="77226b25-d5e4-435c-aaf2-9c9f9decae23" />
+  <file path="CosmosDB.Application/Orders/OrderCreatedDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="cfb85875-73a7-42f4-87ce-9817d3cdbd36" />
+  <file path="CosmosDB.Application/Orders/OrderCreatedDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="cfb85875-73a7-42f4-87ce-9817d3cdbd36" />
+  <file path="CosmosDB.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1cb22d76-c99d-4533-821d-5cb508c7955e" />
+  <file path="CosmosDB.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="1cb22d76-c99d-4533-821d-5cb508c7955e" />
+  <file path="CosmosDB.Application/Orders/OrderOrderItemDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="18084674-0207-4983-acc8-181e0d3c32f1" />
+  <file path="CosmosDB.Application/Orders/OrderOrderItemDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="18084674-0207-4983-acc8-181e0d3c32f1" />
+  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="c2d34417-d510-41d5-b604-1510dcb87bab" />
+  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="c2d34417-d510-41d5-b604-1510dcb87bab" />
+  <file path="CosmosDB.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="c2d34417-d510-41d5-b604-1510dcb87bab" />
+  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6949c287-831f-4ecb-9063-b98d687de9cf" />
+  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6949c287-831f-4ecb-9063-b98d687de9cf" />
+  <file path="CosmosDB.Application/Orders/UpdateOrderOrderItem/UpdateOrderOrderItemCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6949c287-831f-4ecb-9063-b98d687de9cf" />
+  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2d9f143c-8140-455b-94bd-cd5c0579b48f" />
+  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2d9f143c-8140-455b-94bd-cd5c0579b48f" />
+  <file path="CosmosDB.Application/Regions/CreateRegion/CreateRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2d9f143c-8140-455b-94bd-cd5c0579b48f" />
+  <file path="CosmosDB.Application/Regions/CreateRegionCountryDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="af81da19-d703-442f-af37-9719ba74f88d" />
+  <file path="CosmosDB.Application/Regions/CreateRegionCountryDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="af81da19-d703-442f-af37-9719ba74f88d" />
+  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="5d5745b2-9091-4ac0-a26a-2c7d0765720e" />
+  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="5d5745b2-9091-4ac0-a26a-2c7d0765720e" />
+  <file path="CosmosDB.Application/Regions/DeleteRegion/DeleteRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="5d5745b2-9091-4ac0-a26a-2c7d0765720e" />
+  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="92251adb-36b9-40c9-b1e4-2881eb47ba40" />
+  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="92251adb-36b9-40c9-b1e4-2881eb47ba40" />
+  <file path="CosmosDB.Application/Regions/GetRegionById/GetRegionByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="92251adb-36b9-40c9-b1e4-2881eb47ba40" />
+  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="a4a17bc6-679c-47b9-920f-e66f7422307e" />
+  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="a4a17bc6-679c-47b9-920f-e66f7422307e" />
+  <file path="CosmosDB.Application/Regions/GetRegions/GetRegionsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="a4a17bc6-679c-47b9-920f-e66f7422307e" />
+  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7c5dd61a-3dbb-45a4-b99c-963c0ade6620" />
+  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQueryHandler.cs" deviationsHash="404BFECC708EC66922B2A0E44BE458655F54D6D823D6D00602E02686F58D369D" templateId="Intent.Application.MediatR.QueryHandler" elementId="7c5dd61a-3dbb-45a4-b99c-963c0ade6620" />
+  <file path="CosmosDB.Application/Regions/GetRegionsByName/GetRegionsByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7c5dd61a-3dbb-45a4-b99c-963c0ade6620" />
+  <file path="CosmosDB.Application/Regions/RegionDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="6c0994fb-dd03-41ad-8937-bf91b252c9f7" />
+  <file path="CosmosDB.Application/Regions/RegionDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="6c0994fb-dd03-41ad-8937-bf91b252c9f7" />
+  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="64d9d448-b407-4004-ad10-c1ebc7da2ad3" />
+  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="64d9d448-b407-4004-ad10-c1ebc7da2ad3" />
+  <file path="CosmosDB.Application/Regions/UpdateRegion/UpdateRegionCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="64d9d448-b407-4004-ad10-c1ebc7da2ad3" />
+  <file path="CosmosDB.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" elementId="edd1bc45-8a56-413e-bf72-09b932895b29" />
+  <file path="CosmosDB.Domain/ClientType.cs" templateId="Intent.Entities.DomainEnum" elementId="38eef633-3f9d-474a-9c2f-1a0ec0ee3ad0" />
   <file path="CosmosDB.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="CosmosDB.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="CosmosDB.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -294,190 +294,190 @@
   <file path="CosmosDB.Domain/Common/Interfaces/ISoftDelete.cs" templateId="Intent.Entities.SoftDelete.SoftDeleteInterface" />
   <file path="CosmosDB.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="CosmosDB.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="CosmosDB.Domain/Coordinates.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.Domain/CosmosDB.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="CosmosDB.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/ClassContainer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Department.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/DerivedType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/DerivedTypeAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/EntityOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Folder/FolderContainer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/GetAllImplementationCustomer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/GetAllImplementationOrder.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/IdTesting.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/InvoiceLogo.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/NonStringPartitionKey.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/PackageContainer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Throughput/Autoscale.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Throughput/AutoscaleWithMaxValue.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Throughput/Manual.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Throughput/ManualWithValue.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/Throughput/ServerlessThroughput.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/University.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/WithGuidId.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Entities/WithoutPartitionKey.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="CosmosDB.Domain/Events/RegionChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="CosmosDB.Domain/Itinerary.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Folder/IFolderContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IBaseOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IBaseTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/ICategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IClassContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IClientDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/ICoordinatesDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/ICountryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IDepartmentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedTypeAggregateDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IEntityOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IGetAllImplementationCustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IGetAllImplementationOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IIdTestingDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IInvoiceLogoDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IItineraryDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/ILineItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/INonStringPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IOrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IPackageContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IRegionDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IScheduleDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IScheduleSlotDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IUniversityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IVenueDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IWithGuidIdDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/IWithoutPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IAutoscaleDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IAutoscaleWithMaxValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IManualDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IManualWithValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IServerlessThroughputDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" />
-  <file path="CosmosDB.Domain/Repositories/Folder/IFolderContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IBaseTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IClassContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.Domain/Coordinates.cs" templateId="Intent.ValueObjects.ValueObject" elementId="aeff913e-2b28-4190-8be9-41366519c0c5" />
+  <file path="CosmosDB.Domain/CosmosDB.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d25a3e41-986d-42d8-9b0e-34ae05377744" />
+  <file path="CosmosDB.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="fbcbfce7-bf55-49c4-a6eb-89551d1899b3" />
+  <file path="CosmosDB.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" elementId="85d4bd39-f73c-4237-b9f3-8c79df10fe2c" />
+  <file path="CosmosDB.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="0bb76501-0455-49be-a419-5eb250e023cb" />
+  <file path="CosmosDB.Domain/Entities/ClassContainer.cs" templateId="Intent.Entities.DomainEntity" elementId="8ae28b8f-c25c-4253-82ae-5132f2f126de" />
+  <file path="CosmosDB.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="d929830c-66b5-41d7-8354-ff99c7c1410c" />
+  <file path="CosmosDB.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" elementId="7babb8b5-cd8b-43ab-8ee8-f950633a2501" />
+  <file path="CosmosDB.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="55d7a6e9-f464-45a4-a761-e5ea8683067e" />
+  <file path="CosmosDB.Domain/Entities/Department.cs" templateId="Intent.Entities.DomainEntity" elementId="b752b1fe-9a79-45c2-8438-2367249e47aa" />
+  <file path="CosmosDB.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="7c17e3ba-924e-49f1-8cdc-d941d78c6036" />
+  <file path="CosmosDB.Domain/Entities/DerivedType.cs" templateId="Intent.Entities.DomainEntity" elementId="563dcec1-bab5-4069-8042-6267fe16522d" />
+  <file path="CosmosDB.Domain/Entities/DerivedTypeAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="ae449d5d-e9c7-45f2-8118-00c9e26dd18a" />
+  <file path="CosmosDB.Domain/Entities/EntityOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="1f089acd-cfc1-4912-8d4e-9959a10f4ea5" />
+  <file path="CosmosDB.Domain/Entities/Folder/FolderContainer.cs" templateId="Intent.Entities.DomainEntity" elementId="3097fe70-82d5-4a25-b292-01af48e97857" />
+  <file path="CosmosDB.Domain/Entities/GetAllImplementationCustomer.cs" templateId="Intent.Entities.DomainEntity" elementId="91aac9f7-ebb4-4171-b708-9a09bdf62944" />
+  <file path="CosmosDB.Domain/Entities/GetAllImplementationOrder.cs" templateId="Intent.Entities.DomainEntity" elementId="e2ac691c-4989-4e62-9a1b-da8c284ee952" />
+  <file path="CosmosDB.Domain/Entities/IdTesting.cs" templateId="Intent.Entities.DomainEntity" elementId="c1d7e051-c293-4746-8f96-ad890505e1bb" />
+  <file path="CosmosDB.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="95fae8b4-3ed1-4c69-bae6-dd6d00b91d0a" />
+  <file path="CosmosDB.Domain/Entities/InvoiceLogo.cs" templateId="Intent.Entities.DomainEntity" elementId="628cad03-4441-4e85-9b38-30135d5664fc" />
+  <file path="CosmosDB.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" elementId="a2fd5acc-33f4-4755-a358-ce8d59bc5077" />
+  <file path="CosmosDB.Domain/Entities/NonStringPartitionKey.cs" templateId="Intent.Entities.DomainEntity" elementId="fe7b232c-2bbe-4939-9970-6494d2e59c52" />
+  <file path="CosmosDB.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="a55a4654-cf65-4d13-a8a5-f73878860995" />
+  <file path="CosmosDB.Domain/Entities/OrderItem.cs" templateId="Intent.Entities.DomainEntity" elementId="bd723a25-fde6-4734-af0b-7fc96a3c3de7" />
+  <file path="CosmosDB.Domain/Entities/PackageContainer.cs" templateId="Intent.Entities.DomainEntity" elementId="e172eac4-3e29-4e36-bcb2-4dc4f0a542dd" />
+  <file path="CosmosDB.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="fba562a1-58b1-45de-af9b-f3c37586b695" />
+  <file path="CosmosDB.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
+  <file path="CosmosDB.Domain/Entities/Throughput/Autoscale.cs" templateId="Intent.Entities.DomainEntity" elementId="3090a498-ab7e-4bbe-93fe-af9b8eabe28e" />
+  <file path="CosmosDB.Domain/Entities/Throughput/AutoscaleWithMaxValue.cs" templateId="Intent.Entities.DomainEntity" elementId="40f7e98e-443c-4f5a-963c-246e009cae16" />
+  <file path="CosmosDB.Domain/Entities/Throughput/Manual.cs" templateId="Intent.Entities.DomainEntity" elementId="4f495b35-d115-4eff-bca2-a5f117afa788" />
+  <file path="CosmosDB.Domain/Entities/Throughput/ManualWithValue.cs" templateId="Intent.Entities.DomainEntity" elementId="00c45a7a-a384-4721-af48-600aa99c040b" />
+  <file path="CosmosDB.Domain/Entities/Throughput/ServerlessThroughput.cs" templateId="Intent.Entities.DomainEntity" elementId="35f4c663-c0d5-4d28-be69-c6103992719f" />
+  <file path="CosmosDB.Domain/Entities/University.cs" templateId="Intent.Entities.DomainEntity" elementId="a6407328-5294-4f43-a9de-370c480c43cb" />
+  <file path="CosmosDB.Domain/Entities/WithGuidId.cs" templateId="Intent.Entities.DomainEntity" elementId="d1c71e34-8712-45cd-8808-54d7c1077f47" />
+  <file path="CosmosDB.Domain/Entities/WithoutPartitionKey.cs" templateId="Intent.Entities.DomainEntity" elementId="196db76b-12fe-46c7-b302-dea73072e8aa" />
+  <file path="CosmosDB.Domain/Events/RegionChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="04e9aaf9-0703-4e74-bef8-afa127ee769f" />
+  <file path="CosmosDB.Domain/Itinerary.cs" templateId="Intent.ValueObjects.ValueObject" elementId="0311d47d-5d7b-488b-bb2f-865240bb9ce1" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Folder/IFolderContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="3097fe70-82d5-4a25-b292-01af48e97857" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="edd1bc45-8a56-413e-bf72-09b932895b29" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IBaseOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="fbcbfce7-bf55-49c4-a6eb-89551d1899b3" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IBaseTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="85d4bd39-f73c-4237-b9f3-8c79df10fe2c" />
+  <file path="CosmosDB.Domain/Repositories/Documents/ICategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="0bb76501-0455-49be-a419-5eb250e023cb" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IClassContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="8ae28b8f-c25c-4253-82ae-5132f2f126de" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IClientDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="d929830c-66b5-41d7-8354-ff99c7c1410c" />
+  <file path="CosmosDB.Domain/Repositories/Documents/ICoordinatesDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="aeff913e-2b28-4190-8be9-41366519c0c5" />
+  <file path="CosmosDB.Domain/Repositories/Documents/ICountryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="7babb8b5-cd8b-43ab-8ee8-f950633a2501" />
+  <file path="CosmosDB.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="55d7a6e9-f464-45a4-a761-e5ea8683067e" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IDepartmentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="b752b1fe-9a79-45c2-8438-2367249e47aa" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="7c17e3ba-924e-49f1-8cdc-d941d78c6036" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedTypeAggregateDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="ae449d5d-e9c7-45f2-8118-00c9e26dd18a" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IDerivedTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="563dcec1-bab5-4069-8042-6267fe16522d" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IEntityOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="1f089acd-cfc1-4912-8d4e-9959a10f4ea5" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IGetAllImplementationCustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="91aac9f7-ebb4-4171-b708-9a09bdf62944" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IGetAllImplementationOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="e2ac691c-4989-4e62-9a1b-da8c284ee952" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IIdTestingDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="c1d7e051-c293-4746-8f96-ad890505e1bb" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="95fae8b4-3ed1-4c69-bae6-dd6d00b91d0a" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IInvoiceLogoDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="628cad03-4441-4e85-9b38-30135d5664fc" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IItineraryDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="0311d47d-5d7b-488b-bb2f-865240bb9ce1" />
+  <file path="CosmosDB.Domain/Repositories/Documents/ILineItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="a2fd5acc-33f4-4755-a358-ce8d59bc5077" />
+  <file path="CosmosDB.Domain/Repositories/Documents/INonStringPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="fe7b232c-2bbe-4939-9970-6494d2e59c52" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="a55a4654-cf65-4d13-a8a5-f73878860995" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IOrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="bd723a25-fde6-4734-af0b-7fc96a3c3de7" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IPackageContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="e172eac4-3e29-4e36-bcb2-4dc4f0a542dd" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="fba562a1-58b1-45de-af9b-f3c37586b695" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IRegionDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IScheduleDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="2a5b991e-c247-48a8-9718-ca9194101553" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IScheduleSlotDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="334e60a8-86ef-49f3-826c-595d1c24cfff" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IUniversityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="a6407328-5294-4f43-a9de-370c480c43cb" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IVenueDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocumentInterface" elementId="177d4b69-1eac-40e7-94f8-84e5cdc0ef9b" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IWithGuidIdDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="d1c71e34-8712-45cd-8808-54d7c1077f47" />
+  <file path="CosmosDB.Domain/Repositories/Documents/IWithoutPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="196db76b-12fe-46c7-b302-dea73072e8aa" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IAutoscaleDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="3090a498-ab7e-4bbe-93fe-af9b8eabe28e" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IAutoscaleWithMaxValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="40f7e98e-443c-4f5a-963c-246e009cae16" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IManualDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="4f495b35-d115-4eff-bca2-a5f117afa788" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IManualWithValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="00c45a7a-a384-4721-af48-600aa99c040b" />
+  <file path="CosmosDB.Domain/Repositories/Documents/Throughput/IServerlessThroughputDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentInterface" elementId="35f4c663-c0d5-4d28-be69-c6103992719f" />
+  <file path="CosmosDB.Domain/Repositories/Folder/IFolderContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3097fe70-82d5-4a25-b292-01af48e97857" />
+  <file path="CosmosDB.Domain/Repositories/IBaseTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="85d4bd39-f73c-4237-b9f3-8c79df10fe2c" />
+  <file path="CosmosDB.Domain/Repositories/ICategoryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="0bb76501-0455-49be-a419-5eb250e023cb" />
+  <file path="CosmosDB.Domain/Repositories/IClassContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8ae28b8f-c25c-4253-82ae-5132f2f126de" />
+  <file path="CosmosDB.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d929830c-66b5-41d7-8354-ff99c7c1410c" />
   <file path="CosmosDB.Domain/Repositories/ICosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IDepartmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IDerivedTypeAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IDerivedTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IEntityOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IGetAllImplementationCustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IIdTestingRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/INonStringPartitionKeyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IPackageContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="55d7a6e9-f464-45a4-a761-e5ea8683067e" />
+  <file path="CosmosDB.Domain/Repositories/IDepartmentRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b752b1fe-9a79-45c2-8438-2367249e47aa" />
+  <file path="CosmosDB.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="7c17e3ba-924e-49f1-8cdc-d941d78c6036" />
+  <file path="CosmosDB.Domain/Repositories/IDerivedTypeAggregateRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ae449d5d-e9c7-45f2-8118-00c9e26dd18a" />
+  <file path="CosmosDB.Domain/Repositories/IDerivedTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="563dcec1-bab5-4069-8042-6267fe16522d" />
+  <file path="CosmosDB.Domain/Repositories/IEntityOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1f089acd-cfc1-4912-8d4e-9959a10f4ea5" />
+  <file path="CosmosDB.Domain/Repositories/IGetAllImplementationCustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="91aac9f7-ebb4-4171-b708-9a09bdf62944" />
+  <file path="CosmosDB.Domain/Repositories/IIdTestingRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="c1d7e051-c293-4746-8f96-ad890505e1bb" />
+  <file path="CosmosDB.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="95fae8b4-3ed1-4c69-bae6-dd6d00b91d0a" />
+  <file path="CosmosDB.Domain/Repositories/INonStringPartitionKeyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fe7b232c-2bbe-4939-9970-6494d2e59c52" />
+  <file path="CosmosDB.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a55a4654-cf65-4d13-a8a5-f73878860995" />
+  <file path="CosmosDB.Domain/Repositories/IPackageContainerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="e172eac4-3e29-4e36-bcb2-4dc4f0a542dd" />
   <file path="CosmosDB.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="CosmosDB.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="CosmosDB.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fba562a1-58b1-45de-af9b-f3c37586b695" />
+  <file path="CosmosDB.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
   <file path="CosmosDB.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IUniversityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IWithGuidIdRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/IWithoutPartitionKeyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/Throughput/IAutoscaleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/Throughput/IAutoscaleWithMaxValueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/Throughput/IManualRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/Throughput/IManualWithValueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Repositories/Throughput/IServerlessThroughputRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="CosmosDB.Domain/Schedule.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.Domain/ScheduleSlot.cs" templateId="Intent.ValueObjects.ValueObject" />
+  <file path="CosmosDB.Domain/Repositories/IUniversityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="a6407328-5294-4f43-a9de-370c480c43cb" />
+  <file path="CosmosDB.Domain/Repositories/IWithGuidIdRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d1c71e34-8712-45cd-8808-54d7c1077f47" />
+  <file path="CosmosDB.Domain/Repositories/IWithoutPartitionKeyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="196db76b-12fe-46c7-b302-dea73072e8aa" />
+  <file path="CosmosDB.Domain/Repositories/Throughput/IAutoscaleRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3090a498-ab7e-4bbe-93fe-af9b8eabe28e" />
+  <file path="CosmosDB.Domain/Repositories/Throughput/IAutoscaleWithMaxValueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="40f7e98e-443c-4f5a-963c-246e009cae16" />
+  <file path="CosmosDB.Domain/Repositories/Throughput/IManualRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="4f495b35-d115-4eff-bca2-a5f117afa788" />
+  <file path="CosmosDB.Domain/Repositories/Throughput/IManualWithValueRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="00c45a7a-a384-4721-af48-600aa99c040b" />
+  <file path="CosmosDB.Domain/Repositories/Throughput/IServerlessThroughputRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="35f4c663-c0d5-4d28-be69-c6103992719f" />
+  <file path="CosmosDB.Domain/Schedule.cs" templateId="Intent.ValueObjects.ValueObject" elementId="2a5b991e-c247-48a8-9718-ca9194101553" />
+  <file path="CosmosDB.Domain/ScheduleSlot.cs" templateId="Intent.ValueObjects.ValueObject" elementId="334e60a8-86ef-49f3-826c-595d1c24cfff" />
   <file path="CosmosDB.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="CosmosDB.Domain/Venue.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="CosmosDB.Infrastructure/CosmosDB.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="CosmosDB.Domain/Venue.cs" templateId="Intent.ValueObjects.ValueObject" elementId="177d4b69-1eac-40e7-94f8-84e5cdc0ef9b" />
+  <file path="CosmosDB.Infrastructure/CosmosDB.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="3b24cd56-5def-4bbc-be81-875be95cafbc" />
   <file path="CosmosDB.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="CosmosDB.Infrastructure/Persistence/CosmosDBUnitOfWork.cs" templateId="Intent.CosmosDB.CosmosDBUnitOfWork" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/BaseOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/BaseTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/CategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ClassContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ClientDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/CoordinatesDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/CountryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/DepartmentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedTypeAggregateDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/EntityOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Folder/FolderContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/GetAllImplementationCustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/GetAllImplementationOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="edd1bc45-8a56-413e-bf72-09b932895b29" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/BaseOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="fbcbfce7-bf55-49c4-a6eb-89551d1899b3" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/BaseTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="85d4bd39-f73c-4237-b9f3-8c79df10fe2c" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/CategoryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="0bb76501-0455-49be-a419-5eb250e023cb" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ClassContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="8ae28b8f-c25c-4253-82ae-5132f2f126de" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ClientDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="d929830c-66b5-41d7-8354-ff99c7c1410c" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/CoordinatesDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="aeff913e-2b28-4190-8be9-41366519c0c5" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/CountryDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="7babb8b5-cd8b-43ab-8ee8-f950633a2501" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="55d7a6e9-f464-45a4-a761-e5ea8683067e" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/DepartmentDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="b752b1fe-9a79-45c2-8438-2367249e47aa" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="7c17e3ba-924e-49f1-8cdc-d941d78c6036" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedTypeAggregateDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="ae449d5d-e9c7-45f2-8118-00c9e26dd18a" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/DerivedTypeDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="563dcec1-bab5-4069-8042-6267fe16522d" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/EntityOfTDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="1f089acd-cfc1-4912-8d4e-9959a10f4ea5" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Folder/FolderContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="3097fe70-82d5-4a25-b292-01af48e97857" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/GetAllImplementationCustomerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="91aac9f7-ebb4-4171-b708-9a09bdf62944" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/GetAllImplementationOrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="e2ac691c-4989-4e62-9a1b-da8c284ee952" />
   <file path="CosmosDB.Infrastructure/Persistence/Documents/ICosmosDBDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocumentOfTInterface" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/IdTestingDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/InvoiceLogoDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ItineraryDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/LineItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/NonStringPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/OrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/PackageContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/IdTestingDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="c1d7e051-c293-4746-8f96-ad890505e1bb" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="95fae8b4-3ed1-4c69-bae6-dd6d00b91d0a" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/InvoiceLogoDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="628cad03-4441-4e85-9b38-30135d5664fc" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ItineraryDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="0311d47d-5d7b-488b-bb2f-865240bb9ce1" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/LineItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="a2fd5acc-33f4-4755-a358-ce8d59bc5077" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/NonStringPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="fe7b232c-2bbe-4939-9970-6494d2e59c52" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/OrderDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="a55a4654-cf65-4d13-a8a5-f73878860995" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/OrderItemDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="bd723a25-fde6-4734-af0b-7fc96a3c3de7" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/PackageContainerDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="e172eac4-3e29-4e36-bcb2-4dc4f0a542dd" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="fba562a1-58b1-45de-af9b-f3c37586b695" />
   <file path="CosmosDB.Infrastructure/Persistence/Documents/ReflectionHelper.cs" templateId="Intent.CosmosDB.ReflectionHelper" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/RegionDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ScheduleDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/ScheduleSlotDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/AutoscaleDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/AutoscaleWithMaxValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ManualDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ManualWithValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ServerlessThroughputDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/RegionDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ScheduleDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="2a5b991e-c247-48a8-9718-ca9194101553" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/ScheduleSlotDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="334e60a8-86ef-49f3-826c-595d1c24cfff" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/AutoscaleDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="3090a498-ab7e-4bbe-93fe-af9b8eabe28e" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/AutoscaleWithMaxValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="40f7e98e-443c-4f5a-963c-246e009cae16" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ManualDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="4f495b35-d115-4eff-bca2-a5f117afa788" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ManualWithValueDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="00c45a7a-a384-4721-af48-600aa99c040b" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/Throughput/ServerlessThroughputDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="35f4c663-c0d5-4d28-be69-c6103992719f" />
   <file path="CosmosDB.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.CosmosDB.CosmosDBDocumentTypeExtensionMethods" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/UniversityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/VenueDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/WithGuidIdDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Persistence/Documents/WithoutPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" />
-  <file path="CosmosDB.Infrastructure/Repositories/BaseTypeCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/CategoryCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/ClassContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/ClientCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/UniversityDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="a6407328-5294-4f43-a9de-370c480c43cb" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/VenueDocument.cs" templateId="Intent.CosmosDB.CosmosDBValueObjectDocument" elementId="177d4b69-1eac-40e7-94f8-84e5cdc0ef9b" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/WithGuidIdDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="d1c71e34-8712-45cd-8808-54d7c1077f47" />
+  <file path="CosmosDB.Infrastructure/Persistence/Documents/WithoutPartitionKeyDocument.cs" templateId="Intent.CosmosDB.CosmosDBDocument" elementId="196db76b-12fe-46c7-b302-dea73072e8aa" />
+  <file path="CosmosDB.Infrastructure/Repositories/BaseTypeCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="85d4bd39-f73c-4237-b9f3-8c79df10fe2c" />
+  <file path="CosmosDB.Infrastructure/Repositories/CategoryCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="0bb76501-0455-49be-a419-5eb250e023cb" />
+  <file path="CosmosDB.Infrastructure/Repositories/ClassContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="8ae28b8f-c25c-4253-82ae-5132f2f126de" />
+  <file path="CosmosDB.Infrastructure/Repositories/ClientCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="d929830c-66b5-41d7-8354-ff99c7c1410c" />
   <file path="CosmosDB.Infrastructure/Repositories/CosmosDBRepositoryBase.cs" templateId="Intent.CosmosDB.CosmosDBRepositoryBase" />
   <file path="CosmosDB.Infrastructure/Repositories/CosmosPagedList.cs" templateId="Intent.CosmosDB.CosmosPagedList" />
-  <file path="CosmosDB.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/DepartmentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/DerivedOfTCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/DerivedTypeAggregateCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/DerivedTypeCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/EntityOfTCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Folder/FolderContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/GetAllImplementationCustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/IdTestingCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/InvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/NonStringPartitionKeyCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/PackageContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/RegionCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Throughput/AutoscaleCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Throughput/AutoscaleWithMaxValueCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ManualCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ManualWithValueCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ServerlessThroughputCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/UniversityCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/WithGuidIdCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
-  <file path="CosmosDB.Infrastructure/Repositories/WithoutPartitionKeyCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" />
+  <file path="CosmosDB.Infrastructure/Repositories/CustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="55d7a6e9-f464-45a4-a761-e5ea8683067e" />
+  <file path="CosmosDB.Infrastructure/Repositories/DepartmentCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="b752b1fe-9a79-45c2-8438-2367249e47aa" />
+  <file path="CosmosDB.Infrastructure/Repositories/DerivedOfTCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="7c17e3ba-924e-49f1-8cdc-d941d78c6036" />
+  <file path="CosmosDB.Infrastructure/Repositories/DerivedTypeAggregateCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="ae449d5d-e9c7-45f2-8118-00c9e26dd18a" />
+  <file path="CosmosDB.Infrastructure/Repositories/DerivedTypeCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="563dcec1-bab5-4069-8042-6267fe16522d" />
+  <file path="CosmosDB.Infrastructure/Repositories/EntityOfTCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="1f089acd-cfc1-4912-8d4e-9959a10f4ea5" />
+  <file path="CosmosDB.Infrastructure/Repositories/Folder/FolderContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="3097fe70-82d5-4a25-b292-01af48e97857" />
+  <file path="CosmosDB.Infrastructure/Repositories/GetAllImplementationCustomerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="91aac9f7-ebb4-4171-b708-9a09bdf62944" />
+  <file path="CosmosDB.Infrastructure/Repositories/IdTestingCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="c1d7e051-c293-4746-8f96-ad890505e1bb" />
+  <file path="CosmosDB.Infrastructure/Repositories/InvoiceCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="95fae8b4-3ed1-4c69-bae6-dd6d00b91d0a" />
+  <file path="CosmosDB.Infrastructure/Repositories/NonStringPartitionKeyCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="fe7b232c-2bbe-4939-9970-6494d2e59c52" />
+  <file path="CosmosDB.Infrastructure/Repositories/OrderCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="a55a4654-cf65-4d13-a8a5-f73878860995" />
+  <file path="CosmosDB.Infrastructure/Repositories/PackageContainerCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="e172eac4-3e29-4e36-bcb2-4dc4f0a542dd" />
+  <file path="CosmosDB.Infrastructure/Repositories/ProductCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="fba562a1-58b1-45de-af9b-f3c37586b695" />
+  <file path="CosmosDB.Infrastructure/Repositories/RegionCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="4a82c482-de43-4131-98b6-1d7810327338" />
+  <file path="CosmosDB.Infrastructure/Repositories/Throughput/AutoscaleCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="3090a498-ab7e-4bbe-93fe-af9b8eabe28e" />
+  <file path="CosmosDB.Infrastructure/Repositories/Throughput/AutoscaleWithMaxValueCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="40f7e98e-443c-4f5a-963c-246e009cae16" />
+  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ManualCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="4f495b35-d115-4eff-bca2-a5f117afa788" />
+  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ManualWithValueCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="00c45a7a-a384-4721-af48-600aa99c040b" />
+  <file path="CosmosDB.Infrastructure/Repositories/Throughput/ServerlessThroughputCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="35f4c663-c0d5-4d28-be69-c6103992719f" />
+  <file path="CosmosDB.Infrastructure/Repositories/UniversityCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="a6407328-5294-4f43-a9de-370c480c43cb" />
+  <file path="CosmosDB.Infrastructure/Repositories/WithGuidIdCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="d1c71e34-8712-45cd-8808-54d7c1077f47" />
+  <file path="CosmosDB.Infrastructure/Repositories/WithoutPartitionKeyCosmosDBRepository.cs" templateId="Intent.CosmosDB.CosmosDBRepository" elementId="196db76b-12fe-46c7-b302-dea73072e8aa" />
   <file path="CosmosDB.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="CosmosDB.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

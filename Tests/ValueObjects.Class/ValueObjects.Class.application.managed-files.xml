@@ -15,7 +15,7 @@
   <file path="ValueObjects.Class.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="ValueObjects.Class.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
   <file path="ValueObjects.Class.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="ValueObjects.Class.Api/Controllers/TestEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="ValueObjects.Class.Api/Controllers/TestEntitiesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="41a5b784-0b78-44c7-aa9b-5affc4f0da23" />
   <file path="ValueObjects.Class.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="ValueObjects.Class.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="ValueObjects.Class.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
@@ -24,8 +24,8 @@
   <file path="ValueObjects.Class.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="ValueObjects.Class.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="ValueObjects.Class.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="ValueObjects.Class.Api/ValueObjects.Class.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ValueObjects.Class.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="ValueObjects.Class.Api/ValueObjects.Class.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="118f24e1-4e76-4382-a99b-74127f18ebd1" />
+  <file path="ValueObjects.Class.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="ValueObjects.Class.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="ValueObjects.Class.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="ValueObjects.Class.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -50,101 +50,101 @@
   <file path="ValueObjects.Class.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="ValueObjects.Class.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="ValueObjects.Class.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="ValueObjects.Class.Application/EventHandlers/TestEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/TestEntityMoneyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="ValueObjects.Class.Application/ValueObjects.Class.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ValueObjects.Class.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="ValueObjects.Class.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" />
+  <file path="ValueObjects.Class.Application/EventHandlers/TestEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DefaultDomainEventHandler" elementId="fb048aeb-152e-4fbb-96bd-a8bff985793d" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4805afc3-a49b-4dad-8d2c-bb9ab1644366" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4805afc3-a49b-4dad-8d2c-bb9ab1644366" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntity/CreateTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4805afc3-a49b-4dad-8d2c-bb9ab1644366" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="a608f242-e7f1-4c73-af1d-9621c62c3a6d" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="a608f242-e7f1-4c73-af1d-9621c62c3a6d" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="fc7a877c-ff84-4762-b414-b74da239fd78" />
+  <file path="ValueObjects.Class.Application/TestEntities/CreateTestEntityMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="fc7a877c-ff84-4762-b414-b74da239fd78" />
+  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="2997baf6-d068-4880-929f-798a703a958b" />
+  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="2997baf6-d068-4880-929f-798a703a958b" />
+  <file path="ValueObjects.Class.Application/TestEntities/DeleteTestEntity/DeleteTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="2997baf6-d068-4880-929f-798a703a958b" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="ff1facc7-1567-4080-82d6-e7fe54926eb8" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="ff1facc7-1567-4080-82d6-e7fe54926eb8" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntities/GetTestEntitiesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="ff1facc7-1567-4080-82d6-e7fe54926eb8" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0fc317b7-f2cd-46d0-ad02-e17d7e0a7258" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0fc317b7-f2cd-46d0-ad02-e17d7e0a7258" />
+  <file path="ValueObjects.Class.Application/TestEntities/GetTestEntityById/GetTestEntityByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0fc317b7-f2cd-46d0-ad02-e17d7e0a7258" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5bf85c72-fa21-4d5a-843c-03c35f3657f5" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityAddressDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5bf85c72-fa21-4d5a-843c-03c35f3657f5" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="19f36603-0666-4ed4-8ec4-63d65c66f9df" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="19f36603-0666-4ed4-8ec4-63d65c66f9df" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="23f278c6-cf15-4626-bf1a-9f7b1e950f9f" />
+  <file path="ValueObjects.Class.Application/TestEntities/TestEntityMoneyDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="23f278c6-cf15-4626-bf1a-9f7b1e950f9f" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="977fdd20-7706-4602-861b-aec31735c6a7" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="977fdd20-7706-4602-861b-aec31735c6a7" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntity/UpdateTestEntityCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="977fdd20-7706-4602-861b-aec31735c6a7" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityAddressDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="07d13a7f-246b-43c7-ab52-ae07258bf547" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityAddressDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="07d13a7f-246b-43c7-ab52-ae07258bf547" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="b6f2fec2-d3cf-43c2-b03b-072fc7ad5258" />
+  <file path="ValueObjects.Class.Application/TestEntities/UpdateTestEntityMoneyDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="b6f2fec2-d3cf-43c2-b03b-072fc7ad5258" />
+  <file path="ValueObjects.Class.Application/ValueObjects.Class.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5d3db4b4-8539-4175-81d7-e2cf636ff0f6" />
+  <file path="ValueObjects.Class.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" elementId="495416b6-0596-47e0-804e-8c9238fe2b77" />
+  <file path="ValueObjects.Class.Domain/AddressType.cs" templateId="Intent.Entities.DomainEnum" elementId="b23755c1-8a68-47b1-b26b-fe0b5ddaea0a" />
   <file path="ValueObjects.Class.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="ValueObjects.Class.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="ValueObjects.Class.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="ValueObjects.Class.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="ValueObjects.Class.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="ValueObjects.Class.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="ValueObjects.Class.Domain/Entities/Journey.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ValueObjects.Class.Domain/Entities/TestEntity.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="ValueObjects.Class.Domain/Events/TestEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="ValueObjects.Class.Domain/Money.cs" templateId="Intent.ValueObjects.ValueObject" />
+  <file path="ValueObjects.Class.Domain/Entities/Journey.cs" templateId="Intent.Entities.DomainEntity" elementId="1160b0d2-a77c-4a8e-9f49-41f2b4ddc32e" />
+  <file path="ValueObjects.Class.Domain/Entities/TestEntity.cs" templateId="Intent.Entities.DomainEntity" elementId="6c84aa10-0ed5-41d3-83bb-2259a474b62f" />
+  <file path="ValueObjects.Class.Domain/Events/TestEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="fb048aeb-152e-4fbb-96bd-a8bff985793d" />
+  <file path="ValueObjects.Class.Domain/Money.cs" templateId="Intent.ValueObjects.ValueObject" elementId="bb3bcd97-a4d4-4069-b657-137fab230c63" />
   <file path="ValueObjects.Class.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="ValueObjects.Class.Domain/Repositories/IJourneyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="ValueObjects.Class.Domain/Repositories/IJourneyRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1160b0d2-a77c-4a8e-9f49-41f2b4ddc32e" />
   <file path="ValueObjects.Class.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="ValueObjects.Class.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="ValueObjects.Class.Domain/Repositories/ITestEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="ValueObjects.Class.Domain/Route.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="ValueObjects.Class.Domain/Services/ITestDomainService.cs" templateId="Intent.DomainServices.DomainServiceInterface" />
-  <file path="ValueObjects.Class.Domain/Services/TestDomainService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" />
+  <file path="ValueObjects.Class.Domain/Repositories/ITestEntityRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="6c84aa10-0ed5-41d3-83bb-2259a474b62f" />
+  <file path="ValueObjects.Class.Domain/Route.cs" templateId="Intent.ValueObjects.ValueObject" elementId="1eec5ff4-a54b-48f8-8e8f-00be991f2323" />
+  <file path="ValueObjects.Class.Domain/Services/ITestDomainService.cs" templateId="Intent.DomainServices.DomainServiceInterface" elementId="16efcf1b-039a-4956-925d-33bf34cfea19" />
+  <file path="ValueObjects.Class.Domain/Services/TestDomainService.cs" templateId="Intent.DomainServices.DomainServiceImplementation" elementId="16efcf1b-039a-4956-925d-33bf34cfea19" />
   <file path="ValueObjects.Class.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="ValueObjects.Class.Domain/ValueObjects.Class.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ValueObjects.Class.Domain/Waypoint.cs" templateId="Intent.ValueObjects.ValueObject" />
+  <file path="ValueObjects.Class.Domain/ValueObjects.Class.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9d7e6677-ee37-4da8-ba46-757f8e8eb286" />
+  <file path="ValueObjects.Class.Domain/Waypoint.cs" templateId="Intent.ValueObjects.ValueObject" elementId="116d9f74-1f37-4eec-913b-84f65e33363c" />
   <file path="ValueObjects.Class.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="ValueObjects.Class.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="ValueObjects.Class.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="ValueObjects.Class.Infrastructure/Persistence/Configurations/JourneyConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ValueObjects.Class.Infrastructure/Persistence/Configurations/TestEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ValueObjects.Class.Infrastructure/Repositories/JourneyRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="ValueObjects.Class.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="ValueObjects.Class.Infrastructure/Persistence/Configurations/JourneyConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="1160b0d2-a77c-4a8e-9f49-41f2b4ddc32e" />
+  <file path="ValueObjects.Class.Infrastructure/Persistence/Configurations/TestEntityConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="6c84aa10-0ed5-41d3-83bb-2259a474b62f" />
+  <file path="ValueObjects.Class.Infrastructure/Repositories/JourneyRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="1160b0d2-a77c-4a8e-9f49-41f2b4ddc32e" />
   <file path="ValueObjects.Class.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
-  <file path="ValueObjects.Class.Infrastructure/Repositories/TestEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="ValueObjects.Class.Infrastructure/Repositories/TestEntityRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="6c84aa10-0ed5-41d3-83bb-2259a474b62f" />
   <file path="ValueObjects.Class.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
-  <file path="ValueObjects.Class.Infrastructure/ValueObjects.Class.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ValueObjects.Class.IntegrationTests/AddressType.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" />
+  <file path="ValueObjects.Class.Infrastructure/ValueObjects.Class.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fce3b3f2-e215-4749-9b3b-af9369363ffb" />
+  <file path="ValueObjects.Class.IntegrationTests/AddressType.cs" templateId="Intent.AspNetCore.IntegrationTesting.EnumContract" elementId="b23755c1-8a68-47b1-b26b-fe0b5ddaea0a" />
   <file path="ValueObjects.Class.IntegrationTests/BaseIntegrationTest.cs" templateId="Intent.AspNetCore.IntegrationTesting.BaseIntegrationTest" />
   <file path="ValueObjects.Class.IntegrationTests/EFContainerFixture.cs" deviationsHash="0398FA3C0D76855C8DF279E628B41CDBD4E05BED1EDB8E25C8A39E0656570A66" templateId="Intent.AspNetCore.IntegrationTesting.EFContainerFixture" />
   <file path="ValueObjects.Class.IntegrationTests/GlobalUsings.cs" templateId="Intent.Modules.AspNetCore.IntegrationTesting.Templates.StaticContentTemplateRegistrations.StaticFilesStaticContentTemplateRegistration" />
   <file path="ValueObjects.Class.IntegrationTests/HttpClients/HttpClientRequestException.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClientRequestException" />
   <file path="ValueObjects.Class.IntegrationTests/HttpClients/JsonResponse.cs" templateId="Intent.AspNetCore.IntegrationTesting.JsonResponse" />
   <file path="ValueObjects.Class.IntegrationTests/HttpClients/ProblemDetailsWithErrors.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProblemDetailsWithErrors" />
-  <file path="ValueObjects.Class.IntegrationTests/HttpClients/TestEntities/ITestEntitiesService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" />
-  <file path="ValueObjects.Class.IntegrationTests/HttpClients/TestEntities/TestEntitiesHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" />
+  <file path="ValueObjects.Class.IntegrationTests/HttpClients/TestEntities/ITestEntitiesService.cs" templateId="Intent.AspNetCore.IntegrationTesting.ProxyServiceContract" elementId="41a5b784-0b78-44c7-aa9b-5affc4f0da23" />
+  <file path="ValueObjects.Class.IntegrationTests/HttpClients/TestEntities/TestEntitiesHttpClient.cs" templateId="Intent.AspNetCore.IntegrationTesting.HttpClient" elementId="41a5b784-0b78-44c7-aa9b-5affc4f0da23" />
   <file path="ValueObjects.Class.IntegrationTests/IntegrationTestWebAppFactory.cs" templateId="Intent.AspNetCore.IntegrationTesting.IntegrationTestWebAppFactory" />
   <file path="ValueObjects.Class.IntegrationTests/PopulateIdsSpecimenBuilder.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.PopulateIdsSpecimenBuilder" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/DeleteTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/GetTestEntitiesQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/GetTestEntityByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
-  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/PagedResult.cs" templateId="Intent.AspNetCore.IntegrationTesting.PagedResult" elementId="9204e067-bdc8-45e7-8970-8a833fdc5253" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="a608f242-e7f1-4c73-af1d-9621c62c3a6d" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="4805afc3-a49b-4dad-8d2c-bb9ab1644366" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/CreateTestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="fc7a877c-ff84-4762-b414-b74da239fd78" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/DeleteTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="2997baf6-d068-4880-929f-798a703a958b" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/GetTestEntitiesQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="ff1facc7-1567-4080-82d6-e7fe54926eb8" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/GetTestEntityByIdQuery.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="0fc317b7-f2cd-46d0-ad02-e17d7e0a7258" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="5bf85c72-fa21-4d5a-843c-03c35f3657f5" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="19f36603-0666-4ed4-8ec4-63d65c66f9df" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/TestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="23f278c6-cf15-4626-bf1a-9f7b1e950f9f" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityAddressDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="07d13a7f-246b-43c7-ab52-ae07258bf547" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityCommand.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="977fdd20-7706-4602-861b-aec31735c6a7" />
+  <file path="ValueObjects.Class.IntegrationTests/Services/TestEntities/UpdateTestEntityMoneyDto.cs" templateId="Intent.AspNetCore.IntegrationTesting.DtoContract" elementId="b6f2fec2-d3cf-43c2-b03b-072fc7ad5258" />
   <file path="ValueObjects.Class.IntegrationTests/SharedContainerFixture.cs" templateId="Intent.AspNetCore.IntegrationTesting.SharedContainerFixture" />
   <file path="ValueObjects.Class.IntegrationTests/TestDataFactory.cs" templateId="Intent.AspNetCore.IntegrationTests.CRUD.TestDataFactory" />
-  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/CreateTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/DeleteTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/GetTestEntitiesTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/GetTestEntityByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/UpdateTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" />
-  <file path="ValueObjects.Class.IntegrationTests/ValueObjects.Class.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/CreateTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="4805afc3-a49b-4dad-8d2c-bb9ab1644366" />
+  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/DeleteTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="2997baf6-d068-4880-929f-798a703a958b" />
+  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/GetTestEntitiesTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="ff1facc7-1567-4080-82d6-e7fe54926eb8" />
+  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/GetTestEntityByIdTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="0fc317b7-f2cd-46d0-ad02-e17d7e0a7258" />
+  <file path="ValueObjects.Class.IntegrationTests/Tests/TestEntities/UpdateTestEntityTests.cs" templateId="Intent.AspNetCore.IntegrationTesting.ServiceEndpointTest" elementId="977fdd20-7706-4602-861b-aec31735c6a7" />
+  <file path="ValueObjects.Class.IntegrationTests/ValueObjects.Class.IntegrationTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="aa0dc054-2e4e-485e-ac90-93ea4ae5e8bd" />
   <file path="ValueObjects.Class.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -12,8 +12,8 @@
   <file path="Redis.Om.Repositories.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="Redis.Om.Repositories.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Redis.Om.Repositories.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Redis.Om.Repositories.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="Redis.Om.Repositories.Api/Controllers/DerivedTypesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Redis.Om.Repositories.Api/Controllers/ClientsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="7dc1ea53-b427-4058-93e4-03deb386feef" />
+  <file path="Redis.Om.Repositories.Api/Controllers/DerivedTypesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="baf02a51-e693-418a-8666-36fb869461e7" />
   <file path="Redis.Om.Repositories.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Redis.Om.Repositories.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Redis.Om.Repositories.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -21,39 +21,39 @@
   <file path="Redis.Om.Repositories.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Redis.Om.Repositories.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Redis.Om.Repositories.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Redis.Om.Repositories.Api/Redis.Om.Repositories.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Redis.Om.Repositories.Api/Redis.Om.Repositories.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e2803e62-4222-4512-aadc-0a8bbcf8c5e9" />
   <file path="Redis.Om.Repositories.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Redis.Om.Repositories.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Redis.Om.Repositories.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Redis.Om.Repositories.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Redis.Om.Repositories.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByName.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByNameHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByNameValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Redis.Om.Repositories.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Redis.Om.Repositories.Application/Clients/ClientDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5ca6735d-23ce-4bce-9564-50cf72d67262" />
+  <file path="Redis.Om.Repositories.Application/Clients/ClientDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5ca6735d-23ce-4bce-9564-50cf72d67262" />
+  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="091560e1-caa3-4605-b33b-26af0eea30a1" />
+  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="091560e1-caa3-4605-b33b-26af0eea30a1" />
+  <file path="Redis.Om.Repositories.Application/Clients/CreateClient/CreateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="091560e1-caa3-4605-b33b-26af0eea30a1" />
+  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="621034a0-5dff-4436-a6c8-1c5c78f4539f" />
+  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="621034a0-5dff-4436-a6c8-1c5c78f4539f" />
+  <file path="Redis.Om.Repositories.Application/Clients/DeleteClient/DeleteClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="621034a0-5dff-4436-a6c8-1c5c78f4539f" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="85f32c0b-8e39-4641-8b14-c68a8b31fb67" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="85f32c0b-8e39-4641-8b14-c68a8b31fb67" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientById/GetClientByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="85f32c0b-8e39-4641-8b14-c68a8b31fb67" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByName.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="20e9464b-1f81-43bb-a1fd-129967f84f4c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByNameHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="20e9464b-1f81-43bb-a1fd-129967f84f4c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientByName/GetClientByNameValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="20e9464b-1f81-43bb-a1fd-129967f84f4c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5b1d16aa-a942-4a43-92ed-dfa44a0a1dd2" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5b1d16aa-a942-4a43-92ed-dfa44a0a1dd2" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClients/GetClientsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5b1d16aa-a942-4a43-92ed-dfa44a0a1dd2" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="49f87f80-aecd-4b73-91e9-a2b06c36678c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="49f87f80-aecd-4b73-91e9-a2b06c36678c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsByName/GetClientsByNameQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="49f87f80-aecd-4b73-91e9-a2b06c36678c" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="5d3b7851-457c-4aa1-9551-c4fcfdd7a70f" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="5d3b7851-457c-4aa1-9551-c4fcfdd7a70f" />
+  <file path="Redis.Om.Repositories.Application/Clients/GetClientsPaged/GetClientsPagedQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="5d3b7851-457c-4aa1-9551-c4fcfdd7a70f" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="79a111d5-0756-4e5c-8889-98289f176f4a" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="79a111d5-0756-4e5c-8889-98289f176f4a" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClient/UpdateClientCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="79a111d5-0756-4e5c-8889-98289f176f4a" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="1fd137bf-0ba0-4f4b-ba85-12b28c7301cd" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="1fd137bf-0ba0-4f4b-ba85-12b28c7301cd" />
+  <file path="Redis.Om.Repositories.Application/Clients/UpdateClientByOp/UpdateClientByOpCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="1fd137bf-0ba0-4f4b-ba85-12b28c7301cd" />
   <file path="Redis.Om.Repositories.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Redis.Om.Repositories.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Redis.Om.Repositories.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -79,31 +79,31 @@
   <file path="Redis.Om.Repositories.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Redis.Om.Repositories.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="Redis.Om.Repositories.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedTypeDerivedTypeAggregateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedTypeDerivedTypeAggregateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/DerivedTypeDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/DerivedTypeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedTypeDerivedTypeAggregateDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedTypeDerivedTypeAggregateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Redis.Om.Repositories.Application/EventHandlers/RegionManager.cs" templateId="Intent.MediatR.DomainEvents.AggregateManager" />
-  <file path="Redis.Om.Repositories.Application/Redis.Om.Repositories.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Redis.Om.Repositories.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="Redis.Om.Repositories.Domain/ClientType.cs" templateId="Intent.Entities.DomainEnum" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="31e82c2a-a1f2-425b-980e-5a7ecea2b132" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="31e82c2a-a1f2-425b-980e-5a7ecea2b132" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedType/CreateDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="31e82c2a-a1f2-425b-980e-5a7ecea2b132" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedTypeDerivedTypeAggregateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c7ffca99-f7ba-4664-a0d5-f6fbe59e4e8e" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/CreateDerivedTypeDerivedTypeAggregateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="c7ffca99-f7ba-4664-a0d5-f6fbe59e4e8e" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="f0bf21bd-81e5-42e5-8dd4-ad08de6f0f93" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="f0bf21bd-81e5-42e5-8dd4-ad08de6f0f93" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/DeleteDerivedType/DeleteDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="f0bf21bd-81e5-42e5-8dd4-ad08de6f0f93" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/DerivedTypeDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c7b2317e-f4ab-41f3-9e07-cfc793cceb11" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/DerivedTypeDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="c7b2317e-f4ab-41f3-9e07-cfc793cceb11" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="10b54646-30f9-4594-a5aa-eebe277c2c3e" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="10b54646-30f9-4594-a5aa-eebe277c2c3e" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypeById/GetDerivedTypeByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="10b54646-30f9-4594-a5aa-eebe277c2c3e" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b14adf88-f990-407a-9b86-44d467f262b8" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b14adf88-f990-407a-9b86-44d467f262b8" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/GetDerivedTypes/GetDerivedTypesQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b14adf88-f990-407a-9b86-44d467f262b8" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="76c2ebb0-0e55-4277-8650-533dd8467303" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="76c2ebb0-0e55-4277-8650-533dd8467303" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedType/UpdateDerivedTypeCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="76c2ebb0-0e55-4277-8650-533dd8467303" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedTypeDerivedTypeAggregateDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="ef38492c-aff7-4a32-a3f6-a36708a38bb5" />
+  <file path="Redis.Om.Repositories.Application/DerivedTypes/UpdateDerivedTypeDerivedTypeAggregateDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="ef38492c-aff7-4a32-a3f6-a36708a38bb5" />
+  <file path="Redis.Om.Repositories.Application/EventHandlers/RegionManager.cs" templateId="Intent.MediatR.DomainEvents.AggregateManager" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
+  <file path="Redis.Om.Repositories.Application/Redis.Om.Repositories.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="414e62df-f313-40c4-b6e2-1c8216c2628c" />
+  <file path="Redis.Om.Repositories.Domain/Address.cs" templateId="Intent.ValueObjects.ValueObject" elementId="f788318c-3f70-469f-96a0-c03c9cfbf878" />
+  <file path="Redis.Om.Repositories.Domain/ClientType.cs" templateId="Intent.Entities.DomainEnum" elementId="63d8ffee-b5fc-4d04-8c70-4156b8c42b35" />
   <file path="Redis.Om.Repositories.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Redis.Om.Repositories.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Redis.Om.Repositories.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -111,89 +111,89 @@
   <file path="Redis.Om.Repositories.Domain/Common/Interfaces/IRedisOmUnitOfWork.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmUnitOfWorkInterface" />
   <file path="Redis.Om.Repositories.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Redis.Om.Repositories.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Redis.Om.Repositories.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/DerivedType.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/DerivedTypeAggregate.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/EntityOfT.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/IdTesting.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/InvoiceLogo.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Redis.Om.Repositories.Domain/Events/RegionChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="Redis.Om.Repositories.Domain/Redis.Om.Repositories.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmValueObjectDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IBaseOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IBaseTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICategoryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IClientDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICountryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedTypeAggregateDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IEntityOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IIdTestingDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IInvoiceLogoDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ILineItemDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IRegionDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IBaseTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IDerivedTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IEntityOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IIdTestingRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Redis.Om.Repositories.Domain/Entities/BaseOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="c5d61af9-a89c-4203-b79b-746a5ef6ce36" />
+  <file path="Redis.Om.Repositories.Domain/Entities/BaseType.cs" templateId="Intent.Entities.DomainEntity" elementId="1681f680-58f3-45e5-906d-5a235cdedb0c" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Category.cs" templateId="Intent.Entities.DomainEntity" elementId="5cf0845e-1835-4a00-a4cb-f834657c2035" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Client.cs" templateId="Intent.Entities.DomainEntity" elementId="5ef489ab-9b9e-4767-86c2-7b646ca6b088" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Country.cs" templateId="Intent.Entities.DomainEntity" elementId="8b9ff37b-2e6e-44d3-99e9-2c3cec8aeb05" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="d26a4133-95de-42fe-9708-5abb669e1760" />
+  <file path="Redis.Om.Repositories.Domain/Entities/DerivedOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="cd799cb5-f660-4466-9b93-ab931b13ae2b" />
+  <file path="Redis.Om.Repositories.Domain/Entities/DerivedType.cs" templateId="Intent.Entities.DomainEntity" elementId="2b440bac-9639-4ce2-966a-b7f810e9a2b1" />
+  <file path="Redis.Om.Repositories.Domain/Entities/DerivedTypeAggregate.cs" templateId="Intent.Entities.DomainEntity" elementId="4bfd7203-1a56-40dd-9364-eb44108a18c8" />
+  <file path="Redis.Om.Repositories.Domain/Entities/EntityOfT.cs" templateId="Intent.Entities.DomainEntity" elementId="bb70526e-b588-40eb-a380-ca9970e85541" />
+  <file path="Redis.Om.Repositories.Domain/Entities/IdTesting.cs" templateId="Intent.Entities.DomainEntity" elementId="66ff6cf0-b7ec-4efa-a908-e56ab1f5b12a" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Invoice.cs" templateId="Intent.Entities.DomainEntity" elementId="b08ab95a-e206-4688-b291-84306bef2945" />
+  <file path="Redis.Om.Repositories.Domain/Entities/InvoiceLogo.cs" templateId="Intent.Entities.DomainEntity" elementId="1a2f81c6-cf30-4afa-b502-2c796118ffa3" />
+  <file path="Redis.Om.Repositories.Domain/Entities/LineItem.cs" templateId="Intent.Entities.DomainEntity" elementId="b0d04c08-b934-46bc-b5f7-ac791b828c1c" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="12b5e441-624a-4797-be9d-ebfcc0511b80" />
+  <file path="Redis.Om.Repositories.Domain/Entities/Region.cs" templateId="Intent.Entities.DomainEntity" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
+  <file path="Redis.Om.Repositories.Domain/Events/RegionChangedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="77791e8e-e120-47d9-b3de-ed94014e4601" />
+  <file path="Redis.Om.Repositories.Domain/Redis.Om.Repositories.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4fd1c1c9-3829-4244-9df5-8938f4f18e5b" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IAddressDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmValueObjectDocumentInterface" elementId="f788318c-3f70-469f-96a0-c03c9cfbf878" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IBaseOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="c5d61af9-a89c-4203-b79b-746a5ef6ce36" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IBaseTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="1681f680-58f3-45e5-906d-5a235cdedb0c" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICategoryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="5cf0845e-1835-4a00-a4cb-f834657c2035" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IClientDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="5ef489ab-9b9e-4767-86c2-7b646ca6b088" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICountryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="8b9ff37b-2e6e-44d3-99e9-2c3cec8aeb05" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ICustomerDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="d26a4133-95de-42fe-9708-5abb669e1760" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="cd799cb5-f660-4466-9b93-ab931b13ae2b" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedTypeAggregateDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="4bfd7203-1a56-40dd-9364-eb44108a18c8" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IDerivedTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="2b440bac-9639-4ce2-966a-b7f810e9a2b1" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IEntityOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="bb70526e-b588-40eb-a380-ca9970e85541" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IIdTestingDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="66ff6cf0-b7ec-4efa-a908-e56ab1f5b12a" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IInvoiceDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="b08ab95a-e206-4688-b291-84306bef2945" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IInvoiceLogoDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="1a2f81c6-cf30-4afa-b502-2c796118ffa3" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/ILineItemDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="b0d04c08-b934-46bc-b5f7-ac791b828c1c" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IProductDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="12b5e441-624a-4797-be9d-ebfcc0511b80" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/Documents/IRegionDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentInterface" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IBaseTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1681f680-58f3-45e5-906d-5a235cdedb0c" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IClientRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="5ef489ab-9b9e-4767-86c2-7b646ca6b088" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="d26a4133-95de-42fe-9708-5abb669e1760" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IDerivedOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cd799cb5-f660-4466-9b93-ab931b13ae2b" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IDerivedTypeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="2b440bac-9639-4ce2-966a-b7f810e9a2b1" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IEntityOfTRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="bb70526e-b588-40eb-a380-ca9970e85541" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IIdTestingRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="66ff6cf0-b7ec-4efa-a908-e56ab1f5b12a" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IInvoiceRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="b08ab95a-e206-4688-b291-84306bef2945" />
   <file path="Redis.Om.Repositories.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Redis.Om.Repositories.Domain/Repositories/IRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepositoryInterface" />
-  <file path="Redis.Om.Repositories.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Redis.Om.Repositories.Domain/Repositories/IRegionRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
   <file path="Redis.Om.Repositories.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Redis.Om.Repositories.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
   <file path="Redis.Om.Repositories.Infrastructure/Configuration/RedisOmConfiguration.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmConfiguration" />
   <file path="Redis.Om.Repositories.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmValueObjectDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/BaseOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/BaseTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CategoryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/ClientDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CountryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedTypeAggregateDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/EntityOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/AddressDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmValueObjectDocument" elementId="f788318c-3f70-469f-96a0-c03c9cfbf878" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/BaseOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="c5d61af9-a89c-4203-b79b-746a5ef6ce36" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/BaseTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="1681f680-58f3-45e5-906d-5a235cdedb0c" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CategoryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="5cf0845e-1835-4a00-a4cb-f834657c2035" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/ClientDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="5ef489ab-9b9e-4767-86c2-7b646ca6b088" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CountryDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="8b9ff37b-2e6e-44d3-99e9-2c3cec8aeb05" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/CustomerDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="d26a4133-95de-42fe-9708-5abb669e1760" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="cd799cb5-f660-4466-9b93-ab931b13ae2b" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedTypeAggregateDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="4bfd7203-1a56-40dd-9364-eb44108a18c8" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/DerivedTypeDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="2b440bac-9639-4ce2-966a-b7f810e9a2b1" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/EntityOfTDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="bb70526e-b588-40eb-a380-ca9970e85541" />
   <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/IRedisOmDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentOfTInterface" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/IdTestingDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/InvoiceLogoDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/LineItemDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/IdTestingDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="66ff6cf0-b7ec-4efa-a908-e56ab1f5b12a" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/InvoiceDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="b08ab95a-e206-4688-b291-84306bef2945" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/InvoiceLogoDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="1a2f81c6-cf30-4afa-b502-2c796118ffa3" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/LineItemDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="b0d04c08-b934-46bc-b5f7-ac791b828c1c" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/ProductDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="12b5e441-624a-4797-be9d-ebfcc0511b80" />
   <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/ReflectionHelper.cs" templateId="Intent.Redis.Om.Repositories.Templates.ReflectionHelper" />
-  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/RegionDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" />
+  <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/RegionDocument.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocument" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
   <file path="Redis.Om.Repositories.Infrastructure/Persistence/Documents/TypeExtensionMethods.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmDocumentTypeExtensionMethods" />
   <file path="Redis.Om.Repositories.Infrastructure/Persistence/RedisOmUnitOfWork.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmUnitOfWork" />
-  <file path="Redis.Om.Repositories.Infrastructure/Redis.Om.Repositories.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/BaseTypeRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/ClientRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/CustomerRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/DerivedOfTRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/DerivedTypeRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/EntityOfTRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/IdTestingRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/InvoiceRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
+  <file path="Redis.Om.Repositories.Infrastructure/Redis.Om.Repositories.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="39d62b36-1757-473d-95ed-b9a19a7bfe21" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/BaseTypeRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="1681f680-58f3-45e5-906d-5a235cdedb0c" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/ClientRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="5ef489ab-9b9e-4767-86c2-7b646ca6b088" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/CustomerRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="d26a4133-95de-42fe-9708-5abb669e1760" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/DerivedOfTRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="cd799cb5-f660-4466-9b93-ab931b13ae2b" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/DerivedTypeRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="2b440bac-9639-4ce2-966a-b7f810e9a2b1" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/EntityOfTRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="bb70526e-b588-40eb-a380-ca9970e85541" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/IdTestingRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="66ff6cf0-b7ec-4efa-a908-e56ab1f5b12a" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/InvoiceRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="b08ab95a-e206-4688-b291-84306bef2945" />
   <file path="Redis.Om.Repositories.Infrastructure/Repositories/RedisOmPagedList.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmPagedList" />
   <file path="Redis.Om.Repositories.Infrastructure/Repositories/RedisOmRepositoryBase.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepositoryBase" />
-  <file path="Redis.Om.Repositories.Infrastructure/Repositories/RegionRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" />
+  <file path="Redis.Om.Repositories.Infrastructure/Repositories/RegionRedisOmRepository.cs" templateId="Intent.Redis.Om.Repositories.Templates.RedisOmRepository" elementId="fd1bf2a3-b09a-4d7c-86d9-4ad40dc03d5a" />
   <file path="Redis.Om.Repositories.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Redis.Om.Repositories.Infrastructure/Services/IndexCreationService.cs" templateId="Intent.Redis.Om.Repositories.Templates.IndexCreationService" />
   <file path="Redis.Om.Repositories.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

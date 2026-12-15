@@ -10,21 +10,21 @@
   <file path="MassTransit.AzureServiceBus.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="MassTransit.AzureServiceBus.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="MassTransit.AzureServiceBus.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="MassTransit.AzureServiceBus.Api/Controllers/NamingOverridesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
-  <file path="MassTransit.AzureServiceBus.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="MassTransit.AzureServiceBus.Api/Controllers/NamingOverridesController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="ed09a467-a165-4b52-a757-8a105cf8def3" />
+  <file path="MassTransit.AzureServiceBus.Api/Controllers/PeopleController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="de5e012f-721f-48d9-a454-0f1909ba73ce" />
   <file path="MassTransit.AzureServiceBus.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="MassTransit.AzureServiceBus.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="MassTransit.AzureServiceBus.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="MassTransit.AzureServiceBus.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="MassTransit.AzureServiceBus.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="MassTransit.AzureServiceBus.Api/MassTransit.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.AzureServiceBus.Api/MassTransit.AzureServiceBus.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="1b127e69-05bb-4e42-a53d-89cb373b3518" />
   <file path="MassTransit.AzureServiceBus.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="MassTransit.AzureServiceBus.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="MassTransit.AzureServiceBus.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="MassTransit.AzureServiceBus.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="MassTransit.AzureServiceBus.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="MassTransit.AzureServiceBus.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.AzureServiceBus.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="MassTransit.AzureServiceBus.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="MassTransit.AzureServiceBus.Application/Animals/CreateAnimalDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="12cdc727-98b7-45a3-810a-d93865cfb686" />
+  <file path="MassTransit.AzureServiceBus.Application/Animals/CreateAnimalDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="12cdc727-98b7-45a3-810a-d93865cfb686" />
   <file path="MassTransit.AzureServiceBus.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="MassTransit.AzureServiceBus.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="MassTransit.AzureServiceBus.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -55,100 +55,100 @@
   <file path="MassTransit.AzureServiceBus.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="MassTransit.AzureServiceBus.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="MassTransit.AzureServiceBus.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="MassTransit.AzureServiceBus.Application/EventHandlers/Animals/AnimalSoundRequestedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/EventHandlers/People/TalkToPersonRequestedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/Animals/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/Animals/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/People/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/People/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/Configuration/ConfigTestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/Configuration/ConfigTestMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/NamingOverrides/ReceiveConsumerHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/NamingOverrides/SubscriptionConsumerHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="1F6602B6E6387BC9891794417ADFF0305735FCA0014589D9F97DB826283C32E0" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/MessageWithTopologyEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/OverrideMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/OverrideMessageStandardSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/StandardMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/Contracts/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/Contracts/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" />
-  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/ICQRSService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.ServiceContract" />
-  <file path="MassTransit.AzureServiceBus.Application/MassTransit.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnHandler.cs" deviationsHash="61F3A30D7BEE3E025BFCAD61E0EDF9928B95E44AF8D78FB91EB1C31EDF87AA8F" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParam.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturn.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturn.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
+  <file path="MassTransit.AzureServiceBus.Application/EventHandlers/Animals/AnimalSoundRequestedEventHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="0633cc57-1655-4be9-a184-fdfdd45a4239" />
+  <file path="MassTransit.AzureServiceBus.Application/EventHandlers/People/TalkToPersonRequestedHandler.cs" templateId="Intent.MediatR.DomainEvents.DomainEventHandler" elementId="c96379a3-0189-44f0-8b0d-a568319c282d" />
+  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6cee1019-f3ea-4bde-99e5-00ca6a6f3da3" />
+  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="6cee1019-f3ea-4bde-99e5-00ca6a6f3da3" />
+  <file path="MassTransit.AzureServiceBus.Application/ExternalMessagePublish/PublishExternalMessage/PublishExternalMessageCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6cee1019-f3ea-4bde-99e5-00ca6a6f3da3" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/Animals/MakeSoundCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="8288be28-bece-4691-988b-1902c524287c" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/Animals/OrderAnimal.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="cfefcaa5-cf3b-4306-ba46-adb1144d99d9" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/People/CreatePersonIdentity.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="598e0a53-e3bf-4c6f-9287-bfc2942f2c89" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationCommands/People/TalkToPersonCommand.cs" templateId="Intent.Eventing.Contracts.IntegrationCommand" elementId="9ac040bb-c3ee-4ddc-a0b6-082a0336c945" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/Configuration/ConfigTestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ab76865a-bc1a-4440-bd96-4023f2d24983" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/CatchAllHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="aa975e05-5a14-4b44-b2c5-198e92fdb653" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/Configuration/ConfigTestMessageHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="41fbac96-71d3-4348-b6f4-38c9bbb2325f" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/NamingOverrides/ReceiveConsumerHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="effa18ca-c6b0-48d1-8ff9-b21cdb9503fa" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/NamingOverrides/SubscriptionConsumerHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="f92fc69e-e991-454b-8284-cb05344ca518" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/EventHandlers/TestMessageHandler.cs" deviationsHash="1F6602B6E6387BC9891794417ADFF0305735FCA0014589D9F97DB826283C32E0" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="8f20bcf3-e37f-4ff9-90f7-6b4453c0ca5d" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/MessageWithTopologyEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1734e507-c6a3-44c2-a464-2fab50bfccfc" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/OverrideMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="1564dee6-26f9-4579-b177-f0af114880f8" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/OverrideMessageStandardSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="6b2ba5ba-e365-424a-9a2f-6bd1d9e5e955" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/NamingOverrides/StandardMessageCustomSubscribeEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="0ad22131-102e-4f14-bde1-33b7e815f054" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationEvents/TestMessageEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="46d3c3fb-7e4f-4504-8977-2e7b1f13d036" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/Contracts/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" elementId="6ec6529d-f2f0-459e-9eef-2d685935900f" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/Contracts/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.DtoContract" elementId="8ffc28b8-26a2-425a-981f-9958e03e44c6" />
+  <file path="MassTransit.AzureServiceBus.Application/IntegrationServices/ICQRSService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientContracts.ServiceContract" elementId="e998b398-28c1-4592-bc53-4103a69917d8" />
+  <file path="MassTransit.AzureServiceBus.Application/MassTransit.AzureServiceBus.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="fdd1efbb-8345-4377-bdf6-450d77403b45" />
+  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="40c9c87b-a7c0-43cb-b919-c458e34df326" />
+  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="40c9c87b-a7c0-43cb-b919-c458e34df326" />
+  <file path="MassTransit.AzureServiceBus.Application/NamingOverrides/TestOverride/TestOverrideCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="40c9c87b-a7c0-43cb-b919-c458e34df326" />
+  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="801bea67-ee55-40c4-bb72-b9212cb3691b" />
+  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="801bea67-ee55-40c4-bb72-b9212cb3691b" />
+  <file path="MassTransit.AzureServiceBus.Application/People/CreatePerson/CreatePersonCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="801bea67-ee55-40c4-bb72-b9212cb3691b" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="6ec6529d-f2f0-459e-9eef-2d685935900f" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnHandler.cs" deviationsHash="61F3A30D7BEE3E025BFCAD61E0EDF9928B95E44AF8D78FB91EB1C31EDF87AA8F" templateId="Intent.Application.MediatR.CommandHandler" elementId="6ec6529d-f2f0-459e-9eef-2d685935900f" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandDtoReturn/CommandDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="6ec6529d-f2f0-459e-9eef-2d685935900f" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b45cd451-ddb8-49ba-aad7-68c277e715ce" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b45cd451-ddb8-49ba-aad7-68c277e715ce" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandGuidReturn/CommandGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b45cd451-ddb8-49ba-aad7-68c277e715ce" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParam.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0b87328f-07bb-4578-9b9a-14242f38be3b" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0b87328f-07bb-4578-9b9a-14242f38be3b" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandNoParam/CommandNoParamValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0b87328f-07bb-4578-9b9a-14242f38be3b" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8ffc28b8-26a2-425a-981f-9958e03e44c6" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturn.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="71a3299e-ff2b-4bde-880b-55b29a1f2cf3" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="71a3299e-ff2b-4bde-880b-55b29a1f2cf3" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/CommandVoidReturn/CommandVoidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="71a3299e-ff2b-4bde-880b-55b29a1f2cf3" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturn.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="57a6b2fd-38ba-4d1b-8f61-e030fe037806" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="57a6b2fd-38ba-4d1b-8f61-e030fe037806" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryGuidReturn/QueryGuidReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="57a6b2fd-38ba-4d1b-8f61-e030fe037806" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9331aba3-7a48-4d97-87ae-3860ba4a1830" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="9331aba3-7a48-4d97-87ae-3860ba4a1830" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryNoInputDtoReturnCollection/QueryNoInputDtoReturnCollectionValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="9331aba3-7a48-4d97-87ae-3860ba4a1830" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="81995174-4e6f-48e6-a6c1-6c31c8337b39" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturn.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="2afa8b99-da5e-44a4-a65a-b4ff0cf70e59" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="2afa8b99-da5e-44a4-a65a-b4ff0cf70e59" />
+  <file path="MassTransit.AzureServiceBus.Application/RequestResponse/CQRS/QueryResponseDtoReturn/QueryResponseDtoReturnValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="2afa8b99-da5e-44a4-a65a-b4ff0cf70e59" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/IHasDomainEvent.cs" templateId="Intent.DomainEvents.HasDomainEventInterface" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="MassTransit.AzureServiceBus.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="MassTransit.AzureServiceBus.Domain/Entities/Animal.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MassTransit.AzureServiceBus.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="MassTransit.AzureServiceBus.Domain/Events/AnimalSoundRequestedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="MassTransit.AzureServiceBus.Domain/Events/TalkToPersonRequested.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="MassTransit.AzureServiceBus.Domain/MassTransit.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="MassTransit.AzureServiceBus.Domain/Repositories/IAnimalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MassTransit.AzureServiceBus.Domain/Entities/Animal.cs" templateId="Intent.Entities.DomainEntity" elementId="9e56fe57-c0ee-4096-8fbf-6a9170f35ca1" />
+  <file path="MassTransit.AzureServiceBus.Domain/Entities/Person.cs" templateId="Intent.Entities.DomainEntity" elementId="cd4b96a4-00c6-4c4e-94ce-2b2e04455eef" />
+  <file path="MassTransit.AzureServiceBus.Domain/Events/AnimalSoundRequestedEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="787afc0a-f6fc-4d08-84fd-82a1d61f2242" />
+  <file path="MassTransit.AzureServiceBus.Domain/Events/TalkToPersonRequested.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="47ad9563-8a53-4ca2-b83c-62a1d846649d" />
+  <file path="MassTransit.AzureServiceBus.Domain/MassTransit.AzureServiceBus.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="87a84126-a3fe-4bf5-a534-856a50f85e21" />
+  <file path="MassTransit.AzureServiceBus.Domain/Repositories/IAnimalRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9e56fe57-c0ee-4096-8fbf-6a9170f35ca1" />
   <file path="MassTransit.AzureServiceBus.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="MassTransit.AzureServiceBus.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="MassTransit.AzureServiceBus.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="MassTransit.AzureServiceBus.Domain/Repositories/IPersonRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="cd4b96a4-00c6-4c4e-94ce-2b2e04455eef" />
   <file path="MassTransit.AzureServiceBus.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/CQRSService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientImplementations.ServiceRequestClient" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/CQRSService.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.ClientImplementations.ServiceRequestClient" elementId="e998b398-28c1-4592-bc53-4103a69917d8" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/IMapperRequest.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestInterface" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/MediatRConsumer.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.Consumers.MediatRConsumer" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/RequestCompletedMessage.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.RequestCompletedMessage" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/ResponseMappingFactory.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.ResponseMappingFactory" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandNoParam.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandVoidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/MassTransit.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="6ec6529d-f2f0-459e-9eef-2d685935900f" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="b45cd451-ddb8-49ba-aad7-68c277e715ce" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandNoParam.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="0b87328f-07bb-4578-9b9a-14242f38be3b" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" elementId="8ffc28b8-26a2-425a-981f-9958e03e44c6" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/CommandVoidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="71a3299e-ff2b-4bde-880b-55b29a1f2cf3" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryGuidReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="57a6b2fd-38ba-4d1b-8f61-e030fe037806" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryNoInputDtoReturnCollection.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="9331aba3-7a48-4d97-87ae-3860ba4a1830" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDto.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperResponseMessage" elementId="81995174-4e6f-48e6-a6c1-6c31c8337b39" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Eventing/Messages/Services/RequestResponse/CQRS/QueryResponseDtoReturn.cs" templateId="Intent.Eventing.MassTransit.RequestResponse.RequestResponse.MapperRequestMessage" elementId="2afa8b99-da5e-44a4-a65a-b4ff0cf70e59" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/MassTransit.AzureServiceBus.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="396696ce-5af3-4f3d-97ae-dfa10e1270ec" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/Configurations/AnimalConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Repositories/AnimalRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="MassTransit.AzureServiceBus.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/Configurations/AnimalConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="9e56fe57-c0ee-4096-8fbf-6a9170f35ca1" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Persistence/Configurations/PersonConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="cd4b96a4-00c6-4c4e-94ce-2b2e04455eef" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Repositories/AnimalRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="9e56fe57-c0ee-4096-8fbf-6a9170f35ca1" />
+  <file path="MassTransit.AzureServiceBus.Infrastructure/Repositories/PersonRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="cd4b96a4-00c6-4c4e-94ce-2b2e04455eef" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="MassTransit.AzureServiceBus.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="MassTransit.AzureServiceBus.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />

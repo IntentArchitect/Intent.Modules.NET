@@ -9,14 +9,14 @@
   <file path=".agents/skills/mediator-integration-event-handler/SKILL.md" templateId="Intent.Application.Mediator.IntegrationEventHandlerSkill" />
   <file path=".agents/skills/mediator-query-handler/SKILL.md" templateId="Intent.Application.Mediator.QueryHandlerSkill" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="68bb2aec-4826-4d8a-b1ba-fca2b1ac4f88" />
   <file path="TestMediator.Publisher.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="TestMediator.Publisher.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="TestMediator.Publisher.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="TestMediator.Publisher.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="TestMediator.Publisher.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="TestMediator.Publisher.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="TestMediator.Publisher.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="TestMediator.Publisher.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="bb1594eb-a40c-4cb0-b4c0-4db9d252a557" />
   <file path="TestMediator.Publisher.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="TestMediator.Publisher.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="TestMediator.Publisher.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -25,9 +25,9 @@
   <file path="TestMediator.Publisher.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="TestMediator.Publisher.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="TestMediator.Publisher.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="TestMediator.Publisher.Api/TestMediator.Publisher.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.Publisher.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="TestMediator.Publisher.Application.UnitTests/TestMediator.Publisher.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Publisher.Api/TestMediator.Publisher.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8d785e5f-5477-434c-baab-1ddbc5391ff3" />
+  <file path="TestMediator.Publisher.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="TestMediator.Publisher.Application.UnitTests/TestMediator.Publisher.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2e6d1559-dc10-4856-8f98-1bf87ae789fa" />
   <file path="TestMediator.Publisher.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="TestMediator.Publisher.Application/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="TestMediator.Publisher.Application/Common/Eventing/IMessageBus.cs" templateId="Intent.Eventing.Contracts.MessageBusInterface" />
@@ -39,7 +39,7 @@
   <file path="TestMediator.Publisher.Application/Common/Interfaces/IDomainEventService.cs" templateId="Intent.DomainEvents.DomainEventServiceInterface" />
   <file path="TestMediator.Publisher.Application/Common/Models/DomainEventNotification.cs" templateId="Intent.Application.Mediator.DomainEvents.DomainEventNotification" />
   <file path="TestMediator.Publisher.Application/Common/Models/DomainEventNotificationFactory.cs" templateId="Intent.Application.Mediator.DomainEvents.DomainEventNotificationFactory" />
-  <file path="TestMediator.Publisher.Application/Common/Models/OrderPlacedDomainEventNotification.cs" templateId="Intent.Application.Mediator.DomainEvents.TypedDomainEventNotification" />
+  <file path="TestMediator.Publisher.Application/Common/Models/OrderPlacedDomainEventNotification.cs" templateId="Intent.Application.Mediator.DomainEvents.TypedDomainEventNotification" elementId="57db689e-2506-47b8-bfc5-604683b360dc" />
   <file path="TestMediator.Publisher.Application/Common/Models/Result.cs" templateId="Intent.Application.Identity.ResultModel" />
   <file path="TestMediator.Publisher.Application/Common/Pagination/PagedList.cs" templateId="Intent.EntityFrameworkCore.PagedList" />
   <file path="TestMediator.Publisher.Application/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
@@ -50,71 +50,71 @@
   <file path="TestMediator.Publisher.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="TestMediator.Publisher.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="TestMediator.Publisher.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="TestMediator.Publisher.Application/EventHandlers/DomainEventHandlers/OrderPlacedDomainEventHandler.cs" deviationsHash="D4C5FEBA51F78A382BA942458E5FC4E6C71EAFB085936CDBD00827AB11435F1B" templateId="Intent.Application.Mediator.DomainEvents.DomainEventHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs" deviationsHash="6CCB603A54CBF2BC355E8C361FC39F1B9C81FD4F9FC1064972A598CAE2072FB3" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommandHandler.cs" deviationsHash="71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQuery.cs" templateId="Intent.Application.Mediator.QueryModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs" deviationsHash="02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF" templateId="Intent.Application.Mediator.QueryHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQuery.cs" templateId="Intent.Application.Mediator.QueryModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryHandler.cs" templateId="Intent.Application.Mediator.QueryHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs" deviationsHash="EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQuery.cs" templateId="Intent.Application.Mediator.QueryModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs" deviationsHash="4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C" templateId="Intent.Application.Mediator.QueryHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommandHandler.cs" deviationsHash="28D09D906F1D24D3EC77AD774F9C69CF3882D1C5496751BD3ECA4E6781A2968E" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs" deviationsHash="00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandHandler.cs" deviationsHash="1A50DA0A0761F67B6E4D92C7FEA0B1D5D2467B7C1A12C29D32C36D117EB9D642" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderCreatedEventHandler.cs" deviationsHash="26DBF7E74E5443CBAA329B3648C3C60F22D33DF8B4B79C67C62E0C7582098A67" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="TestMediator.Publisher.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.Publisher.Application/IntegrationEvents/OrderShippedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommandHandler.cs" deviationsHash="5CAB80A611DE8FE46EF6C2C65B3BC9E7D409DBC3A682A4323E269B4A091F3CB6" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" deviationsHash="BC0C98B08088A463E926CADE3D09EC66C0FCDE0AE0D40B7114989610E7C24CA1" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" deviationsHash="9A02E8214829F2B87A99CB4AE7ABB5F5424D1C6A9C124EE440B8BDD9D22D20EB" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.Mediator.QueryModels" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" deviationsHash="2FEF018113FD50E452A9DFE01C6DA0FFEE36C555D5E0B9AE08ECC6FD02F675D1" templateId="Intent.Application.Mediator.QueryHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.Mediator.QueryModels" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" deviationsHash="71F63B9A096170114030BB2D582D59BE0A8E9CD44210AF63D6A38DD437505128" templateId="Intent.Application.Mediator.QueryHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" />
-  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommandHandler.cs" deviationsHash="8F36556D8B698025AB3C63EF03816970CB43F7328D4BC13C9E44938D44A8A523" templateId="Intent.Application.Mediator.CommandHandler" />
-  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" />
-  <file path="TestMediator.Publisher.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
+  <file path="TestMediator.Publisher.Application/EventHandlers/DomainEventHandlers/OrderPlacedDomainEventHandler.cs" deviationsHash="D4C5FEBA51F78A382BA942458E5FC4E6C71EAFB085936CDBD00827AB11435F1B" templateId="Intent.Application.Mediator.DomainEvents.DomainEventHandler" elementId="49be02c3-abd2-4b65-be05-bc32aa5a3083" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="0a69f92f-77da-41d4-8f1a-056908f097b3" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommandHandler.cs" deviationsHash="6CCB603A54CBF2BC355E8C361FC39F1B9C81FD4F9FC1064972A598CAE2072FB3" templateId="Intent.Application.Mediator.CommandHandler" elementId="0a69f92f-77da-41d4-8f1a-056908f097b3" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/AuditPing/AuditPingCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="0a69f92f-77da-41d4-8f1a-056908f097b3" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="d024f8a6-5996-4aab-bdfb-0a8485d74087" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommandHandler.cs" deviationsHash="71BDA359B9C61BEAE08861EE9D0FD9348AB1D45B062F51BFDDB3B58B71C810D4" templateId="Intent.Application.Mediator.CommandHandler" elementId="d024f8a6-5996-4aab-bdfb-0a8485d74087" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Batch/BatchCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="d024f8a6-5996-4aab-bdfb-0a8485d74087" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQuery.cs" templateId="Intent.Application.Mediator.QueryModels" elementId="387a5fdd-a346-4d39-8d6b-498dfb9a104f" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQueryHandler.cs" deviationsHash="02B4FC2CDAF70C05BB3E5C19E32B7EE5BD2219BA1D55A3E501ECA2420C3AC9DF" templateId="Intent.Application.Mediator.QueryHandler" elementId="387a5fdd-a346-4d39-8d6b-498dfb9a104f" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderName/GetOrderNameQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" elementId="387a5fdd-a346-4d39-8d6b-498dfb9a104f" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQuery.cs" templateId="Intent.Application.Mediator.QueryModels" elementId="83feca63-4bad-4403-8bbb-efe2b8612dae" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryHandler.cs" templateId="Intent.Application.Mediator.QueryHandler" elementId="83feca63-4bad-4403-8bbb-efe2b8612dae" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/GetOrderNameIdentified/GetOrderNameIdentifiedQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" elementId="83feca63-4bad-4403-8bbb-efe2b8612dae" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="3a7493d1-93b8-4360-8d8c-d2521c3c1d71" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommandHandler.cs" deviationsHash="EB0C133BB1E35662431EAB91A724C39B16A1953C73310AC5AE5B39C7C364128B" templateId="Intent.Application.Mediator.CommandHandler" elementId="3a7493d1-93b8-4360-8d8c-d2521c3c1d71" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="3a7493d1-93b8-4360-8d8c-d2521c3c1d71" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQuery.cs" templateId="Intent.Application.Mediator.QueryModels" elementId="24656fb9-7e1f-436b-ab3e-2b011c660313" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQueryHandler.cs" deviationsHash="4458DB96ED1AB99DEF316B02DDD8194F5E454C653A63EBC7E65432D96364780C" templateId="Intent.Application.Mediator.QueryHandler" elementId="24656fb9-7e1f-436b-ab3e-2b011c660313" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Identified/IdentifiedQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" elementId="24656fb9-7e1f-436b-ab3e-2b011c660313" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="fb7225d7-37ca-4711-9872-9a599981a63d" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" elementId="fb7225d7-37ca-4711-9872-9a599981a63d" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ImportOrderNumbers/ImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="fb7225d7-37ca-4711-9872-9a599981a63d" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="9c08960c-323a-4ec0-8f84-1d0583760eb4" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommandHandler.cs" deviationsHash="28D09D906F1D24D3EC77AD774F9C69CF3882D1C5496751BD3ECA4E6781A2968E" templateId="Intent.Application.Mediator.CommandHandler" elementId="9c08960c-323a-4ec0-8f84-1d0583760eb4" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/Retry/RetryCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="9c08960c-323a-4ec0-8f84-1d0583760eb4" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="765d2f55-34d0-4328-a792-867e88ef7a74" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" elementId="765d2f55-34d0-4328-a792-867e88ef7a74" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/RetryAuditPing/RetryAuditPingCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="765d2f55-34d0-4328-a792-867e88ef7a74" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="65f3f8b9-f601-4031-bd9a-a7ce72964167" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommandHandler.cs" deviationsHash="00C62BF18189C5DDE4294DEBBD0E682C3EBC2D1220C73A54733E9980C5EB4261" templateId="Intent.Application.Mediator.CommandHandler" elementId="65f3f8b9-f601-4031-bd9a-a7ce72964167" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrder/ShipOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="65f3f8b9-f601-4031-bd9a-a7ce72964167" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="c4f106a3-a41a-4212-a233-621e8b49d047" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" elementId="c4f106a3-a41a-4212-a233-621e8b49d047" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderIdentified/ShipOrderIdentifiedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="c4f106a3-a41a-4212-a233-621e8b49d047" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="07ed2933-aff6-4a21-b1ca-eee44222b314" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandHandler.cs" deviationsHash="1A50DA0A0761F67B6E4D92C7FEA0B1D5D2467B7C1A12C29D32C36D117EB9D642" templateId="Intent.Application.Mediator.CommandHandler" elementId="07ed2933-aff6-4a21-b1ca-eee44222b314" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/ShipOrderOnce/ShipOrderOnceCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="07ed2933-aff6-4a21-b1ca-eee44222b314" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="82ec9b93-7383-42c3-b5e2-699417beeb30" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandHandler.cs" templateId="Intent.Application.Mediator.CommandHandler" elementId="82ec9b93-7383-42c3-b5e2-699417beeb30" />
+  <file path="TestMediator.Publisher.Application/GenericRequests/UrgentImportOrderNumbers/UrgentImportOrderNumbersCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="82ec9b93-7383-42c3-b5e2-699417beeb30" />
+  <file path="TestMediator.Publisher.Application/IntegrationEvents/EventHandlers/IntegrationEventHandlers/OrderCreatedEventHandler.cs" deviationsHash="26DBF7E74E5443CBAA329B3648C3C60F22D33DF8B4B79C67C62E0C7582098A67" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="d0981a0f-e4fe-4ab7-a20c-151d60d23e78" />
+  <file path="TestMediator.Publisher.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="ce7b0121-2f50-4de3-901a-5eebe6b90822" />
+  <file path="TestMediator.Publisher.Application/IntegrationEvents/OrderShippedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="5f11f62f-7e85-432f-816f-15746314a3f8" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="9b851aad-b233-4eef-9541-d917eba0daaf" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommandHandler.cs" deviationsHash="5CAB80A611DE8FE46EF6C2C65B3BC9E7D409DBC3A682A4323E269B4A091F3CB6" templateId="Intent.Application.Mediator.CommandHandler" elementId="9b851aad-b233-4eef-9541-d917eba0daaf" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateAuditEntry/CreateAuditEntryCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="9b851aad-b233-4eef-9541-d917eba0daaf" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="ded4189a-584b-45ea-9360-d6086affd413" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" deviationsHash="BC0C98B08088A463E926CADE3D09EC66C0FCDE0AE0D40B7114989610E7C24CA1" templateId="Intent.Application.Mediator.CommandHandler" elementId="ded4189a-584b-45ea-9360-d6086affd413" />
+  <file path="TestMediator.Publisher.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="ded4189a-584b-45ea-9360-d6086affd413" />
+  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="3a6377c6-d916-4e0f-99d8-fff6a47e765e" />
+  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" deviationsHash="9A02E8214829F2B87A99CB4AE7ABB5F5424D1C6A9C124EE440B8BDD9D22D20EB" templateId="Intent.Application.Mediator.CommandHandler" elementId="3a6377c6-d916-4e0f-99d8-fff6a47e765e" />
+  <file path="TestMediator.Publisher.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="3a6377c6-d916-4e0f-99d8-fff6a47e765e" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.Mediator.QueryModels" elementId="5d355c36-8765-4e4d-877f-ff1e50320f7d" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" deviationsHash="2FEF018113FD50E452A9DFE01C6DA0FFEE36C555D5E0B9AE08ECC6FD02F675D1" templateId="Intent.Application.Mediator.QueryHandler" elementId="5d355c36-8765-4e4d-877f-ff1e50320f7d" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" elementId="5d355c36-8765-4e4d-877f-ff1e50320f7d" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.Mediator.QueryModels" elementId="29e91e70-ffa2-4dce-8438-75c78b9f2f46" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" deviationsHash="71F63B9A096170114030BB2D582D59BE0A8E9CD44210AF63D6A38DD437505128" templateId="Intent.Application.Mediator.QueryHandler" elementId="29e91e70-ffa2-4dce-8438-75c78b9f2f46" />
+  <file path="TestMediator.Publisher.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.QueryValidator" elementId="29e91e70-ffa2-4dce-8438-75c78b9f2f46" />
+  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommand.cs" templateId="Intent.Application.Mediator.CommandModels" elementId="23cada8a-00fc-42dc-9128-56dd02f1e121" />
+  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommandHandler.cs" deviationsHash="8F36556D8B698025AB3C63EF03816970CB43F7328D4BC13C9E44938D44A8A523" templateId="Intent.Application.Mediator.CommandHandler" elementId="23cada8a-00fc-42dc-9128-56dd02f1e121" />
+  <file path="TestMediator.Publisher.Application/Orders/MarkOrderShipped/MarkOrderShippedCommandValidator.cs" templateId="Intent.Application.Mediator.FluentValidation.CommandValidator" elementId="23cada8a-00fc-42dc-9128-56dd02f1e121" />
+  <file path="TestMediator.Publisher.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="f4117e07-cadf-4bab-aaea-d57a931bcd43" />
   <file path="TestMediator.Publisher.Application/Security/Permissions.cs" templateId="Intent.AspNetCore.Permissions" />
-  <file path="TestMediator.Publisher.Application/TestMediator.Publisher.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="TestMediator.Publisher.Domain/AuditEntry.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="TestMediator.Publisher.Application/TestMediator.Publisher.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7be7cb5f-ae19-4cbe-89be-22c5479024e0" />
+  <file path="TestMediator.Publisher.Domain/AuditEntry.cs" templateId="Intent.Entities.DomainEntity" elementId="1d67ea5c-c073-43bb-9616-5fa43a613788" />
   <file path="TestMediator.Publisher.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="TestMediator.Publisher.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="TestMediator.Publisher.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -122,15 +122,15 @@
   <file path="TestMediator.Publisher.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="TestMediator.Publisher.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
   <file path="TestMediator.Publisher.Domain/Common/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="TestMediator.Publisher.Domain/Events/OrderPlacedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" />
-  <file path="TestMediator.Publisher.Domain/Order.cs" deviationsHash="35E42A1D4D1EEA14C7983821EA0C02723C955683E94F582F059FA9F7E3BD7216" templateId="Intent.Entities.DomainEntity" />
-  <file path="TestMediator.Publisher.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="TestMediator.Publisher.Domain/Repositories/IAuditEntryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TestMediator.Publisher.Domain/Events/OrderPlacedDomainEvent.cs" templateId="Intent.DomainEvents.DomainEvent" elementId="57db689e-2506-47b8-bfc5-604683b360dc" />
+  <file path="TestMediator.Publisher.Domain/Order.cs" deviationsHash="35E42A1D4D1EEA14C7983821EA0C02723C955683E94F582F059FA9F7E3BD7216" templateId="Intent.Entities.DomainEntity" elementId="3cc5fb3a-db1a-4e4c-a7cf-951a01873414" />
+  <file path="TestMediator.Publisher.Domain/OrderStatus.cs" templateId="Intent.Entities.DomainEnum" elementId="866cae2b-80d9-4864-aff1-376c6fb8ef3a" />
+  <file path="TestMediator.Publisher.Domain/Repositories/IAuditEntryRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="1d67ea5c-c073-43bb-9616-5fa43a613788" />
   <file path="TestMediator.Publisher.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="TestMediator.Publisher.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="TestMediator.Publisher.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="3cc5fb3a-db1a-4e4c-a7cf-951a01873414" />
   <file path="TestMediator.Publisher.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="TestMediator.Publisher.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="TestMediator.Publisher.Domain/TestMediator.Publisher.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Publisher.Domain/TestMediator.Publisher.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2846eaff-bf15-405b-9e55-0c5c1f80084e" />
   <file path="TestMediator.Publisher.Infrastructure/Configuration/MassTransitConfiguration.cs" templateId="Intent.Eventing.MassTransit.MassTransitConfiguration" />
   <file path="TestMediator.Publisher.Infrastructure/Configuration/MediatorConfiguration.cs" templateId="Intent.Application.Mediator.MediatorConfiguration" />
   <file path="TestMediator.Publisher.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
@@ -145,13 +145,13 @@
   <file path="TestMediator.Publisher.Infrastructure/Eventing/IntegrationEventConsumer.cs" templateId="Intent.Eventing.MassTransit.IntegrationEventConsumer" />
   <file path="TestMediator.Publisher.Infrastructure/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
   <file path="TestMediator.Publisher.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="TestMediator.Publisher.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="TestMediator.Publisher.Infrastructure/Persistence/Configurations/AuditEntryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TestMediator.Publisher.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="TestMediator.Publisher.Infrastructure/Repositories/AuditEntryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="TestMediator.Publisher.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="TestMediator.Publisher.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="TestMediator.Publisher.Infrastructure/Persistence/Configurations/AuditEntryConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="1d67ea5c-c073-43bb-9616-5fa43a613788" />
+  <file path="TestMediator.Publisher.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="3cc5fb3a-db1a-4e4c-a7cf-951a01873414" />
+  <file path="TestMediator.Publisher.Infrastructure/Repositories/AuditEntryRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="1d67ea5c-c073-43bb-9616-5fa43a613788" />
+  <file path="TestMediator.Publisher.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="3cc5fb3a-db1a-4e4c-a7cf-951a01873414" />
   <file path="TestMediator.Publisher.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="TestMediator.Publisher.Infrastructure/Services/DomainEventService.cs" templateId="Intent.Application.Mediator.DomainEvents.DomainEventService" />
-  <file path="TestMediator.Publisher.Infrastructure/TestMediator.Publisher.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="TestMediator.Publisher.Infrastructure/TestMediator.Publisher.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="394a70b9-67b5-4d0a-bab1-6b80743ab863" />
   <file path="TestMediator.Publisher.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="85910570-7e99-4f58-8f6c-38f0342ec8bc">
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="e59a6763-1b03-4fc8-9ece-ffd08d6d4867" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Eventing/IEventBus.cs" templateId="Intent.Eventing.Contracts.EventBusInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Eventing/IIntegrationEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandlerInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Exceptions/ForbiddenAccessException.cs" templateId="Intent.Application.Identity.ForbiddenAccessException" />
@@ -10,9 +10,9 @@
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Interfaces/IQuery.cs" templateId="Intent.Application.MediatR.QueryInterface" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Pagination/PagedResult.cs" templateId="Intent.Application.Dtos.Pagination.PagedResult" />
   <file path="Intent.Modules.NET.Tests.Application.Core/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
-  <file path="Intent.Modules.NET.Tests.Application.Core/Intent.Modules.NET.Tests.Application.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Application.Core/Intent.Modules.NET.Tests.Application.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d39b5366-9511-4a19-8eb0-462833a627ec" />
   <file path="Intent.Modules.NET.Tests.Domain.Core/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
-  <file path="Intent.Modules.NET.Tests.Domain.Core/Intent.Modules.NET.Tests.Domain.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Domain.Core/Intent.Modules.NET.Tests.Domain.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c5ea45ee-9cb9-4af2-8c31-1597f5079d26" />
   <file path="Intent.Modules.NET.Tests.Host/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Intent.Modules.NET.Tests.Host/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Intent.Modules.NET.Tests.Host/Common/Behaviours/MessageBusPublishBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.MessageBusPublishBehaviour" />
@@ -31,13 +31,13 @@
   <file path="Intent.Modules.NET.Tests.Host/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Intent.Modules.NET.Tests.Host/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Intent.Modules.NET.Tests.Host/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
-  <file path="Intent.Modules.NET.Tests.Host/Intent.Modules.NET.Tests.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Host/Intent.Modules.NET.Tests.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8495815a-1f23-4629-ac36-cb6c8dd105cd" />
   <file path="Intent.Modules.NET.Tests.Host/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Intent.Modules.NET.Tests.Host/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Intent.Modules.NET.Tests.Host/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Intent.Modules.NET.Tests.Host/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Intent.Modules.NET.Tests.Host/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Eventing/MassTransitMessageBus.cs" templateId="Intent.Eventing.MassTransit.MassTransitMessageBus" />
-  <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Intent.Modules.NET.Tests.Infrastructure.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Intent.Modules.NET.Tests.Infrastructure.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c791703b-13ad-4cfe-ae9e-741dbba592a6" />
   <file path="Intent.Modules.NET.Tests.Infrastructure.Core/Interfaces/IModuleInstaller.cs" templateId="Intent.ModularMonolith.Host.ModuleInstallerInterface" />
   <file path="Intent.Modules.NET.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

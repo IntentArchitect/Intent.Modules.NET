@@ -43,14 +43,5 @@ namespace MudBlazor.ExampleApp.Client.Components.Pages.Invoices
                 Snackbar.Add(e.Message, Severity.Error);
             }
         }
-
-        private async Task<GridData<InvoiceDto>> LoadDataGridData(GridState<InvoiceDto> state)
-        {
-            var pageNo = state.Page + 1;
-            var pageSize = state.PageSize;
-            var sorting = string.Join(", ", state.SortDefinitions.Select(x => $"{x.SortBy} {(x.Descending ? "desc" : "asc")}"));
-            await FetchDataGridData(pageNo, pageSize, sorting);
-            return new GridData<InvoiceDto>() { TotalItems = Model?.TotalCount ?? 0, Items = Model?.Data ?? [] };
-        }
     }
 }

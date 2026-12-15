@@ -9,9 +9,9 @@
   <file path="Publish.CleanArchDapr.TestApplication.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/CustomersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="b2ed69b1-236e-4d3a-9d72-f627cc09d3da" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/DaprEventHandlerController.cs" templateId="Intent.Dapr.AspNetCore.Pubsub.DaprEventHandlerController" />
-  <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/OrdersController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="8e162cce-45ac-496a-b939-cb19c16be951" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
@@ -20,10 +20,10 @@
   <file path="Publish.CleanArchDapr.TestApplication.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Program.cs" deviationsHash="D23E8E25DF13E045048E01956A6C99AA9D11BE315478B4278CFF8D4EC66BDEF9" templateId="Intent.AspNetCore.Program" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
-  <file path="Publish.CleanArchDapr.TestApplication.Api/Publish.CleanArchDapr.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Publish.CleanArchDapr.TestApplication.Api/Publish.CleanArchDapr.TestApplication.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b504f7fc-775c-4dc1-af48-fb1c6924692e" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="Publish.CleanArchDapr.TestApplication.Api/Startup.cs" templateId="Intent.AspNetCore.Startup" />
-  <file path="Publish.CleanArchDapr.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="Publish.CleanArchDapr.TestApplication.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/AssemblyAttributes.cs" templateId="Intent.Eventing.Contracts.AssemblyAttributes" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
@@ -54,49 +54,49 @@
   <file path="Publish.CleanArchDapr.TestApplication.Application/Common/Security/AuthorizeAttribute.cs" templateId="Intent.Application.Identity.AuthorizeAttribute" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="a84d074b-cae3-4709-9de2-57eed7071fae" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="a84d074b-cae3-4709-9de2-57eed7071fae" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CreateCustomer/CreateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="a84d074b-cae3-4709-9de2-57eed7071fae" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CustomerDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="65db9d3f-850f-4d00-a7ab-7c9f924c7910" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/CustomerDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="65db9d3f-850f-4d00-a7ab-7c9f924c7910" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4e82764e-3aa3-454c-a1b1-c4d1a90ce40d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4e82764e-3aa3-454c-a1b1-c4d1a90ce40d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/DeleteCustomer/DeleteCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4e82764e-3aa3-454c-a1b1-c4d1a90ce40d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d90618b6-62dd-465b-9e20-95c7f04ab0b3" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d90618b6-62dd-465b-9e20-95c7f04ab0b3" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomerById/GetCustomerByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d90618b6-62dd-465b-9e20-95c7f04ab0b3" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="d4d2e806-f85c-485f-ae2c-c988daa4e8c4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="d4d2e806-f85c-485f-ae2c-c988daa4e8c4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/GetCustomers/GetCustomersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="d4d2e806-f85c-485f-ae2c-c988daa4e8c4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="86a3b6a5-e700-466f-a604-6108c3e3d63a" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="86a3b6a5-e700-466f-a604-6108c3e3d63a" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Customers/UpdateCustomer/UpdateCustomerCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="86a3b6a5-e700-466f-a604-6108c3e3d63a" />
   <file path="Publish.CleanArchDapr.TestApplication.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/Customers/FullNamespaceEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/FullNamespaceEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmed.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmedHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmedValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Publish.CleanArchDapr.TestApplication.Application/Publish.CleanArchDapr.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEventHandlers/Customers/FullNamespaceEventHandler.cs" templateId="Intent.Eventing.Contracts.IntegrationEventHandler" elementId="bbb4b2fb-e561-49ff-8dda-ca52d5b9d7f3" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/CustomerCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="115837d7-a8d5-4f87-befe-c68fbab0d6f5" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/FullNamespaceEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="7aacf3d0-f523-471b-bbb9-ede0c19d5950" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/IntegrationEvents/OrderCreatedEvent.cs" templateId="Intent.Eventing.Contracts.IntegrationEventMessage" elementId="7b93e001-85a0-4e3d-8333-9777a4789c9e" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="4101ba51-3730-4272-87bf-5ae91a535d93" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="4101ba51-3730-4272-87bf-5ae91a535d93" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/CreateOrder/CreateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="4101ba51-3730-4272-87bf-5ae91a535d93" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b81db47e-3da1-4049-b6ee-4ba65158d1d0" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b81db47e-3da1-4049-b6ee-4ba65158d1d0" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/DeleteOrder/DeleteOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b81db47e-3da1-4049-b6ee-4ba65158d1d0" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="9b03271c-79cb-465c-a2e5-475425aacc3d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="9b03271c-79cb-465c-a2e5-475425aacc3d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrderById/GetOrderByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="9b03271c-79cb-465c-a2e5-475425aacc3d" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="7e3bea7c-4e4a-4f96-b807-ee65f8bcc8ff" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="7e3bea7c-4e4a-4f96-b807-ee65f8bcc8ff" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/GetOrders/GetOrdersQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="7e3bea7c-4e4a-4f96-b807-ee65f8bcc8ff" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmed.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="92f79f57-e9f8-4c08-ba70-ec4cb7c440d7" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmedHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="92f79f57-e9f8-4c08-ba70-ec4cb7c440d7" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderConfirmed/OrderConfirmedValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="92f79f57-e9f8-4c08-ba70-ec4cb7c440d7" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="5d454c19-c06c-4e17-9871-de22bf9cbe49" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/OrderDtoMappingExtensions.cs" templateId="Intent.Application.Dtos.AutoMapper.MappingExtensions" elementId="5d454c19-c06c-4e17-9871-de22bf9cbe49" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="9fe544d0-3c5b-4229-8023-9c31c7a049f4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="9fe544d0-3c5b-4229-8023-9c31c7a049f4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Orders/UpdateOrder/UpdateOrderCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="9fe544d0-3c5b-4229-8023-9c31c7a049f4" />
+  <file path="Publish.CleanArchDapr.TestApplication.Application/Publish.CleanArchDapr.TestApplication.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ee58cf18-6a03-45fe-a2df-4b7e7f8e7a6b" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/DomainEvent.cs" templateId="Intent.DomainEvents.DomainEventBase" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
@@ -104,14 +104,14 @@
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/Interfaces/IDaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWorkInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Publish.CleanArchDapr.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Publish.CleanArchDapr.TestApplication.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Publish.CleanArchDapr.TestApplication.Domain/Publish.CleanArchDapr.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Publish.CleanArchDapr.TestApplication.Domain/Entities/Customer.cs" templateId="Intent.Entities.DomainEntity" elementId="754c4749-183b-4dc3-b98a-49e3164d6c2a" />
+  <file path="Publish.CleanArchDapr.TestApplication.Domain/Entities/Order.cs" templateId="Intent.Entities.DomainEntity" elementId="008652e2-30b9-471a-a9ce-fd80c45713a5" />
+  <file path="Publish.CleanArchDapr.TestApplication.Domain/Publish.CleanArchDapr.TestApplication.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="53931e0b-dbe3-49c7-a233-320089381c16" />
+  <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/ICustomerRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="754c4749-183b-4dc3-b98a-49e3164d6c2a" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IDaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepositoryInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IDaprStateStoreRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
-  <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IOrderRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="008652e2-30b9-471a-a9ce-fd80c45713a5" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Configuration/HttpClientConfiguration.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientConfigurationTemplate" />
@@ -120,15 +120,15 @@
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/HttpClients/HttpClientDaprExtensions.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientDaprHandlerTemplate" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/HttpClients/HttpClientHeaderHandler.cs" templateId="Intent.Dapr.AspNetCore.ServiceInvocation.HttpClientHeaderHandlerTemplate" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/Configurations/CustomerConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="754c4749-183b-4dc3-b98a-49e3164d6c2a" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/Configurations/OrderConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="008652e2-30b9-471a-a9ce-fd80c45713a5" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Persistence/DaprStateStoreUnitOfWork.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreUnitOfWork" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Publish.CleanArchDapr.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Publish.CleanArchDapr.TestApplication.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4f2d1717-560e-4103-a7f7-50e9974ab530" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/CustomerRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="754c4749-183b-4dc3-b98a-49e3164d6c2a" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/DaprStateStoreGenericRepository.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreGenericRepository" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/DaprStateStoreRepositoryBase.cs" templateId="Intent.Dapr.AspNetCore.StateManagement.DaprStateStoreRepositoryBase" />
-  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/OrderRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="008652e2-30b9-471a-a9ce-fd80c45713a5" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Publish.CleanArchDapr.TestApplication.Infrastructure/Services/DomainEventService.cs" templateId="Intent.MediatR.DomainEvents.DomainEventService" />
   <file path="Publish.CleanArchDapr.TestApplication.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
