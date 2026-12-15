@@ -34,6 +34,19 @@ internal static class PythonTypes
                     return TypeRef(arguments[0]);
                 }
 
+                // Literal["open", "closed"] is the union of its values, each a literal type, as a type checker reads it: its strings
+                // are values, not forward references.
+                if (generic.Name == "Literal" && arguments.Count > 0)
+                {
+                    var values = arguments.Select(x => (Text: Print(x), Literal: PythonReader.LiteralOf(x, null, ""))).ToList();
+                    if (values.All(x => x.Literal is not null))
+                    {
+                        var text = $"{generic.Text}[{string.Join(", ", values.Select(x => x.Text))}]";
+                        var members = values.Select(x => new TypeRefNode { Text = x.Text, Name = x.Text, QualifiedName = x.Text, Literal = x.Literal, Language = PythonLanguage.LanguageName }).ToList();
+                        return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Union = members, Language = PythonLanguage.LanguageName };
+                    }
+                }
+
                 var types = arguments.Select(TypeRef).ToList();
                 if (generic.Name == "Union")
                 {
@@ -71,7 +84,7 @@ internal static class PythonTypes
     private static TypeRefNode Union(IReadOnlyList<TypeRefNode> members)
     {
         var flat = members.SelectMany(x => x.Union.Count > 0 ? x.Union : [x]).ToList();
-        var text = string.Join(" | ", flat.Select(x => x.Text));
+        var text = string.Join(" | ", members.Select(x => x.Text));
         return new TypeRefNode { Text = text, Name = text, QualifiedName = text, Union = flat, Language = PythonLanguage.LanguageName };
     }
 

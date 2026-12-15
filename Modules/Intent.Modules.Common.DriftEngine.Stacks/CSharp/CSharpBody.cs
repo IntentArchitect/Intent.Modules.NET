@@ -15,8 +15,11 @@ namespace Intent.Modules.Common.DriftEngine.Stacks.CSharp;
 /// <param name="owner">The type whose members an unqualified call reaches: the member's type, or top-level code's <c>Program</c>.</param>
 internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner, string file, CodeGraph graph)
 {
-    /// <summary>How many locals deep a value is followed (<c>var a = b; var b = new X();</c>).</summary>
-    private const int MaxDepth = 3;
+    /// <summary>
+    /// How many locals deep a value is followed (<c>var a = b; var b = new X();</c>): a load, a copy of its list and an item
+    /// of that (<c>var config = Load(path); var files = config.Files.ToList(); var item = files.FirstOrDefault(...)</c>).
+    /// </summary>
+    private const int MaxDepth = 4;
 
     private static readonly Regex Whitespace = new(@"\s+", RegexOptions.CultureInvariant);
 
@@ -88,7 +91,8 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     private FunctionNode Function(SyntaxNode? function, IReadOnlyList<SyntaxNode> nodes, IReadOnlyList<ParameterNode> parameters, ExpressionSyntax? returned, bool isAsync, string text, Span at,
         Func<IReadOnlyList<StepNode>?>? steps = null)
     {
-        var inside = nodes.SelectMany(x => x.DescendantNodes()).ToList();
+        // A method's attributes aren't its code: a mapper's [MapProperty(nameof(Package.Elements), ...)] reads no Elements.
+        var inside = nodes.SelectMany(x => x.DescendantNodes(n => n is not AttributeListSyntax)).Where(x => x is not AttributeListSyntax).ToList();
         return new FunctionNode
         {
             Parameters = parameters,
@@ -112,13 +116,16 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 .ToList(),
             Changes = inside.Select(Changed).OfType<ExpressionSyntax>().Select(Normalise).ToList(),
             // Each property or field path the code types, read where written: board.Cards of a Board parameter is a List<Card>.
-            // Not a call's name (board.Clear()), nor what an assignment sets. Worked out only when asked.
+            // Not a call's name (board.Clear()), nor what an assignment sets, nor a name nameof(board.Cards) writes as a
+            // string. Worked out only when asked.
             ReadsOf = () => inside.OfType<MemberAccessExpressionSyntax>()
                 .Where(x => !(x.Parent is InvocationExpressionSyntax invoked && invoked.Expression == x)
-                            && !(x.Parent is AssignmentExpressionSyntax assigned && assigned.Left == x))
+                            && !(x.Parent is AssignmentExpressionSyntax assigned && assigned.Left == x)
+                            && !x.Ancestors().TakeWhile(a => !IsFunction(a)).OfType<InvocationExpressionSyntax>().Any(IsNameOf))
                 .Select(x => Value(x, x.SpanStart, sourced: false))
                 .Where(x => x.IsKnown)
                 .ToList(),
+            LoopsOf = () => inside.OfType<ForEachStatementSyntax>().Select(x => (x.Identifier.Text, Normalise(x.Expression))).ToList(),
             // An expression body that throws (=> throw new NotSupportedException()) returns nothing.
             Returns = returned is ThrowExpressionSyntax ? []
                 : returned is not null ? [Value(returned, returned.SpanStart)]
@@ -240,7 +247,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } access => (access.Name.Identifier.Text, null),
             MemberAccessExpressionSyntax access => (access.Name.Identifier.Text, access.Expression),
             // item?.RemoveStock(units): made on what the ?. is applied to.
-            MemberBindingExpressionSyntax binding => (binding.Name.Identifier.Text, binding.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>()?.Expression),
+            MemberBindingExpressionSyntax binding => (binding.Name.Identifier.Text, ConditionalOf(binding)?.Expression),
             _ => ((string?)null, (ExpressionSyntax?)null)
         };
         if (name is null)
@@ -252,7 +259,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
         var typed = receiverType is { Known: true, Types: [var only] } ? only : null;
         // The .Value of _conversation?.Value.Record(...) is written from what the ?. is applied to: _conversation?.Value.
         var written = receiver is null ? null
-            : receiver is MemberBindingExpressionSyntax bound && bound.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>() is { } conditional
+            : receiver is MemberBindingExpressionSyntax bound && ConditionalOf(bound) is { } conditional
                 ? $"{Normalise(conditional.Expression)}?{Normalise(bound)}"
                 : Normalise(Unsuppressed(receiver));
         return (name, written, typed, graph.Targets(name, written, typed, arguments, owner));
@@ -806,7 +813,11 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 return ([OwnerRef()], true);
             case InvocationExpressionSyntax invocation when depth < MaxDepth && !IsNameOf(invocation):
             {
-                if (Resolve(invocation.Expression, invocation.ArgumentList.Arguments.Count, invocation.SpanStart, depth + 1) is not { } resolved)
+                // A name or property path the call is made on is part of the call, as a query chain's start is, so typing it
+                // spends no depth: var item = files.FirstOrDefault(...) after var files = config.Files.ToList() after
+                // var config = Load(...) is three locals, not six steps. Another call's result does, so a fluent chain
+                // however long is read only so far.
+                if (Resolve(invocation.Expression, invocation.ArgumentList.Arguments.Count, invocation.SpanStart, OnAName(invocation.Expression) ? depth : depth + 1) is not { } resolved)
                 {
                     return Unknown;
                 }
@@ -840,6 +851,13 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 return ([literalType], true);
             case InterpolatedStringExpressionSyntax:
                 return ([Predefined("string")], true);
+            // An assignment's value has the type of what it assigns to, else of what it assigns: var orchestration =
+            // _orchestration = container.Resolve<Orchestrator>() is an Orchestrator.
+            case AssignmentExpressionSyntax assignment when assignment.IsKind(SyntaxKind.SimpleAssignmentExpression):
+            {
+                var assignedTo = TypesOf(assignment.Left, before, depth);
+                return assignedTo.Known ? assignedTo : TypesOf(assignment.Right, before, depth);
+            }
             case AwaitExpressionSyntax awaited:
             {
                 // What a Task<T> or ValueTask<T> gives when awaited, ConfigureAwait or not; it's part of the await, so costs no depth.
@@ -854,8 +872,9 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             {
                 // A property path through in-scope types: services.Mediator is OrderServices' Mediator; and a static member
                 // through its type's name: TeamWorkItemStore.Current.
-                // A well-known wrapper's property is what it holds: _orders.Value of a Lazy<IOrders> is an IOrders.
-                var (types, known) = TypesOf(access.Expression, before, depth + 1);
+                // A well-known wrapper's property is what it holds: _orders.Value of a Lazy<IOrders> is an IOrders. What it is
+                // read off is part of the path, so typing that spends no depth unless it is a call's result.
+                var (types, known) = TypesOf(access.Expression, before, OnAName(access) ? depth : depth + 1);
                 return known && types is [var only] && graph.TypeFor(only, owner) is { } type ? FieldOf(type, access.Name.Identifier.Text)
                     : known && types is [var wrapper] && LibraryResults.Property(wrapper, access.Name.Identifier.Text) is { } held ? ([held], true)
                     : !known && NamedType(access.Expression, before) is { } declaring ? FieldOf(declaring, access.Name.Identifier.Text)
@@ -868,7 +887,7 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                     : Unknown;
             // The .P of a?.P.M(): a's P, a call's receiver after the ?.
             case MemberBindingExpressionSyntax binding when depth < MaxDepth
-                                                            && binding.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>() is { } conditional
+                                                            && ConditionalOf(binding) is { } conditional
                                                             && TypesOf(conditional.Expression, before, depth + 1) is { Known: true, Types: [var on] }:
                 return graph.TypeFor(on, owner) is { } holder ? FieldOf(holder, binding.Name.Identifier.Text)
                     : LibraryResults.Property(on, binding.Name.Identifier.Text) is { } wrapped ? ([wrapped], true)
@@ -1158,7 +1177,9 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
             }
 
             var given = LocalValues(local, name, before).Select(x => TypesOf(x, x.SpanStart, depth + 1)).ToList();
-            (List<TypeRefNode> Types, bool Known) value = (given.SelectMany(x => x.Types).ToList(), given.Count > 0 && given.All(x => x.Known));
+            // The same type given more than once is one type it can be: AcpSession session; assigned from four calls each
+            // giving an AcpSession is an AcpSession.
+            (List<TypeRefNode> Types, bool Known) value = (given.SelectMany(x => x.Types).DistinctBy(x => x.Text).ToList(), given.Count > 0 && given.All(x => x.Known));
             if (OutDeclared(local) is { } argument)
             {
                 // What the call gives it through the out argument is one way it is given, as its later assignments are.
@@ -1333,5 +1354,38 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     {
         var suppressed = expression.DescendantNodesAndSelf().OfType<PostfixUnaryExpressionSyntax>().Where(x => x.IsKind(SyntaxKind.SuppressNullableWarningExpression)).ToList();
         return suppressed.Count == 0 ? expression : expression.ReplaceNodes(suppressed, (_, rewritten) => ((PostfixUnaryExpressionSyntax)rewritten).Operand);
+    }
+
+    /// <summary>
+    /// The <c>?.</c> a member binding comes after: the one whose part after it holds the binding. In <c>a?.b?.c</c> that is
+    /// <c>a?.</c> for <c>.b</c>, which the nearer <c>?.</c> is applied to, and <c>.b?.</c> for <c>.c</c>.
+    /// </summary>
+    private static ConditionalAccessExpressionSyntax? ConditionalOf(MemberBindingExpressionSyntax binding) =>
+        binding.Ancestors().OfType<ConditionalAccessExpressionSyntax>().FirstOrDefault(x => x.WhenNotNull.Span.Contains(binding.Span));
+
+    /// <summary>
+    /// Whether a call or member is reached through names alone (<c>Load</c>, <c>config.Files</c>, <c>this.items.Count</c>), past
+    /// <c>!</c>s and parentheses: typing what it is made on spends no depth, as it is written out in full. Through another
+    /// call's result, a <c>?.</c> or an <c>await</c>, it does, so a fluent chain however long is read only so far.
+    /// </summary>
+    private static bool OnAName(ExpressionSyntax expression)
+    {
+        if (expression is SimpleNameSyntax)
+        {
+            return true;
+        }
+
+        if (expression is not MemberAccessExpressionSyntax access)
+        {
+            return false;
+        }
+
+        var on = access.Expression;
+        while (on is ParenthesizedExpressionSyntax or PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.SuppressNullableWarningExpression })
+        {
+            on = on is ParenthesizedExpressionSyntax parenthesized ? parenthesized.Expression : ((PostfixUnaryExpressionSyntax)on).Operand;
+        }
+
+        return on is SimpleNameSyntax or MemberAccessExpressionSyntax or ThisExpressionSyntax or BaseExpressionSyntax or PredefinedTypeSyntax or QualifiedNameSyntax;
     }
 }

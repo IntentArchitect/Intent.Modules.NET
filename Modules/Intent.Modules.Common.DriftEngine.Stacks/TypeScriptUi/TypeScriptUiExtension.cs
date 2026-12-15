@@ -542,7 +542,8 @@ internal sealed class Modules : IClaimReader
 
                 // No file is named for it, but the code has one type of its name: one a framework registers by name in whatever file
                 // registers it (an AngularJS directive), as the engine's own rule finds a component.
-                if (code.Types.Where(x => UiCode.IsTypeScript(x) && x.Kind is not ("module" or "interface" or "typeAlias") && UiCode.Words(x.Name) == name).ToList() is [var named])
+                if (OwnCasingFirst(code.Types.Where(x => UiCode.IsTypeScript(x) && x.Kind is not ("module" or "interface" or "typeAlias") && UiCode.Words(x.Name) == name), element.Name)
+                    is [var named, ..] all && (all.Count == 1 || named.Name == element.Name && all.Count(x => x.Name == element.Name) == 1))
                 {
                     return ClaimReading.Found(named, named.At);
                 }
@@ -562,12 +563,28 @@ internal sealed class Modules : IClaimReader
             }
         }
 
-        // The type of its name (a proxy's api object, a class), else the only object or class a proxy's file declares, else the file's own code.
-        var type = types.FirstOrDefault(x => x.Kind is not ("module" or "interface" or "typeAlias") && UiCode.Words(x.Name) == name)
+        // The type of its name (a proxy's api object, a class), of its own casing first: an AngularJS file named for the
+        // HtmlContextMenu service class also registers the htmlContextMenu directive, the Behaviour of that name. Else the only
+        // object or class a proxy's file declares, else the file's own code.
+        var type = OwnCasingFirst(types.Where(x => x.Kind is not ("module" or "interface" or "typeAlias") && UiCode.Words(x.Name) == name), element.Name).FirstOrDefault()
                    ?? (proxy && types.Where(x => x.Kind is "object" or "class" && x.Access == "public").ToList() is [var only] ? only : null)
                    ?? module;
+
+        // The file named for it may declare only a type of another casing, the class a directive of the element's own casing
+        // is given (PrImagePaste.ts's class, with the prImagePaste directive registered in PrImagePasteDirective.ts): the one
+        // type of its own casing elsewhere is it, where the Path doesn't name the file.
+        if (path is null && type is not null && type.Name != element.Name && UiCode.Words(type.Name) == name
+            && code.Types.Where(x => UiCode.IsTypeScript(x) && x.Kind is not ("module" or "interface" or "typeAlias") && x.Name == element.Name).ToList() is [var own])
+        {
+            type = own;
+        }
+
         return type is null ? ClaimReading.Missing($"`{file.Path}`", "code") : ClaimReading.Found(type, type.At);
     }
+
+    /// <summary>The types of the element's name, whatever its casing style, those of its own casing first.</summary>
+    private static List<TypeNode> OwnCasingFirst(IEnumerable<TypeNode> types, string name) =>
+        types.OrderBy(x => string.Equals(x.Name, name, StringComparison.Ordinal) ? 0 : 1).ToList();
 }
 
 /// <summary>A store's state, getters and actions: the members a store library's call gives (<see cref="Stores.Members"/>).</summary>

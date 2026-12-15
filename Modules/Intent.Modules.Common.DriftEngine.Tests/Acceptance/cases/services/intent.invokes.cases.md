@@ -493,6 +493,98 @@ public interface IOrdersService
 }
 ```
 
+## another-applications-class-through-an-interface-it-implements
+
+The operation invokes `OpenApplicationAsync` of `AnalyticsApiClient`, a class another application's package models, so no type of this application's model locates it. The code holds an `IAnalyticsService`, which `AnalyticsApiClient` implements, and calls `OpenApplicationAsync` on it: the call is the class's, through the interface it implements, as it would be on a located class.
+
+```json case
+{ "phase": "later", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Desktop.Services",
+        "elements": [
+          { "id": "access", "type": "Service", "name": "UserAccessManager",
+            "children": [
+              { "id": "has-access", "type": "Operation", "name": "HasAccessToApplication", "typeRef": { "type": "bool" },
+                "children": [ { "id": "has-access-id", "type": "Parameter", "name": "applicationId", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "has-access-invokes-open", "type": "Perform Invocation",
+          "source": { "element": "has-access" }, "target": { "element": "open-application" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Desktop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "packaging-services", "name": "Packaging.Services",
+        "elements": [
+          { "id": "analytics-client", "type": "Service", "name": "AnalyticsApiClient",
+            "children": [
+              { "id": "open-application", "type": "Operation", "name": "OpenApplicationAsync", "typeRef": { "type": "bool" },
+                "children": [ { "id": "open-application-id", "type": "Parameter", "name": "applicationId", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Desktop/UserAccessManager.cs
+using Packaging.Contracts;
+
+namespace Desktop;
+
+public class UserAccessManager(IAnalyticsService analyticsService)
+{
+    public async Task<bool> HasAccessToApplication(string applicationId)
+    {
+        return await analyticsService.OpenApplicationAsync(applicationId);
+    }
+}
+```
+
+```csharp file src/Packaging/AnalyticsApiClient.cs
+using Packaging.Contracts;
+
+namespace Packaging;
+
+public class AnalyticsApiClient : IAnalyticsService
+{
+    public Task<bool> OpenApplicationAsync(string applicationId) => Task.FromResult(true);
+}
+```
+
+```csharp file src/Packaging.Contracts/IAnalyticsService.cs
+namespace Packaging.Contracts;
+
+public interface IAnalyticsService
+{
+    Task<bool> OpenApplicationAsync(string applicationId);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "has-access-invokes-open", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Desktop/UserAccessManager.cs:9" }
+  ]
+}
+```
+
 ## blazor-page-calls-service-proxy
 
 eShopCustom's orders page calls the ordering service proxy's `GetOrders` from `OnInitializedAsync`, through the member `@inject` gives it. The `intent.ui` pack gives the vocabulary for a `Call Service Operation Action`, and the Blazor reader reads only the calling Component Operation's method, where it finds the Operation called on the proxy's type (by name or `I<Name>`). Traces ESC-FE-35.
@@ -1710,6 +1802,170 @@ public class OrderLogic
   "claims": [
     { "kind": "intent.invokes", "element": "get-order-invokes-sp-get-order", "outcome": "verified", "expected": "present", "actual": "present",
       "at": "src/Acme.Crm/Logic/OrderLogic.cs:19" }
+  ]
+}
+```
+
+## invoked-through-a-local-a-chained-assignment-gives
+
+`RunAsync` invokes `Orchestrator.ProcessAsync` through a local it initializes with an assignment, `var orchestration = _orchestration = _container.Resolve<Orchestrator>();`. An assignment's value has the type of what it assigns to, the `Orchestrator` field, so `orchestration.ProcessAsync()` is `Orchestrator`'s call.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Factory.Engine",
+        "elements": [
+          { "id": "orchestrator", "type": "Service", "name": "Orchestrator",
+            "children": [
+              { "id": "process", "type": "Operation", "name": "ProcessAsync" }
+            ] },
+          { "id": "manager", "type": "Service", "name": "ServicesManager",
+            "children": [
+              { "id": "run", "type": "Operation", "name": "RunAsync" }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "run-invokes-process", "type": "Perform Invocation", "source": { "element": "run" }, "target": { "element": "process" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Factory", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Engine/Orchestrator.cs
+namespace Factory.Engine;
+
+public class Orchestrator
+{
+    public Task ProcessAsync() => Task.CompletedTask;
+}
+```
+
+```csharp file src/Engine/ServicesManager.cs
+using Unity;
+
+namespace Factory.Engine;
+
+public class ServicesManager(IUnityContainer _container)
+{
+    private Orchestrator _orchestration;
+
+    public async Task RunAsync()
+    {
+        var orchestration = _orchestration = _container.Resolve<Orchestrator>();
+        await orchestration.ProcessAsync();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "run-invokes-process", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Engine/ServicesManager.cs:12" }
+  ]
+}
+```
+
+## invoked-through-locals-given-the-same-type-more-than-once
+
+`ProcessAsync` invokes `Renderer.Flush` through a renderer its session begins, where the session is a local declared once and given from one call or another, each giving a `Session`, and the renderer is begun again after a retry. Values of one type are that type, however many give it, so `renderer.Flush()` is `Renderer`'s call.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Chat.Acp",
+        "elements": [
+          { "id": "renderer", "type": "Service", "name": "Renderer",
+            "children": [
+              { "id": "flush", "type": "Operation", "name": "Flush" }
+            ] },
+          { "id": "executor", "type": "Service", "name": "TurnExecutor",
+            "children": [
+              { "id": "process", "type": "Operation", "name": "ProcessAsync",
+                "children": [ { "id": "process-reset", "type": "Parameter", "name": "reset", "typeRef": { "type": "bool" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "process-invokes-flush", "type": "Perform Invocation", "source": { "element": "process" }, "target": { "element": "flush" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Chat", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Acp/Session.cs
+namespace Chat.Acp;
+
+public class Renderer
+{
+    public void Flush() { }
+}
+
+public class Session
+{
+    public Renderer BeginTurn() => new();
+}
+
+public class SessionManager
+{
+    public Task<Session> GetOrCreateAsync() => Task.FromResult(new Session());
+
+    public Task<Session> ResetAsync() => Task.FromResult(new Session());
+}
+```
+
+```csharp file src/Acp/TurnExecutor.cs
+namespace Chat.Acp;
+
+public class TurnExecutor(SessionManager manager)
+{
+    public async Task ProcessAsync(bool reset)
+    {
+        Session session;
+        if (reset)
+        {
+            session = await manager.ResetAsync();
+        }
+        else
+        {
+            session = await manager.GetOrCreateAsync();
+        }
+
+        var renderer = session.BeginTurn();
+        renderer = session.BeginTurn();
+        renderer.Flush();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "process-invokes-flush", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Acp/TurnExecutor.cs:19" }
   ]
 }
 ```

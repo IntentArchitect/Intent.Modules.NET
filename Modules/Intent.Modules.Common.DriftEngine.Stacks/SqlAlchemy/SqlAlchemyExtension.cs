@@ -229,6 +229,7 @@ internal sealed class SqlAlchemyReader : ICodeReader
         if (SqlAlchemySite.Read(graph) is { } site)
         {
             graph.Set(site);
+            graph.Tracked.UnionWith(site.Entities.Keys);
             foreach (var (member, call) in site.Entities.Values.SelectMany(x => x.Relationships))
             {
                 graph.Cascades[member] = CascadeOf(call);

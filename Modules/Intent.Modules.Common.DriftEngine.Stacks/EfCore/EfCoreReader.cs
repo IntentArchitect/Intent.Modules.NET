@@ -60,6 +60,7 @@ internal sealed class EfCoreReader : ICodeReader
         var queue = new Queue<TypeNode>(graph.Types.Where(x => x.Kind is "class" or "record" && names.Contains(x.Name) && seen.Add(x)));
         while (queue.TryDequeue(out var type))
         {
+            graph.Tracked.Add(type);
             foreach (var member in graph.MembersOf(type).Where(x => x.Kind == "property" && x.Type is not null))
             {
                 var collection = member.Type!.IsArray || member.Type.Arguments.Count == 1;

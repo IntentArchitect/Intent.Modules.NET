@@ -260,6 +260,25 @@ internal static class CSharpReader
                 }
             }
 
+            // A delegate is a function type the code names (delegate Task SubscribeCallback<in T>(T payload)), as a TypeScript
+            // alias of a function type is: what it aliases is a function, so no member is typed by it where none takes a Func.
+            foreach (var declaration in razor is null ? tree.GetRoot().DescendantNodes().OfType<DelegateDeclarationSyntax>() : [])
+            {
+                var containers = declaration.Ancestors().OfType<BaseTypeDeclarationSyntax>().Reverse().Select(x => x.Identifier.Text).ToList();
+                var ns = Namespace(declaration);
+                graph.Types.Add(new TypeNode
+                {
+                    Name = declaration.Identifier.Text,
+                    Namespace = containers.Count == 0 ? ns : string.Join(".", ns.Length == 0 ? containers : containers.Prepend(ns)),
+                    Kind = "delegate",
+                    Aliases = new TypeRefNode { Text = Canonical(declaration), Name = declaration.Identifier.Text, QualifiedName = declaration.Identifier.Text, IsFunction = true, Unnamed = true, Language = CSharpLanguage.LanguageName },
+                    TypeParameters = declaration.TypeParameterList?.Parameters.Select(x => x.Identifier.Text).ToList() ?? [],
+                    Access = AccessWritten(declaration.Modifiers) ?? (declaration.Parent is BaseTypeDeclarationSyntax ? "private" : "internal"),
+                    At = SpanOf(declaration, file),
+                    TextOf = () => Canonical(declaration)
+                });
+            }
+
             graph.Timed("declarations", declarations);
         }
 

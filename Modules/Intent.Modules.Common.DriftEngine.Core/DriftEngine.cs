@@ -3227,7 +3227,8 @@ public sealed partial class DriftEngine
         return LocatedBy(exists);
     }
 
-    internal bool TypeMatches(ITypeReference model, TypeRefNode code) => TypeComparer.Matches(model, code, ProfileOf(code), codeOf: IsContractOf);
+    internal bool TypeMatches(ITypeReference model, TypeRefNode code) =>
+        TypeComparer.Matches(model, code, ProfileOf(code), codeOf: IsContractOf) || EachKeptMatches(code, x => TypeMatches(model, x));
 
     /// <summary>
     /// The code type is the model's, a type <paramref name="from"/> names by an import's other name being the type it imports
@@ -3236,7 +3237,27 @@ public sealed partial class DriftEngine
     internal bool TypeMatches(ITypeReference model, TypeRefNode code, TypeNode? from) =>
         TypeComparer.Matches(model, code, ProfileOf(code), from is null ? null : x => _graph.TypeFor(x, from) is { } declared && declared.Name != x.Name ? declared.Name : null,
             IsContractOf)
-        || AliasMatches(model, code, from);
+        || AliasMatches(model, code, from)
+        || EachKeptMatches(code, x => TypeMatches(model, x, from));
+
+    /// <summary>
+    /// A union is the model's type when every member is, nulls aside: a value of it is always one of them, so a model's
+    /// <c>string</c> is true of <c>"default" | string</c>, and of an alias of string literals or <c>"history"</c>. A type that
+    /// keeps some of its first argument's values (TypeScript's <c>Exclude&lt;T, U&gt;</c>, the profile's <c>subsets</c>) is that
+    /// argument's, less precisely stated. False for any other type, which the comparer has answered.
+    /// </summary>
+    private bool EachKeptMatches(TypeRefNode code, Func<TypeRefNode, bool> matches)
+    {
+        var profile = ProfileOf(code);
+        if (TypeComparer.SubsetOf(code, profile) is { } kept)
+        {
+            return matches(kept);
+        }
+
+        var nulls = (profile["nullable"]?["unionMembers"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet() ?? [];
+        var members = code.Union.Where(x => !nulls.Contains(x.Text)).DistinctBy(x => x.Text).ToList();
+        return members.Count > 1 && members.All(matches);
+    }
 
     /// <summary>
     /// The code type is a type alias (TypeScript's <c>type TerminalSessionKind = "shell" | "task"</c>) whose target is the model's

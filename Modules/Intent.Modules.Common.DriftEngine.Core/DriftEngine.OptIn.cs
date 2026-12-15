@@ -227,11 +227,31 @@ public sealed partial class DriftEngine
     /// <c>CancellationToken</c>) and those typed by a function (a <c>Func&lt;T&gt;</c>, a callback), which no Parameter takes. Two
     /// overloads of one stated signature are one operation to the model.
     /// </summary>
-    internal string StatedSignature(MemberNode member)
+    internal string StatedSignature(MemberNode member, TypeNode from) =>
+        string.Join(", ", Stated(member).Where(x => !IsFunction(x.Type, member, from)).Select(x => x.Type?.Text ?? "?"));
+
+    /// <summary>
+    /// Whether the type is, or is written of, a function, which an overload taking more than another states nothing more for:
+    /// one written as a function (<c>(x: string) =&gt; void</c>), one its language's profile names (<c>functionTypes</c>: C#'s
+    /// <c>Func</c> and <c>Action</c>, Java's <c>Consumer</c>), or one the code declares as a function (a C# delegate, a
+    /// TypeScript alias of a function type, a Java <c>@FunctionalInterface</c>); <c>Task&lt;Action&gt;</c> is written of one.
+    /// </summary>
+    internal bool IsFunction(TypeRefNode? type, MemberNode member, TypeNode from)
     {
-        var profile = ProfileOf(member);
-        var functions = (profile["functionTypes"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
-        return string.Join(", ", Stated(member).Where(x => x.Type is not { IsFunction: true } && (x.Type is null || !functions.Contains(x.Type.Name))).Select(x => x.Type?.Text ?? "?"));
+        if (type is null)
+        {
+            return false;
+        }
+
+        var functions = (ProfileOf(member)["functionTypes"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
+        return Function(type, 0);
+
+        bool Function(TypeRefNode t, int depth) =>
+            t.IsFunction || functions.Contains(t.Name)
+            || _graph.TypeFor(t, from) is { } declared
+               && (declared.Kind == "delegate" || declared.Aliases is { IsFunction: true }
+                   || declared.Kind == "interface" && declared.Attributes.Any(x => x.Name.EndsWith("FunctionalInterface", StringComparison.Ordinal)))
+            || depth < 4 && t.Arguments.Concat(t.Union).Any(x => Function(x, depth + 1));
     }
 
     /// <summary>The item a keyed collection holds (<c>Module</c> of an <c>IDictionary&lt;string, Module&gt;</c>), as the member's profile names them; null for any other type.</summary>

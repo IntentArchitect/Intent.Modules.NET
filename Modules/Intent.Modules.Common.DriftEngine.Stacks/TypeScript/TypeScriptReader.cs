@@ -964,8 +964,10 @@ internal static class TypeScriptReader
                 return new TypeRefNode
                 {
                     Text = text, Name = text, QualifiedName = text, Nullable = text == "undefined" ? "true" : stated, Language = TypeScriptLanguage.LanguageName,
+                    // An object type written in place with methods or an index signature ({ close(): void }, { [key: string]: string })
+                    // is no data shape, so no designer type either.
                     Unnamed = type.Kind is "TupleType" or "IntersectionType" or "TypeQuery" or "MappedType" or "ConditionalType" or "IndexedAccessType" or "ConstructorType"
-                        or "TemplateLiteralType"
+                        or "TemplateLiteralType" or "TypeLiteral"
                 };
         }
     }

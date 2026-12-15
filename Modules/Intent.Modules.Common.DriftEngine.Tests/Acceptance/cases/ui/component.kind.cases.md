@@ -2318,6 +2318,134 @@ namespace Client {
 }
 ```
 
+## angularjs-uses-of-plain-classes-and-directive-classes
+
+What a TypeScript class uses where no import names it, as code written in namespaces is: `HistoryViewModel`, a class AngularJS doesn't register, takes the icon service in its constructor, written `Client.IconService`, and creates a `HistoryNode`; `PopoverHost` names `ElectronIpcRenderer`, an inline registration, in its `static $inject`, which the injector reads; and `ComposerDirective`, the class the `composer` directive's definition is, renders the template its `templateUrl` names, where `<div row-fit>` applies the `rowFit` attribute directive. Each is a Uses of the element the model states.
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "history", "type": "View Model", "name": "HistoryViewModel" },
+          { "id": "history-node", "type": "View Model", "name": "HistoryNode" },
+          { "id": "icons", "type": "UI Service", "name": "IconService" },
+          { "id": "popover-host", "type": "UI Service", "name": "PopoverHost" },
+          { "id": "ipc", "type": "UI Service", "name": "ElectronIpcRenderer" },
+          { "id": "composer", "type": "View Model", "name": "ComposerDirective" },
+          { "id": "row-fit", "type": "Behaviour", "name": "rowFit" }
+        ]
+      }],
+      "associations": [
+        { "id": "history-icons", "type": "Uses", "source": { "element": "history" }, "target": { "element": "icons" } },
+        { "id": "history-node-used", "type": "Uses", "source": { "element": "history" }, "target": { "element": "history-node" } },
+        { "id": "popover-ipc", "type": "Uses", "source": { "element": "popover-host" }, "target": { "element": "ipc" } },
+        { "id": "composer-row-fit", "type": "Uses", "source": { "element": "composer" }, "target": { "element": "row-fit" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/history/history-view-model.ts
+namespace Client {
+    export class HistoryNode {
+        constructor(readonly label: string) {}
+    }
+
+    export class HistoryViewModel {
+        nodes: HistoryNode[] = [];
+
+        constructor(private readonly icons: Client.IconService) {}
+
+        load(labels: string[]): void {
+            this.nodes = labels.map(x => new HistoryNode(x));
+        }
+    }
+}
+```
+
+```typescript file src/app/services/icon-service.ts
+namespace Client {
+    export class IconService {
+        iconOf(path: string): string {
+            return path;
+        }
+    }
+
+    angular.module("client").service("IconService", IconService);
+}
+```
+
+```typescript file src/app/services/registrations.ts
+namespace Client {
+    angular.module("client").service("ElectronIpcRenderer", () => ({ send: (channel: string) => {} }));
+}
+```
+
+```typescript file src/app/popover/popover-host.ts
+namespace Client {
+    export class PopoverHost {
+        static $inject = ["ElectronIpcRenderer"];
+
+        constructor(private readonly ipc: any) {}
+
+        show(): void {
+            this.ipc.send("popover");
+        }
+    }
+}
+```
+
+```typescript file src/app/composer/composer-directive.ts
+namespace Client {
+    export class ComposerDirective implements ng.IDirective {
+        restrict = "E";
+        templateUrl = "app/composer/composer.html";
+    }
+
+    export class RowFitDirective implements ng.IDirective {
+        restrict = "A";
+
+        link(scope: ng.IScope, element: ng.IAugmentedJQuery): void {}
+    }
+
+    angular.module("client")
+        .directive("composer", () => new ComposerDirective())
+        .directive("rowFit", () => new RowFitDirective());
+}
+```
+
+```html file src/app/composer/composer.html
+<div class="composer">
+    <div row-fit></div>
+</div>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "history-icons", "outcome": "verified", "at": "src/app/history/history-view-model.ts:9" },
+    { "kind": "intent.uses", "element": "history-node-used", "outcome": "verified", "at": "src/app/history/history-view-model.ts:12" },
+    { "kind": "intent.uses", "element": "popover-ipc", "outcome": "verified", "at": "src/app/popover/popover-host.ts:3" },
+    { "kind": "intent.uses", "element": "composer-row-fit", "outcome": "verified", "at": "src/app/composer/composer.html:2" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "count": 0 }
+  ]
+}
+```
+
 ## angularjs-planted-breaks
 
 The same AngularJS app with a break in each reading: the footer's tag is gone from the shell's template, `quantity` is a one-way `<` binding, the cart no longer links to or goes to the order state, nor opens the dialog, and the order state's URL is `/order/...`, which its child state's URL is appended to. Each is a finding of its kind.

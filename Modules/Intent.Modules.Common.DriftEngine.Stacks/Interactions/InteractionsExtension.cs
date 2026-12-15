@@ -448,6 +448,14 @@ internal sealed class InvocationReader : IClaimReader
             return receiver == declaring || code.Bases(declaring).Contains(receiver) || code.Bases(receiver).Contains(declaring);
         }
 
+        // Another application's class, which no element of this model locates, is the code's type of its name: a call on an
+        // interface it implements is its call (IAnalyticsService.OpenApplicationAsync is AnalyticsApiClient's).
+        if (declaring is null && owner is not null && code.TypeFor(call.ReceiverType, from) is { } held
+            && code.TypesNamed(owner).Any(x => x == held || code.Bases(x).Contains(held)))
+        {
+            return true;
+        }
+
         return owner is not null && (call.ReceiverType.Name == owner || call.ReceiverType.Name == $"I{owner}")
                || declaring is not null && (call.ReceiverType.Name == declaring.Name || call.ReceiverType.Name == $"I{declaring.Name}");
     }
@@ -687,7 +695,21 @@ internal sealed class EntityActionReader : IClaimReader
             var queried = first[at + 3] ?? first[at + 7];
             // A load, then a change, writes it back. A save alone changes nothing: the one a handler reaches may be another
             // context's (an integration event log's), and a unit of work commits whatever is tracked. A part's load is its owner's.
-            var updated = first[at + 2] ?? (queried is not null || loadedWithOwner is not null ? changed : null);
+            // Read for the model to state, a change is written back only where something tracks the entity or its owner, a
+            // persistence framework that maps it or a Repository the Domain designer gives it (a unit of work commits what its
+            // repositories loaded), or the operation's code saves one of them whole (model.Save()): a file the code serializes
+            // keeps a change to the copy it loaded only when saved, so normalising a loaded copy to compare it updates nothing.
+            // A save of what holds it, as a member or a list (config.Files of FileItems, then config.Save()), saves it too, and
+            // the code that saves it whole loaded it with what it saves.
+            var located = facts[i].Located;
+            var savedWhole = strict && located is not null
+                             && (saved.Contains(facts[i].Name) || saved.Contains(located.Name) || facts[i].Owners.Any(x => saved.Contains(x.Name))
+                                 || saved.Any(name => context.Code.TypesNamed(name).Any(holder => context.Code.MembersOf(holder)
+                                     .Any(m => m.Kind is "property" or "field" && m.Type is { } held && Reach.Over(held, t => t.Name == located.Name)))));
+            var stored = !strict || located is null || savedWhole || context.Code.Tracked.Contains(located)
+                         || facts[i].Repositories.Count > 0 || facts[i].Owners.Any(x => x.Repositories.Count > 0)
+                         || context.Code.Tracked.Any(x => facts[i].Owners.Any(o => o.Name == x.Name));
+            var updated = first[at + 2] ?? (stored && (queried is not null || loadedWithOwner is not null || savedWhole) ? changed : null);
             all.Add(new Acts(first[at], first[at + 1], updated, queried, first[at + 5], loadedWithOwner, facts[i].Owners.Select(x => x.Name).ToList()));
         }
 
@@ -760,6 +782,9 @@ internal sealed class EntityActionReader : IClaimReader
 
         /// <summary>Each entity's located Repositories, by the entity's id, read from the model once per run rather than once per entity.</summary>
         public Dictionary<string, List<TypeNode>>? RepositoriesOf { get; set; }
+
+        /// <summary>The types the entities read so far locate: a type one of them locates is that entity, never another of its name.</summary>
+        public HashSet<TypeNode> EntityTypes { get; } = new(ReferenceEqualityComparer.Instance);
     }
 
     /// <summary>What one reached method does to each entity, in the slot of its <see cref="EntityFacts.Ordinal"/>, null until read.</summary>
@@ -852,6 +877,7 @@ internal sealed class EntityActionReader : IClaimReader
             if (located is not null)
             {
                 names.Add(located.Name);
+                memo.EntityTypes.Add(located);
             }
 
             foreach (var repository in repositories.Concat(owners.SelectMany(x => x.Repositories)))
@@ -1072,9 +1098,25 @@ internal sealed class EntityActionReader : IClaimReader
         Pending? addedTo = null, removedFrom = null;
 
         // By name: a DbSet<Order> read from a caller resolves Order in the caller's namespace, which may hold a query's own
-        // Order.
-        bool IsEntity(TypeRefNode reference) => reference.Name == name
-                                               || code.TypeFor(reference, type) is { } resolved && (resolved == located || resolved.Name == name);
+        // Order. Read for the model to state, a type another Domain class locates is that class, never this one of its name:
+        // OutputConfig.FileItem isn't LegacyCorrelations.FileItem.
+        var others = strict ? MemoOf(code).EntityTypes : null;
+        bool IsEntity(TypeRefNode reference)
+        {
+            // Read for the model to state, an array of the entity is a collection of it, not the entity: package.Elements.Where(...)
+            // reads the elements, it isn't a method of one.
+            if (strict && reference.IsArray)
+            {
+                return false;
+            }
+
+            if (reference.Name == name)
+            {
+                return others is null || code.TypeFor(reference, type) is not { } named || named == located || !others.Contains(named);
+            }
+
+            return code.TypeFor(reference, type) is { } resolved && (resolved == located || resolved.Name == name && (others is null || !others.Contains(resolved)));
+        }
 
         // What the method creates of the entity, of its own code (not a factory's it calls), where it is handed to data access:
         // the create is that creation, as the claims and findings name it (new Order(...), then orders.save(order)).
@@ -1091,7 +1133,17 @@ internal sealed class EntityActionReader : IClaimReader
             }
 
             var words = Reach.Words(call.Name);
+            // Read for the model to state, a try names what it tries: TryGetDesigner gets, TryLoadPackage loads.
+            if (strict && words is ["try", _, ..])
+            {
+                words = words.Skip(1).ToList();
+            }
+
             var touch = Accessing(code, call, type, IsEntity, name, repositories, strict);
+            if (strict && touch != Touch.None && !IsDataAccess(code, type, member, call, touch, IsEntity))
+            {
+                touch = Touch.None;
+            }
             var adds = words.Any(x => CreateVerbs.Contains(x) && x != "create" || CollectionAdds.Contains(x));
             var removes = words.Any(x => DeleteVerbs.Contains(x) || CollectionRemoves.Contains(x));
             var writes = adds || removes || words.Any(x => CreateVerbs.Contains(x) || UpdateVerbs.Contains(x));
@@ -1204,8 +1256,12 @@ internal sealed class EntityActionReader : IClaimReader
                     queried ??= call.At;
                 }
             }
+            // Read for the model to state, only the entity's own method (its type's, or a base's) is one: an extension or a
+            // library's method made on it (package.MapToDto()) is someone else's code, which the walk reads where it is the code's.
             else if (!Reads(words)
-                     && (call.ReceiverType is { } receiver ? IsEntity(receiver) : !strict && call.Receiver is not null && OwnMethod(code, located, call)))
+                     && (call.ReceiverType is { } receiver
+                         ? IsEntity(receiver) && (!strict || facts.Methods.Contains(call.Name))
+                         : !strict && call.Receiver is not null && OwnMethod(code, located, call)))
             {
                 // A method of the entity itself changes it: order.Cancel(). Made on what the code doesn't type, a load's
                 // result (var customer = customers.findById(id).orElseThrow()) or a lambda's parameter (s -> s.receive(n)),
@@ -1288,11 +1344,78 @@ internal sealed class EntityActionReader : IClaimReader
         // it (services.Context.CatalogItems, a DbSet<CatalogItem> through its declared types), never a name the text accesses,
         // which may be a namespace's or a static class's (System.IO.Path).
         var holds = strict
-            ? (member.Body?.Reads ?? []).Any(x => x.Types.Any(t => t.Arguments.Any(a => Reach.Over(a, IsEntity))))
+            ? (member.Body?.Reads ?? []).Any(x => x.Types.Any(t => t.Arguments.Any(a => Reach.Over(a, IsEntity))) && !GivenToTheMethod(code, type, member, x.Text, IsEntity, inMemory: x.Types.All(InMemoryList)))
             : HeldNames(code, member).Contains(name);
         return (created ?? deleted ?? updated ?? queried ?? changed ?? called ?? loadedWithOwner) is null && !holds && addedTo is null && removedFrom is null
             ? MethodActs.None
             : new MethodActs(created, deleted, updated, queried, changed, called, loadedWithOwner, holds, addedTo, removedFrom);
+    }
+
+    /// <summary>
+    /// Read for the model to state, whether a call that names the entity (<see cref="Touches"/>) is data access, as only what
+    /// the code states says so. What the method is given isn't: a collection of the entity it is handed
+    /// (<c>ToDtos(IEnumerable&lt;Package&gt; packages)</c>), or a member of an entity it is handed (<c>designer.PackageReferences</c>).
+    /// Nor is a library type's own static call (<c>Array.Empty&lt;Package&gt;()</c>). A call that is only given one isn't
+    /// data access by its name where the walk reads what it does, the code's own method (<c>cache.Set(path, application)</c>,
+    /// <c>index.UpdatePackageIndex(package)</c>) unless the Domain designer locates its type, nor where the code doesn't type
+    /// what it is made on (<c>children.Add(element)</c> on an <c>out var</c>).
+    /// </summary>
+    private static bool IsDataAccess(CodeGraph code, TypeNode type, MemberNode member, CallNode call, Touch touch, Func<TypeRefNode, bool> isEntity)
+    {
+        var memo = MemoOf(code);
+        var receiver = ReceiverTypeOf(code, call, isEntity, strict: true);
+        if (touch == Touch.Accessed)
+        {
+            // A write to a list is left to what saves through it (InMemory): an add to a navigation EF Core maps creates.
+            var reads = !Reach.Words(call.Name).Any(x => CreateVerbs.Contains(x) || UpdateVerbs.Contains(x) || DeleteVerbs.Contains(x) || CollectionChanges.Contains(x));
+            if (GivenToTheMethod(code, type, member, call.Receiver, isEntity, inMemory: reads && receiver is not null && InMemoryList(receiver)))
+            {
+                return false;
+            }
+
+            return receiver is not null || call.Receiver is null || code.TypesNamed(call.Receiver).Count > 0
+                   || !call.TypeArguments.Any(x => Reach.Over(x, isEntity));
+        }
+
+        if (call.Target is { Member.Body: not null } own && !memo.EntityTypes.Contains(own.Type) && memo.Stores?.Contains(own.Type) != true)
+        {
+            return false;
+        }
+
+        return receiver is not null || call.Receiver is null && call.On is null;
+    }
+
+    /// <summary>
+    /// A list, set, array or other collection its language holds in memory (<c>List&lt;Element&gt;</c>, <c>IEnumerable&lt;Element&gt;</c>),
+    /// which a method reads off what it is handed without data access (<see cref="GivenToTheMethod"/>). A query
+    /// (<c>IQueryable&lt;T&gt;</c>) is data access, as a <c>DbSet&lt;T&gt;</c> or a repository is.
+    /// </summary>
+    private static bool InMemoryList(TypeRefNode type) => IsCollectionForm(type) && type.Name != "IQueryable";
+
+    /// <summary>
+    /// What the call is made on is what the method was handed: one of its parameters, typed as the entity or a collection of it,
+    /// a member of a parameter typed as a Domain class (<c>designer.PackageReferences</c>), a list read off any parameter
+    /// (<paramref name="inMemory"/>: an event's <c>@event.UnassignedTemplateOutputs</c>, where a context's <c>context.Orders</c>
+    /// is data access), or the same through a loop over one (<c>foreach (var e in elements) Walk(e.ChildElements)</c>). A
+    /// value the class holds isn't handed to the method, so reading it is read for the model to state.
+    /// </summary>
+    private static bool GivenToTheMethod(CodeGraph code, TypeNode type, MemberNode member, string? receiver, Func<TypeRefNode, bool> isEntity, bool inMemory = false, int depth = 0)
+    {
+        if (receiver is null || depth > 4)
+        {
+            return false;
+        }
+
+        var root = receiver.Split('.', '?', '[', '(', '!')[0];
+        if (member.Parameters.FirstOrDefault(x => x.Name == root)?.Type is not { } declared)
+        {
+            // A loop's variable is each item of what it loops over, so it is handed to the method when that is.
+            return (member.Body?.Loops ?? []).FirstOrDefault(x => x.Item == root) is { Items: { } items } && GivenToTheMethod(code, type, member, items, isEntity, inMemory: true, depth + 1);
+        }
+
+        return inMemory || (receiver == root
+            ? Reach.Over(declared, isEntity) || declared.IsArray && isEntity(new TypeRefNode { Text = declared.Name, Name = declared.Name, QualifiedName = declared.QualifiedName })
+            : code.TypeFor(declared, type) is { } held && MemoOf(code).EntityTypes.Contains(held));
     }
 
     /// <summary>

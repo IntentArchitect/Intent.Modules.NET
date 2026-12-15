@@ -1238,6 +1238,648 @@ public class OrderService(IOrderRepository orders)
 }
 ```
 
+## same-named-classes-of-different-owners
+
+Two Domain classes share a name: each `FileItem` is nested in its own owner (`OutputConfig.FileItem`, `LegacyCorrelations.FileItem`), modelled by a folder per owner. `Ignore` creates an `OutputConfig.FileItem`, adds it to the config and saves it, and its Create Entity Action targets that `FileItem`. The other `FileItem` is another type of the code, so nothing is reported for it: a type the code names is the entity only when no other Domain class locates it.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Files.Domain",
+        "elements": [
+          { "id": "output-config-folder", "type": "Folder", "name": "OutputConfig", "children": [
+            { "id": "config-file-item", "type": "Class", "name": "FileItem" }
+          ] },
+          { "id": "legacy-folder", "type": "Folder", "name": "LegacyCorrelations", "children": [
+            { "id": "legacy-file-item", "type": "Class", "name": "FileItem" }
+          ] }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Files.Application",
+        "elements": [
+          { "id": "editor", "type": "Service", "name": "IgnoreEditor",
+            "children": [
+              { "id": "ignore", "type": "Operation", "name": "Ignore",
+                "children": [ { "id": "ignore-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ignore-creates-file-item", "type": "Create Entity Action",
+          "source": { "element": "ignore" }, "target": { "element": "config-file-item" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Files", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/OutputConfig.cs
+namespace Files.Domain;
+
+public class OutputConfig
+{
+    public FileItem[] Files { get; set; } = [];
+
+    public static OutputConfig Load(string path) => new();
+
+    public void Save() { }
+
+    public class FileItem
+    {
+        public string RelativePath { get; set; }
+    }
+}
+
+public class LegacyCorrelations
+{
+    public FileItem[] Files { get; set; } = [];
+
+    public class FileItem
+    {
+        public string RelativePath { get; set; }
+        public string Correlation { get; set; }
+    }
+}
+```
+
+```csharp file src/Application/IgnoreEditor.cs
+using Files.Domain;
+
+namespace Files.Application;
+
+public class IgnoreEditor
+{
+    public void Ignore(string path)
+    {
+        var config = OutputConfig.Load("output.config");
+        var files = config.Files.ToList();
+        var item = new OutputConfig.FileItem { RelativePath = path };
+        files.Add(item);
+        config.Files = files.ToArray();
+        config.Save();
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
+## only-data-access-the-code-states
+
+What the model is asked to state is data access the code states, and the code's own methods are read by what they do, not by their names. Every operation loads a `Package` through the code's own generic loader (`Files.Load<Package>`), a query each states:
+
+- `GetPackage` maps it with an extension method, `package.MapToDto()`: not a method of the package's own, so not a change.
+- `ListIgnored` filters `package.Elements`, an array of `Element`s: a collection of them, not an element.
+- `Index` hands it to `PackageIndex.UpdatePackageIndex` and `Cache` to `PackageCache.Set`, the code's own methods, which change no package: by their names, an update.
+- `Group` adds each element to a list it gets as an `out var` from a dictionary, which the code doesn't type: no create.
+- `ToNames` reads the packages it is handed, `Count` the elements it is handed, and `None` returns `Array.Empty<Package>()`: none is data access, so they read nothing and aren't asked for a query.
+- `Summarize` reads the packages listed on the event it is handed, `Walk` those of each catalog it is handed, through a loop, and `ToSummary`, a mapping a generator implements, has only attributes naming `Package.Elements`: none reads stored data.
+
+- `Normalize` trims the name of the package it loaded and never saves it: nothing tracks a `Package` (no persistence framework maps it, and the Domain designer gives it no Repository), so the change stays on the copy it loaded and updates nothing.
+- `Label` adds a package to a `ConditionalWeakTable`, a keyed collection: no create.
+
+`Rename` loads one, calls its own `Rename` and saves it: an update, which it states. `Restore` does the same and states nothing, and `Retitle` changes a package of a shelf it loads, puts the list back and saves the shelf whole, which saves the package too: those two are the findings, as what the code does is still read.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Files.Domain",
+        "elements": [
+          { "id": "package", "type": "Class", "name": "Package",
+            "children": [ { "id": "package-rename", "type": "Operation", "name": "Rename" } ] },
+          { "id": "element", "type": "Class", "name": "Element" }
+        ]
+      }],
+      "associations": [
+        { "id": "package-elements", "type": "Association",
+          "source": { "element": "package", "name": "Package", "multiplicity": "1", "navigable": false },
+          "target": { "element": "element", "name": "Elements", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Files.Application",
+        "elements": [
+          { "id": "packages", "type": "Service", "name": "PackageService",
+            "children": [
+              { "id": "get-package", "type": "Operation", "name": "GetPackage", "typeRef": { "type": "string" },
+                "children": [ { "id": "get-package-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "list-ignored", "type": "Operation", "name": "ListIgnored", "typeRef": { "type": "string", "collection": true },
+                "children": [ { "id": "list-ignored-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "index", "type": "Operation", "name": "Index",
+                "children": [ { "id": "index-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "cache", "type": "Operation", "name": "Cache",
+                "children": [ { "id": "cache-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "group", "type": "Operation", "name": "Group", "typeRef": { "type": "int" },
+                "children": [ { "id": "group-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "rename", "type": "Operation", "name": "Rename",
+                "children": [
+                  { "id": "rename-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } },
+                  { "id": "rename-name", "type": "Parameter", "name": "name", "typeRef": { "type": "string" } }
+                ] },
+              { "id": "restore", "type": "Operation", "name": "Restore",
+                "children": [ { "id": "restore-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "normalize", "type": "Operation", "name": "Normalize", "typeRef": { "type": "string" },
+                "children": [ { "id": "normalize-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "label", "type": "Operation", "name": "Label",
+                "children": [ { "id": "label-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "retitle", "type": "Operation", "name": "Retitle",
+                "children": [ { "id": "retitle-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] }
+            ] },
+          { "id": "mapper", "type": "Service", "name": "PackageMapper",
+            "children": [
+              { "id": "to-names", "type": "Operation", "name": "ToNames", "typeRef": { "type": "string", "collection": true } },
+              { "id": "count", "type": "Operation", "name": "Count", "typeRef": { "type": "int" } },
+              { "id": "none", "type": "Operation", "name": "None", "typeRef": { "type": "string", "collection": true } },
+              { "id": "summarize", "type": "Operation", "name": "Summarize", "typeRef": { "type": "int" } },
+              { "id": "walk", "type": "Operation", "name": "Walk", "typeRef": { "type": "int" } },
+              { "id": "to-summary", "type": "Operation", "name": "ToSummary", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "get-package-queries", "type": "Query Entity Action", "source": { "element": "get-package" }, "target": { "element": "package" } },
+        { "id": "list-ignored-queries", "type": "Query Entity Action", "source": { "element": "list-ignored" }, "target": { "element": "package" } },
+        { "id": "index-queries", "type": "Query Entity Action", "source": { "element": "index" }, "target": { "element": "package" } },
+        { "id": "cache-queries", "type": "Query Entity Action", "source": { "element": "cache" }, "target": { "element": "package" } },
+        { "id": "group-queries", "type": "Query Entity Action", "source": { "element": "group" }, "target": { "element": "package" } },
+        { "id": "rename-updates", "type": "Update Entity Action", "source": { "element": "rename" }, "target": { "element": "package-rename" } },
+        { "id": "normalize-queries", "type": "Query Entity Action", "source": { "element": "normalize" }, "target": { "element": "package" } },
+        { "id": "label-queries", "type": "Query Entity Action", "source": { "element": "label" }, "target": { "element": "package" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Files", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Package.cs
+namespace Files.Domain;
+
+public class Package
+{
+    public string Id { get; set; }
+    public string Name { get; set; }
+    public Element[] Elements { get; set; } = [];
+
+    public void Rename(string name) => Name = name;
+}
+
+public class Element
+{
+    public string Kind { get; set; }
+    public string Name { get; set; }
+    public bool Ignored { get; set; }
+}
+```
+
+```csharp file src/Application/Files.cs
+namespace Files.Application;
+
+public static class Files
+{
+    public static T Load<T>(string path) where T : new() => new T();
+
+    public static void Save<T>(T value) { }
+}
+
+public static class PackageMapping
+{
+    public static string MapToDto(this Files.Domain.Package package) => package.Name;
+}
+
+public class PackageIndex
+{
+    private readonly Dictionary<string, string> _names = new();
+
+    public void UpdatePackageIndex(Files.Domain.Package package) => _names[package.Id] = package.Name;
+}
+
+public class PackageCache
+{
+    private readonly Dictionary<string, object> _entries = new();
+
+    public void Set(string path, object value) => _entries[path] = value;
+}
+
+public class Shelf
+{
+    public Files.Domain.Package[] Packages { get; set; } = [];
+
+    public static Shelf Open(string path) => new();
+
+    public void Save() { }
+}
+
+public class Catalog
+{
+    public List<Files.Domain.Package> Packages { get; } = [];
+}
+
+public class PackagesChanged
+{
+    public List<Files.Domain.Package> Packages { get; } = [];
+}
+```
+
+```csharp file src/Application/PackageService.cs
+using Files.Domain;
+
+namespace Files.Application;
+
+public class PackageService(PackageIndex index, PackageCache cache)
+{
+    public string GetPackage(string path)
+    {
+        var package = Files.Load<Package>(path);
+        return package.MapToDto();
+    }
+
+    public List<string> ListIgnored(string path)
+    {
+        var package = Files.Load<Package>(path);
+        return package.Elements.Where(x => x.Ignored).Select(x => x.Name).ToList();
+    }
+
+    public void Index(string path)
+    {
+        var package = Files.Load<Package>(path);
+        index.UpdatePackageIndex(package);
+    }
+
+    public void Cache(string path)
+    {
+        var package = Files.Load<Package>(path);
+        cache.Set(path, package);
+    }
+
+    public int Group(string path)
+    {
+        var package = Files.Load<Package>(path);
+        var map = new Dictionary<string, List<Element>>();
+        foreach (var element in package.Elements)
+        {
+            if (!map.TryGetValue(element.Kind, out var children))
+            {
+                map[element.Kind] = children = [];
+            }
+
+            children.Add(element);
+        }
+
+        return map.Count;
+    }
+
+    public void Rename(string path, string name)
+    {
+        var package = Files.Load<Package>(path);
+        package.Rename(name);
+        Files.Save(package);
+    }
+
+    public void Restore(string path)
+    {
+        var package = Files.Load<Package>(path);
+        package.Rename(package.Id);
+        Files.Save(package);
+    }
+
+    public string Normalize(string path)
+    {
+        var package = Files.Load<Package>(path);
+        package.Name = package.Name.Trim();
+        return package.Name;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Package, string> Labels = new();
+
+    public void Label(string path)
+    {
+        var package = Files.Load<Package>(path);
+        Labels.AddOrUpdate(package, path);
+    }
+
+    public void Retitle(string path)
+    {
+        var shelf = Shelf.Open(path);
+        var packages = shelf.Packages.ToList();
+        var item = packages.FirstOrDefault(x => x.Id == path);
+        item.Name = path;
+        shelf.Packages = packages.ToArray();
+        shelf.Save();
+    }
+}
+```
+
+```csharp file src/Application/PackageMapper.cs
+using Files.Domain;
+
+namespace Files.Application;
+
+public static partial class PackageMapper
+{
+    public static List<string> ToNames(this IEnumerable<Package> packages) => packages.Select(x => x.Name).ToList();
+
+    public static int Count(IReadOnlyList<Element> elements) => elements.Count;
+
+    public static Package[] None() => Array.Empty<Package>();
+
+    public static int Summarize(PackagesChanged changed) => changed.Packages.Count;
+
+    public static int Walk(IEnumerable<Catalog> catalogs)
+    {
+        var total = 0;
+        foreach (var catalog in catalogs)
+        {
+            if (catalog?.Packages == null) continue;
+            foreach (var package in catalog.Packages)
+            {
+                total += package.Elements.Length;
+            }
+        }
+
+        return total;
+    }
+
+    [MapProperty(nameof(Files.Domain.Package.Elements), "Items")]
+    public static partial string ToSummary(Package source);
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "subject": "src/Application/PackageService.cs:58", "messageContains": "`Restore` updates `Package`" },
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`Retitle` updates `Package`" },
+    { "rule": "optin/unmodelled.entityAction", "count": 2 }
+  ]
+}
+```
+
+## only-data-access-the-code-states-in-every-language
+
+The same shapes in TypeScript, Java and Python, each a service of its own that loads a `Package` through a store the Domain designer models as its Repository, a query each states: `index` hands the package to the code's own `PackageIndex.updatePackageIndex`, which changes no package, and `toNames` reads the packages it is handed. TypeScript's `listIgnored` also filters `pkg.elements`, an array of `Element`s. None is an update, and the mapper reads nothing, so nothing is reported.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions", "intent.java", "intent.python"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Files.Domain",
+        "elements": [
+          { "id": "package", "type": "Class", "name": "Package" },
+          { "id": "element", "type": "Class", "name": "Element" },
+          { "id": "ts-store", "type": "Repository", "name": "TsPackageStore", "typeRef": { "element": "package" } },
+          { "id": "java-store", "type": "Repository", "name": "JavaPackageStore", "typeRef": { "element": "package" } },
+          { "id": "python-store", "type": "Repository", "name": "PythonPackageStore", "typeRef": { "element": "package" } }
+        ]
+      }],
+      "associations": [
+        { "id": "package-elements", "type": "Association",
+          "source": { "element": "package", "name": "Package", "multiplicity": "1", "navigable": false },
+          "target": { "element": "element", "name": "Elements", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Files.Application",
+        "elements": [
+          { "id": "ts-packages", "type": "Service", "name": "TsPackages",
+            "children": [
+              { "id": "ts-list-ignored", "type": "Operation", "name": "listIgnored", "typeRef": { "type": "string", "collection": true },
+                "children": [ { "id": "ts-list-ignored-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "ts-index", "type": "Operation", "name": "index",
+                "children": [ { "id": "ts-index-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "ts-to-names", "type": "Operation", "name": "toNames", "typeRef": { "type": "string", "collection": true } }
+            ] },
+          { "id": "java-packages", "type": "Service", "name": "JavaPackages",
+            "children": [
+              { "id": "java-index", "type": "Operation", "name": "index",
+                "children": [ { "id": "java-index-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "java-to-names", "type": "Operation", "name": "toNames", "typeRef": { "type": "string", "collection": true } }
+            ] },
+          { "id": "python-packages", "type": "Service", "name": "PythonPackages",
+            "children": [
+              { "id": "python-index", "type": "Operation", "name": "index",
+                "children": [ { "id": "python-index-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "python-to-names", "type": "Operation", "name": "to_names", "typeRef": { "type": "string", "collection": true } }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ts-list-ignored-queries", "type": "Query Entity Action", "source": { "element": "ts-list-ignored" }, "target": { "element": "package" } },
+        { "id": "ts-index-queries", "type": "Query Entity Action", "source": { "element": "ts-index" }, "target": { "element": "package" } },
+        { "id": "java-index-queries", "type": "Query Entity Action", "source": { "element": "java-index" }, "target": { "element": "package" } },
+        { "id": "python-index-queries", "type": "Query Entity Action", "source": { "element": "python-index" }, "target": { "element": "package" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Files", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/ts/domain.ts
+export class Element {
+    name = "";
+    ignored = false;
+}
+
+export class Package {
+    id = "";
+    name = "";
+    elements: Element[] = [];
+}
+
+export class TsPackageStore {
+    load(path: string): Package {
+        return new Package();
+    }
+}
+
+export class PackageIndex {
+    private names = new Map<string, string>();
+
+    updatePackageIndex(pkg: Package): void {
+        this.names.set(pkg.id, pkg.name);
+    }
+}
+```
+
+```typescript file src/ts/ts-packages.ts
+import { Package, PackageIndex, TsPackageStore } from "./domain";
+
+export class TsPackages {
+    constructor(private store: TsPackageStore, private packageIndex: PackageIndex) {}
+
+    listIgnored(path: string): string[] {
+        const pkg: Package = this.store.load(path);
+        return pkg.elements.filter(x => x.ignored).map(x => x.name);
+    }
+
+    index(path: string): void {
+        const pkg: Package = this.store.load(path);
+        this.packageIndex.updatePackageIndex(pkg);
+    }
+
+    toNames(packages: Package[]): string[] {
+        return packages.map(x => x.name);
+    }
+}
+```
+
+```java file src/java/files/Package.java
+package files;
+
+public class Package {
+    public String id;
+    public String name;
+}
+```
+
+```java file src/java/files/JavaPackageStore.java
+package files;
+
+public class JavaPackageStore {
+    public Package load(String path) {
+        return new Package();
+    }
+}
+```
+
+```java file src/java/files/PackageIndex.java
+package files;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class PackageIndex {
+    private final Map<String, String> names = new HashMap<>();
+
+    public void updatePackageIndex(Package pkg) {
+        names.put(pkg.id, pkg.name);
+    }
+}
+```
+
+```java file src/java/files/JavaPackages.java
+package files;
+
+import java.util.List;
+
+public class JavaPackages {
+    private final JavaPackageStore store;
+    private final PackageIndex packageIndex;
+
+    public JavaPackages(JavaPackageStore store, PackageIndex packageIndex) {
+        this.store = store;
+        this.packageIndex = packageIndex;
+    }
+
+    public void index(String path) {
+        Package pkg = store.load(path);
+        packageIndex.updatePackageIndex(pkg);
+    }
+
+    public List<String> toNames(List<Package> packages) {
+        return packages.stream().map(x -> x.name).toList();
+    }
+}
+```
+
+```python file src/python/files/domain.py
+class Package:
+    def __init__(self) -> None:
+        self.id = ""
+        self.name = ""
+
+
+class PythonPackageStore:
+    def load(self, path: str) -> Package:
+        return Package()
+
+
+class PackageIndex:
+    def __init__(self) -> None:
+        self.names: dict[str, str] = {}
+
+    def update_package_index(self, pkg: Package) -> None:
+        self.names[pkg.id] = pkg.name
+```
+
+```python file src/python/files/python_packages.py
+from files.domain import Package, PackageIndex, PythonPackageStore
+
+
+class PythonPackages:
+    def __init__(self, store: PythonPackageStore, package_index: PackageIndex) -> None:
+        self.store = store
+        self.package_index = package_index
+
+    def index(self, path: str) -> None:
+        pkg: Package = self.store.load(path)
+        self.package_index.update_package_index(pkg)
+
+    def to_names(self, packages: list[Package]) -> list[str]:
+        return [x.name for x in packages]
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
 ## held-names-read-from-accesses-only
 
 A method reads a property of the code's own holding a Domain class where the code types the path to it, as a cast of a context's `DbSet` does; a name the text accesses on a value the code doesn't type isn't enough, and a call is no access. `Notify` calls a library's `Groups(id)`, which reads no `Board.Groups`, and reads `board.Items` of its `Board` parameter, holding `Item`s: it only reads, and is reported for querying `Item`, though `Basket.Items` holds `Line`s. `Count` reads `board.Cards`, holding `Card`s: reported for querying `Card`. `Total` reads `Items` of a `dynamic` value, which the code doesn't type: no read of `Item` or `Line`.

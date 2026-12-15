@@ -1526,9 +1526,13 @@ internal sealed class AngularJsLinks : ScriptLinks
 
     protected override bool Answers(TypeNode type) => AngularJsCode.IsRegistered(type);
 
-    /// <summary>A component, page or dialog, and a service, factory, filter or controller a module registers: code AngularJS injects into.</summary>
+    /// <summary>
+    /// A component, page or dialog, and a service, factory, filter or controller a module registers: code AngularJS injects into.
+    /// So is a class that names what the injector gives it (<c>static $inject</c>), and the class a directive's definition is.
+    /// </summary>
     protected override bool Answers(CodeGraph code, TypeNode type) =>
-        AngularJsSite.Of(code) is var site && (site.Owns(type) || site.Services.ContainsValue(type) || site.Controllers.ContainsValue(type));
+        AngularJsSite.Of(code) is var site && (site.Owns(type) || site.Services.ContainsValue(type) || site.Controllers.ContainsValue(type)
+                                               || type.Members.Any(x => x is { Name: "$inject", IsStatic: true }) || DefinedDirective(code, type) is not null);
 
     /// <summary>
     /// AngularJS's dependency injection, which gives the code a service by name: a constructor parameter (kept as a member
@@ -1567,13 +1571,21 @@ internal sealed class AngularJsLinks : ScriptLinks
             : null;
     }
 
-    /// <summary>A type written for the used type: it, as the code names it (<c>Auth.UserService</c>), in a union or as a type argument (<c>UserService | null</c>, <c>Pick&lt;UserService, 'name'&gt;</c>).</summary>
-    private static bool Mentions(CodeGraph code, TypeNode from, TypeRefNode written, TypeNode used) =>
-        code.TypeFor(written, from) == used || written.Union.Any(x => Mentions(code, from, x, used)) || written.Arguments.Any(x => Mentions(code, from, x, used));
-
     protected override IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> Units(CodeGraph code, FileNode file, TypeNode type) => AngularJsCode.Units(code, type);
 
-    protected override IReadOnlyList<MarkupNode> Markup(CodeGraph code, FileNode file, TypeNode type) => AngularJsCode.Markup(code, type);
+    /// <summary>
+    /// The markup the type renders: its own, or, for the class a directive's definition is (<c>() =&gt; new ComposerDirective()</c>),
+    /// which the model may state as the element, the template its directive renders (the class's <c>templateUrl</c>).
+    /// </summary>
+    protected override IReadOnlyList<MarkupNode> Markup(CodeGraph code, FileNode file, TypeNode type)
+    {
+        var own = AngularJsCode.Markup(code, type);
+        return own.Count == 0 && DefinedDirective(code, type) is { } directive ? AngularJsCode.Markup(code, directive) : own;
+    }
+
+    /// <summary>The directive whose definition the class is, as AngularJS reads it; null for any other class.</summary>
+    private static TypeNode? DefinedDirective(CodeGraph code, TypeNode type) =>
+        type.Kind == "class" ? AngularJsSite.Of(code).Registrations.FirstOrDefault(x => x.Type is not null && x.Type != type && AngularJsCode.DefinitionClass(code, x.Given) == type)?.Type : null;
 
     protected override Span Start(FileNode file, TypeNode type) => type.At;
 

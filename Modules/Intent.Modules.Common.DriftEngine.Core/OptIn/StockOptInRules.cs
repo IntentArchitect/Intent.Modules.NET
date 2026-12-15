@@ -250,7 +250,7 @@ internal sealed class UnmodelledMember : IOptInRule
                     parameterTypes is not null && member.Parameters.Any(x => TypedByOther(context, x.Type, type, parameterTypes, ReferencedKinds(claim.Designer))) ||
                     unstatable is not null && member.Type is { } typed && Unstatable(typed, unstatable) ||
                     member.Type is { } held && engine.KeyedItem(member, held) is { } item && context.Code.TypeFor(item, type) is { } itemType && context.ElementOf(itemType) is not null ||
-                    member.Kind == "method" && !context.IsLocated(member) && locatedMethods.Any(x => x.Name == member.Name && engine.StatedSignature(x) == engine.StatedSignature(member)) ||
+                    member.Kind == "method" && !context.IsLocated(member) && locatedMethods.Any(x => x.Name == member.Name && engine.StatedSignature(x, type) == engine.StatedSignature(member, type)) ||
                     member is { Kind: "constructor", IsPrimary: true } && type.Kind == "record" || member.Kind == "method" && located.Contains(member.Name) ||
                     context.IsLocated(member) || context.Code.Unmodellable.ContainsKey(member) ||
                     uniqueNames && member.Kind == "method" && !named.Add(member.Name) ||
@@ -299,12 +299,25 @@ internal sealed class UnmodelledMember : IOptInRule
 
     /// <summary>
     /// The type is one the element type's convention says its members of the kind can't take (<c>unstatableTypes</c>): a function
-    /// type (<c>(function)</c>), an object type written in place (<c>(object)</c>), or one of a name (<c>Promise</c>), nullability aside.
+    /// type (<c>(function)</c>), an object type written in place (<c>(object)</c>), a union of several types (<c>(union)</c>, as
+    /// <c>Date | string</c>; literals beside one type are that type, <c>GitChangeSectionKind | "history"</c>), or one of a name
+    /// (<c>Promise</c>), nullability aside; and a list or other generic of one (<c>Array&lt;{ id: string }&gt;</c>), which is no
+    /// more statable than what it holds.
     /// </summary>
-    private static bool Unstatable(TypeRefNode type, IReadOnlySet<string> unstatable) =>
-        type.Union.Count > 0
-            ? type.Union.Where(x => x.Name is not ("null" or "undefined")).All(x => Unstatable(x, unstatable))
-            : type.IsFunction && unstatable.Contains("(function)") || type.IsAnonymous && unstatable.Contains("(object)") || unstatable.Contains(type.Name);
+    private static bool Unstatable(TypeRefNode type, IReadOnlySet<string> unstatable)
+    {
+        if (type.Union.Count > 0)
+        {
+            var parts = type.Union.Where(x => x.Name is not ("null" or "undefined")).ToList();
+            // Literals beside a type are that type, so the type alone decides: { x: number; y: number } | true is an object.
+            var typed = parts.Where(x => x.Literal is null).ToList();
+            return (typed.Count > 0 ? typed : parts).All(x => Unstatable(x, unstatable))
+                   || unstatable.Contains("(union)") && parts.Where(x => x.Literal is null).Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() > 1;
+        }
+
+        return type.IsFunction && unstatable.Contains("(function)") || type.IsAnonymous && unstatable.Contains("(object)") || unstatable.Contains(type.Name)
+               || type.Arguments.Any(x => Unstatable(x, unstatable));
+    }
 
     /// <summary>
     /// The type is, or is written of, a type no name stands for (<see cref="TypeRefNode.Unnamed"/>): a tuple, a function type,

@@ -1847,6 +1847,235 @@ namespace Terminals {
 }
 ```
 
+## typescript-wrappers-that-keep-the-shape
+
+TypeScript's `Readonly<T>`, `Partial<T>`, `Required<T>` and `NonNullable<T>` change what a value's members may be, not what it holds, and a model states no readonly or optional members, so each is its type to the model: a panel's preferences typed `Readonly<PanelPreferences>` or `Partial<PanelPreferences>` are the `PanelPreferences` DTO. A model's `Settings` is still not a `Readonly<PanelPreferences>`.
+
+```json case
+{ "phase": 1, "kinds": ["member.type"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Panels",
+        "elements": [
+          { "id": "preferences", "type": "DTO", "name": "PanelPreferences",
+            "children": [ { "id": "preferences-width", "type": "DTO-Field", "name": "width", "typeRef": { "type": "int" } } ] },
+          { "id": "settings", "type": "DTO", "name": "Settings" },
+          { "id": "panel", "type": "DTO", "name": "PanelState",
+            "children": [
+              { "id": "panel-current", "type": "DTO-Field", "name": "current", "typeRef": { "element": "preferences" } },
+              { "id": "panel-pending", "type": "DTO-Field", "name": "pending", "typeRef": { "element": "preferences" } },
+              { "id": "panel-saved", "type": "DTO-Field", "name": "saved", "typeRef": { "element": "settings" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/panels/panel.ts
+export interface PanelPreferences {
+    width: number;
+}
+
+export interface Settings {
+}
+
+export interface PanelState {
+    current: Readonly<PanelPreferences>;
+    pending: Partial<PanelPreferences>;
+    saved: Readonly<PanelPreferences>;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "panel-current", "outcome": "verified", "at": "src/panels/panel.ts:9" },
+    { "kind": "member.type", "element": "panel-pending", "outcome": "verified", "at": "src/panels/panel.ts:10" },
+    { "kind": "member.type", "element": "panel-saved", "outcome": "contradicted", "at": "src/panels/panel.ts:11" }
+  ]
+}
+```
+
+## python-wrappers-that-keep-the-shape
+
+Python's `Annotated[T, ...]`, which adds metadata such as a Pydantic `Field`, and `Final[T]` are their type to the model: `quantity` is an `int` and `sku` a `str`.
+
+```json case
+{ "phase": 4, "kinds": ["member.type"], "requirements": ["R2", "R42"], "packs": ["intent.core", "intent.domain", "intent.python"], "language": "python" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "stock-line", "type": "Class", "name": "StockLine",
+            "children": [
+              { "id": "stock-line-quantity", "type": "Attribute", "name": "Quantity", "typeRef": { "type": "int" } },
+              { "id": "stock-line-sku", "type": "Attribute", "name": "Sku", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```python file src/shop/domain/stock_line.py
+from dataclasses import dataclass
+from typing import Annotated, Final
+
+
+@dataclass
+class StockLine:
+    quantity: Annotated[int, "units on hand"]
+    sku: Final[str]
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "stock-line-quantity", "outcome": "verified", "at": "src/shop/domain/stock_line.py:7" },
+    { "kind": "member.type", "element": "stock-line-sku", "outcome": "verified", "at": "src/shop/domain/stock_line.py:8" }
+  ]
+}
+```
+
+## typescript-union-every-member-of-which-the-model-is
+
+A union is the model's type when every member is, nulls aside: a value of it is always one of them. A diagram's `cursor` is `"default" | "copy" | string`, a diff entry's `section` an alias of string literals or `"history"`, and a group's `status` the session statuses `Exclude` keeps, or `"ready"`: each is a `string`, less precisely stated. `Exclude<T, U>` and `Extract<T, U>` keep some of `T`'s values, so `phase`, typed `Exclude<SessionStatus, "exited">`, is the `SessionStatus` Enum. `size`, `"small" | number`, is no `string`. An adoption reported the first three.
+
+```json case
+{ "phase": 1, "kinds": ["member.type"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Sessions",
+        "elements": [
+          { "id": "session-status", "type": "Enum", "name": "SessionStatus",
+            "children": [
+              { "id": "session-status-running", "type": "Enum-Literal", "name": "running" },
+              { "id": "session-status-exited", "type": "Enum-Literal", "name": "exited" }
+            ] },
+          { "id": "session-group", "type": "DTO", "name": "SessionGroup",
+            "children": [
+              { "id": "session-group-cursor", "type": "DTO-Field", "name": "cursor", "typeRef": { "type": "string" } },
+              { "id": "session-group-section", "type": "DTO-Field", "name": "section", "typeRef": { "type": "string" } },
+              { "id": "session-group-status", "type": "DTO-Field", "name": "status", "typeRef": { "type": "string" } },
+              { "id": "session-group-phase", "type": "DTO-Field", "name": "phase", "typeRef": { "element": "session-status" } },
+              { "id": "session-group-size", "type": "DTO-Field", "name": "size", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/sessions/session-group.ts
+export type SessionStatus = "running" | "exited";
+export type ChangeSectionKind = "staged" | "unstaged";
+
+export interface SessionGroup {
+    cursor: "default" | "copy" | string;
+    section: ChangeSectionKind | "history";
+    status: Exclude<SessionStatus, "exited"> | "ready" | null;
+    phase: Exclude<SessionStatus, "exited">;
+    size: "small" | number;
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "session-group-cursor", "outcome": "verified", "at": "src/sessions/session-group.ts:5" },
+    { "kind": "member.type", "element": "session-group-section", "outcome": "verified", "at": "src/sessions/session-group.ts:6" },
+    { "kind": "member.type", "element": "session-group-status", "outcome": "verified", "at": "src/sessions/session-group.ts:7" },
+    { "kind": "member.type", "element": "session-group-phase", "outcome": "verified", "at": "src/sessions/session-group.ts:8" },
+    { "kind": "member.type", "element": "session-group-size", "outcome": "contradicted", "at": "src/sessions/session-group.ts:9" }
+  ]
+}
+```
+
+## python-literal-types-the-model-is-true-of
+
+Python's `Literal["open", "closed"]` is the union of its values, each a `str`, so a model's `string` is true of it, as of `Literal["a", "b"] | str`. `Literal["s"] | int` is no `str`.
+
+```json case
+{ "phase": 4, "kinds": ["member.type"], "requirements": ["R2", "R42"], "packs": ["intent.core", "intent.domain", "intent.python"], "language": "python" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Shop.Domain",
+        "elements": [
+          { "id": "ticket", "type": "Class", "name": "Ticket",
+            "children": [
+              { "id": "ticket-status", "type": "Attribute", "name": "Status", "typeRef": { "type": "string" } },
+              { "id": "ticket-channel", "type": "Attribute", "name": "Channel", "typeRef": { "type": "string" } },
+              { "id": "ticket-size", "type": "Attribute", "name": "Size", "typeRef": { "type": "string" } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```python file src/shop/domain/ticket.py
+from dataclasses import dataclass
+from typing import Literal
+
+
+@dataclass
+class Ticket:
+    status: Literal["open", "closed"]
+    channel: Literal["email", "phone"] | str
+    size: Literal["s"] | int
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.type", "element": "ticket-status", "outcome": "verified", "at": "src/shop/domain/ticket.py:7" },
+    { "kind": "member.type", "element": "ticket-channel", "outcome": "verified", "at": "src/shop/domain/ticket.py:8" },
+    { "kind": "member.type", "element": "ticket-size", "outcome": "contradicted", "at": "src/shop/domain/ticket.py:9" }
+  ]
+}
+```
+
 ## jsx-component-members-untyped-renamed
 
 The prop is renamed in the code: a type the code doesn't state never hides a member that isn't there, which is the member's own finding.

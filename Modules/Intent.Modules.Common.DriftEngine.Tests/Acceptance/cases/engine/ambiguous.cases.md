@@ -373,6 +373,100 @@ export function open(parameters: SpawnParameters): string {
 }
 ```
 
+## told-apart-by-the-casing-of-its-name
+
+`HtmlContextMenu.ts` declares the `HtmlContextMenu` service class and registers the `htmlContextMenu` attribute directive, which is handed the service. The model's Behaviour `htmlContextMenu` is the directive, whose name is the Behaviour's in its own casing, though the file is named for the class; so a template's `<div html-context-menu>` is a Uses of it. The same holds across files: `PrImagePaste.ts` declares only the `PrImagePaste` class, and `PrImagePasteDirective.ts` registers the `prImagePaste` directive, the Behaviour of that name.
+
+```json case
+{ "phase": "later", "cases": ["engine/ambiguous"], "kinds": ["intent.uses"], "requirements": ["R5", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "menu", "type": "Behaviour", "name": "htmlContextMenu" },
+          { "id": "paste", "type": "Behaviour", "name": "prImagePaste" },
+          { "id": "tree", "type": "View Model", "name": "TreeDirective" }
+        ]
+      }],
+      "associations": [
+        { "id": "tree-menu", "type": "Uses", "source": { "element": "tree" }, "target": { "element": "menu" } },
+        { "id": "tree-paste", "type": "Uses", "source": { "element": "tree" }, "target": { "element": "paste" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/menu/HtmlContextMenu.ts
+namespace Client {
+    export class HtmlContextMenu {
+        open(x: number, y: number): void {
+        }
+    }
+
+    angular.module("client").service("HtmlContextMenu", HtmlContextMenu);
+
+    angular.module("client").directive("htmlContextMenu", ["HtmlContextMenu", (menu: HtmlContextMenu) =>
+        ($scope: ng.IScope, element: JQLite) => {
+            element.on("contextmenu", (e: any) => menu.open(e.clientX, e.clientY));
+        }]);
+}
+```
+
+```typescript file src/app/tree/tree-directive.ts
+namespace Client {
+    export class TreeDirective implements ng.IDirective {
+        restrict = "E";
+        templateUrl = "app/tree/tree.html";
+    }
+
+    angular.module("client").directive("tree", () => new TreeDirective());
+}
+```
+
+```typescript file src/app/paste/PrImagePaste.ts
+namespace Client {
+    export class PrImagePaste {
+        paste(text: string): void {
+        }
+    }
+}
+```
+
+```typescript file src/app/paste/PrImagePasteDirective.ts
+namespace Client {
+    angular.module("client").directive("prImagePaste", ["$parse", ($parse: any) =>
+        ($scope: ng.IScope, element: JQLite) => {
+            element.on("paste", () => new PrImagePaste().paste(""));
+        }]);
+}
+```
+
+```html file src/app/tree/tree.html
+<div class="tree" html-context-menu="vm.menu($event)"></div>
+<textarea pr-image-paste="vm.pasted"></textarea>
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "menu", "outcome": "verified", "at": "src/app/menu/HtmlContextMenu.ts:9" },
+    { "kind": "type.exists", "element": "paste", "outcome": "verified", "at": "src/app/paste/PrImagePasteDirective.ts:2" },
+    { "kind": "intent.uses", "element": "tree-menu", "outcome": "verified" },
+    { "kind": "intent.uses", "element": "tree-paste", "outcome": "verified" }
+  ]
+}
+```
+
 ## partial-type-is-one-type
 
 `Order` is declared in two files, as the two parts of one partial class. That is one type, not two candidates: the type claim is verified, and the operation in the second part is found in it.

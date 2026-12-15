@@ -28,6 +28,8 @@
       "collections": ["T[]", "Array<T>", "ReadonlyArray<T>", "Set<T>", "ReadonlySet<T>", "Iterable<T>"],
       "functionTypes": ["Function"],
       "keyedCollections": ["Map<K, T>", "ReadonlyMap<K, T>", "Record<K, T>"],
+      "sameShape": ["Readonly", "Partial", "Required", "NonNullable"],
+      "subsets": ["Exclude", "Extract"],
       "async": [{ "wrapper": "Promise<T>" }, { "wrapper": "PromiseLike<T>" }, { "wrapper": "Observable<T>" }, { "wrapper": "IPromise<T>" }],
       "literals": { "string": "string", "number": "number", "boolean": "boolean" },
       "nullable": {

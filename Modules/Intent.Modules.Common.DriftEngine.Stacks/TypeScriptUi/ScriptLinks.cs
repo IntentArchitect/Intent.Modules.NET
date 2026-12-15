@@ -162,6 +162,8 @@ internal abstract class ScriptLinks : IClaimReader
             return file.Imports.FirstOrDefault(x => !x.TypeOnly && x.File is { } imported && used.Files.Contains(imported) && x.File != file.Path) is { } import
                 ? ClaimReading.Found(import, import.At)
                 : Held(code, units, used) is { } held ? ClaimReading.Found(held.Value, held.At)
+                : Created(code, units, used) is { } created ? ClaimReading.Found(created, created.At)
+                : Handed(code, type, used) is { } handed ? ClaimReading.Found(handed, handed.At)
                 : Injected(code, type, used) is { } injected ? ClaimReading.Found(injected.Value, injected.At)
                 : ClaimReading.Absent(start);
         }
@@ -234,6 +236,25 @@ internal abstract class ScriptLinks : IClaimReader
 
         return null;
     }
+
+    /// <summary>
+    /// An instance of the used type the code creates (<c>new IdeSolutionPickerViewModel(...)</c>): an instance an element creates
+    /// for its own use is one it uses, as the designer's Uses says, also where no import names its file (code of namespaces).
+    /// </summary>
+    private static CreationNode? Created(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units, TypeNode used) =>
+        units.SelectMany(x => x.Unit.Creations.Select(c => (x.Type, Creation: c)))
+            .FirstOrDefault(x => x.Creation.Type is { } created && code.TypeFor(created, x.Type) == used).Creation;
+
+    /// <summary>
+    /// A constructor parameter written for the used type, so whatever creates the type hands it one: it, as the code names it
+    /// (<c>App.FileTypeIconService</c>), in a union or as a type argument (<c>UserService | null</c>, <c>Pick&lt;UserService, 'name'&gt;</c>).
+    /// </summary>
+    private static ParameterNode? Handed(CodeGraph code, TypeNode type, TypeNode used) =>
+        type.Members.Where(x => x.Kind == "constructor").SelectMany(x => x.Parameters).FirstOrDefault(x => x.Type is { } written && Mentions(code, type, written, used));
+
+    /// <summary>A type written for the used type: it, as the code names it, in a union or as a type argument.</summary>
+    protected static bool Mentions(CodeGraph code, TypeNode from, TypeRefNode written, TypeNode used) =>
+        code.TypeFor(written, from) == used || written.Union.Any(x => Mentions(code, from, x, used)) || written.Arguments.Any(x => Mentions(code, from, x, used));
 
     /// <summary>A component the code doesn't render is used, though not composed or opened, when its file is imported for its value (a route's element, a prop).</summary>
     protected virtual bool UsesByImport => false;

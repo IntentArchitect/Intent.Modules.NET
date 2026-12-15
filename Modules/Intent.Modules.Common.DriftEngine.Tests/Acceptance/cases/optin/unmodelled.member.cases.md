@@ -1385,6 +1385,131 @@ public static class Formatting
 }
 ```
 
+## contract-and-app-event-properties-no-property-can-type
+
+A Contract's and an App Event's Properties are typed by a modelled type, as a Page's, Component's, Store's and View Model's are, so a member typed by a function, an object type written in place or a promise is none the designer can state. `PanelOptions`' `onClose` callback, `layout` object and `ready` promise aren't asked for; its `title` is. `PanelOpened`'s `focus` callback isn't; its `panelId` is.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "Shell", "type": "User Interface Package",
+        "elements": [
+          { "id": "panel-options", "type": "Contract", "name": "PanelOptions" },
+          { "id": "panel-opened", "type": "App Event", "name": "PanelOpened" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shell", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/shell/panelOptions.ts
+export interface PanelOptions {
+    title: string;
+    onClose: (reason: string) => void;
+    layout: { width: number; height: number };
+    ready: Promise<void>;
+}
+```
+
+```typescript file src/shell/panelOpened.ts
+export class PanelOpened {
+    panelId = "";
+    focus: () => void = () => {};
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/shell/panelOptions.ts:2", "messageContains": "title" },
+    { "rule": "optin/unmodelled.member", "subject": "src/shell/panelOptions.ts:3", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/shell/panelOptions.ts:4", "count": 0 },
+    { "rule": "optin/unmodelled.member", "subject": "src/shell/panelOptions.ts:5", "count": 0 },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/shell/panelOpened.ts:2", "messageContains": "panelId" },
+    { "rule": "optin/unmodelled.member", "subject": "src/shell/panelOpened.ts:3", "count": 0 },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
+## ui-properties-typed-by-what-no-property-can-type
+
+A User Interface Property holds one value of one modelled type, or a list of them, so a View Model's member is asked for only where a Property could hold it. Not asked for: a list of objects written in place (`Array<{ id: string }>`, `{ label: string }[]`), an object type of methods or an index signature written in place, a map (`Map`, `Record`), a promise however it is written (`PromiseLike`, AngularJS's `ng.IPromise`), a union of several types (`Date | string`, `string | number | null`), and an object written in place beside a literal (`{ x: number; y: number } | true`), which is the object. Asked for: `mode`, literals beside `string`, and `section`, a literal beside a type of literals, each a string.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "ui", "name": "Shell", "type": "User Interface Package",
+        "elements": [
+          { "id": "board", "type": "View Model", "name": "BoardViewModel" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shell", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/board/boardViewModel.ts
+type SectionKind = "changes" | "staged";
+
+export class BoardViewModel {
+    rows: Array<{ id: string }> = [];
+    labels: { label: string }[] = [];
+    menu: { close(): void } | null = null;
+    names: { [key: string]: string } = {};
+    counts: Map<string, number> = new Map();
+    flags: Record<string, boolean> = {};
+    loaded: PromiseLike<void> | null = null;
+    saved: ng.IPromise<void> | null = null;
+    stamp: Date | string = "";
+    value: string | number | null = null;
+    mode: "default" | "copy" | string = "default";
+    section: SectionKind | "history" = "history";
+    anchor?: { x: number; y: number } | true;
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/board/boardViewModel.ts:14", "messageContains": "mode" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/board/boardViewModel.ts:15", "messageContains": "section" },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
 ## domain-static-members-the-designer-cant-state
 
 A Domain Class's Attributes are never static (only its Operations may be), so a null object's `static Instance` is no Attribute the designer could add, and isn't asked for. Its static `Create` method is an Operation the designer could state as static, so it is reported, as is the instance property `Label`.
@@ -3178,6 +3303,144 @@ public static class GetMetadataExtensions
     { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`MetadataService.Find`" },
     { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`MetadataService.Count`" },
     { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
+## services-overloads-taking-a-callback-the-code-declares
+
+`Load(string id)` is modelled, so its overload taking a `LoadedCallback` more, a delegate the code declares, states the same signature to the model, as one taking a `Func<>` more does, and isn't asked for. `Subscribe<T>`, taking a `SubscribeCallback<T>` and giving an `Action` to unsubscribe with, and `Publish<T>` can be stated, the callbacks by Type-Definitions, so both are asked for.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Agent.Services",
+        "elements": [
+          { "id": "bus", "type": "Service", "name": "EventBus",
+            "children": [
+              { "id": "bus-load", "type": "Operation", "name": "Load",
+                "children": [ { "id": "bus-load-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Services/EventBus.cs
+namespace Agent.Services;
+
+public delegate Task SubscribeCallback<in T>(T payload, CancellationToken cancellationToken = default);
+
+public delegate void LoadedCallback(string id);
+
+public class EventBus
+{
+    public void Load(string id)
+    {
+    }
+
+    public void Load(string id, LoadedCallback loaded)
+    {
+    }
+
+    public Task<Action> Subscribe<T>(SubscribeCallback<T> callback) => Task.FromResult<Action>(() => { });
+
+    public Task Publish<T>(T payload) => Task.CompletedTask;
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`EventBus.Subscribe`" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`EventBus.Publish`" },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```
+
+## java-overloads-taking-a-functional-interface
+
+The same in Java: `emit(String)` is modelled, so its overload taking a `Handler` more, a `@FunctionalInterface` the code declares, isn't asked for, while `on(Handler)` is.
+
+```json case
+{ "phase": 1, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.java"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Agent.Services",
+        "elements": [
+          { "id": "java-bus", "type": "Service", "name": "JavaBus",
+            "children": [
+              { "id": "java-bus-emit", "type": "Operation", "name": "emit",
+                "children": [ { "id": "java-bus-emit-name", "type": "Parameter", "name": "name", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```java file src/java/bus/Handler.java
+package bus;
+
+@FunctionalInterface
+public interface Handler {
+    void handle(String name);
+}
+```
+
+```java file src/java/bus/JavaBus.java
+package bus;
+
+public class JavaBus {
+    public void on(Handler handler) {
+    }
+
+    public void emit(String name) {
+    }
+
+    public void emit(String name, Handler handler) {
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`JavaBus.on`" },
+    { "rule": "optin/unmodelled.member", "count": 1 }
   ]
 }
 ```

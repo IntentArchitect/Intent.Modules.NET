@@ -42,6 +42,7 @@ internal sealed class JpaDetector : ICodeReader
         if (mapped.Count > 0)
         {
             graph.Set(new JpaCode(mapped));
+            graph.Tracked.UnionWith(mapped);
             var embeddable = mapped.Where(x => x.Attributes.Any(a => a.Name == "Embeddable")).Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
             foreach (var member in mapped.SelectMany(x => x.Members).Where(x => x.Kind is "field" or "method"))
             {

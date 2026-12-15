@@ -1188,6 +1188,22 @@ public sealed class FunctionNode
     public Func<IReadOnlyList<ValueNode>>? ReadsOf { get; init; }
 
     /// <summary>
+    /// Each loop over a value's items, by the local each item is given, wherever in it, as written: <c>stereotype</c> over
+    /// <c>stereotypes</c> for C#'s <c>foreach (var stereotype in stereotypes)</c>, whether or not its <see cref="Steps"/> can be
+    /// read. Empty from a reader that doesn't record them.
+    /// </summary>
+    public IReadOnlyList<(string Item, string Items)> Loops
+    {
+        get => _loops ??= LoopsOf?.Invoke() ?? [];
+        init => _loops = value;
+    }
+
+    private IReadOnlyList<(string Item, string Items)>? _loops;
+
+    /// <summary>Gives <see cref="Loops"/> the first time it is read.</summary>
+    public Func<IReadOnlyList<(string Item, string Items)>>? LoopsOf { get; init; }
+
+    /// <summary>
     /// What it assigns with a plain <c>=</c>, in order: <c>o.Title = "Orders"</c> in an options lambda. An object
     /// initializer's are its creation's <see cref="CreationNode.Initializers"/>.
     /// </summary>
@@ -1371,6 +1387,13 @@ public sealed class CodeGraph
     /// holds.
     /// </summary>
     public Dictionary<MemberNode, Cascade> Cascades { get; } = [];
+
+    /// <summary>
+    /// The types a persistence framework maps and tracks, so a change to one it loaded is written back when it saves, with
+    /// nothing else to call: EF Core's change tracker, JPA's dirty checking, a SQLAlchemy session. A reader records each type it
+    /// maps. A type not here is stored only when the code saves it, as a file the code serializes is.
+    /// </summary>
+    public HashSet<TypeNode> Tracked { get; } = [];
 
     /// <summary>
     /// The members a framework's reader knows a link states, not a member, each with the link's name: a Blazor component's

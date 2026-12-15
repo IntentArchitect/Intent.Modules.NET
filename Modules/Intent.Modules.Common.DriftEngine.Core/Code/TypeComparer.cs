@@ -181,6 +181,13 @@ internal static class TypeComparer
         return widened is [{ } only] ? only : null;
     }
 
+    /// <summary>
+    /// The type a code type keeps some of the values of, the profile's <c>subsets</c> (TypeScript's <c>Exclude&lt;T, U&gt;</c> and
+    /// <c>Extract&lt;T, U&gt;</c>): its first argument. Null for any other type.
+    /// </summary>
+    public static TypeRefNode? SubsetOf(TypeRefNode code, JsonNode profile) =>
+        code.Arguments.Count > 0 && (profile["subsets"] as JsonArray)?.Any(x => x!.GetValue<string>() == code.Name) == true ? code.Arguments[0] : null;
+
     /// <summary>How the profile writes the model's type, when it's a primitive (a type definition the profile maps).</summary>
     private static IReadOnlyList<string>? Written(ITypeReference model, JsonNode profile) =>
         model.Element is { SpecializationType: "Type-Definition" } element && profile["types"]?[element.Name] is JsonArray names
@@ -203,7 +210,15 @@ internal static class TypeComparer
         }
 
         var wrappers = (profile["nullable"]?["wrappers"] as JsonArray)?.Select(x => x!.GetValue<string>().Split('<')[0]) ?? [];
-        return wrappers.Contains(code.Name) && code.Arguments.Count == 1 ? code.Arguments[0] : code;
+        if (wrappers.Contains(code.Name) && code.Arguments.Count == 1)
+        {
+            return code.Arguments[0];
+        }
+
+        // A wrapper that keeps its type's shape (TypeScript's Readonly<T> and Partial<T>, Python's Annotated[T, ...] and
+        // Final[T], the profile's sameShape) is its type to the model, which states no readonly or optional members.
+        var sameShape = (profile["sameShape"] as JsonArray)?.Select(x => x!.GetValue<string>()) ?? [];
+        return code.Arguments.Count > 0 && sameShape.Contains(code.Name) ? WithoutNullable(code.Arguments[0], profile) : code;
     }
 
     /// <summary>Whether the code type is one of the profile's keyed collection forms (<c>Dictionary&lt;K, T&gt;</c>), nullability aside.</summary>
