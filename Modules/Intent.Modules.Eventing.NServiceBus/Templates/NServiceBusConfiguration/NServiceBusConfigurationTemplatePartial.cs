@@ -400,6 +400,14 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
             var transport = ExecutionContext.Settings.GetNServiceBusSettings().Transport();
             var varPrefix = captureVar ? "var routing = " : "";
 
+            // NServiceBus rejects the outbox at start-up unless the transport runs in ReceiveOnly mode. RabbitMQ
+            // (supports only ReceiveOnly) and Amazon SQS (defaults to it) already do; Azure Service Bus
+            // (SendsAtomicWithReceive), SQL Server (TransactionScope) and Learning (SendsAtomicWithReceive) do not.
+            var useReceiveOnly = ExecutionContext.Settings.GetNServiceBusSettings().IsTransactionalOutboxEnabled();
+            var receiveOnly = useReceiveOnly
+                ? " { TransportTransactionMode = TransportTransactionMode.ReceiveOnly }"
+                : string.Empty;
+
             if (transport.IsRabbitmq())
             {
                 method.AddStatement(
@@ -412,7 +420,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                 method.AddStatement(
                     @"var connectionString = configuration.GetConnectionString(""AzureServiceBus"") ?? throw new InvalidOperationException(""ConnectionStrings:AzureServiceBus is not configured"");",
                     s => s.SeparatedFromPrevious());
-                method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new AzureServiceBusTransport(connectionString, TopicTopology.Default));");
+                method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new AzureServiceBusTransport(connectionString, TopicTopology.Default){receiveOnly});");
             }
             else if (transport.IsAmazonSqs())
             {
@@ -431,8 +439,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                         "rawStoragePath is not null",
                         "Environment.ExpandEnvironmentVariables(rawStoragePath)",
                         @"Path.Combine(Path.GetTempPath(), ""nservicebus-learning"")")).WithSemicolon().SeparatedFromPrevious());
-                // The outbox requires the transport to run in ReceiveOnly mode; the learning transport defaults to SendsAtomicWithReceive.
-                var learningTransportMode = ExecutionContext.Settings.GetNServiceBusSettings().EnableOutbox()
+                var learningTransportMode = useReceiveOnly
                     ? ", TransportTransactionMode = TransportTransactionMode.ReceiveOnly"
                     : string.Empty;
                 method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new LearningTransport {{ StorageDirectory = storageDirectory{learningTransportMode} }});");
@@ -442,7 +449,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                 method.AddStatement(
                     @"var connectionString = configuration.GetConnectionString(""NServiceBus"") ?? throw new InvalidOperationException(""ConnectionStrings:NServiceBus is not configured"");",
                     s => s.SeparatedFromPrevious());
-                method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new SqlServerTransport(connectionString));");
+                method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new SqlServerTransport(connectionString){receiveOnly});");
             }
         }
 

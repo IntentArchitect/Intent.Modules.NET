@@ -30,7 +30,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusMessageBus
 
             var nsbSettings = ExecutionContext.Settings.GetNServiceBusSettings();
             var persistence = nsbSettings.Persistence();
-            var hasOutbox = nsbSettings.EnableOutbox() && (persistence.IsSqlPersistence() || persistence.IsNhibernate());
+            var hasOutbox = nsbSettings.IsTransactionalOutboxEnabled();
 
             AddNugetDependency(NugetPackages.NServiceBus(OutputTarget));
             if (hasOutbox)

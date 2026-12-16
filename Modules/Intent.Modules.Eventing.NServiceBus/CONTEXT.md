@@ -386,13 +386,34 @@ claim.
 **Status:** generated and run. Both configurations are covered by the integration tests in
 `Tests/TestMediator.NServiceBus/TestMediator.NServiceBus.IntegrationTests` (`Outbox=On` and `Outbox=Off` traits).
 
-### Learning Transport needs `ReceiveOnly` when the outbox is enabled
+### The outbox needs a `ReceiveOnly` transport: Learning, SQL Server and Azure Service Bus set it
 
-The outbox requires the transport to run in `ReceiveOnly` mode and the Learning Transport defaults to
-`SendsAtomicWithReceive`, so the endpoint threw at start-up ("Outbox requires transport to be running in `ReceiveOnly`
-mode"). The Learning Transport statement now sets `TransportTransactionMode = TransportTransactionMode.ReceiveOnly`
-when the outbox is enabled. The SQL Server transport defaults to a non-`ReceiveOnly` mode too and is likely to need the
-same; that branch is unchanged and unverified.
+The outbox requires the transport to run in `ReceiveOnly` mode, or the endpoint throws at start-up ("Outbox requires
+transport to be running in `ReceiveOnly` mode"). Checked against the transport packages the module emits
+(NServiceBus.RabbitMQ 11.2.1, NServiceBus.AmazonSQS 9.1.1, NServiceBus.Transport.AzureServiceBus 6.5.1,
+NServiceBus.Transport.SqlServer 9.1.1) by instantiating each transport:
+
+| Transport | Default mode | Generated code |
+|---|---|---|
+| RabbitMQ | `ReceiveOnly` (the only mode it supports) | unchanged |
+| Amazon SQS | `ReceiveOnly` | unchanged |
+| Azure Service Bus | `SendsAtomicWithReceive` | sets `ReceiveOnly` with the outbox |
+| SQL Server | `TransactionScope` | sets `ReceiveOnly` with the outbox |
+| Learning | `SendsAtomicWithReceive` | sets `ReceiveOnly` with the outbox |
+
+"With the outbox" means one rule, `NServiceBusSettings.IsTransactionalOutboxEnabled()` (`Settings/NServiceBusSettingsOutboxExtensions.cs`):
+Enable Outbox is on AND Persistence is SQL Persistence or NHibernate, because those are the only persistences that
+get `EnableOutbox()`. The message bus template and the interop extension use the same rule. The Learning fix in 1.0.4
+keyed off the checkbox alone, so Enable Outbox on with Persistence `None` forced `ReceiveOnly` for no outbox; that is
+corrected.
+
+Rejected: setting `ReceiveOnly` on every transport unconditionally. RabbitMQ and SQS already run in it, but ASB, SQL
+Server and Learning lose their atomic send-with-receive batching, which the no-outbox path relies on (see the
+nested-command flush note above).
+
+Proved on the SQL Server transport against SQL Server in Docker: without the line the endpoint fails at start-up with
+the error above; with it the endpoint starts and delivers an event and a command end to end. Azure Service Bus is proved
+only to the start-up check (fails before the change, passes after); it was not run against a broker.
 
 ---
 

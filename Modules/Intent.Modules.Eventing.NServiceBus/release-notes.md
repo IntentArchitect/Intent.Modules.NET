@@ -9,6 +9,7 @@
   - `NServiceBus.Transport.AzureServiceBus` 6.5.1 → 6.6.2
   - `NServiceBus.Transport.SqlServer` 9.1.1 → 9.3.0
 - Improvement: .NET 10 and later projects that use SQL or NHibernate persistence also reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so `Microsoft.Data.SqlClient` 8 does not resolve the 10.0.15 covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
+- Fixed: with the transactional outbox enabled, the generated SQL Server and Azure Service Bus transports now run in `ReceiveOnly` transaction mode, as the Learning Transport already did. The outbox requires it, and the endpoint previously failed at startup with "Outbox requires transport to be running in ReceiveOnly mode". The Learning Transport now applies it only when the outbox is really configured (Enable Outbox on and Persistence set to SQL Persistence or NHibernate).
 
 > ⚠️ **BREAKING CHANGES**
 >
