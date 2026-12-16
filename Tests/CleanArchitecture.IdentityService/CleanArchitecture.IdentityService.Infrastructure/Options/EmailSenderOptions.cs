@@ -7,12 +7,12 @@ namespace CleanArchitecture.IdentityService.Infrastructure.Options
 {
     public class EmailSenderOptions
     {
-        public string SmtpHost { get; set; }
+        public string SmtpHost { get; set; } = string.Empty;
         public int SmtpPort { get; set; }
-        public string SenderEmail { get; set; }
-        public string SenderName { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string SenderEmail { get; set; } = string.Empty;
+        public string SenderName { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
         public bool UseSsl { get; set; }
     }
 }

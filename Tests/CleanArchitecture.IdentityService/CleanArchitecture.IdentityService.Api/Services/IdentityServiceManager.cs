@@ -106,7 +106,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<InfoResponseDto> GetInfo()
         {
-            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext?.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
+            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
             {
                 throw new NotFoundException();
             }
@@ -148,8 +148,8 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));
             }
-            var token = _tokenService.GenerateAccessToken(user.UserName, claims);
-            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName);
+            var token = _tokenService.GenerateAccessToken(user.UserName!, claims);
+            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);
             user.RefreshToken = refreshToken.Token;
             user.RefreshTokenExpired = refreshToken.Expiry;
             await _userManager.UpdateAsync(user);
@@ -157,7 +157,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             var response = new AccessTokenResponseDto
             {
                 AccessToken = token.Token,
-                ExpiresIn = token.Expiry,
+                ExpiresIn = (long)(token.Expiry - DateTime.UtcNow).TotalSeconds,
                 RefreshToken = refreshToken.Token,
                 TokenType = "Bearer"
             };
@@ -185,8 +185,8 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));
             }
-            var token = _tokenService.GenerateAccessToken(user.UserName, claims);
-            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName);
+            var token = _tokenService.GenerateAccessToken(user.UserName!, claims);
+            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);
             user.RefreshToken = refreshToken.Token;
             user.RefreshTokenExpired = refreshToken.Expiry;
             await _userManager.UpdateAsync(user);
@@ -194,7 +194,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             var response = new AccessTokenResponseDto
             {
                 AccessToken = token.Token,
-                ExpiresIn = token.Expiry,
+                ExpiresIn = (long)(token.Expiry - DateTime.UtcNow).TotalSeconds,
                 RefreshToken = refreshToken.Token,
                 TokenType = "Bearer"
             };
@@ -227,7 +227,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 return false;
             }
-            await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext, resendRequest.Email);
+            await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext!, resendRequest.Email);
             return true;
         }
 
@@ -254,7 +254,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<InfoResponseDto> UpdateInfo(InfoRequestDto infoRequest)
         {
-            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext?.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
+            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
             {
                 throw new NotFoundException();
             }
@@ -275,7 +275,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
                 if (email != infoRequest.NewEmail)
                 {
-                    await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext, infoRequest.NewEmail, isChange: true);
+                    await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext!, infoRequest.NewEmail, isChange: true);
                 }
             }
             return await CreateInfoResponse(user, _userManager); ;
@@ -283,7 +283,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<TwoFactorResponseDto> UpdateTwoFactor(TwoFactorRequestDto tfaRequest)
         {
-            if (await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User) is not { } user)
+            if (await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User) is not { } user)
             {
                 throw new NotFoundException();
             }
@@ -341,7 +341,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             var response = new TwoFactorResponseDto
             {
                 SharedKey = key,
-                RecoveryCodes = recoveryCodes.ToList(),
+                RecoveryCodes = recoveryCodes?.ToList(),
                 RecoveryCodesLeft = recoveryCodes?.Length ?? await _userManager.CountRecoveryCodesAsync(user),
                 IsTwoFactorEnabled = await _userManager.GetTwoFactorEnabledAsync(user),
                 IsMachineRemembered = await _signInManager.IsTwoFactorClientRememberedAsync(user)
@@ -392,10 +392,6 @@ namespace CleanArchitecture.IdentityService.Api.Services
             string email,
             bool isChange = false)
         {
-            if (confirmEmailEndpointName is null)
-            {
-                throw new NotSupportedException("No email confirmation endpoint was registered!");
-            }
             var code = isChange ? await userManager.GenerateChangeEmailTokenAsync(user, email) : await userManager.GenerateEmailConfirmationTokenAsync(user);
             code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
             var userId = await userManager.GetUserIdAsync(user);

@@ -19,8 +19,8 @@ namespace AzureIdentityManagement.Infrastructure.BlobStorage
         public AzureBlobStorage(IConfiguration configuration)
         {
             _client = string.Equals(configuration.GetValue<string>("AzureBlobStorageAuthenticationMethod"), "managed-identity", StringComparison.OrdinalIgnoreCase)
-                ? new BlobServiceClient(new Uri(configuration.GetValue<string>("AzureBlobStorageServiceUri")), new DefaultAzureCredential())
-                : new BlobServiceClient(configuration.GetValue<string>("AzureBlobStorage"));
+                ? new BlobServiceClient(new Uri(configuration.GetValue<string>("AzureBlobStorageServiceUri") ?? throw new InvalidOperationException("Configuration key 'AzureBlobStorageServiceUri' is required.")), new DefaultAzureCredential())
+                : new BlobServiceClient(configuration.GetValue<string>("AzureBlobStorage") ?? throw new InvalidOperationException("Configuration key 'AzureBlobStorage' is required."));
         }
 
         public async Task<Uri> GetAsync(string containerName, string blobName, CancellationToken cancellationToken = default)

@@ -64,6 +64,11 @@ namespace TestMediator.WolverineEventing.Infrastructure.Configuration
         {
             var connectionString = configuration.GetConnectionString("DefaultConnection");
 
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                throw new InvalidOperationException("Connection string 'DefaultConnection' is required when Transactional Outbox is Durable.");
+            }
+
             opts.PersistMessagesWithSqlServer(connectionString);
             opts.UseEntityFrameworkCoreTransactions(TransactionMiddlewareMode.Lightweight);
             opts.Policies.AutoApplyTransactions();

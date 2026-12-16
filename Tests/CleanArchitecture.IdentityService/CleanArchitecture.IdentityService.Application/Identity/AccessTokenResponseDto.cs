@@ -16,14 +16,13 @@ namespace CleanArchitecture.IdentityService.Application.Identity
 
         public string TokenType { get; set; }
         public string AccessToken { get; set; }
-        public DateTime ExpiresIn { get; set; }
+        public long ExpiresIn { get; set; }
         public string RefreshToken { get; set; }
 
-        public static AccessTokenResponseDto Create(
-            string tokenType,
-            string accessToken,
-            DateTime expiresIn,
-            string refreshToken)
+        public static AccessTokenResponseDto Create(string tokenType,
+string accessToken,
+long expiresIn,
+string refreshToken)
         {
             return new AccessTokenResponseDto
             {

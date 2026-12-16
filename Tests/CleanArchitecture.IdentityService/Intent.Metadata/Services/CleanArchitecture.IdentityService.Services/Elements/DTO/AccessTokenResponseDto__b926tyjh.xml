@@ -114,11 +114,11 @@
     </childElement>
     <childElement id="289007f0-83bf-4fe2-a3e7-c807542df06a" type="DTO-Field" typeId="7baed1fd-469b-4980-8fd9-4cefb8331eb2">
       <name>ExpiresIn</name>
-      <display>ExpiresIn: datetime</display>
+      <display>ExpiresIn: long</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <typeReference id="6c4af241-042d-4653-a496-9f52f0f86f77">
-        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeId>33013006-E404-48C2-AC46-24EF5A5774FD</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
         <isCollection>false</isCollection>
