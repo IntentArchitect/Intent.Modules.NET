@@ -95,9 +95,7 @@ namespace CleanArchitecture.Comprehensive.HttpClients.Application.Implementation
                 Field1 = field1,
                 Field2 = field2
             }, cancellationToken);
-
-            // TODO: Implement return type mapping...
-            throw new NotImplementedException("Implement return type mapping...");
+            return result;
         }
     }
 }

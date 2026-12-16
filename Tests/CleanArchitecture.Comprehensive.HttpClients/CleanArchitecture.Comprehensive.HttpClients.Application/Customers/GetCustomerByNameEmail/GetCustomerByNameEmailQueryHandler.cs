@@ -29,9 +29,7 @@ namespace CleanArchitecture.Comprehensive.HttpClients.Application.Customers.GetC
                 Name = request.Name,
                 Email = request.Email
             }, cancellationToken);
-
-            // TODO: Implement return type mapping...
-            throw new NotImplementedException("Implement return type mapping...");
+            return result;
         }
     }
 }

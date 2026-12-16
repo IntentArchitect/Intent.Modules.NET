@@ -28,9 +28,7 @@ namespace CleanArchitecture.Comprehensive.HttpClients.Application.Customers.Call
                 Field2 = request.Field2,
                 Nested = request.Nested
             }, cancellationToken);
-
-            // TODO: Implement return type mapping...
-            throw new NotImplementedException("Implement return type mapping...");
+            return result;
         }
     }
 }
