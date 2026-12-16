@@ -235,10 +235,10 @@ and adds `: IFoo` to each implementer's generated type through factory extension
   guaranteed by Intent; removing a package reference an Implements needs makes the Software Factory
   fail with "Failed to find type-reference element" (added 2026-12-14 after a fresh-solution test
   hit it; the designer shows no error first).
-  - Internal gaps, not user-facing: `HomeDesigner.Eventing` is unreachable for now, because
-    Intent.Modelers.Types offers no Interface in an Eventing Package. `Implementers.ByElementType`
-    still maps `Page` and `Dialog` code-behind templates, but Intent.Modelers.Types gives neither an
-    Implements association, so those entries never match.
+  - Internal gap, not user-facing: `Implementers.ByElementType` still maps `Page` and `Dialog`
+    code-behind templates, but Intent.Modelers.Types gives neither an Implements association, so
+    those entries never match. (`HomeDesigner.Eventing` is reachable: an Interface can sit in an
+    Eventing Package's folders, and from Intent.Modelers.Types 1.0.0-pre.1 at its root, 2026-12-16.)
 
 - **Regression test app: `Tests/InterfaceModeling.Tests`** (user asked for a test app,
   2026-12-10). A Blazor Server app with Domain, Services with CQRS, Eventing contracts and a UI
