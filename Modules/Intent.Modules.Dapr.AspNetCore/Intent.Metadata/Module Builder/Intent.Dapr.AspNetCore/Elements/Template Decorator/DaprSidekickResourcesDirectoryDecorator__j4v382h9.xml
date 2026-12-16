@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bf2fc4e9-a05c-4348-b6ed-a93fe1204f46" type="Template Decorator" typeId="f0f46278-29ea-42bd-9206-0e7034f623bc">
+  <name>DaprSidekickResourcesDirectoryDecorator</name>
+  <display>DaprSidekickResourcesDirectoryDecorator: AppSettingsDecorator</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <typeReference id="8abf0b69-4f92-4c7b-9504-0dfb2533545a">
+    <typeId>e2ec6205-819b-4c6c-8bbd-b15dd573c525</typeId>
+    <isNavigable>true</isNavigable>
+    <isNullable>false</isNullable>
+    <isCollection>false</isCollection>
+    <isRequired>true</isRequired>
+    <typePackageName>Intent.VisualStudio.Projects</typePackageName>
+    <typePackageId>a0636ab7-d3a1-430b-9609-11a18aa3cc7f</typePackageId>
+    <stereotypes />
+    <genericTypeParameters />
+  </typeReference>
+  <isMapped>false</isMapped>
+  <parentFolderId>eeebdd4f-16e7-44c5-854e-a66217f01f20</parentFolderId>
+  <packageId>eeebdd4f-16e7-44c5-854e-a66217f01f20</packageId>
+  <packageName>Intent.Dapr.AspNetCore</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

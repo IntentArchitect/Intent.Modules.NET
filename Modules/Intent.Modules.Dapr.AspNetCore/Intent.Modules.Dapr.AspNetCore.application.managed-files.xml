@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="e9a258c4-0bf0-4ffc-b31c-0897e5076e02">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/DaprFactoryExtension.cs" deviationsHash="1EFDC946568EDE6FFFA29ED41847752BE528363566840B56ABE332CB56071FE6" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Decorators/DaprSidekickResourcesDirectoryDecorator.cs" deviationsHash="06724E14E162FCCB80227C778A53FDC9365704D25346481135E4B53DF072603D" templateId="Intent.ModuleBuilder.Templates.TemplateDecorator" />
+  <file path="Decorators/DaprSidekickResourcesDirectoryDecoratorRegistration.cs" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorRegistration" />
+  <file path="FactoryExtensions/DaprFactoryExtension.cs" deviationsHash="5FA1D6821352600F942B4926834017E3804762C08B10B7C5B1BAFC83DF7946ED" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Dapr.AspNetCore.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Dapr.AspNetCore.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />

@@ -1,3 +1,7 @@
+### Version 2.2.1
+
+- Fixed: Dapr Sidekick now loads the components in the app's `dapr/components` folder. The module used to write `DaprSidekick:Sidecar:ComponentsDirectory`, which Sidekick deprecates, so daprd loaded only the user-level `.dapr/components` folder. The setting is now `ResourcesDirectory`, and the next Software Factory run renames it in existing `appsettings.json` files that Intent generates, keeping its path.
+
 ### Version 2.2.0
 
 - Improvement: Updated NuGet package versions:

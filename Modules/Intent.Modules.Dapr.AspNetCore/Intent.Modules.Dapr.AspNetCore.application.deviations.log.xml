@@ -2,13 +2,22 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.TemplateDecorator#bf2fc4e9-a05c-4348-b6ed-a93fe1204f46</correlationId>
+      <path>Decorators/DaprSidekickResourcesDirectoryDecorator.cs</path>
+      <count>1</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-16T05:30:03.0214647Z</updatedAt>
+      <deviationsHash>06724E14E162FCCB80227C778A53FDC9365704D25346481135E4B53DF072603D</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#a1f4f7b9-47c9-4262-9c5f-a90d571f2ff6</correlationId>
       <path>FactoryExtensions/DaprFactoryExtension.cs</path>
       <count>1</count>
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-02T13:56:50.0065593Z</updatedAt>
-      <deviationsHash>1EFDC946568EDE6FFFA29ED41847752BE528363566840B56ABE332CB56071FE6</deviationsHash>
+      <updatedAt>2026-12-16T05:30:03.0216287Z</updatedAt>
+      <deviationsHash>5FA1D6821352600F942B4926834017E3804762C08B10B7C5B1BAFC83DF7946ED</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#d92b4e71-2a2f-4c68-9c62-dfec4210c457</correlationId>

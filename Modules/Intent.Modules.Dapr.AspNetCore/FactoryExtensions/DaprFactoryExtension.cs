@@ -31,7 +31,7 @@ namespace Intent.Modules.Dapr.AspNetCore.FactoryExtensions
                 Sidecar = new
                 {
                     AppId = application.GetDaprApplicationName(application.Id),
-                    ComponentsDirectory = "../dapr/components",
+                    ResourcesDirectory = "../dapr/components",
                     ConfigFile = "../dapr/config.yaml"
                 }
             }));
