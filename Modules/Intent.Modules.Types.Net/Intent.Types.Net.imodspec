@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Types.Net</id>
-  <version>1.0.0-pre.0</version>
+  <version>1.0.0-pre.1</version>
   <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
   <summary>C# code generation and designer validation for the Interface element of Intent.Modelers.Types.</summary>
   <description>C# code generation and designer validation for the Interface element of Intent.Modelers.Types.</description>

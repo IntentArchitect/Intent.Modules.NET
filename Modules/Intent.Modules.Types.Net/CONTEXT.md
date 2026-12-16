@@ -185,8 +185,17 @@ and adds `: IFoo` to each implementer's generated type through factory extension
   - It counts rows the way the sync does (`ifsRowKey`, 2026-12-11): a member that several interfaces
     declare with the same kind and name is satisfied by one copy tagged with any of them. Without
     that, the second interface's member always read as "not on the implementer yet", and syncing
-    could not clear it. Members of one row with different signatures stay silent, like any other
-    clash the sync leaves alone; the C# compiler reports them.
+    could not clear it.
+  - It warns about a type clash (user, 2026-12-16, D7): a member with a row's name and parameter
+    types but another type, or for an operation another return type. One case is an implementer's own
+    member, such as its own `CreatedBy: int` against `IAuditable.CreatedBy: string`. The other is two
+    interfaces declaring one row with different types, checked against the row's copy, or before a
+    sync against the row's first member. The generated code then won't build cleanly (CS0738, or a
+    nullability warning when only `?` differs), and the sync can't fix it: it leaves an own member
+    alone and copies one member per row. **The sync stays unchanged** (user: "Types.Net needs to add
+    a warning. Modelers.Types should not."), so the warning says to make the types match or rename one
+    of them. It runs after the duplicate check and before the out-of-date check, and an element still
+    gets one warning. Parameter names alone don't count, because C# compiles them.
 - **The C#-specific AI rules live here** (user, 2026-12-14). They sit on the Interface Element
   Extension in each designer (where `I{Name}` generates, Use Existing C# Interface, collection types)
   and on the Service extension («Synchronous» operations, `: IFoo` on the implementation class).
