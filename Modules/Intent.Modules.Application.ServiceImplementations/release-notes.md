@@ -1,3 +1,7 @@
+### Version 4.7.9
+
+- Fixed: Raised the `Intent.Application.Contracts` dependency from 5.1.3 to 5.1.7
+
 ### Version 4.7.8
 
 - Fixed: A Service Operation parameter or return type set to a Domain `Data Contract` (allowed since `Intent.Modelers.Services` 4.0.17) generated only the bare type name in the service implementation, without a `using`, so it didn't compile.

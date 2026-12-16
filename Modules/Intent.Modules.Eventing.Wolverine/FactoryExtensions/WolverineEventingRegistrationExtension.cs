@@ -735,6 +735,10 @@ namespace Intent.Modules.Eventing.Wolverine.FactoryExtensions
                 method.AddParameter("IConfiguration", "configuration");
 
                 method.AddStatement($$"""var connectionString = configuration.GetConnectionString("{{ctx.ConnectionStringName}}");""");
+                method.AddStatement(
+                    new CSharpIfStatement("string.IsNullOrEmpty(connectionString)")
+                        .AddStatement($$"""throw new InvalidOperationException("Connection string '{{ctx.ConnectionStringName}}' is required when Transactional Outbox is Durable.");"""),
+                    s => s.SeparatedFromPrevious());
 
                 var persistStatement = ctx.DatabaseProvider!.IsSqlServer()
                     ? "opts.PersistMessagesWithSqlServer(connectionString);"

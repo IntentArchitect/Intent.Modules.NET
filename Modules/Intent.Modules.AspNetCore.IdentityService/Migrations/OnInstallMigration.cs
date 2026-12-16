@@ -117,7 +117,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Migrations
                                         {
                                            CreateValidationsStereotype(false, false)
                                         }),
-                    CreateDtoField("ExpiresIn", "ExpiresIn: long", accessTokenResponseDtoId, package.Id, package.Name, DateTimeTypeReference(),
+                    CreateDtoField("ExpiresIn", "ExpiresIn: long", accessTokenResponseDtoId, package.Id, package.Name, LongTypeReference(),
                                         new List<StereotypePersistable>
                                         {
                                            CreateValidationsStereotype(false, false)
@@ -1294,10 +1294,10 @@ namespace Intent.Modules.AspNetCore.IdentityService.Migrations
             TypePackageId = "870ad967-cbd4-4ea9-b86d-9c3a5d55ea67"
         };
 
-        private static TypeReferencePersistable DateTimeTypeReference(bool isNullable = false) => new TypeReferencePersistable
+        private static TypeReferencePersistable LongTypeReference(bool isNullable = false) => new TypeReferencePersistable
         {
             Id = Guid.NewGuid().ToString(),
-            TypeId = "a4107c29-7851-4121-9416-cf1236908f1e",
+            TypeId = "33013006-E404-48C2-AC46-24EF5A5774FD",
             IsNavigable = true,
             IsNullable = isNullable,
             IsCollection = false,

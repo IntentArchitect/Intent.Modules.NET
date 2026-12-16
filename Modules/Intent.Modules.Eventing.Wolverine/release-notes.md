@@ -1,3 +1,9 @@
+### Version 1.0.3
+
+- Fixed: With Transactional Outbox set to Durable, the generated `WolverineConfiguration` no longer produces `CS8604` (possible null reference argument) in projects with nullable reference types enabled. A missing connection string now throws an `InvalidOperationException` naming it at startup, like the module's other required settings, instead of being passed to `PersistMessagesWithSqlServer`/`PersistMessagesWithPostgresql` as `null`.
+- Fixed: in an application that publishes no Wolverine messages and sends no Integration Commands, this module deliberately registers no `IMessageBus`, but several places still depended on it and failed at runtime with `Unable to resolve service for type '...IMessageBus'`. In such an application these now neither inject nor flush the bus.
+- Fixed: with Transactional Outbox set to Durable, FastEndpoints endpoints dispatching to a service contract no longer flush the message bus themselves. The flush happens in `SaveChanges`, as it already did for controllers.
+
 ### Version 1.0.2
 
 - Fixed: an application with `Intent.OpenTelemetry` installed and Capture Traces enabled failed to build (`CS1026: ) expected` and `CS1513: } expected` in `OpenTelemetryConfiguration.cs`). The `AddSource("Wolverine")` call this module adds to the tracing configuration ended in a semicolon inside the `WithTracing(...)` argument. It now ends without one, on its own line like the other instrumentation calls. If your application already generated the broken `OpenTelemetryConfiguration.cs`, delete that file once after upgrading and run the Software Factory again: regenerating over the broken file does not repair it.

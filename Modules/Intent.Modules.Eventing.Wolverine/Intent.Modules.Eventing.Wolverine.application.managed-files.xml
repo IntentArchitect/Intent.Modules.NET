@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="a996061a-83b6-4171-aa55-6f77d88a36ee">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/IntegrationCommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/MessageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/SubscribeIntegrationEventTargetEndModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="FactoryExtensions/WolverineEventingRegistrationExtension.cs" deviationsHash="FD3DC66BBA8379648907F8955EC0708B4CE1F773D7D7E3907249FC0A1AD53332" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/WolverineFinbuckleConfiguratorExtension.cs" deviationsHash="E35709048EBDAC68A1CE8C666B101E10D0144749CF99E4F8A91EBF27361263E0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/WolverineMessageBusInteropExtension.cs" deviationsHash="DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs" deviationsHash="FBC1D924AFC31C9A341AFF54DFF1378A07469737D925E200E530A3848AFE2508" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Api/IntegrationCommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="7f01ca8e-0e3c-4735-ae23-a45169f71625" />
+  <file path="Api/MessageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="cbe970af-5bad-4d92-a3ed-a24b9fdaa23e" />
+  <file path="Api/SubscribeIntegrationEventTargetEndModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="16fa2952-79e6-4150-b5ab-45aa4c106de4" />
+  <file path="FactoryExtensions/WolverineEventingRegistrationExtension.cs" deviationsHash="D5781207439470099420651EF449E068B6B7D01E80B8B3232B51D1A658B1ECE0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="2a4017ae-c90e-458e-ab77-342d36a450c0" />
+  <file path="FactoryExtensions/WolverineFinbuckleConfiguratorExtension.cs" deviationsHash="E35709048EBDAC68A1CE8C666B101E10D0144749CF99E4F8A91EBF27361263E0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="ef6ebd2c-9819-46a9-87c6-79bdedaffca9" />
+  <file path="FactoryExtensions/WolverineMessageBusInteropExtension.cs" deviationsHash="DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="fbce3e2d-4b6a-4a9d-8a17-1b235098a9cf" />
+  <file path="FactoryExtensions/WolverineTelemetryConfiguratorExtension.cs" deviationsHash="FBC1D924AFC31C9A341AFF54DFF1378A07469737D925E200E530A3848AFE2508" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="1d7c539a-1b3f-4440-adee-c0d75a8ea418" />
   <file path="Intent.Eventing.Wolverine.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Eventing.Wolverine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Eventing.Wolverine.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="869b2feb-3fec-4f92-92bb-4e8b8246bd59" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="7882d907-6087-482f-bfae-3292c31c2c96" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/WolverineCompositeConfiguration/WolverineCompositeConfigurationTemplatePartial.cs" deviationsHash="D883CE3FA2C958C1459B47C63539568AF179BA37185A85073CFFF8004C9A96F7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineCompositeConfiguration/WolverineCompositeConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/WolverineIntegrationEventMiddleware/WolverineIntegrationEventMiddlewareTemplatePartial.cs" deviationsHash="29FD55C71F60DD8B70AB9E93787FF4644ABCA992668A3E6C92E63D576EB9C33A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineIntegrationEventMiddleware/WolverineIntegrationEventMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/WolverineMessageBus/WolverineMessageBusTemplatePartial.cs" deviationsHash="76F30FE3BC99E63A96C422B1B25C83DEDD0ABD5069830ADE1DE020134BA41C9D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineMessageBus/WolverineMessageBusTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/WolverineTenantMiddleware/WolverineTenantMiddlewareTemplatePartial.cs" deviationsHash="B38D4FBB5BF4879DC34766B5932BADFFBB8F71196DFE91F2BDB45E90D50964F2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineTenantMiddleware/WolverineTenantMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/WolverineTenantStrategy/WolverineTenantStrategyTemplatePartial.cs" deviationsHash="7DBB920A22B14956369A1F933849930C76A1A7723B8CF4A416330EFD26C66C8D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineTenantStrategy/WolverineTenantStrategyTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/WolverineCompositeConfiguration/WolverineCompositeConfigurationTemplatePartial.cs" deviationsHash="D883CE3FA2C958C1459B47C63539568AF179BA37185A85073CFFF8004C9A96F7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="8ceb1781-c4df-414b-9bf3-1a5576aca5a9" />
+  <file path="Templates/WolverineCompositeConfiguration/WolverineCompositeConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="8ceb1781-c4df-414b-9bf3-1a5576aca5a9" />
+  <file path="Templates/WolverineIntegrationEventMiddleware/WolverineIntegrationEventMiddlewareTemplatePartial.cs" deviationsHash="29FD55C71F60DD8B70AB9E93787FF4644ABCA992668A3E6C92E63D576EB9C33A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="ec0c74c6-5d8e-4e4c-8d61-e1ff09a9bb5d" />
+  <file path="Templates/WolverineIntegrationEventMiddleware/WolverineIntegrationEventMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="ec0c74c6-5d8e-4e4c-8d61-e1ff09a9bb5d" />
+  <file path="Templates/WolverineMessageBus/WolverineMessageBusTemplatePartial.cs" deviationsHash="76F30FE3BC99E63A96C422B1B25C83DEDD0ABD5069830ADE1DE020134BA41C9D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="9ed994d3-5235-4bd4-b1a8-4a93ca1ce76c" />
+  <file path="Templates/WolverineMessageBus/WolverineMessageBusTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="9ed994d3-5235-4bd4-b1a8-4a93ca1ce76c" />
+  <file path="Templates/WolverineTenantMiddleware/WolverineTenantMiddlewareTemplatePartial.cs" deviationsHash="B38D4FBB5BF4879DC34766B5932BADFFBB8F71196DFE91F2BDB45E90D50964F2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="4cadbcd8-3759-4f6f-85ca-8f8cddbc6096" />
+  <file path="Templates/WolverineTenantMiddleware/WolverineTenantMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="4cadbcd8-3759-4f6f-85ca-8f8cddbc6096" />
+  <file path="Templates/WolverineTenantStrategy/WolverineTenantStrategyTemplatePartial.cs" deviationsHash="7DBB920A22B14956369A1F933849930C76A1A7723B8CF4A416330EFD26C66C8D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e5d7825b-b728-40fa-8ef0-69c9548cf9f7" />
+  <file path="Templates/WolverineTenantStrategy/WolverineTenantStrategyTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e5d7825b-b728-40fa-8ef0-69c9548cf9f7" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

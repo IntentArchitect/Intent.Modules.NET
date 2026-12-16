@@ -1,3 +1,12 @@
+### Version 2.0.0
+
+- Breaking: `AccessTokenResponseDto.ExpiresIn`, returned by `Login` and `Refresh`, is now the access token's lifetime in seconds (`long`). It was the absolute UTC expiry time (`DateTime`). This matches OAuth 2.0's `expires_in` and ASP.NET Core Identity's `/login` response, and is what the Intent Angular authentication client expects. A migration changes the field's type in your Services designer automatically. Update any client that reads `expiresIn` as a timestamp: compute the expiry as the current time plus `expiresIn` seconds, or read the JWT's `exp` claim.
+- Fixed: Generated code now compiles without nullable warnings in projects with nullable reference types enabled, so it builds when warnings are treated as errors:
+  - `EmailSenderOptions` no longer produces `CS8618`: its string properties are initialized to `string.Empty`.
+  - `IdentityServiceManager` no longer produces `CS8602`, `CS8604` or `CS8519`.
+- Fixed: Declared the missing dependency on `Intent.Application.ServiceImplementations` (4.7.9 or later, which brings a matching `Intent.Application.Contracts`). The module completes the generated identity service implementation, so without that module the Software Factory failed with a `NullReferenceException`.
+- Fixed: `IdentityServiceManager.UpdateTwoFactor` threw `ArgumentNullException` when recovery codes were not regenerated. `RecoveryCodes` is now `null` in that case.
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

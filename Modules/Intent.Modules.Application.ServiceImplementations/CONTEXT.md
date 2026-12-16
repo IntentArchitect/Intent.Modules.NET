@@ -47,6 +47,12 @@ into dispatchers to per-operation handler classes.
   `Handle` bodies). Adding another module that implements service operation bodies? Add its id to
   `OperationBodyModeExtensions.CrudImplementationModuleIds`. Otherwise its operations will be generated
   `Body = Mode.Ignore` in apps without Conventions.CRUD, and Ignore is sticky.
+- **Intent.Application.Contracts** — generates the service interface this module implements, so the two ship
+  as pairs: 4.7.5 ↔ 5.1.6 (template classifications) and 4.7.8 ↔ 5.1.7 (Domain `Data Contract` types get a
+  `using`). The `.imodspec` dependency is hand-maintained and was left at 5.1.3 until 4.7.9, so an app could get
+  this module's half of a fix without Contracts' half. When a change lands in both, raise this floor to the
+  Contracts version it shipped with. The `.csproj` `ProjectReference` to Contracts means this module always
+  builds against the current Contracts source.
 - **Intent.Application.ServiceCallHandlers** — calls `GetOperationMethodIntentManagedAttribute` (added in
   4.7.6), so its dependency floor on this module is 4.7.6. Its `ServiceImplementationExtension` forces
   `WithBodyFully()` on the dispatcher method, overriding whatever this module set.

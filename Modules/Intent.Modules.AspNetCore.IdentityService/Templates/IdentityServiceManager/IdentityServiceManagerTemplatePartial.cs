@@ -163,7 +163,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                     {
                         m.Async();
 
-                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext?.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddReturn("await CreateInfoResponse(user, _userManager);");
                     });
@@ -211,12 +211,12 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             i.AddStatement("claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));");
                         });
 
-                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName, claims);");
+                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, claims);");
 
                         var hasRefreshToken = ExecutionContext.MetadataManager.IdentityClassHasRefreshToken(ExecutionContext.GetApplicationConfig().Id);
                         if (hasRefreshToken)
                         {
-                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName);");
+                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);");
                             m.AddStatement("user.RefreshToken = refreshToken.Token;");
                             m.AddStatement("user.RefreshTokenExpired = refreshToken.Expiry;");
                             m.AddStatement("await _userManager.UpdateAsync(user);");
@@ -225,7 +225,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddObjectInitializerBlock("var response = new AccessTokenResponseDto", c =>
                         {
                             c.AddInitStatement("AccessToken", "token.Token");
-                            c.AddInitStatement("ExpiresIn", "token.Expiry");
+                            c.AddInitStatement("ExpiresIn", "(long)(token.Expiry - DateTime.UtcNow).TotalSeconds");
                             if (hasRefreshToken)
                             {
                                 c.AddInitStatement("RefreshToken", "refreshToken.Token");
@@ -265,11 +265,11 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             i.AddStatement("claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));");
                         });
 
-                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName, claims);");
+                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, claims);");
                         
                         if (hasRefreshToken)
                         {
-                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName);");
+                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);");
                             m.AddStatement("user.RefreshToken = refreshToken.Token;");
                             m.AddStatement("user.RefreshTokenExpired = refreshToken.Expiry;");
                             m.AddStatement("await _userManager.UpdateAsync(user);");
@@ -278,7 +278,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddObjectInitializerBlock("var response = new AccessTokenResponseDto", c =>
                         {
                             c.AddInitStatement("AccessToken", "token.Token");
-                            c.AddInitStatement("ExpiresIn", "token.Expiry");
+                            c.AddInitStatement("ExpiresIn", "(long)(token.Expiry - DateTime.UtcNow).TotalSeconds");
                             if (hasRefreshToken)
                             {
                                 c.AddInitStatement("RefreshToken", "refreshToken.Token");
@@ -309,7 +309,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
 
                         if (ExecutionContext.Settings.GetIdentityServiceSettings().RequiresConfirmedAccount())
                         {
-                            m.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext, email);");
+                            m.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext!,email);");
                         }
                     });
 
@@ -320,7 +320,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
 
                         m.AddIfStatement("await _userManager.FindByEmailAsync(resendRequest.Email) is not { } user", i => i.AddReturn("false"));
 
-                        m.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext, resendRequest.Email);");
+                        m.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext!,resendRequest.Email);");
                         m.AddReturn("true");
                     });
 
@@ -350,7 +350,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.Async();
                         m.AddParameter("InfoRequestDto", "infoRequest");
 
-                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext?.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddIfStatement("!string.IsNullOrEmpty(infoRequest.NewPassword)", i =>
                         {
@@ -362,7 +362,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         {
                             i.AddStatement("var email = await _userManager.GetEmailAsync(user);");
 
-                            i.AddIfStatement("email != infoRequest.NewEmail", iIf => iIf.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext, infoRequest.NewEmail, isChange: true);"));
+                            i.AddIfStatement("email != infoRequest.NewEmail", iIf => iIf.AddStatement("await SendConfirmationEmailAsync(user, _userManager, _httpContextAccessor.HttpContext!,infoRequest.NewEmail, isChange: true);"));
                         });
 
                         m.AddReturn("await CreateInfoResponse(user, _userManager);");
@@ -373,7 +373,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.Async();
                         m.AddParameter("TwoFactorRequestDto", "tfaRequest");
 
-                        m.AddIfStatement("await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddIfStatement("tfaRequest.Enable == true", i =>
                         {
@@ -412,7 +412,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddObjectInitializerBlock("var response = new TwoFactorResponseDto", c =>
                         {
                             c.AddInitStatement("SharedKey ", "key");
-                            c.AddInitStatement("RecoveryCodes", "recoveryCodes.ToList()");
+                            c.AddInitStatement("RecoveryCodes", "recoveryCodes?.ToList()");
                             c.AddInitStatement("RecoveryCodesLeft", "recoveryCodes?.Length ?? await _userManager.CountRecoveryCodesAsync(user)");
                             c.AddInitStatement("IsTwoFactorEnabled ", "await _userManager.GetTwoFactorEnabledAsync(user)");
                             c.AddInitStatement("IsMachineRemembered ", "await _signInManager.IsTwoFactorClientRememberedAsync(user)");
@@ -492,8 +492,6 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         c.AddParameter("HttpContext ", "context");
                         c.AddParameter("string", "email");
                         c.AddParameter("bool", "isChange = false");
-
-                        c.AddIfStatement("confirmEmailEndpointName is null", i => i.AddStatement("throw new NotSupportedException(\"No email confirmation endpoint was registered!\");"));
 
                         c.AddStatement("var code = isChange ? await userManager.GenerateChangeEmailTokenAsync(user, email) : await userManager.GenerateEmailConfirmationTokenAsync(user);");
                         c.AddStatement("code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));");

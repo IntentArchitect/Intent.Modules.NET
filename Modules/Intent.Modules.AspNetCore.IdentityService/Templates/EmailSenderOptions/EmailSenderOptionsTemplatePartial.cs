@@ -25,15 +25,19 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.EmailSenderOptions
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
         public EmailSenderOptionsTemplate(IOutputTarget outputTarget, object model = null) : base(TemplateId, outputTarget, model)
         {
+            // Populated by the configuration binder, so the string properties get an initializer to avoid CS8618
+            // in nullable-enabled projects (an error when warnings are treated as errors).
+            void AddStringProperty(CSharpClass @class, string name) => @class.AddProperty("string", name, property => property.WithInitialValue("string.Empty"));
+
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .AddClass($"EmailSenderOptions", @class =>
                 {
-                    @class.AddProperty("string", "SmtpHost");
+                    AddStringProperty(@class, "SmtpHost");
                     @class.AddProperty("int", "SmtpPort");
-                    @class.AddProperty("string", "SenderEmail");
-                    @class.AddProperty("string", "SenderName");
-                    @class.AddProperty("string", "Username");
-                    @class.AddProperty("string", "Password");
+                    AddStringProperty(@class, "SenderEmail");
+                    AddStringProperty(@class, "SenderName");
+                    AddStringProperty(@class, "Username");
+                    AddStringProperty(@class, "Password");
                     @class.AddProperty("bool", "UseSsl");
                 });
         }

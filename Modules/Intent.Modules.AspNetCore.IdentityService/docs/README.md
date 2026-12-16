@@ -40,7 +40,7 @@ A Bearer access token
 
 A Refresh token
 
-Expiry information for both tokens
+`ExpiresIn`: the access token's lifetime in seconds, as in OAuth 2.0's `expires_in`. Clients compute the expiry as the current time plus this value.
 
 ## Integrated with ASP.NET Core Identity
 The module leverages UserManager, SignInManager, and RoleManager to perform operations securely using the built-in Identity framework.

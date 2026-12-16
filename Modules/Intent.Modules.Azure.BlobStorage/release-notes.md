@@ -1,3 +1,7 @@
+### Version 3.6.1
+
+- Fixed: The generated `AzureBlobStorage` no longer produces `CS8604` (possible null reference argument) in projects with nullable reference types enabled. The `AzureBlobStorageServiceUri` and `AzureBlobStorage` settings are now checked when the client is created, and a missing one throws an `InvalidOperationException` naming the key, instead of a `NullReferenceException` or `ArgumentNullException` from the Azure SDK.
+
 ### Version 3.6.0
 
 - Improvement: Updated NuGet package versions:

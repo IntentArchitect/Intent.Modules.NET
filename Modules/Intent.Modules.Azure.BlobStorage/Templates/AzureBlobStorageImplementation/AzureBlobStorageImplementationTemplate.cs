@@ -118,8 +118,8 @@ namespace ");
             
             #line 41 ""
             this.Write(@"            _client = string.Equals(configuration.GetValue<string>(""AzureBlobStorageAuthenticationMethod""), ""managed-identity"", StringComparison.OrdinalIgnoreCase)
-                ? new BlobServiceClient(new Uri(configuration.GetValue<string>(""AzureBlobStorageServiceUri"")), new DefaultAzureCredential())
-                : new BlobServiceClient(configuration.GetValue<string>(""AzureBlobStorage""));
+                ? new BlobServiceClient(new Uri(configuration.GetValue<string>(""AzureBlobStorageServiceUri"") ?? throw new InvalidOperationException(""Configuration key 'AzureBlobStorageServiceUri' is required."")), new DefaultAzureCredential())
+                : new BlobServiceClient(configuration.GetValue<string>(""AzureBlobStorage"") ?? throw new InvalidOperationException(""Configuration key 'AzureBlobStorage' is required.""));
 ");
             
             #line default
@@ -133,7 +133,7 @@ namespace ");
             
             #line 45 ""
             this.Write("            _client = new BlobServiceClient(new Uri(configuration.GetValue<string" +
-                    ">(\"AzureBlobStorageServiceUri\")), new DefaultAzureCredential());\r\n");
+                    ">(\"AzureBlobStorageServiceUri\") ?? throw new InvalidOperationException(\"Configuration key 'AzureBlobStorageServiceUri' is required.\")), new DefaultAzureCredential());\r\n");
             
             #line default
             #line hidden
@@ -146,7 +146,7 @@ namespace ");
             
             #line 47 ""
             this.Write("            _client = new BlobServiceClient(configuration.GetValue<string>(\"Azure" +
-                    "BlobStorage\"));\r\n");
+                    "BlobStorage\") ?? throw new InvalidOperationException(\"Configuration key 'AzureBlobStorage' is required.\"));\r\n");
             
             #line default
             #line hidden

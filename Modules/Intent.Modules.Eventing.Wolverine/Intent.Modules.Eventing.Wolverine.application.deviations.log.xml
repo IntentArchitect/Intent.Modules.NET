@@ -5,13 +5,10 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#2a4017ae-c90e-458e-ab77-342d36a450c0</correlationId>
       <path>FactoryExtensions/WolverineEventingRegistrationExtension.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-11-16T20:20:58.7799707Z</updatedAt>
-      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>JP Seini</approvedByDisplayName>
-      <approvedAt>2026-12-02T18:14:55.1510727Z</approvedAt>
-      <deviationsHash>FD3DC66BBA8379648907F8955EC0708B4CE1F773D7D7E3907249FC0A1AD53332</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-15T12:59:09.0896119Z</updatedAt>
+      <deviationsHash>D5781207439470099420651EF449E068B6B7D01E80B8B3232B51D1A658B1ECE0</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#ef6ebd2c-9819-46a9-87c6-79bdedaffca9</correlationId>
@@ -24,18 +21,6 @@
       <approvedByDisplayName>Dandre Jansen van Vuuren</approvedByDisplayName>
       <approvedAt>2026-08-31T20:18:22.8447896Z</approvedAt>
       <deviationsHash>E35709048EBDAC68A1CE8C666B101E10D0144749CF99E4F8A91EBF27361263E0</deviationsHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#fbce3e2d-4b6a-4a9d-8a17-1b235098a9cf</correlationId>
-      <path>FactoryExtensions/WolverineMessageBusInteropExtension.cs</path>
-      <count>1</count>
-      <updatedByAccountName>dandrejvv@gmail.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-15T14:24:31.6845091Z</updatedAt>
-      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>JP Seini</approvedByDisplayName>
-      <approvedAt>2026-12-02T18:15:01.872928Z</approvedAt>
-      <deviationsHash>DC42BFEEDC0162E146D4A264DE4EFBB412C5FF04142D38445351BA416A09AA01</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#1d7c539a-1b3f-4440-adee-c0d75a8ea418</correlationId>
