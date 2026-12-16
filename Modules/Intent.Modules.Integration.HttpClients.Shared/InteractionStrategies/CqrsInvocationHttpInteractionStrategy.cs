@@ -57,10 +57,10 @@ internal class CqrsInvocationHttpInteractionStrategy : IInteractionStrategy
 
             var serviceField = @class.InjectService(template.GetTypeName(serviceInterfaceTemplate));
             var invocation = new CSharpInvocationStatement($"await {serviceField}.{methodToInvoke.Name}");
+            var csharpMapping = method.GetMappingManager();
 
             if (cqrsFieldCount > 0)
             {
-                var csharpMapping = method.GetMappingManager();
                 csharpMapping.AddMappingResolver(new SingleParameterRequestMappingTypeResolver(template), priority: -10);
                 csharpMapping.AddMappingResolver(new MultiParameterRequestMappingTypeResolver(template), priority: -9);
                 var creationExpression = csharpMapping.GenerateCreationStatement(interaction.Mappings.First());
@@ -75,9 +75,17 @@ internal class CqrsInvocationHttpInteractionStrategy : IInteractionStrategy
                 invocation.AddArgument("cancellationToken");
             }
 
-            CSharpStatement statement = cqrsElement.TypeReference?.Element != null
-                ? new CSharpAssignmentStatement($"var {interaction.Name.ToLocalVariableName()}", invocation)
-                : invocation;
+            CSharpStatement statement = invocation;
+            if (cqrsElement.TypeReference?.Element is IElement returnType)
+            {
+                var variableName = interaction.Name.ToLocalVariableName();
+                csharpMapping.SetFromReplacement(interaction, variableName);
+                csharpMapping.SetToReplacement(interaction, variableName);
+                statement = new CSharpAssignmentStatement($"var {variableName}", invocation);
+
+                // Lets the handler return the result, or map it, like other invocation strategies do
+                method.TrackedEntities().Add(interaction.Id, new EntityDetails(returnType, variableName, null, false, null, cqrsElement.TypeReference.IsCollection));
+            }
 
             method.AddStatement(ExecutionPhases.BusinessLogic, statement);
         }

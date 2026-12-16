@@ -1,3 +1,7 @@
+### Version 6.3.1
+
+- Fixed: A Perform Invocation to a Command or Query in another application, called through its HTTP proxy, now returns the result. The handler used to get `// TODO: Implement return type mapping...` and a `NotImplementedException` instead.
+
 ### Version 6.3.0
 
 - New Feature: Service proxies call `QUERY` operations with the HTTP `QUERY` method and send the body as JSON.

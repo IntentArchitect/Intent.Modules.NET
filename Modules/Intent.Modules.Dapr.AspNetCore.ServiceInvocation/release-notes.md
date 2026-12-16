@@ -1,3 +1,7 @@
+### Version 2.4.2
+
+- Fixed: A Perform Invocation to a Command or Query in another application, called through its HTTP proxy, now returns the result. The handler used to get `// TODO: Implement return type mapping...` and a `NotImplementedException` instead.
+
 ### Version 2.4.1
 
 - Improvement: Removed the unused registration for the deprecated `IdentityModel.AspNetCore` NuGet package. No generated project referenced it.
