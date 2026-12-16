@@ -288,6 +288,12 @@ internal sealed class Links : IClaimReader
         }
 
         var calls = methods.SelectMany(x => x.Calls).ToList();
+        // A Show Dialog or Navigation from the component as a whole is made by whatever it does, its View Models included.
+        if (source == component && context.Kind is "intent.opens" or "intent.navigates")
+        {
+            calls.AddRange(OwnedScope.Of(context, component).SelectMany(x => context.Code.MembersOf(x.Type).Where(m => m.Kind == "method")).SelectMany(m => m.Calls));
+        }
+
         var markup = context.Code.MarkupOf(type).ToList();
         var used = context.TypeOf(target);
         return context.Kind switch

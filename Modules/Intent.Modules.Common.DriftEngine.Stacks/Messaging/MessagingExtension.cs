@@ -76,7 +76,7 @@ internal sealed class MessageLinkSource : IClaimSource
     }
 
     /// <summary>A handler's subscriptions: the target ends of its own associations, which a publish or send may start from.</summary>
-    private static IEnumerable<IElement> Subscriptions(IElement element) =>
+    internal static IEnumerable<IElement> Subscriptions(IElement element) =>
         (element.AssociatedElements ?? []).Where(x => x.Association?.TargetEnd?.Id == x.Id);
 
     /// <summary>The source's existence claim, which locates the code it runs; a handler is found by what it takes instead.</summary>
@@ -104,7 +104,8 @@ internal static class Subscription
 /// subscription to this application's own message gives none, as the message is its own type. The types such a message
 /// carries through its fields (its Eventing DTOs, and theirs in turn) are deserialised into copies too, which only the
 /// message's copy names, so each is a <c>message.copy</c> claim of its own, on the first subscription whose message carries
-/// it, keyed by the type's name (<see cref="CarriedType"/>).
+/// it, keyed by the type's name (<see cref="CarriedType"/>). A send or publish of another application's message is one too,
+/// on its first link: the sender's code may hold a copy of its own (an IPC request class the receiver also declares).
 /// </summary>
 internal sealed class SubscribedCopySource : IClaimSource
 {
@@ -145,6 +146,26 @@ internal sealed class SubscribedCopySource : IClaimSource
                     {
                         entry.Subscriptions.Add(link.End);
                     }
+                }
+            }
+        }
+
+        // What it sends or publishes of another application's, once per message, from operations, commands and subscriptions alike.
+        var sent = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var kind in MessageLink.All.Where(x => x.Designer == Subscription.Designer))
+        {
+            foreach (var source in model.Elements(Subscription.Designer).SelectMany(x => new[] { x }.Concat(MessageLinkSource.Subscriptions(x))))
+            {
+                foreach (var link in model.Links(source, kind.Association).Where(x => !own.Contains(x.Target.Id) && sent.Add(x.Target.Id)))
+                {
+                    yield return new ClaimSpec
+                    {
+                        Designer = Subscription.Designer,
+                        Element = link.End,
+                        Kind = "message.copy",
+                        Expected = "present",
+                        Source = $"its {kind.Link} link"
+                    };
                 }
             }
         }
@@ -302,6 +323,12 @@ internal sealed class MessageCopyReader : IClaimReader
             return Subscribed(context, subscribed);
         }
 
+        if (context.Element is IAssociationEnd { TypeReference.Element: IElement message } sending
+            && MessageLink.All.Any(x => x.Association == sending.Association?.SpecializationType))
+        {
+            return Sent(context, message);
+        }
+
         if (context.Element is not IAssociationEnd { TypeReference.Element: IElement published } || context.Located<TypeNode>() is not { } copy)
         {
             return null;
@@ -378,6 +405,39 @@ internal sealed class MessageCopyReader : IClaimReader
             return ClaimReading.CantVerify("blocked", $"`{handler.Name}` takes no type of the code named `{message.Name}`, so there is no copy to read.");
         }
 
+        var problems = Problems(context, copy, message);
+        return problems.Count == 0
+            ? ClaimReading.Compared("present", copy.At, true)
+            : ClaimReading.Compared("absent", copy.At, false,
+                $"`{copy.Name}` ({copy.At.File}) is `{handler.Name}`'s copy of `{message.Name}`, which it subscribes to from another application, but {string.Join("; ", problems)}. Make the copy's properties those of the message, or model what the message sends.");
+    }
+
+    /// <summary>
+    /// A send or publish of another application's message: the code's own type of the message's name is the sender's copy (an
+    /// IPC request class the receiver also declares), read against the message's modelled properties as a subscriber's copy
+    /// is. It may leave properties out, which it then doesn't send. Code with no type of the name sends the message's own type,
+    /// a library's, so there is no copy to read; of several, which one is sent isn't known.
+    /// </summary>
+    private static ClaimReading Sent(ClaimContext context, IElement message)
+    {
+        var copies = context.Code.TypesNamed(MessageCode.NamesOf(context.Model, message)).Where(x => x.Kind is not ("module" or "enum")).ToList();
+        if (copies is not [var copy])
+        {
+            return ClaimReading.CantVerify("blocked", copies.Count == 0
+                ? $"The code declares no type named `{message.Name}`: it sends the message's own type, so there is no copy to read."
+                : $"{copies.Count} types of the code are named `{message.Name}`, so which one it sends isn't known.");
+        }
+
+        var problems = Problems(context, copy, message);
+        return problems.Count == 0
+            ? ClaimReading.Compared("present", copy.At, true)
+            : ClaimReading.Compared("absent", copy.At, false,
+                $"`{copy.Name}` ({copy.At.File}) is this application's copy of `{message.Name}`, which it sends to another application, but {string.Join("; ", problems)}. Make the copy's properties those of the message, or model what the message carries.");
+    }
+
+    /// <summary>What in a copy's own public properties isn't among the message's modelled ones, or is typed differently.</summary>
+    private static List<string> Problems(ClaimContext context, TypeNode copy, IElement message)
+    {
         var modelled = CarriedType.Fields(message)
             .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
@@ -398,10 +458,7 @@ internal sealed class MessageCopyReader : IClaimReader
             }
         }
 
-        return problems.Count == 0
-            ? ClaimReading.Compared("present", copy.At, true)
-            : ClaimReading.Compared("absent", copy.At, false,
-                $"`{copy.Name}` ({copy.At.File}) is `{handler.Name}`'s copy of `{message.Name}`, which it subscribes to from another application, but {string.Join("; ", problems)}. Make the copy's properties those of the message, or model what the message sends.");
+        return problems;
     }
 
     /// <summary>
@@ -943,10 +1000,43 @@ internal static class MessageCode
     /// A method that makes the message from what it receives, by a call given it as a type argument: a deserializer's
     /// (<c>JsonConvert.DeserializeObject&lt;ApplicationPack&gt;(json)</c>, <c>args.Message.Body.ToObjectFromJson&lt;T&gt;()</c>), as a
     /// queue consumer that the framework hands only the raw message does; or one whose result the code declares as the message
-    /// (a service worker's push handler: <c>const payload: PushPayload = event.data!.json()</c>).
+    /// (a service worker's push handler: <c>const payload: PushPayload = event.data!.json()</c>). A call handed the message's
+    /// class as a value (<see cref="ClassNamed"/>) names it as a type argument does: an event aggregator's
+    /// <c>hub.subscribe(PlaceOrder, () =&gt; ...)</c> in TypeScript or Python, Java's <c>bus.subscribe(PlaceOrder.class, ...)</c>,
+    /// C#'s <c>Subscribe(typeof(PlaceOrder), ...)</c>.
     /// </summary>
     public static bool Makes(MemberNode member, Func<TypeRefNode, bool> isMessage) =>
-        member.Kind is "method" or "constructor" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared));
+        member.Kind is "method" or "constructor" && member.Calls.Any(c => c.TypeArguments.Any(isMessage) || c.Declared is { } declared && isMessage(declared)
+            || c.Arguments.Any(a => ClassNamed(a) is { } named && isMessage(named)));
+
+    /// <summary>
+    /// The class a value names as a value, not an instance of it: C#'s <c>typeof(PlaceOrder)</c> and Java's
+    /// <c>PlaceOrder.class</c> (their readers' type literal), TypeScript's and Python's bare <c>PlaceOrder</c> or
+    /// <c>Events.PlaceOrder</c>. Null for anything else, a local, parameter, other literal, call or lambda included.
+    /// </summary>
+    private static TypeRefNode? ClassNamed(ValueNode value)
+    {
+        if (value.Literal is { Kind: "type", Type: { } type })
+        {
+            return type;
+        }
+
+        if (value.Literal is not null || value.Call is not null || value.Function is not null || value.Local is not null || value.Parameter is not null
+            || value.Creations.Count > 0)
+        {
+            return null;
+        }
+
+        var text = value.Text;
+        var parts = text.Split('.');
+        if (parts.Any(x => x.Length == 0 || !(char.IsLetter(x[0]) || x[0] is '_' or '$') || !x.All(c => char.IsLetterOrDigit(c) || c is '_' or '$'))
+            || !char.IsUpper(parts[^1][0]))
+        {
+            return null;
+        }
+
+        return new TypeRefNode { Text = text, Name = parts[^1], QualifiedName = text };
+    }
 
     /// <summary>
     /// Each member's type: the first in the graph whose members include it, by the record's equality as a list's

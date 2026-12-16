@@ -437,6 +437,209 @@ public class OrderQueueConsumer
 }
 ```
 
+## typescript-subscribed-by-handing-the-hub-its-class
+
+A TypeScript consumer subscribes in its constructor by handing its hub the message's class and a handler that takes nothing (`hub.subscribe(PlaceOrder, () => this.relay())`), as an event aggregator's subscribe does. The class handed over names the message as a type argument does, so the constructor is the subscription's code and the handler's send is read from the method it calls.
+
+```json case
+{ "phase": 4, "base": "queue-consumer-makes-message-from-body", "without": ["src/Shop.Worker/Handlers/OrderQueueConsumer.cs", "src/Shop.Worker/Messages/OrderRelay.cs", "src/Shop.Data/OrderData.cs"], "kinds": ["subscription.handler", "intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "typescript" }
+```
+
+```typescript file src/Shop.Worker/Handlers/OrderQueueConsumer.ts
+import { PlaceOrder } from "../Messages/PlaceOrder";
+import { OrderRelay } from "../Messages/OrderRelay";
+
+export interface MessageHub {
+    subscribe<T>(type: new (...args: any[]) => T, handler: (message: T) => void): () => void;
+    send(message: object): void;
+}
+
+export class OrderQueueConsumer {
+    constructor(private readonly hub: MessageHub) {
+        hub.subscribe(PlaceOrder, () => this.relay());
+    }
+
+    private relay(): void {
+        this.hub.send(new OrderRelay());
+    }
+}
+```
+
+```typescript file src/Shop.Worker/Messages/PlaceOrder.ts
+export class PlaceOrder {
+    eventIdentifier = "PlaceOrder";
+    orderId: string;
+}
+```
+
+```typescript file src/Shop.Worker/Messages/OrderRelay.ts
+export class OrderRelay {
+    eventIdentifier = "OrderRelay";
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "consumer-subscribes-place-order", "outcome": "verified", "expected": "present", "actual": "present" },
+    { "kind": "intent.sends", "element": "subscription-sends-relay", "outcome": "verified", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.sends", "count": 0 },
+    { "rule": "claim/subscription.handler", "count": 0 }
+  ]
+}
+```
+
+## csharp-subscribed-by-handing-the-hub-its-type
+
+The C# consumer hands its hub the message's `Type` in its constructor (`hub.Subscribe(typeof(PlaceOrder), _ => ...)`) rather than a type argument: the same subscription, read the same way.
+
+```json case
+{ "phase": 4, "base": "queue-consumer-makes-message-from-body", "kinds": ["subscription.handler", "intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Worker/Handlers/OrderQueueConsumer.cs
+using Shop.Worker.Messages;
+
+namespace Shop.Worker.Handlers;
+
+public class OrderQueueConsumer
+{
+    private readonly IRelaySender _sender;
+
+    public OrderQueueConsumer(IMessageHub hub, IRelaySender sender)
+    {
+        _sender = sender;
+        hub.Subscribe(typeof(Shop.Contracts.Pricing.PlaceOrder), _ => _sender.Send(new OrderRelay()));
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "consumer-subscribes-place-order", "outcome": "verified", "expected": "present", "actual": "present" },
+    { "kind": "intent.sends", "element": "subscription-sends-relay", "outcome": "verified", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.sends", "count": 0 },
+    { "rule": "claim/subscription.handler", "count": 0 }
+  ]
+}
+```
+
+## java-subscribed-by-handing-the-hub-its-class
+
+The Java consumer hands its hub the message's class in its constructor (`hub.subscribe(PlaceOrder.class, message -> relay())`): the same subscription, read the same way.
+
+```json case
+{ "phase": 4, "base": "queue-consumer-makes-message-from-body", "without": ["src/Shop.Worker/Handlers/OrderQueueConsumer.cs", "src/Shop.Worker/Messages/OrderRelay.cs", "src/Shop.Data/OrderData.cs"], "kinds": ["subscription.handler", "intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "java" }
+```
+
+```java file src/main/java/shop/worker/handlers/OrderQueueConsumer.java
+package shop.worker.handlers;
+
+import shop.worker.messages.MessageHub;
+import shop.worker.messages.OrderRelay;
+import shop.worker.messages.PlaceOrder;
+
+public class OrderQueueConsumer {
+    private final MessageHub hub;
+
+    public OrderQueueConsumer(MessageHub hub) {
+        this.hub = hub;
+        hub.subscribe(PlaceOrder.class, message -> relay());
+    }
+
+    private void relay() {
+        hub.send(new OrderRelay());
+    }
+}
+```
+
+```java file src/main/java/shop/worker/messages/PlaceOrder.java
+package shop.worker.messages;
+
+public class PlaceOrder {
+    public String orderId;
+}
+```
+
+```java file src/main/java/shop/worker/messages/OrderRelay.java
+package shop.worker.messages;
+
+public class OrderRelay {
+}
+```
+
+```java file src/main/java/shop/worker/messages/MessageHub.java
+package shop.worker.messages;
+
+import java.util.function.Consumer;
+
+public interface MessageHub {
+    <T> void subscribe(Class<T> type, Consumer<T> handler);
+    void send(Object message);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "consumer-subscribes-place-order", "outcome": "verified", "expected": "present", "actual": "present" },
+    { "kind": "intent.sends", "element": "subscription-sends-relay", "outcome": "verified", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.sends", "count": 0 },
+    { "rule": "claim/subscription.handler", "count": 0 }
+  ]
+}
+```
+
+## python-subscribed-by-handing-the-hub-its-class
+
+The Python consumer hands its hub the message's class in `__init__` (`hub.subscribe(PlaceOrder, lambda message: self._relay())`): the same subscription, read the same way.
+
+```json case
+{ "phase": 4, "base": "queue-consumer-makes-message-from-body", "without": ["src/Shop.Worker/Handlers/OrderQueueConsumer.cs", "src/Shop.Worker/Messages/OrderRelay.cs", "src/Shop.Data/OrderData.cs"], "kinds": ["subscription.handler", "intent.sends"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "python" }
+```
+
+```python file src/shop_worker/order_queue_consumer.py
+from shop_worker.messages import OrderRelay, PlaceOrder
+
+
+class OrderQueueConsumer:
+    def __init__(self, hub):
+        self._hub = hub
+        hub.subscribe(PlaceOrder, lambda message: self._relay())
+
+    def _relay(self):
+        self._hub.send(OrderRelay())
+```
+
+```python file src/shop_worker/messages.py
+class PlaceOrder:
+    order_id: str
+
+
+class OrderRelay:
+    pass
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "subscription.handler", "element": "consumer-subscribes-place-order", "outcome": "verified", "expected": "present", "actual": "present" },
+    { "kind": "intent.sends", "element": "subscription-sends-relay", "outcome": "verified", "actual": "present" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.sends", "count": 0 },
+    { "rule": "claim/subscription.handler", "count": 0 }
+  ]
+}
+```
+
 ## queue-consumer-not-making-the-message
 
 The same consumer deserializing the body into another message: nothing in its own class takes or makes `PlaceOrder`, so the subscription is contradicted. Its send can't be read, since the handler's code isn't found, rather than read from the data class that takes a local `PlaceOrder`.

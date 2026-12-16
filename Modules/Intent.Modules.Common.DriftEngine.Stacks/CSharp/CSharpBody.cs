@@ -828,7 +828,8 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
                 if (resolved.Targets.Count > 0)
                 {
                     return Fitting(resolved.Targets, invocation, depth + 1)
-                               .Select(x => x.ReturnsGiven(typeArguments.Count == 0 && x.Member.TypeParameters.Count > 0 ? Inferred(x, invocation, before, depth + 1) ?? typeArguments : typeArguments))
+                               .Select(x => x.ReturnsGiven(typeArguments.Count == 0 && x.Member.TypeParameters.Count > 0 ? Inferred(x, invocation, before, depth + 1) ?? typeArguments : typeArguments,
+                                   resolved.ReceiverType))
                                .ToList() is [{ } returns, ..] given
                            && given.All(x => x?.Text == returns.Text)
                         ? ([returns], true)

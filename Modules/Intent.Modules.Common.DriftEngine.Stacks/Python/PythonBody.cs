@@ -332,7 +332,8 @@ internal sealed class PythonBody(
     private (List<TypeRefNode> Types, bool Known) Returned(PythonCall call, int depth) =>
         Resolve(call, depth + 1) switch
         {
-            { Targets: [var target] } when target.Returns is { Name: not "None" } returns => ([returns], true),
+            // On a receiver of the code's own generic class, what its type parameters stand for there (Registry[OrderStore]'s latest()).
+            { Targets: [var target], ReceiverType: var receiver } when target.ReturnsGiven([], receiver) is { Name: not "None" } returns => ([returns], true),
             { Targets: [], Name: "get", ReceiverType: { Name: "dict" or "Dict" or "Mapping" or "MutableMapping" or "OrderedDict" or "defaultdict", Arguments: [_, var item] } }
                 when call.Arguments.Count is 1 or 2 => ([item], true),
             _ => Unknown

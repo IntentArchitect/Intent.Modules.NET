@@ -633,14 +633,30 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
     private (List<TypeRefNode> Types, bool Known) Returned(TypeScriptNode call, int depth) =>
         Resolve(call, depth + 1) switch
         {
-            { Targets: [var target] } when target.ReturnsGiven(TypeArguments(call)) is { } returns => ([returns], true),
+            // On a receiver of the code's own generic class, what its type parameters stand for there (Registry<OrderStore>'s all()).
+            { Targets: [var target], ReceiverType: var receiver } when target.ReturnsGiven(TypeArguments(call), receiver) is { } returns => ([returns], true),
             { Targets: [] } resolved when LibraryResult(resolved.Name, resolved.ReceiverType) is { } library => ([library], true),
             _ => Unknown
         };
 
-    /// <summary>A keyed collection's lookup gives its item: a <c>Map&lt;K, V&gt;</c>'s, <c>ReadonlyMap</c>'s or <c>WeakMap</c>'s <c>get(key)</c> a <c>V</c>.</summary>
-    private static TypeRefNode? LibraryResult(string name, TypeRefNode? on) =>
-        name == "get" && on is { Name: "Map" or "ReadonlyMap" or "WeakMap", Arguments: [_, var item] } ? item : null;
+    /// <summary>
+    /// A collection's lookup gives its item: a <c>Map&lt;K, V&gt;</c>'s, <c>ReadonlyMap</c>'s or <c>WeakMap</c>'s <c>get(key)</c> a
+    /// <c>V</c>; an array's <c>find</c>, <c>findLast</c> or <c>at</c> one of its items.
+    /// </summary>
+    private static TypeRefNode? LibraryResult(string name, TypeRefNode? on)
+    {
+        if (name == "get" && on is { Name: "Map" or "ReadonlyMap" or "WeakMap", Arguments: [_, var value] })
+        {
+            return value;
+        }
+
+        if (name is "find" or "findLast" or "at" && on is { Arguments: [var item] } && (on.IsArray || on.Name is "Array" or "ReadonlyArray"))
+        {
+            return item;
+        }
+
+        return null;
+    }
 
     /// <summary>
     /// A value typed <c>T | undefined</c> or <c>T | null</c> (a declared optional result, a lookup that may miss) is a <c>T</c>

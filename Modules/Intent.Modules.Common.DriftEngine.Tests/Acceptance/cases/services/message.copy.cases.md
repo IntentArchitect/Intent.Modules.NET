@@ -644,3 +644,280 @@ public class OrderStatusChangedToAwaitingValidationIntegrationEventHandler : IIn
   ]
 }
 ```
+
+## sender-copy
+
+The worker sends Ordering's `PlaceOrder`, which a referenced package of Ordering's models, through a class of its own of the name, as an IPC request's sender and receiver each declare one. The copy is checked as a subscriber's is: its `OrderId` and `Reference` are the message's, and leaving `Urgent` out only means the worker doesn't send it. Reading it places the copy, so the file holding only it is described.
+
+```json case
+{ "phase": "later", "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Shop.Worker",
+        "elements": [
+          { "id": "order-relay", "type": "Service", "name": "OrderRelay",
+            "children": [
+              { "id": "order-relay-place", "type": "Operation", "name": "Place",
+                "children": [ { "id": "order-relay-place-order-id", "type": "Parameter", "name": "orderId", "typeRef": { "type": "int" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "place-sends-place-order", "type": "Send Integration Command",
+          "source": { "element": "order-relay-place" }, "target": { "element": "place-order" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Shop", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  },
+  "references": {
+    "Services": {
+      "packages": [{
+        "id": "ordering-eventing", "name": "Ordering.Eventing", "type": "Eventing Package",
+        "elements": [
+          { "id": "place-order", "type": "Integration Command", "name": "PlaceOrder",
+            "children": [
+              { "id": "place-order-order-id", "type": "Property", "name": "OrderId", "typeRef": { "type": "int" } },
+              { "id": "place-order-reference", "type": "Property", "name": "Reference", "typeRef": { "type": "string" } },
+              { "id": "place-order-urgent", "type": "Property", "name": "Urgent", "typeRef": { "type": "bool" } }
+            ] }
+        ]
+      }]
+    }
+  }
+}
+```
+
+```csharp file src/Shop.Worker/Messages/PlaceOrder.cs
+namespace Shop.Worker.Messages;
+
+public class PlaceOrder
+{
+    public int OrderId { get; set; }
+    public string Reference { get; set; }
+}
+```
+
+```csharp file src/Shop.Worker/OrderRelay.cs
+using Shop.Worker.Messages;
+
+namespace Shop.Worker;
+
+public class OrderRelay
+{
+    private readonly IBus _bus;
+
+    public OrderRelay(IBus bus) => _bus = bus;
+
+    public Task Place(int orderId) => _bus.Send(new PlaceOrder { OrderId = orderId, Reference = "web" });
+}
+
+public interface IBus
+{
+    Task Send(object message);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "place-sends-place-order", "outcome": "verified",
+      "at": "src/Shop.Worker/Messages/PlaceOrder.cs:3" }
+  ],
+  "findings": [
+    { "rule": "claim/message.copy", "count": 0 }
+  ]
+}
+```
+
+## sender-copy-extra-property
+
+The worker's copy has a `Channel` the message doesn't: what it sends there the receiver isn't told about, so the copy is reported.
+
+```json case
+{ "phase": "later", "base": "sender-copy", "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```csharp file src/Shop.Worker/Messages/PlaceOrder.cs
+namespace Shop.Worker.Messages;
+
+public class PlaceOrder
+{
+    public int OrderId { get; set; }
+    public string Reference { get; set; }
+    public string Channel { get; set; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "place-sends-place-order", "outcome": "contradicted",
+      "at": "src/Shop.Worker/Messages/PlaceOrder.cs:3" }
+  ],
+  "findings": [
+    { "rule": "claim/message.copy", "count": 1 }
+  ]
+}
+```
+
+## typescript-sender-copy
+
+The same in TypeScript: the worker's own `PlaceOrder` class, whose `requestType` the request interface it implements requires, so it is the bus's, not the message's.
+
+```json case
+{ "phase": "later", "base": "sender-copy", "without": ["src/Shop.Worker/Messages/PlaceOrder.cs", "src/Shop.Worker/OrderRelay.cs"], "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "typescript" }
+```
+
+```typescript file src/messages.ts
+export interface IIpcRequest {
+    requestType: string;
+}
+
+export class PlaceOrder implements IIpcRequest {
+    requestType = "PlaceOrder";
+    orderId: number;
+    reference?: string;
+}
+```
+
+```typescript file src/order-relay.ts
+import { PlaceOrder } from "./messages";
+
+export interface Bus {
+    send(message: object): Promise<void>;
+}
+
+export class OrderRelay {
+    constructor(private readonly bus: Bus) {}
+
+    place(orderId: number): Promise<void> {
+        const request = new PlaceOrder();
+        request.orderId = orderId;
+        return this.bus.send(request);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "place-sends-place-order", "outcome": "verified",
+      "at": "src/messages.ts:5" }
+  ],
+  "findings": [
+    { "rule": "claim/message.copy", "count": 0 }
+  ]
+}
+```
+
+## java-sender-copy
+
+The same in Java: the worker's own `PlaceOrder` class.
+
+```json case
+{ "phase": "later", "base": "sender-copy", "without": ["src/Shop.Worker/Messages/PlaceOrder.cs", "src/Shop.Worker/OrderRelay.cs"], "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "java" }
+```
+
+```java file src/main/java/shop/worker/messages/PlaceOrder.java
+package shop.worker.messages;
+
+public class PlaceOrder {
+    private int orderId;
+
+    public int getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(int orderId) {
+        this.orderId = orderId;
+    }
+}
+```
+
+```java file src/main/java/shop/worker/OrderRelay.java
+package shop.worker;
+
+import shop.worker.messages.PlaceOrder;
+
+public class OrderRelay {
+    private final Bus bus;
+
+    public OrderRelay(Bus bus) {
+        this.bus = bus;
+    }
+
+    public void place(int orderId) {
+        PlaceOrder request = new PlaceOrder();
+        request.setOrderId(orderId);
+        bus.send(request);
+    }
+}
+```
+
+```java file src/main/java/shop/worker/Bus.java
+package shop.worker;
+
+public interface Bus {
+    void send(Object message);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "place-sends-place-order", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/message.copy", "count": 0 }
+  ]
+}
+```
+
+## python-sender-copy
+
+The same in Python: the worker's own `PlaceOrder` dataclass.
+
+```json case
+{ "phase": "later", "base": "sender-copy", "without": ["src/Shop.Worker/Messages/PlaceOrder.cs", "src/Shop.Worker/OrderRelay.cs"], "kinds": ["message.copy"], "requirements": ["R2", "R44"], "packs": ["intent.core", "intent.services", "intent.messaging"], "language": "python" }
+```
+
+```python file src/shop_worker/messages.py
+from dataclasses import dataclass
+
+
+@dataclass
+class PlaceOrder:
+    order_id: int
+    reference: str = ""
+```
+
+```python file src/shop_worker/order_relay.py
+from shop_worker.messages import PlaceOrder
+
+
+class OrderRelay:
+    def __init__(self, bus):
+        self._bus = bus
+
+    def place(self, order_id: int) -> None:
+        self._bus.send(PlaceOrder(order_id=order_id))
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "message.copy", "element": "place-sends-place-order", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "claim/message.copy", "count": 0 }
+  ]
+}
+```

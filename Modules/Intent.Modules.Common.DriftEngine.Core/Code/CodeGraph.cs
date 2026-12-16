@@ -377,6 +377,65 @@ public sealed record CallTarget(TypeNode Type, MemberNode Member)
 
         return null;
     }
+
+    /// <summary>
+    /// What a call to it gives on a receiver of its own generic type, which says what the type's parameters stand for: on a
+    /// <c>Registry&lt;OrderStore&gt;</c>, a method of <c>Registry&lt;T&gt;</c> returning <c>T</c>, <c>T[]</c>,
+    /// <c>T | undefined</c> or <c>List&lt;T&gt;</c> gives <c>OrderStore</c>, <c>OrderStore[]</c>, <c>OrderStore | undefined</c>
+    /// or <c>List&lt;OrderStore&gt;</c>. Otherwise as <see cref="ReturnsGiven(IReadOnlyList{TypeRefNode})"/>.
+    /// </summary>
+    /// <param name="receiver">The type the call is made on, as the code types it; null when it isn't known.</param>
+    public TypeRefNode? ReturnsGiven(IReadOnlyList<TypeRefNode> typeArguments, TypeRefNode? receiver)
+    {
+        var parameters = Type.TypeParameters;
+        if (receiver is { IsArray: false } && receiver.Name == Type.Name && receiver.Arguments.Count == parameters.Count && parameters.Count > 0
+            && Member.Type is { } type && !Member.TypeParameters.Any(parameters.Contains) && Mentions(type, parameters))
+        {
+            return Bound(type, parameters, receiver.Arguments);
+        }
+
+        return ReturnsGiven(typeArguments);
+    }
+
+    private static bool Mentions(TypeRefNode type, IReadOnlyList<string> parameters) =>
+        parameters.Contains(type.Name) || type.Arguments.Any(x => Mentions(x, parameters)) || type.Union.Any(x => Mentions(x, parameters));
+
+    /// <summary>A type with each of the type's parameters it mentions replaced by the argument the receiver gives it.</summary>
+    private static TypeRefNode Bound(TypeRefNode type, IReadOnlyList<string> parameters, IReadOnlyList<TypeRefNode> arguments)
+    {
+        if (type.Union.Count > 0)
+        {
+            var union = type.Union.Select(x => Bound(x, parameters, arguments)).ToList();
+            return new TypeRefNode
+            {
+                Text = string.Join(" | ", union.Select(x => x.Text)), Name = type.Name, QualifiedName = type.QualifiedName, Union = union,
+                NullableMarked = type.NullableMarked, Nullable = type.Nullable, Language = type.Language
+            };
+        }
+
+        if (type.IsArray)
+        {
+            var item = Bound(type.Arguments is [var only] ? only : new TypeRefNode { Text = type.Name, Name = type.Name, QualifiedName = type.QualifiedName, Language = type.Language },
+                parameters, arguments);
+            return new TypeRefNode
+            {
+                Text = $"{item.Text}[]", Name = item.Name, QualifiedName = item.QualifiedName, Arguments = [item], IsArray = true,
+                NullableMarked = type.NullableMarked, Nullable = type.Nullable, Language = type.Language
+            };
+        }
+
+        if (type.Arguments.Count == 0)
+        {
+            return parameters.ToList().IndexOf(type.Name) is var index and >= 0 ? arguments[index] : type;
+        }
+
+        var bound = type.Arguments.Select(x => Bound(x, parameters, arguments)).ToList();
+        return new TypeRefNode
+        {
+            Text = $"{type.Name}<{string.Join(", ", bound.Select(x => x.Text))}>", Name = type.Name, QualifiedName = type.QualifiedName, Arguments = bound,
+            NullableMarked = type.NullableMarked, Nullable = type.Nullable, IsPredefinedValueType = type.IsPredefinedValueType, Language = type.Language
+        };
+    }
 }
 
 /// <summary>

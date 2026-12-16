@@ -1973,6 +1973,65 @@ export class OrderLogic {
 }
 ```
 
+## typescript-invoked-through-a-generic-class
+
+The stores are held in the code's own generic `Registry<T>`, created as a `Registry<OrderStore>`. Its methods give what its type parameter stands for there: `ship` finds its store in `all()`, a `readonly T[]`, so an `OrderStore[]` whose `find` gives an item; `reship` calls `latest()`, a `T | undefined`, so an `OrderStore`. Each call is `OrderStore`'s `markShipped`.
+
+```json case
+{ "phase": 6, "base": "typescript-invoked-through-a-map-lookup", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "typescript" }
+```
+
+```typescript file src/order-store.ts
+export class OrderStore {
+    region = "";
+
+    markShipped(id: number): void {}
+}
+```
+
+```typescript file src/registry.ts
+export class Registry<T> {
+    private readonly items: T[] = [];
+
+    all(): readonly T[] {
+        return this.items;
+    }
+
+    latest(): T | undefined {
+        return this.items[this.items.length - 1];
+    }
+}
+```
+
+```typescript file src/order-logic.ts
+import { OrderStore } from "./order-store";
+import { Registry } from "./registry";
+
+export class OrderLogic {
+    private readonly stores = new Registry<OrderStore>();
+
+    ship(region: string, id: number): void {
+        const store = this.stores.all().find(s => s.region === region);
+        if (store) store.markShipped(id);
+    }
+
+    reship(region: string, id: number): void {
+        this.stores.latest()?.markShipped(id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/order-logic.ts:9" },
+    { "kind": "intent.invokes", "element": "reship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/order-logic.ts:13" }
+  ]
+}
+```
+
 ## java-invoked-through-a-map-lookup
 
 The same in Java: `ship` reaches the region's store through `stores.get(region)`, a `Map<String, OrderStore>`'s lookup, which gives its item, so the call is `OrderStore`'s `markShipped`.
@@ -2114,6 +2173,135 @@ class OrderLogic:
   "claims": [
     { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
       "at": "src/shipping/order_logic.py:8" }
+  ]
+}
+```
+
+## csharp-invoked-through-a-generic-class
+
+The C# store is held in the code's own generic `Registry<T>`, declared as a `Registry<OrderStore>`, whose `Latest()` returns its type parameter: there an `OrderStore`, so the call is `OrderStore`'s `MarkShipped`.
+
+```json case
+{ "phase": 6, "base": "invoked-through-a-dictionary-lookup", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```csharp file src/Acme.Shipping/Registry.cs
+using System.Collections.Generic;
+
+namespace Acme.Shipping;
+
+public class Registry<T>
+{
+    private readonly List<T> _items = new();
+
+    public T Latest() => _items[^1];
+}
+```
+
+```csharp file src/Acme.Shipping/OrderLogic.cs
+namespace Acme.Shipping;
+
+public class OrderLogic
+{
+    private readonly Registry<OrderStore> _stores = new();
+
+    public void Ship(string region, int id)
+    {
+        _stores.Latest().MarkShipped(id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Acme.Shipping/OrderLogic.cs:9" }
+  ]
+}
+```
+
+## java-invoked-through-a-generic-class
+
+The same in Java: `Registry<T>.latest()` returns its type parameter, an `OrderStore` on the `Registry<OrderStore>` the logic holds.
+
+```json case
+{ "phase": 6, "base": "java-invoked-through-a-map-lookup", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions", "intent.java"], "language": "java" }
+```
+
+```java file src/main/java/com/acme/shipping/Registry.java
+package com.acme.shipping;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Registry<T> {
+    private final List<T> items = new ArrayList<>();
+
+    public T latest() {
+        return items.get(items.size() - 1);
+    }
+}
+```
+
+```java file src/main/java/com/acme/shipping/OrderLogic.java
+package com.acme.shipping;
+
+public class OrderLogic {
+    private final Registry<OrderStore> stores = new Registry<>();
+
+    public void ship(String region, int id) {
+        stores.latest().markShipped(id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/main/java/com/acme/shipping/OrderLogic.java:7" }
+  ]
+}
+```
+
+## python-invoked-through-a-generic-class
+
+The same in Python: `Registry(Generic[T]).latest()` returns its type parameter, an `OrderStore` on the `Registry[OrderStore]` the logic is given.
+
+```json case
+{ "phase": 6, "base": "python-invoked-through-a-dict-lookup", "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "python" }
+```
+
+```python file src/shipping/registry.py
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+
+class Registry(Generic[T]):
+    def __init__(self) -> None:
+        self._items: list[T] = []
+
+    def latest(self) -> T:
+        return self._items[-1]
+```
+
+```python file src/shipping/order_logic.py
+from shipping.order_store import OrderStore
+from shipping.registry import Registry
+
+
+class OrderLogic:
+    def ship(self, stores: Registry[OrderStore], region: str) -> None:
+        stores.latest().mark_shipped(1)
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/shipping/order_logic.py:7" }
   ]
 }
 ```

@@ -262,7 +262,7 @@ internal sealed class JavaBody(BlockContext body, TypeNode owner, string file, C
 
         if (resolved.Targets is [var target])
         {
-            return target.ReturnsGiven(site.TypeArguments) is { } returns ? ([returns], true) : Unknown;
+            return target.ReturnsGiven(site.TypeArguments, resolved.ReceiverType) is { } returns ? ([returns], true) : Unknown;
         }
 
         return resolved.Targets.Count == 0 && Library(resolved.Name, resolved.ReceiverType, site) is { } library ? ([library], true) : Unknown;

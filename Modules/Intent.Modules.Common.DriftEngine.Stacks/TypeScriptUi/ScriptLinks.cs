@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.DriftEngine.Code;
 using Intent.Modules.Common.DriftEngine.Extensions;
+using Intent.Modules.Common.DriftEngine.Stacks.Ui;
 
 namespace Intent.Modules.Common.DriftEngine.Stacks.TypeScriptUi;
 
@@ -104,6 +105,18 @@ internal abstract class ScriptLinks : IClaimReader
         if (holder != source && units.FirstOrDefault(x => x.Member is { } member && UiCode.Words(member.Name) == UiCode.Words(source.Name)) is { Member: not null } operation)
         {
             units = [operation];
+        }
+
+        // A Show Dialog or Navigation from the element as a whole is made by whatever it does, the View Models it owns
+        // included (a screen's tree nodes opening its dialogs), and what each of them inherits (a tree node running its base
+        // class's context-menu action); one from an operation stays that operation's own.
+        if (holder == source && context.Kind is "intent.opens" or "intent.navigates")
+        {
+            var owned = OwnedScope.Of(context, source).Select(x => x.Type).ToList();
+            var inherited = new[] { type }.Concat(owned).SelectMany(code.Bases).Where(x => x.Kind != "interface");
+            units = [.. units.Concat(owned.Concat(inherited)
+                .SelectMany(x => UiCode.FileOf(code, x.At.File) is { } scoped ? Units(code, scoped, x).Where(u => u.Type == x) : []))
+                .Distinct()];
         }
 
         switch (context.Kind)
@@ -217,18 +230,23 @@ internal abstract class ScriptLinks : IClaimReader
     /// <summary>
     /// Where the code reaches an instance of the used type without importing its file: a value it reads that is typed so (a store
     /// a React context gives, <c>const { loadActivities } = useContext(RootStoreContext).activityStore</c>; another store through
-    /// its own field, <c>this.rootStore.userStore</c>), or a call made on one.
+    /// its own field, <c>this.rootStore.userStore</c>), or a call made on one. Typed by an interface whose one implementation in
+    /// the code is the used type is typed so too: a tree node's <c>this.manager.stereotypeDialog.open(...)</c>, an
+    /// <c>ITreeViewStereotypeDialog</c> only the dialog implements.
     /// </summary>
     private static (object Value, Span At)? Held(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> units, TypeNode used)
     {
+        bool Is(TypeNode? held) =>
+            held == used || held is { Kind: "interface" } && code.ImplementationsOf(held).Where(x => x.Kind != "interface").ToList() is [var only] && only == used;
+
         foreach (var (type, _, unit) in units)
         {
-            if (unit.Reads.FirstOrDefault(x => x.Types is [var read] && code.TypeFor(read, type) == used) is { } value)
+            if (unit.Reads.FirstOrDefault(x => x.Types is [var read] && Is(code.TypeFor(read, type))) is { } value)
             {
                 return (value, value.At);
             }
 
-            if (unit.Calls.FirstOrDefault(x => x.Target?.Type == used || x.ReceiverType is { } on && code.TypeFor(on, type) == used) is { } call)
+            if (unit.Calls.FirstOrDefault(x => Is(x.Target?.Type) || x.ReceiverType is { } on && Is(code.TypeFor(on, type))) is { } call)
             {
                 return (call, call.At);
             }
