@@ -202,12 +202,12 @@ public sealed class AngularJsSite
             else if (call is { Name: "service" or "factory" or "provider" or "filter", Arguments.Count: >= 2 } && AngularJsCode.OnModule(code, call)
                      && AngularJsCode.Named(code, call.Arguments[0]) is { } serviceName)
             {
-                // A class it names is the service; an inline function (or an injection array ending in one) declares it.
+                // A class it names is the service; a function, inline or named (or an injection array ending in one), declares it.
                 if (AngularJsCode.ClassOf(code, call.Arguments[1]) is { } service)
                 {
                     site.Services.TryAdd(serviceName, service);
                 }
-                else if (AngularJsCode.InlineFunction(call.Arguments[1]) is not null)
+                else if (AngularJsCode.InlineFunction(call.Arguments[1]) is not null || AngularJsCode.NamesFunction(call.Arguments[1]))
                 {
                     site.InlineServices.Add((serviceName, call, call.At.File, call.Arguments[1]));
                 }
@@ -569,6 +569,16 @@ public static class AngularJsCode
 
     private static readonly HashSet<string> DefinitionMembers = ["restrict", "template", "templateUrl", "scope", "bindToController", "link", "compile", "controller", "transclude"];
 
+    /// <summary>
+    /// Every option a directive's definition object takes, as AngularJS's <c>ng.IDirective</c> declares them: the members that tell
+    /// a class apart as a definition (<see cref="DefinitionMembers"/>) and the rest a definition may set.
+    /// </summary>
+    private static readonly HashSet<string> DefinitionOptions =
+        [.. DefinitionMembers, "controllerAs", "require", "replace", "priority", "terminal", "multiElement", "templateNamespace", "name"];
+
+    /// <summary>A directive definition's option of the name: <c>scope</c>, <c>templateUrl</c>, <c>controllerAs</c> and the rest.</summary>
+    public static bool IsDefinitionOption(string name) => DefinitionOptions.Contains(name);
+
     /// <summary>A class a call making a directive's factory is given, whose members are a directive's definition's.</summary>
     private static TypeNode? GivenClass(CodeGraph code, ValueNode factory) =>
         factory.Call?.Arguments.Select(x => ClassOf(code, x)).OfType<TypeNode>()
@@ -632,7 +642,7 @@ public static class AngularJsCode
     private static ValueNode? Returned(CodeGraph code, CallNode call)
     {
         var member = call.Target?.Member;
-        if (member is null && call.Receiver is { } receiver && ClassNamed(code, receiver) is { } owner)
+        if (member is null && call.Receiver is { } receiver && ClassNamed(code, receiver, call.Name) is { } owner)
         {
             member = owner.Members.FirstOrDefault(x => x.Name == call.Name);
         }
@@ -649,7 +659,7 @@ public static class AngularJsCode
         TypeNode? owner = null;
         if (value.Call is { } call)
         {
-            owner = call.Target?.Type is { Kind: "class" } target ? target : call.Receiver is { } receiver ? ClassNamed(code, receiver) : null;
+            owner = call.Target?.Type is { Kind: "class" } target ? target : call.Receiver is { } receiver ? ClassNamed(code, receiver, call.Name) : null;
         }
         else if (value.Field is { Type.Kind: "class" } field)
         {
@@ -676,6 +686,17 @@ public static class AngularJsCode
         value.Function ?? (value.Items.Count > 0 ? value.Items[^1].Function : null);
 
     /// <summary>
+    /// Whether a value gives a function by its name, as AngularJS takes a registration's: <c>codeBreaks</c>, or the last item of an
+    /// injection array (<c>['$showdown', stripHtmlFilter]</c>). A class it names is <see cref="ClassOf"/>'s.
+    /// </summary>
+    public static bool NamesFunction(ValueNode value) =>
+        IsName(value.Items.Count > 0 ? value.Items[^1] : value);
+
+    private static bool IsName(ValueNode value) =>
+        value.Literal is null && value.Items.Count == 0 && value.Members.Count == 0 && value.Call is null
+        && Regex.IsMatch(value.Text.Trim(), @"^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$");
+
+    /// <summary>
     /// The names AngularJS injects into a function a value gives, as its injector reads them: an injection array's strings
     /// (<c>['OrderService', '$state', (orders, state) =&gt; ...]</c>), else the function's parameters' names.
     /// </summary>
@@ -697,7 +718,8 @@ public static class AngularJsCode
         return named.Function is null && named.Literal is null ? ClassNamed(code, named.Text) : null;
     }
 
-    private static TypeNode? ClassNamed(CodeGraph code, string text)
+    /// <param name="member">The member the code calls on it (<c>PopoverHost.state()</c>), which decides between several classes of the name.</param>
+    private static TypeNode? ClassNamed(CodeGraph code, string text, string? member = null)
     {
         var name = text.Trim();
         if (!Regex.IsMatch(name, @"^[\w$.]+$"))
@@ -707,6 +729,13 @@ public static class AngularJsCode
 
         var last = name[(name.LastIndexOf('.') + 1)..];
         var classes = code.TypesNamed(last).Where(x => x.Kind == "class" && UiCode.IsTypeScript(x)).ToList();
+        // Of several, the one with the member called on it: an Electron main process's module class `PopoverHost` has no static
+        // `state()`, the renderer's `PopoverHost` that gives the popover-host state does.
+        if (classes.Count > 1 && member is not null && classes.Where(x => x.Members.Any(m => m.Name == member)).ToList() is [var holding])
+        {
+            return holding;
+        }
+
         return classes.Count == 1 ? classes[0] : classes.FirstOrDefault(x => $"{x.Namespace}.{x.Name}".EndsWith(name, StringComparison.Ordinal));
     }
 
@@ -933,8 +962,8 @@ public static class AngularJsCode
 
     /// <summary>
     /// A registration's own code: what the unit it is written in (its file's top-level code, or a member's body) does within the
-    /// registration, its functions' included, so a file registering several directives gives each only its own; else the calls
-    /// it makes.
+    /// registration, its functions' included (the instances its <c>link</c> creates too), so a file registering several
+    /// directives gives each only its own; else the calls it makes.
     /// </summary>
     private static FunctionNode Registered(CodeGraph code, AngularJsRegistration registration)
     {
@@ -947,6 +976,7 @@ public static class AngularJsCode
             return new FunctionNode
             {
                 Calls = unit.Calls.Where(x => at.Contains(x.At)).ToList(),
+                Creations = unit.Creations.Where(x => at.Contains(x.At)).ToList(),
                 Reads = unit.Reads.Where(x => at.Contains(x.At)).ToList(),
                 Assignments = unit.Assignments.Where(x => at.Contains(x.At)).ToList(),
                 Text = registration.Given.Text,
@@ -1006,6 +1036,9 @@ internal sealed class AngularJsDialect(AngularJsSite site) : VueTemplate.MarkupD
         site.Registrations.Where(x => x is { Attribute: true, IsComponent: true }).GroupBy(x => x.Name).ToDictionary(x => x.Key, x => x.First(), StringComparer.Ordinal);
 
     public override bool Interpolates => true;
+
+    // AngularJS puts an inline template in $templateCache under its id, for an ng-include or a directive's templateUrl to render.
+    public override bool HoldsMarkup(string tag, string? type) => tag == "script" && string.Equals(type?.Trim(), "text/ng-template", StringComparison.OrdinalIgnoreCase);
 
     public override TypeRefNode? ComponentOf(MarkupNode element)
     {
@@ -1125,7 +1158,7 @@ internal sealed class AngularJsComponents : ICodeReader
         }
 
         var site = AngularJsSite.Of(graph);
-        if (site.Registrations.Count == 0 && site.States.Count == 0 && site.Opened.Count == 0 && site.TemplateUrls.Count == 0)
+        if (site.Registrations.Count == 0 && site.States.Count == 0 && site.Opened.Count == 0 && site.TemplateUrls.Count == 0 && site.InlineServices.Count == 0)
         {
             return;
         }
@@ -1172,15 +1205,21 @@ internal sealed class AngularJsComponents : ICodeReader
             if (AngularJsCode.DefinitionClass(graph, registration.Given) is { } definition)
             {
                 graph.StatedByOwner.TryAdd(definition, $"it is the definition of the directive `{registration.Name}` registers");
+                // Its definition's fields (scope, template, controller and the rest) configure the directive for AngularJS, which the
+                // Component states through its bindings, template and Uses: never members of the class, where a model also describes it.
+                foreach (var member in definition.Members.Where(x => !x.IsStatic && AngularJsCode.IsDefinitionOption(x.Name)))
+                {
+                    graph.Unmodellable.TryAdd(member, $"AngularJS reads it: the directive `{registration.Name}`'s definition, which its Component states through its bindings and template");
+                }
             }
 
             registration.Type = type;
             created.Add(type);
         }
 
-        // A service, factory, provider or filter registered with an inline function declares the element its name is, as one
-        // registered with a class does: .service('ElectronIpcRenderer', () => ...) is ElectronIpcRenderer, an object whose
-        // members are what its function returns (a factory's object literal).
+        // A service, factory, provider or filter registered with a function, inline or named, declares the element its name is, as
+        // one registered with a class does: .service('ElectronIpcRenderer', () => ...) is ElectronIpcRenderer, an object whose
+        // members are what an inline function returns (a factory's object literal); .filter('codeBreaks', codeBreaks) is codeBreaks.
         foreach (var (name, call, file, given) in site.InlineServices.Where(x => !site.Services.ContainsKey(x.Name)))
         {
             var type = new TypeNode { Name = name, Namespace = "", Kind = "object", At = call.At };

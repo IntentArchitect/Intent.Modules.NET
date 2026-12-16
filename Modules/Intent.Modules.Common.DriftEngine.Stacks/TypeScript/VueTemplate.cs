@@ -57,6 +57,12 @@ internal static class VueTemplate
 
         /// <summary>A plain attribute's value holds <c>{{ }}</c> values (Angular's interpolation), not only text.</summary>
         public virtual bool Interpolates => false;
+
+        /// <summary>
+        /// A raw-text element, given its tag and <c>type</c> attribute, whose content the framework renders as markup of the same
+        /// template (AngularJS's <c>&lt;script type="text/ng-template"&gt;</c>), so it is read as markup rather than text.
+        /// </summary>
+        public virtual bool HoldsMarkup(string tag, string? type) => false;
     }
 
     private sealed class VueDialect : MarkupDialect
@@ -211,7 +217,7 @@ internal static class VueTemplate
                     {
                         top.Children.Add(new Element(tag, start, openEnd, attributes, []));
                     }
-                    else if (RawText.Contains(tag))
+                    else if (RawText.Contains(tag) && !dialect.HoldsMarkup(tag, attributes.FirstOrDefault(x => x.Name == "type")?.Value))
                     {
                         var contentStart = _i;
                         var contentEnd = SkipRaw(tag);

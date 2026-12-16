@@ -2446,6 +2446,286 @@ namespace Client {
 }
 ```
 
+## angularjs-state-of-a-class-another-shares-the-name-of
+
+Two classes are called `PopoverHost`: the renderer's, in `namespace Client`, whose static `state()` gives the `popover-host` state, and an Electron main process's module class of the same name, read first. `PopoverHost.state()` calls a member only the renderer's has, so that one is the page, at `/popover-host`.
+
+```json case
+{ "phase": "later", "kinds": ["component.kind", "page.route"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "popover-host", "type": "Page", "name": "PopoverHost", "stereotypes": { "Page": { "Route": "/popover-host" }, "Implementation": { "Path": "src/wwwroot/app/popover-host/popover-host.ts" } } }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/main/popover-host.ts
+export class PopoverHost {
+    open(state: string): void {}
+}
+```
+
+```typescript file src/wwwroot/app/popover-host/popover-host.ts
+namespace Client {
+    export class PopoverHost {
+        static state = (): ng.ui.IState => ({
+            url: "/popover-host",
+            template: `<div class="popover-host"></div>`,
+        } as ng.ui.IState);
+    }
+}
+```
+
+```typescript file src/wwwroot/app/app.ts
+namespace Client {
+    angular.module("client", ["ui.router"])
+        .config(["$stateProvider", ($stateProvider: ng.ui.IStateProvider) => {
+            $stateProvider.state("popover-host", PopoverHost.state());
+        }]);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "component.kind", "element": "popover-host", "outcome": "verified" },
+    { "kind": "page.route", "element": "popover-host", "outcome": "verified" }
+  ]
+}
+```
+
+## angularjs-registrations-naming-their-function
+
+AngularJS takes a registration's function by its name as well as inline: `.filter("codeBreaks", codeBreaks)` names a constant holding the filter's factory, and `.filter("stripHtml", ["$showdown", stripHtmlFilter])` names a function declared further down an immediately invoked function, through an injection array. Each declares the element its name is, as an inline function does.
+
+```json case
+{ "phase": "later", "kinds": ["type.exists"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "code-breaks", "type": "Utility", "name": "codeBreaks" },
+          { "id": "strip-html", "type": "Utility", "name": "stripHtml" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/filters/path-filters.ts
+namespace Client {
+    const codeBreaks: ng.Injectable<ng.FilterFactory> = () => (html: string): string => html.replace(/\//g, "/<wbr>");
+
+    angular.module("client").filter("codeBreaks", codeBreaks);
+}
+```
+
+```typescript file src/app/filters/ng-showdown.ts
+(function () {
+    angular.module("showdown", ["ngSanitize"])
+        .filter("stripHtml", ["$showdown", stripHtmlFilter]);
+
+    function stripHtmlFilter($showdown: any) {
+        return (text: string): string => text.replace(/<[^>]+>/g, "");
+    }
+})();
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "code-breaks", "outcome": "verified", "at": "src/app/filters/path-filters.ts:4" },
+    { "kind": "type.exists", "element": "strip-html", "outcome": "verified", "at": "src/app/filters/ng-showdown.ts:2" }
+  ],
+  "findings": [
+    { "rule": "claim/type.exists", "count": 0 }
+  ]
+}
+```
+
+## angularjs-uses-in-inline-templates-links-and-initializers
+
+What AngularJS code uses where it says so outside its template's own markup and its methods: `board`'s template writes `row.html` inline, in a `<script type="text/ng-template">` its `ng-include` renders, where `<reminder-chip>` renders `reminderChip` and `<div row-fit>` applies `rowFit`; the `docZoom` attribute directive's `link` creates the `ZoomHelper` it uses; `ChatModel`'s field `tips = new TipRotation()` makes the rotation it uses; and the `controller` the `ComposerDirective` class defines creates the `StartPage` it shows. Each is a Composition or Uses the model states.
+
+```json case
+{ "phase": "later", "kinds": ["intent.uses"], "requirements": ["R2", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "board", "type": "Component", "name": "board" },
+          { "id": "reminder-chip", "type": "Component", "name": "reminderChip" },
+          { "id": "row-fit", "type": "Behaviour", "name": "rowFit" },
+          { "id": "doc-zoom", "type": "Behaviour", "name": "docZoom" },
+          { "id": "zoom-helper", "type": "View Model", "name": "ZoomHelper" },
+          { "id": "chat-model", "type": "View Model", "name": "ChatModel" },
+          { "id": "tip-rotation", "type": "View Model", "name": "TipRotation" },
+          { "id": "composer", "type": "View Model", "name": "ComposerDirective" },
+          { "id": "start-page", "type": "View Model", "name": "StartPage" }
+        ]
+      }],
+      "associations": [
+        { "id": "board-reminder", "type": "Composition", "source": { "element": "board" }, "target": { "element": "reminder-chip" } },
+        { "id": "board-row-fit", "type": "Uses", "source": { "element": "board" }, "target": { "element": "row-fit" } },
+        { "id": "doc-zoom-helper", "type": "Uses", "source": { "element": "doc-zoom" }, "target": { "element": "zoom-helper" } },
+        { "id": "chat-tips", "type": "Uses", "source": { "element": "chat-model" }, "target": { "element": "tip-rotation" } },
+        { "id": "composer-start", "type": "Uses", "source": { "element": "composer" }, "target": { "element": "start-page" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/app/board/board.ts
+namespace Client {
+    angular.module("client").component("board", {
+        templateUrl: "app/board/board.html",
+    });
+}
+```
+
+```html file src/app/board/board.html
+<script type="text/ng-template" id="row.html">
+    <div class="row" row-fit>
+        <reminder-chip></reminder-chip>
+    </div>
+</script>
+<div ng-include="'row.html'"></div>
+```
+
+```typescript file src/app/reminders/reminder-chip.ts
+namespace Client {
+    angular.module("client").directive("reminderChip", [
+        function (): ng.IDirective {
+            return {
+                restrict: "E",
+                template: "<span class=\"chip\"></span>",
+            };
+        }
+    ]);
+}
+```
+
+```typescript file src/app/board/row-fit.ts
+namespace Client {
+    angular.module("client").directive("rowFit", [
+        function (): ng.IDirective {
+            return {
+                restrict: "A",
+                link: (scope: ng.IScope, element: ng.IAugmentedJQuery) => {},
+            };
+        }
+    ]);
+}
+```
+
+```typescript file src/app/docs/zoom-helper.ts
+namespace Client {
+    export class ZoomHelper {
+        constructor(readonly element: HTMLElement) {}
+    }
+}
+```
+
+```typescript file src/app/docs/doc-zoom.ts
+namespace Client {
+    angular.module("client").directive("docZoom", [
+        function (): ng.IDirective {
+            return {
+                restrict: "A",
+                link: (scope: any, element: ng.IAugmentedJQuery) => {
+                    scope.zoom = new ZoomHelper(element[0]);
+                },
+            };
+        }
+    ]);
+}
+```
+
+```typescript file src/app/chat/chat-model.ts
+namespace Client {
+    export class TipRotation {
+        next(): string {
+            return "";
+        }
+    }
+
+    export class ChatModel {
+        readonly tips = new TipRotation();
+    }
+}
+```
+
+```typescript file src/app/composer/start-page.ts
+namespace Client {
+    export class StartPage {
+        constructor(readonly title: string) {}
+    }
+}
+```
+
+```typescript file src/app/composer/composer-directive.ts
+namespace Client {
+    export class ComposerDirective implements ng.IDirective {
+        restrict = "E";
+        template = "<div>{{ start.title }}</div>";
+        controller = ["$scope", ($scope: any) => {
+            $scope.start = new StartPage("Start");
+        }];
+    }
+
+    angular.module("client").directive("composer", () => new ComposerDirective());
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.uses", "element": "board-reminder", "outcome": "verified", "at": "src/app/board/board.html:3" },
+    { "kind": "intent.uses", "element": "board-row-fit", "outcome": "verified", "at": "src/app/board/board.html:2" },
+    { "kind": "intent.uses", "element": "doc-zoom-helper", "outcome": "verified", "at": "src/app/docs/doc-zoom.ts:7" },
+    { "kind": "intent.uses", "element": "chat-tips", "outcome": "verified", "at": "src/app/chat/chat-model.ts:9" },
+    { "kind": "intent.uses", "element": "composer-start", "outcome": "verified", "at": "src/app/composer/composer-directive.ts:6" }
+  ],
+  "findings": [
+    { "rule": "claim/intent.uses", "count": 0 }
+  ]
+}
+```
+
 ## angularjs-planted-breaks
 
 The same AngularJS app with a break in each reading: the footer's tag is gone from the shell's template, `quantity` is a one-way `<` binding, the cart no longer links to or goes to the order state, nor opens the dialog, and the order state's URL is `/order/...`, which its child state's URL is appended to. Each is a finding of its kind.

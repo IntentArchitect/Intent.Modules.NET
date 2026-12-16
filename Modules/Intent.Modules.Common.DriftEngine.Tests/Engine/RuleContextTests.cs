@@ -72,6 +72,85 @@ public class RuleContextTests
         findings.ShouldContain("Placed differs.");
     }
 
+    /// <summary>
+    /// A type compared with no code type to resolve it from (as a subscriber's copy of a message is, field by field) is read
+    /// through an alias of its name: a copy typing <c>signal</c> by an alias of string literals is the model's <c>string</c>,
+    /// less precisely stated, and a union of the alias and <c>null</c> too.
+    /// </summary>
+    [Fact]
+    public void A_type_compared_without_its_owner_is_read_through_its_alias()
+    {
+        var root = Directory.CreateTempSubdirectory("driftengine-rulecontext-").FullName;
+        try
+        {
+            var file = Path.Combine(root, "src/app/events.ts");
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllText(file, """
+                export type TerminalKillSignal = "SIGINT" | "SIGTERM" | "SIGKILL";
+                export type AppPreviewTarget = "tab" | "window";
+
+                export class KillTerminalSessionRequest {
+                    sessionId: string;
+                    signal?: TerminalKillSignal;
+                    target?: AppPreviewTarget | null;
+                }
+                """);
+            string[] stock = ["intent.core", "intent.ui"];
+            var packs = stock.Select(Pack.Stock).OfType<Pack>().ToList();
+            var extensions = StockExtensions.All.Append(new HouseExtension(new Compare())).ToList();
+            var findings = DriftEngine.Run(new DriftInput(FixtureModel.Build(Terminal), root, packs, extensions)).Findings
+                .Where(x => x.Rule == "house/compare").Select(x => x.Message).ToList();
+
+            findings.ShouldContain("signal matches.");
+            findings.ShouldContain("target matches.");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private static readonly JsonNode Terminal = JsonNode.Parse("""
+        {
+          "designers": {
+            "User Interface": {
+              "packages": [{
+                "id": "client", "name": "Client", "type": "User Interface Package",
+                "elements": [
+                  { "id": "kill", "type": "Contract", "name": "KillTerminalSessionRequest",
+                    "children": [
+                      { "id": "kill-signal", "type": "Property", "name": "signal", "typeRef": { "type": "string" } },
+                      { "id": "kill-target", "type": "Property", "name": "target", "typeRef": { "type": "string" } }
+                    ] }
+                ]
+              }]
+            },
+            "Codebase Structure": {
+              "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+                "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+            }
+          }
+        }
+        """)!;
+
+    /// <summary>Compares each Contract property's type with the code's, with no code type to resolve it from.</summary>
+    private sealed class Compare : IDriftRule
+    {
+        public string Id => "house/compare";
+
+        public IEnumerable<Finding> Check(RuleContext context)
+        {
+            foreach (var property in context.Model.Elements("User Interface", "Contract").SelectMany(x => x.ChildElements))
+            {
+                if (context.MemberOf("User Interface", property) is { Type: { } type })
+                {
+                    yield return new Finding(Id, "House", "Code", "warning", $"{property.Name} {(context.TypeMatches(property.TypeReference, type) ? "matches" : "differs")}.",
+                        new Anchor(Text: property.Name));
+                }
+            }
+        }
+    }
+
     [Fact]
     public void A_rule_reaches_another_applications_packages_but_nothing_claims_on_them()
     {

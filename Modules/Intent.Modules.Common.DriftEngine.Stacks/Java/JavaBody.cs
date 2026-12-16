@@ -268,9 +268,13 @@ internal sealed class JavaBody(BlockContext body, TypeNode owner, string file, C
         return resolved.Targets.Count == 0 && Library(resolved.Name, resolved.ReceiverType, site) is { } library ? ([library], true) : Unknown;
     }
 
+    /// <summary>The maps whose lookups give their second type argument.</summary>
+    private static readonly HashSet<string> Maps = ["Map", "HashMap", "LinkedHashMap", "TreeMap", "SortedMap", "NavigableMap", "ConcurrentMap", "ConcurrentHashMap", "EnumMap", "WeakHashMap"];
+
     /// <summary>
     /// What a well-known library's method gives, which the code can't say: an <c>Optional&lt;T&gt;</c>'s <c>get()</c> and
-    /// <c>orElseThrow()</c> its <c>T</c>, and Spring's <c>getBean(OrderService.class)</c> an <c>OrderService</c>. Any other is unknown.
+    /// <c>orElseThrow()</c> its <c>T</c>, a <c>Map&lt;K, V&gt;</c>'s <c>get(key)</c> and <c>getOrDefault(key, fallback)</c> its
+    /// <c>V</c>, and Spring's <c>getBean(OrderService.class)</c> an <c>OrderService</c>. Any other is unknown.
     /// </summary>
     private static TypeRefNode? Library(string name, TypeRefNode? on, Site site)
     {
@@ -278,6 +282,14 @@ internal sealed class JavaBody(BlockContext body, TypeNode owner, string file, C
         if (name is "get" or "orElseThrow" && arguments.Length == 0 && on is { Name: "Optional", Arguments: [var held] })
         {
             return held;
+        }
+
+        if (name is "get" && arguments.Length == 1 || name is "getOrDefault" && arguments.Length == 2)
+        {
+            if (on is { Name: var map, Arguments: [_, var item] } && Maps.Contains(map))
+            {
+                return item;
+            }
         }
 
         if (name == "getBean" && arguments.FirstOrDefault() is { } first && JavaReader.TextOf(first) is { } text && text.EndsWith(".class", StringComparison.Ordinal))

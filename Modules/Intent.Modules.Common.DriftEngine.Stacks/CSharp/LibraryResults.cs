@@ -21,6 +21,10 @@ internal static class LibraryResults
         "ToLocalTime", "ToUniversalTime", "AddDays", "AddHours", "AddMinutes", "AddSeconds", "AddMilliseconds", "AddMonths", "AddYears", "AddTicks", "Add", "Subtract"
     ];
 
+    /// <summary>The keyed collections whose lookups give their second type argument.</summary>
+    private static readonly HashSet<string> Dictionaries =
+        ["Dictionary", "IDictionary", "IReadOnlyDictionary", "ReadOnlyDictionary", "ConcurrentDictionary", "SortedDictionary", "ImmutableDictionary", "IImmutableDictionary"];
+
     /// <summary>A string's methods that give another string.</summary>
     private static readonly HashSet<string> StringMethods =
     [
@@ -52,6 +56,13 @@ internal static class LibraryResults
         if (name is "GetService" or "GetRequiredService" or "Resolve" && typeArguments is [var located] && arguments <= 1)
         {
             return located;
+        }
+
+        // A keyed collection's lookup gives its item: a dictionary's GetValueOrDefault(key), a ConcurrentDictionary's GetOrAdd
+        // and AddOrUpdate.
+        if (name is "GetValueOrDefault" or "GetOrAdd" or "AddOrUpdate" && receiverType is { Name: var collection, Arguments: [_, var item] } && Dictionaries.Contains(collection))
+        {
+            return item;
         }
 
         return receiverType switch

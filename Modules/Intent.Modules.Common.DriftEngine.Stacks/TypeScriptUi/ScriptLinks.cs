@@ -232,9 +232,33 @@ internal abstract class ScriptLinks : IClaimReader
             {
                 return (call, call.At);
             }
+
+            // Made through the used type's own static member (AdvancedMappingDialog.instance.open(...), code of namespaces reaching
+            // a singleton the injector holds): the call names the type, as the code may write it qualified.
+            if (unit.Calls.FirstOrDefault(x => x.Receiver?.Split('.') is { Length: > 1 } chain && NamesType(code, type, chain, used)) is { } viaStatic)
+            {
+                return (viaStatic, viaStatic.At);
+            }
         }
 
         return null;
+    }
+
+    /// <summary>Whether a receiver's chain starts with the used type's name, as written or qualified (<c>Common.Model.Clipboard</c>).</summary>
+    private static bool NamesType(CodeGraph code, TypeNode from, string[] chain, TypeNode used)
+    {
+        for (var i = 1; i < chain.Length; i++)
+        {
+            if (chain[i - 1] != used.Name)
+            {
+                continue;
+            }
+
+            var written = string.Join(".", chain[..i]);
+            return code.TypeFor(new TypeRefNode { Text = written, Name = used.Name, QualifiedName = written }, from) == used;
+        }
+
+        return false;
     }
 
     /// <summary>

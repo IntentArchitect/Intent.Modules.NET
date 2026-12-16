@@ -2722,7 +2722,10 @@ public sealed partial class DriftEngine
             // Java names a field after the model's attribute in camel case; C# writes it as modelled.
             var property = Naming.InCode(ProfileOf(owner), element.Name, ["property"]);
             var field = Naming.InCode(ProfileOf(owner), element.Name, ["field"]);
-            member = _graph.MembersOf(owner).FirstOrDefault(x => x is { Kind: "property" } && x.Name == property || x is { Kind: "field" } && x.Name == field);
+            // TypeScript keeps a class's static and instance members apart, so a static and an instance member may share a name
+            // (static type = "Error" beside get type()): the one as static as the model's is its.
+            var named = _graph.MembersOf(owner).Where(x => x is { Kind: "property" } && x.Name == property || x is { Kind: "field" } && x.Name == field).ToList();
+            member = named.FirstOrDefault(x => x.IsStatic == element.IsStatic) ?? named.FirstOrDefault();
             // Else the same name in another casing style: a DTO-Field modelled id for the code's Id, or first_name for FirstName.
             member ??= Naming.Named(_graph.MembersOf(owner).Where(x => x.Kind is "property" or "field"), x => x.Name, element.Name);
             searched = property == field ? $"a property named `{property}` in `{owner.Name}`" : $"a property `{property}` or a field `{field}` in `{owner.Name}`";
@@ -2759,9 +2762,17 @@ public sealed partial class DriftEngine
     /// Overloads are told apart by parameter names, then by their types; with no names matching, by their types alone, since
     /// a class may rename the parameters its interface declares (AutoMapper's <c>rows</c> for <c>IAutoMapper</c>'s <c>list</c>),
     /// then by count (rules.md, Locating an element's code). Injected parameters, such as a CancellationToken, aren't compared.
+    /// Overloads that differ only in their type parameters (<c>Send&lt;TRequest&gt;</c>, <c>Send&lt;TRequest, TResponse&gt;</c>)
+    /// are told apart first by how many the operation declares as generic types.
     /// </summary>
     private MemberNode? Overload(IReadOnlyList<MemberNode> candidates, IElement element)
     {
+        var arity = element.GenericTypes?.Count() ?? 0;
+        if (candidates.Count > 1 && candidates.Where(x => x.TypeParameters.Count == arity).ToList() is { Count: > 0 } sameArity)
+        {
+            candidates = sameArity;
+        }
+
         var parameters = Parameters(element);
         bool Typed(MemberNode member) => Stated(member) is var stated && stated.Count == parameters.Count
             && stated.Zip(parameters).All(p => p.First.Type is { } code && p.Second.TypeReference is { Element: not null } model && TypeMatches(model, code));
@@ -3228,7 +3239,7 @@ public sealed partial class DriftEngine
     }
 
     internal bool TypeMatches(ITypeReference model, TypeRefNode code) =>
-        TypeComparer.Matches(model, code, ProfileOf(code), codeOf: IsContractOf) || EachKeptMatches(code, x => TypeMatches(model, x));
+        TypeComparer.Matches(model, code, ProfileOf(code), codeOf: IsContractOf) || AliasMatches(model, code, null) || EachKeptMatches(code, x => TypeMatches(model, x));
 
     /// <summary>
     /// The code type is the model's, a type <paramref name="from"/> names by an import's other name being the type it imports

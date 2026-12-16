@@ -197,8 +197,9 @@ internal static class UiCode
 
     /// <summary>
     /// A type's own code: each member's body, and each field's initializer as a unit of its own, as the class runs it when it is
-    /// made (<c>ordersResource = this.api.getOrdersResource(page)</c>, <c>form = form(model, { action: async () =&gt; ... })</c>):
-    /// the calls it makes, the ones in the functions it is given included.
+    /// made (<c>ordersResource = this.api.getOrdersResource(page)</c>, <c>form = form(model, { action: async () =&gt; ... })</c>,
+    /// <c>tips = new TipRotation()</c>): the calls it makes and the instances it creates, those in the functions it holds
+    /// included (an AngularJS directive class's <c>controller = ["$scope", ($scope) =&gt; { $scope.start = new StartPage(); }]</c>).
     /// </summary>
     public static IEnumerable<(TypeNode Type, MemberNode? Member, FunctionNode Unit)> MemberUnits(TypeNode type)
     {
@@ -208,11 +209,26 @@ internal static class UiCode
             {
                 yield return (type, member, member.Body);
             }
-            else if (member is { Kind: "field" or "property", Value: { } value } && CallsIn(value).ToList() is { Count: > 0 } calls)
+            else if (member is { Kind: "field" or "property", Value: { } value }
+                     && (CallsIn(value).ToList(), CreationsIn(value, 0).Distinct().ToList()) is var (calls, creations) && calls.Count + creations.Count > 0)
             {
-                yield return (type, member, new FunctionNode { Calls = calls, Text = value.Text, At = value.At });
+                yield return (type, member, new FunctionNode { Calls = calls, Creations = creations, Text = value.Text, At = value.At });
             }
         }
+    }
+
+    /// <summary>The instances a value creates, at any depth, as <see cref="CallsIn(ValueNode)"/> reads its calls.</summary>
+    private static IEnumerable<CreationNode> CreationsIn(ValueNode value, int depth)
+    {
+        if (depth > 16)
+        {
+            return [];
+        }
+
+        return value.Creations
+            .Concat(value.Call?.Arguments.SelectMany(x => CreationsIn(x, depth + 1)) ?? [])
+            .Concat(value.Function?.Creations ?? [])
+            .Concat(value.Members.Select(x => x.Value).Concat(value.Items).SelectMany(x => CreationsIn(x, depth + 1)));
     }
 
     /// <summary>The calls a value makes, at any depth: its own, its arguments', its members' and items', and those of a function it is.</summary>

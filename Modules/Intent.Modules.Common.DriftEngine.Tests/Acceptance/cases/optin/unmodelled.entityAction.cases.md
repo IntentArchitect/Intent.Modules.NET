@@ -1347,6 +1347,427 @@ public class IgnoreEditor
 }
 ```
 
+## same-named-classes-of-different-owners-changed
+
+`Unignore` finds an existing `OutputConfig.FileItem` in the files the config holds, changes it and saves the config, and its Update Entity Actions target that `FileItem` and the config. The item is typed through `config.Files`, a property `OutputConfig` declares, so its `FileItem` is `OutputConfig`'s, though the editor's own file can't name it unqualified: the other `FileItem` isn't asked for. An adoption was asked for an update of the other.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Files.Domain",
+        "elements": [
+          { "id": "output-config-folder", "type": "Folder", "name": "OutputConfig", "children": [
+            { "id": "output-config", "type": "Class", "name": "OutputConfig" },
+            { "id": "config-file-item", "type": "Class", "name": "FileItem" }
+          ] },
+          { "id": "legacy-folder", "type": "Folder", "name": "LegacyCorrelations", "children": [
+            { "id": "legacy-file-item", "type": "Class", "name": "FileItem" }
+          ] }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Files.Application",
+        "elements": [
+          { "id": "editor", "type": "Service", "name": "IgnoreEditor",
+            "children": [
+              { "id": "unignore", "type": "Operation", "name": "Unignore",
+                "children": [ { "id": "unignore-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "unignore-updates-file-item", "type": "Update Entity Action",
+          "source": { "element": "unignore" }, "target": { "element": "config-file-item" } },
+        { "id": "unignore-updates-config", "type": "Update Entity Action",
+          "source": { "element": "unignore" }, "target": { "element": "output-config" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Files", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/OutputConfig.cs
+namespace Files.Domain;
+
+public class OutputConfig
+{
+    public FileItem[] Files { get; set; } = [];
+
+    public static OutputConfig? TryLoad(string path) => new();
+
+    public void Save() { }
+
+    public class FileItem
+    {
+        public string RelativePath { get; set; } = "";
+        public string State { get; set; } = "";
+    }
+}
+
+public class LegacyCorrelations
+{
+    public List<FileItem> Files { get; set; } = [];
+
+    public class FileItem
+    {
+        public string RelativePath { get; set; } = "";
+        public string State { get; set; } = "";
+    }
+}
+```
+
+```csharp file src/Application/IgnoreEditor.cs
+using Files.Domain;
+
+namespace Files.Application;
+
+public static class IgnoreEditor
+{
+    public static IReadOnlyList<string> Unignore(string path)
+    {
+        var config = OutputConfig.TryLoad("output.config");
+        if (config == null)
+            return Array.Empty<string>();
+
+        var files = config.Files.ToList();
+        var affected = new List<string>();
+        var item = files.FirstOrDefault(f => f.RelativePath == path);
+        if (item == null)
+            return affected;
+
+        item.State = "";
+        affected.Add(path);
+        config.Files = files.ToArray();
+        config.Save();
+        return affected;
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
+## modelled-actions-the-scan-reads-verify
+
+What the rule reads the code doing, it verifies once modelled: a read of the files a loaded log holds (`log.Files`, of a log `OutputLog.TryLoad` declares it returns), a loop over the modules an application holds (`application.Modules`), and a change to a solution a helper declares it returns, then saved (`FolderStoreOf(...)`, `target.Save()`). An adoption modelled each as the rule asked, and each Entity Action was then reported as not in the code.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "kinds": ["intent.queries", "intent.updates"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Workspace.Domain",
+        "elements": [
+          { "id": "output-log", "type": "Class", "name": "OutputLog" },
+          { "id": "output-log-file", "type": "Class", "name": "OutputLogFile",
+            "children": [ { "id": "output-log-file-path", "type": "Attribute", "name": "RelativePath", "typeRef": { "type": "string" } } ] },
+          { "id": "application", "type": "Class", "name": "Application" },
+          { "id": "installed-module", "type": "Class", "name": "InstalledModule",
+            "children": [ { "id": "installed-module-id", "type": "Attribute", "name": "ModuleId", "typeRef": { "type": "string" } } ] },
+          { "id": "solution", "type": "Class", "name": "Solution" }
+        ]
+      }],
+      "associations": [
+        { "id": "output-log-files", "type": "Association",
+          "source": { "element": "output-log", "name": "OutputLog", "multiplicity": "1", "navigable": false },
+          "target": { "element": "output-log-file", "name": "Files", "multiplicity": "*", "navigable": true } },
+        { "id": "application-modules", "type": "Association",
+          "source": { "element": "application", "name": "Application", "multiplicity": "1", "navigable": false },
+          "target": { "element": "installed-module", "name": "Modules", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Workspace.Application",
+        "elements": [
+          { "id": "correlations", "type": "Service", "name": "Correlations",
+            "children": [
+              { "id": "build-map", "type": "Operation", "name": "BuildMap",
+                "children": [ { "id": "build-map-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] },
+              { "id": "installed-modules", "type": "Operation", "name": "GetInstalledModules",
+                "children": [ { "id": "installed-modules-id", "type": "Parameter", "name": "applicationId", "typeRef": { "type": "string" } } ] },
+              { "id": "add-folder", "type": "Operation", "name": "AddWorkspaceFolder",
+                "children": [ { "id": "add-folder-path", "type": "Parameter", "name": "folderPath", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "build-map-queries-files", "type": "Query Entity Action",
+          "source": { "element": "build-map" }, "target": { "element": "output-log-file", "multiplicity": "*" } },
+        { "id": "installed-modules-queries-modules", "type": "Query Entity Action",
+          "source": { "element": "installed-modules" }, "target": { "element": "installed-module", "multiplicity": "*" } },
+        { "id": "add-folder-updates-solution", "type": "Update Entity Action",
+          "source": { "element": "add-folder" }, "target": { "element": "solution" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Workspace", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Workspace.cs
+namespace Workspace.Domain;
+
+public class OutputLog
+{
+    public List<OutputLogFile> Files { get; set; } = [];
+
+    public static OutputLog? TryLoad(string path) => null;
+}
+
+public class OutputLogFile
+{
+    public string RelativePath { get; set; } = "";
+}
+
+public class Application
+{
+    public List<InstalledModule> Modules { get; set; } = [];
+}
+
+public class InstalledModule
+{
+    public string ModuleId { get; set; } = "";
+}
+
+public class Solution
+{
+    public List<string> WorkspaceFolders { get; set; } = [];
+
+    public void AddWorkspaceFolder(string path) => WorkspaceFolders.Add(path);
+
+    public void Save() { }
+}
+```
+
+```csharp file src/Application/Correlations.cs
+using Workspace.Domain;
+
+namespace Workspace.Application;
+
+public class SolutionContext
+{
+    public Solution Solution { get; } = new();
+
+    public Application GetApplication(string id) => new();
+}
+
+public static class FolderStores
+{
+    public static Solution FolderStoreOf(Solution solution) => solution;
+}
+
+public class Correlations
+{
+    private readonly SolutionContext _context;
+
+    public Correlations(SolutionContext context)
+    {
+        _context = context;
+    }
+
+    public Dictionary<string, OutputLogFile> BuildMap(string path)
+    {
+        var map = new Dictionary<string, OutputLogFile>();
+        var log = OutputLog.TryLoad(path);
+        if (log?.Files != null)
+        {
+            foreach (var file in log.Files)
+            {
+                map[file.RelativePath] = file;
+            }
+        }
+
+        return map;
+    }
+
+    public List<string> GetInstalledModules(string applicationId)
+    {
+        var application = _context.GetApplication(applicationId);
+        var result = new List<string>();
+        foreach (var module in application.Modules)
+        {
+            result.Add(module.ModuleId);
+        }
+
+        return result;
+    }
+
+    public void AddWorkspaceFolder(string folderPath)
+    {
+        var target = FolderStores.FolderStoreOf(_context.Solution);
+        target.AddWorkspaceFolder(folderPath);
+        target.Save();
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.queries", "element": "build-map-queries-files", "outcome": "verified" },
+    { "kind": "intent.queries", "element": "installed-modules-queries-modules", "outcome": "verified" },
+    { "kind": "intent.updates", "element": "add-folder-updates-solution", "outcome": "verified" }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
+## parts-reached-through-another-class-member-of-the-same-name
+
+A module configuration and a package's interoperability, a part of the configuration, each hold `Dependencies`. `PackageAsModule` makes a configuration, adds a dependency to the configuration's `Dependencies` and saves it: the code types `moduleConfiguration` as the configuration, so nothing is done to the interoperability, whose `Dependencies` only shares the name. An adoption was asked for an update of the interoperability.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Modules.Domain",
+        "elements": [
+          { "id": "module-configuration", "type": "Class", "name": "ModuleConfiguration" },
+          { "id": "interoperability", "type": "Class", "name": "PackageInteroperability" },
+          { "id": "module-dependency", "type": "Class", "name": "ModuleDependency" }
+        ]
+      }],
+      "associations": [
+        { "id": "configuration-dependencies", "type": "Association",
+          "source": { "element": "module-configuration", "name": "ModuleConfiguration", "multiplicity": "1", "navigable": false },
+          "target": { "element": "module-dependency", "name": "Dependencies", "multiplicity": "*", "navigable": true } },
+        { "id": "configuration-interoperability", "type": "Association",
+          "source": { "element": "module-configuration", "name": "ModuleConfiguration", "multiplicity": "1", "navigable": false },
+          "target": { "element": "interoperability", "name": "Interoperability", "multiplicity": "*", "navigable": true } },
+        { "id": "interoperability-dependencies", "type": "Association",
+          "source": { "element": "interoperability", "name": "PackageInteroperability", "multiplicity": "1", "navigable": false },
+          "target": { "element": "module-dependency", "name": "Dependencies", "multiplicity": "*", "navigable": true } }
+      ]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Modules.Application",
+        "elements": [
+          { "id": "packager", "type": "Service", "name": "Packager",
+            "children": [
+              { "id": "package-as-module", "type": "Operation", "name": "PackageAsModule",
+                "children": [ { "id": "package-as-module-id", "type": "Parameter", "name": "moduleId", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "package-creates-configuration", "type": "Create Entity Action",
+          "source": { "element": "package-as-module" }, "target": { "element": "module-configuration" } },
+        { "id": "package-creates-dependency", "type": "Create Entity Action",
+          "source": { "element": "package-as-module" }, "target": { "element": "module-dependency" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Modules", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Modules.cs
+namespace Modules.Domain;
+
+public class ModuleConfiguration
+{
+    public string Id { get; set; } = "";
+    public List<PackageInteroperability> Interoperability { get; set; } = [];
+    public List<ModuleDependency> Dependencies { get; set; } = [];
+
+    public void Save(string path) { }
+}
+
+public class PackageInteroperability
+{
+    public List<ModuleDependency> Dependencies { get; set; } = [];
+}
+
+public class ModuleDependency
+{
+    public ModuleDependency(string id)
+    {
+        Id = id;
+    }
+
+    public string Id { get; }
+}
+```
+
+```csharp file src/Application/Packager.cs
+using Modules.Domain;
+
+namespace Modules.Application;
+
+public class Packager
+{
+    public void PackageAsModule(string moduleId)
+    {
+        var moduleConfiguration = new ModuleConfiguration { Id = moduleId };
+        if (!moduleConfiguration.Dependencies.Exists(p => p.Id == "core"))
+        {
+            moduleConfiguration.Dependencies.Add(new ModuleDependency("core"));
+        }
+
+        moduleConfiguration.Save("module.config");
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "count": 0 }
+  ]
+}
+```
+
 ## only-data-access-the-code-states
 
 What the model is asked to state is data access the code states, and the code's own methods are read by what they do, not by their names. Every operation loads a `Package` through the code's own generic loader (`Files.Load<Package>`), a query each states:

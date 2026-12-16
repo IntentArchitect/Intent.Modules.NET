@@ -305,7 +305,8 @@ internal sealed class PythonBody(
 
         var written = PythonReader.TextOf(file.Source, receiver);
         var (types, known) = TypesOf(receiver, call.First.Start, depth);
-        var typed = known && types is [var only] ? only : null;
+        // A value typed `X | None` (Optional[X], a lookup that may miss) is an X where a method is called on it.
+        var typed = known && types is [var only] ? only.Union.Count > 1 && only.Union.Where(x => x.Name != "None").ToList() is [var single] ? single : only : null;
         if (typed is not null)
         {
             return (name, written, typed, _graph.Targets(name, written, typed, arguments, owner));
@@ -324,9 +325,18 @@ internal sealed class PythonBody(
     private static IReadOnlyList<CallTarget> FunctionsOf(PythonReferent? referent, string name) =>
         referent is { Type: { Kind: "module" } module, Member: { Kind: "method" } function } && function.Name == name ? [new CallTarget(module, function)] : [];
 
-    /// <summary>What the function or method a call reaches returns, as written; <c>None</c> is nothing.</summary>
+    /// <summary>
+    /// What the function or method a call reaches returns, as written; <c>None</c> is nothing. A dictionary's <c>get(key)</c>
+    /// (<c>dict[K, V]</c>, <c>Dict</c>, <c>Mapping</c>) gives its <c>V</c>, which the code doesn't hold.
+    /// </summary>
     private (List<TypeRefNode> Types, bool Known) Returned(PythonCall call, int depth) =>
-        Resolve(call, depth + 1) is { Targets: [var target] } && target.Returns is { Name: not "None" } returns ? ([returns], true) : Unknown;
+        Resolve(call, depth + 1) switch
+        {
+            { Targets: [var target] } when target.Returns is { Name: not "None" } returns => ([returns], true),
+            { Targets: [], Name: "get", ReceiverType: { Name: "dict" or "Dict" or "Mapping" or "MutableMapping" or "OrderedDict" or "defaultdict", Arguments: [_, var item] } }
+                when call.Arguments.Count is 1 or 2 => ([item], true),
+            _ => Unknown
+        };
 
     /// <param name="name">A keyword argument's name (<c>status="Paid"</c>).</param>
     public ValueNode Value(PythonExpression expression, string? name = null)

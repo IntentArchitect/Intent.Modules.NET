@@ -3095,6 +3095,172 @@ export class AuthService {
 }
 ```
 
+## angularjs-directive-definition-classes
+
+An AngularJS directive written as a class (`() => new ComposerDirective()`) holds its definition in fields: `restrict`, `templateUrl`, `scope` and `controller` configure the directive for AngularJS, which the `composer` Component states through its bindings and template, so none is asked of the class, even where the model also describes the class (an adoption drew it as a View Model). A field of the class that isn't the definition's, `maxLength`, still is.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "composer", "type": "Component", "name": "composer", "children": [
+            { "id": "composer-draft", "type": "Property", "name": "draft", "typeRef": { "type": "object" }, "stereotypes": { "[Bindable]": {} } },
+            { "id": "composer-on-send", "type": "Event Emitter", "name": "onSend" }
+          ] },
+          { "id": "composer-directive", "type": "View Model", "name": "ComposerDirective" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/app/composer/composer-directive.ts
+namespace Client {
+    export class ComposerDirective implements ng.IDirective {
+        restrict = "E";
+        templateUrl = "app/composer/composer.html";
+        scope = { draft: "=", onSend: "&" };
+        controller = ["$scope", ($scope: any) => { $scope.count = 0; }];
+        maxLength = 500;
+    }
+
+    angular.module("client").directive("composer", () => new ComposerDirective());
+}
+```
+
+```html file src/app/composer/composer.html
+<div class="composer"></div>
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "subject": "src/app/composer/composer-directive.ts:3", "count": 0, "note": "restrict: the definition's" },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/composer/composer-directive.ts:4", "count": 0, "note": "templateUrl: the definition's" },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/composer/composer-directive.ts:5", "count": 0, "note": "scope: the definition's" },
+    { "rule": "optin/unmodelled.member", "subject": "src/app/composer/composer-directive.ts:6", "count": 0, "note": "controller: the definition's" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/app/composer/composer-directive.ts:7", "messageContains": "`ComposerDirective.maxLength`" }
+  ]
+}
+```
+
+## typescript-literal-union-member-with-no-name
+
+A TypeScript union of string literals the model states as an Enum (`type ProcessCellTone = "" | "dim" | "hot"`) has a member for each literal, and the empty string's has no name, which no Enum-Literal can have, so it isn't asked for. The others are.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "tone", "type": "Enum", "name": "ProcessCellTone", "children": [
+            { "id": "tone-dim", "type": "Enum-Literal", "name": "dim" }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/app/processes/process-tree-model.ts
+export type ProcessCellTone = "" | "dim" | "hot";
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "count": 1 },
+    { "rule": "optin/unmodelled.member", "severity": "error", "messageContains": "`ProcessCellTone.hot`" }
+  ]
+}
+```
+
+## typescript-static-and-instance-member-of-one-name
+
+TypeScript keeps a class's static and instance members apart, so `ErrorNode` has both a static `type`, the tree's key for its kind, and an instance getter `type`. The model's Property `type` is the instance one, which a View Model's Properties state; the static one no View Model Property can state. Neither is asked for.
+
+```json case
+{ "phase": 6, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "error-node", "type": "View Model", "name": "ErrorNode", "children": [
+            { "id": "error-node-type", "type": "Property", "name": "type", "typeRef": { "type": "string" } }
+          ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/app/output/error-node.ts
+export class ErrorNode {
+    public static type: string = "Error";
+
+    get type(): string { return "error"; }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "member.exists", "element": "error-node-type", "outcome": "verified", "at": "src/app/output/error-node.ts:4" }
+  ],
+  "findings": [
+    { "rule": "optin/unmodelled.member", "count": 0 }
+  ]
+}
+```
+
 ## angular-proxy-methods-that-send-no-request
 
 An Angular API client's method that sends no request can't be a Proxy Operation, which the designer requires to call a backend operation or describe an HTTP request: `logOut()` only clears local state and `loadScript()` adds a script tag, so neither is asked for, as a C# proxy's aren't. `refresh()` sends one through the client's own `send()`, so it is a request the model doesn't state, and is reported.

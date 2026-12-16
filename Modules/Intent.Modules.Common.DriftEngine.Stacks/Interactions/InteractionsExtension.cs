@@ -592,13 +592,19 @@ internal sealed class EntityActionReader : IClaimReader
         // name its method has in the code (Java's cancel for Cancel).
         var operation = target.SpecializationType == "Operation" ? Reach.Located<MemberNode>(context, target, "member.exists")?.Name ?? target.Name : null;
         var (created, deleted, updated, queried, called, loadedWithOwner, owners) = Act(reach, entity, operation, reached);
-        var at = operation is not null ? called : context.Kind switch
+        Span? Of(Acts acts) => operation is not null ? acts.Called : context.Kind switch
         {
-            "intent.creates" => created,
-            "intent.deletes" => deleted,
-            "intent.updates" => updated,
-            _ => queried
+            "intent.creates" => acts.Created,
+            "intent.deletes" => acts.Deleted,
+            "intent.updates" => acts.Updated,
+            _ => acts.Queried
         };
+
+        // What unmodelled.entityAction reads the code doing, it verifies once modelled: the reading for the model to state types
+        // receivers only by what the code states, and may read one this reading misses (a solution a helper declares it
+        // returns, changed and then saved).
+        var at = Of(new Acts(created, deleted, updated, queried, called, loadedWithOwner, owners))
+                 ?? (operation is null ? Of(Act(reach, [entity], null, reached, strict: true)[0]) : null);
         if (at is { } found)
         {
             return ClaimReading.Compared("present", found, true);
@@ -1118,6 +1124,23 @@ internal sealed class EntityActionReader : IClaimReader
             return code.TypeFor(reference, type) is { } resolved && (resolved == located || resolved.Name == name && (others is null || !others.Contains(resolved)));
         }
 
+        // Read for the model to state, a path through a part is the entity's only where the code doesn't type the path's root as
+        // another type: moduleConfiguration.Dependencies is a ModuleConfiguration's, though a PackageInteroperability, a part of
+        // it, also holds Dependencies. The root is typed by what the method does with it, a call or an assignment made on it.
+        bool RootIsAnother(string? path)
+        {
+            if (!strict || path?.Split('.') is not { Length: > 1 } chain)
+            {
+                return false;
+            }
+
+            var root = chain[0].TrimEnd('?', '!');
+            var types = WithLambdas(member.Calls).Where(x => x.Receiver == root && x.ReceiverType is not null).Select(x => x.ReceiverType!)
+                .Concat((member.Body?.Assignments ?? []).Where(x => x.Receiver is { IsKnown: true } typed && typed.Text == root).SelectMany(x => x.Receiver!.Types))
+                .ToList();
+            return types.Count > 0 && !types.Any(x => IsEntity(x) || located is not null && code.TypeFor(x, type) is { } held && code.Bases(held).Contains(located));
+        }
+
         // What the method creates of the entity, of its own code (not a factory's it calls), where it is handed to data access:
         // the create is that creation, as the claims and findings name it (new Order(...), then orders.save(order)).
         Span? CreatedIn(CallNode call) => call.Arguments.SelectMany(x => Handed(code, type, x))
@@ -1279,7 +1302,8 @@ internal sealed class EntityActionReader : IClaimReader
             }
             else if ((!strict || call.ReceiverType is not null)
                      && ThroughPart(code, located, parts, call.Receiver, call.ReceiverType is null ? null : [call.ReceiverType]) is { } part
-                     && (part.Collection ? words.Any(CollectionChanges.Contains) : !Reads(words)))
+                     && (part.Collection ? words.Any(CollectionChanges.Contains) : !Reads(words))
+                     && !RootIsAnother(call.Receiver))
             {
                 // A change made through the entity to a part it owns changes the aggregate: order.Payment.Fail(), or
                 // order.OrderItems.Remove(item) on the collection of its items.
@@ -1309,7 +1333,8 @@ internal sealed class EntityActionReader : IClaimReader
         {
             if (assignment.Receiver is { } receiver
                 && (receiver.Types.Any(IsEntity) || !strict && !receiver.IsKnown && OwnMember(code, located, assignment.Target[(assignment.Target.LastIndexOf('.') + 1)..])
-                    || (!strict || receiver.IsKnown) && ThroughPart(code, located, parts, receiver.Text, receiver.IsKnown ? receiver.Types : null) is { Collection: false }))
+                    || (!strict || receiver.IsKnown) && ThroughPart(code, located, parts, receiver.Text, receiver.IsKnown ? receiver.Types : null) is { Collection: false }
+                    && !RootIsAnother(receiver.Text)))
             {
                 changed ??= assignment.At;
             }

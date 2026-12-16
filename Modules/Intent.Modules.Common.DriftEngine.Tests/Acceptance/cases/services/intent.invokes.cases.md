@@ -1806,6 +1806,318 @@ public class OrderLogic
 }
 ```
 
+## invoked-through-a-dictionary-lookup
+
+`Ship` reaches the region's store through a dictionary of them, `_stores.GetValueOrDefault(region)?.MarkShipped(id)`. A dictionary's lookup gives its item, so the call is `OrderStore`'s `MarkShipped`.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Acme.Shipping",
+        "elements": [
+          { "id": "order-store", "type": "Service", "name": "OrderStore",
+            "children": [
+              { "id": "order-store-mark-shipped", "type": "Operation", "name": "MarkShipped",
+                "children": [ { "id": "order-store-mark-shipped-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } } ] }
+            ] },
+          { "id": "order-logic", "type": "Service", "name": "OrderLogic",
+            "children": [
+              { "id": "order-logic-ship", "type": "Operation", "name": "Ship",
+                "children": [
+                  { "id": "order-logic-ship-region", "type": "Parameter", "name": "region", "typeRef": { "type": "string" } },
+                  { "id": "order-logic-ship-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ship-invokes-mark-shipped", "type": "Perform Invocation",
+          "source": { "element": "order-logic-ship" }, "target": { "element": "order-store-mark-shipped" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Acme", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Acme.Shipping/OrderStore.cs
+namespace Acme.Shipping;
+
+public class OrderStore
+{
+    public void MarkShipped(int id)
+    {
+    }
+}
+```
+
+```csharp file src/Acme.Shipping/OrderLogic.cs
+using System.Collections.Generic;
+
+namespace Acme.Shipping;
+
+public class OrderLogic
+{
+    private readonly Dictionary<string, OrderStore> _stores = new();
+
+    public void Ship(string region, int id)
+    {
+        _stores.GetValueOrDefault(region)?.MarkShipped(id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/Acme.Shipping/OrderLogic.cs:11" }
+  ]
+}
+```
+
+## typescript-invoked-through-a-map-lookup
+
+The same in TypeScript: `ship` reaches the region's store through `this.stores.get(region)`, a `Map<string, OrderStore>`'s lookup, which gives its item; `reship` through its own `find`, declared to return `OrderStore | undefined`, on which `?.` calls only an `OrderStore`. Each call is `OrderStore`'s `markShipped`.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shipping",
+        "elements": [
+          { "id": "order-store", "type": "Service", "name": "OrderStore",
+            "children": [
+              { "id": "order-store-mark-shipped", "type": "Operation", "name": "markShipped",
+                "children": [ { "id": "order-store-mark-shipped-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } } ] }
+            ] },
+          { "id": "order-logic", "type": "Service", "name": "OrderLogic",
+            "children": [
+              { "id": "order-logic-ship", "type": "Operation", "name": "ship",
+                "children": [
+                  { "id": "order-logic-ship-region", "type": "Parameter", "name": "region", "typeRef": { "type": "string" } },
+                  { "id": "order-logic-ship-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] },
+              { "id": "order-logic-reship", "type": "Operation", "name": "reship",
+                "children": [
+                  { "id": "order-logic-reship-region", "type": "Parameter", "name": "region", "typeRef": { "type": "string" } },
+                  { "id": "order-logic-reship-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ship-invokes-mark-shipped", "type": "Perform Invocation",
+          "source": { "element": "order-logic-ship" }, "target": { "element": "order-store-mark-shipped" } },
+        { "id": "reship-invokes-mark-shipped", "type": "Perform Invocation",
+          "source": { "element": "order-logic-reship" }, "target": { "element": "order-store-mark-shipped" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shipping", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/order-store.ts
+export class OrderStore {
+    markShipped(id: number): void {}
+}
+```
+
+```typescript file src/order-logic.ts
+import { OrderStore } from "./order-store";
+
+export class OrderLogic {
+    private readonly stores = new Map<string, OrderStore>();
+
+    ship(region: string, id: number): void {
+        const store = this.stores.get(region);
+        store?.markShipped(id);
+    }
+
+    reship(region: string, id: number): void {
+        this.find(region)?.markShipped(id);
+    }
+
+    private find(region: string): OrderStore | undefined {
+        return undefined;
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/order-logic.ts:8" },
+    { "kind": "intent.invokes", "element": "reship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/order-logic.ts:12" }
+  ]
+}
+```
+
+## java-invoked-through-a-map-lookup
+
+The same in Java: `ship` reaches the region's store through `stores.get(region)`, a `Map<String, OrderStore>`'s lookup, which gives its item, so the call is `OrderStore`'s `markShipped`.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions", "intent.java"], "language": "java" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shipping",
+        "elements": [
+          { "id": "order-store", "type": "Service", "name": "OrderStore",
+            "children": [
+              { "id": "order-store-mark-shipped", "type": "Operation", "name": "markShipped",
+                "children": [ { "id": "order-store-mark-shipped-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } } ] }
+            ] },
+          { "id": "order-logic", "type": "Service", "name": "OrderLogic",
+            "children": [
+              { "id": "order-logic-ship", "type": "Operation", "name": "ship",
+                "children": [
+                  { "id": "order-logic-ship-region", "type": "Parameter", "name": "region", "typeRef": { "type": "string" } },
+                  { "id": "order-logic-ship-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } }
+                ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ship-invokes-mark-shipped", "type": "Perform Invocation",
+          "source": { "element": "order-logic-ship" }, "target": { "element": "order-store-mark-shipped" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shipping", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/main/java/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```java file src/main/java/com/acme/shipping/OrderStore.java
+package com.acme.shipping;
+
+public class OrderStore {
+    public void markShipped(int id) {
+    }
+}
+```
+
+```java file src/main/java/com/acme/shipping/OrderLogic.java
+package com.acme.shipping;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class OrderLogic {
+    private final Map<String, OrderStore> stores = new HashMap<>();
+
+    public void ship(String region, int id) {
+        stores.get(region).markShipped(id);
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/main/java/com/acme/shipping/OrderLogic.java:10" }
+  ]
+}
+```
+
+## python-invoked-through-a-dict-lookup
+
+The same in Python: `ship` reaches the region's store through `stores.get(region)`, a `dict[str, OrderStore]`'s lookup, which gives its item, so the call is `OrderStore`'s `mark_shipped`.
+
+```json case
+{ "phase": 6, "kinds": ["intent.invokes"], "requirements": ["R2"], "packs": ["intent.core", "intent.services", "intent.interactions"], "language": "python" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "shipping",
+        "elements": [
+          { "id": "order-store", "type": "Service", "name": "OrderStore",
+            "children": [
+              { "id": "order-store-mark-shipped", "type": "Operation", "name": "mark_shipped",
+                "children": [ { "id": "order-store-mark-shipped-id", "type": "Parameter", "name": "id", "typeRef": { "type": "int" } } ] }
+            ] },
+          { "id": "order-logic", "type": "Service", "name": "OrderLogic",
+            "children": [
+              { "id": "order-logic-ship", "type": "Operation", "name": "ship",
+                "children": [
+                  { "id": "order-logic-ship-stores", "type": "Parameter", "name": "stores", "typeRef": { "type": "object" } },
+                  { "id": "order-logic-ship-region", "type": "Parameter", "name": "region", "typeRef": { "type": "string" } }
+                ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "ship-invokes-mark-shipped", "type": "Perform Invocation",
+          "source": { "element": "order-logic-ship" }, "target": { "element": "order-store-mark-shipped" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "shipping", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```python file src/shipping/order_store.py
+class OrderStore:
+    def mark_shipped(self, id: int) -> None:
+        pass
+```
+
+```python file src/shipping/order_logic.py
+from shipping.order_store import OrderStore
+
+
+class OrderLogic:
+    def ship(self, stores: dict[str, OrderStore], region: str) -> None:
+        store = stores.get(region)
+        if store is not None:
+            store.mark_shipped(1)
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.invokes", "element": "ship-invokes-mark-shipped", "outcome": "verified", "expected": "present", "actual": "present",
+      "at": "src/shipping/order_logic.py:8" }
+  ]
+}
+```
+
 ## invoked-through-a-local-a-chained-assignment-gives
 
 `RunAsync` invokes `Orchestrator.ProcessAsync` through a local it initializes with an assignment, `var orchestration = _orchestration = _container.Resolve<Orchestrator>();`. An assignment's value has the type of what it assigns to, the `Orchestrator` field, so `orchestration.ProcessAsync()` is `Orchestrator`'s call.

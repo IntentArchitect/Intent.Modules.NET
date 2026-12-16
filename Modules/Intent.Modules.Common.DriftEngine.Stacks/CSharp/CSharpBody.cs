@@ -1320,14 +1320,38 @@ internal sealed class CSharpBody(IReadOnlyList<SyntaxNode> roots, TypeNode owner
     /// </summary>
     private (List<TypeRefNode> Types, bool Known) FieldOf(TypeNode type, string name) =>
         graph.MembersOf(type).FirstOrDefault(x => x.Name == name && x.Kind is "field" or "property") is { Type: { } declared }
-            ? ([type == owner || graph.TypeFor(declared, type) is not { } resolved || declared.QualifiedName.Contains('.') ? declared : Qualified(declared, resolved)], true)
+            ? ([type == owner ? declared : QualifiedFrom(declared, type)], true)
             : Unknown;
 
-    private static TypeRefNode Qualified(TypeRefNode reference, TypeNode type) => new()
+    /// <summary>
+    /// A type as <paramref name="scope"/> names it, with its type arguments and an array's element qualified the same way:
+    /// <c>OutputConfig</c>'s <c>FileItem[] Files</c> holds <c>OutputConfig.FileItem</c>s, which a caller's file can't name
+    /// unqualified, so an item taken from it (<c>config.Files.ToList().FirstOrDefault(...)</c>) is still that type.
+    /// </summary>
+    private TypeRefNode QualifiedFrom(TypeRefNode reference, TypeNode scope)
+    {
+        var arguments = reference.Arguments.Select(x => QualifiedFrom(x, scope)).ToList();
+        var resolved = reference.QualifiedName.Contains('.') ? null : graph.TypeFor(reference, scope);
+        if (resolved is null && arguments.SequenceEqual(reference.Arguments))
+        {
+            return reference;
+        }
+
+        var qualified = Qualified(reference, resolved);
+        return new TypeRefNode
+        {
+            Text = qualified.Text, Name = qualified.Name, QualifiedName = qualified.QualifiedName, Arguments = arguments, IsArray = qualified.IsArray,
+            NullableMarked = qualified.NullableMarked, Nullable = qualified.Nullable, IsPredefinedValueType = qualified.IsPredefinedValueType,
+            Union = qualified.Union, Literal = qualified.Literal, IsAnonymous = qualified.IsAnonymous, Members = qualified.Members,
+            Parameters = qualified.Parameters, IsFunction = qualified.IsFunction, Language = qualified.Language
+        };
+    }
+
+    private static TypeRefNode Qualified(TypeRefNode reference, TypeNode? type) => new()
     {
         Text = reference.Text,
         Name = reference.Name,
-        QualifiedName = type.Namespace.Length == 0 ? type.Name : $"{type.Namespace}.{type.Name}",
+        QualifiedName = type is null ? reference.QualifiedName : type.Namespace.Length == 0 ? type.Name : $"{type.Namespace}.{type.Name}",
         Arguments = reference.Arguments,
         IsArray = reference.IsArray,
         NullableMarked = reference.NullableMarked,

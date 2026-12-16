@@ -3163,7 +3163,7 @@ public class InventoryController {
 
 ## java-response-entity-built-unknown
 
-`getStockLevel` builds its response with what a library call gives, `cache.get(productId)` on a `Map<UUID, Object>`, so what it returns isn't known: can't verify, never a guess.
+`getStockLevel` builds its response with what a library call gives, `cache.get(productId)` on a Spring `Cache`, which the engine doesn't type, so what it returns isn't known: can't verify, never a guess.
 
 ```json case
 { "phase": 4, "base": "java-response-entity-built", "kinds": ["operation.returns"], "traces": ["JAV-SVC-08"], "requirements": ["R2", "R11"], "packs": ["intent.core", "intent.services", "intent.java", "intent.springmvc"], "language": "java" }
@@ -3172,16 +3172,16 @@ public class InventoryController {
 ```java file src/main/java/com/eshop/backend/api/InventoryController.java
 package com.eshop.backend.api;
 
-import java.util.Map;
 import java.util.UUID;
+import org.springframework.cache.Cache;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class InventoryController {
-    private final Map<UUID, Object> cache;
+    private final Cache cache;
 
-    public InventoryController(Map<UUID, Object> cache) {
+    public InventoryController(Cache cache) {
         this.cache = cache;
     }
 
@@ -4048,6 +4048,67 @@ public class SolutionFile : PersistableBase<SolutionFile>
   "findings": [
     { "rule": "claim/operation.returns", "count": 0 },
     { "rule": "claim/operation.parameters", "count": 0 }
+  ]
+}
+```
+
+## overloads-told-apart-by-their-type-parameters
+
+Two overloads of `Send` take the same parameter, `TRequest request`, and differ only in their type parameters: `Send<TRequest>` sends and returns a `Task`, `Send<TRequest, TResponse>` returns a `Task<TResponse>`. Each operation is the overload with as many type parameters as it declares generic types. An adoption's operation returning `TResponse` was compared with the first overload's `Task`.
+
+```json case
+{ "phase": 1, "kinds": ["operation.returns"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Messaging.Application",
+        "elements": [
+          { "id": "client", "type": "Service", "name": "MessageClient",
+            "children": [
+              { "id": "client-send", "type": "Operation", "name": "Send", "genericTypes": ["TRequest"],
+                "children": [
+                  { "id": "client-send-request", "type": "Parameter", "name": "request", "typeRef": { "genericParameter": "TRequest" } }
+                ] },
+              { "id": "client-send-response", "type": "Operation", "name": "Send", "genericTypes": ["TRequest", "TResponse"],
+                "typeRef": { "genericParameter": "TResponse" },
+                "children": [
+                  { "id": "client-send-response-request", "type": "Parameter", "name": "request", "typeRef": { "genericParameter": "TRequest" } }
+                ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Messaging", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Messaging.Application/MessageClient.cs
+namespace Messaging.Application;
+
+public class MessageClient
+{
+    public Task Send<TRequest>(TRequest request) => Task.CompletedTask;
+
+    public Task<TResponse> Send<TRequest, TResponse>(TRequest request) => Task.FromResult(default(TResponse)!);
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "client-send", "outcome": "verified", "at": "src/Messaging.Application/MessageClient.cs:5" },
+    { "kind": "operation.returns", "element": "client-send-response", "outcome": "verified", "at": "src/Messaging.Application/MessageClient.cs:7" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "count": 0 }
   ]
 }
 ```

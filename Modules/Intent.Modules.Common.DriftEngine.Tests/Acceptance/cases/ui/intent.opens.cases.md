@@ -264,3 +264,90 @@ The cart page now removes items without asking, and the model's Show Dialog stil
   ]
 }
 ```
+
+## typescript-reached-through-its-own-static-member
+
+Code written in namespaces reaches a dialog the injector holds as a singleton through the dialog's own static member (`AdvancedMappingDialog.instance.open(...)`), and a helper through its static method (`Common.Model.Clipboard.copy(...)`): naming the type is using it, as a call made on an instance of it is. `AssociationNode` names neither, so its Show Dialog isn't borne out. An adoption's tree nodes opened their dialogs this way.
+
+```json case
+{ "phase": 6, "kinds": ["intent.opens", "intent.uses"], "requirements": ["R2", "R8", "R38"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "app", "name": "App", "type": "User Interface Package",
+        "elements": [
+          { "id": "element-node", "type": "View Model", "name": "ElementTreeNode" },
+          { "id": "association-node", "type": "View Model", "name": "AssociationNode" },
+          { "id": "mapping-dialog", "type": "Dialog", "name": "AdvancedMappingDialog" },
+          { "id": "clipboard", "type": "UI Service", "name": "Clipboard" }
+        ]
+      }],
+      "associations": [
+        { "id": "element-opens-mapping", "type": "Show Dialog", "source": { "element": "element-node" }, "target": { "element": "mapping-dialog" } },
+        { "id": "element-uses-clipboard", "type": "Uses", "source": { "element": "element-node" }, "target": { "element": "clipboard" } },
+        { "id": "association-opens-mapping", "type": "Show Dialog", "source": { "element": "association-node" }, "target": { "element": "mapping-dialog" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "app", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```typescript file src/mapping/advanced-mapping-dialog.ts
+namespace Common.Model {
+    export class AdvancedMappingDialog {
+        private static _instance: AdvancedMappingDialog;
+
+        static get instance(): AdvancedMappingDialog {
+            return this._instance || (this._instance = new AdvancedMappingDialog());
+        }
+
+        open(name: string): void {}
+    }
+
+    export class Clipboard {
+        static copy(text: string): void {}
+    }
+}
+```
+
+```typescript file src/tree/element-tree-node.ts
+namespace Common.Model {
+    export class ElementTreeNode {
+        openMapping(): void {
+            AdvancedMappingDialog.instance.open("mapping");
+        }
+
+        copyName(): void {
+            Common.Model.Clipboard.copy("name");
+        }
+    }
+}
+```
+
+```typescript file src/tree/association-node.ts
+namespace Common.Model {
+    export class AssociationNode {
+        label(): string {
+            return "association";
+        }
+    }
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "intent.opens", "element": "element-opens-mapping", "outcome": "verified", "at": "src/tree/element-tree-node.ts:4" },
+    { "kind": "intent.uses", "element": "element-uses-clipboard", "outcome": "verified", "at": "src/tree/element-tree-node.ts:8" },
+    { "kind": "intent.opens", "element": "association-opens-mapping", "outcome": "contradicted" }
+  ]
+}
+```

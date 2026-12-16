@@ -613,7 +613,7 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
                 }
 
                 var (types, known) = TypesOf(receiver, at, depth);
-                var typed = known && types is [var only] ? only : null;
+                var typed = known && types is [var only] ? NonNullable(only) : null;
                 var written = receiver.Canonical;
                 return (name, written, typed, graph.Targets(name, written, typed, count, owner));
             }
@@ -626,9 +626,28 @@ internal sealed class TypeScriptBody(TypeScriptReader.Module module, TypeNode ow
         }
     }
 
-    /// <summary>What the function a call reaches returns, with the type arguments the call passes.</summary>
+    /// <summary>
+    /// What the function a call reaches returns, with the type arguments the call passes; for a library's method the code doesn't
+    /// hold, what <see cref="LibraryResult"/> knows it gives.
+    /// </summary>
     private (List<TypeRefNode> Types, bool Known) Returned(TypeScriptNode call, int depth) =>
-        Resolve(call, depth + 1) is { Targets: [var target] } && target.ReturnsGiven(TypeArguments(call)) is { } returns ? ([returns], true) : Unknown;
+        Resolve(call, depth + 1) switch
+        {
+            { Targets: [var target] } when target.ReturnsGiven(TypeArguments(call)) is { } returns => ([returns], true),
+            { Targets: [] } resolved when LibraryResult(resolved.Name, resolved.ReceiverType) is { } library => ([library], true),
+            _ => Unknown
+        };
+
+    /// <summary>A keyed collection's lookup gives its item: a <c>Map&lt;K, V&gt;</c>'s, <c>ReadonlyMap</c>'s or <c>WeakMap</c>'s <c>get(key)</c> a <c>V</c>.</summary>
+    private static TypeRefNode? LibraryResult(string name, TypeRefNode? on) =>
+        name == "get" && on is { Name: "Map" or "ReadonlyMap" or "WeakMap", Arguments: [_, var item] } ? item : null;
+
+    /// <summary>
+    /// A value typed <c>T | undefined</c> or <c>T | null</c> (a declared optional result, a lookup that may miss) is a <c>T</c>
+    /// where a call is made on it, as <c>?.</c> makes it only on one.
+    /// </summary>
+    private static TypeRefNode NonNullable(TypeRefNode type) =>
+        type.Union.Count > 1 && type.Union.Where(x => x.Name is not ("undefined" or "null")).ToList() is [var single] ? single : type;
 
     private ValueNode Value(TypeScriptNode expression)
     {

@@ -242,7 +242,9 @@ internal sealed class UnmodelledMember : IOptInRule
                 var memberTypes = engine.MemberTypes(claim.Designer, element, member.Kind);
                 var parameterTypes = engine.MemberTypes(claim.Designer, element, "parameter");
                 var unstatable = engine.UnstatableTypes(claim.Designer, element, member.Kind);
-                if (!states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
+                // A member with no name (a TypeScript literal union's "" member) can't be stated: no element has an empty name.
+                if (member.Name.Length == 0 ||
+                    !states.Contains(member.Kind) || member.Access != "public" || member.IsStatic && statics is not null && !statics.Contains(member.Kind) || context.Code.StatedByLink.ContainsKey(member) || modelledBase && member.Modifiers.Contains("override") || EveryTypeHas.Contains(member.Name) ||
                     ownParameters.Count > 0 && member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(x => Mentions(x, ownParameters)) ||
                     member.TypeParameters.Count > 0 && genericMembers is not null && !genericMembers.Contains(member.Kind) ||
                     member.Parameters.Select(x => x.Type).Prepend(member.Type).Any(Unnamed) ||
