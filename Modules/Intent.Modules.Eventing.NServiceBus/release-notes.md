@@ -1,3 +1,7 @@
+### Version 1.1.1
+
+- Fixed: with the transactional outbox enabled, the generated SQL Server and Azure Service Bus transports now run in `ReceiveOnly` transaction mode, as the Learning Transport already did. The outbox requires it, and the endpoint previously failed at startup with "Outbox requires transport to be running in ReceiveOnly mode". The Learning Transport now applies it only when the outbox is really configured (Enable Outbox on and Persistence set to SQL Persistence or NHibernate).
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

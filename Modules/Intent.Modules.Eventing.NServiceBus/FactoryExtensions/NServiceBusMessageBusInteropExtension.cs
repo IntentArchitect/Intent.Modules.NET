@@ -225,8 +225,7 @@ namespace Intent.Modules.Eventing.NServiceBus.FactoryExtensions
         {
             var nsbSettings = application.Settings.GetNServiceBusSettings();
             if (nsbSettings == null) return false;
-            var persistence = nsbSettings.Persistence();
-            return nsbSettings.EnableOutbox() && (persistence.IsSqlPersistence() || persistence.IsNhibernate());
+            return nsbSettings.IsTransactionalOutboxEnabled();
         }
     }
 }
