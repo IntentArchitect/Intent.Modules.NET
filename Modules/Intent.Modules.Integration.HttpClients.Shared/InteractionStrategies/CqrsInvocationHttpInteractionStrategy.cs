@@ -83,8 +83,13 @@ internal class CqrsInvocationHttpInteractionStrategy : IInteractionStrategy
                 csharpMapping.SetToReplacement(interaction, variableName);
                 statement = new CSharpAssignmentStatement($"var {variableName}", invocation);
 
-                // Lets the handler return the result, or map it, like other invocation strategies do
-                method.TrackedEntities().Add(interaction.Id, new EntityDetails(returnType, variableName, null, false, null, cqrsElement.TypeReference.IsCollection));
+                // Lets the handler return the result, or map it, like other invocation strategies do. Not for a generic
+                // result such as PagedResult<T>: the client contracts generate their own copy of that type, so the
+                // handler's own PagedResult<T> can't be returned from it.
+                if (!cqrsElement.TypeReference.GenericTypeParameters.Any())
+                {
+                    method.TrackedEntities().Add(interaction.Id, new EntityDetails(returnType, variableName, null, false, null, cqrsElement.TypeReference.IsCollection));
+                }
             }
 
             method.AddStatement(ExecutionPhases.BusinessLogic, statement);

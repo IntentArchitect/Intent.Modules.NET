@@ -1,6 +1,6 @@
 ### Version 2.4.2
 
-- Fixed: A Perform Invocation to a Command or Query in another application, called through its HTTP proxy, now returns the result. The handler used to get `// TODO: Implement return type mapping...` and a `NotImplementedException` instead.
+- Fixed: A Perform Invocation to a Command or Query in another application, called through its HTTP proxy, now returns the result. The handler used to get `// TODO: Implement return type mapping...` and a `NotImplementedException` instead. A paged result still gets them, as the proxy has its own `PagedResult` type to map from.
 
 ### Version 2.4.1
 
