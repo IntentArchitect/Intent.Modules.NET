@@ -3,5 +3,4 @@
   <name>Customer</name>
   <position x="50" y="110" />
   <size width="220" height="180" />
-  <autoResizeHeightOnly>true</autoResizeHeightOnly>
 </classVisual>
