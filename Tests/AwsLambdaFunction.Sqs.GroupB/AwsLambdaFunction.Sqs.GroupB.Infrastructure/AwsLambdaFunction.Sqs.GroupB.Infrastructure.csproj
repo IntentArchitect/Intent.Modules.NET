@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="Amazon.Lambda.SQSEvents" Version="3.0.1" />
-    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.102.11" />
-    <PackageReference Include="AWSSDK.SQS" Version="4.0.100.26" />
+    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.1.0.8" />
+    <PackageReference Include="AWSSDK.SQS" Version="4.1.0.7" />
   </ItemGroup>
   </Project>

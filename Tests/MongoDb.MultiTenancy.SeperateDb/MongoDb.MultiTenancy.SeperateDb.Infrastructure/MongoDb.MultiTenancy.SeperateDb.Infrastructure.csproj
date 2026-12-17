@@ -12,6 +12,6 @@
 
   <ItemGroup>
     <PackageReference Include="Finbuckle.MultiTenant" Version="9.4.16" />
-    <PackageReference Include="MongoDB.Driver" Version="3.13.0" />
+    <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
   </ItemGroup>
   </Project>

@@ -15,13 +15,13 @@
   <ItemGroup>
     <PackageReference Include="Finbuckle.MultiTenant" Version="9.4.16" />
     <PackageReference Include="Finbuckle.MultiTenant.EntityFrameworkCore" Version="9.4.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.15" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="10.0.15" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" />
-    <PackageReference Include="WolverineFx" Version="5.39.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
+    <PackageReference Include="WolverineFx" Version="5.41.1" />
   </ItemGroup>
   </Project>

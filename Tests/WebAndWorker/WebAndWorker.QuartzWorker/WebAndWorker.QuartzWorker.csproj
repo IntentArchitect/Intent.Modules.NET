@@ -21,12 +21,13 @@
 
   <ItemGroup>
     <PackageReference Include="Duende.IdentityModel" Version="7.1.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.15" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Identity.Web.MicrosoftGraph" Version="4.18.0" />
-    <PackageReference Include="Microsoft.Identity.Web.UI" Version="4.18.0" />
-    <PackageReference Include="Quartz" Version="4.7.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Identity.Web.MicrosoftGraph" Version="4.19.0" />
+    <PackageReference Include="Microsoft.Identity.Web.UI" Version="4.19.0" />
+    <PackageReference Include="Quartz" Version="4.10.0" />
   </ItemGroup>
 
 </Project>
