@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.OData` 9.5.0 → 9.7.0 (net11.0, net10.0, net9.0, net8.0); 8.3.1 → 8.4.0 (net7.0, net6.0)
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

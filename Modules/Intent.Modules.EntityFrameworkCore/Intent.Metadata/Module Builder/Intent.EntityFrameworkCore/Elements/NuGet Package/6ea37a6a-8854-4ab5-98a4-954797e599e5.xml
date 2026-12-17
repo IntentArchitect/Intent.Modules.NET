@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="39508b83-03f3-4d5e-b1d6-9aa38d7cfa7d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="317241d1-7391-44b5-a586-bc2098ce64c0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d4f9de45-fa76-4204-b742-353761377e2f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Castle.Core</name>
           <display>Castle.Core (5.2.1)</display>
           <isAbstract>false</isAbstract>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6a2cb13b-0f84-4ad6-a55e-5de8afce6237" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1debc215-0a42-4f3c-9b79-1a2d6a899b83" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (10.0.15)</display>
+          <display>Microsoft.EntityFrameworkCore (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>39508b83-03f3-4d5e-b1d6-9aa38d7cfa7d</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9276f8f0-ae6f-4db5-9a52-b5eb91909a41" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="050ba4ae-bf85-4290-88a3-d94e7b242946" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>39508b83-03f3-4d5e-b1d6-9aa38d7cfa7d</parentFolderId>
@@ -89,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="52236eff-fc52-48f1-9282-2b616c393f4a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4b92eca1-f87e-4f3c-82af-e876272c954e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>39508b83-03f3-4d5e-b1d6-9aa38d7cfa7d</parentFolderId>
@@ -106,8 +106,8 @@
       </childElements>
     </childElement>
     <childElement id="a8b612ee-8e1f-4249-97c3-6513b53aae46" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -128,7 +128,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6aa408fb-b808-4f1b-82e1-4f301f03a766" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="47fbf60a-e925-4fbe-99e6-7ed31a475c22" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Castle.Core</name>
           <display>Castle.Core (5.2.1)</display>
           <isAbstract>false</isAbstract>
@@ -142,11 +142,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="61c43931-6990-485d-889d-1a32fe61731b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="612d112e-2c78-4cd7-9f3e-d8474267cd0e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (11.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a8b612ee-8e1f-4249-97c3-6513b53aae46</parentFolderId>
@@ -156,11 +156,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6f464aab-5dae-42da-bd61-803442e6293d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4b97f2f6-e21a-4fe7-8b30-d5a54424237c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (11.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Memory (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a8b612ee-8e1f-4249-97c3-6513b53aae46</parentFolderId>
@@ -170,11 +170,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5e257db7-c11f-46a2-82a1-c07efd97015e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f2e1a3f4-7717-43a5-85ef-59757bd98049" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a8b612ee-8e1f-4249-97c3-6513b53aae46</parentFolderId>

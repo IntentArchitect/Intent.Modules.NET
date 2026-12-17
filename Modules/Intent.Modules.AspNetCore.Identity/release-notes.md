@@ -1,3 +1,8 @@
+### Version 4.3.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+
 ### Version 4.3.0
 
 - Improvement: Updated NuGet package versions:

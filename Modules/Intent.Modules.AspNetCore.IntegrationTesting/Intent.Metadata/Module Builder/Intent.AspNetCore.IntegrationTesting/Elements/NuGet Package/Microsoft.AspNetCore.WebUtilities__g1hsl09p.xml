@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="d2ccd98c-2d87-488c-a313-99d8dedd26e5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4daff8ba-d4e2-4c84-9a0f-6cc95e267534" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a97a2edf-e555-4183-bfd1-2248f729a96b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Net.Http.Headers</name>
-          <display>Microsoft.Net.Http.Headers (10.0.15)</display>
+          <display>Microsoft.Net.Http.Headers (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d2ccd98c-2d87-488c-a313-99d8dedd26e5</parentFolderId>
@@ -64,8 +64,8 @@
       </childElements>
     </childElement>
     <childElement id="5647faea-9f1c-47e0-9f97-5534d327e153" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -86,11 +86,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="5a2707ae-0390-4515-afba-2ef005b0ff88" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="74df8687-b6c8-43d8-9d78-a100c178b13f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Net.Http.Headers</name>
-          <display>Microsoft.Net.Http.Headers (11.0.0)</display>
+          <display>Microsoft.Net.Http.Headers (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>5647faea-9f1c-47e0-9f97-5534d327e153</parentFolderId>
@@ -103,8 +103,8 @@
       </childElements>
     </childElement>
     <childElement id="758c5827-28af-4041-9fa3-80d8534cf26a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.3.14</name>
-      <display>2.3.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.3.15</name>
+      <display>2.3.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,11 +125,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="e6810ef8-c725-419a-a9ab-bf96971d7faf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="157287f5-e32f-4807-9876-6d112e9e9b5d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Net.Http.Headers</name>
-          <display>Microsoft.Net.Http.Headers (2.3.13)</display>
+          <display>Microsoft.Net.Http.Headers (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>758c5827-28af-4041-9fa3-80d8534cf26a</parentFolderId>
@@ -139,7 +139,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2103ef1c-d5fa-43dc-9575-810698347bba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7a7d8946-ede2-4bf1-9461-a120c8a2b4df" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Text.Encodings.Web</name>
           <display>System.Text.Encodings.Web (8.0.0)</display>
           <isAbstract>false</isAbstract>

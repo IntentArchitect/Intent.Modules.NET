@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="c35cf383-e624-4067-98ca-952abed9bdcf" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.0.104.12</name>
-      <display>4.0.104.12 ( &gt;= Any,Version=v0.0 )</display>
+      <name>4.1.4.4</name>
+      <display>4.1.4.4 ( &gt;= Any,Version=v0.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="3e3ef04b-c5a7-4ac8-9c7e-8641f80bdc5d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="996b5acc-1f06-4297-a0cd-d7ab57da0ab6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>AWSSDK.Core</name>
-          <display>AWSSDK.Core (4.0.103)</display>
+          <display>AWSSDK.Core (4.1.4)</display>
           <isAbstract>false</isAbstract>
-          <value>4.0.103</value>
+          <value>4.1.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>c35cf383-e624-4067-98ca-952abed9bdcf</parentFolderId>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="17634ccd-1315-4ace-b1cd-dccf99b6737d">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/AddAnalyzerExtension.cs" deviationsHash="551DAED1232503E30B6E0B473DC1FCC6D592D27BBA28C007C2EB9B8491E25A09" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="Intent.Modules.SonarQube.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="FactoryExtensions/AddAnalyzerExtension.cs" deviationsHash="551DAED1232503E30B6E0B473DC1FCC6D592D27BBA28C007C2EB9B8491E25A09" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d5e11d57-1a7e-45f1-bb66-9ee43ce60041" />
+  <file path="Intent.Modules.SonarQube.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8de64ee3-7ca6-464b-a5f6-976512dc3265" />
   <file path="Intent.SonarQube.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="3ab2cb05-e5d3-4d2d-b7e8-c79f4a38c770" />
 </managedFiles>

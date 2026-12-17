@@ -1,6 +1,11 @@
 ### Version 2.0.0
 
 - Breaking: `AccessTokenResponseDto.ExpiresIn`, returned by `Login` and `Refresh`, is now the access token's lifetime in seconds (`long`). It was the absolute UTC expiry time (`DateTime`). This matches OAuth 2.0's `expires_in` and ASP.NET Core Identity's `/login` response, and is what the Intent Angular authentication client expects. A migration changes the field's type in your Services designer automatically. Update any client that reads `expiresIn` as a timestamp: compute the expiry as the current time plus `expiresIn` seconds, or read the JWT's `exp` claim.
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Identity` 2.3.14 → 2.3.15
+  - `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `System.IdentityModel.Tokens.Jwt` 8.23.0 → 8.25.0
+- Fixed: Projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so the 10.0.2 that `System.IdentityModel.Tokens.Jwt` pulls in through `Microsoft.IdentityModel.Tokens`, covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), no longer resolves.
 - Fixed: Generated code now compiles without nullable warnings in projects with nullable reference types enabled, so it builds when warnings are treated as errors:
   - `EmailSenderOptions` no longer produces `CS8618`: its string properties are initialized to `string.Empty`.
   - `IdentityServiceManager` no longer produces `CS8602`, `CS8604` or `CS8519`.

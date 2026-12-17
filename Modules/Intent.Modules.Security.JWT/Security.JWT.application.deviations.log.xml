@@ -15,18 +15,6 @@
       <fileHash>D07A81B7DF38B808A69A658B6E6BD42BDB8108805A66ABF923655AA07B4D0DBE</fileHash>
     </file>
     <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#b42df490-198c-4c3f-aeca-83bbf9f87ab8</correlationId>
-      <path>FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs</path>
-      <count>1</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-19T10:59:57.9579965Z</updatedAt>
-      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
-      <approvedByDisplayName>JP Seini</approvedByDisplayName>
-      <approvedAt>2026-11-19T12:38:33.76347Z</approvedAt>
-      <deviationsHash>E484D266B270738893CFEEBB5259D4C3946FFEBBFD449E47D80FF52DD78B845A</deviationsHash>
-    </file>
-    <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#5631733b-f3fd-46ec-b22e-0abaf76c29c8</correlationId>
       <path>FactoryExtensions/CurrentUserServiceFactoryExtension.cs</path>
       <count>1</count>

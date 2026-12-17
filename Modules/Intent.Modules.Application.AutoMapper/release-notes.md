@@ -1,3 +1,8 @@
+### Version 5.4.3
+
+- Improvement: Updated NuGet package versions:
+  - `AutoMapper` 16.3.0 → 17.0.0
+
 ### Version 5.4.2
 
 - Fixed: The mapping guidance named both places a mapping can live whatever the Profile Location setting said. It now follows that setting: with `profile-in-dto` it points to the DTO's `Mapping(Profile)`, with `profile-separate` to the generated `<Dto>Profile` class, and it still tells agents to use the generated `MapToXxxDto(_mapper)` extensions where they exist. An unset Profile Location falls back to the `profile-in-dto` wording, its documented default.

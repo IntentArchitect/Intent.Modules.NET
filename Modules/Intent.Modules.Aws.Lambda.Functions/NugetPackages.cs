@@ -27,11 +27,11 @@ namespace Intent.Modules.Aws.Lambda.Functions
             NugetRegistry.Register(AmazonLambdaAnnotationsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("2.4.2")
+                        ( >= 10, >= 0) => new PackageVersion("2.4.3")
                             .WithNugetDependency("Amazon.Lambda.Core", "3.4.0"),
-                        ( >= 8, >= 0) => new PackageVersion("2.4.2")
+                        ( >= 8, >= 0) => new PackageVersion("2.4.3")
                             .WithNugetDependency("Amazon.Lambda.Core", "3.4.0"),
-                        ( >= 2, >= 0) => new PackageVersion("2.4.2")
+                        ( >= 2, >= 0) => new PackageVersion("2.4.3")
                             .WithNugetDependency("Amazon.Lambda.Core", "3.4.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{AmazonLambdaAnnotationsPackageName}'"),
                     }
@@ -58,13 +58,13 @@ namespace Intent.Modules.Aws.Lambda.Functions
             NugetRegistry.Register(AmazonLambdaLoggingAspNetCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("5.1.0")
-                            .WithNugetDependency("Amazon.Lambda.Core", "3.3.0")
+                        ( >= 10, >= 0) => new PackageVersion("5.1.1")
+                            .WithNugetDependency("Amazon.Lambda.Core", "3.4.0")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "2.1.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging", "2.1.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.1.0"),
-                        ( >= 8, >= 0) => new PackageVersion("5.1.0")
-                            .WithNugetDependency("Amazon.Lambda.Core", "3.3.0")
+                        ( >= 8, >= 0) => new PackageVersion("5.1.1")
+                            .WithNugetDependency("Amazon.Lambda.Core", "3.4.0")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "2.1.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging", "2.1.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.1.0"),
@@ -96,20 +96,22 @@ namespace Intent.Modules.Aws.Lambda.Functions
             NugetRegistry.Register(MicrosoftExtensionsConfigurationBinderPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.0"),
-                        ( >= 9, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15"),
-                        ( >= 8, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.1"),
+                        ( >= 9, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16"),
                         ( >= 6, >= 0) => new PackageVersion("6.0.1", locked: true)
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "6.0.1"),
-                        ( >= 2, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15"),
+                        ( >= 2, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.1"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsConfigurationBinderPackageName}'"),
                     }
                 );
@@ -165,19 +167,20 @@ namespace Intent.Modules.Aws.Lambda.Functions
             NugetRegistry.Register(MicrosoftExtensionsDependencyInjectionPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.0"),
-                        ( >= 9, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15"),
-                        ( >= 8, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.1"),
+                        ( >= 9, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.16"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.16"),
                         ( >= 6, >= 0) => new PackageVersion("6.0.2", locked: true)
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "6.0.0"),
-                        ( >= 2, >= 1) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15"),
-                        ( >= 2, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15")
+                        ( >= 2, >= 1) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.1"),
+                        ( >= 2, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.1")
                             .WithNugetDependency("System.Threading.Tasks.Extensions", "4.6.3"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsDependencyInjectionPackageName}'"),
                     }
@@ -185,35 +188,37 @@ namespace Intent.Modules.Aws.Lambda.Functions
             NugetRegistry.Register(MicrosoftExtensionsLoggingPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.0"),
-                        ( >= 9, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15"),
-                        ( >= 8, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.1"),
+                        ( >= 9, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.16"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.16"),
                         ( >= 6, >= 0) => new PackageVersion("6.0.1", locked: true)
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "6.0.2")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "6.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "6.0.4")
                             .WithNugetDependency("Microsoft.Extensions.Options", "6.0.1")
                             .WithNugetDependency("System.Diagnostics.DiagnosticSource", "6.0.2"),
-                        ( >= 2, >= 1) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15")
-                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "10.0.15"),
-                        ( >= 2, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15")
-                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "10.0.15"),
+                        ( >= 2, >= 1) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.1")
+                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "11.0.1"),
+                        ( >= 2, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.1")
+                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "11.0.1"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsLoggingPackageName}'"),
                     }
                 );

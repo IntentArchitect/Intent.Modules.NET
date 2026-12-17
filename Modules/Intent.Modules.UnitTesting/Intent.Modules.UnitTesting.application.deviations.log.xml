@@ -20,6 +20,15 @@
       <deviationsHash>40729170448AC02ACECB626218DB33B565B35B6A7CEC118B732F999857927625</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#74de0ac7-6519-4de7-9979-597b307fab69</correlationId>
+      <path>Migrations/Migration_01_02_01_Pre_00.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-15T13:58:12.5015572Z</updatedAt>
+      <deviationsHash>02F7B18C0BD2F913AB4279A0493A13BD4BF66E3D25572CC0048F13084E847104</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#853b3937-11e9-41e9-9aa5-7361dd658ca5</correlationId>
       <path>Migrations/Migration_01_02_01_Pre_01.cs</path>
       <count>3</count>

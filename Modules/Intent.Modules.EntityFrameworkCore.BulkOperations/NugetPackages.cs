@@ -18,10 +18,10 @@ namespace Intent.Modules.EntityFrameworkCore.BulkOperations
             NugetRegistry.Register(ZEntityFrameworkExtensionsEFCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.106.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.106.0.1")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.106.0")
+                        ( >= 10, >= 0) => new PackageVersion("10.106.0.1")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "10.0.0"),
                         ( >= 9, >= 0) => new PackageVersion("9.106.0", locked: true)
@@ -30,16 +30,16 @@ namespace Intent.Modules.EntityFrameworkCore.BulkOperations
                         ( >= 8, >= 0) => new PackageVersion("8.106.0", locked: true)
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "8.0.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "8.0.0"),
-                        ( >= 6, >= 0) => new PackageVersion("7.106.0")
+                        ( >= 6, >= 0) => new PackageVersion("7.106.0.1")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "7.0.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "7.0.0"),
-                        ( >= 2, >= 1) => new PackageVersion("5.106.0")
+                        ( >= 2, >= 1) => new PackageVersion("5.106.0.1")
                             .WithNugetDependency("Microsoft.CSharp", "4.7.0")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "5.0.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "5.0.0")
                             .WithNugetDependency("System.Reflection.Emit", "4.7.0")
                             .WithNugetDependency("System.Reflection.TypeExtensions", "4.7.0"),
-                        ( >= 2, >= 0) => new PackageVersion("3.106.0")
+                        ( >= 2, >= 0) => new PackageVersion("3.106.0.1")
                             .WithNugetDependency("Microsoft.CSharp", "4.6.0")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "3.1.0")
                             .WithNugetDependency("System.Configuration.ConfigurationManager", "4.6.0")

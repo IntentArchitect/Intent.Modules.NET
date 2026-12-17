@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="0e4dd5a6-f9e3-4c70-8bba-77125721e416" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>12.28.1</name>
-      <display>12.28.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>12.28.2</name>
+      <display>12.28.2 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="f5bbac8e-f847-489d-a9fa-9bf5e1a35e73" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5164e56e-5afd-4128-ba03-16b8dcb1df02" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Core</name>
           <display>Azure.Core (1.60.0)</display>
           <isAbstract>false</isAbstract>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3882b889-4eaf-456d-9ef2-0922ce649ba8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="44a49bb3-dfdb-4f7c-a34c-44b89ad407f2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Storage.Common</name>
-          <display>Azure.Storage.Common (12.29.0)</display>
+          <display>Azure.Storage.Common (12.29.1)</display>
           <isAbstract>false</isAbstract>
-          <value>12.29.0</value>
+          <value>12.29.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0e4dd5a6-f9e3-4c70-8bba-77125721e416</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="10d83695-b973-4359-9983-b93a7308d570" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>12.28.1</name>
-      <display>12.28.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <name>12.28.2</name>
+      <display>12.28.2 ( &gt;= .NETStandard,Version=v2.1 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,7 +100,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4f9e4db4-97b3-484b-8c14-3965484ef212" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="133bb0a1-003b-4724-936c-5bedf163e2ad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Core</name>
           <display>Azure.Core (1.60.0)</display>
           <isAbstract>false</isAbstract>
@@ -114,11 +114,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="08396a68-d591-442b-a51a-55704cfca2e7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1764f8a4-079b-4368-8055-d23f603f9b4d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Storage.Common</name>
-          <display>Azure.Storage.Common (12.29.0)</display>
+          <display>Azure.Storage.Common (12.29.1)</display>
           <isAbstract>false</isAbstract>
-          <value>12.29.0</value>
+          <value>12.29.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>10d83695-b973-4359-9983-b93a7308d570</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="23e5cc26-9c67-4bb8-96c5-28c6830842bc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>12.28.1</name>
-      <display>12.28.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>12.28.2</name>
+      <display>12.28.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,7 +153,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b13d781f-4356-4f2c-93ad-dcdda0a20edd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5c48d7ad-0f61-4410-9cad-3f48416934bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Core</name>
           <display>Azure.Core (1.60.0)</display>
           <isAbstract>false</isAbstract>
@@ -167,11 +167,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8e4f7c0b-492f-40e7-844a-bd7907235039" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="653d2cc1-268f-4f5d-8d03-1e8a47eff062" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Storage.Common</name>
-          <display>Azure.Storage.Common (12.29.0)</display>
+          <display>Azure.Storage.Common (12.29.1)</display>
           <isAbstract>false</isAbstract>
-          <value>12.29.0</value>
+          <value>12.29.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>23e5cc26-9c67-4bb8-96c5-28c6830842bc</parentFolderId>
@@ -184,8 +184,8 @@
       </childElements>
     </childElement>
     <childElement id="8066cad8-71a0-4833-8c28-7ac893fa9ba1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>12.28.1</name>
-      <display>12.28.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>12.28.2</name>
+      <display>12.28.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -206,7 +206,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="c6de708c-edd5-456d-8deb-d74c94bb9892" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8d7dda31-ab6b-4f96-b24e-6e6761ebe3d1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Core</name>
           <display>Azure.Core (1.60.0)</display>
           <isAbstract>false</isAbstract>
@@ -220,11 +220,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ee90b459-73a0-425c-9d13-b3c9bc41bf0d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f0c186de-b33f-4771-aa5f-c8a2cd6637ce" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Storage.Common</name>
-          <display>Azure.Storage.Common (12.29.0)</display>
+          <display>Azure.Storage.Common (12.29.1)</display>
           <isAbstract>false</isAbstract>
-          <value>12.29.0</value>
+          <value>12.29.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8066cad8-71a0-4833-8c28-7ac893fa9ba1</parentFolderId>

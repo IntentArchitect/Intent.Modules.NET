@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="e38c71a0-75dc-4b3d-bfad-9cccf624e325" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4bb29e8e-184a-4aba-8e81-198d7717489f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="62ac074b-8bda-447f-a3a7-31a6f9068e98" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Graph</name>
           <display>Microsoft.Graph (4.36.0)</display>
           <isAbstract>false</isAbstract>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0b59b6d8-ec61-42a3-9f7e-c3b28307ab84" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b0ec1bf2-25b0-4e91-89fc-94be82dc434c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e38c71a0-75dc-4b3d-bfad-9cccf624e325</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="0c6e338f-c60d-47cc-927b-ae9097d6e858" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,7 +100,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="02568fed-642e-43c3-87f2-4c04fb3fa74e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9733a528-b801-4045-895a-c14df5d0f6b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Graph</name>
           <display>Microsoft.Graph (4.36.0)</display>
           <isAbstract>false</isAbstract>
@@ -114,11 +114,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e861e11b-84c9-4737-9440-08c2829f1f72" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="da932f0b-5c99-4d44-9434-17c624e510fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0c6e338f-c60d-47cc-927b-ae9097d6e858</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="104fc53d-9f33-412f-9898-4fc4c1047caa" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,7 +153,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6365b0d6-d29a-4b22-bea3-f89c58d32a94" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9ca32568-0912-4620-8d67-4c125f27a5e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Graph</name>
           <display>Microsoft.Graph (4.36.0)</display>
           <isAbstract>false</isAbstract>
@@ -167,11 +167,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="25ee21f5-fcf9-4c0e-a8f6-60357dfc85aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="66ef819f-f87c-4fb6-a3ff-fb1dcdcadeef" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>104fc53d-9f33-412f-9898-4fc4c1047caa</parentFolderId>
@@ -184,8 +184,8 @@
       </childElements>
     </childElement>
     <childElement id="7b83235b-71be-42e6-abd5-3f0b2e717f3c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -206,7 +206,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="95432a95-9048-4804-87e9-b42643c0cb6a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2bbc0f22-c0c0-419f-bafd-38209efe9c1f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Graph</name>
           <display>Microsoft.Graph (4.36.0)</display>
           <isAbstract>false</isAbstract>
@@ -220,11 +220,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="65310566-8781-4373-a32a-5d1016084983" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5e55371e-de35-4265-915d-f5e78a5c059e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>7b83235b-71be-42e6-abd5-3f0b2e717f3c</parentFolderId>

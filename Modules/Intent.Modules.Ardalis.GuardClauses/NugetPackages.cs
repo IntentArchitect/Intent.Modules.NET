@@ -18,9 +18,10 @@ namespace Intent.Modules.Ardalis.GuardClauses
             NugetRegistry.Register(ArdalisGuardClausesPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
+                        ( >= 11, >= 0) => new PackageVersion("6.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("6.0.0"),
                         ( >= 8, >= 0) => new PackageVersion("5.0.0"),
-                        ( >= 2, >= 1) => new PackageVersion("5.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("5.0.0"),
+                        ( >= 2, >= 0) => new PackageVersion("6.0.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{ArdalisGuardClausesPackageName}'"),
                     }
                 );

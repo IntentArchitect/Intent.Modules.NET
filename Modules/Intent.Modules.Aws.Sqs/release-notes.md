@@ -1,3 +1,8 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `AWSSDK.SQS` 4.0.100.26 → 4.1.0.7
+
 ### Version 1.2.0
 
 - Improvement: Updated NuGet package versions:

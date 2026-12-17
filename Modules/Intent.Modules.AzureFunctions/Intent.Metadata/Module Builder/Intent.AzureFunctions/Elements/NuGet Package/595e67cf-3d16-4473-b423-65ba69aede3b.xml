@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="620ff6c4-a54b-4f1a-875c-820fe11dd8e1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="ffe6c8e3-06de-4ddf-a7f6-52d0c5544021" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2e8337e1-6d2a-4b3e-b93a-22d47d5b1fcf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Azure.Cosmos</name>
-          <display>Microsoft.Azure.Cosmos (3.63.2)</display>
+          <display>Microsoft.Azure.Cosmos (3.64.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.63.2</value>
+          <value>3.64.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>620ff6c4-a54b-4f1a-875c-820fe11dd8e1</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f8fbca58-38b8-4d25-a602-b3c593328a39" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5cae6797-0730-48c6-a476-76082291b07f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (10.0.15)</display>
+          <display>Microsoft.EntityFrameworkCore (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>620ff6c4-a54b-4f1a-875c-820fe11dd8e1</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0c166bbe-70f8-4667-8deb-882afbaba73b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d5074dd6-e012-423e-ba8d-74c8fca5b9e9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>620ff6c4-a54b-4f1a-875c-820fe11dd8e1</parentFolderId>
@@ -89,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8682c597-93ed-4fb7-864d-8bae2659b418" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb815994-fc76-4fa5-bc8c-ad567920e0b1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>620ff6c4-a54b-4f1a-875c-820fe11dd8e1</parentFolderId>
@@ -103,7 +103,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6eafba8e-691e-4c6b-be97-3d5ce8420b83" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e3807bb9-8dc7-4ba1-997b-6059d1defff0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Newtonsoft.Json</name>
           <display>Newtonsoft.Json (13.0.4)</display>
           <isAbstract>false</isAbstract>
@@ -120,8 +120,8 @@
       </childElements>
     </childElement>
     <childElement id="dc727488-5bca-4e1f-aa06-1bf7201eec1b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -142,11 +142,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="32dd7da0-d206-44c6-b8d8-eabafe5f1656" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ee9be3b0-4ee9-411b-a251-236aae02b00c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Azure.Cosmos</name>
-          <display>Microsoft.Azure.Cosmos (3.63.2)</display>
+          <display>Microsoft.Azure.Cosmos (3.64.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.63.2</value>
+          <value>3.64.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>dc727488-5bca-4e1f-aa06-1bf7201eec1b</parentFolderId>
@@ -156,11 +156,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b9bcb51c-e0cb-4810-a7de-dfe6d67bb572" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8826931c-af3e-4a3a-a916-9d962e4c7245" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (11.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>dc727488-5bca-4e1f-aa06-1bf7201eec1b</parentFolderId>
@@ -170,11 +170,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c032f7cc-b8b0-4671-8e0a-1763f9bc3d40" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="504c7869-ba11-41c1-9c90-1b4a23d90892" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (11.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Memory (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>dc727488-5bca-4e1f-aa06-1bf7201eec1b</parentFolderId>
@@ -184,11 +184,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0834ba89-8103-488c-af4a-07c9c656e05a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6bec7f69-f29b-4654-bb4c-25e82ea55f07" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>dc727488-5bca-4e1f-aa06-1bf7201eec1b</parentFolderId>
@@ -198,7 +198,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="77915859-018a-48d7-b903-7d41af274520" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="34a5815d-56d6-47ce-afbc-38f238eaf49d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Newtonsoft.Json</name>
           <display>Newtonsoft.Json (13.0.4)</display>
           <isAbstract>false</isAbstract>

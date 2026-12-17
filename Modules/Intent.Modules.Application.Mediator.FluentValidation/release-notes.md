@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `FluentValidation` 12.1.1 → 12.2.0
+
 ### Version 1.1.0
 
 - New Feature: Generic Commands and Queries get a generic validator with the request's generic parameters and constraints, and a closed use's validator includes it, closed over the use's type arguments, so the base request's rules run when the closed use is sent. Requires `Intent.Application.Mediator` 1.2.0.

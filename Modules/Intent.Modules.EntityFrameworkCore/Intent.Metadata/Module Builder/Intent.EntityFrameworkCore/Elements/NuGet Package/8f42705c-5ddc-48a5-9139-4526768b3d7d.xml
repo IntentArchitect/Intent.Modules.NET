@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="cd73c8e4-4479-407e-8432-8e29d9517421" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.3</name>
-      <display>10.0.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.4</name>
+      <display>10.0.4 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="15d83154-4fef-4f38-94f5-9f1cb0f82344" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d48c6260-6da1-486c-ac1f-684573f82f66" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (10.0.4)</display>
+          <display>Microsoft.EntityFrameworkCore (10.0.15)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.4</value>
+          <value>10.0.15</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>cd73c8e4-4479-407e-8432-8e29d9517421</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5070d72e-2d1e-4609-b08f-4581c4cee710" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bdf1a785-4cbb-4d7f-adf9-adcd4747ec48" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
-          <display>Microsoft.EntityFrameworkCore.Relational (10.0.4)</display>
+          <display>Microsoft.EntityFrameworkCore.Relational (10.0.15)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.4</value>
+          <value>10.0.15</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>cd73c8e4-4479-407e-8432-8e29d9517421</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="50c9502f-9b60-4b30-8ba0-8a233b4c0cdd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="13e78a11-c154-4244-bfc8-a11be81ad387" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql</name>
-          <display>Npgsql (10.0.3)</display>
+          <display>Npgsql (10.0.4)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.3</value>
+          <value>10.0.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>cd73c8e4-4479-407e-8432-8e29d9517421</parentFolderId>
@@ -93,8 +93,8 @@
     </childElement>
     <childElement id="9cf47ae3-f546-4e82-890d-b10bccca64db" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <comment>Pre-release (user decision 2026-11-13): Npgsql has no 11.0.0 GA yet. Leave unlocked so Fetch Latest replaces it with the GA version once it is on nuget.org.</comment>
-      <name>11.0.0-rc.3</name>
-      <display>11.0.0-rc.3 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.0</name>
+      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -115,11 +115,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="11a07715-1e68-4a77-b9c2-d480e5421835" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="064f6467-1fc4-4ed5-a2b5-aa99734989d4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore</name>
-          <display>Microsoft.EntityFrameworkCore (11.0.0-rc.3.26522.148)</display>
+          <display>Microsoft.EntityFrameworkCore (11.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0-rc.3.26522.148</value>
+          <value>11.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>9cf47ae3-f546-4e82-890d-b10bccca64db</parentFolderId>
@@ -129,11 +129,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="90a150ad-a0d6-4dae-9f49-e5f6b4d11e19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa81d4d2-26d8-4653-9528-01479b5f83ec" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
-          <display>Microsoft.EntityFrameworkCore.Relational (11.0.0-rc.3.26522.148)</display>
+          <display>Microsoft.EntityFrameworkCore.Relational (11.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0-rc.3.26522.148</value>
+          <value>11.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>9cf47ae3-f546-4e82-890d-b10bccca64db</parentFolderId>
@@ -143,11 +143,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="45977f76-8a7c-415d-91a7-322207a6658a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="afc46832-1062-404a-b216-ee0aea3bc3bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql</name>
-          <display>Npgsql (10.0.3)</display>
+          <display>Npgsql (11.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.3</value>
+          <value>11.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>9cf47ae3-f546-4e82-890d-b10bccca64db</parentFolderId>

@@ -397,3 +397,7 @@ _Wolverine's `IMessageBus.PublishAsync` — what this module's `FlushAllAsync` a
 > **Trap — do NOT "fix parity with NServiceBus" by adding a blanket `Suppress` to `FlushAllAsync`.** It would break the Durable outbox. Under `Transactional Outbox = Durable`, fix #1's DbContext splice calls `FlushAllAsync` _inside_ `SaveChangesAsync`, i.e. deliberately **inside** the ambient scope — and there the flush writes Wolverine's outgoing envelopes to SQL on the DbContext's own connection, which **must** enlist in that transaction or the outbox stops being atomic, which is the entire reason the outbox exists. No ASB call happens at that moment (the durability agent dispatches later, out of band), so there is no DTC hazard on that path to suppress. NServiceBus can suppress unconditionally because its outbox path uses `ITransactionalSession` with an explicit `Commit`, so it does not depend on the ambient scope the way this one does.
 >
 > If suppression is ever genuinely needed, it must be conditional — applied only on the `Outbox = None` path, never on the Durable path.
+
+## `WolverineFx` and its transports are locked on 5.x, in lockstep with the other Wolverine modules
+
+`WolverineFx` and every `WolverineFx.*` transport package are package-locked on the 5.x line, at the same version as `Intent.Application.Wolverine` and `Intent.Wolverine.Common`, and have no rows above net8.0. Never move them here alone: see "The consumer-facing `WolverineFx` version moves in lockstep across all three Wolverine modules" in `Intent.Wolverine.Common`'s CONTEXT.md.

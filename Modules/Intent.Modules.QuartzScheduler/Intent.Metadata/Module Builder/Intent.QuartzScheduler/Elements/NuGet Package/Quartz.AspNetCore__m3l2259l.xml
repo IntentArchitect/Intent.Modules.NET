@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="0d0d4c1d-d6f7-48fd-a059-1c607d45008d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d4a37d07-c701-4814-9bf5-9cbfc8fc9727" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ab433e3c-14a1-482c-b5b6-90d0d6566b52" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
           <display>Microsoft.Extensions.DependencyInjection.Abstractions (2.1.1)</display>
           <isAbstract>false</isAbstract>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2d9af169-a6ec-4a79-9d18-f40c570f227d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4e43afe4-aea9-4aba-a8f8-18de0a14b4c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.Hosting</name>
-          <display>Quartz.Extensions.Hosting (3.22.10)</display>
+          <display>Quartz.Extensions.Hosting (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0d0d4c1d-d6f7-48fd-a059-1c607d45008d</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="c9f8a35d-344e-4d0a-b9e2-49bd170169d9" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,7 +100,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="06fbe20e-0b71-4057-9b06-36e29fc3ccb8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f6bbc72e-91ce-4d30-b2e6-da5ade3c62f3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
           <display>Microsoft.Extensions.DependencyInjection.Abstractions (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -114,7 +114,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b41cad6e-76ed-4c79-84c9-143f7517798d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="14fbf14c-2bdd-4c71-88c8-ff6576c5d7d3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics.HealthChecks</name>
           <display>Microsoft.Extensions.Diagnostics.HealthChecks (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -128,11 +128,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e16cd233-57a5-4df8-a7a9-c858cfa8bc43" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="830d2206-5ccc-4b30-bc0c-9bdadb6e4daf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.Hosting</name>
-          <display>Quartz.Extensions.Hosting (3.22.10)</display>
+          <display>Quartz.Extensions.Hosting (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>c9f8a35d-344e-4d0a-b9e2-49bd170169d9</parentFolderId>
@@ -145,8 +145,8 @@
       </childElements>
     </childElement>
     <childElement id="b36f3eb7-dd5a-4b3a-8f74-7789b75db36d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -167,7 +167,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="1579495d-fa0d-4c31-9afb-e44d12f35700" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d617b827-7726-4aff-aeaf-22e5ede35178" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
           <display>Microsoft.Extensions.DependencyInjection.Abstractions (9.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -181,7 +181,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cd1e3c91-ab11-4240-982e-16d783e5f98a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="167f66b3-9faf-430f-b8ab-818290dc216f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics.HealthChecks</name>
           <display>Microsoft.Extensions.Diagnostics.HealthChecks (9.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -195,11 +195,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b5abe99e-05f6-4a5c-8cee-a4aee325cb41" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb9b34ea-d80c-4540-a388-57f614b5b87c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.Hosting</name>
-          <display>Quartz.Extensions.Hosting (3.22.10)</display>
+          <display>Quartz.Extensions.Hosting (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b36f3eb7-dd5a-4b3a-8f74-7789b75db36d</parentFolderId>
@@ -213,8 +213,8 @@
     </childElement>
     <childElement id="2187c503-c744-4f7a-8afc-3f90a5d493f4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <comment>Requested for web projects on net10.0. Quartz.AspNetCore is still a real package on 4.x (the HTTP API and health checks), so it is raised in place rather than removed, and a reference added by hand for the 4.x HTTP API is kept. Worker projects request the core Quartz package instead. https://www.quartz-scheduler.net/documentation/quartz-4.x/migration-guide.html. 2026-11-18.</comment>
-      <name>4.7.3</name>
-      <display>4.7.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>4.10.0</name>
+      <display>4.10.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -235,11 +235,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d9120a71-414c-4672-ba89-20fafc0d1038" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a298bf40-bae3-4f07-b1b8-0c423d86f070" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz</name>
-          <display>Quartz (4.7.3)</display>
+          <display>Quartz (4.10.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.7.3</value>
+          <value>4.10.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2187c503-c744-4f7a-8afc-3f90a5d493f4</parentFolderId>

@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="ec6211bc-6fc0-4de5-b624-5b9e5e0e717c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="2720d869-f929-4271-9130-abfd57d9aa9e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9427461b-2344-4a6a-911c-057ff49b7fbb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
-          <display>Microsoft.EntityFrameworkCore.Relational (10.0.15)</display>
+          <display>Microsoft.EntityFrameworkCore.Relational (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ec6211bc-6fc0-4de5-b624-5b9e5e0e717c</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b15f7521-110e-4be0-9e5b-b0430209d908" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="39d492fb-8e29-431b-a8a9-b6dc7accc74f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Identity.Stores</name>
-          <display>Microsoft.Extensions.Identity.Stores (10.0.15)</display>
+          <display>Microsoft.Extensions.Identity.Stores (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ec6211bc-6fc0-4de5-b624-5b9e5e0e717c</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="20ea2426-dc5b-432e-a058-17a6032f293e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,11 +100,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="567a4284-cb73-4f3e-ab6b-bbd06b3a7dca" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5a364506-2738-46b3-a1eb-1e4e117f0f7e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
-          <display>Microsoft.EntityFrameworkCore.Relational (11.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore.Relational (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>20ea2426-dc5b-432e-a058-17a6032f293e</parentFolderId>
@@ -114,11 +114,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c240fa2a-3932-4e39-85a8-5ccb8d0e7af9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3ba81b5d-39ad-4685-94d0-57b164ed9246" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Identity.Stores</name>
-          <display>Microsoft.Extensions.Identity.Stores (11.0.0)</display>
+          <display>Microsoft.Extensions.Identity.Stores (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>20ea2426-dc5b-432e-a058-17a6032f293e</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="40f8cd85-e3e7-4c02-81d1-26240b7ba9d6" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.3.14</name>
-      <display>2.3.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.3.15</name>
+      <display>2.3.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,11 +153,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="ade21fc9-56b9-4428-b223-6a6a40ceb2cb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5a4f8198-d34b-4e15-8224-8547abe02e96" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Identity</name>
-          <display>Microsoft.AspNetCore.Identity (2.3.13)</display>
+          <display>Microsoft.AspNetCore.Identity (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>40f8cd85-e3e7-4c02-81d1-26240b7ba9d6</parentFolderId>
@@ -167,7 +167,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8e9c1fbd-f279-4734-819e-b3b5daa69d11" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ef309d69-bc95-47ae-a696-414871ef6627" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (2.1.14)</display>
           <isAbstract>false</isAbstract>
@@ -181,11 +181,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5516e194-a1a6-4a8a-ae0a-49b858a441a1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a3a8612b-87b8-4567-a369-e070a44ddaac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Identity.Stores</name>
-          <display>Microsoft.Extensions.Identity.Stores (2.3.13)</display>
+          <display>Microsoft.Extensions.Identity.Stores (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>40f8cd85-e3e7-4c02-81d1-26240b7ba9d6</parentFolderId>
@@ -195,7 +195,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2e820290-bad9-4ecd-b6ee-babcc7c80716" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2e55cf42-815b-45c8-9827-6017d0f1a69c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Xml</name>
           <display>System.Security.Cryptography.Xml (8.0.5)</display>
           <isAbstract>false</isAbstract>

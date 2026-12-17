@@ -240,8 +240,8 @@
       </childElements>
     </childElement>
     <childElement id="03e4a6d6-62e6-4553-912a-c86b01caf912" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>6.5.1</name>
-      <display>6.5.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>6.6.2</name>
+      <display>6.6.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -262,11 +262,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="1b4ef6b4-5f65-41b5-8b08-0a839e354925" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f40fa89a-16ae-4d8f-aa8c-2c1279ae1e89" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Messaging.ServiceBus</name>
-          <display>Azure.Messaging.ServiceBus (7.20.2)</display>
+          <display>Azure.Messaging.ServiceBus (7.21.0)</display>
           <isAbstract>false</isAbstract>
-          <value>7.20.2</value>
+          <value>7.21.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>03e4a6d6-62e6-4553-912a-c86b01caf912</parentFolderId>
@@ -276,11 +276,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0306e4f1-9969-47fa-b899-290592b49ace" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2a8cf803-e7eb-40a1-a662-a824e0da9894" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>BitFaster.Caching</name>
-          <display>BitFaster.Caching (2.6.0)</display>
+          <display>BitFaster.Caching (2.6.1)</display>
           <isAbstract>false</isAbstract>
-          <value>2.6.0</value>
+          <value>2.6.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>03e4a6d6-62e6-4553-912a-c86b01caf912</parentFolderId>
@@ -290,11 +290,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2bf0f020-222e-4f9e-9ef3-2b2a14378218" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3adfc71e-6666-44e5-9af9-47945e9a8644" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NServiceBus</name>
-          <display>NServiceBus (10.2.8)</display>
+          <display>NServiceBus (10.2.9)</display>
           <isAbstract>false</isAbstract>
-          <value>10.2.8</value>
+          <value>10.2.9</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>03e4a6d6-62e6-4553-912a-c86b01caf912</parentFolderId>

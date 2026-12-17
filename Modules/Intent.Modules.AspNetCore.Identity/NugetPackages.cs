@@ -19,12 +19,12 @@ namespace Intent.Modules.AspNetCore.Identity
             NugetRegistry.Register(MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "9.0.23"),
@@ -38,10 +38,10 @@ namespace Intent.Modules.AspNetCore.Identity
                         ( >= 2, >= 1) => new PackageVersion("5.0.17")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "5.0.17")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "5.0.17"),
-                        ( >= 2, >= 0) => new PackageVersion("2.3.14")
-                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.13")
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.14")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "2.1.14")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.13")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.14")
                             .WithNugetDependency("System.Security.Cryptography.Xml", "8.0.5"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName}'"),
                     }

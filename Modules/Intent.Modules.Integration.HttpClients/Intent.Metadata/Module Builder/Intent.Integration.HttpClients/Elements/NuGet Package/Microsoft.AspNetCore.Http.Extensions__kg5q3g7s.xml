@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="902ed9d6-41de-4771-8855-b751938a0f41" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.3.14</name>
-      <display>2.3.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.3.15</name>
+      <display>2.3.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="1d624db9-2f0b-46a4-a5f3-a4a92ee89773" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0803221e-a740-47d8-8429-c83da888dfcd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Http.Abstractions</name>
-          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.13)</display>
+          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>902ed9d6-41de-4771-8855-b751938a0f41</parentFolderId>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="be2ee44f-75e8-48c9-a50a-1db445e33cfa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4be08470-2e72-4604-ae02-a8783c724980" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Abstractions</name>
           <display>Microsoft.Extensions.FileProviders.Abstractions (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7a1edb83-7492-4cba-90f4-3fc15285f881" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e259b476-ab17-40ba-8ba9-84e46e80921e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Net.Http.Headers</name>
-          <display>Microsoft.Net.Http.Headers (2.3.13)</display>
+          <display>Microsoft.Net.Http.Headers (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>902ed9d6-41de-4771-8855-b751938a0f41</parentFolderId>
@@ -89,7 +89,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8cd367a3-97e2-4f7d-ab13-06deb6f6ad52" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e366ede6-e0f4-44bf-b536-a8bd0f95f70f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Buffers</name>
           <display>System.Buffers (4.6.0)</display>
           <isAbstract>false</isAbstract>

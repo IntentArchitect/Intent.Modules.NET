@@ -1,3 +1,10 @@
+### Version 3.0.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Components.WebAssembly` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.AspNetCore.Components.WebAssembly.Authentication` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.AspNetCore.Components.WebAssembly.Server` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+
 ### Version 3.0.0
 
 #### Breaking change

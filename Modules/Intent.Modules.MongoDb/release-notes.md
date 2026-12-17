@@ -1,3 +1,13 @@
+### Version 2.2.0
+
+- Improvement: Updated NuGet package versions:
+  - `Finbuckle.MultiTenant` 10.1.1 → 10.2.1
+  - `MongoDB.Driver` 3.13.0 → 3.14.1
+
+> ⚠️ **BREAKING CHANGES**
+>
+> MongoDB.Driver 3.14 makes type-discriminator deserialization stricter (polymorphic `object` fields may need their types allowed) and redacts credentials from `MongoUrl`, `MongoUrlBuilder` and `ConnectionString` `ToString()` (use `.Url` where the full string is needed). For details see the [3.14.0](https://github.com/mongodb/mongo-csharp-driver/releases/tag/v3.14.0) and [3.14.1](https://github.com/mongodb/mongo-csharp-driver/releases/tag/v3.14.1) release notes.
+
 ### Version 2.1.0
 
 - Improvement: Updated NuGet package versions:

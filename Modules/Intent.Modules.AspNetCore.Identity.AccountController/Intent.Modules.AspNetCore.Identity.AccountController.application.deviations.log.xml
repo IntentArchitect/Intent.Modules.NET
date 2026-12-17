@@ -47,16 +47,6 @@
       <deviationsHash>B7AE8E272A805380FB1A2CC7BF1CACE336E927A8B6DB9B2B05406F23969D0947</deviationsHash>
     </file>
     <file>
-      <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#1408390e-ee98-4b4c-94ad-18ceddcc17d0</correlationId>
-      <path>Templates/AccountController/AccountControllerTemplatePartial.cs</path>
-      <count>2</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-11-11T07:10:41.9110067Z</updatedAt>
-      <deviationsHash>F35B81724CD091CBEC1181E2FE5AE8D8A8857F96F80647E66D32D38113BFFE2B</deviationsHash>
-      <fileHash>0966087B49CAC732D2CC1066C9F16D6482ACD37A4149863A65FB840B3AF2C36A</fileHash>
-    </file>
-    <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#1d371136-30eb-48ba-9aa3-f1ea56d71f1f</correlationId>
       <path>Templates/AccountEmailSender/AccountEmailSenderTemplatePartial.cs</path>
       <count>1</count>

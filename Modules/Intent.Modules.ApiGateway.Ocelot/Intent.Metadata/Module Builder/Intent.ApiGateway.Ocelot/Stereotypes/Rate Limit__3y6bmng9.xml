@@ -10,7 +10,7 @@
   <targetReferenceTypes />
   <traitStorage>package</traitStorage>
   <applyMode>manually</applyMode>
-  <icon type="FontAwesome" source="fa-gauge-high" />
+  <icon type="FontAwesome" source="gauge-high" />
   <displayIcon>false</displayIcon>
   <displayIconFunction>return true;</displayIconFunction>
   <displayFunction>return "Rate Limited";</displayFunction>

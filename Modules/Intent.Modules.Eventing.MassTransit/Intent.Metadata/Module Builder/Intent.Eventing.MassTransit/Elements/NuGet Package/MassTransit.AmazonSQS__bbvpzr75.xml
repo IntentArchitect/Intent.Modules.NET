@@ -24,73 +24,6 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="cc899107-ee54-4c9d-a382-ead04170f6c4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.6</name>
-      <display>9.2.6 ( &gt;= .NETStandard,Version=v2.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>ead4c295-de31-4b57-9d95-ced2f7e19d55</parentFolderId>
-      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-      <packageName>Intent.Eventing.MassTransit</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="556ac9b1-d9b3-468e-aab1-3918d4d04e16" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>AWSSDK.SimpleNotificationService</name>
-          <display>AWSSDK.SimpleNotificationService (4.0.100.25)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.0.100.25</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="1d3068ef-11bd-4ac7-b58f-b50f88d4ccad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>AWSSDK.SQS</name>
-          <display>AWSSDK.SQS (4.0.100.25)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.0.100.25</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="23f9a170-b92a-45ce-a720-2379a081146f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>MassTransit</name>
-          <display>MassTransit (9.2.6)</display>
-          <isAbstract>false</isAbstract>
-          <value>9.2.6</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="77aa7c20-a7c9-4fac-a1e1-2a71ae3e15a8" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>9.2.6</name>
       <display>9.2.6 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
@@ -225,9 +158,76 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="cc899107-ee54-4c9d-a382-ead04170f6c4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>ead4c295-de31-4b57-9d95-ced2f7e19d55</parentFolderId>
+      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+      <packageName>Intent.Eventing.MassTransit</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="16ecc2c5-4164-45ab-a131-43d588ba873f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.SimpleNotificationService</name>
+          <display>AWSSDK.SimpleNotificationService (4.1.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e637c0b3-f1bb-499d-9982-24104b03a0f3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.SQS</name>
+          <display>AWSSDK.SQS (4.1.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b137e57e-be06-468b-8c47-eeb07bba2607" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>MassTransit</name>
+          <display>MassTransit (9.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc899107-ee54-4c9d-a382-ead04170f6c4</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="18a3d6a6-16f4-4552-af3a-36cabf98371c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.6</name>
-      <display>9.2.6 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -248,11 +248,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="19cc9b93-2945-46aa-8343-67435f7e2bad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d9d9be4b-e571-499d-b8aa-e76af7c4742b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>AWSSDK.SimpleNotificationService</name>
-          <display>AWSSDK.SimpleNotificationService (4.0.100.25)</display>
+          <display>AWSSDK.SimpleNotificationService (4.1.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>4.0.100.25</value>
+          <value>4.1.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>18a3d6a6-16f4-4552-af3a-36cabf98371c</parentFolderId>
@@ -262,11 +262,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="396bae9a-170a-41b7-839c-e83cde893f9b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="812f9a09-4071-4748-b5cb-14962eab25ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>AWSSDK.SQS</name>
-          <display>AWSSDK.SQS (4.0.100.25)</display>
+          <display>AWSSDK.SQS (4.1.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>4.0.100.25</value>
+          <value>4.1.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>18a3d6a6-16f4-4552-af3a-36cabf98371c</parentFolderId>
@@ -276,14 +276,81 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="308c9534-c428-43a7-9466-120f8504e432" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c67a62d5-11b2-45ef-93a6-803ca53af189" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>MassTransit</name>
-          <display>MassTransit (9.2.6)</display>
+          <display>MassTransit (9.3.0)</display>
           <isAbstract>false</isAbstract>
-          <value>9.2.6</value>
+          <value>9.3.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>18a3d6a6-16f4-4552-af3a-36cabf98371c</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="1367cb9f-0dde-429c-b526-cdc1bad93cde" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>ead4c295-de31-4b57-9d95-ced2f7e19d55</parentFolderId>
+      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+      <packageName>Intent.Eventing.MassTransit</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="5aba4d71-dfc2-4b35-ba7e-fb8195b76dbf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.SimpleNotificationService</name>
+          <display>AWSSDK.SimpleNotificationService (4.1.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1367cb9f-0dde-429c-b526-cdc1bad93cde</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="8cc6b0eb-80c5-426c-ba1c-b817cb3fcb1b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.SQS</name>
+          <display>AWSSDK.SQS (4.1.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1367cb9f-0dde-429c-b526-cdc1bad93cde</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b2d81f60-42e0-4d39-8c14-9dbae8c889c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>MassTransit</name>
+          <display>MassTransit (9.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1367cb9f-0dde-429c-b526-cdc1bad93cde</parentFolderId>
           <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
           <packageName>Intent.Eventing.MassTransit</packageName>
           <stereotypes />

@@ -2,10 +2,10 @@
 <managedFiles version="1" applicationId="75504337-fcbb-4352-809b-8054f7a6af95">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Intent.Aws.Common.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Aws.Common.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Aws.Common.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="68073039-fb1c-4a45-aab3-bb401e1a947d" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/AwsConfiguration/AwsConfigurationTemplatePartial.cs" deviationsHash="661B4B23DCC89AFAC0447F6EAE1EAE8C732E8D6799B28A56BE883B74ABBE539A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AwsConfiguration/AwsConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/AwsConfiguration/AwsConfigurationTemplatePartial.cs" deviationsHash="661B4B23DCC89AFAC0447F6EAE1EAE8C732E8D6799B28A56BE883B74ABBE539A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e76dbac4-6795-4415-9484-a43080c95305" />
+  <file path="Templates/AwsConfiguration/AwsConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e76dbac4-6795-4415-9484-a43080c95305" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

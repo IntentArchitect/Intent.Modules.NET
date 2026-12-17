@@ -1,3 +1,14 @@
+### Version 1.4.0
+
+- Improvement: Updated NuGet package versions:
+  - `FastEndpoints` 8.3.0 → 9.0.0
+  - `FastEndpoints.AspVersioning` 8.3.0 → 9.0.0
+  - `FastEndpoints.Attributes` 8.3.0 → 9.0.0
+
+> ⚠️ **BREAKING CHANGES**
+>
+> This module update may cause compilation breaks if you have written custom code which uses FastEndpoints features changed in v9 (overriding `Group.Configure()`, assigning `ProblemDetails.Errors`, `Void` in a `class` constraint). For details see the [FastEndpoints v9 release notes](https://github.com/FastEndpoints/FastEndpoints/releases/tag/v9.0).
+
 ### Version 1.3.2
 
 - Improvement: Endpoints for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.

@@ -1,3 +1,8 @@
+### Version 5.3.11
+
+- Improvement: Updated NuGet package versions:
+  - `Serilog.AspNetCore` 10.0.0 → 11.0.1
+
 ### Version 5.3.10
 
 - Improvement: Added default Template Classification and Priorities.

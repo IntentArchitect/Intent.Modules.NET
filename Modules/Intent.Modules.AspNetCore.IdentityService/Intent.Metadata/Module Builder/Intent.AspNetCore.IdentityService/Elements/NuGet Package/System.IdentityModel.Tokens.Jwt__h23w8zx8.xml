@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="e4e6f37d-683a-42bc-9ec9-407d12718fc9" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.23.0</name>
-      <display>8.23.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>8.25.0</name>
+      <display>8.25.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="129a58fd-92c7-4659-97a2-102cf00c61e9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a6632bce-6c3d-4283-b133-6fc883336978" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e4e6f37d-683a-42bc-9ec9-407d12718fc9</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f00fd7b3-011e-419a-8c5a-6596b1e46dd6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0d244d12-9377-4a58-b7e8-86d139897af6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Tokens</name>
-          <display>Microsoft.IdentityModel.Tokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.Tokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e4e6f37d-683a-42bc-9ec9-407d12718fc9</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="36b143ee-909b-4537-a7a3-4beefc009712" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.23.0</name>
-      <display>8.23.0 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
+      <name>8.25.0</name>
+      <display>8.25.0 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,11 +100,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="ae09c3c0-2147-4ce6-b888-c6917d53a954" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4fc0121d-cc7c-4aef-a976-583b1e7d33a9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>36b143ee-909b-4537-a7a3-4beefc009712</parentFolderId>
@@ -114,11 +114,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0a2fcf06-f170-4ba2-94f0-4e749db4b6fc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8fd571ba-16e8-428a-bbe8-24c3618eb60e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Tokens</name>
-          <display>Microsoft.IdentityModel.Tokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.Tokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>36b143ee-909b-4537-a7a3-4beefc009712</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="8e9068a8-d1ec-4552-8e99-8bbce1cb245d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.23.0</name>
-      <display>8.23.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>8.25.0</name>
+      <display>8.25.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,11 +153,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="8d5ead0a-b5fb-4c1e-b312-d979d87a29db" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="73c2da47-f285-4bf3-a7d9-38b5e6c662b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8e9068a8-d1ec-4552-8e99-8bbce1cb245d</parentFolderId>
@@ -167,11 +167,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6b0aadf0-8027-47cb-a174-2aaa79aec9b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b88b0132-ea36-4a17-8cd7-c2c19e2cf635" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Tokens</name>
-          <display>Microsoft.IdentityModel.Tokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.Tokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8e9068a8-d1ec-4552-8e99-8bbce1cb245d</parentFolderId>
@@ -184,8 +184,8 @@
       </childElements>
     </childElement>
     <childElement id="5a697c64-4e91-4deb-b23e-b4a1cefab4dc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.23.0</name>
-      <display>8.23.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>8.25.0</name>
+      <display>8.25.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -206,11 +206,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="8c741510-2cd7-4aa0-b283-a767a4d9bfe5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="04e19118-b954-429e-a671-ba19357218eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>5a697c64-4e91-4deb-b23e-b4a1cefab4dc</parentFolderId>
@@ -220,11 +220,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6c3f55aa-91be-4023-9a22-eea4f29ec12c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="edf3f37b-3bfe-4dd2-97c4-68674968119c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Tokens</name>
-          <display>Microsoft.IdentityModel.Tokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.Tokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>5a697c64-4e91-4deb-b23e-b4a1cefab4dc</parentFolderId>
@@ -237,8 +237,8 @@
       </childElements>
     </childElement>
     <childElement id="f20f4d33-e21c-4ed0-9e56-47a5bcf2905e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.23.0</name>
-      <display>8.23.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>8.25.0</name>
+      <display>8.25.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -259,11 +259,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="f2b6a5f2-010e-4e6d-897a-488b4da16158" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="70dc37bd-c971-4882-b095-f95f63c23a00" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f20f4d33-e21c-4ed0-9e56-47a5bcf2905e</parentFolderId>
@@ -273,11 +273,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b7f4cc2d-490c-431b-b305-6b8fb2b25448" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="138a4f49-e74f-4759-b3f2-36a8bced9282" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Tokens</name>
-          <display>Microsoft.IdentityModel.Tokens (8.23.0)</display>
+          <display>Microsoft.IdentityModel.Tokens (8.25.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.23.0</value>
+          <value>8.25.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f20f4d33-e21c-4ed0-9e56-47a5bcf2905e</parentFolderId>

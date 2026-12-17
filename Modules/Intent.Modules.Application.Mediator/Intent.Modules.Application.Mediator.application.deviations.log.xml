@@ -16,8 +16,17 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-08T08:38:03.825109Z</updatedAt>
-      <deviationsHash>6BD0A8FD5576FA36E54AAD4785B516FF43DF63933EDEFFCD27EAEEAEF335B8EB</deviationsHash>
+      <updatedAt>2026-12-15T14:09:47.694447Z</updatedAt>
+      <deviationsHash>ECD260BC8BED8872FE72C7BEB48CB5F126CB84F00C27FF08227A8E523E45FA57</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#e630961b-80c9-4a44-8722-80581e03688b</correlationId>
+      <path>Templates/CommandHandlerSkill/CommandHandlerSkillTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-15T14:09:47.7007357Z</updatedAt>
+      <deviationsHash>9980972AA78830782631B87D441E156D7C3D26891C1EA985EEA4ACB63CD43900</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8ef01f22-a5d8-455d-b27d-a24c7c2939a1</correlationId>
@@ -88,8 +97,17 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-08T08:38:03.8254179Z</updatedAt>
-      <deviationsHash>5003B3FCECA6A6B1B211438D3538D4A2918D7AD0610C1062F18C1C991D352969</deviationsHash>
+      <updatedAt>2026-12-15T14:09:47.6998415Z</updatedAt>
+      <deviationsHash>D4855CAB7AC47BBFED5B2022598A6DC34E9966238C5EBDDABF598BE7CB3EB87B</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#09721aa0-8290-436a-bba1-a12cdfeffd85</correlationId>
+      <path>Templates/QueryHandlerSkill/QueryHandlerSkillTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-15T14:09:47.700801Z</updatedAt>
+      <deviationsHash>A7ADF3D33FC37B9914B5CE6C54F4ED9218597577F5C74A46300FDFB0A74FA3A8</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#24f55a08-c8ec-499a-83dd-fa4d826f12b6</correlationId>

@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `Z.EntityFramework.Extensions.EFCore` 11.106.0 → 11.106.0.1 (net11.0); 10.106.0 → 10.106.0.1 (net10.0); 7.106.0 → 7.106.0.1 (net7.0, net6.0)
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

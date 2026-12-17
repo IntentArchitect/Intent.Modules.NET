@@ -39,13 +39,16 @@ namespace Intent.Modules.Eventing.MassTransit
             NugetRegistry.Register(MassTransitPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("MassTransit.Abstractions", "9.2.6")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.HealthChecks", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0"),
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit.Abstractions", "9.3.0")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.HealthChecks", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit.Abstractions", "9.3.0")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.HealthChecks", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("MassTransit.Abstractions", "9.2.6")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "9.0.0")
@@ -60,20 +63,20 @@ namespace Intent.Modules.Eventing.MassTransit
                             .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Options", "8.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("MassTransit.Abstractions", "9.2.6")
-                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "8.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "8.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.HealthChecks", "8.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "8.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "8.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "8.0.0")
-                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "8.0.1")
+                        ( >= 2, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit.Abstractions", "9.3.0")
+                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.HealthChecks", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.15")
+                            .WithNugetDependency("System.Diagnostics.DiagnosticSource", "10.0.15")
                             .WithNugetDependency("System.Memory", "4.6.3")
                             .WithNugetDependency("System.Reflection.Emit", "4.7.0")
                             .WithNugetDependency("System.Reflection.Emit.Lightweight", "4.7.0")
-                            .WithNugetDependency("System.Text.Json", "8.0.6")
-                            .WithNugetDependency("System.Threading.Channels", "8.0.0")
+                            .WithNugetDependency("System.Text.Json", "10.0.15")
+                            .WithNugetDependency("System.Threading.Channels", "10.0.15")
                             .WithNugetDependency("System.Threading.Tasks.Extensions", "4.6.3"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MassTransitPackageName}'"),
                     }
@@ -81,20 +84,25 @@ namespace Intent.Modules.Eventing.MassTransit
             NugetRegistry.Register(MassTransitAbstractionsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6"),
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6"),
                         ( >= 8, >= 0) => new PackageVersion("9.2.6"),
-                        ( >= 2, >= 0) => new PackageVersion("9.2.6"),
+                        ( >= 2, >= 0) => new PackageVersion("9.3.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MassTransitAbstractionsPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MassTransitAmazonSQSPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.0.100.25")
-                            .WithNugetDependency("AWSSDK.SQS", "4.0.100.25")
-                            .WithNugetDependency("MassTransit", "9.2.6"),
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.1.0.1")
+                            .WithNugetDependency("AWSSDK.SQS", "4.1.0.1")
+                            .WithNugetDependency("MassTransit", "9.3.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.1.0.1")
+                            .WithNugetDependency("AWSSDK.SQS", "4.1.0.1")
+                            .WithNugetDependency("MassTransit", "9.3.0"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.0.100.25")
                             .WithNugetDependency("AWSSDK.SQS", "4.0.100.25")
@@ -103,20 +111,24 @@ namespace Intent.Modules.Eventing.MassTransit
                             .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.0.100.25")
                             .WithNugetDependency("AWSSDK.SQS", "4.0.100.25")
                             .WithNugetDependency("MassTransit", "9.2.6"),
-                        ( >= 2, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.0.100.25")
-                            .WithNugetDependency("AWSSDK.SQS", "4.0.100.25")
-                            .WithNugetDependency("MassTransit", "9.2.6"),
+                        ( >= 2, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("AWSSDK.SimpleNotificationService", "4.1.0.1")
+                            .WithNugetDependency("AWSSDK.SQS", "4.1.0.1")
+                            .WithNugetDependency("MassTransit", "9.3.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MassTransitAmazonSQSPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MassTransitAzureServiceBusCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6")
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0")
                             .WithNugetDependency("Azure.Identity", "1.21.0")
                             .WithNugetDependency("Azure.Messaging.ServiceBus", "7.21.0")
-                            .WithNugetDependency("MassTransit", "9.2.6"),
+                            .WithNugetDependency("MassTransit", "9.3.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("Azure.Identity", "1.21.0")
+                            .WithNugetDependency("Azure.Messaging.ServiceBus", "7.21.0")
+                            .WithNugetDependency("MassTransit", "9.3.0"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("Azure.Identity", "1.21.0")
                             .WithNugetDependency("Azure.Messaging.ServiceBus", "7.21.0")
@@ -125,20 +137,24 @@ namespace Intent.Modules.Eventing.MassTransit
                             .WithNugetDependency("Azure.Identity", "1.21.0")
                             .WithNugetDependency("Azure.Messaging.ServiceBus", "7.21.0")
                             .WithNugetDependency("MassTransit", "9.2.6"),
-                        ( >= 2, >= 0) => new PackageVersion("9.2.6")
+                        ( >= 2, >= 0) => new PackageVersion("9.3.0")
                             .WithNugetDependency("Azure.Identity", "1.21.0")
                             .WithNugetDependency("Azure.Messaging.ServiceBus", "7.21.0")
-                            .WithNugetDependency("MassTransit", "9.2.6"),
+                            .WithNugetDependency("MassTransit", "9.3.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MassTransitAzureServiceBusCorePackageName}'"),
                     }
                 );
             NugetRegistry.Register(MassTransitEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("MassTransit", "9.2.6")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.0"),
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit", "9.3.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit", "9.3.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("MassTransit", "9.2.6")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "9.0.1")
@@ -159,8 +175,11 @@ namespace Intent.Modules.Eventing.MassTransit
             NugetRegistry.Register(MassTransitRabbitMQPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("MassTransit", "9.2.6")
+                        ( >= 11, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit", "9.3.0")
+                            .WithNugetDependency("RabbitMQ.Client", "7.2.2"),
+                        ( >= 10, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit", "9.3.0")
                             .WithNugetDependency("RabbitMQ.Client", "7.2.2"),
                         ( >= 9, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("MassTransit", "9.2.6")
@@ -168,8 +187,8 @@ namespace Intent.Modules.Eventing.MassTransit
                         ( >= 8, >= 0) => new PackageVersion("9.2.6")
                             .WithNugetDependency("MassTransit", "9.2.6")
                             .WithNugetDependency("RabbitMQ.Client", "7.2.2"),
-                        ( >= 2, >= 0) => new PackageVersion("9.2.6")
-                            .WithNugetDependency("MassTransit", "9.2.6")
+                        ( >= 2, >= 0) => new PackageVersion("9.3.0")
+                            .WithNugetDependency("MassTransit", "9.3.0")
                             .WithNugetDependency("RabbitMQ.Client", "7.2.2"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MassTransitRabbitMQPackageName}'"),
                     }

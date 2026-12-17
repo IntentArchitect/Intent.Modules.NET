@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="619128f4-2f6d-458d-af6c-65b9e9bb9cfd">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/WolverineHostRegistrationExtension.cs" deviationsHash="123624EFDC52DB5879D4CD33136AE8BC3BAAE17A43E9F66BA72DFA326EFF19B3" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="Intent.Modules.Wolverine.Common.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="FactoryExtensions/WolverineHostRegistrationExtension.cs" deviationsHash="123624EFDC52DB5879D4CD33136AE8BC3BAAE17A43E9F66BA72DFA326EFF19B3" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="12139538-8a11-4add-9024-77f595b629e0" />
+  <file path="Intent.Modules.Wolverine.Common.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="87a35126-d84f-4129-ad76-64947869ef0e" />
   <file path="Intent.Wolverine.Common.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/WolverineConfiguration/WolverineConfigurationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/WolverineConfiguration/WolverineConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/WolverineConfiguration/WolverineConfigurationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="dff9c318-5282-4eac-8e52-c4fc5b57b483" />
+  <file path="Templates/WolverineConfiguration/WolverineConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="dff9c318-5282-4eac-8e52-c4fc5b57b483" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

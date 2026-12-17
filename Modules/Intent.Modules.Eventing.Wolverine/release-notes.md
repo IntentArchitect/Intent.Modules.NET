@@ -1,5 +1,15 @@
 ### Version 1.0.3
 
+- Improvement: Updated NuGet package versions:
+  - `WolverineFx` 5.39.5 → 5.41.1
+  - `WolverineFx.AmazonSns` 5.39.5 → 5.41.1
+  - `WolverineFx.AmazonSqs` 5.39.5 → 5.41.1
+  - `WolverineFx.AzureServiceBus` 5.39.5 → 5.41.1
+  - `WolverineFx.EntityFrameworkCore` 5.39.5 → 5.41.1
+  - `WolverineFx.Postgresql` 5.39.5 → 5.41.1
+  - `WolverineFx.RabbitMQ` 5.39.5 → 5.41.1
+  - `WolverineFx.SqlServer` 5.39.5 → 5.41.1
+- Improvement: `WolverineFx` is held on the 5.x line, at the same version in every Wolverine module, until Wolverine 6 and 7 are reviewed against the templates.
 - Fixed: With Transactional Outbox set to Durable, the generated `WolverineConfiguration` no longer produces `CS8604` (possible null reference argument) in projects with nullable reference types enabled. A missing connection string now throws an `InvalidOperationException` naming it at startup, like the module's other required settings, instead of being passed to `PersistMessagesWithSqlServer`/`PersistMessagesWithPostgresql` as `null`.
 - Fixed: in an application that publishes no Wolverine messages and sends no Integration Commands, this module deliberately registers no `IMessageBus`, but several places still depended on it and failed at runtime with `Unable to resolve service for type '...IMessageBus'`. In such an application these now neither inject nor flush the bus.
 - Fixed: with Transactional Outbox set to Durable, FastEndpoints endpoints dispatching to a service contract no longer flush the message bus themselves. The flush happens in `SaveChanges`, as it already did for controllers.

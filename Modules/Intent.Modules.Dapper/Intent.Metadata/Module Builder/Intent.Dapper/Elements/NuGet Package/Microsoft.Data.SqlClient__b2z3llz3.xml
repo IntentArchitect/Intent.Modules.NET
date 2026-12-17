@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="2518b16c-e2c5-42fd-a8d6-15712c3dcb54" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>7.1.1</name>
-      <display>7.1.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>7.1.2</name>
+      <display>7.1.2 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6f32891c-bb8b-471d-a28a-125cf9a12b2a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bc33bad7-ec99-459f-a8a7-a320441e58a5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.Cryptography</name>
           <display>Microsoft.Bcl.Cryptography (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7f6179cf-6448-4341-b241-3d689b6ef42b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="adba2860-c431-466c-a69f-076470d63ab8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.TimeProvider</name>
           <display>Microsoft.Bcl.TimeProvider (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c92813b2-846e-4cc8-a611-24f390637f4b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4bb3a885-61b6-4dfd-a1f9-152a95e75bfe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Extensions.Abstractions</name>
-          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2518b16c-e2c5-42fd-a8d6-15712c3dcb54</parentFolderId>
@@ -89,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cdb71936-51b1-40e0-86f8-b2f008185df1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f078e76b-26f8-4b19-aedb-b4fed26715aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Internal.Logging</name>
-          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2518b16c-e2c5-42fd-a8d6-15712c3dcb54</parentFolderId>
@@ -103,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="da5a0a2f-39e6-4fae-8e04-1140a7699c14" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bedc92a9-8558-4980-bd8f-eb6f6aa56a45" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.SNI.runtime</name>
-          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.0)</display>
+          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.0</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2518b16c-e2c5-42fd-a8d6-15712c3dcb54</parentFolderId>
@@ -117,7 +117,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="32455aa9-6b47-4ebf-9b8b-7a3960371109" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="635b1e7d-30cb-4421-a31e-59700d965aea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
           <display>Microsoft.Extensions.Caching.Memory (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -131,7 +131,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e95d14b9-94e1-4b8d-9173-d865cd9b4b2e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aafc4f9d-0cf9-4e28-9187-0fd56aa5ca30" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
           <display>Microsoft.IdentityModel.JsonWebTokens (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -145,7 +145,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="77fb5ff7-167f-4e1e-9980-434be8872ce3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa83dc62-e7a3-45ff-8155-2ab1df999869" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -159,7 +159,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f9e71e56-2f66-49d2-9d48-155ee465fe1f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="34fb63ee-de3b-4035-b447-201d7ccf24b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.SqlServer.Server</name>
           <display>Microsoft.SqlServer.Server (1.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -173,7 +173,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ec7937fa-9fbe-46a4-982f-03e4c89cc6ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2cf7fb75-4191-434b-96eb-7aaec02faeae" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -187,11 +187,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e7f67eec-2bf5-4ea8-a1aa-c940e050c0c1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="eda32caa-6a2d-4f03-8eb7-3736e7e87fbb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Pkcs</name>
-          <display>System.Security.Cryptography.Pkcs (8.0.1)</display>
+          <display>System.Security.Cryptography.Pkcs (8.0.2)</display>
           <isAbstract>false</isAbstract>
-          <value>8.0.1</value>
+          <value>8.0.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2518b16c-e2c5-42fd-a8d6-15712c3dcb54</parentFolderId>
@@ -201,7 +201,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b691aa9c-47e6-42e8-b408-0fd9bb861e3b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="dc19a250-1475-4da1-858e-d2fad22e42c9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Text.Json</name>
           <display>System.Text.Json (10.0.3)</display>
           <isAbstract>false</isAbstract>
@@ -215,7 +215,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cc5a645c-58be-4615-8d2d-47415470b5bb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f243e92b-045f-4abb-8446-dfadbf32d75c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Threading.Channels</name>
           <display>System.Threading.Channels (10.0.3)</display>
           <isAbstract>false</isAbstract>
@@ -229,7 +229,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="86fb9798-b551-4515-9f87-9c20f7e99b09" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="774dafc9-b2a8-4471-be39-88a64b53404d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Threading.RateLimiting</name>
           <display>System.Threading.RateLimiting (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -246,8 +246,8 @@
       </childElements>
     </childElement>
     <childElement id="d5c51a7c-f7b8-4e0c-829d-e85f45c4b0eb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>7.1.1</name>
-      <display>7.1.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>7.1.2</name>
+      <display>7.1.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -268,7 +268,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="f92dfc5a-fd31-4810-a3a1-6832bc433468" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5b7e8040-f281-4e16-9b70-7c53aff36fcc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.Cryptography</name>
           <display>Microsoft.Bcl.Cryptography (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -282,11 +282,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="17c28965-889f-4911-9068-8de0cfdcd265" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb133a40-ebe9-448b-a065-e62cdf66f8d8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Extensions.Abstractions</name>
-          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5c51a7c-f7b8-4e0c-829d-e85f45c4b0eb</parentFolderId>
@@ -296,11 +296,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="addb5072-2b60-4f87-8fd5-8519d0ece696" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f27e53f1-d3d8-4d53-9d24-76b745f0dcdb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Internal.Logging</name>
-          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5c51a7c-f7b8-4e0c-829d-e85f45c4b0eb</parentFolderId>
@@ -310,11 +310,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a5818680-96cf-47e2-8c97-f0171c02f3b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="96e76cb3-3e78-4383-8ed4-308c75928bd2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.SNI.runtime</name>
-          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.0)</display>
+          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.0</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5c51a7c-f7b8-4e0c-829d-e85f45c4b0eb</parentFolderId>
@@ -324,7 +324,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fa7de275-4276-4d9b-b91a-0c72c832751d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="72423ace-9554-4539-aa85-7db01767ae2f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
           <display>Microsoft.Extensions.Caching.Memory (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -338,7 +338,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3e520ac1-aa5c-41d6-b198-d30094d6b425" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0ffecdcf-308f-428d-90e6-fb6f9dee1ba8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
           <display>Microsoft.IdentityModel.JsonWebTokens (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -352,7 +352,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="349ee2be-7e81-445a-9eb1-2fa806812965" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2fc89092-3b66-4a61-9bca-6b3f700ab3ab" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -366,7 +366,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="70ae3032-3a1a-4cdd-8d09-7a05851336fd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5a9355d5-a374-4aca-9c8e-a19580be4c36" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.SqlServer.Server</name>
           <display>Microsoft.SqlServer.Server (1.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -380,7 +380,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c276b924-15f6-43d1-8d89-f6a5db2e6a37" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2fe4f420-bd13-4548-bcea-4e8c290583aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -394,11 +394,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="29b5cb18-76c0-465a-9817-d2ee6dceb100" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ba061799-1e39-445b-87bb-adcf3c68aaca" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Pkcs</name>
-          <display>System.Security.Cryptography.Pkcs (8.0.1)</display>
+          <display>System.Security.Cryptography.Pkcs (8.0.2)</display>
           <isAbstract>false</isAbstract>
-          <value>8.0.1</value>
+          <value>8.0.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5c51a7c-f7b8-4e0c-829d-e85f45c4b0eb</parentFolderId>
@@ -408,7 +408,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9d27c802-4521-4d9c-9dd4-ab7d53cd28d4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b9f8ae8f-3e7c-4fbe-a1cf-ded0e85665ef" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Threading.RateLimiting</name>
           <display>System.Threading.RateLimiting (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -425,8 +425,8 @@
       </childElements>
     </childElement>
     <childElement id="f667a52a-e626-4653-90ad-3ca7eb26bbb8" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>7.1.1</name>
-      <display>7.1.1 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>7.1.2</name>
+      <display>7.1.2 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -447,11 +447,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="a6d296e9-0099-4867-9acd-48687fdc0636" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0d3b7f41-4d37-4d77-8cb4-ddcc4db792b6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.Cryptography</name>
-          <display>Microsoft.Bcl.Cryptography (9.0.18)</display>
+          <display>Microsoft.Bcl.Cryptography (9.0.21)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.18</value>
+          <value>9.0.21</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -461,11 +461,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="637315d4-ae58-44db-a135-77c497de01df" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ce1e21bb-d4e9-4834-b7d5-f1862d4b30cb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Extensions.Abstractions</name>
-          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -475,11 +475,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4a5c29a4-76dc-42d9-b56f-c19aae7e372a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e135c202-ee9e-4aa3-b7a9-4912e324433b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.Internal.Logging</name>
-          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient.Internal.Logging (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -489,11 +489,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="122179ca-4c61-4a9d-9306-dccd54dba598" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="19f36d61-77d3-48a9-95ca-72536ec04aa5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient.SNI.runtime</name>
-          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.0)</display>
+          <display>Microsoft.Data.SqlClient.SNI.runtime (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.0</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -503,11 +503,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="dac9ffd0-0e07-4f33-a791-5ee750d98d78" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="da143662-a019-4f61-b878-f73588b4c4ab" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (9.0.18)</display>
+          <display>Microsoft.Extensions.Caching.Memory (9.0.21)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.18</value>
+          <value>9.0.21</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -517,7 +517,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="17eb48ce-506e-44a4-ad74-44c67d574154" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="79bcf2d8-7ae8-42fd-8f5d-966f07f29b7e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
           <display>Microsoft.IdentityModel.JsonWebTokens (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -531,7 +531,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b5d207f0-baf0-4a38-b184-c6bd9b4e59d7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8f972090-2a7a-47a2-bfd4-06ef32f01b77" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.16.0)</display>
           <isAbstract>false</isAbstract>
@@ -545,7 +545,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="aad86a1f-5193-4111-ac23-7f0471c61a31" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="78a361f6-063c-4f6e-a022-876e09b1f2b5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.SqlServer.Server</name>
           <display>Microsoft.SqlServer.Server (1.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -559,11 +559,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f68e3d4c-f67b-410d-bf7e-e0eff252a46b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="acc6b8ea-6030-4101-80d9-b70c09ee28e1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
-          <display>System.Configuration.ConfigurationManager (9.0.18)</display>
+          <display>System.Configuration.ConfigurationManager (9.0.21)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.18</value>
+          <value>9.0.21</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -573,11 +573,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c06f2307-36ec-433c-ab06-76988118bc44" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="546875f7-3fbc-43a5-b9d0-c6eb0b173f56" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Pkcs</name>
-          <display>System.Security.Cryptography.Pkcs (9.0.18)</display>
+          <display>System.Security.Cryptography.Pkcs (9.0.21)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.18</value>
+          <value>9.0.21</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
@@ -587,14 +587,165 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4fced71d-24c1-47a2-bc02-f95553d69bea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="81785076-2ca4-4b74-ad2a-bf3312897082" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Threading.RateLimiting</name>
-          <display>System.Threading.RateLimiting (9.0.18)</display>
+          <display>System.Threading.RateLimiting (9.0.21)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.18</value>
+          <value>9.0.21</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f667a52a-e626-4653-90ad-3ca7eb26bbb8</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="dff54e1e-2127-4197-a7d5-ff90e33a29dc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>8.0.0</name>
+      <display>8.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cb101492-1b4b-486c-8419-f9b3dd70774b</parentFolderId>
+      <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+      <packageName>Intent.Dapper</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="2b2e862b-ac2b-4d59-b560-ab9f2022b78e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Bcl.Cryptography</name>
+          <display>Microsoft.Bcl.Cryptography (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e9c4a758-0b6b-4a05-9f88-b8db5d962c5e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Data.SqlClient.Extensions.Abstractions</name>
+          <display>Microsoft.Data.SqlClient.Extensions.Abstractions (8.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>8.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="42e1b1c9-c83b-43bd-b9bc-e600298f9488" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Data.SqlClient.Internal.Logging</name>
+          <display>Microsoft.Data.SqlClient.Internal.Logging (8.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>8.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d5f50985-4531-464e-8e65-d244e2f12a29" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Data.SqlClient.SNI.runtime</name>
+          <display>Microsoft.Data.SqlClient.SNI.runtime (8.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>8.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="93ca015e-afdf-4f13-b8be-0ea03f02e062" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Caching.Memory</name>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="461f5a18-f607-4d72-bb65-38ca12734947" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.SqlServer.Server</name>
+          <display>Microsoft.SqlServer.Server (1.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="3a3cbf41-6e92-4360-b9a1-0a09327d16b4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Configuration.ConfigurationManager</name>
+          <display>System.Configuration.ConfigurationManager (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="18cd839e-5d83-4803-924f-f7d97f4b9c45" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Security.Cryptography.Pkcs</name>
+          <display>System.Security.Cryptography.Pkcs (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="80361f85-e079-4203-9e98-9b7c0ea31f21" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Threading.RateLimiting</name>
+          <display>System.Threading.RateLimiting (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>dff54e1e-2127-4197-a7d5-ff90e33a29dc</parentFolderId>
           <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
           <packageName>Intent.Dapper</packageName>
           <stereotypes />

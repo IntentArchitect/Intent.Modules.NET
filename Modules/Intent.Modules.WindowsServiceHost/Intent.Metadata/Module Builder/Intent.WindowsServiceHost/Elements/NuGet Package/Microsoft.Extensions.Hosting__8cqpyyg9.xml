@@ -24,342 +24,9 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="356014a7-933f-453d-a101-fec47fda9b80" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>1bb23a79-75d8-4d62-b5fb-5e993d84aef1</parentFolderId>
-      <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-      <packageName>Intent.WindowsServiceHost</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="6d75f813-f10b-49ca-ad55-becffc10a38b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration</name>
-          <display>Microsoft.Extensions.Configuration (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="3386f025-85eb-408d-8f84-0f5d2063369d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="581b75e0-64b5-42b5-8d2c-634696a66775" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.Binder</name>
-          <display>Microsoft.Extensions.Configuration.Binder (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="f5c5c2c1-e83f-4a0b-8fff-c178f1c48643" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.CommandLine</name>
-          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="95ec0377-9ce7-48a0-8f0a-ef1d92187d6f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
-          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="e277af76-7a46-4153-a16a-6c51eac6dd86" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.FileExtensions</name>
-          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="7a395ccf-246a-44f5-805d-79ee61fe35e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.Json</name>
-          <display>Microsoft.Extensions.Configuration.Json (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="ade2d3b4-9aa5-42c5-bc8d-75b2f3915cf3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Configuration.UserSecrets</name>
-          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="0b528617-e2f5-4af7-af99-cb218f3955d2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="58e82992-b77b-4ece-b46c-06749954b357" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="9360ae3a-c730-40db-9ccd-da6c7e9e9122" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Diagnostics</name>
-          <display>Microsoft.Extensions.Diagnostics (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="504acf5e-7ec8-4e05-9ae9-ab64cdab85f3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.FileProviders.Abstractions</name>
-          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="a2a993b6-fd49-4e86-bd28-62693673b1fb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.FileProviders.Physical</name>
-          <display>Microsoft.Extensions.FileProviders.Physical (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="4b061810-a1ca-40bf-a0db-46bc5b48e111" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Hosting.Abstractions</name>
-          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="6944b4e7-0ab1-46dc-afc9-782ec8e0cca8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="4c14a728-ca2f-4b62-8d35-4cc9b3e22604" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="e0f83a34-dfcc-4e50-97c0-8b6edecccf21" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Configuration</name>
-          <display>Microsoft.Extensions.Logging.Configuration (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="bf2f877e-eb12-41f1-9e1a-a60b48dbba7a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Console</name>
-          <display>Microsoft.Extensions.Logging.Console (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="a14201a2-b041-4dd3-a1e5-acc2b9af07b5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Debug</name>
-          <display>Microsoft.Extensions.Logging.Debug (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="a859df07-44c4-4864-a156-ab487527c685" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.EventLog</name>
-          <display>Microsoft.Extensions.Logging.EventLog (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="48657f29-74fb-44d8-83d9-628afee9607a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.EventSource</name>
-          <display>Microsoft.Extensions.Logging.EventSource (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="cc3033e8-d0e1-47ec-998c-3ffa67de2d1c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
-          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
-          <packageName>Intent.WindowsServiceHost</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="74258b8b-b5ff-40ad-8320-e01c4877ff2a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -380,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="fd1b0a94-6e35-47f2-a341-e8aa170dc2fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f64c56d6-a384-492d-bf5d-37c60ce70654" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration</name>
-          <display>Microsoft.Extensions.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -394,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1fca7ec7-1bd8-463f-9baa-025a2c8f6fb3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0690da58-ff96-4fca-bbe6-b4f038380c8c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -408,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="941d1365-4d80-4611-b8db-666636b29dba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d4b5fb32-71b2-40df-8458-b7a3bedd559d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Binder</name>
-          <display>Microsoft.Extensions.Configuration.Binder (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Binder (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -422,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c89b3abb-3d5a-40a1-a29b-414d6b55a21c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c9b8442b-5caf-43e9-8794-a7066124e51b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.CommandLine</name>
-          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -436,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0d29aa1f-f746-431b-a3c1-80ac5b00671d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7cc97622-d827-47d5-8462-0760df51bbf7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
-          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -450,11 +117,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c174b03f-400b-4139-8501-8010914edcd9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="247ee79b-bf56-4ffb-80fc-6eec7bf73a0a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.FileExtensions</name>
-          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -464,11 +131,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f3345927-fca0-4a22-8780-7602893678a0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="fe63d932-94aa-41a1-83dd-4a62b66a6289" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Json</name>
-          <display>Microsoft.Extensions.Configuration.Json (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Json (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -478,11 +145,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="76a4d8f3-e77b-4df5-a160-6808b762d7e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9fc932fe-1f1b-4c20-897f-73d215a0f77c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.UserSecrets</name>
-          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -492,11 +159,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="97c69820-a40f-45d2-83d1-6793f527c9d7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ed053bcd-45bf-4270-ac80-f46e9a486240" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -506,11 +173,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4e5ad5ea-99bc-4e20-aa67-eb04a6d4c12e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4e716dbc-2439-4db4-a303-42eeb1760b7c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -520,11 +187,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2b4ab0e8-64dc-4a73-8710-6599576a9ab5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d9581825-372d-483d-beb2-d5e7989a2cb7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics</name>
-          <display>Microsoft.Extensions.Diagnostics (10.0.15)</display>
+          <display>Microsoft.Extensions.Diagnostics (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -534,11 +201,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="91573649-d544-43f5-aeef-7a5b93a35221" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="567e8193-09b6-4794-90c0-818ad14138f6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Abstractions</name>
-          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -548,11 +215,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f1e4ea76-1bc1-49f6-8379-b43c1b783659" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="89a756ca-5bcc-4a38-bbb9-e3ed58462fde" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Physical</name>
-          <display>Microsoft.Extensions.FileProviders.Physical (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Physical (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -562,11 +229,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5462ca93-17af-4a32-aaaf-47cd4ee59695" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7c9dc01d-db6a-426f-b135-da9991e91aa8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
-          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -576,11 +243,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cb4cf92c-88a8-4dcd-9357-6e9ea3daca2d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="893e2f16-c664-49a3-b981-c7c772e77a1f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -590,11 +257,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b15e8da6-e9e7-4376-b441-f03c3dc4828d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="011e6571-2e76-42eb-b042-60e9959b7d19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -604,11 +271,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e1b2b6c3-416c-49d8-b60a-27ef42c71e99" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="79847b42-9889-4056-9d2a-23c78857e1ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Configuration</name>
-          <display>Microsoft.Extensions.Logging.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Configuration (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -618,11 +285,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="11d96e6e-d15b-4c55-9d3f-5b0bd10dc5e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="22cb4b18-2232-4147-a7ba-8c722143fd25" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Console</name>
-          <display>Microsoft.Extensions.Logging.Console (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Console (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -632,11 +299,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6eb021ef-9289-4a38-b8f1-9d870f131345" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c8cf6c71-b195-4d68-b4ef-4667b179623f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Debug</name>
-          <display>Microsoft.Extensions.Logging.Debug (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Debug (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -646,11 +313,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="eb08160b-0386-4dda-acb9-304e2c18bc41" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b2eb88c2-19a0-4390-938a-0a44de8f2c59" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventLog</name>
-          <display>Microsoft.Extensions.Logging.EventLog (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventLog (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -660,11 +327,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8a628fa5-59fa-404a-b1a1-7e0700703ec4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4d41fb11-1495-4331-ab7f-a5696cca5631" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventSource</name>
-          <display>Microsoft.Extensions.Logging.EventSource (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventSource (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -674,11 +341,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="df421d9d-1860-4488-b5e7-206e328e6a0b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="97a880a9-f294-4a6d-9c8d-476727147e66" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>74258b8b-b5ff-40ad-8320-e01c4877ff2a</parentFolderId>
@@ -690,9 +357,9 @@
         </childElement>
       </childElements>
     </childElement>
-    <childElement id="ba7ce07f-6ec9-429c-bdc3-c9539c9029bc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETStandard,Version=v2.1 )</display>
+    <childElement id="356014a7-933f-453d-a101-fec47fda9b80" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -706,315 +373,315 @@
           <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
           <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
           <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.1" isActive="true" />
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
             <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="80273420-1e4b-46e3-aa37-0235afee3255" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a67860a7-715e-4268-ba70-53d97a62ecc7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration</name>
-          <display>Microsoft.Extensions.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6bb26529-4678-4ca0-b76f-9cd3eab908da" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="58816b0e-be40-43be-b90d-fefcd91c2318" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f4eb3bf5-9a42-4f35-a55a-67ed33fe63aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="23d663af-8820-4d84-9fa0-4c359e0e00c5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Binder</name>
-          <display>Microsoft.Extensions.Configuration.Binder (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Binder (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1f668001-5d42-4ba3-b2c9-2e160608816a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="836c753b-ce9e-4d92-b9c1-68064ed184b9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.CommandLine</name>
-          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0581455f-0823-4660-84be-690afdb56b4e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="84e38e85-bc78-4671-92e8-65f83c7440a7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
-          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="03547352-0415-40ac-ac9c-f2ae6338d205" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ed7e977a-3b25-4684-98ee-cb4fd2528365" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.FileExtensions</name>
-          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="87004765-9a88-40cb-9ca5-b4cbe27c9b9a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4d6b978c-9086-4a4e-93ff-e18fbdb1f14f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Json</name>
-          <display>Microsoft.Extensions.Configuration.Json (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Json (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3155ae0a-dd98-48e8-a8e6-750f8f901870" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9225eda5-3575-46e3-a906-824ccee71a5c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.UserSecrets</name>
-          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9be797ac-2b3d-4357-8c9a-6f9b556a2d43" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a30ae41a-9b91-4c07-ac44-4cc8314caaf2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7b77bc84-a426-4bfd-995b-b0b59c32dc2b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ae75608a-14b2-4d8b-b744-e6f708768857" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c804b3aa-3e29-4f24-9034-d0155fd656fd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="01dff614-6e69-4687-aaf5-4ee3c4b64571" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics</name>
-          <display>Microsoft.Extensions.Diagnostics (10.0.15)</display>
+          <display>Microsoft.Extensions.Diagnostics (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cdf2a1ab-13e8-4f35-ae59-78c5038f9ef1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="817d518a-6185-4b64-958d-215bed147fb8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Abstractions</name>
-          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="39f1f59d-25fe-4303-a51b-ec5e3ceffcfc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b62f817a-fdd2-451e-bc27-506b9616c3e4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Physical</name>
-          <display>Microsoft.Extensions.FileProviders.Physical (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Physical (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2a4af0b3-3387-481e-9012-bd8548458be7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0b2dee78-ea6c-4fea-9545-4069b3c9d493" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
-          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d72b210a-a23f-4f8d-903b-668a83f70243" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e588af6e-efce-4cd8-9492-6f52fd30e861" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1e050135-362c-4fc7-931d-3d097e09147a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c821297c-944b-498d-a1f7-fc9d9e8eee00" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d320ae0f-acdd-4f6f-a685-a19fb6e33ad2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="07e3bcab-c2e4-4b46-b1bf-b488454c2f63" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Configuration</name>
-          <display>Microsoft.Extensions.Logging.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Configuration (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b6902763-4a5c-4c21-9633-04066357ec68" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b8de2dda-df63-4751-8536-f67f1e73b5cd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Console</name>
-          <display>Microsoft.Extensions.Logging.Console (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Console (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2073b8a6-21e1-43f2-9749-44b9d212fafd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2e3a68ae-f8be-463b-92f1-af22855fb5e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Debug</name>
-          <display>Microsoft.Extensions.Logging.Debug (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Debug (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3e4cbca2-8757-4782-b473-5506fdbde9af" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="39113622-3a43-4caf-bf55-0561994cae60" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventLog</name>
-          <display>Microsoft.Extensions.Logging.EventLog (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventLog (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6a3179cd-646b-40c7-9203-d8a80aa1a591" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6f978f09-626a-40a2-8a60-bcda9eda69d9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventSource</name>
-          <display>Microsoft.Extensions.Logging.EventSource (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventSource (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c78edef7-f97b-4bda-9439-927f3984e2d4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="892875fa-5c7e-4824-8cd8-2a60c96ea062" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <parentFolderId>356014a7-933f-453d-a101-fec47fda9b80</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />
@@ -1024,8 +691,8 @@
       </childElements>
     </childElement>
     <childElement id="86e4993d-546a-4709-9b6e-343228489b29" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -1046,11 +713,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d0e2065b-03d9-46aa-b67f-06a75573b474" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6a098880-42ac-4fb6-a2cb-b0c67f04e78f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.AsyncInterfaces</name>
-          <display>Microsoft.Bcl.AsyncInterfaces (10.0.15)</display>
+          <display>Microsoft.Bcl.AsyncInterfaces (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1060,11 +727,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f0b0956a-f8b0-4824-830b-cb8cd4587df2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6fac3880-4b7b-4648-b2b9-7b4fc0062669" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration</name>
-          <display>Microsoft.Extensions.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1074,11 +741,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="75e8c827-fbce-4388-85a7-37ba6e2cfa67" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b70d70bb-a2fb-4d30-8d67-593bcbe46f9c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1088,11 +755,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="558a1f04-1392-40b8-8934-18a6c785ffef" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="db110b8d-e4a5-4e25-b0c0-fd90fe1e9db5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Binder</name>
-          <display>Microsoft.Extensions.Configuration.Binder (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Binder (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1102,11 +769,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="435efdbf-3994-4d4f-93f6-6d1dd6de0f79" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f073c0c2-2906-4b64-af5e-5dfec1624962" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.CommandLine</name>
-          <display>Microsoft.Extensions.Configuration.CommandLine (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.CommandLine (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1116,11 +783,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c3a790cd-721f-4e57-aa21-8eeb2818aa64" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e4060ad5-3ef5-451c-aa77-e6ca4368e908" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
-          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1130,11 +797,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="29f8260f-d425-4efe-910b-6ecd206452a2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8a4f6c59-2f61-4b39-a06f-394314416b7c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.FileExtensions</name>
-          <display>Microsoft.Extensions.Configuration.FileExtensions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1144,11 +811,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8261c90a-8e8f-4d42-a532-27aa9b3e1e3b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f4d88fd6-012b-4b34-b137-1fa2f5cd8ebb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Json</name>
-          <display>Microsoft.Extensions.Configuration.Json (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Json (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1158,11 +825,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9c5abec1-b3a6-4921-aa02-1825000bbdee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ee3f4f51-a5f5-471c-b4e3-92de56ad539a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.UserSecrets</name>
-          <display>Microsoft.Extensions.Configuration.UserSecrets (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1172,11 +839,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fda1ee55-91df-43d7-8889-190700f956d6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="94dac657-071d-4c8b-8fac-4df42e64b716" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1186,11 +853,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0a174bdc-351e-4828-a2db-75c15e7a1315" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa0c2a38-0171-4bd8-a960-c0462afdef5f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1200,11 +867,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bf22a036-7b7d-41c0-944e-82fcee94e5e1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2a15aa70-c800-47be-b4ed-a241b5261258" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics</name>
-          <display>Microsoft.Extensions.Diagnostics (10.0.15)</display>
+          <display>Microsoft.Extensions.Diagnostics (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1214,11 +881,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d06f2473-1c63-45b9-a709-5e3f53d0b0bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5a2895fe-912e-4e68-b70d-3326f0d97e0d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Abstractions</name>
-          <display>Microsoft.Extensions.FileProviders.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1228,11 +895,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d5afe49c-40db-40c8-b05e-c7f361466f90" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ae56fd09-7dbc-4ae9-a21c-cf750c5c1f0a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Physical</name>
-          <display>Microsoft.Extensions.FileProviders.Physical (10.0.15)</display>
+          <display>Microsoft.Extensions.FileProviders.Physical (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1242,11 +909,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ebf63014-3d23-4a6a-b5db-b596bb7e9191" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="790d4ffe-6fc7-4d68-b12b-f7c5df7ebbea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
-          <display>Microsoft.Extensions.Hosting.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Hosting.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1256,11 +923,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0817ec27-5625-4718-b880-5534c4a98c3f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f0e26421-eced-405a-8c54-a57bdba4d74e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1270,11 +937,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="889ec4f5-5a94-41d9-a779-791913484e7d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0f6b1c3f-e104-4594-9f04-84b6f6b693e0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1284,11 +951,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="58cf6f65-2ebf-4624-88be-24d1452d0176" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bb8bcda3-e779-4b88-8556-0f910d54b534" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Configuration</name>
-          <display>Microsoft.Extensions.Logging.Configuration (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1298,11 +965,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4feaece4-f7f2-49fb-86fe-53714532efed" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c44e3775-93b2-4174-8ba4-20edb06fed8a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Console</name>
-          <display>Microsoft.Extensions.Logging.Console (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Console (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1312,11 +979,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8cd5ba37-cfd9-4149-89e1-9d346bcf5c1c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="131a9d76-806c-4ae4-99ed-29cd2d256633" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Debug</name>
-          <display>Microsoft.Extensions.Logging.Debug (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Debug (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1326,11 +993,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="84236dce-fdfd-4c92-b42c-643453bd48b6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1e947a3d-1875-4c8a-a5cb-f042752a1ce6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventLog</name>
-          <display>Microsoft.Extensions.Logging.EventLog (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventLog (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1340,11 +1007,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b7736e21-a90b-498e-88a3-bce40ce6a112" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3e71f527-169b-4cf1-943d-e7519c43252a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventSource</name>
-          <display>Microsoft.Extensions.Logging.EventSource (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.EventSource (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1354,11 +1021,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="514e4127-927d-4f08-8a02-c01956494b63" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="da8c6168-6843-4d6f-b285-8672d4cbadb2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>86e4993d-546a-4709-9b6e-343228489b29</parentFolderId>
@@ -1368,7 +1035,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f9ed2463-9bde-4f04-bdf9-9a92d2dca1ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="98cd499d-a668-4811-85c5-8a33ea962cfa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Threading.Tasks.Extensions</name>
           <display>System.Threading.Tasks.Extensions (4.6.3)</display>
           <isAbstract>false</isAbstract>
@@ -1384,9 +1051,342 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="ba7ce07f-6ec9-429c-bdc3-c9539c9029bc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>1bb23a79-75d8-4d62-b5fb-5e993d84aef1</parentFolderId>
+      <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+      <packageName>Intent.WindowsServiceHost</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.1" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="e1699322-8138-45f1-a989-ad2efa4e623c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration</name>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="da37a4e0-b92f-4a7a-868d-634ed3710510" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Abstractions</name>
+          <display>Microsoft.Extensions.Configuration.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="6e1115c2-35a7-4dbb-a59a-95e4d08f10c0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Binder</name>
+          <display>Microsoft.Extensions.Configuration.Binder (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f3844c39-cd84-48a0-a74c-e3d027406eeb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.CommandLine</name>
+          <display>Microsoft.Extensions.Configuration.CommandLine (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="0630d108-0e31-4e85-9e24-e45d1ff43a0b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a10f586f-6837-4c52-9a2a-fd880eb991eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.FileExtensions</name>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="c68c5b00-c143-4183-b466-8ea794f56041" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Json</name>
+          <display>Microsoft.Extensions.Configuration.Json (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="45da49ad-810f-4234-bb7c-696204711a42" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.UserSecrets</name>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="39e267df-35e8-4774-9839-25f4bdb45b32" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection</name>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="2b321b7d-e4e9-487c-b72e-ee23c589416d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="3fd4e3b0-5aeb-4e24-a432-2629cf4a90a5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Diagnostics</name>
+          <display>Microsoft.Extensions.Diagnostics (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="df71fab4-5840-4f3b-b00a-424745402ac5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.FileProviders.Abstractions</name>
+          <display>Microsoft.Extensions.FileProviders.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="dc77536f-ef66-436f-a662-f302955eb5bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.FileProviders.Physical</name>
+          <display>Microsoft.Extensions.FileProviders.Physical (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="6a4c5ea5-b773-4074-91a7-7bc812185aaa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Hosting.Abstractions</name>
+          <display>Microsoft.Extensions.Hosting.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="36111c12-1933-4088-b8cc-99fb358e840a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging</name>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f54172be-1c11-4c4d-9811-6d95a5dadaad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Abstractions</name>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="fb38e99e-2c53-4b53-af2a-96e2f104edb7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Configuration</name>
+          <display>Microsoft.Extensions.Logging.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b094a862-1ad8-4bf4-a4a3-ad7de5f8e117" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Console</name>
+          <display>Microsoft.Extensions.Logging.Console (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e11c41be-82f6-421f-9a6e-1eb820645eea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Debug</name>
+          <display>Microsoft.Extensions.Logging.Debug (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="ab620733-e25f-4d0c-9b84-1f5490a04ed6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.EventLog</name>
+          <display>Microsoft.Extensions.Logging.EventLog (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="29e69dee-79b5-4440-becf-2f20f84e31a8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.EventSource</name>
+          <display>Microsoft.Extensions.Logging.EventSource (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="cb963b86-4acf-4d9c-bbaf-de05853bfc20" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Options</name>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ba7ce07f-6ec9-429c-bdc3-c9539c9029bc</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="04cc0d73-3f46-46d4-b079-ea85a20c7de5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -1407,11 +1407,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="193dba01-ecd4-4d74-9784-e1bb558f52c5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2412f3ca-8a67-46a2-85cf-5186f7941c0c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration</name>
-          <display>Microsoft.Extensions.Configuration (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1421,11 +1421,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3400ae28-28ad-4275-8a62-c5a19c1ad962" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="344f326d-848b-4cb0-bc57-003810cf82a6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1435,11 +1435,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9a0133a8-4784-42e4-8e9b-c3a3a40eb7f9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="71d2ac8b-1fec-46b4-9606-306bc0f57d2d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Binder</name>
-          <display>Microsoft.Extensions.Configuration.Binder (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.Binder (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1449,11 +1449,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fc4dc90d-4170-4692-be9d-29a8848e6db8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="52e20ada-6405-4e23-869a-15c209fd3a7a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.CommandLine</name>
-          <display>Microsoft.Extensions.Configuration.CommandLine (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.CommandLine (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1463,11 +1463,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2c3c1a89-40b7-44c8-b54a-69b9012b2090" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="01ef7b2f-f7d5-4a16-9dd2-b137f9fda583" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
-          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1477,11 +1477,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9a2bc881-14ef-4d8a-a991-dda736eaf0cc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ea231119-c25e-412c-8c42-bea46e6fc7a2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.FileExtensions</name>
-          <display>Microsoft.Extensions.Configuration.FileExtensions (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1491,11 +1491,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8798c413-a484-4787-802e-a270c3512ef8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="89a077e8-e4e4-4d00-81c1-ea0b7e66e1be" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Json</name>
-          <display>Microsoft.Extensions.Configuration.Json (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.Json (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1505,11 +1505,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6165476c-94d9-479e-8e92-21ae56749e09" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e61e751e-37a1-4173-be46-a351adf688c9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.UserSecrets</name>
-          <display>Microsoft.Extensions.Configuration.UserSecrets (11.0.0)</display>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1519,11 +1519,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="06ae28dd-d016-42d9-ba34-6468abb68b93" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b7b8e8cf-9a25-4a24-a627-fddf5cd9d5cd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1533,11 +1533,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ea03273e-1773-4a57-92fe-01ad3cb66db9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a86473e2-bc87-4c1c-ae2d-cb7b7b53732f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1547,11 +1547,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e4c7370c-907b-455e-b545-fe8b573b582b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7b3c02ff-195e-4d45-8881-624fd10666b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics</name>
-          <display>Microsoft.Extensions.Diagnostics (11.0.0)</display>
+          <display>Microsoft.Extensions.Diagnostics (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1561,11 +1561,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b3e16a6e-dd9d-4130-95b8-8f634a3188d5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="147ca33b-e219-4d46-bc26-e8842c35f3f7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Abstractions</name>
-          <display>Microsoft.Extensions.FileProviders.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.FileProviders.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1575,11 +1575,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3f561293-6047-4996-829f-60379fbfd5cf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f8ae25bd-8cbe-4ff6-98fb-1177fd021ee2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.FileProviders.Physical</name>
-          <display>Microsoft.Extensions.FileProviders.Physical (11.0.0)</display>
+          <display>Microsoft.Extensions.FileProviders.Physical (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1589,11 +1589,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="aadd4765-0007-4b7e-afd0-18bd3a6f4203" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d0fb5d70-8f23-4db4-ac8d-6543e31b791d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
-          <display>Microsoft.Extensions.Hosting.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Hosting.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1603,11 +1603,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="da47396e-2f1b-4f63-925e-430cd40de302" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6c637c68-1ddc-4170-9b59-e94720650b97" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1617,11 +1617,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="db698b35-4d8b-41ba-b80f-a7780a5410cf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="03b901ab-361a-4ff4-819c-16d76dae6c2b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1631,11 +1631,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b0f40c33-585c-4ccd-a2ae-252fa3ce2a3c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="886c743b-c55f-48ee-8426-f985e5c2eed8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Configuration</name>
-          <display>Microsoft.Extensions.Logging.Configuration (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1645,11 +1645,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3445135b-a6dd-4fc4-b924-9340c1682916" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bf15b537-3fd5-4332-8b02-b696029bcea3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Console</name>
-          <display>Microsoft.Extensions.Logging.Console (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Console (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1659,11 +1659,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="538e440d-0462-45f4-b539-35f607e1c9f7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9b2c86c9-c56a-41c7-9857-90374348cb85" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Debug</name>
-          <display>Microsoft.Extensions.Logging.Debug (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Debug (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1673,11 +1673,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bb7e3d66-8fa8-426a-9714-f4e48d708c09" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5d1c2ee5-aca3-4bdc-a0fa-fbd9772e4d72" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventLog</name>
-          <display>Microsoft.Extensions.Logging.EventLog (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.EventLog (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1687,11 +1687,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="67b3bb8d-a200-46f5-aacc-6e710ac75160" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="97405f3f-ce29-4c45-9c7c-9bc060c808c6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.EventSource</name>
-          <display>Microsoft.Extensions.Logging.EventSource (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.EventSource (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
@@ -1701,14 +1701,263 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="22a3586e-9144-4560-9e64-06974244c442" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="59a879cd-2ea3-4a73-af28-00c8a6cb5d19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (11.0.0)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04cc0d73-3f46-46d4-b079-ea85a20c7de5</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="9e9150cf-24d1-476e-a97f-424bf078608d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>1bb23a79-75d8-4d62-b5fb-5e993d84aef1</parentFolderId>
+      <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+      <packageName>Intent.WindowsServiceHost</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="a20d270e-f052-4775-b77c-b91fdfc7711f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration</name>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e9b2f076-260e-465d-b674-d17dd363bc04" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Binder</name>
+          <display>Microsoft.Extensions.Configuration.Binder (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="09f43f7a-5d3c-4e00-b010-ba0b9d7008fc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.CommandLine</name>
+          <display>Microsoft.Extensions.Configuration.CommandLine (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="067a075b-89b2-4354-bfc7-223d34ec85b1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.EnvironmentVariables</name>
+          <display>Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="28183fb6-472b-4d72-b863-b0c6f9426419" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.FileExtensions</name>
+          <display>Microsoft.Extensions.Configuration.FileExtensions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d891308f-041f-48d0-b1e2-25faf583c3c0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Json</name>
+          <display>Microsoft.Extensions.Configuration.Json (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="fe3afbdb-dd14-4fb6-9135-3d7da72e26cb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.UserSecrets</name>
+          <display>Microsoft.Extensions.Configuration.UserSecrets (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a51e8673-bc88-41e3-824c-fc61d28a5b5f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection</name>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="199d0b2a-4351-4db0-8c6c-5f9b33ea467a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Diagnostics</name>
+          <display>Microsoft.Extensions.Diagnostics (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="238f49ad-4951-4264-b0f7-29e775a3e74b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.FileProviders.Physical</name>
+          <display>Microsoft.Extensions.FileProviders.Physical (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="3772987c-d25f-466c-a30a-83f60042d666" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging</name>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="54e7d5a9-f7da-458e-b977-82ebf8b04ef5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Configuration</name>
+          <display>Microsoft.Extensions.Logging.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="76d35f7b-d0fa-416f-b0fb-7dbbf780f794" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Console</name>
+          <display>Microsoft.Extensions.Logging.Console (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="2bfc826c-fc89-4c21-83f2-ea75821797eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Debug</name>
+          <display>Microsoft.Extensions.Logging.Debug (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="93ab4a98-23b4-4516-8658-05403a4aa90d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.EventLog</name>
+          <display>Microsoft.Extensions.Logging.EventLog (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
+          <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
+          <packageName>Intent.WindowsServiceHost</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="0ced8881-f7be-4f59-9fbe-373bece65e25" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.EventSource</name>
+          <display>Microsoft.Extensions.Logging.EventSource (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9e9150cf-24d1-476e-a97f-424bf078608d</parentFolderId>
           <packageId>4528a105-7086-4a67-94fb-db4d5f968176</packageId>
           <packageName>Intent.WindowsServiceHost</packageName>
           <stereotypes />

@@ -24,76 +24,9 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="c429daad-37ff-4a79-af97-bc7aa4120009" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>cec197e2-b2f1-465b-9956-b49e5cba66df</parentFolderId>
-      <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
-      <packageName>Intent.Aws.Lambda.Functions</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="a32a71ab-13d3-4ef2-a553-ec81035cb0ad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
-          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
-          <packageName>Intent.Aws.Lambda.Functions</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="79ece5f7-6124-48aa-badd-4d8e47147f26" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
-          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
-          <packageName>Intent.Aws.Lambda.Functions</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="e62c9dc0-8aa3-459e-8eda-f8be1b40885e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
-          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
-          <packageName>Intent.Aws.Lambda.Functions</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="853bdb82-0fdf-4017-9f87-e564a8b71145" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -114,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="0daf8ca3-52af-4b43-9bf2-d739367a8b7e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="912a0ea6-3030-4637-ae0d-7e66d43c3657" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>853bdb82-0fdf-4017-9f87-e564a8b71145</parentFolderId>
@@ -128,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b5a9f757-d500-4ebf-b9f7-d5c0371c7dad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="15e03125-fa9f-495e-b9ce-cf384e5fb6f0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>853bdb82-0fdf-4017-9f87-e564a8b71145</parentFolderId>
@@ -142,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7d06ac2c-6d3e-4064-a0e6-6d134ff17376" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="899b47c8-9fef-48f9-b888-1dae1303b9c6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>853bdb82-0fdf-4017-9f87-e564a8b71145</parentFolderId>
@@ -158,9 +91,9 @@
         </childElement>
       </childElements>
     </childElement>
-    <childElement id="47c188cb-3fe1-4010-9139-80b38ff410d5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETStandard,Version=v2.1 )</display>
+    <childElement id="c429daad-37ff-4a79-af97-bc7aa4120009" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -174,63 +107,49 @@
           <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
           <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
           <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.1" isActive="true" />
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
             <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b9a8f8f1-36c5-41c7-9245-1cd3ff8b806c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ad4c3145-b756-4aaa-8f72-d81c1a94aa13" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
           <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
           <packageName>Intent.Aws.Lambda.Functions</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="418202e9-620e-4b3e-8f25-4171fea89cbe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="fcfb4922-b271-4610-b5e6-21ded4d9a2a7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
           <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
           <packageName>Intent.Aws.Lambda.Functions</packageName>
           <stereotypes />
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6a6ad758-2a03-430f-943c-5887d41d5496" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="675323a1-cd15-41c2-b1ac-abebfb2506ca" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
-          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
-          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
-          <packageName>Intent.Aws.Lambda.Functions</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="0a7affb6-865a-4980-8798-35a50e1ace0b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Diagnostics.DiagnosticSource</name>
-          <display>System.Diagnostics.DiagnosticSource (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <parentFolderId>c429daad-37ff-4a79-af97-bc7aa4120009</parentFolderId>
           <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
           <packageName>Intent.Aws.Lambda.Functions</packageName>
           <stereotypes />
@@ -240,8 +159,8 @@
       </childElements>
     </childElement>
     <childElement id="552c4ed0-7d6b-466e-ac3e-d74600a6b66a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -262,11 +181,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d00dc736-08a5-40e8-9767-8c697f240472" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a8f25f88-e038-42bd-8339-bf9dec838094" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Bcl.AsyncInterfaces</name>
-          <display>Microsoft.Bcl.AsyncInterfaces (10.0.15)</display>
+          <display>Microsoft.Bcl.AsyncInterfaces (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>552c4ed0-7d6b-466e-ac3e-d74600a6b66a</parentFolderId>
@@ -276,11 +195,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f4bf97c7-b325-448c-8d36-da350c1aead1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b7774a92-9f02-4721-81f2-60576d7b36e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>552c4ed0-7d6b-466e-ac3e-d74600a6b66a</parentFolderId>
@@ -290,11 +209,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2a9ce6f5-6111-4d5c-b2c5-07b48130f234" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9e2c3bf8-46d4-4a2c-89f7-f0fda241c8a4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>552c4ed0-7d6b-466e-ac3e-d74600a6b66a</parentFolderId>
@@ -304,11 +223,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9e580ab4-6340-4735-a685-7d3b216e89ce" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="787193dc-2c92-46c3-9900-0c93f4481fab" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>552c4ed0-7d6b-466e-ac3e-d74600a6b66a</parentFolderId>
@@ -318,11 +237,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="99e9a279-7d61-4a33-ac8a-3fa3bc20f5ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="25980f6e-2022-4517-b848-da3cd08fb417" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Diagnostics.DiagnosticSource</name>
-          <display>System.Diagnostics.DiagnosticSource (10.0.15)</display>
+          <display>System.Diagnostics.DiagnosticSource (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>552c4ed0-7d6b-466e-ac3e-d74600a6b66a</parentFolderId>
@@ -334,9 +253,90 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="47c188cb-3fe1-4010-9139-80b38ff410d5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cec197e2-b2f1-465b-9956-b49e5cba66df</parentFolderId>
+      <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+      <packageName>Intent.Aws.Lambda.Functions</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.1" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="4c1b5b8f-f3ee-4544-b05b-387b673c7d9d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection</name>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+          <packageName>Intent.Aws.Lambda.Functions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="29e51802-9d43-4218-9b56-6eaaf75658b8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Abstractions</name>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+          <packageName>Intent.Aws.Lambda.Functions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="63af1207-7a81-4ecc-a7be-b4c660c960b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Options</name>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+          <packageName>Intent.Aws.Lambda.Functions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="bd15f616-b915-4e6c-9554-5163381706cc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Diagnostics.DiagnosticSource</name>
+          <display>System.Diagnostics.DiagnosticSource (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>47c188cb-3fe1-4010-9139-80b38ff410d5</parentFolderId>
+          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+          <packageName>Intent.Aws.Lambda.Functions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="f4338137-cb40-4a62-8e24-49bb817ca71e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -357,11 +357,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="419c9508-2e81-44c4-8c09-faf2788ea4e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9e6671cf-6c57-4bda-bfe7-92019d7432d0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
-          <display>Microsoft.Extensions.DependencyInjection (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f4338137-cb40-4a62-8e24-49bb817ca71e</parentFolderId>
@@ -371,11 +371,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="403f4505-72ba-4f93-8b32-e18a270bbfc2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f92f696b-454d-4015-9520-ce4c34ea0701" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f4338137-cb40-4a62-8e24-49bb817ca71e</parentFolderId>
@@ -385,14 +385,53 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a8426c63-a8d4-4fe6-8b5b-9972e40126a1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9e6f2324-b909-468b-933a-18bad50127e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (11.0.0)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>f4338137-cb40-4a62-8e24-49bb817ca71e</parentFolderId>
+          <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+          <packageName>Intent.Aws.Lambda.Functions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="d6583364-f7f3-471b-879b-3457f9c72177" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cec197e2-b2f1-465b-9956-b49e5cba66df</parentFolderId>
+      <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
+      <packageName>Intent.Aws.Lambda.Functions</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="8e3e0f73-2d38-4cf3-9501-999a9da9d175" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection</name>
+          <display>Microsoft.Extensions.DependencyInjection (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6583364-f7f3-471b-879b-3457f9c72177</parentFolderId>
           <packageId>4741e086-f1fa-4135-88df-1a329c15a271</packageId>
           <packageName>Intent.Aws.Lambda.Functions</packageName>
           <stereotypes />

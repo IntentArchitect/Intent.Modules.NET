@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7915ac92-390d-4eb3-8103-016d5abd6fd1" type="NuGet Package" typeId="f747cc37-29ee-488a-8dbe-755e856a842d">
+  <comment>Security pin, not used directly. Microsoft.IdentityModel 8.x (pulled in by Microsoft.AspNetCore.Authentication.JwtBearer 10.x/11.x and System.IdentityModel.Tokens.Jwt 8.x) depends on Microsoft.Bcl.Cryptography &gt;= 10.0.2, and NuGet resolves that lowest version, which GHSA-jhxf-6qff-p2jg (CVE-2026-128145) covers. A direct reference at the patched version overrides it. Remove once Microsoft.IdentityModel depends on a patched Microsoft.Bcl.Cryptography. 2026-12-17.</comment>
+  <name>Microsoft.Bcl.Cryptography</name>
+  <display>Microsoft.Bcl.Cryptography</display>
+  <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>a1aed0be-6fd7-40d1-a36a-4da8621b6668</parentFolderId>
+  <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+  <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="265221a5-779c-46c9-a367-8b07b435803b" name="Package Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+      <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+      <properties>
+        <property name="4de9cc21-d4fb-4d52-8dfd-2eb6cf267a9a" display="Friendly Name" isActive="true" />
+        <property name="67c7c4d8-40ed-48f9-a83c-985eedb32141" display="Locked" value="false" isActive="true" />
+        <property name="c166c7cf-45e3-484b-9ec5-f7300951f897" display="Private Assets" isActive="true" />
+        <property name="6bd6430c-8011-435e-bb73-6013477a875d" display="Include Assets" isActive="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <metadata />
+  <childElements>
+    <childElement id="bfbe07e8-a8f9-485c-8479-fe4d2f80c851" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7915ac92-390d-4eb3-8103-016d5abd6fd1</parentFolderId>
+      <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+      <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="78c679ee-23e2-440a-bfb0-019ae3e6e674" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7915ac92-390d-4eb3-8103-016d5abd6fd1</parentFolderId>
+      <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+      <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="7c998914-4257-473c-a4c2-9d1ce4497d92" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7915ac92-390d-4eb3-8103-016d5abd6fd1</parentFolderId>
+      <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+      <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v8.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="e85c8950-8bd8-43e0-b436-b83ff8336c84" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Formats.Asn1</name>
+          <display>System.Formats.Asn1 (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>7c998914-4257-473c-a4c2-9d1ce4497d92</parentFolderId>
+          <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+          <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="49baf84b-ad74-418c-92cc-36a140cfaa18" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7915ac92-390d-4eb3-8103-016d5abd6fd1</parentFolderId>
+      <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+      <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="46bbe0bd-9f82-48e5-a149-ca7999f939ef" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Formats.Asn1</name>
+          <display>System.Formats.Asn1 (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>49baf84b-ad74-418c-92cc-36a140cfaa18</parentFolderId>
+          <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+          <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a4583d89-c39e-4d70-a948-d977677671f0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Memory</name>
+          <display>System.Memory (4.6.3)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.6.3</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>49baf84b-ad74-418c-92cc-36a140cfaa18</parentFolderId>
+          <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+          <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="5255d8f1-d7d3-4a3d-9b65-1c649c11c878" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Runtime.CompilerServices.Unsafe</name>
+          <display>System.Runtime.CompilerServices.Unsafe (6.1.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>6.1.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>49baf84b-ad74-418c-92cc-36a140cfaa18</parentFolderId>
+          <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+          <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="bb34fbb2-9e4b-4e59-9d43-3452916a5c2e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7915ac92-390d-4eb3-8103-016d5abd6fd1</parentFolderId>
+      <packageId>9fb1a7b6-7648-40c9-ab68-a5c826e215e0</packageId>
+      <packageName>Intent.AspNetCore.Identity.AccountController</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+  </childElements>
+</class>

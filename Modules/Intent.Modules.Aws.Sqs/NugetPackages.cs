@@ -29,8 +29,8 @@ namespace Intent.Modules.Aws.Sqs
             NugetRegistry.Register(AwsSdkSqsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 0, >= 0) => new PackageVersion("4.0.100.26")
-                            .WithNugetDependency("AWSSDK.Core", "4.0.103"),
+                        ( >= 0, >= 0) => new PackageVersion("4.1.0.7")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{AwsSdkSqsPackageName}'"),
                     }
                 );

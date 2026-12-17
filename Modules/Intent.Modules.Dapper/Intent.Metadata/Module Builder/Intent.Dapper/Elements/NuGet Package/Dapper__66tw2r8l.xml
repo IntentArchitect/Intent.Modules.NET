@@ -24,11 +24,10 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="413855bb-73cc-46b1-a1fd-2c5c331e926c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.1.89</name>
-      <display>2.1.89 ( &gt;= .NETStandard,Version=v2.0 )</display>
+    <childElement id="e480a714-5d45-4ead-9a3b-f7b6d838b71c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>2.1.100</name>
+      <display>2.1.100 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
       <isMapped>false</isMapped>
       <parentFolderId>1142015a-5f62-4700-abee-8787b5350ca8</parentFolderId>
@@ -40,60 +39,17 @@
           <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
           <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
           <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
             <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
-      <childElements>
-        <childElement id="14fb8a43-f224-43e7-ad56-398448701720" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Bcl.AsyncInterfaces</name>
-          <display>Microsoft.Bcl.AsyncInterfaces (10.0.8)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.8</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
-          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
-          <packageName>Intent.Dapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="9d65679d-6bce-4fc5-a7d3-0b6effe49d0f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Reflection.Emit.Lightweight</name>
-          <display>System.Reflection.Emit.Lightweight (4.7.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.7.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
-          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
-          <packageName>Intent.Dapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="e73f4792-6a47-4583-9b2c-ff91960e5016" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Threading.Tasks.Extensions</name>
-          <display>System.Threading.Tasks.Extensions (4.6.3)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.6.3</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
-          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
-          <packageName>Intent.Dapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
+      <childElements />
     </childElement>
     <childElement id="a0fe7cad-8b7a-4952-b5cd-e2d8fa98afe6" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.1.89</name>
-      <display>2.1.89 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>2.1.100</name>
+      <display>2.1.100 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -114,10 +70,11 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="e480a714-5d45-4ead-9a3b-f7b6d838b71c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.1.89</name>
-      <display>2.1.89 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+    <childElement id="413855bb-73cc-46b1-a1fd-2c5c331e926c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>2.1.100</name>
+      <display>2.1.100 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
       <isMapped>false</isMapped>
       <parentFolderId>1142015a-5f62-4700-abee-8787b5350ca8</parentFolderId>
@@ -129,13 +86,56 @@
           <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
           <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
           <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
             <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
-      <childElements />
+      <childElements>
+        <childElement id="d0400949-fd1a-4ca2-b96e-32c6ac59e68c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Bcl.AsyncInterfaces</name>
+          <display>Microsoft.Bcl.AsyncInterfaces (10.0.8)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.8</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b160b4ff-fdc2-4fd5-8a73-3fbd532a44d4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Reflection.Emit.Lightweight</name>
+          <display>System.Reflection.Emit.Lightweight (4.7.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.7.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="93e4028c-d69e-41d4-9c1d-b03aa44972de" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Threading.Tasks.Extensions</name>
+          <display>System.Threading.Tasks.Extensions (4.6.3)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.6.3</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>413855bb-73cc-46b1-a1fd-2c5c331e926c</parentFolderId>
+          <packageId>6eb3f92d-a569-4d84-973a-6ff217c8cde5</packageId>
+          <packageName>Intent.Dapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
     </childElement>
   </childElements>
 </class>

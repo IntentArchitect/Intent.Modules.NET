@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="2290890c-a17b-4ab3-a978-dc65f1c862a8">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/ScheduledCommandPublishModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/ScheduledCommandPublishModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/ScheduledJobModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ScheduledJobModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ServicePackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
+  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="449b11f7-a9f7-4ccc-b8bd-6b1dc8930b0c" />
+  <file path="Api/ScheduledCommandPublishModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="411881c2-8521-4d56-91a3-54bb48bce507" />
+  <file path="Api/ScheduledCommandPublishModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="411881c2-8521-4d56-91a3-54bb48bce507" />
+  <file path="Api/ScheduledJobModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="57b933b6-cec8-4fd5-8060-948f5e39d45e" />
+  <file path="Api/ScheduledJobModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="57b933b6-cec8-4fd5-8060-948f5e39d45e" />
+  <file path="Api/ServicePackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" elementId="9a53dcee-741a-4113-89b6-2a9f6f5fefc4" />
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
-  <file path="Intent.Modules.QuartzScheduler.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.QuartzScheduler.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7ec0323e-9ccc-4a06-8c4e-8e5bc996bf64" />
   <file path="Intent.QuartzScheduler.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/QuartzConfiguration/QuartzConfigurationTemplatePartial.cs" deviationsHash="F830D4E18A03DAABEC101060E70D9F2FB6C4751AEA45D260EBEAD86DEE4711E6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/QuartzConfiguration/QuartzConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ScheduledJob/ScheduledJobTemplatePartial.cs" deviationsHash="81BC655C6251D2522FA44A47201B0024C72AAE839270BC582A387430E11DE5EE" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ScheduledJob/ScheduledJobTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Templates/QuartzConfiguration/QuartzConfigurationTemplatePartial.cs" deviationsHash="F830D4E18A03DAABEC101060E70D9F2FB6C4751AEA45D260EBEAD86DEE4711E6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="59acfaab-ddbb-43bf-b06b-57477478d89d" />
+  <file path="Templates/QuartzConfiguration/QuartzConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="59acfaab-ddbb-43bf-b06b-57477478d89d" />
+  <file path="Templates/ScheduledJob/ScheduledJobTemplatePartial.cs" deviationsHash="81BC655C6251D2522FA44A47201B0024C72AAE839270BC582A387430E11DE5EE" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="50aab102-9800-451c-8f9f-8e3667e6b2cd" />
+  <file path="Templates/ScheduledJob/ScheduledJobTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="50aab102-9800-451c-8f9f-8e3667e6b2cd" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="modelers/Quartz Scheduler Settings.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="modelers/Quartz Scheduler Settings.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="02e13e2c-d86e-4cb8-9bc8-61d83c1b5447" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="40533642-0c78-4c59-81a1-7edc4091f64a" />
 </managedFiles>

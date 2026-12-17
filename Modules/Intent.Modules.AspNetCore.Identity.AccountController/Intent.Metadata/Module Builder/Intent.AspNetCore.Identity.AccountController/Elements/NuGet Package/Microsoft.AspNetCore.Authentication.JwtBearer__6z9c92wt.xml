@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="3290e7a8-e00a-4d89-9d92-f19a9344c32d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="04653349-43ef-467f-b3b6-85f36d2b7952" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="007b9f5b-69f2-42ac-98e1-c68a4f126e25" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.19.2)</display>
           <isAbstract>false</isAbstract>
@@ -64,8 +64,8 @@
       </childElements>
     </childElement>
     <childElement id="8618dc20-93bb-45bf-83ae-1633bb0309bb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -86,7 +86,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="423f2d01-1ed4-4612-91fc-85b5163af884" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8200c6bf-3856-4ca4-9e85-b15756935e3f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.19.2)</display>
           <isAbstract>false</isAbstract>
@@ -103,8 +103,8 @@
       </childElements>
     </childElement>
     <childElement id="46860cd4-0814-4e98-b97e-b4768d42b58d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.3.14</name>
-      <display>2.3.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.3.15</name>
+      <display>2.3.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,11 +125,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="01345f01-34e4-4cdd-bf74-18ef0c772e76" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5c61bfd7-386e-455b-9510-1561ab2bd48c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Authentication</name>
-          <display>Microsoft.AspNetCore.Authentication (2.3.13)</display>
+          <display>Microsoft.AspNetCore.Authentication (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>46860cd4-0814-4e98-b97e-b4768d42b58d</parentFolderId>
@@ -139,7 +139,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="241000ae-beec-451a-a182-528e05728e4e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8134f4b3-4c33-45ca-bb39-857b3fb429c1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (5.7.1)</display>
           <isAbstract>false</isAbstract>
@@ -153,7 +153,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6b06383c-fd14-45b9-bdce-fcad411d9b32" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="04979618-e1f8-4f01-853f-2047ee561e8e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Xml</name>
           <display>System.Security.Cryptography.Xml (8.0.5)</display>
           <isAbstract>false</isAbstract>

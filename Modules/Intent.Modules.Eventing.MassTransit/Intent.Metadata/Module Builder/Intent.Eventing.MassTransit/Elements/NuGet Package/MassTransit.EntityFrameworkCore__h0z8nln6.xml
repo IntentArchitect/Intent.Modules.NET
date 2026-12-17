@@ -265,8 +265,8 @@
       </childElements>
     </childElement>
     <childElement id="df6187aa-6263-4847-b93e-cbac3f762ec1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.6</name>
-      <display>9.2.6 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -287,11 +287,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="63a19421-65f9-45f4-97dd-585665273f0e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e4041ed2-5c4c-4597-a9cf-5c61b4c48887" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>MassTransit</name>
-          <display>MassTransit (9.2.6)</display>
+          <display>MassTransit (9.3.0)</display>
           <isAbstract>false</isAbstract>
-          <value>9.2.6</value>
+          <value>9.3.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>df6187aa-6263-4847-b93e-cbac3f762ec1</parentFolderId>
@@ -301,11 +301,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d45cb24e-f3c9-48ab-b24d-2db63b5de4b3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9b46a3d9-6644-4514-a77e-4080674e4e49" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
-          <display>Microsoft.EntityFrameworkCore.Relational (10.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore.Relational (10.0.15)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>10.0.15</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>df6187aa-6263-4847-b93e-cbac3f762ec1</parentFolderId>
@@ -315,14 +315,81 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8cc27328-d406-4aee-8d46-cfa52f7f719a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0b30607e-9c9a-4f22-b110-1602d2322c51" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (10.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>10.0.15</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>df6187aa-6263-4847-b93e-cbac3f762ec1</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="ef4357dd-7c83-4206-9d3e-30057b00e42b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>fa397ed9-00e4-49a9-89a6-4d849f92e8b4</parentFolderId>
+      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+      <packageName>Intent.Eventing.MassTransit</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="96423ce6-3951-4ea8-8c32-efa35fb2c047" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>MassTransit</name>
+          <display>MassTransit (9.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ef4357dd-7c83-4206-9d3e-30057b00e42b</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="7b50bef5-2bd8-4688-a9e3-ff5443c44a17" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.EntityFrameworkCore.Relational</name>
+          <display>Microsoft.EntityFrameworkCore.Relational (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ef4357dd-7c83-4206-9d3e-30057b00e42b</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="439a3d84-c6a9-4a96-8b0f-dbe5bc482f8c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Caching.Memory</name>
+          <display>Microsoft.Extensions.Caching.Memory (11.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>ef4357dd-7c83-4206-9d3e-30057b00e42b</parentFolderId>
           <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
           <packageName>Intent.Eventing.MassTransit</packageName>
           <stereotypes />

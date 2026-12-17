@@ -1,3 +1,8 @@
+### Version 5.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `HotChocolate` 16.7.5 → 16.8.2 (net11.0, net10.0, net9.0, net8.0); 14.3.5 → 14.3.8 (net7.0, net6.0)
+
 ### Version 5.1.0
 
 - Fixed: Applications failed at startup when an operation exposed as a GraphQL mutation had no return type. Mutations without a return type are now left out with a warning, and a mutation type with none left is not generated.

@@ -147,157 +147,6 @@
         </childElement>
       </childElements>
     </childElement>
-    <childElement id="c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.0</name>
-      <display>10.0.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>92c51743-8134-4c11-8799-84804adf11c7</parentFolderId>
-      <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-      <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="a01a235d-8de7-41d4-ba93-c77acbcec8c6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.AspNetCore.Hosting.Abstractions</name>
-          <display>Microsoft.AspNetCore.Hosting.Abstractions (2.3.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>2.3.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="91535f8a-47d2-47e0-881b-02345ccaa053" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.AspNetCore.Http.Abstractions</name>
-          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>2.3.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="645e92eb-900e-493c-9dfc-0cb626381ee2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog</name>
-          <display>Serilog (4.3.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.3.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="7664911c-f310-4b64-9bc0-d5913cf9a523" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Extensions.Hosting</name>
-          <display>Serilog.Extensions.Hosting (10.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="086cee03-90cf-4992-aa63-6140f37eba80" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Formatting.Compact</name>
-          <display>Serilog.Formatting.Compact (3.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="0f4cf22e-9569-4812-be0a-363dd09488f4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Settings.Configuration</name>
-          <display>Serilog.Settings.Configuration (10.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="2c7221f1-7d3d-4dde-8683-04dba28b822c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Sinks.Console</name>
-          <display>Serilog.Sinks.Console (6.1.1)</display>
-          <isAbstract>false</isAbstract>
-          <value>6.1.1</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="162aa988-8fc7-48da-9f1c-f01e533a5ba5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Sinks.Debug</name>
-          <display>Serilog.Sinks.Debug (3.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="77f9c67f-d2c3-4116-8d15-8b1837499243" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Serilog.Sinks.File</name>
-          <display>Serilog.Sinks.File (7.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>7.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
-          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
-          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="7ba55802-831e-478d-9dd0-5c6d3dd8ea71" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>10.0.0</name>
       <display>10.0.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
@@ -421,9 +270,160 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>92c51743-8134-4c11-8799-84804adf11c7</parentFolderId>
+      <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+      <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="96e48664-eaff-4c5c-b7ea-10a509e673c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.AspNetCore.Hosting.Abstractions</name>
+          <display>Microsoft.AspNetCore.Hosting.Abstractions (2.3.14)</display>
+          <isAbstract>false</isAbstract>
+          <value>2.3.14</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="29baa989-d1b4-44da-b543-865bbf8d1ea7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.AspNetCore.Http.Abstractions</name>
+          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.14)</display>
+          <isAbstract>false</isAbstract>
+          <value>2.3.14</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="750901d6-0545-423b-ae47-ab3678ecb110" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog</name>
+          <display>Serilog (4.4.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.4.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="43dad35f-0543-4f69-92a6-f08035d1ecd4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Extensions.Hosting</name>
+          <display>Serilog.Extensions.Hosting (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="1b5a1bb0-416d-439b-8a95-c4da12fe8b96" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Formatting.Compact</name>
+          <display>Serilog.Formatting.Compact (3.1.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.1.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="3056f842-5bbc-4d80-91fb-3809c7f050c5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Settings.Configuration</name>
+          <display>Serilog.Settings.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="22b72d34-31ed-4245-b751-2dad97a4998c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.Console</name>
+          <display>Serilog.Sinks.Console (6.1.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>6.1.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="99ff7ce0-4550-49c0-a4d3-14a502c54364" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.Debug</name>
+          <display>Serilog.Sinks.Debug (3.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="9d66c0c4-a713-490c-86e5-0bf5bd727515" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.File</name>
+          <display>Serilog.Sinks.File (7.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>7.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c1dc0ed6-f556-4e6d-ab7a-3ec95bd493eb</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="bb08f700-eb0c-4354-8962-8f103655aaef" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.0</name>
-      <display>10.0.0 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -444,11 +444,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="405b294b-5342-49b1-b550-0b63136a0e5d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1c3361c0-c2e5-4be9-8975-515df0e5b2ee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Hosting.Abstractions</name>
-          <display>Microsoft.AspNetCore.Hosting.Abstractions (2.3.0)</display>
+          <display>Microsoft.AspNetCore.Hosting.Abstractions (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.0</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -458,11 +458,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d26d7df7-6fec-49bb-a8cb-854215475307" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="dbd01718-40dc-4b00-8b87-feebe1a51671" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Http.Abstractions</name>
-          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.0)</display>
+          <display>Microsoft.AspNetCore.Http.Abstractions (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.0</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -472,11 +472,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="842b5b5c-55ef-4960-8cb2-0af9575e17c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="27db787d-1de5-4e0b-8dd9-ca09ffff9edd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog</name>
-          <display>Serilog (4.3.0)</display>
+          <display>Serilog (4.4.2)</display>
           <isAbstract>false</isAbstract>
-          <value>4.3.0</value>
+          <value>4.4.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -486,11 +486,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6cc8495f-2e95-4e19-a86d-c1f6c73c07c7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d62402de-11d1-4208-b40c-46b919677c35" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Extensions.Hosting</name>
-          <display>Serilog.Extensions.Hosting (10.0.0)</display>
+          <display>Serilog.Extensions.Hosting (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -500,11 +500,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a3ab61c6-0f58-45bf-a53e-ec6bf8882e7e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9855e21f-db59-4be8-9f75-61b8a4c6e142" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Formatting.Compact</name>
-          <display>Serilog.Formatting.Compact (3.0.0)</display>
+          <display>Serilog.Formatting.Compact (3.1.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
+          <value>3.1.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -514,11 +514,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="aa7105e2-2faf-4d9e-b8f8-60cc6f31a6b8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b540d9f4-d189-497f-804c-f481b710995d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Settings.Configuration</name>
-          <display>Serilog.Settings.Configuration (10.0.0)</display>
+          <display>Serilog.Settings.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -528,11 +528,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b4904404-c696-4f5d-8144-729a83be9e6a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="32cf7228-fc2d-47b5-85bd-6d322ea795c9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.Console</name>
-          <display>Serilog.Sinks.Console (6.1.1)</display>
+          <display>Serilog.Sinks.Console (6.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>6.1.1</value>
+          <value>6.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -542,11 +542,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="430e98ed-69af-4003-abc0-1c0f5c45585d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8a84d96c-6c2f-4e13-8d78-3532c34e55a8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.Debug</name>
-          <display>Serilog.Sinks.Debug (3.0.0)</display>
+          <display>Serilog.Sinks.Debug (3.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
+          <value>3.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb08f700-eb0c-4354-8962-8f103655aaef</parentFolderId>
@@ -556,7 +556,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9bf438e0-093c-42d7-9417-392234c7b943" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="36927c55-18f8-43fe-b479-44476e757cf0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.File</name>
           <display>Serilog.Sinks.File (7.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -573,8 +573,8 @@
       </childElements>
     </childElement>
     <childElement id="3a090528-82f1-428d-8b01-7a2fb55774f4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.0</name>
-      <display>10.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -595,11 +595,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="f2c62849-ce9e-44a7-a016-fca4a04b708a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="eaaa0648-d1b4-4a30-a862-5f9e3e8d7cdb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog</name>
-          <display>Serilog (4.3.0)</display>
+          <display>Serilog (4.4.2)</display>
           <isAbstract>false</isAbstract>
-          <value>4.3.0</value>
+          <value>4.4.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -609,11 +609,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="248d3ed2-056c-4986-b6e2-1a3fa90201b9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="66d97396-520a-4cb8-a2a6-459a203b6c19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Extensions.Hosting</name>
-          <display>Serilog.Extensions.Hosting (10.0.0)</display>
+          <display>Serilog.Extensions.Hosting (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -623,11 +623,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="789af27b-f39c-4206-b471-2ad0337e8271" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6da3183f-e380-47db-8043-f669fde5f877" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Formatting.Compact</name>
-          <display>Serilog.Formatting.Compact (3.0.0)</display>
+          <display>Serilog.Formatting.Compact (3.1.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
+          <value>3.1.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -637,11 +637,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="61d91046-00f3-4966-8f49-46080df69144" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4b857933-d47b-420d-99f4-7163727f4e92" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Settings.Configuration</name>
-          <display>Serilog.Settings.Configuration (10.0.0)</display>
+          <display>Serilog.Settings.Configuration (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -651,11 +651,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ff39e5b-0d52-4694-8570-d33eba410369" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="38544d05-88dc-497d-b453-b6404eb6a1fc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.Console</name>
-          <display>Serilog.Sinks.Console (6.1.1)</display>
+          <display>Serilog.Sinks.Console (6.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>6.1.1</value>
+          <value>6.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -665,11 +665,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4a9a9ba9-09ec-4a8a-bbae-c231aaff28ef" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="852f618d-a73e-4a3d-8c04-129a2632db41" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.Debug</name>
-          <display>Serilog.Sinks.Debug (3.0.0)</display>
+          <display>Serilog.Sinks.Debug (3.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>3.0.0</value>
+          <value>3.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
@@ -679,7 +679,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c02b2659-5bc9-49f4-b834-40fe96fdf485" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="eb682711-ca65-44e7-bde7-4e21b36b19bc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Serilog.Sinks.File</name>
           <display>Serilog.Sinks.File (7.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -687,6 +687,129 @@
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3a090528-82f1-428d-8b01-7a2fb55774f4</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="3fb9b90f-704a-4aca-a02c-6586df3885c6" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>92c51743-8134-4c11-8799-84804adf11c7</parentFolderId>
+      <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+      <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="0560c6eb-7157-436a-b880-9a096335213e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog</name>
+          <display>Serilog (4.4.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.4.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="3e8e129f-2bd1-4b86-ba8c-daf4bbdafe3d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Extensions.Hosting</name>
+          <display>Serilog.Extensions.Hosting (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="c804ba0d-437a-4d2d-bdb1-fa3c6b5dc32c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Formatting.Compact</name>
+          <display>Serilog.Formatting.Compact (3.1.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.1.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="67edabc7-4149-42d0-96bb-a37f852ceb18" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Settings.Configuration</name>
+          <display>Serilog.Settings.Configuration (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f7ded406-9157-4dc7-89a5-7391ee44004e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.Console</name>
+          <display>Serilog.Sinks.Console (6.1.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>6.1.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="66e074b4-5127-49e8-9faf-a68c215e5337" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.Debug</name>
+          <display>Serilog.Sinks.Debug (3.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
+          <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
+          <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f761af3e-5102-4aa9-8c90-adb3b96a4e5e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Serilog.Sinks.File</name>
+          <display>Serilog.Sinks.File (7.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>7.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3fb9b90f-704a-4aca-a02c-6586df3885c6</parentFolderId>
           <packageId>8b0c1ac1-fec4-498c-8f04-76519c498003</packageId>
           <packageName>Intent.Modules.AspNetCore.Logging.Serilog</packageName>
           <stereotypes />

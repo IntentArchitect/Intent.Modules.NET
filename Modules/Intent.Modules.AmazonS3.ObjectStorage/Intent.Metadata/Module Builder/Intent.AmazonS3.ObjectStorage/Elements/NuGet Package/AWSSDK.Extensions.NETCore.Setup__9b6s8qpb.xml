@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="849059df-87f6-4321-9c39-0be59f96c8af" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.0.102.11</name>
-      <display>4.0.102.11 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>4.1.0.8</name>
+      <display>4.1.0.8 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="cf23fe3f-9100-4901-81b8-8e14aad991eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="93c138c7-9194-470e-9c21-020400feaa0b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>AWSSDK.Core</name>
-          <display>AWSSDK.Core (4.0.103)</display>
+          <display>AWSSDK.Core (4.1.4)</display>
           <isAbstract>false</isAbstract>
-          <value>4.0.103</value>
+          <value>4.1.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>849059df-87f6-4321-9c39-0be59f96c8af</parentFolderId>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="846f0669-c55f-41b7-af08-16115488e238" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0eca1423-fbc5-4fc4-a7e7-575aaab99008" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
           <display>Microsoft.Extensions.Configuration.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -75,7 +75,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7564060d-25bb-4239-b504-644cf1e2e196" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="55ac590e-80b2-4117-947c-eeaf9a3a2bba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
           <display>Microsoft.Extensions.DependencyInjection.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -89,7 +89,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0a588da2-b212-4d87-8d22-8ecac8b34a4f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="18ba87f5-6037-479c-83a2-e29cb844d57e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -106,8 +106,8 @@
       </childElements>
     </childElement>
     <childElement id="8eb35697-326e-440f-9922-e87ed30d3a59" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.0.102.11</name>
-      <display>4.0.102.11 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>4.1.0.8</name>
+      <display>4.1.0.8 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -128,11 +128,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="430b41f7-edd7-4288-b412-910592997f29" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="968f9ab1-c6b9-4c10-8e9f-b6c13bf4306e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>AWSSDK.Core</name>
-          <display>AWSSDK.Core (4.0.103)</display>
+          <display>AWSSDK.Core (4.1.4)</display>
           <isAbstract>false</isAbstract>
-          <value>4.0.103</value>
+          <value>4.1.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8eb35697-326e-440f-9922-e87ed30d3a59</parentFolderId>
@@ -142,7 +142,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="31049f4d-5d05-44c7-b354-15a34e112b8a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c228fc7e-d6d7-42c0-b7fd-299562764590" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
           <display>Microsoft.Extensions.Configuration.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -156,7 +156,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d918a62f-8749-49df-a07f-af7b1a4e89df" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f08fe915-a58f-48de-8acc-3ea891555617" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
           <display>Microsoft.Extensions.DependencyInjection.Abstractions (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -170,7 +170,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cbd51c93-6d2a-4710-b444-98c8385ea765" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6f0326cb-8e49-44c4-8eb5-f4f9d053c276" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -178,6 +178,126 @@
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8eb35697-326e-440f-9922-e87ed30d3a59</parentFolderId>
+          <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+          <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="61ff6aab-0f5f-404e-ae32-a458afb43ea4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>4.1.0.8</name>
+      <display>4.1.0.8 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>44edfd86-d6a9-46ec-ae66-f9bc01d19cdc</parentFolderId>
+      <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+      <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="22364784-f268-4278-8dab-48dc5e0332fc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.Core</name>
+          <display>AWSSDK.Core (4.1.4)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.4</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>61ff6aab-0f5f-404e-ae32-a458afb43ea4</parentFolderId>
+          <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+          <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="131a6ad2-1ea3-41aa-b701-85adc29ff4ce" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>4.1.0.8</name>
+      <display>4.1.0.8 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>44edfd86-d6a9-46ec-ae66-f9bc01d19cdc</parentFolderId>
+      <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+      <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="f81b6dd4-01da-4335-9ec1-f78c3b8607ba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>AWSSDK.Core</name>
+          <display>AWSSDK.Core (4.1.4)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.1.4</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>131a6ad2-1ea3-41aa-b701-85adc29ff4ce</parentFolderId>
+          <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+          <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="532c1572-d7ab-42d9-a786-905704eda444" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Abstractions</name>
+          <display>Microsoft.Extensions.Configuration.Abstractions (2.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>2.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>131a6ad2-1ea3-41aa-b701-85adc29ff4ce</parentFolderId>
+          <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+          <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b5bb906b-d673-456d-985b-a85cd24b07a4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>131a6ad2-1ea3-41aa-b701-85adc29ff4ce</parentFolderId>
+          <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
+          <packageName>Intent.AmazonS3.ObjectStorage</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="9070bc23-fac4-41cd-a3a9-ab4e16b31f99" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Abstractions</name>
+          <display>Microsoft.Extensions.Logging.Abstractions (2.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>2.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>131a6ad2-1ea3-41aa-b701-85adc29ff4ce</parentFolderId>
           <packageId>582e71a9-49c5-4208-a326-3dd3fa9bd950</packageId>
           <packageName>Intent.AmazonS3.ObjectStorage</packageName>
           <stereotypes />

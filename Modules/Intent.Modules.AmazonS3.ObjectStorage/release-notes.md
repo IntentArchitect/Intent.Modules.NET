@@ -1,3 +1,9 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `AWSSDK.Extensions.NETCore.Setup` 4.0.102.11 → 4.1.0.8
+  - `AWSSDK.S3` 4.0.104.12 → 4.1.4.4
+
 ### Version 1.2.0
 
 - Improvement: Updated NuGet package versions:

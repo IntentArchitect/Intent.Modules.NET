@@ -1,6 +1,8 @@
 ### Version 5.0.0
 
-- Improvement: Updated NuGet package versions.
+- Improvement: Updated NuGet package versions:
+  - `Ardalis.Specification` 9.3.1 → 10.0.0
+  - `Ardalis.Specification.EntityFrameworkCore` 9.3.1 → 10.0.0
 - Improvement: Module now generates Specifications for Aggregate Roots.
 - Improvement: Better interactions with CRUD modules to use Specifications out the box
 - Improvement: Clean up of Repository contracts

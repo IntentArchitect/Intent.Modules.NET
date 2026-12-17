@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="a415efe1-7ccb-4e9c-bbb1-4381684a918a">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/RepositoryAdapterFactoryExtension.cs" deviationsHash="8FEB6AB2ED5736C6E0DC1B4DC11D648421C0AC88BAEB3E3939D241059863D81D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/RepositoryAdapterFactoryExtension.cs" deviationsHash="8FEB6AB2ED5736C6E0DC1B4DC11D648421C0AC88BAEB3E3939D241059863D81D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="dbefc0f3-69a7-4bbd-81cb-bbc4e788b6ee" />
   <file path="Intent.EntityFrameworkCore.Repositories.DapperHybrid.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.EntityFrameworkCore.Repositories.DapperHybrid.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.EntityFrameworkCore.Repositories.DapperHybrid.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="75d9fe6b-ea75-4c88-acc0-e8a112fce7a8" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

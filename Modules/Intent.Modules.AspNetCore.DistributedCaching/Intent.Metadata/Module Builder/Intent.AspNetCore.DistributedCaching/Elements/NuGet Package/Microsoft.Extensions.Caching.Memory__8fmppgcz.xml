@@ -24,104 +24,9 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="d6909991-d9e7-429c-9a89-6347b7add1b7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>9c121e7a-d00c-4a19-8b5e-d759cfb4e372</parentFolderId>
-      <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-      <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="710edd42-ff06-43f9-a38e-0f0ed72d4096" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Caching.Abstractions</name>
-          <display>Microsoft.Extensions.Caching.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
-          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="bb3b3d59-5767-45f3-a179-290b1cd9dcd9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
-          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="c9afaebb-c9f9-4b67-9751-e31217543d76" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
-          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="f7cdbd5e-215b-4d71-8c5c-1a3e2e4a46a5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
-          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="c03b122f-3ae6-43fd-b1d0-5e76a52aab0f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Primitives</name>
-          <display>Microsoft.Extensions.Primitives (10.0.15)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
-          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
-          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="21f94f1c-f8d8-4ab8-9448-37f4deb55461" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -142,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="98902816-d012-41fb-a4b0-3edde6a02df0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa9c9fd4-cbab-4c5f-a2f6-aa8e1738854c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Abstractions</name>
-          <display>Microsoft.Extensions.Caching.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>21f94f1c-f8d8-4ab8-9448-37f4deb55461</parentFolderId>
@@ -156,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3a36f17d-ffc7-4020-8be7-68743d9288da" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d8627505-ef1b-4ef1-9a76-f637127c6fdb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>21f94f1c-f8d8-4ab8-9448-37f4deb55461</parentFolderId>
@@ -170,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fbfadc2b-c555-4773-9932-8bf485b7ca81" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="568a1ea1-395e-44c3-ab1c-76e4991e1f1d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>21f94f1c-f8d8-4ab8-9448-37f4deb55461</parentFolderId>
@@ -184,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4928164c-735f-4080-a896-325dd77343fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="48b9cdd4-e150-428a-ae37-85ae0941d963" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>21f94f1c-f8d8-4ab8-9448-37f4deb55461</parentFolderId>
@@ -198,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e99bc394-9970-4e6b-ba25-0ad6aea304af" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a5fec52f-d424-496b-a650-7d3afda3f71a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Primitives</name>
-          <display>Microsoft.Extensions.Primitives (10.0.15)</display>
+          <display>Microsoft.Extensions.Primitives (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>21f94f1c-f8d8-4ab8-9448-37f4deb55461</parentFolderId>
@@ -214,9 +119,104 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="d6909991-d9e7-429c-9a89-6347b7add1b7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9c121e7a-d00c-4a19-8b5e-d759cfb4e372</parentFolderId>
+      <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+      <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="cc8e9c70-e520-4b64-8279-ab3815b47d8c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Caching.Abstractions</name>
+          <display>Microsoft.Extensions.Caching.Abstractions (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="609c7373-7362-4446-8732-4248bba96c3e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="ebb220d0-833c-45b5-96c3-531668c0a4b4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Abstractions</name>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="ce48cda1-c7c9-4fc5-986f-0bed26d0eda2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Options</name>
+          <display>Microsoft.Extensions.Options (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f2edf668-b078-45c9-8bbf-8019f18628d5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Primitives</name>
+          <display>Microsoft.Extensions.Primitives (10.0.16)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.16</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>d6909991-d9e7-429c-9a89-6347b7add1b7</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -237,11 +237,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="49fb0bda-6692-47f2-a8b7-b0d243607268" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="54d0d197-5cdf-4f52-b4a3-61e5c63b1fed" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Abstractions</name>
-          <display>Microsoft.Extensions.Caching.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
@@ -251,11 +251,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b4e980b8-5302-4d30-94de-e128788b03ec" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="fbf84ccb-1a84-4dc7-9d16-9e4cc9b3f804" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
@@ -265,11 +265,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1207125f-bc8d-46bc-9853-84103310dc3d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c9d5514b-d017-4295-8adf-44c3f4b7eb11" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
@@ -279,11 +279,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9bd53347-7b04-43fd-a6cb-6a2d4f45509d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="91625cd0-a215-4b6a-9253-5f1b591bf066" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.15)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
@@ -293,11 +293,25 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c5561307-5d83-46d2-8793-c9b2aa857a98" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="12ea4a47-86ba-49f4-b58b-09a9171fcc20" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Primitives</name>
-          <display>Microsoft.Extensions.Primitives (10.0.15)</display>
+          <display>Microsoft.Extensions.Primitives (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>11.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
+          <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+          <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="8fe814e5-5149-4990-a894-814a436c908d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Diagnostics.DiagnosticSource</name>
+          <display>System.Diagnostics.DiagnosticSource (11.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b51c18ae-8f3e-4731-95b9-d8e2d1d33d1d</parentFolderId>
@@ -310,8 +324,8 @@
       </childElements>
     </childElement>
     <childElement id="4bc20ab2-61be-4717-b763-9510b56ea885" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -332,11 +346,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="7de03eeb-5ebb-46ef-8b77-d8c5a271fc90" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="29fe9514-a41b-4af2-9241-3a4ae63a5961" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Abstractions</name>
-          <display>Microsoft.Extensions.Caching.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -346,11 +360,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b5843817-95e1-4054-8742-b9f7e269fc53" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="296c52ea-f648-4f95-86ab-e1166d46595a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection.Abstractions</name>
-          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -360,11 +374,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c2e7d1c3-4a15-454c-a4e5-277126f71d32" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b53e5336-dda8-4d50-b625-40d4d847c5bb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -374,11 +388,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5f8bdfdf-0aa3-4511-90ab-2e2722d93d22" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8aa7d03e-b695-40bf-af87-ca6e43a07db6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (11.0.0)</display>
+          <display>Microsoft.Extensions.Options (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -388,11 +402,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ade438c-a4df-4064-801e-9d87b6e9db23" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="62467d37-3cfe-4e3b-911b-bcf2682a2bea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Primitives</name>
-          <display>Microsoft.Extensions.Primitives (11.0.0)</display>
+          <display>Microsoft.Extensions.Primitives (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -402,11 +416,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bdead294-f76d-4ff6-b530-53cc4dc3d855" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0ef7b6b5-6bc7-4ce3-8843-d82f2d8947cf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Diagnostics.DiagnosticSource</name>
-          <display>System.Diagnostics.DiagnosticSource (11.0.0)</display>
+          <display>System.Diagnostics.DiagnosticSource (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4bc20ab2-61be-4717-b763-9510b56ea885</parentFolderId>
@@ -417,6 +431,29 @@
           <childElements />
         </childElement>
       </childElements>
+    </childElement>
+    <childElement id="c562f994-a092-47e8-94ca-4c311e1a88cf" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9c121e7a-d00c-4a19-8b5e-d759cfb4e372</parentFolderId>
+      <packageId>d8ebd780-6e1c-46c7-8041-695663ee223b</packageId>
+      <packageName>Intent.AspNetCore.DistributedCaching</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
     </childElement>
   </childElements>
 </class>

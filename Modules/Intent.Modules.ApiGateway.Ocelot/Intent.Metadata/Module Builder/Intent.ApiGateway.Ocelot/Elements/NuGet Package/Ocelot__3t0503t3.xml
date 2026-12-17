@@ -215,8 +215,8 @@
       </childElements>
     </childElement>
     <childElement id="b758d0fb-25c5-4980-bc5e-6186857a5b34" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>25.0.2</name>
-      <display>25.0.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>25.0.3</name>
+      <display>25.0.3 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -237,7 +237,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4f2780ce-1103-44ff-af28-d9762c494cad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="47804bb8-b938-4021-b451-06025bd6837d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FluentValidation</name>
           <display>FluentValidation (12.2.0)</display>
           <isAbstract>false</isAbstract>
@@ -251,7 +251,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="50da7085-21b6-4f9f-8bb1-e5a97d1bc0db" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2ba5c3ee-3c2d-4ae5-9d25-7ef949e2f9c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>IPAddressRange</name>
           <display>IPAddressRange (6.3.0)</display>
           <isAbstract>false</isAbstract>
@@ -265,11 +265,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3c4b73e5-6274-4290-a03c-08203bd25a3d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c6fef521-de88-4dca-8cc6-a352fca33982" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.MiddlewareAnalysis</name>
-          <display>Microsoft.AspNetCore.MiddlewareAnalysis (8.0.32)</display>
+          <display>Microsoft.AspNetCore.MiddlewareAnalysis (8.0.34)</display>
           <isAbstract>false</isAbstract>
-          <value>8.0.32</value>
+          <value>8.0.34</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b758d0fb-25c5-4980-bc5e-6186857a5b34</parentFolderId>
@@ -279,11 +279,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ec6d0870-4f04-48f4-9a50-6b324c9df238" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7f53acb0-1dd8-46c5-828f-58c7d829697c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Mvc.NewtonsoftJson</name>
-          <display>Microsoft.AspNetCore.Mvc.NewtonsoftJson (8.0.32)</display>
+          <display>Microsoft.AspNetCore.Mvc.NewtonsoftJson (8.0.34)</display>
           <isAbstract>false</isAbstract>
-          <value>8.0.32</value>
+          <value>8.0.34</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b758d0fb-25c5-4980-bc5e-6186857a5b34</parentFolderId>
@@ -293,7 +293,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cdd5cd6d-7859-46ba-b6aa-c2306815ea9d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="138daa1a-a0c6-4a88-b6d6-1e6686c35265" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DiagnosticAdapter</name>
           <display>Microsoft.Extensions.DiagnosticAdapter (3.1.32)</display>
           <isAbstract>false</isAbstract>
@@ -310,8 +310,8 @@
       </childElements>
     </childElement>
     <childElement id="458a9d13-a8b7-471a-b9ca-bf81a9ffa005" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>25.0.2</name>
-      <display>25.0.2 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>25.0.3</name>
+      <display>25.0.3 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -332,7 +332,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="1681ac5a-9d62-4ca6-9094-2eb1800140c4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="91ab6085-3e6a-4361-9569-9c562f523f01" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FluentValidation</name>
           <display>FluentValidation (12.2.0)</display>
           <isAbstract>false</isAbstract>
@@ -346,7 +346,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8dab5d18-aaea-42f5-8b3b-3f13b2cfb128" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ec3fb11f-2333-42b7-9f7b-c33a00550c37" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>IPAddressRange</name>
           <display>IPAddressRange (6.3.0)</display>
           <isAbstract>false</isAbstract>
@@ -360,11 +360,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="90a71395-5fb6-46c9-8cbe-a91614d95f0e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="06bbc67d-845a-4040-9c1e-5a7240e0ad0a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.MiddlewareAnalysis</name>
-          <display>Microsoft.AspNetCore.MiddlewareAnalysis (9.0.21)</display>
+          <display>Microsoft.AspNetCore.MiddlewareAnalysis (9.0.23)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.21</value>
+          <value>9.0.23</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>458a9d13-a8b7-471a-b9ca-bf81a9ffa005</parentFolderId>
@@ -374,11 +374,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e29655b5-b6ed-4df8-b0ff-754daf10ca4e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2c7046a5-65b4-4f0b-b77b-4e29b2b7c1e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Mvc.NewtonsoftJson</name>
-          <display>Microsoft.AspNetCore.Mvc.NewtonsoftJson (9.0.21)</display>
+          <display>Microsoft.AspNetCore.Mvc.NewtonsoftJson (9.0.23)</display>
           <isAbstract>false</isAbstract>
-          <value>9.0.21</value>
+          <value>9.0.23</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>458a9d13-a8b7-471a-b9ca-bf81a9ffa005</parentFolderId>
@@ -388,7 +388,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ba74474-8362-439e-a0a8-7587df1e01aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9910c832-c313-41d1-9da4-8eaef8bc9c8b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DiagnosticAdapter</name>
           <display>Microsoft.Extensions.DiagnosticAdapter (3.1.32)</display>
           <isAbstract>false</isAbstract>
@@ -396,6 +396,101 @@
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>458a9d13-a8b7-471a-b9ca-bf81a9ffa005</parentFolderId>
+          <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+          <packageName>Intent.ApiGateway.Ocelot</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="1216ce6e-07b2-4d30-a8dc-d086daff35cb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>25.0.3</name>
+      <display>25.0.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>901a1437-0ea1-413d-aeb8-b8188083a631</parentFolderId>
+      <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+      <packageName>Intent.ApiGateway.Ocelot</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="bbdb60f4-d1c8-4051-bd90-e0968a7292ae" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>FluentValidation</name>
+          <display>FluentValidation (12.2.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>12.2.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1216ce6e-07b2-4d30-a8dc-d086daff35cb</parentFolderId>
+          <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+          <packageName>Intent.ApiGateway.Ocelot</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="07cf3e83-3146-479e-b68c-93471ef81c18" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>IPAddressRange</name>
+          <display>IPAddressRange (6.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>6.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1216ce6e-07b2-4d30-a8dc-d086daff35cb</parentFolderId>
+          <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+          <packageName>Intent.ApiGateway.Ocelot</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="5a14a928-b7d5-481e-bb83-2ffccd834adf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.AspNetCore.MiddlewareAnalysis</name>
+          <display>Microsoft.AspNetCore.MiddlewareAnalysis (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1216ce6e-07b2-4d30-a8dc-d086daff35cb</parentFolderId>
+          <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+          <packageName>Intent.ApiGateway.Ocelot</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="aa254b2e-96ed-46e2-87eb-6ebc5c733b6a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.AspNetCore.Mvc.NewtonsoftJson</name>
+          <display>Microsoft.AspNetCore.Mvc.NewtonsoftJson (10.0.15)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.15</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1216ce6e-07b2-4d30-a8dc-d086daff35cb</parentFolderId>
+          <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
+          <packageName>Intent.ApiGateway.Ocelot</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d28089e4-1c74-446c-9c0c-f691b0f4ef5b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.DiagnosticAdapter</name>
+          <display>Microsoft.Extensions.DiagnosticAdapter (3.1.32)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.1.32</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>1216ce6e-07b2-4d30-a8dc-d086daff35cb</parentFolderId>
           <packageId>36dd5f32-5b8a-4ef6-a6d6-3a927e4aee12</packageId>
           <packageName>Intent.ApiGateway.Ocelot</packageName>
           <stereotypes />

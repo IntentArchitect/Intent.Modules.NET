@@ -46,7 +46,10 @@ namespace Intent.Modules.Application.DependencyInjection.MediatR
             NugetRegistry.Register(MediatRPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("14.3.0")
+                        ( >= 11, >= 0) => new PackageVersion("15.0.0")
+                            .WithNugetDependency("MediatR.Contracts", "2.0.1")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.14.0"),
+                        ( >= 10, >= 0) => new PackageVersion("15.0.0")
                             .WithNugetDependency("MediatR.Contracts", "2.0.1")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.0")
@@ -61,7 +64,7 @@ namespace Intent.Modules.Application.DependencyInjection.MediatR
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.0")
                             .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.14.0"),
-                        ( >= 2, >= 0) => new PackageVersion("14.3.0")
+                        ( >= 2, >= 0) => new PackageVersion("15.0.0")
                             .WithNugetDependency("MediatR.Contracts", "2.0.1")
                             .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.0")

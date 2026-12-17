@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="510a23ce-6417-46e7-bf54-7ff862e535a5">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/DbContextApplicationIdentityUserFactoryExtension.cs" deviationsHash="661F7F0424FC9F80C1823A177E0A9B7FCB17C39E98BAEE355A4D4E01EF8532C5" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/IdentityUserFactoryExtension.cs" deviationsHash="8586CAD7253A630595D7B144AF7B83117848A759D1AE9401EC3FF5C09EE926D0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/DbContextApplicationIdentityUserFactoryExtension.cs" deviationsHash="661F7F0424FC9F80C1823A177E0A9B7FCB17C39E98BAEE355A4D4E01EF8532C5" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="13865168-61e7-42fb-a40f-8996295a6a4b" />
+  <file path="FactoryExtensions/IdentityUserFactoryExtension.cs" deviationsHash="8586CAD7253A630595D7B144AF7B83117848A759D1AE9401EC3FF5C09EE926D0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="320bd997-2f28-4eea-9309-84645719a33a" />
   <file path="Intent.AspNetCore.Identity.AccountController.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.Identity.AccountController.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_04_01_04_Pre_00.cs" deviationsHash="FFF6D81A68957346C7018956E29931ECDE808E60639B7D591980E699D7774663" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Migrations/Migration_04_01_06_Pre_00.cs" deviationsHash="EF7A001F6D3D42F01A5D65BCA17A79F268A6E9510282CC5405F4DBC83E8B2820" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="B7AE8E272A805380FB1A2CC7BF1CACE336E927A8B6DB9B2B05406F23969D0947" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
+  <file path="Intent.Modules.AspNetCore.Identity.AccountController.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="9755225b-01c3-4bc2-884e-a10400201ee1" />
+  <file path="Migrations/Migration_04_01_04_Pre_00.cs" deviationsHash="FFF6D81A68957346C7018956E29931ECDE808E60639B7D591980E699D7774663" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="acdf1bad-970c-4351-a0f6-64e982a6a431" />
+  <file path="Migrations/Migration_04_01_06_Pre_00.cs" deviationsHash="EF7A001F6D3D42F01A5D65BCA17A79F268A6E9510282CC5405F4DBC83E8B2820" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="9fd74fd6-30ab-47f4-be86-9e944e3bacfa" />
+  <file path="Migrations/OnInstallMigration.cs" deviationsHash="B7AE8E272A805380FB1A2CC7BF1CACE336E927A8B6DB9B2B05406F23969D0947" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="291c5a73-408c-40e2-ae94-2ea5551c8f63" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/AccountController/AccountControllerTemplatePartial.cs" deviationsHash="F35B81724CD091CBEC1181E2FE5AE8D8A8857F96F80647E66D32D38113BFFE2B" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AccountController/AccountControllerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplatePartial.cs" deviationsHash="6FFF61E2F2D1109F6FD56295397AC7044F165878FC1E786D36BE5A5C7F86E4D2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/AccountController/AccountControllerTemplatePartial.cs" deviationsHash="F35B81724CD091CBEC1181E2FE5AE8D8A8857F96F80647E66D32D38113BFFE2B" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="1408390e-ee98-4b4c-94ad-18ceddcc17d0" />
+  <file path="Templates/AccountController/AccountControllerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="1408390e-ee98-4b4c-94ad-18ceddcc17d0" />
+  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="1d371136-30eb-48ba-9aa3-f1ea56d71f1f" />
+  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="1d371136-30eb-48ba-9aa3-f1ea56d71f1f" />
+  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplatePartial.cs" deviationsHash="6FFF61E2F2D1109F6FD56295397AC7044F165878FC1E786D36BE5A5C7F86E4D2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="1d371136-30eb-48ba-9aa3-f1ea56d71f1f" />
+  <file path="Templates/AccountEmailSender/AccountEmailSenderTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="1d371136-30eb-48ba-9aa3-f1ea56d71f1f" />
+  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="b3fe5ccb-bae2-4580-a816-cc269743557a" />
+  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="b3fe5ccb-bae2-4580-a816-cc269743557a" />
+  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b3fe5ccb-bae2-4580-a816-cc269743557a" />
+  <file path="Templates/AccountEmailSenderInterface/AccountEmailSenderInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b3fe5ccb-bae2-4580-a816-cc269743557a" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/TokenServiceConcrete/TokenServiceConcreteTemplatePartial.cs" deviationsHash="F38C6C3E0A3D949872ECCF4F04BFC92599E6A24AAB894B83A4FF370E4E41EFF3" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/TokenServiceConcrete/TokenServiceConcreteTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/TokenServiceInterface/TokenServiceInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/TokenServiceInterface/TokenServiceInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/TokenServiceConcrete/TokenServiceConcreteTemplatePartial.cs" deviationsHash="F38C6C3E0A3D949872ECCF4F04BFC92599E6A24AAB894B83A4FF370E4E41EFF3" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="2e1a4fa0-a2da-437f-95e9-85c5bcecae81" />
+  <file path="Templates/TokenServiceConcrete/TokenServiceConcreteTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="2e1a4fa0-a2da-437f-95e9-85c5bcecae81" />
+  <file path="Templates/TokenServiceInterface/TokenServiceInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a06334f3-a3ac-4036-8a05-f1f1d5c2dbc6" />
+  <file path="Templates/TokenServiceInterface/TokenServiceInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="a06334f3-a3ac-4036-8a05-f1f1d5c2dbc6" />
 </managedFiles>

@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="a6f1bef4-254e-4692-a77a-a02dff6c007d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="07df1546-481f-4908-aee0-8e794bfc89ee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d482020f-badf-4233-942e-bf1d3de5b6f1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.TestHost</name>
-          <display>Microsoft.AspNetCore.TestHost (10.0.15)</display>
+          <display>Microsoft.AspNetCore.TestHost (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a6f1bef4-254e-4692-a77a-a02dff6c007d</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="96433442-f1b6-4f43-86e2-c585e159dc05" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="eaf352a3-0b54-48c6-91a1-8f62ba52f61b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyModel</name>
-          <display>Microsoft.Extensions.DependencyModel (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyModel (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a6f1bef4-254e-4692-a77a-a02dff6c007d</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="64f71a9f-0ddf-4de6-9881-c94cc96a6982" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="dde05d91-fbe7-49a1-8d17-a91c56f0dcf5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting</name>
-          <display>Microsoft.Extensions.Hosting (10.0.15)</display>
+          <display>Microsoft.Extensions.Hosting (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a6f1bef4-254e-4692-a77a-a02dff6c007d</parentFolderId>
@@ -92,8 +92,8 @@
       </childElements>
     </childElement>
     <childElement id="8f4f7f7b-c976-4e6a-aa36-fa779b733ce0" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -114,11 +114,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b09dd172-18ac-4079-89ea-cea28cbcc31e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a3a4105e-adf5-4b56-a5d6-d9a5b9accc9e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.TestHost</name>
-          <display>Microsoft.AspNetCore.TestHost (11.0.0)</display>
+          <display>Microsoft.AspNetCore.TestHost (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8f4f7f7b-c976-4e6a-aa36-fa779b733ce0</parentFolderId>
@@ -128,11 +128,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="dadaa6dd-fc32-444c-8eae-78f67bfe67c9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="02b7d547-b008-4eb5-8f4c-800d166c6611" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyModel</name>
-          <display>Microsoft.Extensions.DependencyModel (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyModel (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8f4f7f7b-c976-4e6a-aa36-fa779b733ce0</parentFolderId>
@@ -142,11 +142,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3f2deb8e-28d0-4416-8e44-ef3e7a23bb0e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="47f3df15-ab65-4944-86a8-870da956428f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting</name>
-          <display>Microsoft.Extensions.Hosting (11.0.0)</display>
+          <display>Microsoft.Extensions.Hosting (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>8f4f7f7b-c976-4e6a-aa36-fa779b733ce0</parentFolderId>
@@ -159,8 +159,8 @@
       </childElements>
     </childElement>
     <childElement id="991144a7-71f4-4427-8224-e32c62aa0622" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.3.14</name>
-      <display>2.3.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.3.15</name>
+      <display>2.3.15 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -181,11 +181,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="37a3153b-b504-442c-8ae1-37a7fb5b249f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="43d68acd-ea6b-4e37-946c-23f11d470825" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Mvc.Core</name>
-          <display>Microsoft.AspNetCore.Mvc.Core (2.3.13)</display>
+          <display>Microsoft.AspNetCore.Mvc.Core (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>991144a7-71f4-4427-8224-e32c62aa0622</parentFolderId>
@@ -195,11 +195,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6e3f8435-e212-4591-9b3d-ae339e3aef1e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="21f30c14-5250-475e-8398-b2d1cac7e554" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.TestHost</name>
-          <display>Microsoft.AspNetCore.TestHost (2.3.13)</display>
+          <display>Microsoft.AspNetCore.TestHost (2.3.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.3.13</value>
+          <value>2.3.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>991144a7-71f4-4427-8224-e32c62aa0622</parentFolderId>
@@ -209,7 +209,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9e19ef07-a959-4d39-887a-420a1dab9748" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e86715db-323b-45d5-b4ae-d07ed067215c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IO.Pipelines</name>
           <display>System.IO.Pipelines (8.0.0)</display>
           <isAbstract>false</isAbstract>

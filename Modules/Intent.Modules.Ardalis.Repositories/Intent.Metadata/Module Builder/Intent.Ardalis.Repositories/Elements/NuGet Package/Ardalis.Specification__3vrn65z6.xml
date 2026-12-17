@@ -24,9 +24,108 @@
   </stereotypes>
   <metadata />
   <childElements>
+    <childElement id="7e71e8db-0654-45ef-8202-6cdb35fea6f1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.0</name>
+      <display>10.0.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cc21e637-8af3-4ef5-9066-deb60bee4eda</parentFolderId>
+      <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
+      <packageName>Intent.Ardalis.Repositories</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="f8cc4320-266f-403e-b723-1870a0738370" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Buffers</name>
+          <display>System.Buffers (4.6.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.6.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>7e71e8db-0654-45ef-8202-6cdb35fea6f1</parentFolderId>
+          <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
+          <packageName>Intent.Ardalis.Repositories</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="5920a210-5683-4e33-9946-c1530721a380" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Memory</name>
+          <display>System.Memory (4.6.3)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.6.3</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>7e71e8db-0654-45ef-8202-6cdb35fea6f1</parentFolderId>
+          <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
+          <packageName>Intent.Ardalis.Repositories</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="ffaf7ee1-246c-4275-a700-9081bdbc3f05" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.0</name>
+      <display>10.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cc21e637-8af3-4ef5-9066-deb60bee4eda</parentFolderId>
+      <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
+      <packageName>Intent.Ardalis.Repositories</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="53195f5f-36fa-4f40-8ef5-77680b0a5d5b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>10.0.0</name>
+      <display>10.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cc21e637-8af3-4ef5-9066-deb60bee4eda</parentFolderId>
+      <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
+      <packageName>Intent.Ardalis.Repositories</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
     <childElement id="25d36a53-c26a-491f-813b-e45eafdd819e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>9.3.1</name>
-      <display>8.0.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <display>9.3.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -47,57 +146,9 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="7e71e8db-0654-45ef-8202-6cdb35fea6f1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.3.1</name>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>cc21e637-8af3-4ef5-9066-deb60bee4eda</parentFolderId>
-      <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
-      <packageName>Intent.Ardalis.Repositories</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="e8c35c13-ff0e-407a-b611-3ebb44066b17" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Buffers</name>
-          <isAbstract>false</isAbstract>
-          <value>4.6.1</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>7e71e8db-0654-45ef-8202-6cdb35fea6f1</parentFolderId>
-          <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
-          <packageName>Intent.Ardalis.Repositories</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="b9915bd9-ad6c-494b-8a7e-1f3d1fd10268" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Memory</name>
-          <isAbstract>false</isAbstract>
-          <value>4.6.3</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>7e71e8db-0654-45ef-8202-6cdb35fea6f1</parentFolderId>
-          <packageId>d975a64b-f9ee-4581-903e-ebc035209c39</packageId>
-          <packageName>Intent.Ardalis.Repositories</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="9242c9f1-dbd8-4d4b-9b5b-b1ff472e522f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>9.3.1</name>
+      <display>9.3.1 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>

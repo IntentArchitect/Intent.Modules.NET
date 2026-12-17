@@ -70,11 +70,15 @@ namespace Intent.Modules.OpenTelemetry
             NugetRegistry.Register(OpenTelemetryPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1")
+                        ( >= 11, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.22.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.22.0")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.22.0"),
                         ( >= 9, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "9.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "9.0.0")
@@ -85,30 +89,32 @@ namespace Intent.Modules.OpenTelemetry
                             .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "8.0.0")
                             .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
-                        ( >= 2, >= 1) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                        ( >= 2, >= 1) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.22.0"),
+                        ( >= 2, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.EnvironmentVariables", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Configuration", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.22.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryPackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryExporterConsolePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
+                        ( >= 11, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
                         ( >= 9, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1")
+                        ( >= 2, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0")
                             .WithNugetDependency("System.Text.Encodings.Web", "4.7.2")
                             .WithNugetDependency("System.Text.Json", "4.7.2"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryExporterConsolePackageName}'"),
@@ -117,51 +123,57 @@ namespace Intent.Modules.OpenTelemetry
             NugetRegistry.Register(OpenTelemetryExporterOpenTelemetryProtocolPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
+                        ( >= 11, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
                         ( >= 9, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Binder", "8.0.2")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
-                        ( >= 2, >= 1) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
+                        ( >= 2, >= 1) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
+                        ( >= 2, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryExporterOpenTelemetryProtocolPackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryExtensionsHostingPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1")
+                        ( >= 11, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.22.0")
                             .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
                         ( >= 9, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "9.0.0")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "8.0.0")
                             .WithNugetDependency("OpenTelemetry", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry", "1.20.1"),
+                        ( >= 2, >= 0) => new PackageVersion("1.22.0")
+                            .WithNugetDependency("Microsoft.Extensions.Hosting.Abstractions", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry", "1.22.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryExtensionsHostingPackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryInstrumentationAspNetCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.2")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                        ( >= 11, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.2")
                             .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.2")
+                        ( >= 2, >= 0) => new PackageVersion("1.21.0")
                             .WithNugetDependency("Microsoft.AspNetCore.Http.Abstractions", "2.1.1")
                             .WithNugetDependency("Microsoft.AspNetCore.Http.Features", "2.1.1")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0")
                             .WithNugetDependency("System.Text.Encodings.Web", "4.7.2"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryInstrumentationAspNetCorePackageName}'"),
                     }
@@ -169,60 +181,70 @@ namespace Intent.Modules.OpenTelemetry
             NugetRegistry.Register(OpenTelemetryInstrumentationHttpPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.2")
+                        ( >= 11, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.21.0")
                             .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.2")
                             .WithNugetDependency("Microsoft.Extensions.Configuration", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Options", "8.0.0")
                             .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.2")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                        ( >= 2, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryInstrumentationHttpPackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryInstrumentationProcessPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1-rc.1")
-                            .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
+                        ( >= 11, >= 0) => new PackageVersion("1.21.0-rc.1")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.21.0-rc.1")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.1-rc.1")
                             .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1-rc.1")
-                            .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
+                        ( >= 2, >= 0) => new PackageVersion("1.21.0-rc.1")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryInstrumentationProcessPackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryInstrumentationRuntimePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
+                        ( >= 11, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.1")
                             .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.1")
-                            .WithNugetDependency("OpenTelemetry.Api", "1.20.1"),
+                        ( >= 2, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("OpenTelemetry.Api", "1.21.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryInstrumentationRuntimePackageName}'"),
                     }
                 );
             NugetRegistry.Register(OpenTelemetryInstrumentationSqlClientPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("1.20.2")
+                        ( >= 11, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
+                        ( >= 10, >= 0) => new PackageVersion("1.21.0")
                             .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
                         ( >= 8, >= 0) => new PackageVersion("1.20.2")
                             .WithNugetDependency("Microsoft.Extensions.Configuration", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Options", "8.0.0")
                             .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
-                        ( >= 2, >= 0) => new PackageVersion("1.20.2")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.0")
-                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.20.1"),
+                        ( >= 2, >= 0) => new PackageVersion("1.21.0")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.0")
+                            .WithNugetDependency("OpenTelemetry.Api.ProviderBuilderExtensions", "1.21.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{OpenTelemetryInstrumentationSqlClientPackageName}'"),
                     }
                 );

@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="6db35376-a004-4a46-81d5-fbe37c7e5838" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="34a23369-3544-4c3b-ba55-4a0d9459fc46" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2f022aea-6dd5-4294-a9b7-724177564b28" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
           <display>Microsoft.Extensions.Hosting.Abstractions (2.1.1)</display>
           <isAbstract>false</isAbstract>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b5d8bd5c-fd39-49f2-96e5-339de6ba7add" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8a018094-5f67-4ec4-8cdf-d62dda9e259b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.DependencyInjection</name>
-          <display>Quartz.Extensions.DependencyInjection (3.22.10)</display>
+          <display>Quartz.Extensions.DependencyInjection (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6db35376-a004-4a46-81d5-fbe37c7e5838</parentFolderId>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="adb4db4f-258e-4a46-a9ae-d800660f6e4b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,7 +100,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="849b98a5-3002-4be0-8338-450e18c203f3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="910150a7-7d8d-4faf-b48d-0f5582015c6b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
           <display>Microsoft.Extensions.Hosting.Abstractions (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -114,11 +114,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cda2a441-1610-4c34-95a1-0c9382cdaf07" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a9f185c2-4310-473e-b2c8-79abb277f6dc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.DependencyInjection</name>
-          <display>Quartz.Extensions.DependencyInjection (3.22.10)</display>
+          <display>Quartz.Extensions.DependencyInjection (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>adb4db4f-258e-4a46-a9ae-d800660f6e4b</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="04233e07-c2bf-4492-8563-1f64ca8e5c5e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.22.10</name>
-      <display>3.22.10 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>3.22.14</name>
+      <display>3.22.14 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,7 +153,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="9cbf2968-93b9-46f2-9242-89e71e052533" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1588e006-914c-485a-ac73-4e53833bbaa1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting.Abstractions</name>
           <display>Microsoft.Extensions.Hosting.Abstractions (9.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -167,11 +167,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="94338584-6f9c-43b1-89af-ff80b068762a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="290a43b6-94c1-428b-bf56-639d3ae6d63a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz.Extensions.DependencyInjection</name>
-          <display>Quartz.Extensions.DependencyInjection (3.22.10)</display>
+          <display>Quartz.Extensions.DependencyInjection (3.22.14)</display>
           <isAbstract>false</isAbstract>
-          <value>3.22.10</value>
+          <value>3.22.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>04233e07-c2bf-4492-8563-1f64ca8e5c5e</parentFolderId>
@@ -185,8 +185,8 @@
     </childElement>
     <childElement id="b2946c5e-beef-4c56-9f0a-d0d68f45ca7f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <comment>Not requested on net10.0: Quartz 4 folded it into the core Quartz package (the 4.x id is an empty forwarding package), so the QuartzConfiguration template requests Quartz instead and removes this reference. Kept so the 3.x net9 row is never resolved for net10. https://www.quartz-scheduler.net/documentation/quartz-4.x/migration-guide.html. 2026-11-13.</comment>
-      <name>4.7.3</name>
-      <display>4.7.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>4.10.0</name>
+      <display>4.10.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -207,11 +207,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="23f41d82-3c84-4edf-b1fd-235e5128fe20" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4b4a182b-0a51-468f-ae03-36f2b7bf7c47" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Quartz</name>
-          <display>Quartz (4.7.3)</display>
+          <display>Quartz (4.10.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.7.3</value>
+          <value>4.10.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>b2946c5e-beef-4c56-9f0a-d0d68f45ca7f</parentFolderId>

@@ -8,6 +8,7 @@ using Intent.Modules.Common.CSharp.DependencyInjection;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.VisualStudio;
 using Intent.Modules.Common.Templates;
+using Intent.Modules.Common.VisualStudio;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
 using Intent.Utils;
@@ -27,6 +28,12 @@ namespace Intent.Modules.AspNetCore.Identity.AccountController.Templates.Account
         {
             AddNugetDependency(NugetPackages.DuendeIdentityModel(OutputTarget));
             AddNugetDependency(NugetPackages.MicrosoftAspNetCoreAuthenticationJwtBearer(OutputTarget));
+            // Security pin: JwtBearer 10.x/11.x pulls Microsoft.IdentityModel 8.x, whose Microsoft.Bcl.Cryptography >= 10.0.2
+            // dependency resolves to a version GHSA-jhxf-6qff-p2jg covers. A direct reference overrides it.
+            if (OutputTarget.GetMaxNetAppVersion().Major >= 10)
+            {
+                AddNugetDependency(NugetPackages.MicrosoftBclCryptography(OutputTarget));
+            }
 
             // Ordinary controllers pick the prefix up at designer time, when "Expose as HTTP Endpoint"
             // writes it into the Http Service Settings Route. This controller is generated from no

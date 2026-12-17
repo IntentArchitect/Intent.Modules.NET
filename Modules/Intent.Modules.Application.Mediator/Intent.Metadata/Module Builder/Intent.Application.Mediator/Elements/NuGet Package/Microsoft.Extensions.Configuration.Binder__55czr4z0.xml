@@ -21,8 +21,9 @@
   </stereotypes>
   <children>
     <element id="3026793b-2efe-4053-b6ec-ff140386fb4f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.9</name>
-      <display>10.0.9 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <sort-children>by-type-then-by-name</sort-children>
       <parentFolderId>ac29dc4a-154f-4f7b-86fe-eec2200aef9b</parentFolderId>
       <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
       <packageName>Intent.Application.Mediator</packageName>
@@ -37,6 +38,90 @@
           </properties>
         </stereotype>
       </stereotypes>
+      <children>
+        <element id="302844aa-0d7b-4ff4-82ef-70e039c6df3d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration</name>
+          <display>Microsoft.Extensions.Configuration (10.0.16)</display>
+          <value>10.0.16</value>
+          <parentFolderId>3026793b-2efe-4053-b6ec-ff140386fb4f</parentFolderId>
+          <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+          <packageName>Intent.Application.Mediator</packageName>
+        </element>
+        <element id="a8c72f14-936f-4626-a20a-1ed3cfcd84ce" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Abstractions</name>
+          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.16)</display>
+          <value>10.0.16</value>
+          <parentFolderId>3026793b-2efe-4053-b6ec-ff140386fb4f</parentFolderId>
+          <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+          <packageName>Intent.Application.Mediator</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="a4dca355-7e9b-4d63-bbf1-4411d97825ec" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <sort-children>by-type-then-by-name</sort-children>
+      <parentFolderId>ac29dc4a-154f-4f7b-86fe-eec2200aef9b</parentFolderId>
+      <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+      <packageName>Intent.Application.Mediator</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="b61d5d93-edb6-49c2-97ed-2ea9efc9ea28" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration</name>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
+          <value>11.0.1</value>
+          <parentFolderId>a4dca355-7e9b-4d63-bbf1-4411d97825ec</parentFolderId>
+          <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+          <packageName>Intent.Application.Mediator</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="3c550265-4403-42a7-9c11-53d426c0f009" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <sort-children>by-type-then-by-name</sort-children>
+      <parentFolderId>ac29dc4a-154f-4f7b-86fe-eec2200aef9b</parentFolderId>
+      <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+      <packageName>Intent.Application.Mediator</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="ee6ad0f5-6a5d-497d-8606-55d8046d6132" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration</name>
+          <display>Microsoft.Extensions.Configuration (11.0.1)</display>
+          <value>11.0.1</value>
+          <parentFolderId>3c550265-4403-42a7-9c11-53d426c0f009</parentFolderId>
+          <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+          <packageName>Intent.Application.Mediator</packageName>
+        </element>
+        <element id="87edc50e-5c11-43e8-a693-52a1678bb312" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Configuration.Abstractions</name>
+          <display>Microsoft.Extensions.Configuration.Abstractions (11.0.1)</display>
+          <value>11.0.1</value>
+          <parentFolderId>3c550265-4403-42a7-9c11-53d426c0f009</parentFolderId>
+          <packageId>97b3feab-26dc-4faa-ad20-4aca4de98976</packageId>
+          <packageName>Intent.Application.Mediator</packageName>
+        </element>
+      </children>
     </element>
   </children>
 </class>

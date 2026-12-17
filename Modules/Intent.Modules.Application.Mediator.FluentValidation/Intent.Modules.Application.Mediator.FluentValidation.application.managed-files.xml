@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="9dec0d3e-91c3-4fdd-845e-e5f80176f4d5">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="D99ACB927C0736DFC8EFB8BC86BB73D683B1096317007B8AAF0FF8A078599429" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/CombineWithModelsExtension.cs" deviationsHash="22A3BF85F546CEEA43BBB75BC151D1CECD3256E1D2C3D0ED3CB845CC79882BFE" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/UnhandledExceptionBehaviourExtension.cs" deviationsHash="89AE800603CAD00DCCA319490467B9DF792642A70D1C7B6C27CA93639BF49675" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="D99ACB927C0736DFC8EFB8BC86BB73D683B1096317007B8AAF0FF8A078599429" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="e5134267-ed75-4e2a-85f9-b359d46afef7" />
+  <file path="FactoryExtensions/CombineWithModelsExtension.cs" deviationsHash="22A3BF85F546CEEA43BBB75BC151D1CECD3256E1D2C3D0ED3CB845CC79882BFE" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="632e2ac7-f75b-4b5d-b41a-b687c9922929" />
+  <file path="FactoryExtensions/UnhandledExceptionBehaviourExtension.cs" deviationsHash="89AE800603CAD00DCCA319490467B9DF792642A70D1C7B6C27CA93639BF49675" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="2f9fa230-9b10-4eea-b0d8-3a231b17c9aa" />
   <file path="Intent.Application.Mediator.FluentValidation.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Application.Mediator.FluentValidation.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Application.Mediator.FluentValidation.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="d7b7792a-7171-4c08-af49-f83aee2afc7c" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/CommandValidator/CommandValidatorTemplatePartial.cs" deviationsHash="1A2F7B3331DE5D77E0D08829394FBFC8D74CEE9E4DDA010C9AC19E574EAF085D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/CommandValidator/CommandValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/QueryValidator/QueryValidatorTemplatePartial.cs" deviationsHash="73CC67D6868A617D9A4C8ACD60D060DC5AFC6311D1C9E2A073B70DCAD3514F78" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/QueryValidator/QueryValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="cc9f61ed-a5c3-4661-a00c-342db5c3f480" />
+  <file path="Templates/BypassValidationInterface/BypassValidationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="cc9f61ed-a5c3-4661-a00c-342db5c3f480" />
+  <file path="Templates/CommandValidator/CommandValidatorTemplatePartial.cs" deviationsHash="1A2F7B3331DE5D77E0D08829394FBFC8D74CEE9E4DDA010C9AC19E574EAF085D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a288ffaf-91c1-478e-9b9a-a227cc71f370" />
+  <file path="Templates/CommandValidator/CommandValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="a288ffaf-91c1-478e-9b9a-a227cc71f370" />
+  <file path="Templates/QueryValidator/QueryValidatorTemplatePartial.cs" deviationsHash="73CC67D6868A617D9A4C8ACD60D060DC5AFC6311D1C9E2A073B70DCAD3514F78" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="6c2ba0d0-cb18-4bbb-88a4-344b8737362c" />
+  <file path="Templates/QueryValidator/QueryValidatorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="6c2ba0d0-cb18-4bbb-88a4-344b8737362c" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/ValidationBehaviour/ValidationBehaviourTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ValidationBehaviour/ValidationBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/ValidationBehaviour/ValidationBehaviourTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="82fad179-3279-432a-9c90-c98a8223641b" />
+  <file path="Templates/ValidationBehaviour/ValidationBehaviourTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="82fad179-3279-432a-9c90-c98a8223641b" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

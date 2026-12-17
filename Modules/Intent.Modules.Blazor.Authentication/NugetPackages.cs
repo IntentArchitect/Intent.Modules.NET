@@ -20,8 +20,8 @@ namespace Intent.Modules.Blazor.Authentication
             NugetRegistry.Register(MicrosoftAspNetCoreHttpAbstractionsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 2, >= 0) => new PackageVersion("2.3.14")
-                            .WithNugetDependency("Microsoft.AspNetCore.Http.Features", "2.3.13")
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Http.Features", "2.3.14")
                             .WithNugetDependency("System.Text.Encodings.Web", "8.0.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreHttpAbstractionsPackageName}'"),
                     }
@@ -29,12 +29,12 @@ namespace Intent.Modules.Blazor.Authentication
             NugetRegistry.Register(MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "9.0.23"),
@@ -50,10 +50,10 @@ namespace Intent.Modules.Blazor.Authentication
                         ( >= 2, >= 1) => new PackageVersion("5.0.17")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "5.0.17")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "5.0.17"),
-                        ( >= 2, >= 0) => new PackageVersion("2.3.14")
-                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.13")
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.14")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "2.1.14")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.13")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.14")
                             .WithNugetDependency("System.Security.Cryptography.Xml", "8.0.5"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName}'"),
                     }
@@ -61,18 +61,18 @@ namespace Intent.Modules.Blazor.Authentication
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreSqlServerPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.1")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
-                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.7")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.2")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
+                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.8")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
                             .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
                         ( >= 8, >= 0) => new PackageVersion("9.0.23")
                             .WithNugetDependency("Microsoft.Data.SqlClient", "5.1.9")

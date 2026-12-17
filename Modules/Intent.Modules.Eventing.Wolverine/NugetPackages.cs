@@ -25,56 +25,56 @@ namespace Intent.Modules.Eventing.Wolverine
             NugetRegistry.Register(WolverineFxPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxAmazonSnsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxAmazonSnsPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxAmazonSqsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxAmazonSqsPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxAzureServiceBusPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxAzureServiceBusPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxEntityFrameworkCorePackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxPostgresqlPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxPostgresqlPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxRabbitMQPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxRabbitMQPackageName}'"),
                     }
                 );
             NugetRegistry.Register(WolverineFxSqlServerPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.39.5"),
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{WolverineFxSqlServerPackageName}'"),
                     }
                 );

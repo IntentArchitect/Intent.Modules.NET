@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="c72f8015-9445-4a19-8824-12c44d378386">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/AITemplateDisableExtension.cs" deviationsHash="F542A83E3E29385D0BBA410DCC1ADED543D7689FBCEADF5AAAB45107B03FAAF8" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/ExceptionFilterExtension.cs" deviationsHash="B9FAFF7ADEF83C665FC59653EFCA463A05DF9EAFFDBE2CE97A802B3BA76E95E2" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/MassTransitRegistrationsExtension.cs" deviationsHash="85B4893F81F01B63E7F71E2FCA109721F26176E81B254CF02E90254EC74B43C8" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/ModuleRegistrationExtension.cs" deviationsHash="AE0A7A54104EAFA3DE0F906A0A44F9195396DC3846921C0AF47138D65DC0B1B0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="22180E001BAE790D523DEBCA206624000E7E4828C9E8856A695E7D6CA14B96D4" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/TemplateSuppressorExtension.cs" deviationsHash="F04FB544E14B4C25667B9A8B116BC0F09C7DEA509B515966ED40F0884622EA05" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/AITemplateDisableExtension.cs" deviationsHash="F542A83E3E29385D0BBA410DCC1ADED543D7689FBCEADF5AAAB45107B03FAAF8" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="7c472d25-e6a9-47f7-a8d0-ef51cc0969e9" />
+  <file path="FactoryExtensions/ExceptionFilterExtension.cs" deviationsHash="B9FAFF7ADEF83C665FC59653EFCA463A05DF9EAFFDBE2CE97A802B3BA76E95E2" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d67ffc26-a36b-42fb-9653-38ce74103cf0" />
+  <file path="FactoryExtensions/MassTransitRegistrationsExtension.cs" deviationsHash="85B4893F81F01B63E7F71E2FCA109721F26176E81B254CF02E90254EC74B43C8" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="3acb0590-9fa7-4669-9722-fb7dc7f87654" />
+  <file path="FactoryExtensions/ModuleRegistrationExtension.cs" deviationsHash="AE0A7A54104EAFA3DE0F906A0A44F9195396DC3846921C0AF47138D65DC0B1B0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="f1265ad1-9653-427a-99dd-5ab5a9ceeb9f" />
+  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="22180E001BAE790D523DEBCA206624000E7E4828C9E8856A695E7D6CA14B96D4" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d6cfbabd-bb33-4727-8dea-bb40fb3a7fc0" />
+  <file path="FactoryExtensions/TemplateSuppressorExtension.cs" deviationsHash="F04FB544E14B4C25667B9A8B116BC0F09C7DEA509B515966ED40F0884622EA05" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="a33c4bdf-5547-4b37-a2e2-a4790a894883" />
   <file path="Intent.ModularMonolith.Host.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.ModularMonolith.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="NugetPackages.cs" deviationsHash="5066B87AA4591055F1A03DFAA57A043D2919923E424939DAC271E74A9C11280A" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/ModuleConfiguration/ModuleConfigurationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ModuleConfiguration/ModuleConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ModuleInstallerInterface/ModuleInstallerInterfaceTemplatePartial.cs" deviationsHash="1AFCF57593B221BC572EDE1CAA03EEDA87DCD33C3066DB3075CB6BFC1564C9EB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ModuleInstallerInterface/ModuleInstallerInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Intent.Modules.ModularMonolith.Host.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b25b64fe-817e-461e-b0cd-d1f4a80fb598" />
+  <file path="NugetPackages.cs" deviationsHash="435D2A1AEFD5A54FCDCCDD4E076E5D6259DE5E866A29C85D11D263E4312631E4" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
+  <file path="Templates/ModuleConfiguration/ModuleConfigurationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="7ff3352a-b128-4254-8912-8ce2c5c30380" />
+  <file path="Templates/ModuleConfiguration/ModuleConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="7ff3352a-b128-4254-8912-8ce2c5c30380" />
+  <file path="Templates/ModuleInstallerInterface/ModuleInstallerInterfaceTemplatePartial.cs" deviationsHash="1AFCF57593B221BC572EDE1CAA03EEDA87DCD33C3066DB3075CB6BFC1564C9EB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="f32e7deb-5b91-46f2-8267-a5f250317c17" />
+  <file path="Templates/ModuleInstallerInterface/ModuleInstallerInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="f32e7deb-5b91-46f2-8267-a5f250317c17" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

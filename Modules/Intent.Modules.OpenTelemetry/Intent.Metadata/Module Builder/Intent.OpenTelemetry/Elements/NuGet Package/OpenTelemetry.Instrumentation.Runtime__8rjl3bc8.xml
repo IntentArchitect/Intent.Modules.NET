@@ -24,45 +24,6 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="3b828d6f-e21b-45c5-b290-736f69a55227" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>1.20.1</name>
-      <display>1.20.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>5defbc7e-f575-48bc-aa28-be52ec953c21</parentFolderId>
-      <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
-      <packageName>Intent.OpenTelemetry</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="280679a4-169f-421e-818d-e7506407617b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>OpenTelemetry.Api</name>
-          <display>OpenTelemetry.Api (1.20.1)</display>
-          <isAbstract>false</isAbstract>
-          <value>1.20.1</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>3b828d6f-e21b-45c5-b290-736f69a55227</parentFolderId>
-          <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
-          <packageName>Intent.OpenTelemetry</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="7f49a773-f2c1-4090-b924-f635584346a8" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>1.20.1</name>
       <display>1.20.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
@@ -102,9 +63,48 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="3b828d6f-e21b-45c5-b290-736f69a55227" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>1.21.0</name>
+      <display>1.21.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>5defbc7e-f575-48bc-aa28-be52ec953c21</parentFolderId>
+      <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
+      <packageName>Intent.OpenTelemetry</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="6b0ba1c7-e2f7-473e-a0de-c166c12ae69e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Api</name>
+          <display>OpenTelemetry.Api (1.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>3b828d6f-e21b-45c5-b290-736f69a55227</parentFolderId>
+          <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
+          <packageName>Intent.OpenTelemetry</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="c4239a3b-9969-4367-9319-734bea237dc1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>1.20.1</name>
-      <display>1.20.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>1.21.0</name>
+      <display>1.21.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,14 +125,53 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="34598f78-1466-4579-bb8e-edcff5922f2b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e5ed8179-dd03-4344-ac06-213f600379e9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>OpenTelemetry.Api</name>
-          <display>OpenTelemetry.Api (1.20.1)</display>
+          <display>OpenTelemetry.Api (1.21.0)</display>
           <isAbstract>false</isAbstract>
-          <value>1.20.1</value>
+          <value>1.21.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>c4239a3b-9969-4367-9319-734bea237dc1</parentFolderId>
+          <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
+          <packageName>Intent.OpenTelemetry</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="117cdda0-d4f0-432f-85ed-c5ffb8859d18" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>1.21.0</name>
+      <display>1.21.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>5defbc7e-f575-48bc-aa28-be52ec953c21</parentFolderId>
+      <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
+      <packageName>Intent.OpenTelemetry</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="9dc13fe1-d59d-496b-a5f6-1c33de9036e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Api</name>
+          <display>OpenTelemetry.Api (1.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>117cdda0-d4f0-432f-85ed-c5ffb8859d18</parentFolderId>
           <packageId>652bd831-c437-4fba-8857-6387959bb71d</packageId>
           <packageName>Intent.OpenTelemetry</packageName>
           <stereotypes />

@@ -18,7 +18,7 @@ namespace Intent.Modules.Application.Wolverine
             NugetRegistry.Register(WolverineFxPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("5.41.0", locked: true)
+                        ( >= 8, >= 0) => new PackageVersion("5.41.1", locked: true)
                             .WithNugetDependency("JasperFx", "1.31.0")
                             .WithNugetDependency("JasperFx.Events", "1.36.0")
                             .WithNugetDependency("JasperFx.RuntimeCompiler", "4.5.0")

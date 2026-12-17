@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="3983c377-ddac-406d-8ad7-17dc41ce75e6" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="59e0a6ae-f806-4f65-9b92-42b9ccf454fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="249f5947-98eb-42a2-be31-7caeb851d394" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.DataProtection</name>
           <display>Microsoft.AspNetCore.DataProtection (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="eb2b8028-14fa-4306-9ad6-d1b9143cc54d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="46225bd6-42ac-4271-a6b9-d02ef8e094fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
           <display>Microsoft.Extensions.Caching.Memory (8.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -75,7 +75,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="36d36408-ecf6-49b7-ad6f-0c0e40985b40" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e4f9428f-93cf-48a1-a8b5-37eb097f5d8e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting</name>
           <display>Microsoft.Extensions.Hosting (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -89,7 +89,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bdd9a3f5-bc0f-4c26-8c1e-b98fb11cb3b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b7c42b94-850a-4505-9846-b0a7733f4818" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Http</name>
           <display>Microsoft.Extensions.Http (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -103,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e456b95d-b6b9-41bb-b094-ccacd7d5ed3a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a3dbd9b9-5fd6-4907-a90b-0057efb477d8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Client</name>
-          <display>Microsoft.Identity.Client (4.90.1)</display>
+          <display>Microsoft.Identity.Client (4.93.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.90.1</value>
+          <value>4.93.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3983c377-ddac-406d-8ad7-17dc41ce75e6</parentFolderId>
@@ -117,11 +117,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="57b9578b-d796-4db6-8863-2ffba9a763fe" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5d8aa7d6-7dce-4ad7-bf0e-2eda6f443d3b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificate</name>
-          <display>Microsoft.Identity.Web.Certificate (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificate (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3983c377-ddac-406d-8ad7-17dc41ce75e6</parentFolderId>
@@ -131,11 +131,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="24b27c55-32d2-4b7e-a2ac-0b9c4438b45f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c0190c58-3fa1-471c-94dd-011d93fef2fb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificateless</name>
-          <display>Microsoft.Identity.Web.Certificateless (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificateless (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3983c377-ddac-406d-8ad7-17dc41ce75e6</parentFolderId>
@@ -145,11 +145,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7e6ed922-80fc-4bbd-9aeb-5227145096ce" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6397ceae-0cf7-4d4c-990f-59ad3c64a5a1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3983c377-ddac-406d-8ad7-17dc41ce75e6</parentFolderId>
@@ -159,11 +159,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="dc042e7c-6036-413e-90a6-507e8885b067" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8d87fe46-06eb-416e-ad0d-01196d53d68b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenCache</name>
-          <display>Microsoft.Identity.Web.TokenCache (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenCache (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>3983c377-ddac-406d-8ad7-17dc41ce75e6</parentFolderId>
@@ -173,7 +173,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="101d809e-951f-4057-b620-6248381df684" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="26398b8a-a8da-4289-9e9a-42a34b3f904a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -187,7 +187,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="99501088-62e5-4384-8790-aa068e291f5e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ef7458fd-665c-4542-aea7-0bbea2b3b893" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Validators</name>
           <display>Microsoft.IdentityModel.Validators (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -201,7 +201,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ca5ee24-41f3-4e6b-93b0-b7ff7d809de1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d66ca067-a05a-4286-91f2-34d2f310b04f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Formats.Asn1</name>
           <display>System.Formats.Asn1 (10.0.2)</display>
           <isAbstract>false</isAbstract>
@@ -215,7 +215,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="24576731-95f0-4c85-bacf-c48c3f44bd6e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b35467a9-8790-4a81-a849-9085ab6881b3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IdentityModel.Tokens.Jwt</name>
           <display>System.IdentityModel.Tokens.Jwt (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -229,7 +229,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3194b970-3e76-48b9-9c4a-d937f46d6f56" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f0e688a5-f1e9-47c8-a044-1f827814c6bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Xml</name>
           <display>System.Security.Cryptography.Xml (4.7.1)</display>
           <isAbstract>false</isAbstract>
@@ -243,7 +243,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="828eaccc-344d-46fc-9bac-3741ecc2336e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2e996de2-2c45-4391-aa6b-80cb3d9d2f84" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Text.Json</name>
           <display>System.Text.Json (8.0.6)</display>
           <isAbstract>false</isAbstract>
@@ -260,8 +260,8 @@
       </childElements>
     </childElement>
     <childElement id="e7e8737e-15eb-4336-a011-0aa014d9ea2c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -282,11 +282,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="8bfb9b9c-f794-41dc-8d5b-b5ee51865bdf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="429dae7c-7929-4bb7-ad14-856e0d301ff0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificate</name>
-          <display>Microsoft.Identity.Web.Certificate (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificate (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e7e8737e-15eb-4336-a011-0aa014d9ea2c</parentFolderId>
@@ -296,11 +296,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="71721bfc-fa89-4bf8-a3b7-2f343cce309c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6921e373-61dd-49ac-879a-834c90f6ca0b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificateless</name>
-          <display>Microsoft.Identity.Web.Certificateless (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificateless (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e7e8737e-15eb-4336-a011-0aa014d9ea2c</parentFolderId>
@@ -310,11 +310,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f5a87225-fb8c-45a8-9d26-d4ac65bed262" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6e06b6e4-9046-4a8b-87e7-8db15f0ce19f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e7e8737e-15eb-4336-a011-0aa014d9ea2c</parentFolderId>
@@ -324,11 +324,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c977b448-d734-4a5c-8a1f-a34d4b3860b1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="51cf8f5d-80e5-4c0d-86d9-2a08b665e7a2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenCache</name>
-          <display>Microsoft.Identity.Web.TokenCache (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenCache (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e7e8737e-15eb-4336-a011-0aa014d9ea2c</parentFolderId>
@@ -338,7 +338,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f71638fd-5628-4ff0-aff4-16a7deaea7ca" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c9dfd97a-9c4b-4fcf-8052-622f245440cf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -352,7 +352,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5e79053e-c30b-40aa-beb7-3987e57aab3c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="abc15358-7032-4a0b-bc0a-ef8068b188ad" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Validators</name>
           <display>Microsoft.IdentityModel.Validators (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -366,7 +366,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="50caf2ad-8fc6-4eec-a8a2-e8551f7123c3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1adda722-56b5-4727-a7bf-a0dafe732369" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IdentityModel.Tokens.Jwt</name>
           <display>System.IdentityModel.Tokens.Jwt (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -383,8 +383,8 @@
       </childElements>
     </childElement>
     <childElement id="0e5bbf81-b9b2-475e-b270-f1b895c85840" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -405,11 +405,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="7e0790db-f0bb-4e5e-96db-2244801e3de2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bfa8a5af-6801-4a7d-b46a-082105977394" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificate</name>
-          <display>Microsoft.Identity.Web.Certificate (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificate (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0e5bbf81-b9b2-475e-b270-f1b895c85840</parentFolderId>
@@ -419,11 +419,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6553015b-2bf7-4e55-a235-de9c8218f4e0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bdbbd92a-8051-49e1-8ffa-955e8fbbadab" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificateless</name>
-          <display>Microsoft.Identity.Web.Certificateless (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificateless (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0e5bbf81-b9b2-475e-b270-f1b895c85840</parentFolderId>
@@ -433,11 +433,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f8d38bdd-c580-4015-bba3-d040c7f0b9c3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e03e3f44-aa9a-4673-9be7-8adbd70b8ac6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0e5bbf81-b9b2-475e-b270-f1b895c85840</parentFolderId>
@@ -447,11 +447,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9e57ed35-d1fd-4a78-a5d3-b05e9f4b268f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4b073909-0392-4953-a631-0cf91ff707be" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenCache</name>
-          <display>Microsoft.Identity.Web.TokenCache (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenCache (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>0e5bbf81-b9b2-475e-b270-f1b895c85840</parentFolderId>
@@ -461,7 +461,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="26382746-0fec-4722-9646-32e26c56c284" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="7e9ac76e-5877-4437-9631-54bc544be4b0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -475,7 +475,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e46bc336-5b2f-4020-845d-3a4930e4a26b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b9ebed6d-5f8c-49cd-8bb4-0c42d009bfc0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Validators</name>
           <display>Microsoft.IdentityModel.Validators (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -489,7 +489,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e9509806-6d53-468e-b74c-2e3cffb6b49f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f58c35d7-dc37-47ae-ad49-85e5f619cb33" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IdentityModel.Tokens.Jwt</name>
           <display>System.IdentityModel.Tokens.Jwt (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -506,8 +506,8 @@
       </childElements>
     </childElement>
     <childElement id="19e2c68c-8301-40bd-836c-135ad34361e9" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -528,11 +528,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="2ab8be80-c183-4f1e-91ed-9730d0f46cf8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="612fba71-2949-4cc2-b7b3-ac252c9ceb23" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificate</name>
-          <display>Microsoft.Identity.Web.Certificate (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificate (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>19e2c68c-8301-40bd-836c-135ad34361e9</parentFolderId>
@@ -542,11 +542,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="30911bc5-6fce-4fae-a3e9-82dc01288239" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3e22f581-6867-4fa2-81bb-8e0a2b9533af" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.Certificateless</name>
-          <display>Microsoft.Identity.Web.Certificateless (4.18.0)</display>
+          <display>Microsoft.Identity.Web.Certificateless (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>19e2c68c-8301-40bd-836c-135ad34361e9</parentFolderId>
@@ -556,11 +556,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="04c7a328-caa6-4444-a60e-062c537b0909" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2ecf174b-7c40-480c-82bd-a1ebae5e86da" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenAcquisition</name>
-          <display>Microsoft.Identity.Web.TokenAcquisition (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenAcquisition (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>19e2c68c-8301-40bd-836c-135ad34361e9</parentFolderId>
@@ -570,11 +570,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8d660a10-4c5d-4e47-807c-e1a953415698" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="488d909b-5f01-44e7-a04b-821f34bac090" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web.TokenCache</name>
-          <display>Microsoft.Identity.Web.TokenCache (4.18.0)</display>
+          <display>Microsoft.Identity.Web.TokenCache (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>19e2c68c-8301-40bd-836c-135ad34361e9</parentFolderId>
@@ -584,7 +584,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="49d3b109-b4fd-4773-9914-166f2931aff8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3b86ed68-8cc1-4a66-a520-ade35ffd0cea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Protocols.OpenIdConnect</name>
           <display>Microsoft.IdentityModel.Protocols.OpenIdConnect (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -598,7 +598,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f4ba4700-dfa3-438d-96cd-4aecff221a52" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="05b4ab72-52f9-41c2-abea-4341fba6ac5e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.Validators</name>
           <display>Microsoft.IdentityModel.Validators (8.23.0)</display>
           <isAbstract>false</isAbstract>
@@ -612,7 +612,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a658ded7-f651-4d77-be00-fa50a3a29d87" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4bb5bee6-191f-4cbd-b041-c952194bcded" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IdentityModel.Tokens.Jwt</name>
           <display>System.IdentityModel.Tokens.Jwt (8.23.0)</display>
           <isAbstract>false</isAbstract>

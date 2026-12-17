@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="448c309a-5654-40dd-b5db-73571713819f">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/ApiGatewayRouteModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/ApiGatewayRouteModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="b09d7684-5dde-4d4b-9cb5-0707bfd8578f" />
   <file path="Intent.ApiGateway.Ocelot.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.ApiGateway.Ocelot.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.ApiGateway.Ocelot.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="30b56fbe-ebf5-4094-9962-fe128c1acc4d" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/OcelotConfiguration/OcelotConfigurationTemplatePartial.cs" deviationsHash="7882BD20F5F418FB2337445EBED1C18A8DE12B3392C43BB5EC93876AB8597E0E" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/OcelotConfiguration/OcelotConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/OcelotJson/OcelotJsonTemplatePartial.cs" deviationsHash="DE82FEDCE4C9C8658A384809D79584851BBA190BCC485946A622FF0F29727AF4" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
-  <file path="Templates/OcelotJson/OcelotJsonTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
+  <file path="Templates/OcelotConfiguration/OcelotConfigurationTemplatePartial.cs" deviationsHash="7882BD20F5F418FB2337445EBED1C18A8DE12B3392C43BB5EC93876AB8597E0E" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="f7ddc95d-b9ce-4050-9e62-37d4c134ab65" />
+  <file path="Templates/OcelotConfiguration/OcelotConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="f7ddc95d-b9ce-4050-9e62-37d4c134ab65" />
+  <file path="Templates/OcelotJson/OcelotJsonTemplatePartial.cs" deviationsHash="DE82FEDCE4C9C8658A384809D79584851BBA190BCC485946A622FF0F29727AF4" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" elementId="fa4ba618-ab66-4f10-b78a-24fdab1cb1fc" />
+  <file path="Templates/OcelotJson/OcelotJsonTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="fa4ba618-ab66-4f10-b78a-24fdab1cb1fc" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="b548a3e4-6202-4c6e-b38b-6308a3d9b774" />
 </managedFiles>

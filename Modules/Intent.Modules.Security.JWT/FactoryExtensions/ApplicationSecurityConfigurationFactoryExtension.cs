@@ -10,6 +10,7 @@ using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.VisualStudio;
 using Intent.Modules.Common.Plugins;
 using Intent.Modules.Common.Templates;
+using Intent.Modules.Common.VisualStudio;
 using Intent.Modules.Security.JWT.Settings;
 using Intent.Plugins.FactoryExtensions;
 using Intent.RoslynWeaver.Attributes;
@@ -41,6 +42,12 @@ public class ApplicationSecurityConfigurationFactoryExtension : FactoryExtension
 
             template.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreAuthenticationJwtBearer(template.OutputTarget));
             template.AddNugetDependency(NugetPackages.DuendeIdentityModel(template.OutputTarget));
+            // Security pin: JwtBearer 10.x/11.x pulls Microsoft.IdentityModel 8.x, whose Microsoft.Bcl.Cryptography >= 10.0.2
+            // dependency resolves to a version GHSA-jhxf-6qff-p2jg covers. A direct reference overrides it.
+            if (template.OutputTarget.GetMaxNetAppVersion().Major >= 10)
+            {
+                template.AddNugetDependency(NugetPackages.MicrosoftBclCryptography(template.OutputTarget));
+            }
 
             // Intent.Security.MSAL's ApplicationSecurityConfigurationFactoryExtension also adds a
             // "ConfigureAuthorization" method to this same template when both modules are installed

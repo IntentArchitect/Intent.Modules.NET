@@ -36,6 +36,10 @@ namespace Intent.Modules.Security.MSAL.FactoryExtensions
         {
             template.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreAuthenticationJwtBearer(template.OutputTarget));
             template.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreAuthenticationOpenIdConnect(template.OutputTarget));
+            // Security pin: Microsoft.Identity.Web 4.x (every framework) and JwtBearer / OpenIdConnect 10.x/11.x pull
+            // Microsoft.IdentityModel 8.x, whose Microsoft.Bcl.Cryptography >= 10.0.2 dependency resolves to a version
+            // GHSA-jhxf-6qff-p2jg covers. A direct reference overrides it.
+            template.AddNugetDependency(NugetPackages.MicrosoftBclCryptography(template.OutputTarget));
             template.AddNugetDependency(NugetPackages.MicrosoftIdentityWeb(template.OutputTarget));
             template.AddNugetDependency(NugetPackages.MicrosoftIdentityWebMicrosoftGraph(template.OutputTarget));
             template.AddNugetDependency(NugetPackages.MicrosoftIdentityWebUI(template.OutputTarget));

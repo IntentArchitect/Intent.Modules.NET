@@ -18,17 +18,23 @@ namespace Intent.Modules.ApiGateway.Ocelot
             NugetRegistry.Register(OcelotPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 9, >= 0) => new PackageVersion("25.0.2")
+                        ( >= 10, >= 0) => new PackageVersion("25.0.3")
                             .WithNugetDependency("FluentValidation", "12.2.0")
                             .WithNugetDependency("IPAddressRange", "6.3.0")
-                            .WithNugetDependency("Microsoft.AspNetCore.MiddlewareAnalysis", "9.0.21")
-                            .WithNugetDependency("Microsoft.AspNetCore.Mvc.NewtonsoftJson", "9.0.21")
+                            .WithNugetDependency("Microsoft.AspNetCore.MiddlewareAnalysis", "10.0.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Mvc.NewtonsoftJson", "10.0.15")
                             .WithNugetDependency("Microsoft.Extensions.DiagnosticAdapter", "3.1.32"),
-                        ( >= 8, >= 0) => new PackageVersion("25.0.2")
+                        ( >= 9, >= 0) => new PackageVersion("25.0.3")
                             .WithNugetDependency("FluentValidation", "12.2.0")
                             .WithNugetDependency("IPAddressRange", "6.3.0")
-                            .WithNugetDependency("Microsoft.AspNetCore.MiddlewareAnalysis", "8.0.32")
-                            .WithNugetDependency("Microsoft.AspNetCore.Mvc.NewtonsoftJson", "8.0.32")
+                            .WithNugetDependency("Microsoft.AspNetCore.MiddlewareAnalysis", "9.0.23")
+                            .WithNugetDependency("Microsoft.AspNetCore.Mvc.NewtonsoftJson", "9.0.23")
+                            .WithNugetDependency("Microsoft.Extensions.DiagnosticAdapter", "3.1.32"),
+                        ( >= 8, >= 0) => new PackageVersion("25.0.3")
+                            .WithNugetDependency("FluentValidation", "12.2.0")
+                            .WithNugetDependency("IPAddressRange", "6.3.0")
+                            .WithNugetDependency("Microsoft.AspNetCore.MiddlewareAnalysis", "8.0.34")
+                            .WithNugetDependency("Microsoft.AspNetCore.Mvc.NewtonsoftJson", "8.0.34")
                             .WithNugetDependency("Microsoft.Extensions.DiagnosticAdapter", "3.1.32"),
                         ( >= 7, >= 0) => new PackageVersion("23.4.3")
                             .WithNugetDependency("FluentValidation", "11.11.0")

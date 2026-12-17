@@ -23,9 +23,9 @@ namespace Intent.Modules.UnitTesting
             NugetRegistry.Register(CoverletCollectorPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("10.1.0"),
+                        ( >= 8, >= 0) => new PackageVersion("10.1.1"),
                         ( >= 2, >= 0) => new PackageVersion("6.0.4"),
-                        ( >= 0, >= 0) => new PackageVersion("10.1.0"),
+                        ( >= 0, >= 0) => new PackageVersion("10.1.1"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{CoverletCollectorPackageName}'"),
                     }
                 );

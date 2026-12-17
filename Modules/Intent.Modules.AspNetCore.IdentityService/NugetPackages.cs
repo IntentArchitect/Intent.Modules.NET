@@ -13,6 +13,7 @@ namespace Intent.Modules.AspNetCore.IdentityService
     {
         public const string MicrosoftAspNetCoreIdentityPackageName = "Microsoft.AspNetCore.Identity";
         public const string MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName = "Microsoft.AspNetCore.Identity.EntityFrameworkCore";
+        public const string MicrosoftBclCryptographyPackageName = "Microsoft.Bcl.Cryptography";
         public const string MicrosoftExtensionsIdentityStoresPackageName = "Microsoft.Extensions.Identity.Stores";
         public const string SystemIdentityModelTokensJwtPackageName = "System.IdentityModel.Tokens.Jwt";
 
@@ -21,11 +22,11 @@ namespace Intent.Modules.AspNetCore.IdentityService
             NugetRegistry.Register(MicrosoftAspNetCoreIdentityPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 2, >= 0) => new PackageVersion("2.3.14")
-                            .WithNugetDependency("Microsoft.AspNetCore.Authentication.Cookies", "2.3.13")
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Authentication.Cookies", "2.3.14")
                             .WithNugetDependency("Microsoft.AspNetCore.Cryptography.KeyDerivation", "2.3.0")
-                            .WithNugetDependency("Microsoft.AspNetCore.Hosting.Abstractions", "2.3.13")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Core", "2.3.13")
+                            .WithNugetDependency("Microsoft.AspNetCore.Hosting.Abstractions", "2.3.14")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Core", "2.3.14")
                             .WithNugetDependency("System.Security.Cryptography.Xml", "8.0.5"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreIdentityPackageName}'"),
                     }
@@ -33,12 +34,12 @@ namespace Intent.Modules.AspNetCore.IdentityService
             NugetRegistry.Register(MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "9.0.23"),
@@ -54,12 +55,27 @@ namespace Intent.Modules.AspNetCore.IdentityService
                         ( >= 2, >= 1) => new PackageVersion("5.0.17")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "5.0.17")
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "5.0.17"),
-                        ( >= 2, >= 0) => new PackageVersion("2.3.14")
-                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.13")
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.AspNetCore.Identity", "2.3.14")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "2.1.14")
-                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.13")
+                            .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.14")
                             .WithNugetDependency("System.Security.Cryptography.Xml", "8.0.5"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName}'"),
+                    }
+                );
+            NugetRegistry.Register(MicrosoftBclCryptographyPackageName,
+                (framework) => (framework.Major, framework.Minor) switch
+                    {
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16"),
+                        ( >= 9, >= 0) => new PackageVersion("10.0.16"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("System.Formats.Asn1", "10.0.16"),
+                        ( >= 2, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("System.Formats.Asn1", "10.0.16")
+                            .WithNugetDependency("System.Memory", "4.6.3")
+                            .WithNugetDependency("System.Runtime.CompilerServices.Unsafe", "6.1.2"),
+                        _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftBclCryptographyPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MicrosoftExtensionsIdentityStoresPackageName,
@@ -79,21 +95,21 @@ namespace Intent.Modules.AspNetCore.IdentityService
             NugetRegistry.Register(SystemIdentityModelTokensJwtPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.23.0"),
-                        ( >= 9, >= 0) => new PackageVersion("8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.23.0"),
-                        ( >= 8, >= 0) => new PackageVersion("8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.23.0"),
-                        ( >= 6, >= 0) => new PackageVersion("8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.23.0"),
-                        ( >= 2, >= 0) => new PackageVersion("8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.23.0")
-                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.23.0"),
+                        ( >= 10, >= 0) => new PackageVersion("8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.25.0"),
+                        ( >= 9, >= 0) => new PackageVersion("8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.25.0"),
+                        ( >= 8, >= 0) => new PackageVersion("8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.25.0"),
+                        ( >= 6, >= 0) => new PackageVersion("8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.25.0"),
+                        ( >= 2, >= 0) => new PackageVersion("8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.JsonWebTokens", "8.25.0")
+                            .WithNugetDependency("Microsoft.IdentityModel.Tokens", "8.25.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{SystemIdentityModelTokensJwtPackageName}'"),
                     }
                 );
@@ -102,6 +118,8 @@ namespace Intent.Modules.AspNetCore.IdentityService
         public static NugetPackageInfo MicrosoftAspNetCoreIdentity(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftAspNetCoreIdentityPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftAspNetCoreIdentityEntityFrameworkCore(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName, outputTarget.GetMaxNetAppVersion());
+
+        public static NugetPackageInfo MicrosoftBclCryptography(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftBclCryptographyPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftExtensionsIdentityStores(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftExtensionsIdentityStoresPackageName, outputTarget.GetMaxNetAppVersion());
 

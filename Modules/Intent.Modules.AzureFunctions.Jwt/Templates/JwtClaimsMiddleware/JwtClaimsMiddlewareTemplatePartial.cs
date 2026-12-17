@@ -6,6 +6,7 @@ using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.DependencyInjection;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.Templates;
+using Intent.Modules.Common.VisualStudio;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
 
@@ -23,7 +24,13 @@ namespace Intent.Modules.AzureFunctions.Jwt.Templates.JwtClaimsMiddleware
         public JwtClaimsMiddlewareTemplate(IOutputTarget outputTarget, object model = null) : base(TemplateId, outputTarget, model)
         {
             AddNugetDependency(NugetPackages.MicrosoftAspNetCoreAuthenticationJwtBearer(outputTarget));
-            
+            // Security pin: JwtBearer 10.x/11.x pulls Microsoft.IdentityModel 8.x, whose Microsoft.Bcl.Cryptography >= 10.0.2
+            // dependency resolves to a version GHSA-jhxf-6qff-p2jg covers. A direct reference overrides it.
+            if (outputTarget.GetMaxNetAppVersion().Major >= 10)
+            {
+                AddNugetDependency(NugetPackages.MicrosoftBclCryptography(outputTarget));
+            }
+
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .AddUsing("System")
                 .AddUsing("System.IdentityModel.Tokens.Jwt")

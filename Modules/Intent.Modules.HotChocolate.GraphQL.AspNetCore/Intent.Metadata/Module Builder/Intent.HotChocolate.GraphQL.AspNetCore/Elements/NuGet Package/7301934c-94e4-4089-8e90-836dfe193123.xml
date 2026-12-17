@@ -92,8 +92,8 @@
       </childElements>
     </childElement>
     <childElement id="dfe53960-b240-46ce-ac55-3d60f535fc1d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>14.3.5</name>
-      <display>14.3.5 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
+      <name>14.3.8</name>
+      <display>14.3.8 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -114,11 +114,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="caca67f9-f573-415c-a8d5-3f95378bf96d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9de804f3-3922-416b-95e1-61e9b5a70cc6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (14.3.5)</display>
+          <display>HotChocolate (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>dfe53960-b240-46ce-ac55-3d60f535fc1d</parentFolderId>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="58617640-7ed2-4919-8a5f-ce989bbef7ce" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>14.3.5</name>
-      <display>14.3.5 ( &gt;= .NETCoreApp,Version=v7.0 )</display>
+      <name>14.3.8</name>
+      <display>14.3.8 ( &gt;= .NETCoreApp,Version=v7.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,11 +153,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6e3a84d9-5faa-485d-8a4a-162f7f28be09" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="13df8524-3704-434f-b157-4a431e8ff7c0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (14.3.5)</display>
+          <display>HotChocolate (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>58617640-7ed2-4919-8a5f-ce989bbef7ce</parentFolderId>
@@ -170,8 +170,8 @@
       </childElements>
     </childElement>
     <childElement id="2e396ec4-f91f-4ae4-b15c-420d7f5ec4dc" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -192,11 +192,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="82b28722-68df-4dd2-915e-0e66e9fc43c4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a39fdbde-b475-48f3-959c-ba6026510124" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>2e396ec4-f91f-4ae4-b15c-420d7f5ec4dc</parentFolderId>
@@ -209,8 +209,8 @@
       </childElements>
     </childElement>
     <childElement id="129d0c43-8416-4e3e-bf15-ca91e7a60816" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -231,11 +231,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="bb7cacd9-e369-4802-ac79-de132e0c689e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="adf98292-df87-4cfe-8da6-814cc04ce6a9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>129d0c43-8416-4e3e-bf15-ca91e7a60816</parentFolderId>
@@ -248,8 +248,8 @@
       </childElements>
     </childElement>
     <childElement id="abbf1d24-7d41-4b9d-b52c-cd374d10bf74" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -270,14 +270,53 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="92361395-fa22-447f-8f55-2e91d5d80a06" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="34349a76-78a8-4764-ab6d-cd3b2e41e2a9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>abbf1d24-7d41-4b9d-b52c-cd374d10bf74</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="c62ba2e5-c3f6-40e7-8ad3-b013574b2661" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>7301934c-94e4-4089-8e90-836dfe193123</parentFolderId>
+      <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+      <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="afc38307-9831-4f89-8ef7-93a2a5840169" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate</name>
+          <display>HotChocolate (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c62ba2e5-c3f6-40e7-8ad3-b013574b2661</parentFolderId>
           <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
           <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
           <stereotypes />

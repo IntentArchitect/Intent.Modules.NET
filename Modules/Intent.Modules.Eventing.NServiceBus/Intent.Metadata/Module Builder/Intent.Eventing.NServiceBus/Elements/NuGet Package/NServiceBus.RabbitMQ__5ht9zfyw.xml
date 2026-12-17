@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="95dae770-47c2-46dc-b259-1be2af1de25a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.1.8</name>
-      <display>10.1.8 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>10.1.9</name>
+      <display>10.1.9 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="9f20c59c-3906-4aad-a447-4b4696e34dee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="706d9a1c-6322-4668-b91d-d73664b05256" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>BitFaster.Caching</name>
           <display>BitFaster.Caching (2.5.3)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c08ed2ec-12ea-42c5-b5f9-ac641a06be3f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9ac6c389-0254-4d1b-849e-5d57afdd4e4d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NServiceBus</name>
           <display>NServiceBus (9.2.11)</display>
           <isAbstract>false</isAbstract>
@@ -75,7 +75,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3fe6f9fd-0b18-45c7-a36a-51aaeb5884a8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6ddc6176-a4b1-4eae-959c-412447d7bb1a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>RabbitMQ.Client</name>
           <display>RabbitMQ.Client (7.1.2)</display>
           <isAbstract>false</isAbstract>
@@ -92,8 +92,8 @@
       </childElements>
     </childElement>
     <childElement id="d9abbd50-6018-4044-9d0f-0ba47f760004" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.2.1</name>
-      <display>11.2.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>11.2.2</name>
+      <display>11.2.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -114,7 +114,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="10f1f21e-a05d-482e-a391-3c73c0baff2b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1884a6ed-c726-483d-a2fa-d35483a098a8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>BitFaster.Caching</name>
           <display>BitFaster.Caching (2.5.4)</display>
           <isAbstract>false</isAbstract>
@@ -128,7 +128,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5d7b0437-db38-44f5-a1ae-1a36a4f9fb21" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0c11e374-7124-4736-93e2-b157695c3725" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NServiceBus</name>
           <display>NServiceBus (10.1.4)</display>
           <isAbstract>false</isAbstract>
@@ -142,7 +142,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4e4bd50d-b9ca-4b56-ad9e-564075a63f37" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="302c7afc-b9eb-4d1b-bf60-a6124064d0d7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>RabbitMQ.Client</name>
           <display>RabbitMQ.Client (7.2.1)</display>
           <isAbstract>false</isAbstract>

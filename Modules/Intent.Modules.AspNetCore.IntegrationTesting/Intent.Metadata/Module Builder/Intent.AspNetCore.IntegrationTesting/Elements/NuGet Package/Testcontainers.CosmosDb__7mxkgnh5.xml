@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="837e2fcb-1a5f-4b19-9c72-ae690c350f18" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.16.0</name>
-      <display>4.16.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>4.17.0</name>
+      <display>4.17.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4f05f8d6-fed9-47c0-b1cf-6d0e2f84db1d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0c0ad681-c6ea-47df-b984-b01223844927" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Testcontainers</name>
-          <display>Testcontainers (4.16.0)</display>
+          <display>Testcontainers (4.17.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.16.0</value>
+          <value>4.17.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>837e2fcb-1a5f-4b19-9c72-ae690c350f18</parentFolderId>
@@ -64,8 +64,8 @@
       </childElements>
     </childElement>
     <childElement id="e42a17c3-a372-48cc-b130-78b445dab674" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.16.0</name>
-      <display>4.16.0 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <name>4.17.0</name>
+      <display>4.17.0 ( &gt;= .NETStandard,Version=v2.1 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -86,11 +86,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="71216943-a164-4e25-8a57-62bc2438a0b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="552e9e8e-caff-4c04-acbc-bc1f1a6ce163" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Testcontainers</name>
-          <display>Testcontainers (4.16.0)</display>
+          <display>Testcontainers (4.17.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.16.0</value>
+          <value>4.17.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e42a17c3-a372-48cc-b130-78b445dab674</parentFolderId>
@@ -103,8 +103,8 @@
       </childElements>
     </childElement>
     <childElement id="296cf0ca-cc77-47ae-b371-ede9d2d1e821" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.16.0</name>
-      <display>4.16.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>4.17.0</name>
+      <display>4.17.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,11 +125,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="880b783b-84dc-49d0-b78b-b82eec450e38" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="663f374f-304d-4691-bfb9-55840f9bcd9f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Testcontainers</name>
-          <display>Testcontainers (4.16.0)</display>
+          <display>Testcontainers (4.17.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.16.0</value>
+          <value>4.17.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>296cf0ca-cc77-47ae-b371-ede9d2d1e821</parentFolderId>
@@ -142,8 +142,8 @@
       </childElements>
     </childElement>
     <childElement id="c6a60e7f-133b-4ea5-8bcf-317035c6efd8" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.16.0</name>
-      <display>4.16.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>4.17.0</name>
+      <display>4.17.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -164,11 +164,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b01d3163-d6ab-4f27-af01-9931d929f7a2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ceaac786-b8b9-462d-a761-bdf7b336c4d7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Testcontainers</name>
-          <display>Testcontainers (4.16.0)</display>
+          <display>Testcontainers (4.17.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.16.0</value>
+          <value>4.17.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>c6a60e7f-133b-4ea5-8bcf-317035c6efd8</parentFolderId>
@@ -181,8 +181,8 @@
       </childElements>
     </childElement>
     <childElement id="c0565584-6e2a-4a5e-9039-e84cdf55294f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.16.0</name>
-      <display>4.16.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>4.17.0</name>
+      <display>4.17.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -203,11 +203,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="de56b404-afe5-4fa5-b451-a318260d1bf0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="30e073a4-e029-40e3-b3be-6879a81a80be" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Testcontainers</name>
-          <display>Testcontainers (4.16.0)</display>
+          <display>Testcontainers (4.17.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.16.0</value>
+          <value>4.17.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>c0565584-6e2a-4a5e-9039-e84cdf55294f</parentFolderId>

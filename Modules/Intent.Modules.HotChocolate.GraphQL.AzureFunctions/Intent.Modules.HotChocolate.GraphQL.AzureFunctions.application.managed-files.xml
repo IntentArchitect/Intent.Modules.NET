@@ -2,11 +2,11 @@
 <managedFiles version="1" applicationId="f01416fb-0074-479b-b452-c195fbd07016">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Intent.HotChocolate.GraphQL.AzureFunctions.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.HotChocolate.GraphQL.AzureFunctions.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.HotChocolate.GraphQL.AzureFunctions.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="cb051d64-6ae2-4ace-9d4f-7ad9deea1645" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/GraphQLConfig/GraphQLConfigTemplatePartial.cs" deviationsHash="8143AD81D41C9172E98713672676ADCDAF72ADCD8DD204E3B17C11A7AC4F6285" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/GraphQLConfig/GraphQLConfigTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/GraphQLFunction/GraphQLFunctionTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/GraphQLFunction/GraphQLFunctionTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/GraphQLConfig/GraphQLConfigTemplatePartial.cs" deviationsHash="8143AD81D41C9172E98713672676ADCDAF72ADCD8DD204E3B17C11A7AC4F6285" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="652186aa-a71c-41b4-95f5-b234f31db9e9" />
+  <file path="Templates/GraphQLConfig/GraphQLConfigTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="652186aa-a71c-41b4-95f5-b234f31db9e9" />
+  <file path="Templates/GraphQLFunction/GraphQLFunctionTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="dd0fb400-7da3-4b3e-b765-5e8b8179fa39" />
+  <file path="Templates/GraphQLFunction/GraphQLFunctionTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="dd0fb400-7da3-4b3e-b765-5e8b8179fa39" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
 </managedFiles>

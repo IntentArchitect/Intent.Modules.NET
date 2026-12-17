@@ -1,3 +1,12 @@
+### Version 1.1.2
+
+- Improvement: Updated NuGet package versions:
+  - `Amazon.Lambda.Annotations` 2.4.2 → 2.4.3
+  - `Amazon.Lambda.Logging.AspNetCore` 5.1.0 → 5.1.1
+  - `Microsoft.Extensions.Configuration.Binder` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.DependencyInjection` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Logging` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+
 ### Version 1.1.1
 
 - Improvement: Lambda functions for Commands, Queries and Service Operations whose parameters or return types are a Domain `Data Contract` now generate the Data Contract's type, with a `using` for its namespace.

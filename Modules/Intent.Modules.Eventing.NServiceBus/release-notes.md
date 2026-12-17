@@ -1,3 +1,18 @@
+### Version 1.2.0
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.Data.SqlClient` 7.1.1 → 8.0.0 (net11.0, net10.0); 7.1.1 → 7.1.2 (net9.0, net8.0, net7.0, net6.0)
+  - `NServiceBus` 10.2.9 → 10.2.11 (net11.0, net10.0); 9.2.12 → 9.2.13 (net9.0, net8.0)
+  - `NServiceBus.Persistence.Sql` 9.0.6 → 9.1.1 (net11.0, net10.0); 8.3.4 → 8.3.6 (net9.0, net8.0)
+  - `NServiceBus.Persistence.Sql.TransactionalSession` 9.0.6 → 9.1.1 (net11.0, net10.0); 8.3.4 → 8.3.6 (net9.0, net8.0)
+  - `NServiceBus.RabbitMQ` 11.2.1 → 11.2.2 (net11.0, net10.0); 10.1.8 → 10.1.9 (net9.0, net8.0)
+  - `NServiceBus.Transport.AzureServiceBus` 6.5.1 → 6.6.2
+  - `NServiceBus.Transport.SqlServer` 9.1.1 → 9.3.0
+
+> ⚠️ **BREAKING CHANGES**
+>
+> Applications on .NET 10 or later move to Microsoft.Data.SqlClient 8, which changes connection behaviour: pool waits now count against the connect timeout, `MultiSubnetFailover` defaults to true, SQL Server 2005 is no longer supported and Azure.Identity 1.21.0 or later is required. For details see the [Microsoft.Data.SqlClient 8.0 release notes](https://github.com/dotnet/SqlClient/blob/main/release-notes/8.0/8.0.0.md).
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

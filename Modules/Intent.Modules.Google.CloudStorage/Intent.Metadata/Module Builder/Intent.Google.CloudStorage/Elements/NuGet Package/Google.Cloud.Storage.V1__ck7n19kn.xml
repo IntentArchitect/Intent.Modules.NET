@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="f8c3fc97-1382-4a74-9e0c-ef3bf4237d3d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.0.0</name>
-      <display>5.0.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>5.1.0</name>
+      <display>5.1.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6813b29b-053b-4ad6-b3d1-b41f9bdedda5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ea4a83a1-0386-42e6-91ff-fcafda531d7c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Google.Api.Gax.Rest</name>
           <display>Google.Api.Gax.Rest (4.13.1)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8a1ce7fe-4e8e-40c2-a4ca-780dac762b17" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="37308369-b228-4b74-86e0-7319bac50fb5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Google.Apis.Storage.v1</name>
           <display>Google.Apis.Storage.v1 (1.76.0.4250)</display>
           <isAbstract>false</isAbstract>

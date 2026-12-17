@@ -20,15 +20,15 @@ namespace Intent.Modules.MongoDb
             NugetRegistry.Register(FinbuckleMultiTenantPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("10.1.1")
-                            .WithNugetDependency("Finbuckle.MultiTenant.Abstractions", "10.1.1")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Abstractions", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.Http", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.9")
-                            .WithNugetDependency("Microsoft.Extensions.Options.ConfigurationExtensions", "10.0.9"),
+                        ( >= 10, >= 0) => new PackageVersion("10.2.1")
+                            .WithNugetDependency("Finbuckle.MultiTenant.Abstractions", "10.2.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Http", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Options.ConfigurationExtensions", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.4.16")
                             .WithNugetDependency("Microsoft.Extensions.Caching.Abstractions", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Configuration", "9.0.23")
@@ -69,18 +69,18 @@ namespace Intent.Modules.MongoDb
             NugetRegistry.Register(MongoDBDriverPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 6, >= 0) => new PackageVersion("3.13.0")
+                        ( >= 6, >= 0) => new PackageVersion("3.14.1")
                             .WithNugetDependency("DnsClient", "1.6.1")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.0.0")
-                            .WithNugetDependency("MongoDB.Bson", "3.13.0")
+                            .WithNugetDependency("MongoDB.Bson", "3.14.1")
                             .WithNugetDependency("SharpCompress", "0.48.1")
                             .WithNugetDependency("Snappier", "1.3.1")
                             .WithNugetDependency("System.Buffers", "4.6.1")
                             .WithNugetDependency("ZstdSharp.Port", "0.7.3"),
-                        ( >= 2, >= 1) => new PackageVersion("3.13.0")
+                        ( >= 2, >= 1) => new PackageVersion("3.14.1")
                             .WithNugetDependency("DnsClient", "1.6.1")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.0.0")
-                            .WithNugetDependency("MongoDB.Bson", "3.13.0")
+                            .WithNugetDependency("MongoDB.Bson", "3.14.1")
                             .WithNugetDependency("SharpCompress", "0.48.1")
                             .WithNugetDependency("Snappier", "1.3.1")
                             .WithNugetDependency("System.Buffers", "4.6.1")

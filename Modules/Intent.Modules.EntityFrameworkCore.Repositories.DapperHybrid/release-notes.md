@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `Dapper` 2.1.89 → 2.1.100
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

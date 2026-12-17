@@ -193,3 +193,7 @@ Wolverine's code generation mechanism (`JasperFx.CodeGeneration`) was designed f
 `ImplementInteraction` (the CS0104 fix that removed `AddUsing("Wolverine")`, see the "No Handler Contamination" anti-pattern above) originally still routed the constructor parameter's type through `template.UseType("Wolverine.IMessageBus")`. That call was replaced with the literal string `"Wolverine.IMessageBus"` — `UseType` decides short-vs-qualified from whatever the file already imports **at the moment it is called**, and that moment races against a *different* interaction strategy (owned by `Intent.Eventing.Contracts`) adding the eventing bus's own `IMessageBus` constructor parameter to the same handler. If this strategy runs first, `UseType` sees no clash yet and can return the short `"IMessageBus"`, silently re-importing `using Wolverine;` and reproducing the exact ambiguity the Point-1 fix removed.
 
 Confirmed fixed: `Coexist.Cqrs` (the app with a cross-command `Perform Invocation` interaction, the shape that raced) regenerates and builds cleanly with no `CS0104`, and no stray `using Wolverine;` reappears in its command handlers.
+
+## `WolverineFx` is locked on 5.x, in lockstep with the other Wolverine modules
+
+The `WolverineFx` NuGet package is package-locked on the 5.x line, at the same version as `Intent.Eventing.Wolverine` and `Intent.Wolverine.Common`. Never move it here alone: see "The consumer-facing `WolverineFx` version moves in lockstep across all three Wolverine modules" in `Intent.Wolverine.Common`'s CONTEXT.md.

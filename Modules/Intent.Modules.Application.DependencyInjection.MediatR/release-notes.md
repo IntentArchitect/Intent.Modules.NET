@@ -1,3 +1,8 @@
+### Version 3.7.1
+
+- Improvement: Updated NuGet package versions:
+  - `MediatR` 14.3.0 → 15.0.0
+
 ### Version 3.7.0
 
 - Improvement: Updated NuGet package versions:

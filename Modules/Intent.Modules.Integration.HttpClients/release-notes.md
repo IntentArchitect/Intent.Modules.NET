@@ -1,5 +1,12 @@
 ### Version 6.3.1
 
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Http` 2.3.14 → 2.3.15
+  - `Microsoft.AspNetCore.Http.Extensions` 2.3.14 → 2.3.15
+  - `Microsoft.AspNetCore.WebUtilities` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0); 2.3.14 → 2.3.15 (net7.0, net6.0)
+  - `Microsoft.Extensions.Caching.Memory` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Http` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+  - `System.Text.Json` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
 - Fixed: A Perform Invocation to a Command or Query in another application, called through its HTTP proxy, now returns the result. The handler used to get `// TODO: Implement return type mapping...` and a `NotImplementedException` instead. A paged result still gets them, as the proxy has its own `PagedResult` type to map from.
 
 ### Version 6.3.0

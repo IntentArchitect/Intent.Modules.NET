@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="e4c56250-6b3d-4982-8d56-70f6a6c6db68" type="NuGet Package" typeId="f747cc37-29ee-488a-8dbe-755e856a842d">
+  <comment>Held on WolverineFx 5.x in every Wolverine module (Intent.Application.Wolverine, Intent.Eventing.Wolverine, Intent.Wolverine.Common): WolverineFx 6.x (net9.0) and 7.x (net10.0+) are not yet reviewed against the templates, and the three modules must resolve the same version so an application using them together does not mix Wolverine majors. 2026-12-15.</comment>
   <name>WolverineFx</name>
   <display>WolverineFx [locked]</display>
   <isAbstract>false</isAbstract>
@@ -25,8 +26,8 @@
   <metadata />
   <childElements>
     <childElement id="b5a7c0b5-5035-4673-b8ba-e0cec89b4c34" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.41.0</name>
-      <display>5.41.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>5.41.1</name>
+      <display>5.41.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />

@@ -268,8 +268,8 @@
       </childElements>
     </childElement>
     <childElement id="1d599aa8-5cb5-4434-9d38-d0a9c67024ed" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.3.0</name>
-      <display>8.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>9.0.0</name>
+      <display>9.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -290,11 +290,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="18c63cf6-c637-4d58-a98e-ae4363956bba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bd7b858a-fcf7-4d4a-b897-b485acd69849" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Asp.Versioning.Http</name>
-          <display>Asp.Versioning.Http (10.2.2)</display>
+          <display>Asp.Versioning.Http (10.2.3)</display>
           <isAbstract>false</isAbstract>
-          <value>10.2.2</value>
+          <value>10.2.3</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>1d599aa8-5cb5-4434-9d38-d0a9c67024ed</parentFolderId>
@@ -304,7 +304,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="05d2b78d-8d0e-4aa0-93bb-bb089cf233ac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="984c316b-0291-46f9-874a-75159c8a0512" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Asp.Versioning.Mvc.ApiExplorer</name>
           <display>Asp.Versioning.Mvc.ApiExplorer (10.2.1)</display>
           <isAbstract>false</isAbstract>
@@ -318,11 +318,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="814d6b9f-dc92-49a9-bec7-4a7b4baf81b0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="8133770c-b4f1-4a26-88e6-4d18dcf9267a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Asp.Versioning.OpenApi</name>
-          <display>Asp.Versioning.OpenApi (10.2.2)</display>
+          <display>Asp.Versioning.OpenApi (10.2.3)</display>
           <isAbstract>false</isAbstract>
-          <value>10.2.2</value>
+          <value>10.2.3</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>1d599aa8-5cb5-4434-9d38-d0a9c67024ed</parentFolderId>
@@ -332,11 +332,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8c593e3b-e823-4a6f-9c72-7d8eea01c5ac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1fbc2e97-8082-4350-9265-d57d92b97dc4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FastEndpoints</name>
-          <display>FastEndpoints (8.3.0)</display>
+          <display>FastEndpoints (9.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.3.0</value>
+          <value>9.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>1d599aa8-5cb5-4434-9d38-d0a9c67024ed</parentFolderId>
@@ -346,7 +346,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="64b1b860-517b-4c9f-8ae2-b49fa939c492" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="84348782-964e-41cd-b983-c575daf2454d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NSwag.Generation.AspNetCore</name>
           <display>NSwag.Generation.AspNetCore (14.7.1)</display>
           <isAbstract>false</isAbstract>

@@ -271,8 +271,8 @@ https://intent-architect.monday.com/boards/2883919780/pulses/18385968939</commen
       </childElements>
     </childElement>
     <childElement id="25940fff-7fea-48e1-b5a5-f935b06e852f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -293,7 +293,7 @@ https://intent-architect.monday.com/boards/2883919780/pulses/18385968939</commen
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="71f041ed-e29e-4dc1-98f9-34c0cda030fa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b35f14fc-7678-4a47-9cb6-a3bf921702da" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.ApiDescription.Server</name>
           <display>Microsoft.Extensions.ApiDescription.Server (11.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -307,11 +307,11 @@ https://intent-architect.monday.com/boards/2883919780/pulses/18385968939</commen
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9f8867e1-452e-41a5-8f76-022108989932" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ad5cc9c7-0946-4114-b937-e2ae4ab847f9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Swashbuckle.AspNetCore.Swagger</name>
-          <display>Swashbuckle.AspNetCore.Swagger (11.0.0)</display>
+          <display>Swashbuckle.AspNetCore.Swagger (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>25940fff-7fea-48e1-b5a5-f935b06e852f</parentFolderId>
@@ -321,11 +321,11 @@ https://intent-architect.monday.com/boards/2883919780/pulses/18385968939</commen
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d3c02b97-f3aa-4550-87df-65fb3d8edc09" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b45571ae-fc31-4f2c-9eb4-5000c10525fa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Swashbuckle.AspNetCore.SwaggerGen</name>
-          <display>Swashbuckle.AspNetCore.SwaggerGen (11.0.0)</display>
+          <display>Swashbuckle.AspNetCore.SwaggerGen (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>25940fff-7fea-48e1-b5a5-f935b06e852f</parentFolderId>
@@ -335,11 +335,11 @@ https://intent-architect.monday.com/boards/2883919780/pulses/18385968939</commen
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="617be47c-d5e9-45ed-83da-d0c2048a7bfb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b549fa0b-cda7-40b9-bcc7-8ef842c087c7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Swashbuckle.AspNetCore.SwaggerUI</name>
-          <display>Swashbuckle.AspNetCore.SwaggerUI (11.0.0)</display>
+          <display>Swashbuckle.AspNetCore.SwaggerUI (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>25940fff-7fea-48e1-b5a5-f935b06e852f</parentFolderId>

@@ -1,3 +1,9 @@
+### Version 6.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.EntityFrameworkCore.InMemory` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.Extensions.Hosting.Abstractions` 11.0.0 → 11.0.1 (net11.0, net10.0); 8.0.0 → 10.0.16 (net9.0, net8.0)
+
 ### Version 6.1.0
 
 - Improvement: Updated NuGet package versions:

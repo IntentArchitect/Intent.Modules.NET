@@ -1,3 +1,15 @@
+### Version 2.1.3
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Mvc.Testing` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.AspNetCore.WebUtilities` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0); 2.3.14 → 2.3.15 (net7.0, net6.0)
+  - `Microsoft.Extensions.Http` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+  - `System.Text.Json` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+  - `Testcontainers.CosmosDb` 4.16.0 → 4.17.0
+  - `Testcontainers.MongoDb` 4.16.0 → 4.17.0
+  - `Testcontainers.MsSql` 4.16.0 → 4.17.0
+  - `Testcontainers.PostgreSql` 4.16.0 → 4.17.0
+
 ### Version 2.1.2
 
 - Fixed: The generated `CosmosContainerFixture` could not reach the Cosmos DB emulator, and every Cosmos integration test failed with "The SSL connection could not be established". `Testcontainers.CosmosDb` 4.16.0 starts the `vnext-preview` emulator by default, which serves plain HTTP and does not support every query the generated repositories issue. The fixture now names the full emulator image (`mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest`) explicitly, keeps the client on the emulator's endpoint, and disposes the container after the tests.

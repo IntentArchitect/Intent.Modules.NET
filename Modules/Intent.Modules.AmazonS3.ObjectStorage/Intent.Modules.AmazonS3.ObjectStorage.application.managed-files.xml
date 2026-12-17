@@ -2,23 +2,23 @@
 <managedFiles version="1" applicationId="902ec392-3140-4eb3-b2f4-3127866b8423">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Intent.AmazonS3.ObjectStorage.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AmazonS3.ObjectStorage.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AmazonS3.ObjectStorage.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="18e64221-dacc-4b81-bca2-23668fad1841" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/AmazonS3ObjectStorageConfiguration/AmazonS3ObjectStorageConfigurationTemplatePartial.cs" deviationsHash="D7CE4EEEC9BA66A92C65BC2B041CCA5F4392718BC911268C6ACFDA69506C5D18" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AmazonS3ObjectStorageConfiguration/AmazonS3ObjectStorageConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplatePartial.cs" deviationsHash="0A9EC29E4BCF9109FC0FB12BA1FB8B25F04F1AD7D5D427764DAE24DF763F135D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/AmazonS3ObjectStorageConfiguration/AmazonS3ObjectStorageConfigurationTemplatePartial.cs" deviationsHash="D7CE4EEEC9BA66A92C65BC2B041CCA5F4392718BC911268C6ACFDA69506C5D18" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="062933f4-31b1-4294-8727-a92ac5d1e3f2" />
+  <file path="Templates/AmazonS3ObjectStorageConfiguration/AmazonS3ObjectStorageConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="062933f4-31b1-4294-8727-a92ac5d1e3f2" />
+  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="3840be46-0f22-4787-9419-edf136d89c0e" />
+  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="3840be46-0f22-4787-9419-edf136d89c0e" />
+  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="3840be46-0f22-4787-9419-edf136d89c0e" />
+  <file path="Templates/AmazonS3ObjectStorageImplementation/AmazonS3ObjectStorageImplementationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="3840be46-0f22-4787-9419-edf136d89c0e" />
+  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="eb670193-8d86-44b9-a6d3-2590e74c1f52" />
+  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="eb670193-8d86-44b9-a6d3-2590e74c1f52" />
+  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplatePartial.cs" deviationsHash="0A9EC29E4BCF9109FC0FB12BA1FB8B25F04F1AD7D5D427764DAE24DF763F135D" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="eb670193-8d86-44b9-a6d3-2590e74c1f52" />
+  <file path="Templates/ObjectStorageExtensions/ObjectStorageExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="eb670193-8d86-44b9-a6d3-2590e74c1f52" />
+  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="b8d8e86d-ab42-4adc-843e-2ace0cae7b3b" />
+  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="b8d8e86d-ab42-4adc-843e-2ace0cae7b3b" />
+  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b8d8e86d-ab42-4adc-843e-2ace0cae7b3b" />
+  <file path="Templates/ObjectStorageInterface/ObjectStorageInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b8d8e86d-ab42-4adc-843e-2ace0cae7b3b" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="ad463a00-92a3-4ceb-ad13-fa11693fca29" />
 </managedFiles>

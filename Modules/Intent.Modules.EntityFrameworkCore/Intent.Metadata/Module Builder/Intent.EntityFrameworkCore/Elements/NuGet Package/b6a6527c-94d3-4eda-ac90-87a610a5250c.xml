@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="4ea50375-dfe3-4daf-a0b7-7f1504ccd96a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="8f274c3f-657a-42d9-8c4f-4b207bb44539" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="03f61be3-f5d6-4337-b7a1-a35aa8fa167c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Sqlite.Core</name>
-          <display>Microsoft.EntityFrameworkCore.Sqlite.Core (10.0.15)</display>
+          <display>Microsoft.EntityFrameworkCore.Sqlite.Core (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="749fd128-20cf-4277-8026-bd8c0041773e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9699d38e-a6c1-43cb-b3ed-36c5b7ef01c9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="32d0a131-d5f8-4aea-96cd-af116fb66c98" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ba61def4-bbf8-442a-b48f-b06e35f2a27b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -89,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6267c257-3cfa-4c6d-a147-7cdab48a708b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa2183ad-7316-453f-9ae8-3ca44c8ec093" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyModel</name>
-          <display>Microsoft.Extensions.DependencyModel (10.0.15)</display>
+          <display>Microsoft.Extensions.DependencyModel (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -103,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bf24ae75-6db2-43d6-b3f9-d7313e343b9b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="220fae26-eaa9-4d8a-b687-d74e32c23215" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -117,11 +117,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="26e24d67-4ab6-41bd-af35-165c31667585" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a42d0939-0575-4361-b1bd-035a86433b9b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SQLitePCLRaw.bundle_e_sqlite3</name>
-          <display>SQLitePCLRaw.bundle_e_sqlite3 (2.1.13)</display>
+          <display>SQLitePCLRaw.bundle_e_sqlite3 (2.1.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.1.13</value>
+          <value>2.1.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -131,11 +131,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="82404024-1bef-4259-bf44-99b7c8bcf9d0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d859ef72-6fa3-43af-a05c-e8aec2bd7460" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SQLitePCLRaw.core</name>
-          <display>SQLitePCLRaw.core (2.1.13)</display>
+          <display>SQLitePCLRaw.core (2.1.14)</display>
           <isAbstract>false</isAbstract>
-          <value>2.1.13</value>
+          <value>2.1.14</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>4ea50375-dfe3-4daf-a0b7-7f1504ccd96a</parentFolderId>
@@ -148,8 +148,8 @@
       </childElements>
     </childElement>
     <childElement id="80016e7f-fe16-4a4a-858e-8ef8bb9928f4" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -170,11 +170,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="f78fc9c8-fc92-44f8-91d3-db656830f7f8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1ac4a1d6-88ad-4189-8f80-d7ab8de64159" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Sqlite.Core</name>
-          <display>Microsoft.EntityFrameworkCore.Sqlite.Core (11.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore.Sqlite.Core (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>80016e7f-fe16-4a4a-858e-8ef8bb9928f4</parentFolderId>
@@ -184,11 +184,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a1cc0ed8-1429-429c-9a06-de507d2c3cd7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="78cbd67e-4f14-49d5-bde3-e2f21988929c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (11.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Memory (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>80016e7f-fe16-4a4a-858e-8ef8bb9928f4</parentFolderId>
@@ -198,11 +198,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="12b7ea08-d430-4ec1-973d-6788aeecb4c2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5b65fa47-75d5-4531-b765-40d89cef8b34" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyModel</name>
-          <display>Microsoft.Extensions.DependencyModel (11.0.0)</display>
+          <display>Microsoft.Extensions.DependencyModel (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>80016e7f-fe16-4a4a-858e-8ef8bb9928f4</parentFolderId>
@@ -212,11 +212,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="22cee4a5-149c-4174-849d-10e78d2ea653" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d09dd26a-ffcd-4abe-a356-11dde2589e62" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>80016e7f-fe16-4a4a-858e-8ef8bb9928f4</parentFolderId>
@@ -226,7 +226,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ca4d9e5a-c0f1-407d-8451-9779f0243538" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e489258f-77b4-40eb-931c-6739a79a71a7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SQLitePCLRaw.bundle_e_sqlite3</name>
           <display>SQLitePCLRaw.bundle_e_sqlite3 (3.0.5)</display>
           <isAbstract>false</isAbstract>
@@ -240,7 +240,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5e1f9d62-e278-451a-8714-4f52c735d1e0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="fbdaa80b-fc30-40e7-be9a-11cda3916c20" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SQLitePCLRaw.core</name>
           <display>SQLitePCLRaw.core (3.0.5)</display>
           <isAbstract>false</isAbstract>

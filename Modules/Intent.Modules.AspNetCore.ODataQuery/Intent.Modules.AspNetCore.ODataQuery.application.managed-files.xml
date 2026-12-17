@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="49c326c7-719d-409f-8e61-4cbea4443bce">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/QueryModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="FactoryExtensions/CosmosRepositoryExtension.cs" deviationsHash="D5387463E5EECC084F10A3EA7DE7A241D288F69563D980E7DDBD8BE89E998BFB" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/EFRepositoryExtension.cs" deviationsHash="20161FB6554F320FE07E8288B49188CAF57141E96838CFF72A319BF611C1792D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/QueryExtension.cs" deviationsHash="6DB6EB967B3FEACB3F9C4032ED5114328685DB09D6CE21E11E58B8571BC27C81" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/StartupExtension.cs" deviationsHash="269F5BCCC4580CA239FEB351DFA5C4550A70078403380B8700BEA8A6840137C6" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="4C5768A2638DAB4074AC299A12694C1C5A2397796638DCC705A5932C2E393070" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Api/QueryModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e71b0662-e29d-4db2-868b-8a12464b25d0" />
+  <file path="FactoryExtensions/CosmosRepositoryExtension.cs" deviationsHash="D5387463E5EECC084F10A3EA7DE7A241D288F69563D980E7DDBD8BE89E998BFB" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="dd400bf9-1717-4804-9a97-4c548f6865c3" />
+  <file path="FactoryExtensions/EFRepositoryExtension.cs" deviationsHash="20161FB6554F320FE07E8288B49188CAF57141E96838CFF72A319BF611C1792D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="b5235e94-ce0d-4278-a5c5-0ee52c1c6bcf" />
+  <file path="FactoryExtensions/QueryExtension.cs" deviationsHash="6DB6EB967B3FEACB3F9C4032ED5114328685DB09D6CE21E11E58B8571BC27C81" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="1ee783d5-7aca-40cb-a37b-65e018985876" />
+  <file path="FactoryExtensions/StartupExtension.cs" deviationsHash="269F5BCCC4580CA239FEB351DFA5C4550A70078403380B8700BEA8A6840137C6" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="79f071dc-8f83-4823-983e-118dcedc3d7d" />
+  <file path="FactoryExtensions/SwaggerConfigExtension.cs" deviationsHash="4C5768A2638DAB4074AC299A12694C1C5A2397796638DCC705A5932C2E393070" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d03b3262-faad-40cc-9961-40b9b913596b" />
   <file path="Intent.AspNetCore.ODataQuery.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.ODataQuery.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AspNetCore.ODataQuery.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="dbde9786-07f7-41b6-ad40-5b0d4f99905c" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/ODataQuerySwaggerFilter/ODataQuerySwaggerFilterTemplatePartial.cs" deviationsHash="3C7D78137389BA70F052DCA6659554DA1D57A5537A0A2DC297A7958926D676A0" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ODataQuerySwaggerFilter/ODataQuerySwaggerFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="2c2de18b-3ff1-4f73-b551-77720cb4a0d3" />
+  <file path="Templates/ODataQuerySwaggerFilter/ODataQuerySwaggerFilterTemplatePartial.cs" deviationsHash="3C7D78137389BA70F052DCA6659554DA1D57A5537A0A2DC297A7958926D676A0" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="794c2498-93df-46ce-ae0d-f10794f995e8" />
+  <file path="Templates/ODataQuerySwaggerFilter/ODataQuerySwaggerFilterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="794c2498-93df-46ce-ae0d-f10794f995e8" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="56f2874e-6f44-481a-9148-04ad3c224aa1" />
 </managedFiles>

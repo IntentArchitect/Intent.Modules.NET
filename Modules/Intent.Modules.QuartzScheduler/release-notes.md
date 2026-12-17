@@ -1,3 +1,14 @@
+### Version 1.3.0
+
+- Improvement: Updated NuGet package versions:
+  - `Quartz` 4.7.3 → 4.10.0
+  - `Quartz.AspNetCore` 4.7.3 → 4.10.0 (net11.0, net10.0); 3.22.10 → 3.22.14 (net9.0, net8.0, net7.0, net6.0)
+  - `Quartz.Extensions.Hosting` 4.7.3 → 4.10.0 (net11.0, net10.0); 3.22.10 → 3.22.14 (net9.0, net8.0, net7.0, net6.0)
+
+> ⚠️ **BREAKING CHANGES**
+>
+> Quartz 4.10 refuses full month or day names in cron expressions (`JANUARY`, `MON-FRIDAY`) and changes what `JAN/2` means, so check the cron values on your scheduled jobs; a hand-added ADO.NET job store also needs the 4.9 and 4.10 schema migrations. For details see the [Quartz 4.x migration guide](https://www.quartz-scheduler.net/documentation/quartz-4.x/migration-guide.html#upgrading-from-4-9-to-4-10).
+
 ### Version 1.2.0
 
 - Improvement: Projects that target only `.NET 10` or later now use Quartz.NET 4.7.3 (`Quartz.AspNetCore` for web projects, the core `Quartz` package otherwise), and Scheduled Jobs implement the Quartz 4 `IJob` (`ValueTask Execute(IJobExecutionContext, CancellationToken)`). Command-publishing jobs forward the token, and the hand-written body of any other job is kept when its signature changes. Existing `Quartz.Extensions.Hosting` and `Quartz.Extensions.DependencyInjection` references are removed, since Quartz 4 folds them into `Quartz`. With central package management, their now-unused `PackageVersion` entries stay in `Directory.Packages.props` and can be deleted. `.NET 8` and `.NET 9` projects, and projects that also target an earlier framework, are unchanged and stay on Quartz 3.22.10. See the [Quartz 4 migration guide](https://www.quartz-scheduler.net/documentation/quartz-4.x/migration-guide.html) for changes outside the generated code: hand-written listeners, ADO.NET job store schema, stricter cron parsing.

@@ -1,3 +1,10 @@
+### Version 5.0.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.WebUtilities` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0); 2.3.14 → 2.3.15 (net7.0, net6.0)
+  - `Microsoft.Extensions.Http` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+  - `System.Text.Json` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+
 ### Version 5.0.0
 
 - Breaking: Requires Intent.Modelers.UI 2.0, and therefore Intent Architect 5.1.0 or later. Installing or updating this module updates the application's User Interface designer to Intent.Modelers.UI 2.0. Generated output is unchanged: proxies modelled with Intent.Modelers.UI.ServiceProxies are found and generated exactly as before.

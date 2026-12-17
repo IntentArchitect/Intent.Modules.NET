@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="25929a5b-e346-4676-b602-ce00f0d62117">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/HideRouteParametersFromBodyOperationTransformerExtension.cs" deviationsHash="AEFBBD527947A5A6C5BF1D274534EE2EE04811D929328FA5D7435CD6A36CE902" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/ScalarStartupConfigurationExtension.cs" deviationsHash="F56E3D4DB1C4743451E2505B149D87BC96BC2956E30C61785FA3FE866AE37752" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/HideRouteParametersFromBodyOperationTransformerExtension.cs" deviationsHash="AEFBBD527947A5A6C5BF1D274534EE2EE04811D929328FA5D7435CD6A36CE902" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="c6d2af6d-4947-4fbc-af62-7b500f2d6b99" />
+  <file path="FactoryExtensions/ScalarStartupConfigurationExtension.cs" deviationsHash="F56E3D4DB1C4743451E2505B149D87BC96BC2956E30C61785FA3FE866AE37752" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d20b9b86-5710-4632-8fc7-a0a588572991" />
   <file path="Intent.AspNetCore.Scalar.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.Scalar.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AspNetCore.Scalar.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="63294471-f6d9-43fe-b896-d997a1665bf1" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/HideRouteParametersFromBodyOperationTransformer/HideRouteParametersFromBodyOperationTransformerTemplatePartial.cs" deviationsHash="2247C10A2C29349AABA6D12DC9E35115F462752442C5A96839B03B70B1235DA6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/HideRouteParametersFromBodyOperationTransformer/HideRouteParametersFromBodyOperationTransformerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/HttpQueryDocumentTransformer/HttpQueryDocumentTransformerTemplatePartial.cs" deviationsHash="3C342029504A53CB1DEDF51DFE81E7165651CABF42A9AF19C273EC01ABA6365F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/HttpQueryDocumentTransformer/HttpQueryDocumentTransformerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/OpenApiConfiguration/OpenApiConfigurationTemplatePartial.cs" deviationsHash="DAC5B7FCFFC5D47FA908326F5EC375E5BDC0C29997D3F272E4E2BBD2A17D55DA" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/OpenApiConfiguration/OpenApiConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="26ad62ab-3eab-479d-be93-ac6c6cd8046c" />
+  <file path="Templates/HideRouteParametersFromBodyOperationTransformer/HideRouteParametersFromBodyOperationTransformerTemplatePartial.cs" deviationsHash="2247C10A2C29349AABA6D12DC9E35115F462752442C5A96839B03B70B1235DA6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="02f92e53-05ba-4173-90e2-61d0a95cf568" />
+  <file path="Templates/HideRouteParametersFromBodyOperationTransformer/HideRouteParametersFromBodyOperationTransformerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="02f92e53-05ba-4173-90e2-61d0a95cf568" />
+  <file path="Templates/HttpQueryDocumentTransformer/HttpQueryDocumentTransformerTemplatePartial.cs" deviationsHash="3C342029504A53CB1DEDF51DFE81E7165651CABF42A9AF19C273EC01ABA6365F" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="6e53383d-0889-4a51-b591-72c5f748f036" />
+  <file path="Templates/HttpQueryDocumentTransformer/HttpQueryDocumentTransformerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="6e53383d-0889-4a51-b591-72c5f748f036" />
+  <file path="Templates/OpenApiConfiguration/OpenApiConfigurationTemplatePartial.cs" deviationsHash="DAC5B7FCFFC5D47FA908326F5EC375E5BDC0C29997D3F272E4E2BBD2A17D55DA" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="c35133d6-70d7-4561-8768-87b95f9c4b8c" />
+  <file path="Templates/OpenApiConfiguration/OpenApiConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="c35133d6-70d7-4561-8768-87b95f9c4b8c" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="f54c437d-588f-4e8f-a9ca-e7310a635a4c" />
 </managedFiles>

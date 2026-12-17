@@ -1,3 +1,8 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `Ocelot` 25.0.2 → 25.0.3
+
 ### Version 1.2.0
 
 - New Feature: Gateway routes are secured by default. `ocelot.json` gets a global `Bearer` authentication setting, so the gateway application must register an authentication scheme named `Bearer`. Apply `Unsecured` to an API Gateway Route to open that route (`"AllowAnonymous": true`), or to the gateway's Services package to open every route. Route-level `Unsecured` needs `Intent.Metadata.Security` 1.1.7 or later, now the minimum this module installs.

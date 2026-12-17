@@ -321,8 +321,8 @@
       </childElements>
     </childElement>
     <childElement id="deb2ad5a-c8e0-48e0-99b5-aaab7ce71e4f" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>8.3.0</name>
-      <display>8.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>9.0.0</name>
+      <display>9.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -343,11 +343,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="a807c05a-0406-4e2d-853c-f4ae42c6fee5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1462c0e6-1308-434e-b472-9ea0fbf3fdea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FastEndpoints.Attributes</name>
-          <display>FastEndpoints.Attributes (8.3.0)</display>
+          <display>FastEndpoints.Attributes (9.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.3.0</value>
+          <value>9.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>deb2ad5a-c8e0-48e0-99b5-aaab7ce71e4f</parentFolderId>
@@ -357,11 +357,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2d261bc0-466b-4917-bc84-e67799439500" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1278dee7-8bc7-4871-8559-8d7d0b19efe0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FastEndpoints.JobQueues</name>
-          <display>FastEndpoints.JobQueues (8.3.0)</display>
+          <display>FastEndpoints.JobQueues (9.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.3.0</value>
+          <value>9.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>deb2ad5a-c8e0-48e0-99b5-aaab7ce71e4f</parentFolderId>
@@ -371,11 +371,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bfccb633-0a05-4cc6-95b6-c10cadb8f34d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb0ed398-e8e0-41be-b003-2e119fb73b9d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FastEndpoints.Messaging</name>
-          <display>FastEndpoints.Messaging (8.3.0)</display>
+          <display>FastEndpoints.Messaging (9.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>8.3.0</value>
+          <value>9.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>deb2ad5a-c8e0-48e0-99b5-aaab7ce71e4f</parentFolderId>
@@ -385,14 +385,95 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d6131226-8405-47f8-a5ff-a2e63295551c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="057d5fc7-4005-4ea5-80be-dc392ce2b3dd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>FluentValidation</name>
-          <display>FluentValidation (12.1.1)</display>
+          <display>FluentValidation (12.2.0)</display>
           <isAbstract>false</isAbstract>
-          <value>12.1.1</value>
+          <value>12.2.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>deb2ad5a-c8e0-48e0-99b5-aaab7ce71e4f</parentFolderId>
+          <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
+          <packageName>Intent.FastEndpoints</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="37fd7b2f-94b9-4874-9bcb-5b39c12d8aa7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.0.0</name>
+      <display>9.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b4e958c6-0cd7-42d7-aaf9-f7df9ce95d3d</parentFolderId>
+      <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
+      <packageName>Intent.FastEndpoints</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="94e915f3-3d2b-4fcb-a6ac-41d5badcd3cb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>FastEndpoints.Attributes</name>
+          <display>FastEndpoints.Attributes (9.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>37fd7b2f-94b9-4874-9bcb-5b39c12d8aa7</parentFolderId>
+          <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
+          <packageName>Intent.FastEndpoints</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f7d6a03d-a7c6-4190-928a-354244ea3796" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>FastEndpoints.JobQueues</name>
+          <display>FastEndpoints.JobQueues (9.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>37fd7b2f-94b9-4874-9bcb-5b39c12d8aa7</parentFolderId>
+          <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
+          <packageName>Intent.FastEndpoints</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="55c90023-a40f-4195-a0d6-5007e1546864" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>FastEndpoints.Messaging</name>
+          <display>FastEndpoints.Messaging (9.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>37fd7b2f-94b9-4874-9bcb-5b39c12d8aa7</parentFolderId>
+          <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
+          <packageName>Intent.FastEndpoints</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d3f8013e-28fd-48c6-84e7-46e91a94c866" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>FluentValidation</name>
+          <display>FluentValidation (12.2.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>12.2.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>37fd7b2f-94b9-4874-9bcb-5b39c12d8aa7</parentFolderId>
           <packageId>430deea4-f39e-436a-890e-10ff0536f95c</packageId>
           <packageName>Intent.FastEndpoints</packageName>
           <stereotypes />

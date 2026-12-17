@@ -2,15 +2,6 @@
 <deviationsLog>
   <files>
     <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#2fd52862-66dd-4908-9438-bb9c74f009ca</correlationId>
-      <path>FactoryExtensions/ApplicationSecurityConfigurationExtension.cs</path>
-      <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-02T13:56:38.5634605Z</updatedAt>
-      <deviationsHash>63E96B4072C4C95444E29A4607BCC603A42FC3F09CC6807B63C0DC44391ED222</deviationsHash>
-    </file>
-    <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#68154840-a071-4b96-bedc-f1813aa40b5a</correlationId>
       <path>FactoryExtensions/IdentityServiceExtension.cs</path>
       <count>1</count>

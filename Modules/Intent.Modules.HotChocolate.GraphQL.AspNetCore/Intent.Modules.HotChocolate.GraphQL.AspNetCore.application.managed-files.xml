@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="a196fb3e-312e-4c7b-bdce-be69b3b25e1b">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/GraphQLStartupConfigurationExtension.cs" deviationsHash="6AC83CFFA113ED9497313AA1899EC449EA299DCE5EBA4633049562E09310784E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/GraphQLStartupConfigurationExtension.cs" deviationsHash="6AC83CFFA113ED9497313AA1899EC449EA299DCE5EBA4633049562E09310784E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="c7c3be66-3eb1-47d5-9aa1-e7c7cf067485" />
   <file path="Intent.HotChocolate.GraphQL.AspNetCore.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.HotChocolate.GraphQL.AspNetCore.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.HotChocolate.GraphQL.AspNetCore.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f9781d29-1542-465d-86c3-e825da17fb95" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/GraphQLConfiguration/GraphQLConfigurationTemplatePartial.cs" deviationsHash="ADEE6E303C1A275F05CF3AA7A5A62AD8C37F12ECE8AF1F676CDE8137EC7F904B" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/GraphQLConfiguration/GraphQLConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/GraphQLConfiguration/GraphQLConfigurationTemplatePartial.cs" deviationsHash="ADEE6E303C1A275F05CF3AA7A5A62AD8C37F12ECE8AF1F676CDE8137EC7F904B" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="79f528ec-7567-4f78-a651-2665b71d942c" />
+  <file path="Templates/GraphQLConfiguration/GraphQLConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="79f528ec-7567-4f78-a651-2665b71d942c" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
 </managedFiles>

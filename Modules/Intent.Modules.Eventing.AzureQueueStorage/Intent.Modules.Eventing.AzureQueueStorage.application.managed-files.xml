@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="b05c458b-71a3-47f2-b6eb-860f17d64775">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/IntegrationCommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/MessageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="FactoryExtensions/MessageBusRegistrationExtension.cs" deviationsHash="4B870E924733B851F2E950B52C2E63E969B94C5347BEE6312917498D5AF67E2E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Api/IntegrationCommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="7f01ca8e-0e3c-4735-ae23-a45169f71625" />
+  <file path="Api/MessageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="cbe970af-5bad-4d92-a3ed-a24b9fdaa23e" />
+  <file path="FactoryExtensions/MessageBusRegistrationExtension.cs" deviationsHash="4B870E924733B851F2E950B52C2E63E969B94C5347BEE6312917498D5AF67E2E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="9d5f9a1a-45c0-47e8-99aa-8c1a9a62bcb2" />
   <file path="Intent.Eventing.AzureQueueStorage.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Eventing.AzureQueueStorage.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Eventing.AzureQueueStorage.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="04d0eafc-7cda-4428-bfe5-77d489eee5c5" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/AzureQueueStorageConfiguration/AzureQueueStorageConfigurationTemplatePartial.cs" deviationsHash="ED50778E4F6FEBA9249F70ACC70100DDAA410119E9366DB5BAEDC6D777B750CB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageConfiguration/AzureQueueStorageConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageConsumer/AzureQueueStorageConsumerTemplatePartial.cs" deviationsHash="58DA94B326B65DFC537A3907F316F02297761FA4D18C2CC6A747850DE2232D6A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageConsumer/AzureQueueStorageConsumerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageConsumerBackgroundService/AzureQueueStorageConsumerBackgroundServiceTemplatePartial.cs" deviationsHash="02346B6A973B0DFA3852DBC16AAA89AD69E00EE328C5CDA38536A37163AC26E9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageConsumerBackgroundService/AzureQueueStorageConsumerBackgroundServiceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageConsumerInterface/AzureQueueStorageConsumerInterfaceTemplatePartial.cs" deviationsHash="31F9BB3BE7F38F06EB6FB0420A3C639F2CCC2984ACFEB9A55B72D30DEA7EF2DC" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageConsumerInterface/AzureQueueStorageConsumerInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageEnvelope/AzureQueueStorageEnvelopeTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageEnvelope/AzureQueueStorageEnvelopeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageEventDispatcher/AzureQueueStorageEventDispatcherTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageEventDispatcher/AzureQueueStorageEventDispatcherTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageEventDispatcherInterface/AzureQueueStorageEventDispatcherInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageEventDispatcherInterface/AzureQueueStorageEventDispatcherInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageMessageBus/AzureQueueStorageMessageBusTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageMessageBus/AzureQueueStorageMessageBusTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageOptions/AzureQueueStorageOptionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageOptions/AzureQueueStorageOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpStringInterpolationTemplate" />
-  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="f924ae65-9274-415c-a1c4-9682f8b463d1" />
+  <file path="Templates/AzureQueueStorageConfiguration/AzureQueueStorageConfigurationTemplatePartial.cs" deviationsHash="ED50778E4F6FEBA9249F70ACC70100DDAA410119E9366DB5BAEDC6D777B750CB" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="0d380ac5-2a50-430f-9e21-78dc2ddff0c7" />
+  <file path="Templates/AzureQueueStorageConfiguration/AzureQueueStorageConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="0d380ac5-2a50-430f-9e21-78dc2ddff0c7" />
+  <file path="Templates/AzureQueueStorageConsumer/AzureQueueStorageConsumerTemplatePartial.cs" deviationsHash="58DA94B326B65DFC537A3907F316F02297761FA4D18C2CC6A747850DE2232D6A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="3f2d1688-d15b-4c2c-8d37-d4611c283e71" />
+  <file path="Templates/AzureQueueStorageConsumer/AzureQueueStorageConsumerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="3f2d1688-d15b-4c2c-8d37-d4611c283e71" />
+  <file path="Templates/AzureQueueStorageConsumerBackgroundService/AzureQueueStorageConsumerBackgroundServiceTemplatePartial.cs" deviationsHash="02346B6A973B0DFA3852DBC16AAA89AD69E00EE328C5CDA38536A37163AC26E9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="d6de0950-e693-4e5d-a17e-8e5d96792154" />
+  <file path="Templates/AzureQueueStorageConsumerBackgroundService/AzureQueueStorageConsumerBackgroundServiceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="d6de0950-e693-4e5d-a17e-8e5d96792154" />
+  <file path="Templates/AzureQueueStorageConsumerInterface/AzureQueueStorageConsumerInterfaceTemplatePartial.cs" deviationsHash="31F9BB3BE7F38F06EB6FB0420A3C639F2CCC2984ACFEB9A55B72D30DEA7EF2DC" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="15e4634c-be40-4f11-9de3-e20c2fed2994" />
+  <file path="Templates/AzureQueueStorageConsumerInterface/AzureQueueStorageConsumerInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="15e4634c-be40-4f11-9de3-e20c2fed2994" />
+  <file path="Templates/AzureQueueStorageEnvelope/AzureQueueStorageEnvelopeTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="52003dfc-c70b-4893-881a-4a3119593ec1" />
+  <file path="Templates/AzureQueueStorageEnvelope/AzureQueueStorageEnvelopeTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="52003dfc-c70b-4893-881a-4a3119593ec1" />
+  <file path="Templates/AzureQueueStorageEventDispatcher/AzureQueueStorageEventDispatcherTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="c6a6f2af-8790-4310-ab87-b55e0866f8c3" />
+  <file path="Templates/AzureQueueStorageEventDispatcher/AzureQueueStorageEventDispatcherTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="c6a6f2af-8790-4310-ab87-b55e0866f8c3" />
+  <file path="Templates/AzureQueueStorageEventDispatcherInterface/AzureQueueStorageEventDispatcherInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a71d9b4b-2b02-4c12-86be-d9aab128019d" />
+  <file path="Templates/AzureQueueStorageEventDispatcherInterface/AzureQueueStorageEventDispatcherInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="a71d9b4b-2b02-4c12-86be-d9aab128019d" />
+  <file path="Templates/AzureQueueStorageMessageBus/AzureQueueStorageMessageBusTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="c6285182-215e-491d-a359-2ce1c5174949" />
+  <file path="Templates/AzureQueueStorageMessageBus/AzureQueueStorageMessageBusTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="c6285182-215e-491d-a359-2ce1c5174949" />
+  <file path="Templates/AzureQueueStorageOptions/AzureQueueStorageOptionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="5ee741b9-6257-4a91-8b6c-1a9e15264957" />
+  <file path="Templates/AzureQueueStorageOptions/AzureQueueStorageOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="5ee741b9-6257-4a91-8b6c-1a9e15264957" />
+  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpStringInterpolationTemplate" elementId="c8e8fd03-5c85-4dac-b739-957572a8418a" />
+  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="c8e8fd03-5c85-4dac-b739-957572a8418a" />
+  <file path="Templates/AzureQueueStorageSubscriptionOptions/AzureQueueStorageSubscriptionOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="c8e8fd03-5c85-4dac-b739-957572a8418a" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="4edee340-8d35-481f-82c9-f1769a94b419" />
 </managedFiles>

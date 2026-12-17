@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="f874bba7-85a7-491f-85cf-aa47c6cf2c0e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.106.0</name>
-      <display>10.106.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.106.0.1</name>
+      <display>10.106.0.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="a9b17df2-f8a7-4171-9cf1-326e287ba5ea" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6154000c-06cb-4d8b-830e-e47fb2a56f25" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (10.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f9a97fb8-4c20-450d-9b62-acd305f19984" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1d19ef67-7139-46a0-bd02-d5f6d2fd2f96" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (10.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -78,8 +78,8 @@
       </childElements>
     </childElement>
     <childElement id="d9bce3eb-f5d0-4bac-a7c0-581ec6ea28f7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.106.0</name>
-      <display>11.106.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.106.0.1</name>
+      <display>11.106.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -100,7 +100,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="6ef19608-dd2f-491f-9f32-02752aff8ff1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="272e8008-17b9-4a9c-9654-e9d1b23c9d83" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (11.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -114,7 +114,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4b0221e3-fa60-4d03-85c4-f8b53c88e96b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="419e731c-9f40-4e1d-a2eb-ccd5ec5033f7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (11.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -131,8 +131,8 @@
       </childElements>
     </childElement>
     <childElement id="1b2bc2ec-87b9-4397-a842-9aa5a74afcb9" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.106.0</name>
-      <display>3.106.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>3.106.0.1</name>
+      <display>3.106.0.1 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -153,7 +153,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="91700d8c-c78f-4b9e-a05d-53a98e82ad2f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3d0172c4-ad76-4145-a60a-46dcb92973ff" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.CSharp</name>
           <display>Microsoft.CSharp (4.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -167,7 +167,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="80c81b9b-1f4d-48f0-a8cf-7e20cfcaa823" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9b4a29aa-fff6-4f4c-8c8b-9379511dcbb7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (3.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -181,7 +181,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="03dd86b1-d132-4755-b3de-2ebddaca53b9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="17748d50-9d54-4c4c-94ad-2a216a0b1a8f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (4.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -195,7 +195,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0e2a7678-ee4a-495a-bc90-de6c16647224" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5bfce1a0-1ddb-4f21-87a6-f880227524a6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Reflection.Emit</name>
           <display>System.Reflection.Emit (4.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -209,7 +209,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9376fa4f-24ac-415f-9058-53445d257b77" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="906e579d-d9be-47cc-b4b3-9e0ebe538ba0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Reflection.TypeExtensions</name>
           <display>System.Reflection.TypeExtensions (4.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -226,8 +226,8 @@
       </childElements>
     </childElement>
     <childElement id="ec546327-ad61-42bb-ab50-1029d3129fc2" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.106.0</name>
-      <display>5.106.0 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <name>5.106.0.1</name>
+      <display>5.106.0.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -248,7 +248,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="5af12bee-2bd8-4ff3-b5ea-9b7f8a1961ac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="61d9b031-fc17-4e3a-8a42-55487092664c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.CSharp</name>
           <display>Microsoft.CSharp (4.7.0)</display>
           <isAbstract>false</isAbstract>
@@ -262,7 +262,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1e6f6150-6b3a-4575-8315-48a1bd90eaa9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="435106a6-dc69-44f8-95b6-645e42e972eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (5.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -276,7 +276,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="24e98683-822e-49c1-8592-64e12cc3305a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="368b1147-c1fb-41fb-8c87-7734ea096ca2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (5.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -290,7 +290,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6964dda8-c9ac-48ea-a0a7-5c8f61aad1b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="02a53de3-5339-4644-a421-43a8e1513827" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Reflection.Emit</name>
           <display>System.Reflection.Emit (4.7.0)</display>
           <isAbstract>false</isAbstract>
@@ -304,7 +304,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="74f13b98-a813-45de-a5bc-c1cd48e12b5a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="791b023f-ff66-4a1b-8966-8f1eeeb8bf52" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Reflection.TypeExtensions</name>
           <display>System.Reflection.TypeExtensions (4.7.0)</display>
           <isAbstract>false</isAbstract>
@@ -321,8 +321,8 @@
       </childElements>
     </childElement>
     <childElement id="d2329af6-8195-4133-a3ab-bfff8ce2f962" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>7.106.0</name>
-      <display>7.106.0 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
+      <name>7.106.0.1</name>
+      <display>7.106.0.1 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -343,7 +343,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="96202ba7-e80f-411b-9076-321d4144ee7e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="51358772-4c73-443c-87d1-49a13435e61c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.Relational</name>
           <display>Microsoft.EntityFrameworkCore.Relational (7.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -357,7 +357,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1f0ec77c-03aa-420b-ab4e-743a96c03e8f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9458fb06-22fb-4f1c-8ff1-d598d1486342" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Configuration.ConfigurationManager</name>
           <display>System.Configuration.ConfigurationManager (7.0.0)</display>
           <isAbstract>false</isAbstract>

@@ -243,5 +243,167 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="bc9b4b07-2b7f-4ef2-92d2-7de528263dc5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>3.2.0</name>
+      <display>3.2.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>1e318ef7-02a8-417b-abba-46e87f2252fb</parentFolderId>
+      <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+      <packageName>Intent.AzureFunctions</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v10.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="59262888-cebe-4991-92a7-251e0068daa9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.ApplicationInsights</name>
+          <display>Microsoft.ApplicationInsights (3.2.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.2.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>bc9b4b07-2b7f-4ef2-92d2-7de528263dc5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e20aceb1-6f61-40aa-80f6-30c0499cc8a9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Extensions.Hosting</name>
+          <display>OpenTelemetry.Extensions.Hosting (1.19.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>bc9b4b07-2b7f-4ef2-92d2-7de528263dc5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a4230663-6f0f-421c-809d-6aaf2ed95627" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Instrumentation.Http</name>
+          <display>OpenTelemetry.Instrumentation.Http (1.19.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>bc9b4b07-2b7f-4ef2-92d2-7de528263dc5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b10845ab-c11d-4ece-b0bb-e14b050b1592" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Instrumentation.SqlClient</name>
+          <display>OpenTelemetry.Instrumentation.SqlClient (1.19.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>bc9b4b07-2b7f-4ef2-92d2-7de528263dc5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="c65f4080-2f13-4ae9-b9ac-d8c5dc5254a5" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>3.2.0</name>
+      <display>3.2.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>1e318ef7-02a8-417b-abba-46e87f2252fb</parentFolderId>
+      <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+      <packageName>Intent.AzureFunctions</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v9.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="4cfe51a5-2f46-4da9-bc3f-e6360b207da3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.ApplicationInsights</name>
+          <display>Microsoft.ApplicationInsights (3.2.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>3.2.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c65f4080-2f13-4ae9-b9ac-d8c5dc5254a5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d634265b-2b6f-44b8-9215-276772f45464" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Extensions.Hosting</name>
+          <display>OpenTelemetry.Extensions.Hosting (1.19.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c65f4080-2f13-4ae9-b9ac-d8c5dc5254a5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="5e89909d-9a08-4283-ae6c-2cb6b9e0f459" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Instrumentation.Http</name>
+          <display>OpenTelemetry.Instrumentation.Http (1.19.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c65f4080-2f13-4ae9-b9ac-d8c5dc5254a5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="8ac751a2-9847-4a90-a0dd-f0fd545a6d16" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>OpenTelemetry.Instrumentation.SqlClient</name>
+          <display>OpenTelemetry.Instrumentation.SqlClient (1.19.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.19.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>c65f4080-2f13-4ae9-b9ac-d8c5dc5254a5</parentFolderId>
+          <packageId>022dbddc-276c-406b-81e6-5034ad64db72</packageId>
+          <packageName>Intent.AzureFunctions</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
   </childElements>
 </class>

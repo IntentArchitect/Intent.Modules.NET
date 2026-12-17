@@ -19,13 +19,20 @@ namespace Intent.Modules.AmazonS3.ObjectStorage
             NugetRegistry.Register(AWSSDKExtensionsNETCoreSetupPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("4.0.102.11")
-                            .WithNugetDependency("AWSSDK.Core", "4.0.103")
+                        ( >= 11, >= 0) => new PackageVersion("4.1.0.8")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4"),
+                        ( >= 10, >= 0) => new PackageVersion("4.1.0.8")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "2.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.0.0"),
+                        ( >= 8, >= 0) => new PackageVersion("4.1.0.8")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "2.0.0")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "8.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("4.0.102.11")
-                            .WithNugetDependency("AWSSDK.Core", "4.0.103")
+                        ( >= 2, >= 0) => new PackageVersion("4.1.0.8")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4")
                             .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "2.0.0")
                             .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "2.0.0")
                             .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "2.0.0"),
@@ -35,8 +42,8 @@ namespace Intent.Modules.AmazonS3.ObjectStorage
             NugetRegistry.Register(AWSSDKS3PackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 0, >= 0) => new PackageVersion("4.0.104.12")
-                            .WithNugetDependency("AWSSDK.Core", "4.0.103"),
+                        ( >= 0, >= 0) => new PackageVersion("4.1.4.4")
+                            .WithNugetDependency("AWSSDK.Core", "4.1.4"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{AWSSDKS3PackageName}'"),
                     }
                 );

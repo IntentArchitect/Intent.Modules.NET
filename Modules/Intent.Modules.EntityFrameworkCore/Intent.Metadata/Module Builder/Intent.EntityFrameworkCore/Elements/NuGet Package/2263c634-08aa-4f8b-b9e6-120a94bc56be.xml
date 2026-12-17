@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="6ec19427-cdb3-4eb2-8afc-2475da2f8a9d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.3</name>
-      <display>10.0.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.4</name>
+      <display>10.0.4 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="bc554c45-642f-457d-900a-3615ed4227bf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d1639c0b-bdce-4094-8136-d930e1c13d81" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql.EntityFrameworkCore.PostgreSQL</name>
-          <display>Npgsql.EntityFrameworkCore.PostgreSQL (10.0.3)</display>
+          <display>Npgsql.EntityFrameworkCore.PostgreSQL (10.0.4)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.3</value>
+          <value>10.0.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6ec19427-cdb3-4eb2-8afc-2475da2f8a9d</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f68978ba-74be-4f33-99c7-90595fb460ee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="eabcc17b-1568-4554-8bb0-98648480b7b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql.NetTopologySuite</name>
-          <display>Npgsql.NetTopologySuite (10.0.3)</display>
+          <display>Npgsql.NetTopologySuite (10.0.4)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.3</value>
+          <value>10.0.4</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6ec19427-cdb3-4eb2-8afc-2475da2f8a9d</parentFolderId>
@@ -79,8 +79,8 @@
     </childElement>
     <childElement id="e26ea477-5f7a-4680-a629-e5a4521edfac" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <comment>Pre-release (user decision 2026-11-13): Npgsql has no 11.0.0 GA yet. Leave unlocked so Fetch Latest replaces it with the GA version once it is on nuget.org.</comment>
-      <name>11.0.0-rc.3</name>
-      <display>11.0.0-rc.3 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.0</name>
+      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -101,11 +101,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d4fbcdff-cf0d-4b5b-8e97-be03d1680967" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a5c8a8a2-075e-4ab4-9bac-be73c7502ced" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql.EntityFrameworkCore.PostgreSQL</name>
-          <display>Npgsql.EntityFrameworkCore.PostgreSQL (11.0.0-rc.3)</display>
+          <display>Npgsql.EntityFrameworkCore.PostgreSQL (11.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0-rc.3</value>
+          <value>11.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e26ea477-5f7a-4680-a629-e5a4521edfac</parentFolderId>
@@ -115,11 +115,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a5f52de3-c96c-47ae-8d19-c6ad37889257" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b0070456-2e25-49e1-a2b2-764ac28ef2e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Npgsql.NetTopologySuite</name>
-          <display>Npgsql.NetTopologySuite (10.0.3)</display>
+          <display>Npgsql.NetTopologySuite (11.0.0)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.3</value>
+          <value>11.0.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>e26ea477-5f7a-4680-a629-e5a4521edfac</parentFolderId>

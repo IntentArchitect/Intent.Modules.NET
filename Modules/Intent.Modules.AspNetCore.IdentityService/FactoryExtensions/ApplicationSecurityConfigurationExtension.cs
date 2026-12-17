@@ -55,6 +55,10 @@ namespace Intent.Modules.AspNetCore.IdentityService.FactoryExtensions
                 infrastructureDependencyInjection.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreIdentityEntityFrameworkCore(infrastructureDependencyInjection.OutputTarget));
                 infrastructureDependencyInjection.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreIdentity(infrastructureDependencyInjection.OutputTarget));
                 infrastructureDependencyInjection.AddNugetDependency(NugetPackages.SystemIdentityModelTokensJwt(infrastructureDependencyInjection.OutputTarget));
+                // Security pin: System.IdentityModel.Tokens.Jwt 8.x pulls Microsoft.IdentityModel.Tokens 8.x, whose
+                // Microsoft.Bcl.Cryptography >= 10.0.2 dependency resolves to a version GHSA-jhxf-6qff-p2jg covers, on every
+                // framework. A direct reference overrides it.
+                infrastructureDependencyInjection.AddNugetDependency(NugetPackages.MicrosoftBclCryptography(infrastructureDependencyInjection.OutputTarget));
             }
 
             if (dbContext == null)

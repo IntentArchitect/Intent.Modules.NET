@@ -2,24 +2,24 @@
 <managedFiles version="1" applicationId="4ca19d9a-48c8-426b-92f5-aa47df5d7400">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Intent.Application.Mediator.DomainEvents.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Application.Mediator.DomainEvents.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Application.Mediator.DomainEvents.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="34217377-e60f-495d-941a-4a552eb885a8" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/DefaultDomainEventHandler/DefaultDomainEventHandlerTemplatePartial.cs" deviationsHash="76C6E91B88F517D1AB5BDA840B6176CD8394A56E7650EFD9BF7BE1405D0365C4" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DefaultDomainEventHandler/DefaultDomainEventHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/DomainEventHandler/DomainEventHandlerTemplatePartial.cs" deviationsHash="3C539E88BB7E21AEAEAF8D2B43EE4BC9B33740ECAFD05BB1ED9642C1519DA9F2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DomainEventHandler/DomainEventHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplatePartial.cs" deviationsHash="F704421507883C1C8C538AA48D53FA1F080FA0DFD0B75F95D0A5E7C44E64E582" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
-  <file path="Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DomainEventNotification/DomainEventNotificationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DomainEventNotification/DomainEventNotificationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DomainEventNotificationFactory/DomainEventNotificationFactoryTemplatePartial.cs" deviationsHash="A37CAF18F34EE0C3774C6800D852E37A79AD91ADF71DB7726C9E6562D6127D53" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DomainEventNotificationFactory/DomainEventNotificationFactoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
-  <file path="Templates/DomainEventService/DomainEventServiceTemplatePartial.cs" deviationsHash="7BC211446D2FB615A8ECA53B2345FB573EB180CA356D6CC236143E51C8B3C8D9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DomainEventService/DomainEventServiceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="a40d606c-d7ed-4b2a-9992-b496f68dfbc1" />
+  <file path="Templates/DefaultDomainEventHandler/DefaultDomainEventHandlerTemplatePartial.cs" deviationsHash="76C6E91B88F517D1AB5BDA840B6176CD8394A56E7650EFD9BF7BE1405D0365C4" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="7bc019a7-e086-40de-b807-0961b06a601e" />
+  <file path="Templates/DefaultDomainEventHandler/DefaultDomainEventHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="7bc019a7-e086-40de-b807-0961b06a601e" />
+  <file path="Templates/DomainEventHandler/DomainEventHandlerTemplatePartial.cs" deviationsHash="3C539E88BB7E21AEAEAF8D2B43EE4BC9B33740ECAFD05BB1ED9642C1519DA9F2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="d2e35f07-c7c9-4b6f-b403-d5eac1b60737" />
+  <file path="Templates/DomainEventHandler/DomainEventHandlerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="d2e35f07-c7c9-4b6f-b403-d5eac1b60737" />
+  <file path="Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplatePartial.cs" deviationsHash="F704421507883C1C8C538AA48D53FA1F080FA0DFD0B75F95D0A5E7C44E64E582" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" elementId="6d7c60ad-d446-4d35-896a-75479fb1e474" />
+  <file path="Templates/DomainEventHandlerSkill/DomainEventHandlerSkillTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="6d7c60ad-d446-4d35-896a-75479fb1e474" />
+  <file path="Templates/DomainEventNotification/DomainEventNotificationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="48bf71c3-8245-4a2b-afb5-c798deee1184" />
+  <file path="Templates/DomainEventNotification/DomainEventNotificationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="48bf71c3-8245-4a2b-afb5-c798deee1184" />
+  <file path="Templates/DomainEventNotificationFactory/DomainEventNotificationFactoryTemplatePartial.cs" deviationsHash="A37CAF18F34EE0C3774C6800D852E37A79AD91ADF71DB7726C9E6562D6127D53" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="66091ce3-2431-4a0c-a381-02cd4f4d4744" />
+  <file path="Templates/DomainEventNotificationFactory/DomainEventNotificationFactoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="66091ce3-2431-4a0c-a381-02cd4f4d4744" />
+  <file path="Templates/DomainEventService/DomainEventServiceTemplatePartial.cs" deviationsHash="7BC211446D2FB615A8ECA53B2345FB573EB180CA356D6CC236143E51C8B3C8D9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="131e0039-3b2d-4aed-940d-7e8c0d59c08c" />
+  <file path="Templates/DomainEventService/DomainEventServiceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="131e0039-3b2d-4aed-940d-7e8c0d59c08c" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="Templates/TypedDomainEventNotification/TypedDomainEventNotificationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/TypedDomainEventNotification/TypedDomainEventNotificationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="modelers/Mediator Domain Events Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
+  <file path="Templates/TypedDomainEventNotification/TypedDomainEventNotificationTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="4d0a025c-5219-47cb-97b7-36e33ec27547" />
+  <file path="Templates/TypedDomainEventNotification/TypedDomainEventNotificationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="4d0a025c-5219-47cb-97b7-36e33ec27547" />
+  <file path="modelers/Mediator Domain Events Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="b3db3c15-2ad8-4b70-a48f-1a96b6678152" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

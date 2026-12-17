@@ -1,3 +1,13 @@
+### Version 7.3.2
+
+- Improvement: Updated NuGet package versions:
+  - `MassTransit` 9.2.6 → 9.3.0
+  - `MassTransit.Abstractions` 9.2.6 → 9.3.0
+  - `MassTransit.AmazonSQS` 9.2.6 → 9.3.0
+  - `MassTransit.Azure.ServiceBus.Core` 9.2.6 → 9.3.0
+  - `MassTransit.EntityFrameworkCore` 9.2.6 → 9.3.0
+  - `MassTransit.RabbitMQ` 9.2.6 → 9.3.0
+
 ### Version 7.3.1
 
 - Fixed: `MassTransitMessageBus` no longer generates redundant null-forgiving operators (`!`) on the null-checked `ConsumeContext` that SonarAnalyzer rule S8969 reports, which failed builds with warnings treated as errors.

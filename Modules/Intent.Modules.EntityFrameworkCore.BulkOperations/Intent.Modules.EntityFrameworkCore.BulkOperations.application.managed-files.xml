@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="9682f956-8c35-4ae7-a720-cfef96c1ca57">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/BulkOperationExtension.cs" deviationsHash="A761C8499C5EA73B0B368833F780BB297B011693CF38D50F00FD04ABFD108851" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/BulkOperationExtension.cs" deviationsHash="A761C8499C5EA73B0B368833F780BB297B011693CF38D50F00FD04ABFD108851" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="23c96b80-9a7a-4de1-ac83-b823c2504d7f" />
   <file path="Intent.EntityFrameworkCore.BulkOperations.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.EntityFrameworkCore.BulkOperations.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.EntityFrameworkCore.BulkOperations.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="652c5713-b796-4d50-abfe-b1e044c7d412" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
 </managedFiles>

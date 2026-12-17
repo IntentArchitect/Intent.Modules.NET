@@ -21,11 +21,16 @@ namespace Intent.Modules.FastEndpoints
             NugetRegistry.Register(FastEndpointsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("8.3.0")
-                            .WithNugetDependency("FastEndpoints.Attributes", "8.3.0")
-                            .WithNugetDependency("FastEndpoints.JobQueues", "8.3.0")
-                            .WithNugetDependency("FastEndpoints.Messaging", "8.3.0")
-                            .WithNugetDependency("FluentValidation", "12.1.1"),
+                        ( >= 11, >= 0) => new PackageVersion("9.0.0")
+                            .WithNugetDependency("FastEndpoints.Attributes", "9.0.0")
+                            .WithNugetDependency("FastEndpoints.JobQueues", "9.0.0")
+                            .WithNugetDependency("FastEndpoints.Messaging", "9.0.0")
+                            .WithNugetDependency("FluentValidation", "12.2.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.0.0")
+                            .WithNugetDependency("FastEndpoints.Attributes", "9.0.0")
+                            .WithNugetDependency("FastEndpoints.JobQueues", "9.0.0")
+                            .WithNugetDependency("FastEndpoints.Messaging", "9.0.0")
+                            .WithNugetDependency("FluentValidation", "12.2.0"),
                         ( >= 9, >= 0) => new PackageVersion("8.3.0")
                             .WithNugetDependency("FastEndpoints.Attributes", "8.3.0")
                             .WithNugetDependency("FastEndpoints.JobQueues", "8.3.0")
@@ -50,11 +55,11 @@ namespace Intent.Modules.FastEndpoints
             NugetRegistry.Register(FastEndpointsAspVersioningPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("8.3.0")
-                            .WithNugetDependency("Asp.Versioning.Http", "10.2.2")
+                        ( >= 10, >= 0) => new PackageVersion("9.0.0")
+                            .WithNugetDependency("Asp.Versioning.Http", "10.2.3")
                             .WithNugetDependency("Asp.Versioning.Mvc.ApiExplorer", "10.2.1")
-                            .WithNugetDependency("Asp.Versioning.OpenApi", "10.2.2")
-                            .WithNugetDependency("FastEndpoints", "8.3.0")
+                            .WithNugetDependency("Asp.Versioning.OpenApi", "10.2.3")
+                            .WithNugetDependency("FastEndpoints", "9.0.0")
                             .WithNugetDependency("NSwag.Generation.AspNetCore", "14.7.1"),
                         ( >= 9, >= 0) => new PackageVersion("8.3.0")
                             .WithNugetDependency("Asp.Versioning.Http", "8.1.1")
@@ -77,14 +82,15 @@ namespace Intent.Modules.FastEndpoints
             NugetRegistry.Register(FastEndpointsAttributesPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("8.3.0")
-                            .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.11"),
+                        ( >= 11, >= 0) => new PackageVersion("9.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("9.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.15"),
                         ( >= 9, >= 0) => new PackageVersion("8.3.0")
                             .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.11"),
                         ( >= 8, >= 0) => new PackageVersion("8.3.0")
                             .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.11"),
-                        ( >= 2, >= 0) => new PackageVersion("8.3.0")
-                            .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.11"),
+                        ( >= 2, >= 0) => new PackageVersion("9.0.0")
+                            .WithNugetDependency("Microsoft.Extensions.Primitives", "10.0.15"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{FastEndpointsAttributesPackageName}'"),
                     }
                 );

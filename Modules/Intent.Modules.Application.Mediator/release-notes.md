@@ -1,3 +1,9 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.Extensions.Configuration.Binder` 10.0.9 → 11.0.1 (net11.0, net10.0); 10.0.9 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Logging` 10.0.9 → 11.0.1 (net11.0, net10.0); 10.0.9 → 10.0.16 (net9.0, net8.0)
+
 ### Version 1.2.0
 
 - New Feature: Generic Commands and Queries and their closed uses. A generic request generates an open request and an abstract base handler, constrained by convention; a Command or Query inheriting it with type arguments generates a non-generic subclass carrying `ICommand<R>` / `IQuery<R>` and a handler whose `Handle` starts as `return await base.Handle(...)` and, like any handler body, is yours to change. Commands and Queries marked abstract generate abstract classes. Inheritance it can't generate yet (a base with no generic types, a partial close, a chain) shows a designer warning, as does invoking an open generic request, which Mediator can't send; the handler skills say to invoke a closed use instead.

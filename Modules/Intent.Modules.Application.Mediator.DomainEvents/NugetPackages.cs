@@ -26,7 +26,16 @@ namespace Intent.Modules.Application.Mediator.DomainEvents
             NugetRegistry.Register(MicrosoftExtensionsLoggingPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("10.0.9"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "11.0.1"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Options", "10.0.16"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsLoggingPackageName}'"),
                     }
                 );

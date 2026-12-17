@@ -24,73 +24,6 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="f7e77f29-679c-4ded-b367-e1b418a6ba78" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.6</name>
-      <display>9.2.6 ( &gt;= .NETStandard,Version=v2.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>91c9a9d7-5893-4dae-ad43-6f3b44b72b69</parentFolderId>
-      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-      <packageName>Intent.Eventing.MassTransit</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>false</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="aefb6b06-845c-40b0-84f8-f9c80017b12c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Azure.Identity</name>
-          <display>Azure.Identity (1.21.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>1.21.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="8c613905-9416-4263-92e6-6b2133222672" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Azure.Messaging.ServiceBus</name>
-          <display>Azure.Messaging.ServiceBus (7.21.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>7.21.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="1f5f8fe0-5a08-486f-88ac-36801218b19a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>MassTransit</name>
-          <display>MassTransit (9.2.6)</display>
-          <isAbstract>false</isAbstract>
-          <value>9.2.6</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
-          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
-          <packageName>Intent.Eventing.MassTransit</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="59606dad-b026-4d55-8491-c717a1335b06" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>9.2.6</name>
       <display>9.2.6 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
@@ -225,9 +158,76 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="f7e77f29-679c-4ded-b367-e1b418a6ba78" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>91c9a9d7-5893-4dae-ad43-6f3b44b72b69</parentFolderId>
+      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+      <packageName>Intent.Eventing.MassTransit</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="f93ec52c-87d5-4fc7-ab81-0b8d4aa255dc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Azure.Identity</name>
+          <display>Azure.Identity (1.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="b2d51914-ce63-4721-8e32-bdcd3265b72d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Azure.Messaging.ServiceBus</name>
+          <display>Azure.Messaging.ServiceBus (7.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>7.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="1334b318-776e-438e-8434-374e8f1fcb7f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>MassTransit</name>
+          <display>MassTransit (9.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>f7e77f29-679c-4ded-b367-e1b418a6ba78</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="9331b277-bc33-4317-9c14-b3e3bd2bd6ae" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.6</name>
-      <display>9.2.6 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -248,7 +248,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="abe151d4-f7d6-4f4c-a50f-21a29805ce41" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="702df894-ef4b-4cfe-940a-d4e7c40efd25" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Identity</name>
           <display>Azure.Identity (1.21.0)</display>
           <isAbstract>false</isAbstract>
@@ -262,7 +262,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="d1f151cb-fdd6-4b7c-873a-3af490ec481d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1493a26a-6437-40fc-88ec-5c0602386df3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Azure.Messaging.ServiceBus</name>
           <display>Azure.Messaging.ServiceBus (7.21.0)</display>
           <isAbstract>false</isAbstract>
@@ -276,14 +276,81 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3c9411cb-0bd8-4d89-abc4-81995f40577f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c13cdf50-818a-4a89-bcaf-34d8cbf9bff9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>MassTransit</name>
-          <display>MassTransit (9.2.6)</display>
+          <display>MassTransit (9.3.0)</display>
           <isAbstract>false</isAbstract>
-          <value>9.2.6</value>
+          <value>9.3.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>9331b277-bc33-4317-9c14-b3e3bd2bd6ae</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="fbe58d95-2b4d-409b-900d-6c2e9d170688" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>9.3.0</name>
+      <display>9.3.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>91c9a9d7-5893-4dae-ad43-6f3b44b72b69</parentFolderId>
+      <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+      <packageName>Intent.Eventing.MassTransit</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="5740f07c-f259-490e-a35d-9c889c1d794e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Azure.Identity</name>
+          <display>Azure.Identity (1.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>1.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>fbe58d95-2b4d-409b-900d-6c2e9d170688</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="40386cf2-7d26-4ac8-b6f4-416439b1221d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Azure.Messaging.ServiceBus</name>
+          <display>Azure.Messaging.ServiceBus (7.21.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>7.21.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>fbe58d95-2b4d-409b-900d-6c2e9d170688</parentFolderId>
+          <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
+          <packageName>Intent.Eventing.MassTransit</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d23434f4-7f68-4db3-925e-8247f63bc18f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>MassTransit</name>
+          <display>MassTransit (9.3.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>9.3.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>fbe58d95-2b4d-409b-900d-6c2e9d170688</parentFolderId>
           <packageId>6502ee82-f515-4007-9635-bade3eb88e72</packageId>
           <packageName>Intent.Eventing.MassTransit</packageName>
           <stereotypes />

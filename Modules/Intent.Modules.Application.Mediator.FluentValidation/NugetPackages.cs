@@ -18,7 +18,8 @@ namespace Intent.Modules.Application.Mediator.FluentValidation
             NugetRegistry.Register(FluentValidationPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 8, >= 0) => new PackageVersion("12.1.1"),
+                        ( >= 8, >= 0) => new PackageVersion("12.2.0"),
+                        ( >= 7, >= 0) => new PackageVersion("11.12.0"),
                         ( >= 6, >= 0) => new PackageVersion("11.12.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{FluentValidationPackageName}'"),
                     }

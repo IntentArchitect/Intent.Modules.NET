@@ -19,9 +19,11 @@ namespace Intent.Modules.Ardalis.Repositories
             NugetRegistry.Register(ArdalisSpecificationPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
+                        ( >= 11, >= 0) => new PackageVersion("10.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.0"),
                         ( >= 9, >= 0) => new PackageVersion("9.3.1"),
                         ( >= 8, >= 0) => new PackageVersion("9.3.1"),
-                        ( >= 2, >= 0) => new PackageVersion("9.3.1")
+                        ( >= 2, >= 0) => new PackageVersion("10.0.0")
                             .WithNugetDependency("System.Buffers", "4.6.1")
                             .WithNugetDependency("System.Memory", "4.6.3"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{ArdalisSpecificationPackageName}'"),
@@ -30,6 +32,14 @@ namespace Intent.Modules.Ardalis.Repositories
             NugetRegistry.Register(ArdalisSpecificationEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
+                        ( >= 11, >= 0) => new PackageVersion("10.0.0")
+                            .WithNugetDependency("Ardalis.Specification", "10.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.0")
+                            .WithNugetDependency("Ardalis.Specification", "10.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15"),
                         ( >= 9, >= 0) => new PackageVersion("9.3.1")
                             .WithNugetDependency("Ardalis.Specification", "9.3.1")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "9.0.8")

@@ -1,3 +1,9 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.Extensions.Configuration.Binder` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+  - `Microsoft.Extensions.DependencyInjection.Abstractions` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0); 10.0.15 → 11.0.1 (net7.0, net6.0)
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

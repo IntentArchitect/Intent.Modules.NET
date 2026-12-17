@@ -19,11 +19,16 @@ namespace Intent.Modules.EntityFrameworkCore.SecondLevelCaching
             NugetRegistry.Register(EFCoreSecondLevelCacheInterceptorPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("5.6.1")
-                            .WithNugetDependency("AsyncKeyedLock", "8.1.2")
+                        ( >= 11, >= 0) => new PackageVersion("5.6.2")
+                            .WithNugetDependency("AsyncKeyedLock", "8.1.3")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
+                            .WithNugetDependency("System.IO.Hashing", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("5.6.2")
+                            .WithNugetDependency("AsyncKeyedLock", "8.1.3")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.0")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.0")
-                            .WithNugetDependency("System.IO.Hashing", "10.0.14"),
+                            .WithNugetDependency("System.IO.Hashing", "11.0.0"),
                         ( >= 9, >= 0) => new PackageVersion("5.6.1")
                             .WithNugetDependency("AsyncKeyedLock", "8.1.2")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "9.0.0")
@@ -58,20 +63,20 @@ namespace Intent.Modules.EntityFrameworkCore.SecondLevelCaching
             NugetRegistry.Register(MessagePackPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 9, >= 0) => new PackageVersion("3.1.12")
+                        ( >= 9, >= 0) => new PackageVersion("3.1.12", locked: true)
                             .WithNugetDependency("MessagePack.Annotations", "3.1.12")
                             .WithNugetDependency("MessagePackAnalyzer", "3.1.12")
                             .WithNugetDependency("Microsoft.NET.StringTools", "17.11.4"),
-                        ( >= 8, >= 0) => new PackageVersion("3.1.12")
+                        ( >= 8, >= 0) => new PackageVersion("3.1.12", locked: true)
                             .WithNugetDependency("MessagePack.Annotations", "3.1.12")
                             .WithNugetDependency("MessagePackAnalyzer", "3.1.12")
                             .WithNugetDependency("Microsoft.NET.StringTools", "17.11.4"),
-                        ( >= 2, >= 1) => new PackageVersion("3.1.12")
+                        ( >= 2, >= 1) => new PackageVersion("3.1.12", locked: true)
                             .WithNugetDependency("MessagePack.Annotations", "3.1.12")
                             .WithNugetDependency("MessagePackAnalyzer", "3.1.12")
                             .WithNugetDependency("Microsoft.NET.StringTools", "17.11.4")
                             .WithNugetDependency("System.Collections.Immutable", "8.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("3.1.12")
+                        ( >= 2, >= 0) => new PackageVersion("3.1.12", locked: true)
                             .WithNugetDependency("MessagePack.Annotations", "3.1.12")
                             .WithNugetDependency("MessagePackAnalyzer", "3.1.12")
                             .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "8.0.0")

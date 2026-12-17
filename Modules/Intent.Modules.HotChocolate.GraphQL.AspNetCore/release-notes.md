@@ -1,3 +1,9 @@
+### Version 6.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `HotChocolate.AspNetCore` 16.7.5 → 16.8.2 (net11.0, net10.0, net9.0, net8.0); 14.3.5 → 14.3.8 (net7.0, net6.0)
+  - `HotChocolate.AspNetCore.Authorization` 16.7.5 → 16.8.2 (net11.0, net10.0, net9.0, net8.0); 14.3.5 → 14.3.8 (net7.0, net6.0)
+
 ### Version 6.1.0
 
 - Fixed: Applications failed at startup (`The object type Mutation has to at least define one field`) when every GraphQL mutation had no return type. The mutation type is now only registered when it has fields.

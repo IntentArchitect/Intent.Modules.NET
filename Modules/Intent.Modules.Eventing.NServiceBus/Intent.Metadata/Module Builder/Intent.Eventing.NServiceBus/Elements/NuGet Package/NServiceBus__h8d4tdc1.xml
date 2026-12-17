@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="e797c230-8ee5-4894-b1e0-3b51815cfd7e" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.2.9</name>
-      <display>10.2.9 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.2.11</name>
+      <display>10.2.11 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="4e9a6c27-9c9c-4249-87c1-3f88576e5d01" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="23c3385c-7e07-4e1b-a7ef-ee4af052dd60" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Hosting</name>
           <display>Microsoft.Extensions.Hosting (10.0.9)</display>
           <isAbstract>false</isAbstract>
@@ -61,7 +61,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e071afbe-0d27-4f75-85de-16ddf0747e44" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4f4e76dd-fec2-47a6-988b-32aaa96611aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NServiceBus.MessageInterfaces</name>
           <display>NServiceBus.MessageInterfaces (1.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -75,7 +75,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ff11159f-82fe-439a-8c33-b8f2937e77ba" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="900701ee-e503-484b-b10e-3f58b73c3736" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.IO.Hashing</name>
           <display>System.IO.Hashing (10.0.9)</display>
           <isAbstract>false</isAbstract>
@@ -254,8 +254,8 @@
       </childElements>
     </childElement>
     <childElement id="32a30b2d-f542-42b9-93cb-056e49962b7c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>9.2.12</name>
-      <display>9.2.12 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>9.2.13</name>
+      <display>9.2.13 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -276,7 +276,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="be13cdae-bb88-46e2-9539-8bd4dd4b5a85" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="4a7d54b0-0d35-4545-beae-85492721b86d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.DependencyInjection</name>
           <display>Microsoft.Extensions.DependencyInjection (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -290,7 +290,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f6eed23d-0714-42f3-8b4e-3960bddd0ba6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="401d646d-0761-4a33-b72b-5f55b325cd12" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Diagnostics</name>
           <display>Microsoft.Extensions.Diagnostics (8.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -304,7 +304,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="451d7392-b846-47ce-acef-f3d78c6c9a8a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bafc6cd2-5884-44f8-a2e9-25602d88bd31" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NServiceBus.MessageInterfaces</name>
           <display>NServiceBus.MessageInterfaces (1.0.0)</display>
           <isAbstract>false</isAbstract>

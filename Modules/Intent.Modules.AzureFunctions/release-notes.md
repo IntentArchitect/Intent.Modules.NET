@@ -1,3 +1,27 @@
+### Version 5.1.2
+
+- Improvement: Updated NuGet package versions:
+  - `AutoMapper` 16.3.0 → 17.0.0
+  - `MediatR` 14.3.0 → 15.0.0
+  - `Microsoft.Azure.Functions.Worker.Extensions.Storage.Queues` 5.5.5 → 5.5.6
+  - `Microsoft.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Cosmos` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Design` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.InMemory` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Proxies` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.SqlServer` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Tools` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.Extensions.Configuration.Abstractions` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Configuration.Binder` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Configuration.EnvironmentVariables` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Configuration.FileExtensions` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Configuration.Json` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Configuration.UserSecrets` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.DependencyInjection` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Http` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `Microsoft.Extensions.Logging` 11.0.0 → 11.0.1 (net11.0, net10.0); 10.0.15 → 10.0.16 (net9.0, net8.0)
+  - `RabbitMQ.Client` 7.2.2 → 7.3.1
+
 ### Version 5.1.1
 
 - Improvement: Added a `Use Application Insights` setting (on by default). Turned off, isolated Functions apps get no Application Insights registration in `Program.cs`, `Microsoft.Azure.Functions.Worker.ApplicationInsights` is removed, and `Microsoft.ApplicationInsights.WorkerService` is installed at 3.x for telemetry you configure yourself.

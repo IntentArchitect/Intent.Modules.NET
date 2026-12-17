@@ -1,3 +1,20 @@
+### Version 2.4.0
+
+- Improvement: Updated NuGet package versions:
+  - `OpenTelemetry` 1.20.1 → 1.22.0
+  - `OpenTelemetry.Exporter.Console` 1.20.1 → 1.22.0
+  - `OpenTelemetry.Exporter.OpenTelemetryProtocol` 1.20.1 → 1.22.0
+  - `OpenTelemetry.Extensions.Hosting` 1.20.1 → 1.22.0
+  - `OpenTelemetry.Instrumentation.AspNetCore` 1.20.2 → 1.21.0
+  - `OpenTelemetry.Instrumentation.Http` 1.20.2 → 1.21.0
+  - `OpenTelemetry.Instrumentation.Process` 1.20.1-rc.1 → 1.21.0-rc.1
+  - `OpenTelemetry.Instrumentation.Runtime` 1.20.1 → 1.21.0
+  - `OpenTelemetry.Instrumentation.SqlClient` 1.20.2 → 1.21.0
+
+> ⚠️ **BREAKING CHANGES**
+>
+> OpenTelemetry 1.22 no longer flows a `Baggage` change made inside an awaited method back to its caller; set the `OpenTelemetry.Baggage.AllowUnsafeLegacyFlow` AppContext switch to restore the old behaviour while you adapt. For details see [opentelemetry-dotnet#8042](https://github.com/open-telemetry/opentelemetry-dotnet/pull/8042).
+
 ### Version 2.3.0
 
 - Improvement: Updated NuGet package versions:

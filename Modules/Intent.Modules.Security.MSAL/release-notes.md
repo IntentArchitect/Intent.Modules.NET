@@ -1,3 +1,13 @@
+### Version 4.4.2
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Authentication.JwtBearer` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.AspNetCore.Authentication.OpenIdConnect` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.Identity.Web` 4.18.0 → 4.19.0
+  - `Microsoft.Identity.Web.MicrosoftGraph` 4.18.0 → 4.19.0
+  - `Microsoft.Identity.Web.UI` 4.18.0 → 4.19.0
+- Fixed: Projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so the 10.0.2 that `Microsoft.Identity.Web` and `JwtBearer` pull in through `Microsoft.IdentityModel`, covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), no longer resolves.
+
 ### Version 4.4.1
 
 - Improvement: Removed the registration for the deprecated `IdentityModel` NuGet package, superseded by `Duende.IdentityModel`; projects that still reference `IdentityModel` continue to have it removed.

@@ -1,3 +1,8 @@
+### Version 4.1.5
+
+- Improvement: Updated NuGet package versions:
+  - `Ardalis.GuardClauses` 5.0.0 → 6.0.0
+
 ### Version 4.1.4
 
 - Fixed: Minimum client version.

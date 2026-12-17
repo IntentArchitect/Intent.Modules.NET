@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="d84aec48-a267-4ea2-a9c8-c77adc505d05" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.4.2</name>
-      <display>2.4.2 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <name>2.4.3</name>
+      <display>2.4.3 ( &gt;= .NETStandard,Version=v2.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,7 +47,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d8bb287c-f7c6-46a8-9a24-ff6cd6fa5bb5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="765bb1d4-1ea1-40c9-b800-fa56b324e650" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Amazon.Lambda.Core</name>
           <display>Amazon.Lambda.Core (3.4.0)</display>
           <isAbstract>false</isAbstract>
@@ -64,8 +64,8 @@
       </childElements>
     </childElement>
     <childElement id="1b7741e8-09e2-4949-b851-e9be564c6d1c" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.4.2</name>
-      <display>2.4.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>2.4.3</name>
+      <display>2.4.3 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -86,7 +86,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="51f33f5e-8a7c-4e4e-87a2-bf1134a8a797" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6dbe7f4c-9591-455f-ae17-8f13923d6adf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Amazon.Lambda.Core</name>
           <display>Amazon.Lambda.Core (3.4.0)</display>
           <isAbstract>false</isAbstract>
@@ -103,8 +103,8 @@
       </childElements>
     </childElement>
     <childElement id="1c42fd8d-139f-4e99-961a-52404d3f7e15" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>2.4.2</name>
-      <display>2.4.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>2.4.3</name>
+      <display>2.4.3 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,7 +125,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="61942c73-d179-4777-acf2-df3c7d75c2ec" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="49a4697d-b9ca-4caf-8ddc-513958c79674" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Amazon.Lambda.Core</name>
           <display>Amazon.Lambda.Core (3.4.0)</display>
           <isAbstract>false</isAbstract>

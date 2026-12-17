@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `SonarAnalyzer.CSharp` 10.35.0.4138 → 10.38.0.16364
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

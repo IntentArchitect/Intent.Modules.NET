@@ -24,101 +24,6 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="b04c95bf-fc27-4d27-a271-b7a876f80855" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.3.0</name>
-      <display>16.3.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>b7f91fda-cdd2-40fb-8bd9-d7147fc9bd52</parentFolderId>
-      <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-      <packageName>Intent.Application.AutoMapper</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
-          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
-          <properties>
-            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
-            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements>
-        <childElement id="845ef60a-7765-4217-a094-ef453d00d9e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Bcl.HashCode</name>
-          <display>Microsoft.Bcl.HashCode (6.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>6.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
-          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-          <packageName>Intent.Application.AutoMapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="aab1ad11-45db-443c-b69b-f77b2a290962" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Logging.Abstractions</name>
-          <display>Microsoft.Extensions.Logging.Abstractions (10.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
-          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-          <packageName>Intent.Application.AutoMapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="43f108cd-e4bf-4fc4-a00c-1c6be30ae955" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.Extensions.Options</name>
-          <display>Microsoft.Extensions.Options (10.0.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>10.0.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
-          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-          <packageName>Intent.Application.AutoMapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="9670c583-2b67-4340-ad8d-965146698aec" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>Microsoft.IdentityModel.JsonWebTokens</name>
-          <display>Microsoft.IdentityModel.JsonWebTokens (8.14.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>8.14.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
-          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-          <packageName>Intent.Application.AutoMapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="6bbf38b5-d7c1-48b7-b10a-8e193ffc0efc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
-          <name>System.Reflection.Emit</name>
-          <display>System.Reflection.Emit (4.7.0)</display>
-          <isAbstract>false</isAbstract>
-          <value>4.7.0</value>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
-          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
-          <packageName>Intent.Application.AutoMapper</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="a9544a9a-6c2d-42f3-bb5b-e28eda107aab" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
       <name>16.3.0</name>
       <display>16.3.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
@@ -253,9 +158,104 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="b04c95bf-fc27-4d27-a271-b7a876f80855" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>17.0.0</name>
+      <display>17.0.0 ( &gt;= .NETStandard,Version=v2.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b7f91fda-cdd2-40fb-8bd9-d7147fc9bd52</parentFolderId>
+      <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+      <packageName>Intent.Application.AutoMapper</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETStandard,Version=v2.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="d8cd470a-689e-411b-9532-6fe697db7017" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Bcl.HashCode</name>
+          <display>Microsoft.Bcl.HashCode (6.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>6.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="d6c63387-7160-4553-8f55-97c904d1a905" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Logging.Abstractions</name>
+          <display>Microsoft.Extensions.Logging.Abstractions (10.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="352610f0-2925-42c9-bda7-fa085d6b318f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.Extensions.Options</name>
+          <display>Microsoft.Extensions.Options (10.0.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>10.0.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="82d233e7-d218-4a11-bf2b-49482b5e973f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.IdentityModel.JsonWebTokens</name>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.14.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>8.14.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="bd6e1b72-690f-4ba9-bd6e-485166a7f1f5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>System.Reflection.Emit</name>
+          <display>System.Reflection.Emit (4.7.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>4.7.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b04c95bf-fc27-4d27-a271-b7a876f80855</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
     <childElement id="eee4d67b-30a2-4fe2-896e-476a4b83fcbf" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.3.0</name>
-      <display>16.3.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>17.0.0</name>
+      <display>17.0.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -276,7 +276,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="d902339b-9300-4cbf-a46e-145a46da4cb8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6eca7ac9-6842-40f3-bb85-0fc5408f123a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (10.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -290,7 +290,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="e9c0c699-1e29-40b0-ae28-d5aaed22c28f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="73dd2bc0-2863-4a86-80e3-25e6b8ebc18a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Options</name>
           <display>Microsoft.Extensions.Options (10.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -304,7 +304,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="34cb3727-9bbd-4c98-a95d-7b5e2141db16" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b3aea9fe-c524-47bf-b8d5-f0c7e74e4925" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.IdentityModel.JsonWebTokens</name>
           <display>Microsoft.IdentityModel.JsonWebTokens (8.14.0)</display>
           <isAbstract>false</isAbstract>
@@ -312,6 +312,45 @@
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>eee4d67b-30a2-4fe2-896e-476a4b83fcbf</parentFolderId>
+          <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+          <packageName>Intent.Application.AutoMapper</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="b7703b50-f42e-40b5-b718-940a39368417" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>17.0.0</name>
+      <display>17.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b7f91fda-cdd2-40fb-8bd9-d7147fc9bd52</parentFolderId>
+      <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
+      <packageName>Intent.Application.AutoMapper</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="17ee9ae7-2e24-4944-8a41-3321768e73cd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>Microsoft.IdentityModel.JsonWebTokens</name>
+          <display>Microsoft.IdentityModel.JsonWebTokens (8.14.0)</display>
+          <isAbstract>false</isAbstract>
+          <value>8.14.0</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>b7703b50-f42e-40b5-b718-940a39368417</parentFolderId>
           <packageId>bbd2c56f-b591-4434-ac25-2b08337570c3</packageId>
           <packageName>Intent.Application.AutoMapper</packageName>
           <stereotypes />

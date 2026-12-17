@@ -59,6 +59,15 @@
       <deviationsHash>F19DCE958B9700EF148711F6DBA661E22BD3832B946D534A04AE819634701BF6</deviationsHash>
     </file>
     <file>
+      <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#3bb69eff-0d9c-43f6-b15d-72022316574e</correlationId>
+      <path>Templates/Isolated/Program/ProgramTemplatePartial.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-15T13:55:52.6261169Z</updatedAt>
+      <deviationsHash>24AB32E47D4B9257B34481BEB3955FDB6272C1D3EEE1B739953BD2903CDB63F6</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#a8bb8b25-bd0b-4ebb-b78e-f6c328430707</correlationId>
       <path>Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplatePartial.cs</path>
       <count>1</count>

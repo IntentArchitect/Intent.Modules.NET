@@ -2,16 +2,16 @@
 <managedFiles version="1" applicationId="23a2e556-4b65-4e09-b1b6-be706e425f17">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Intent.AspNetCore.DistributedCaching.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AspNetCore.DistributedCaching.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AspNetCore.DistributedCaching.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="6755d512-de99-44b6-b3b8-29bc0878ee25" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplatePartial.cs" deviationsHash="442573A7681081452B81ED55F655A95BC324931548D81777DDFBED4921655A73" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/IDistributedCacheExtensions/IDistributedCacheExtensionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/IDistributedCacheExtensions/IDistributedCacheExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="d8ebd780-6e1c-46c7-8041-695663ee223b" />
+  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplatePartial.cs" deviationsHash="442573A7681081452B81ED55F655A95BC324931548D81777DDFBED4921655A73" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b4c2413f-4f64-4e91-9c9b-2f17150dab68" />
+  <file path="Templates/DistributedCacheWithUnitOfWork/DistributedCacheWithUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b4c2413f-4f64-4e91-9c9b-2f17150dab68" />
+  <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="c6b19606-dd34-4b26-bdc7-e53ee68da980" />
+  <file path="Templates/DistributedCacheWithUnitOfWorkInterface/DistributedCacheWithUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="c6b19606-dd34-4b26-bdc7-e53ee68da980" />
+  <file path="Templates/IDistributedCacheExtensions/IDistributedCacheExtensionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="826d08c4-3134-48d1-8505-e09c37375052" />
+  <file path="Templates/IDistributedCacheExtensions/IDistributedCacheExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="826d08c4-3134-48d1-8505-e09c37375052" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="ef7e68af-971e-4762-a84e-8ad2b17d7bcd" />
 </managedFiles>

@@ -1,3 +1,10 @@
+### Version 3.0.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Http.Abstractions` 2.3.14 → 2.3.15
+  - `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.SqlServer` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+
 ### Version 3.0.0
 
 - Breaking: Requires Intent.Modelers.UI 2.0 and Intent.Blazor 3.0.

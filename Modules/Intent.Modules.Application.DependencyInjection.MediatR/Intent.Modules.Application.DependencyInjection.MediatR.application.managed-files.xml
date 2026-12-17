@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="2f121661-1f9c-49c5-832a-121798b17b84">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtentions/DependencyInjectionFactoryExtension.cs" deviationsHash="955FABCD30134D834E0C542B8E20A5C832EF29CB00089A12907AEF7BBFC8CA93" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtentions/DependencyInjectionFactoryExtension.cs" deviationsHash="955FABCD30134D834E0C542B8E20A5C832EF29CB00089A12907AEF7BBFC8CA93" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="dc90cc72-2170-4cc5-b685-43317caacfd6" />
   <file path="Intent.Application.DependencyInjection.MediatR.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Application.DependencyInjection.MediatR.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Application.DependencyInjection.MediatR.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="b2aea0f3-0359-476b-aa06-0f02a493ea43" />
   <file path="NugetPackages.cs" deviationsHash="24C46819401B928BDF1F8B8126341FF355A186B986071036DD2A10D061C2B160" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="00e3615b-00c1-480e-ac73-2ee3715c95fc" />
 </managedFiles>

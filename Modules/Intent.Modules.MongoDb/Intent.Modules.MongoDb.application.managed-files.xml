@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="55fab815-1172-48e8-b36a-c34d6468f928">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/ClassExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/ClassModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/DocumentStoreIndexModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DocumentStoreIndexModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/IndexFieldModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="FactoryExtensions/DependencyInjectionFactoryExtension.cs" deviationsHash="E668B7EFDC9981CF7CB9FDD2D230E7A91E1BB2C0BD214257D84958B5F9C3CDD0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/EntityFactoryExtension.cs" deviationsHash="313927F7B69425578A671396D4147B4CC01E09BEE811D31891F248C55E467512" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="Intent.Modules.MongoDb.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Api/ClassExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="c0634e31-c733-43d9-81de-280d8f883158" />
+  <file path="Api/ClassModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="04e12b51-ed12-42a3-9667-a6aa81bb6d10" />
+  <file path="Api/DocumentStoreIndexModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="fcd2985d-6794-4c0f-a01f-7d278e566b6d" />
+  <file path="Api/DocumentStoreIndexModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="fcd2985d-6794-4c0f-a01f-7d278e566b6d" />
+  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="4d95d53a-8855-4f35-aa82-e312643f5c5f" />
+  <file path="Api/IndexFieldModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="e22a4f98-e62c-428c-8fc8-a6523f72d6e6" />
+  <file path="FactoryExtensions/DependencyInjectionFactoryExtension.cs" deviationsHash="E668B7EFDC9981CF7CB9FDD2D230E7A91E1BB2C0BD214257D84958B5F9C3CDD0" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d9b9b16c-50cd-4c7e-a2e0-a92a3446befc" />
+  <file path="FactoryExtensions/EntityFactoryExtension.cs" deviationsHash="313927F7B69425578A671396D4147B4CC01E09BEE811D31891F248C55E467512" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="fbce7f40-2eba-4a2a-90f8-8edde9ba6b07" />
+  <file path="Intent.Modules.MongoDb.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="c5f035f7-791e-44cb-945c-a8da230f0326" />
   <file path="Intent.MongoDb.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Migrations/Migration_02_00_00_Alpha_02.cs" deviationsHash="19F540201E3A94B438B0BEE8E9B861053BD4750E90D627307A9088D7DEFB0CF9" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="65CD0988739E12A551C490776AF8E7CB5B87D37F40406546ADC844F9049FB7B6" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
+  <file path="Migrations/Migration_02_00_00_Alpha_02.cs" deviationsHash="19F540201E3A94B438B0BEE8E9B861053BD4750E90D627307A9088D7DEFB0CF9" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="ef7901e4-083e-4382-82a7-742db58f81f4" />
+  <file path="Migrations/OnInstallMigration.cs" deviationsHash="65CD0988739E12A551C490776AF8E7CB5B87D37F40406546ADC844F9049FB7B6" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="a3a86228-154c-4b8e-9de2-ba86bb8a0c91" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/MongoConfigurationExtensions/MongoConfigurationExtensionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoConfigurationExtensions/MongoConfigurationExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MongoDbMapping/MongoDbMappingTemplatePartial.cs" deviationsHash="A03BD698758D3D695434D06E5B9E92FCE23DA6C383420EE8432FD5FEB7B16E74" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbMapping/MongoDbMappingTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/MongoDbMultiTenantConnectionFactory/MongoDbMultiTenantConnectionFactoryTemplatePartial.cs" deviationsHash="B7ED231F83D9C5F8F49C0D8D91DDE412FEA712455C389D4FCC1A8A4DED415041" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbMultiTenantConnectionFactory/MongoDbMultiTenantConnectionFactoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MongoDbPagedList/MongoDbPagedListTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbPagedList/MongoDbPagedListTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MongoDbRepository/MongoDbRepositoryTemplatePartial.cs" deviationsHash="A37885470C2317402D42CF0ED118DDF2C785272670AF798B630EE4519C16B9A2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbRepository/MongoDbRepositoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/MongoDbRepositoryBase/MongoDbRepositoryBaseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbRepositoryBase/MongoDbRepositoryBaseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
-  <file path="Templates/MongoDbRepositoryInterface/MongoDbRepositoryInterfaceTemplatePartial.cs" deviationsHash="007D53AD4FA2C2F8293B6E1431CC6E3957B65705ACE088A69C4875E8195737F9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbRepositoryInterface/MongoDbRepositoryInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
-  <file path="Templates/MongoDbUnitOfWork/MongoDbUnitOfWorkTemplatePartial.cs" deviationsHash="EDB2879C717DC6CA66E71253CA0EA7EC0BD82ED56ED78507EE8028861DFBA1C5" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbUnitOfWork/MongoDbUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MongoDbUnitOfWorkInterface/MongoDbUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbUnitOfWorkInterface/MongoDbUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MongoDbValueObjectDocument/MongoDbValueObjectDocumentTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbValueObjectDocument/MongoDbValueObjectDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/MongoDbValueObjectDocumentInterface/MongoDbValueObjectDocumentInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoDbValueObjectDocumentInterface/MongoDbValueObjectDocumentInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/MongoMappingConfigurationInterface/MongoMappingConfigurationInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MongoMappingConfigurationInterface/MongoMappingConfigurationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="3f385f6e-90c2-4071-bde2-7d8943252fd5" />
+  <file path="Templates/MongoConfigurationExtensions/MongoConfigurationExtensionsTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a9b317c6-6a55-4007-8f39-81f2625e794d" />
+  <file path="Templates/MongoConfigurationExtensions/MongoConfigurationExtensionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="a9b317c6-6a55-4007-8f39-81f2625e794d" />
+  <file path="Templates/MongoDbMapping/MongoDbMappingTemplatePartial.cs" deviationsHash="A03BD698758D3D695434D06E5B9E92FCE23DA6C383420EE8432FD5FEB7B16E74" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e5f6d78a-846a-4c3a-be0a-82afc443e19b" />
+  <file path="Templates/MongoDbMapping/MongoDbMappingTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="e5f6d78a-846a-4c3a-be0a-82afc443e19b" />
+  <file path="Templates/MongoDbMultiTenantConnectionFactory/MongoDbMultiTenantConnectionFactoryTemplatePartial.cs" deviationsHash="B7ED231F83D9C5F8F49C0D8D91DDE412FEA712455C389D4FCC1A8A4DED415041" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="6137a03f-b3af-4a41-8518-133793948164" />
+  <file path="Templates/MongoDbMultiTenantConnectionFactory/MongoDbMultiTenantConnectionFactoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="6137a03f-b3af-4a41-8518-133793948164" />
+  <file path="Templates/MongoDbPagedList/MongoDbPagedListTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="ae603461-05bd-47b3-8927-d2f1684f29be" />
+  <file path="Templates/MongoDbPagedList/MongoDbPagedListTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="ae603461-05bd-47b3-8927-d2f1684f29be" />
+  <file path="Templates/MongoDbRepository/MongoDbRepositoryTemplatePartial.cs" deviationsHash="A37885470C2317402D42CF0ED118DDF2C785272670AF798B630EE4519C16B9A2" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="036ed279-7d55-41c9-b198-f7d9ed4a2ff1" />
+  <file path="Templates/MongoDbRepository/MongoDbRepositoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="036ed279-7d55-41c9-b198-f7d9ed4a2ff1" />
+  <file path="Templates/MongoDbRepositoryBase/MongoDbRepositoryBaseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="2408374d-0ec0-4486-99ed-a4f918204d0b" />
+  <file path="Templates/MongoDbRepositoryBase/MongoDbRepositoryBaseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="2408374d-0ec0-4486-99ed-a4f918204d0b" />
+  <file path="Templates/MongoDbRepositoryInterface/MongoDbRepositoryInterfaceTemplatePartial.cs" deviationsHash="007D53AD4FA2C2F8293B6E1431CC6E3957B65705ACE088A69C4875E8195737F9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a02b3b6c-61c3-4459-98c3-be18796945e6" />
+  <file path="Templates/MongoDbRepositoryInterface/MongoDbRepositoryInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="a02b3b6c-61c3-4459-98c3-be18796945e6" />
+  <file path="Templates/MongoDbUnitOfWork/MongoDbUnitOfWorkTemplatePartial.cs" deviationsHash="EDB2879C717DC6CA66E71253CA0EA7EC0BD82ED56ED78507EE8028861DFBA1C5" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="d8e11a4c-44a7-4050-9d7e-5d6c9bd7c271" />
+  <file path="Templates/MongoDbUnitOfWork/MongoDbUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="d8e11a4c-44a7-4050-9d7e-5d6c9bd7c271" />
+  <file path="Templates/MongoDbUnitOfWorkInterface/MongoDbUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="97a9caeb-8167-47f9-a31d-0e8f8c99d5c8" />
+  <file path="Templates/MongoDbUnitOfWorkInterface/MongoDbUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="97a9caeb-8167-47f9-a31d-0e8f8c99d5c8" />
+  <file path="Templates/MongoDbValueObjectDocument/MongoDbValueObjectDocumentTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="4b045fb2-2880-4d1c-9633-04e011579c64" />
+  <file path="Templates/MongoDbValueObjectDocument/MongoDbValueObjectDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="4b045fb2-2880-4d1c-9633-04e011579c64" />
+  <file path="Templates/MongoDbValueObjectDocumentInterface/MongoDbValueObjectDocumentInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="ab474871-f93e-4199-a488-14bafe8ffc9a" />
+  <file path="Templates/MongoDbValueObjectDocumentInterface/MongoDbValueObjectDocumentInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="ab474871-f93e-4199-a488-14bafe8ffc9a" />
+  <file path="Templates/MongoMappingConfigurationInterface/MongoMappingConfigurationInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="bf297ff6-e680-4564-8685-44d222cfad84" />
+  <file path="Templates/MongoMappingConfigurationInterface/MongoMappingConfigurationInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="bf297ff6-e680-4564-8685-44d222cfad84" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="modelers/MongoDb Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="modelers/MongoDb Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="c1f5fb5e-a1fc-47f2-99f2-c377c4714d88" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="6007c574-ada4-4da2-ac87-a899c80d3d5f" />
 </managedFiles>

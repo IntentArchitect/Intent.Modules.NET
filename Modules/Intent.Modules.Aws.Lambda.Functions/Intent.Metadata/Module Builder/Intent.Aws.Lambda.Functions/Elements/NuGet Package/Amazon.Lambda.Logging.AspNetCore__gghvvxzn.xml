@@ -187,8 +187,8 @@
       </childElements>
     </childElement>
     <childElement id="527e17f9-76c6-4aed-b4eb-9f7a849d8654" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.1.0</name>
-      <display>5.1.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>5.1.1</name>
+      <display>5.1.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -209,11 +209,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="ed16f135-0b6b-4568-85b8-30adbda5cb45" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d2ac513b-f1fa-42cb-a235-f02ed316d8f9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Amazon.Lambda.Core</name>
-          <display>Amazon.Lambda.Core (3.3.0)</display>
+          <display>Amazon.Lambda.Core (3.4.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.3.0</value>
+          <value>3.4.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>527e17f9-76c6-4aed-b4eb-9f7a849d8654</parentFolderId>
@@ -223,7 +223,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="62d31303-20b9-4568-a8a5-af8425b33055" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5d2dadde-c3bb-4116-8c3f-08d08e494559" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
           <display>Microsoft.Extensions.Configuration.Abstractions (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -237,7 +237,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9ab9ce4c-2500-4645-b59e-ba4738b00534" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="267d419b-3c04-478d-b52a-eb43bc65660b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
           <display>Microsoft.Extensions.Logging (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -251,7 +251,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a5e5fa9c-eadf-4694-acb4-88cb58a9713c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1ff1e6f2-5d4c-493b-9a6b-f85c1dd2f03c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -268,8 +268,8 @@
       </childElements>
     </childElement>
     <childElement id="6d463e79-ce9a-4cd6-8950-3cc67ab02f99" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.1.0</name>
-      <display>5.1.0 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>5.1.1</name>
+      <display>5.1.1 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -290,11 +290,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="68190e16-49f1-4ac3-80a1-3c236272d94e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb011942-303b-44b8-8b6b-05fb11283a89" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Amazon.Lambda.Core</name>
-          <display>Amazon.Lambda.Core (3.3.0)</display>
+          <display>Amazon.Lambda.Core (3.4.0)</display>
           <isAbstract>false</isAbstract>
-          <value>3.3.0</value>
+          <value>3.4.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6d463e79-ce9a-4cd6-8950-3cc67ab02f99</parentFolderId>
@@ -304,7 +304,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="5c67d5db-40a8-406e-96b7-58409807a81c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="599a54bf-df20-4226-9362-4833c2862c91" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
           <display>Microsoft.Extensions.Configuration.Abstractions (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -318,7 +318,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="32ec08d1-a254-43f5-9fb1-1c2ac8ec0e9c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="beea5b12-42e6-4f90-882e-7e33868f710a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
           <display>Microsoft.Extensions.Logging (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -332,7 +332,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ce65dd6c-d02e-40b0-a554-afeeb56ad783" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="de3606c6-7993-49f3-b69d-2448838523e5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.1.0)</display>
           <isAbstract>false</isAbstract>

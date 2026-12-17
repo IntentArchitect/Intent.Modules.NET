@@ -72,14 +72,14 @@ namespace Intent.Modules.AspNetCore.MultiTenancy
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreInMemoryPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16"),
                         ( >= 8, >= 0) => new PackageVersion("9.0.23")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "9.0.23")
@@ -95,13 +95,19 @@ namespace Intent.Modules.AspNetCore.MultiTenancy
             NugetRegistry.Register(MicrosoftExtensionsHostingAbstractionsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.FileProviders.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.0"),
-                        ( >= 8, >= 0) => new PackageVersion("8.0.0"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.FileProviders.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "11.0.1"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Diagnostics.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.FileProviders.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging.Abstractions", "10.0.16"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsHostingAbstractionsPackageName}'"),
                     }
                 );

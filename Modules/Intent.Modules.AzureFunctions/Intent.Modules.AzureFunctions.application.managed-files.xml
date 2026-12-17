@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="411531a2-eb34-4b48-b722-ffd07f1ede61">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/AzureFunctionModel.cs" deviationsHash="C3CF2573DD8FE2E78E37060D16625FF310015510E617494B15BBBC21535C8CD3" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/AzureFunctionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/AzureFunctionParameterModel.cs" deviationsHash="4BDB67B3B18CD7CFD0B4C88F8B26069FAD5109EDADFA080378775A1419B89107" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/CommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/OperationModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/PackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
-  <file path="Api/QueryModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/AzureFunctionModel.cs" deviationsHash="C3CF2573DD8FE2E78E37060D16625FF310015510E617494B15BBBC21535C8CD3" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="702f57ca-3b5a-413b-a084-9f2d154154e7" />
+  <file path="Api/AzureFunctionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="702f57ca-3b5a-413b-a084-9f2d154154e7" />
+  <file path="Api/AzureFunctionParameterModel.cs" deviationsHash="4BDB67B3B18CD7CFD0B4C88F8B26069FAD5109EDADFA080378775A1419B89107" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="b6d4f537-eebe-4c56-8cb0-7687cf5bbe16" />
+  <file path="Api/CommandModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9" />
+  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="4e5923fd-78a1-4f07-826b-70c0cb9e03ac" />
+  <file path="Api/OperationModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e030c97a-e066-40a7-8188-808c275df3cb" />
+  <file path="Api/PackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" elementId="e00928be-7fc4-47ff-9c7d-a06a19aa6ae0" />
+  <file path="Api/QueryModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e71b0662-e29d-4db2-868b-8a12464b25d0" />
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.AzureFunctions.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.AzureFunctions.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.AzureFunctions.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="42102847-cda1-437f-9e6e-0138fbcab2a9" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/AzureFunctionClass/AzureFunctionClassDecorator.cs" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" />
-  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplatePartial.cs" deviationsHash="3A7F2E30007A82C4FB102BBD2962E12313D0C0F29ECA8D8CD434D25627DD2A79" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplatePartial.cs" deviationsHash="30A750FA76F55D86D72D2F883137F2418A36CA779356A5F211E2DD16B392430E" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/InProcess/Startup/StartupTemplatePartial.cs" deviationsHash="BC2A3208D0777863D26EEE2ECE56E63156CB98460147360A07A297979D9D6D66" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/InProcess/Startup/StartupTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplatePartial.cs" deviationsHash="F19DCE958B9700EF148711F6DBA661E22BD3832B946D534A04AE819634701BF6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/Isolated/Program/ProgramTemplatePartial.cs" deviationsHash="4DD136E32DCA065705E0E3CB0BB48D9AA3089AB2B44342953DC02E78B7FDD2E6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/Isolated/Program/ProgramTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" />
-  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" />
-  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplatePartial.cs" deviationsHash="46345AF078918757B53F666C11298B0ED51C10BB90D03C77AF1AFB37B45CB684" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="022dbddc-276c-406b-81e6-5034ad64db72" />
+  <file path="Templates/AzureFunctionClass/AzureFunctionClassDecorator.cs" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorContract" elementId="df8b1da4-bb51-4769-87bd-61b1518a303c" />
+  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplatePartial.cs" deviationsHash="3A7F2E30007A82C4FB102BBD2962E12313D0C0F29ECA8D8CD434D25627DD2A79" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="2cb4bd85-684b-4c2a-a6f0-fe47ca2cdee6" />
+  <file path="Templates/AzureFunctionClass/AzureFunctionClassTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="2cb4bd85-684b-4c2a-a6f0-fe47ca2cdee6" />
+  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="dd8ccc08-d1be-4269-a60f-aef7d9e8325c" />
+  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="dd8ccc08-d1be-4269-a60f-aef7d9e8325c" />
+  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplatePartial.cs" deviationsHash="30A750FA76F55D86D72D2F883137F2418A36CA779356A5F211E2DD16B392430E" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="dd8ccc08-d1be-4269-a60f-aef7d9e8325c" />
+  <file path="Templates/AzureFunctionClassHelper/AzureFunctionClassHelperTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="dd8ccc08-d1be-4269-a60f-aef7d9e8325c" />
+  <file path="Templates/InProcess/Startup/StartupTemplatePartial.cs" deviationsHash="BC2A3208D0777863D26EEE2ECE56E63156CB98460147360A07A297979D9D6D66" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="4cc2b906-6a28-4d05-9721-548e8a541abd" />
+  <file path="Templates/InProcess/Startup/StartupTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="4cc2b906-6a28-4d05-9721-548e8a541abd" />
+  <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplatePartial.cs" deviationsHash="F19DCE958B9700EF148711F6DBA661E22BD3832B946D534A04AE819634701BF6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="26c19497-a98d-493f-b692-66713d4f78ca" />
+  <file path="Templates/Isolated/GlobalExceptionMiddleware/GlobalExceptionMiddlewareTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="26c19497-a98d-493f-b692-66713d4f78ca" />
+  <file path="Templates/Isolated/Program/ProgramTemplatePartial.cs" deviationsHash="24AB32E47D4B9257B34481BEB3955FDB6272C1D3EEE1B739953BD2903CDB63F6" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="3bb69eff-0d9c-43f6-b15d-72022316574e" />
+  <file path="Templates/Isolated/Program/ProgramTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="3bb69eff-0d9c-43f6-b15d-72022316574e" />
+  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="6be4e869-4171-4d7f-babf-4163b0a5de0f" />
+  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="6be4e869-4171-4d7f-babf-4163b0a5de0f" />
+  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="6be4e869-4171-4d7f-babf-4163b0a5de0f" />
+  <file path="Templates/ReturnTypes/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="6be4e869-4171-4d7f-babf-4163b0a5de0f" />
+  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplate.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplate.T4Template.PreProcessed" elementId="a8bb8b25-bd0b-4ebb-b78e-f6c328430707" />
+  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplate.tt" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpT4Template" elementId="a8bb8b25-bd0b-4ebb-b78e-f6c328430707" />
+  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplatePartial.cs" deviationsHash="46345AF078918757B53F666C11298B0ED51C10BB90D03C77AF1AFB37B45CB684" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a8bb8b25-bd0b-4ebb-b78e-f6c328430707" />
+  <file path="Templates/ReturnTypes/ResourceLocationClass/ResourceLocationClassTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="a8bb8b25-bd0b-4ebb-b78e-f6c328430707" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
-  <file path="modelers/Azure Functions CQRS Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="modelers/Azure Functions Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="modelers/Azure Functions Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="modelers/Azure Functions CQRS Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="02f89497-6ed1-4926-9b80-9f2700455d00" />
+  <file path="modelers/Azure Functions Services Extensions.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="52a3fd07-2ca7-47bb-b836-7bdabb9992c4" />
+  <file path="modelers/Azure Functions Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="855ced69-036d-4282-96a6-c63f6b683cad" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="e8b8a5ee-2b83-4d7d-ba58-ffca8e8c30f0" />
 </managedFiles>

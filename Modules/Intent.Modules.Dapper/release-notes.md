@@ -1,3 +1,13 @@
+### Version 1.2.0
+
+- Improvement: Updated NuGet package versions:
+  - `Dapper` 2.1.89 → 2.1.100
+  - `Microsoft.Data.SqlClient` 7.1.1 → 8.0.0 (net11.0, net10.0); 7.1.1 → 7.1.2 (net9.0, net8.0, net7.0, net6.0)
+
+> ⚠️ **BREAKING CHANGES**
+>
+> Applications on .NET 10 or later move to Microsoft.Data.SqlClient 8, which changes connection behaviour: pool waits now count against the connect timeout, `MultiSubnetFailover` defaults to true, SQL Server 2005 is no longer supported and Azure.Identity 1.21.0 or later is required. For details see the [Microsoft.Data.SqlClient 8.0 release notes](https://github.com/dotnet/SqlClient/blob/main/release-notes/8.0/8.0.0.md).
+
 ### Version 1.1.1
 
 - Fixed: A repository operation with the `Stored Procedure` stereotype generated code that did not compile when a parameter was modelled in anything other than camelCase (e.g. `SearchTerm`): the method declared `SearchTerm` but passed `searchTerm` to the stored procedure. It now uses the parameter names exactly as the method declares them. Parameters modelled in camelCase generate the same code as before.

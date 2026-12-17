@@ -1,3 +1,12 @@
+### Version 1.2.0
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.Data.SqlClient` 7.1.1 → 8.0.0 (net11.0, net10.0); 7.1.1 → 7.1.2 (net9.0, net8.0, net7.0, net6.0)
+
+> ⚠️ **BREAKING CHANGES**
+>
+> Applications on .NET 10 or later move to Microsoft.Data.SqlClient 8, which changes connection behaviour: pool waits now count against the connect timeout, `MultiSubnetFailover` defaults to true, SQL Server 2005 is no longer supported and Azure.Identity 1.21.0 or later is required. For details see the [Microsoft.Data.SqlClient 8.0 release notes](https://github.com/dotnet/SqlClient/blob/main/release-notes/8.0/8.0.0.md).
+
 ### Version 1.1.0
 
 - Fixed: A Hangfire Job linked to a command did not compile when `Intent.Application.Mediator` was installed instead of MediatR; it now injects `Mediator.ISender`.

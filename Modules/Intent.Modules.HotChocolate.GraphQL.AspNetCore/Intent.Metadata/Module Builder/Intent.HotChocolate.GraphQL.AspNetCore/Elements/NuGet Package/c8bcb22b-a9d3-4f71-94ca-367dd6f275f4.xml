@@ -162,8 +162,8 @@
       </childElements>
     </childElement>
     <childElement id="bb0df41c-b0ac-45a6-af0e-0079d0ae47e2" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>14.3.5</name>
-      <display>14.3.5 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
+      <name>14.3.8</name>
+      <display>14.3.8 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -184,7 +184,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="7a060f4a-0d2a-4365-a80d-573de0e416ac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9bdaf0dd-3d0e-468c-8742-c79d1fb2786b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ChilliCream.Nitro.App</name>
           <display>ChilliCream.Nitro.App (23.0.4)</display>
           <isAbstract>false</isAbstract>
@@ -198,11 +198,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ee18a98b-fbb5-489f-bf41-37a90f5585de" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="430f293e-8f2c-45fb-a4ca-c63a05ecb403" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (14.3.5)</display>
+          <display>HotChocolate (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb0df41c-b0ac-45a6-af0e-0079d0ae47e2</parentFolderId>
@@ -212,11 +212,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ddfec43a-4c3f-421c-a008-bcc8156aa453" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b3688e75-4a7d-466a-8537-60978da31fd5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Subscriptions.InMemory</name>
-          <display>HotChocolate.Subscriptions.InMemory (14.3.5)</display>
+          <display>HotChocolate.Subscriptions.InMemory (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb0df41c-b0ac-45a6-af0e-0079d0ae47e2</parentFolderId>
@@ -226,11 +226,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="987939ed-ff84-4929-8dd8-4e0a09a7e3fb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c01838bc-24ea-4981-8db2-a3dbdeae1723" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Sockets</name>
-          <display>HotChocolate.Transport.Sockets (14.3.5)</display>
+          <display>HotChocolate.Transport.Sockets (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb0df41c-b0ac-45a6-af0e-0079d0ae47e2</parentFolderId>
@@ -240,11 +240,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="569468aa-43e6-4257-b362-e8160aab1a70" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="412d8117-85fb-46e0-acab-f5dda8a2366e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Types.Scalars.Upload</name>
-          <display>HotChocolate.Types.Scalars.Upload (14.3.5)</display>
+          <display>HotChocolate.Types.Scalars.Upload (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb0df41c-b0ac-45a6-af0e-0079d0ae47e2</parentFolderId>
@@ -254,11 +254,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0f3f93ab-8930-4fcf-9fdc-64ff77e4d0b7" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="54d0d34b-a6d6-440d-a96e-f974215091b2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Utilities.DependencyInjection</name>
-          <display>HotChocolate.Utilities.DependencyInjection (14.3.5)</display>
+          <display>HotChocolate.Utilities.DependencyInjection (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>bb0df41c-b0ac-45a6-af0e-0079d0ae47e2</parentFolderId>
@@ -271,8 +271,8 @@
       </childElements>
     </childElement>
     <childElement id="d5cab4cf-a4ce-4c12-959c-05cab095d956" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>14.3.5</name>
-      <display>14.3.5 ( &gt;= .NETCoreApp,Version=v7.0 )</display>
+      <name>14.3.8</name>
+      <display>14.3.8 ( &gt;= .NETCoreApp,Version=v7.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -293,7 +293,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="9f037ab4-aeb7-420b-bce1-0c7128584c75" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="80c6e9be-e782-49a8-bfc0-e2ee5cabe89b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ChilliCream.Nitro.App</name>
           <display>ChilliCream.Nitro.App (23.0.4)</display>
           <isAbstract>false</isAbstract>
@@ -307,11 +307,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ffae7d76-1325-4779-be55-ff2e6935a6cf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="9afe072d-3e38-479e-9521-25151a22b359" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (14.3.5)</display>
+          <display>HotChocolate (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5cab4cf-a4ce-4c12-959c-05cab095d956</parentFolderId>
@@ -321,11 +321,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ba8e7905-be88-40e5-9a32-eef3ad2427d8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="809c922d-5848-497a-8c5f-ae09128cc8dd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Subscriptions.InMemory</name>
-          <display>HotChocolate.Subscriptions.InMemory (14.3.5)</display>
+          <display>HotChocolate.Subscriptions.InMemory (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5cab4cf-a4ce-4c12-959c-05cab095d956</parentFolderId>
@@ -335,11 +335,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7200c395-5289-45be-b36f-76ab9d0dd2c5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e00832a5-dd6b-473b-b925-9c1dd89d7ea5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Sockets</name>
-          <display>HotChocolate.Transport.Sockets (14.3.5)</display>
+          <display>HotChocolate.Transport.Sockets (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5cab4cf-a4ce-4c12-959c-05cab095d956</parentFolderId>
@@ -349,11 +349,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="810e7755-9588-4e88-96dc-af4abcfed462" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="347e7991-2be4-425e-878d-cfaddafe554b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Types.Scalars.Upload</name>
-          <display>HotChocolate.Types.Scalars.Upload (14.3.5)</display>
+          <display>HotChocolate.Types.Scalars.Upload (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5cab4cf-a4ce-4c12-959c-05cab095d956</parentFolderId>
@@ -363,11 +363,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3fa0f55e-4bce-4ddb-8b18-9a0cb5f8970e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1d934e28-5dcc-4270-aa2e-49178c6a2b11" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Utilities.DependencyInjection</name>
-          <display>HotChocolate.Utilities.DependencyInjection (14.3.5)</display>
+          <display>HotChocolate.Utilities.DependencyInjection (14.3.8)</display>
           <isAbstract>false</isAbstract>
-          <value>14.3.5</value>
+          <value>14.3.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>d5cab4cf-a4ce-4c12-959c-05cab095d956</parentFolderId>
@@ -380,8 +380,8 @@
       </childElements>
     </childElement>
     <childElement id="ba49d26c-caaa-4afc-8cc4-8540467183df" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -402,11 +402,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="29fefb78-c1b2-4e57-9fb2-d89e8a13c6fa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="20e4dd02-a836-428c-bbf4-2cb5305d90a5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ChilliCream.Nitro.App</name>
-          <display>ChilliCream.Nitro.App (32.0.2)</display>
+          <display>ChilliCream.Nitro.App (33.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>32.0.2</value>
+          <value>33.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -416,11 +416,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c7b1fa51-6e24-4bf0-9c96-d6b60b65c2cb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="aa5238ce-0ed4-4591-8f5d-adcba90d7526" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -430,11 +430,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ff3f5943-a9f0-4719-8f78-3d843ec7b979" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1043e94e-568f-4cda-b203-6d125ee49d28" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.AspNetCore.Pipeline</name>
-          <display>HotChocolate.AspNetCore.Pipeline (16.7.5)</display>
+          <display>HotChocolate.AspNetCore.Pipeline (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -444,11 +444,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="616ba113-7ac6-4ac9-990e-bc7888cfba51" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="353b6182-2e2a-45ed-9f5b-bf49bf3ed1b5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Subscriptions.InMemory</name>
-          <display>HotChocolate.Subscriptions.InMemory (16.7.5)</display>
+          <display>HotChocolate.Subscriptions.InMemory (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -458,11 +458,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="53a271ec-fbf5-4ac8-9fbf-8741edf84b54" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="cb0383d2-946a-4edd-a907-21dbf9104aae" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Formatters</name>
-          <display>HotChocolate.Transport.Formatters (16.7.5)</display>
+          <display>HotChocolate.Transport.Formatters (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -472,11 +472,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="da40435e-0056-4fc7-a211-686ae043a8bc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b44189ac-ad64-466d-a346-b5d0a40e8797" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Sockets</name>
-          <display>HotChocolate.Transport.Sockets (16.7.5)</display>
+          <display>HotChocolate.Transport.Sockets (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -486,11 +486,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a89bcbcb-c9af-40d3-b2de-299c40a71cb5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="11c12035-5f76-40c9-bed1-99643f5decf3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Types.Scalars.Upload</name>
-          <display>HotChocolate.Types.Scalars.Upload (16.7.5)</display>
+          <display>HotChocolate.Types.Scalars.Upload (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -500,11 +500,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b6faa38a-2309-4cec-81a4-6ae23da51e69" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f8161994-a167-4d53-9049-dd309bdc0211" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Utilities.DependencyInjection</name>
-          <display>HotChocolate.Utilities.DependencyInjection (16.7.5)</display>
+          <display>HotChocolate.Utilities.DependencyInjection (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>ba49d26c-caaa-4afc-8cc4-8540467183df</parentFolderId>
@@ -517,8 +517,8 @@
       </childElements>
     </childElement>
     <childElement id="195bd0c1-dfb8-4d67-83d3-675fe44a3082" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -539,11 +539,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="605e4e46-5b1a-4485-8caf-0d564b0e6ecd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d3330557-17ef-4d4e-ab79-b6a84f2dd014" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ChilliCream.Nitro.App</name>
-          <display>ChilliCream.Nitro.App (32.0.2)</display>
+          <display>ChilliCream.Nitro.App (33.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>32.0.2</value>
+          <value>33.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -553,11 +553,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="87364bf4-f69e-4a2f-8454-ab4bf10f8611" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1dfbe69c-9c48-4a61-b7e6-a4c88020b5cc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -567,11 +567,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a2ceaa5b-99b2-42fd-ae05-5465a135ad8c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="301e2986-dd6a-480f-b48f-71eda8edcda8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.AspNetCore.Pipeline</name>
-          <display>HotChocolate.AspNetCore.Pipeline (16.7.5)</display>
+          <display>HotChocolate.AspNetCore.Pipeline (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -581,11 +581,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0a59497e-634c-4a27-b398-6650544e6269" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b2af0ff5-429a-441a-8605-b152aae5a778" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Subscriptions.InMemory</name>
-          <display>HotChocolate.Subscriptions.InMemory (16.7.5)</display>
+          <display>HotChocolate.Subscriptions.InMemory (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -595,11 +595,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="99846f0a-6305-491b-a581-3c69759ee14c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="de7ad48d-ba4e-47a1-870a-8b88469c836a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Formatters</name>
-          <display>HotChocolate.Transport.Formatters (16.7.5)</display>
+          <display>HotChocolate.Transport.Formatters (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -609,11 +609,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ca42d20-c66a-4fdf-b583-c5d515f3f0a1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d73af4db-e3b2-4ca8-8bee-409899e31d28" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Sockets</name>
-          <display>HotChocolate.Transport.Sockets (16.7.5)</display>
+          <display>HotChocolate.Transport.Sockets (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -623,11 +623,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fd08181c-c19e-4334-b421-6f6e8c18f8eb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="512500a1-7795-4b06-857e-3492b13cd3cd" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Types.Scalars.Upload</name>
-          <display>HotChocolate.Types.Scalars.Upload (16.7.5)</display>
+          <display>HotChocolate.Types.Scalars.Upload (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -637,11 +637,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7231b46c-542b-4e60-86b7-a44f064f04b4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5205320d-28f3-439c-984a-3528595ec265" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Utilities.DependencyInjection</name>
-          <display>HotChocolate.Utilities.DependencyInjection (16.7.5)</display>
+          <display>HotChocolate.Utilities.DependencyInjection (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>195bd0c1-dfb8-4d67-83d3-675fe44a3082</parentFolderId>
@@ -654,8 +654,8 @@
       </childElements>
     </childElement>
     <childElement id="94628b99-3263-40d0-a060-a840cb040ec1" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>16.7.5</name>
-      <display>16.7.5 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -676,11 +676,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="efd1569b-1c07-4d5a-8938-bf61c39c6f1b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="c21d8ee4-07cc-4849-9d66-f67de6dbccf4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ChilliCream.Nitro.App</name>
-          <display>ChilliCream.Nitro.App (32.0.2)</display>
+          <display>ChilliCream.Nitro.App (33.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>32.0.2</value>
+          <value>33.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -690,11 +690,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9a435304-b183-4085-8b53-1262d0b98d4c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a4a585c1-9c08-4dec-b94e-61691c156910" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate</name>
-          <display>HotChocolate (16.7.5)</display>
+          <display>HotChocolate (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -704,11 +704,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="34786573-b31e-478b-80e7-c5ed46eea98d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="386ec17d-2435-4e14-91c5-60d180fc6d68" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.AspNetCore.Pipeline</name>
-          <display>HotChocolate.AspNetCore.Pipeline (16.7.5)</display>
+          <display>HotChocolate.AspNetCore.Pipeline (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -718,11 +718,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b95990c5-b488-4a94-9de0-afef6c8a9120" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="5f98f31a-52d4-4c91-b38f-df785fccb0dc" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Subscriptions.InMemory</name>
-          <display>HotChocolate.Subscriptions.InMemory (16.7.5)</display>
+          <display>HotChocolate.Subscriptions.InMemory (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -732,11 +732,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="baea87dc-77e0-4a5b-ba27-736b20d5dcac" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1edbc28d-93b5-47b2-ab68-53db0610f14b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Formatters</name>
-          <display>HotChocolate.Transport.Formatters (16.7.5)</display>
+          <display>HotChocolate.Transport.Formatters (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -746,11 +746,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="be5893bf-e48a-439d-855f-94e36edf3914" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="b13973b3-4981-4a8c-8fc6-c9b23228e7f1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Transport.Sockets</name>
-          <display>HotChocolate.Transport.Sockets (16.7.5)</display>
+          <display>HotChocolate.Transport.Sockets (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -760,11 +760,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="1d5b7046-33e6-4b06-b151-65cc2edd5f8f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="35cfb7bb-1620-4a32-afae-e9bc55f59a3d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Types.Scalars.Upload</name>
-          <display>HotChocolate.Types.Scalars.Upload (16.7.5)</display>
+          <display>HotChocolate.Types.Scalars.Upload (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
@@ -774,14 +774,151 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="34986857-b985-4443-9e4f-6acb97a8eb5d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="06490fb3-d145-4386-b387-1bcf438dd473" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>HotChocolate.Utilities.DependencyInjection</name>
-          <display>HotChocolate.Utilities.DependencyInjection (16.7.5)</display>
+          <display>HotChocolate.Utilities.DependencyInjection (16.8.2)</display>
           <isAbstract>false</isAbstract>
-          <value>16.7.5</value>
+          <value>16.8.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>94628b99-3263-40d0-a060-a840cb040ec1</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="9056cea8-06c9-457d-936d-ecab217a9599" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
+      <name>16.8.2</name>
+      <display>16.8.2 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-by-name</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>c8bcb22b-a9d3-4f71-94ca-367dd6f275f4</parentFolderId>
+      <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+      <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="7af88c37-ce54-49fc-b577-bde869c23462" name="Package Version Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder.CSharp</definitionPackageName>
+          <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
+          <properties>
+            <property name="b01cea92-0ca1-4dbe-acab-d0f52b39e003" display="Minimum Target Framework" value=".NETCoreApp,Version=v11.0" isActive="true" />
+            <property name="d00692b1-6d17-4f1e-9386-a1d0d3ab7b57" display="Locked" value="false" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="51fbe4ab-629b-4b47-a8f7-03c57f5350f3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>ChilliCream.Nitro.App</name>
+          <display>ChilliCream.Nitro.App (33.0.1)</display>
+          <isAbstract>false</isAbstract>
+          <value>33.0.1</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="41ed3cd6-d04a-4cb9-bbae-1f39b52b584b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate</name>
+          <display>HotChocolate (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="bd8d0606-7b2f-46cc-99e9-f9c86baa21a0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.AspNetCore.Pipeline</name>
+          <display>HotChocolate.AspNetCore.Pipeline (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="736a3cfc-7260-4989-9a57-01dfc4638157" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.Subscriptions.InMemory</name>
+          <display>HotChocolate.Subscriptions.InMemory (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="e38477ea-5210-4db2-8790-9c73d8795af6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.Transport.Formatters</name>
+          <display>HotChocolate.Transport.Formatters (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="93a78aff-a8d6-435f-99b3-aa4ddf54057b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.Transport.Sockets</name>
+          <display>HotChocolate.Transport.Sockets (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="8542f717-eb98-4196-a2a6-8228012d3570" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.Types.Scalars.Upload</name>
+          <display>HotChocolate.Types.Scalars.Upload (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
+          <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
+          <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="f79ff4d1-8e92-473c-b595-9665804394a9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+          <name>HotChocolate.Utilities.DependencyInjection</name>
+          <display>HotChocolate.Utilities.DependencyInjection (16.8.2)</display>
+          <isAbstract>false</isAbstract>
+          <value>16.8.2</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>9056cea8-06c9-457d-936d-ecab217a9599</parentFolderId>
           <packageId>82fd8ca8-6520-4054-90c5-dee34bd6ff4f</packageId>
           <packageName>Intent.HotChocolate.GraphQL.AspNetCore</packageName>
           <stereotypes />

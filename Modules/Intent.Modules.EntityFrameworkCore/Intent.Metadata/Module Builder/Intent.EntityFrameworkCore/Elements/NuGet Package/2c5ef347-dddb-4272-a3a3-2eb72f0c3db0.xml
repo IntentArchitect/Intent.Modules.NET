@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="55637615-e2cb-4020-93c5-73c0f15b24bb" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="2ec70296-a260-409d-a8b3-3e96f8de10a6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f8b82991-feed-493b-b899-f6ea53b31edb" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient</name>
-          <display>Microsoft.Data.SqlClient (6.1.7)</display>
+          <display>Microsoft.Data.SqlClient (6.1.8)</display>
           <isAbstract>false</isAbstract>
-          <value>6.1.7</value>
+          <value>6.1.8</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>55637615-e2cb-4020-93c5-73c0f15b24bb</parentFolderId>
@@ -61,11 +61,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="6395a00c-a5d9-42fd-b15d-f0d72220875d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ad23c1f9-e84b-4300-aa4c-3fb16acbb82a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.SqlServer</name>
-          <display>Microsoft.EntityFrameworkCore.SqlServer (10.0.15)</display>
+          <display>Microsoft.EntityFrameworkCore.SqlServer (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>55637615-e2cb-4020-93c5-73c0f15b24bb</parentFolderId>
@@ -75,11 +75,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="fe9dc7ae-8bac-4d35-a042-1f56b7a9c9d1" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1984d8d3-d3d9-456d-843f-8f8d588ffe45" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (10.0.15)</display>
+          <display>Microsoft.Extensions.Caching.Memory (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>55637615-e2cb-4020-93c5-73c0f15b24bb</parentFolderId>
@@ -89,11 +89,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f0cb7b0e-deb5-47db-86ee-adb68044988b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="001e58f9-05b9-4d6d-887c-498f404cd12c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Configuration.Abstractions</name>
-          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.15)</display>
+          <display>Microsoft.Extensions.Configuration.Abstractions (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>55637615-e2cb-4020-93c5-73c0f15b24bb</parentFolderId>
@@ -103,11 +103,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="62dd0734-52cd-4232-acb2-4ab8f8f61b47" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="bf4b49af-298a-42c2-b03a-15acb5e68fe8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (10.0.15)</display>
+          <display>Microsoft.Extensions.Logging (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>55637615-e2cb-4020-93c5-73c0f15b24bb</parentFolderId>
@@ -117,7 +117,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="c89af9a6-322c-4ffe-be96-f6604e7b5b52" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="64420675-db69-4ec8-b2c6-16e3f4526877" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NetTopologySuite</name>
           <display>NetTopologySuite (2.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -131,7 +131,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="b038aede-2843-4cb2-8a0c-997db988b6d3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f0cea58e-0e69-4109-9a18-73aa16b94414" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NetTopologySuite.IO.SqlServerBytes</name>
           <display>NetTopologySuite.IO.SqlServerBytes (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -145,7 +145,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ce1c4eb6-3c76-409b-af0e-ccc1b1e246c3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e549acd8-7513-4241-ba28-b4a73c87aa49" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Pkcs</name>
           <display>System.Security.Cryptography.Pkcs (10.0.13)</display>
           <isAbstract>false</isAbstract>
@@ -162,8 +162,8 @@
       </childElements>
     </childElement>
     <childElement id="6e70092d-2ab6-4bb0-80a3-36871a4b489d" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -184,11 +184,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b78c2775-5c0f-4974-921b-93d156e11b43" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="35609e4c-4527-4f3f-8fef-ba60b3e54004" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Data.SqlClient</name>
-          <display>Microsoft.Data.SqlClient (7.1.1)</display>
+          <display>Microsoft.Data.SqlClient (7.1.2)</display>
           <isAbstract>false</isAbstract>
-          <value>7.1.1</value>
+          <value>7.1.2</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6e70092d-2ab6-4bb0-80a3-36871a4b489d</parentFolderId>
@@ -198,11 +198,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="7ea4c7d7-ae54-47d4-84c7-8422a6feca8b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="880ec5f0-55e0-43c5-b90b-925346f14b6c" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.EntityFrameworkCore.SqlServer</name>
-          <display>Microsoft.EntityFrameworkCore.SqlServer (11.0.0)</display>
+          <display>Microsoft.EntityFrameworkCore.SqlServer (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6e70092d-2ab6-4bb0-80a3-36871a4b489d</parentFolderId>
@@ -212,11 +212,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="be7d641c-2cf6-470f-82af-cfd2d2fc6a62" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a718d9b4-2beb-49c3-b591-dd08812c2b30" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Caching.Memory</name>
-          <display>Microsoft.Extensions.Caching.Memory (11.0.0)</display>
+          <display>Microsoft.Extensions.Caching.Memory (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6e70092d-2ab6-4bb0-80a3-36871a4b489d</parentFolderId>
@@ -226,11 +226,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cc26213d-30b3-4442-8e01-2900d01b4880" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3c135247-056d-47be-9b95-318e02f48310" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging</name>
-          <display>Microsoft.Extensions.Logging (11.0.0)</display>
+          <display>Microsoft.Extensions.Logging (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6e70092d-2ab6-4bb0-80a3-36871a4b489d</parentFolderId>
@@ -240,7 +240,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="4cd6e842-09da-48f2-a884-b0b08a5897aa" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a5ed2cd1-9ff2-4320-b27a-a312f8cffe4b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NetTopologySuite</name>
           <display>NetTopologySuite (2.6.0)</display>
           <isAbstract>false</isAbstract>
@@ -254,7 +254,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cbfdf7ee-13d2-41b2-ab5b-fd19ef14aea2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a690534d-2707-4835-9191-f37c5f420b6e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>NetTopologySuite.IO.SqlServerBytes</name>
           <display>NetTopologySuite.IO.SqlServerBytes (2.1.0)</display>
           <isAbstract>false</isAbstract>
@@ -268,11 +268,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9c158578-5e90-4ef1-8c63-6a78a7e26ba8" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="d2e48c08-22eb-4422-9474-29f1e31a352d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Security.Cryptography.Pkcs</name>
-          <display>System.Security.Cryptography.Pkcs (10.0.13)</display>
+          <display>System.Security.Cryptography.Pkcs (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.13</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6e70092d-2ab6-4bb0-80a3-36871a4b489d</parentFolderId>

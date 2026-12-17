@@ -1,3 +1,8 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.OutputCaching.StackExchangeRedis` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+
 ### Version 1.2.0
 
 - Improvement: Updated NuGet package versions:

@@ -18,28 +18,33 @@ namespace Intent.Modules.HotChocolate.GraphQL.AzureFunctions
             NugetRegistry.Register(HotChocolateAzureFunctionsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("16.7.5")
-                            .WithNugetDependency("ChilliCream.Nitro.App", "32.0.2")
-                            .WithNugetDependency("HotChocolate.AspNetCore", "16.7.5")
+                        ( >= 11, >= 0) => new PackageVersion("16.8.2")
+                            .WithNugetDependency("ChilliCream.Nitro.App", "33.0.1")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "16.8.2")
                             .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0")
                             .WithNugetDependency("Microsoft.Azure.WebJobs", "3.0.41"),
-                        ( >= 9, >= 0) => new PackageVersion("16.7.5")
-                            .WithNugetDependency("ChilliCream.Nitro.App", "32.0.2")
-                            .WithNugetDependency("HotChocolate.AspNetCore", "16.7.5")
+                        ( >= 10, >= 0) => new PackageVersion("16.8.2")
+                            .WithNugetDependency("ChilliCream.Nitro.App", "33.0.1")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "16.8.2")
                             .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0")
                             .WithNugetDependency("Microsoft.Azure.WebJobs", "3.0.41"),
-                        ( >= 8, >= 0) => new PackageVersion("16.7.5")
-                            .WithNugetDependency("ChilliCream.Nitro.App", "32.0.2")
-                            .WithNugetDependency("HotChocolate.AspNetCore", "16.7.5")
+                        ( >= 9, >= 0) => new PackageVersion("16.8.2")
+                            .WithNugetDependency("ChilliCream.Nitro.App", "33.0.1")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "16.8.2")
                             .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0")
                             .WithNugetDependency("Microsoft.Azure.WebJobs", "3.0.41"),
-                        ( >= 7, >= 0) => new PackageVersion("14.3.5")
+                        ( >= 8, >= 0) => new PackageVersion("16.8.2")
+                            .WithNugetDependency("ChilliCream.Nitro.App", "33.0.1")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "16.8.2")
+                            .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0")
+                            .WithNugetDependency("Microsoft.Azure.WebJobs", "3.0.41"),
+                        ( >= 7, >= 0) => new PackageVersion("14.3.8")
                             .WithNugetDependency("ChilliCream.Nitro.App", "23.0.4")
-                            .WithNugetDependency("HotChocolate.AspNetCore", "14.3.5")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "14.3.8")
                             .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0"),
-                        ( >= 6, >= 0) => new PackageVersion("14.3.5")
+                        ( >= 6, >= 0) => new PackageVersion("14.3.8")
                             .WithNugetDependency("ChilliCream.Nitro.App", "23.0.4")
-                            .WithNugetDependency("HotChocolate.AspNetCore", "14.3.5")
+                            .WithNugetDependency("HotChocolate.AspNetCore", "14.3.8")
                             .WithNugetDependency("Microsoft.Azure.Functions.Extensions", "1.1.0"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{HotChocolateAzureFunctionsPackageName}'"),
                     }

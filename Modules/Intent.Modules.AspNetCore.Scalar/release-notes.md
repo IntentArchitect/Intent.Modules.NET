@@ -1,3 +1,9 @@
+### Version 1.1.2
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.OpenApi` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Scalar.AspNetCore` 2.20.0 → 3.5.0 (net11.0, net10.0); 2.20.0 → 2.21.0 (net9.0, net8.0)
+
 ### Version 1.1.1
 
 - Fixed: Applications with more than one ASP.NET Core host project no longer stop the Software Factory with "More than one instance of template ... was found". Each host that has its own `Intent.AspNetCore.Scalar.OpenApiConfiguration` Template Output is configured from that output, including its `UseHttpQueryOpenApi` call and its `scalar/v1` launch URL. A host without one is skipped and a warning is logged.

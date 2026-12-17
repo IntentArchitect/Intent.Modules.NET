@@ -103,8 +103,8 @@
       </childElements>
     </childElement>
     <childElement id="428d9067-6289-484d-b1cf-7fd92e25973a" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -125,11 +125,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="7f1f90af-2493-4e93-b1e3-dd2eebc446e6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="920ecfac-7fcf-4ca4-b213-864eaa693c2e" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web</name>
-          <display>Microsoft.Identity.Web (4.18.0)</display>
+          <display>Microsoft.Identity.Web (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>428d9067-6289-484d-b1cf-7fd92e25973a</parentFolderId>
@@ -142,8 +142,8 @@
       </childElements>
     </childElement>
     <childElement id="a9597a76-e537-4bfa-8607-931b554ad2ac" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>4.18.0</name>
-      <display>4.18.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
+      <name>4.19.0</name>
+      <display>4.19.0 ( &gt;= .NETCoreApp,Version=v9.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -164,11 +164,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="dd73e922-2777-4a38-b210-d677c1854c4a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="e9e0e044-134e-4c3a-9e98-51bf240bd000" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Identity.Web</name>
-          <display>Microsoft.Identity.Web (4.18.0)</display>
+          <display>Microsoft.Identity.Web (4.19.0)</display>
           <isAbstract>false</isAbstract>
-          <value>4.18.0</value>
+          <value>4.19.0</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a9597a76-e537-4bfa-8607-931b554ad2ac</parentFolderId>

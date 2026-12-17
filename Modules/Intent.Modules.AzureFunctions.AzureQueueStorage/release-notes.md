@@ -1,3 +1,8 @@
+### Version 1.2.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.Azure.Functions.Worker.Extensions.Storage.Queues` 5.5.5 → 5.5.6
+
 ### Version 1.2.0
 
 - Improvement: Updated NuGet package versions:

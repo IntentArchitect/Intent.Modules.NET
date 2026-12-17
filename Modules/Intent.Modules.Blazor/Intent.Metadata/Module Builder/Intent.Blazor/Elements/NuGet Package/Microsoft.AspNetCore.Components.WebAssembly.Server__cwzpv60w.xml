@@ -25,8 +25,8 @@
   <metadata />
   <childElements>
     <childElement id="852b470d-5709-4a09-837d-45aa57de9e8b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>10.0.15</name>
-      <display>10.0.15 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
+      <name>10.0.16</name>
+      <display>10.0.16 ( &gt;= .NETCoreApp,Version=v10.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -47,11 +47,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="a7ff0920-8866-45ea-b791-6c870c75f5ee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="411f62df-ac81-4076-a24e-3576492f95f9" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Components.WebAssembly</name>
-          <display>Microsoft.AspNetCore.Components.WebAssembly (10.0.15)</display>
+          <display>Microsoft.AspNetCore.Components.WebAssembly (10.0.16)</display>
           <isAbstract>false</isAbstract>
-          <value>10.0.15</value>
+          <value>10.0.16</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>852b470d-5709-4a09-837d-45aa57de9e8b</parentFolderId>
@@ -64,8 +64,8 @@
       </childElements>
     </childElement>
     <childElement id="947f53ab-34f8-49d2-93dd-b555824478a7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>11.0.0</name>
-      <display>11.0.0 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
+      <name>11.0.1</name>
+      <display>11.0.1 ( &gt;= .NETCoreApp,Version=v11.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -86,11 +86,11 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="b6f5e070-5d04-419b-b2a5-74deff0ac6ab" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="ad9d02ad-4f2d-42fe-9015-c39e1ba12098" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.AspNetCore.Components.WebAssembly</name>
-          <display>Microsoft.AspNetCore.Components.WebAssembly (11.0.0)</display>
+          <display>Microsoft.AspNetCore.Components.WebAssembly (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>947f53ab-34f8-49d2-93dd-b555824478a7</parentFolderId>
@@ -100,11 +100,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="898ab93a-ef22-44ce-b00e-26fd35b378ee" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="58490616-e3f1-4bfc-8a4e-d20b03755cc3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Localization.Abstractions</name>
-          <display>Microsoft.Extensions.Localization.Abstractions (11.0.0)</display>
+          <display>Microsoft.Extensions.Localization.Abstractions (11.0.1)</display>
           <isAbstract>false</isAbstract>
-          <value>11.0.0</value>
+          <value>11.0.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>947f53ab-34f8-49d2-93dd-b555824478a7</parentFolderId>

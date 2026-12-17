@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="6bef04ea-3c71-42f7-8988-7f94165a7fca">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/StartupConfigurationExtension.cs" deviationsHash="1F3606A33CDA946C0C1AEF71172595445507B2441CD7B20AC977549C4D41BDA7" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/SwashbuckleExtension.cs" deviationsHash="DCA0BE6E8584FBA0494E26E6B09153C8335A2AB103789BC4E523D9C799C772BA" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/StartupConfigurationExtension.cs" deviationsHash="1F3606A33CDA946C0C1AEF71172595445507B2441CD7B20AC977549C4D41BDA7" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="a08c7ea6-f838-432e-a9a1-6dcf3e14b05a" />
+  <file path="FactoryExtensions/SwashbuckleExtension.cs" deviationsHash="DCA0BE6E8584FBA0494E26E6B09153C8335A2AB103789BC4E523D9C799C772BA" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="9f838da7-ca0c-4aac-ad9e-0dd8ccd6c539" />
   <file path="Intent.FastEndpoints.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.FastEndpoints.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.FastEndpoints.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="558d0e7a-9b9e-4eea-85aa-10c6466425dd" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Templates/ApiVersionSwaggerGenOptions/ApiVersionSwaggerGenOptionsTemplatePartial.cs" deviationsHash="CD921F488391CC97B86CFB92424AAB14EB2C96368A042E7CD2E98592F88FF322" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ApiVersionSwaggerGenOptions/ApiVersionSwaggerGenOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplatePartial.cs" deviationsHash="4A52BF5C347BDF939B5C4DD3DCE1A2815A86AFDFCBE6A186ECB1152B150EED92" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/Endpoint/EndpointTemplatePartial.cs" deviationsHash="AC5E156393B75A0091DED0B0733A09500C8A194D9B9C0AC2A5D167D01137957A" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/Endpoint/EndpointTemplatePartial.cs" deviationsHash="5387BD7F81E4A19D84D61A2378B9BDEE10B83FB530213D894CC73484ABCD90FC" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/Endpoint/EndpointTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/JsonResponse/JsonResponseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Templates/ApiVersionSwaggerGenOptions/ApiVersionSwaggerGenOptionsTemplatePartial.cs" deviationsHash="CD921F488391CC97B86CFB92424AAB14EB2C96368A042E7CD2E98592F88FF322" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="eec66419-94d2-4dd8-9b9b-9180dfdc4612" />
+  <file path="Templates/ApiVersionSwaggerGenOptions/ApiVersionSwaggerGenOptionsTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="eec66419-94d2-4dd8-9b9b-9180dfdc4612" />
+  <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplatePartial.cs" deviationsHash="4A52BF5C347BDF939B5C4DD3DCE1A2815A86AFDFCBE6A186ECB1152B150EED92" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e8296dc9-5534-488b-983e-8a5934e8220a" />
+  <file path="Templates/ApiVersioningConfiguration/ApiVersioningConfigurationTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e8296dc9-5534-488b-983e-8a5934e8220a" />
+  <file path="Templates/Endpoint/EndpointTemplatePartial.cs" deviationsHash="79CFA3DFF366FF857C3BF149D1F7E1A1E6B0BFE214B2E01DE031487C5D7081C9" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="1547a142-247a-49b6-be59-b3aa2b157fdd" />
+  <file path="Templates/Endpoint/EndpointTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="1547a142-247a-49b6-be59-b3aa2b157fdd" />
+  <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="692240a0-b97d-4a88-8037-003fb558c2fa" />
+  <file path="Templates/ExceptionProcessor/ExceptionProcessorTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="692240a0-b97d-4a88-8037-003fb558c2fa" />
+  <file path="Templates/JsonResponse/JsonResponseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e25c0cf5-6bfd-48f2-93b4-9cd369b9d23f" />
+  <file path="Templates/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e25c0cf5-6bfd-48f2-93b4-9cd369b9d23f" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="4a2ffe43-cda4-4065-8b64-0cd603fa63e2" />
 </managedFiles>

@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="d331955b-6e1f-47d1-b7d7-ad53f636f1f0">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/AttributeModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ClassModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/DomainPackageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="FactoryExtensions/DiConfigurationExtension.cs" deviationsHash="ADDC2C38DA5FFB8537167B6BEC5B8223E46FEA9C978D00C040BACD5BF168F794" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/EnsureParameterlessConstructorsExtension.cs" deviationsHash="5F27343642107EA633BF16B39DA5CCF1E83E3F67C6AF65654087DEDE5DBD39B9" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/EntityFactoryExtension.cs" deviationsHash="3C956A74983D1E565E02DC6030070DB1F280EECC137641E4C407D56ABBB18F60" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Api/AttributeModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="0090fb93-483e-41af-a11d-5ad2dc796adf" />
+  <file path="Api/ClassModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="04e12b51-ed12-42a3-9667-a6aa81bb6d10" />
+  <file path="Api/DomainPackageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="1a824508-4623-45d9-accc-f572091ade5a" />
+  <file path="Api/FolderModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="4d95d53a-8855-4f35-aa82-e312643f5c5f" />
+  <file path="FactoryExtensions/DiConfigurationExtension.cs" deviationsHash="ADDC2C38DA5FFB8537167B6BEC5B8223E46FEA9C978D00C040BACD5BF168F794" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="b4c1e60b-dc33-40f6-ac21-6afa69ed883c" />
+  <file path="FactoryExtensions/EnsureParameterlessConstructorsExtension.cs" deviationsHash="5F27343642107EA633BF16B39DA5CCF1E83E3F67C6AF65654087DEDE5DBD39B9" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="d21fc1b9-ded0-494e-b829-b6c04e8cabe3" />
+  <file path="FactoryExtensions/EntityFactoryExtension.cs" deviationsHash="3C956A74983D1E565E02DC6030070DB1F280EECC137641E4C407D56ABBB18F60" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="1708b699-fba7-419b-a0ad-c4a7cefb568f" />
   <file path="Intent.Aws.DynamoDB.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Aws.DynamoDB.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="EEB28B33293EA3B6D6A0B7709945FDCCB51AA3E868F314EA53234A2AE3A6D6B8" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
+  <file path="Intent.Modules.Aws.DynamoDB.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e515e56c-436e-40d9-b8da-9fbb3f2d5545" />
+  <file path="Migrations/OnInstallMigration.cs" deviationsHash="EEB28B33293EA3B6D6A0B7709945FDCCB51AA3E868F314EA53234A2AE3A6D6B8" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="26415c04-9c0f-4daf-9723-cade3d17eeed" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/DynamoDBDocument/DynamoDBDocumentTemplatePartial.cs" deviationsHash="315760919B124CA83E36CA88B8B651CC2F731DE0A74225F460FD8D689F07B017" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBDocument/DynamoDBDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/DynamoDBDocumentOfTInterface/DynamoDBDocumentOfTInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBDocumentOfTInterface/DynamoDBDocumentOfTInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DynamoDBRepository/DynamoDBRepositoryTemplatePartial.cs" deviationsHash="FB23B1C352E73D41CFBCAC9A37E1F23D9F0F38D8FA45AFCFBB337DC2073A8455" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBRepository/DynamoDBRepositoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/DynamoDBRepositoryBase/DynamoDBRepositoryBaseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBRepositoryBase/DynamoDBRepositoryBaseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
-  <file path="Templates/DynamoDBRepositoryInterface/DynamoDBRepositoryInterfaceTemplatePartial.cs" deviationsHash="B8AD9CB0A98B8BB073B88CFAFBA1BD2A43ECEAE2738BB42A1ABCDEBF0087C1D7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBRepositoryInterface/DynamoDBRepositoryInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" />
-  <file path="Templates/DynamoDBTableInitializer/DynamoDBTableInitializerTemplatePartial.cs" deviationsHash="1D1CD09C88BF19234BDFDD4A89F3B1761608DD8FA6F94FC726B473124732E688" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBTableInitializer/DynamoDBTableInitializerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DynamoDBUnitOfWork/DynamoDBUnitOfWorkTemplatePartial.cs" deviationsHash="5E1154FFDC96EF302294C9AC060A47DEEBBA5404C648A74ECC77E852FFBB9C80" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBUnitOfWork/DynamoDBUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DynamoDBUnitOfWorkInterface/DynamoDBUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBUnitOfWorkInterface/DynamoDBUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/DynamoDBValueObjectDocument/DynamoDBValueObjectDocumentTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/DynamoDBValueObjectDocument/DynamoDBValueObjectDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
-  <file path="Templates/EnumAsStringConverter/EnumAsStringConverterTemplatePartial.cs" deviationsHash="32EDBDC64563F3D055358DB6438FB13CBB5CD6182580B41FBDBC7C9821763126" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/EnumAsStringConverter/EnumAsStringConverterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/ReflectionHelper/ReflectionHelperTemplatePartial.cs" deviationsHash="DC9D6BF1209ED77D946DFD6D09FF0D6EFB139DFCDD55BE7A4D739EABC1CD7CC8" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/ReflectionHelper/ReflectionHelperTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="519202d6-a4a4-48f5-8fde-70ff3bfd63ba" />
+  <file path="Templates/DynamoDBDocument/DynamoDBDocumentTemplatePartial.cs" deviationsHash="315760919B124CA83E36CA88B8B651CC2F731DE0A74225F460FD8D689F07B017" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="9037cc75-09ff-4977-8a64-efcaa5c8f5ab" />
+  <file path="Templates/DynamoDBDocument/DynamoDBDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="9037cc75-09ff-4977-8a64-efcaa5c8f5ab" />
+  <file path="Templates/DynamoDBDocumentOfTInterface/DynamoDBDocumentOfTInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e6ab6ff2-f53e-4c9a-a4d5-8b744197b50e" />
+  <file path="Templates/DynamoDBDocumentOfTInterface/DynamoDBDocumentOfTInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="e6ab6ff2-f53e-4c9a-a4d5-8b744197b50e" />
+  <file path="Templates/DynamoDBRepository/DynamoDBRepositoryTemplatePartial.cs" deviationsHash="FB23B1C352E73D41CFBCAC9A37E1F23D9F0F38D8FA45AFCFBB337DC2073A8455" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="425e96f3-3008-4ffa-bcab-60ff39222f7c" />
+  <file path="Templates/DynamoDBRepository/DynamoDBRepositoryTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="425e96f3-3008-4ffa-bcab-60ff39222f7c" />
+  <file path="Templates/DynamoDBRepositoryBase/DynamoDBRepositoryBaseTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e9f0a1f4-e587-43cb-a91c-1d6347ee8372" />
+  <file path="Templates/DynamoDBRepositoryBase/DynamoDBRepositoryBaseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="e9f0a1f4-e587-43cb-a91c-1d6347ee8372" />
+  <file path="Templates/DynamoDBRepositoryInterface/DynamoDBRepositoryInterfaceTemplatePartial.cs" deviationsHash="B8AD9CB0A98B8BB073B88CFAFBA1BD2A43ECEAE2738BB42A1ABCDEBF0087C1D7" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="e29826b7-a256-426e-9869-53a7693825dc" />
+  <file path="Templates/DynamoDBRepositoryInterface/DynamoDBRepositoryInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileListModel" elementId="e29826b7-a256-426e-9869-53a7693825dc" />
+  <file path="Templates/DynamoDBTableInitializer/DynamoDBTableInitializerTemplatePartial.cs" deviationsHash="1D1CD09C88BF19234BDFDD4A89F3B1761608DD8FA6F94FC726B473124732E688" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="2377c357-e036-4d81-ba7b-c0f15e563486" />
+  <file path="Templates/DynamoDBTableInitializer/DynamoDBTableInitializerTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="2377c357-e036-4d81-ba7b-c0f15e563486" />
+  <file path="Templates/DynamoDBUnitOfWork/DynamoDBUnitOfWorkTemplatePartial.cs" deviationsHash="5E1154FFDC96EF302294C9AC060A47DEEBBA5404C648A74ECC77E852FFBB9C80" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="d4e4eae8-b8b3-4714-be94-3be33e25f17b" />
+  <file path="Templates/DynamoDBUnitOfWork/DynamoDBUnitOfWorkTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="d4e4eae8-b8b3-4714-be94-3be33e25f17b" />
+  <file path="Templates/DynamoDBUnitOfWorkInterface/DynamoDBUnitOfWorkInterfaceTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="4c09aa22-d5fc-423f-bbce-989432eef36d" />
+  <file path="Templates/DynamoDBUnitOfWorkInterface/DynamoDBUnitOfWorkInterfaceTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="4c09aa22-d5fc-423f-bbce-989432eef36d" />
+  <file path="Templates/DynamoDBValueObjectDocument/DynamoDBValueObjectDocumentTemplatePartial.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b5c47292-b29a-4856-b70a-728b6151178b" />
+  <file path="Templates/DynamoDBValueObjectDocument/DynamoDBValueObjectDocumentTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" elementId="b5c47292-b29a-4856-b70a-728b6151178b" />
+  <file path="Templates/EnumAsStringConverter/EnumAsStringConverterTemplatePartial.cs" deviationsHash="32EDBDC64563F3D055358DB6438FB13CBB5CD6182580B41FBDBC7C9821763126" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="26b549a4-34c4-4296-bae2-5276b54d887c" />
+  <file path="Templates/EnumAsStringConverter/EnumAsStringConverterTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="26b549a4-34c4-4296-bae2-5276b54d887c" />
+  <file path="Templates/ReflectionHelper/ReflectionHelperTemplatePartial.cs" deviationsHash="DC9D6BF1209ED77D946DFD6D09FF0D6EFB139DFCDD55BE7A4D739EABC1CD7CC8" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="1f1c450f-5d3e-41c7-9166-660e53e5ccdf" />
+  <file path="Templates/ReflectionHelper/ReflectionHelperTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="1f1c450f-5d3e-41c7-9166-660e53e5ccdf" />
   <file path="Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="429c9094-e588-479d-9d3d-0e00c6476b21" />
 </managedFiles>

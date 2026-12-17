@@ -39,16 +39,16 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCorePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Abstractions", "11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Analyzers", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Analyzers", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Abstractions", "11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Analyzers", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Analyzers", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Abstractions", "9.0.23")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Analyzers", "9.0.23")
@@ -91,17 +91,17 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreCosmosPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Azure.Cosmos", "3.63.2")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Azure.Cosmos", "3.64.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
                             .WithNugetDependency("Newtonsoft.Json", "13.0.4"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Azure.Cosmos", "3.63.2")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Azure.Cosmos", "3.64.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
                             .WithNugetDependency("Newtonsoft.Json", "13.0.4"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.Azure.Cosmos", "3.63.2")
@@ -128,28 +128,28 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreDesignPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
                             .WithNugetDependency("Humanizer.Core", "3.0.10")
                             .WithNugetDependency("Microsoft.Build.Framework", "18.9.6")
                             .WithNugetDependency("Microsoft.CodeAnalysis.CSharp", "5.9.0")
                             .WithNugetDependency("Microsoft.CodeAnalysis.CSharp.Workspaces", "5.9.0")
                             .WithNugetDependency("Microsoft.CodeAnalysis.Workspaces.MSBuild", "5.9.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
                             .WithNugetDependency("Mono.TextTemplating", "3.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
                             .WithNugetDependency("Humanizer.Core", "2.14.1")
                             .WithNugetDependency("Microsoft.Build.Framework", "18.0.2")
                             .WithNugetDependency("Microsoft.CodeAnalysis.CSharp", "5.0.0")
                             .WithNugetDependency("Microsoft.CodeAnalysis.CSharp.Workspaces", "5.0.0")
                             .WithNugetDependency("Microsoft.CodeAnalysis.Workspaces.MSBuild", "5.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
                             .WithNugetDependency("Mono.TextTemplating", "3.0.0")
                             .WithNugetDependency("Newtonsoft.Json", "13.0.4"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
@@ -186,14 +186,14 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreInMemoryPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "9.0.23")
@@ -211,16 +211,16 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreProxiesPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
                             .WithNugetDependency("Castle.Core", "5.2.1")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
                             .WithNugetDependency("Castle.Core", "5.2.1")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15"),
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Castle.Core", "5.2.1")
                             .WithNugetDependency("Microsoft.EntityFrameworkCore", "9.0.23")
@@ -242,21 +242,21 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreSqlitePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Sqlite.Core", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Sqlite.Core", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
                             .WithNugetDependency("SQLitePCLRaw.bundle_e_sqlite3", "3.0.5")
                             .WithNugetDependency("SQLitePCLRaw.core", "3.0.5"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Sqlite.Core", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
-                            .WithNugetDependency("SQLitePCLRaw.bundle_e_sqlite3", "2.1.13")
-                            .WithNugetDependency("SQLitePCLRaw.core", "2.1.13"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Sqlite.Core", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.DependencyModel", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
+                            .WithNugetDependency("SQLitePCLRaw.bundle_e_sqlite3", "2.1.14")
+                            .WithNugetDependency("SQLitePCLRaw.core", "2.1.14"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Sqlite.Core", "9.0.23")
                             .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "9.0.23")
@@ -284,18 +284,18 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreSqlServerPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.1")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
-                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.7")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.2")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
+                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.8")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
                             .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.Data.SqlClient", "5.1.9")
@@ -321,20 +321,20 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreSqlServerNetTopologySuitePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.1")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.SqlServer", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.0")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "7.1.2")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.SqlServer", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "11.0.1")
                             .WithNugetDependency("NetTopologySuite", "2.6.0")
                             .WithNugetDependency("NetTopologySuite.IO.SqlServerBytes", "2.1.0")
-                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.7")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.SqlServer", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.15")
+                            .WithNugetDependency("System.Security.Cryptography.Pkcs", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Data.SqlClient", "6.1.8")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.SqlServer", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Caching.Memory", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Logging", "10.0.16")
                             .WithNugetDependency("NetTopologySuite", "2.6.0")
                             .WithNugetDependency("NetTopologySuite.IO.SqlServerBytes", "2.1.0")
                             .WithNugetDependency("System.Security.Cryptography.Pkcs", "10.0.13"),
@@ -365,9 +365,9 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(MicrosoftEntityFrameworkCoreToolsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Design", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Design", "10.0.16"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.23", locked: true)
                             .WithNugetDependency("Microsoft.EntityFrameworkCore.Design", "9.0.23"),
                         ( >= 8, >= 0) => new PackageVersion("8.0.34", locked: true)
@@ -382,14 +382,14 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(NpgsqlEntityFrameworkCorePostgreSQLPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0-rc.3")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0-rc.3.26522.148")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0-rc.3.26522.148")
-                            .WithNugetDependency("Npgsql", "10.0.3"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.3")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.4")
-                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.4")
-                            .WithNugetDependency("Npgsql", "10.0.3"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "11.0.0")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "11.0.0")
+                            .WithNugetDependency("Npgsql", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.4")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore", "10.0.15")
+                            .WithNugetDependency("Microsoft.EntityFrameworkCore.Relational", "10.0.15")
+                            .WithNugetDependency("Npgsql", "10.0.4"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.4", locked: true)
                             .WithNugetDependency("Humanizer.Core", "2.14.1")
                             .WithNugetDependency("Microsoft.Build.Framework", "17.8.3")
@@ -423,12 +423,12 @@ namespace Intent.Modules.EntityFrameworkCore
             NugetRegistry.Register(NpgsqlEntityFrameworkCorePostgreSQLNetTopologySuitePackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 11, >= 0) => new PackageVersion("11.0.0-rc.3")
-                            .WithNugetDependency("Npgsql.EntityFrameworkCore.PostgreSQL", "11.0.0-rc.3")
-                            .WithNugetDependency("Npgsql.NetTopologySuite", "10.0.3"),
-                        ( >= 10, >= 0) => new PackageVersion("10.0.3")
-                            .WithNugetDependency("Npgsql.EntityFrameworkCore.PostgreSQL", "10.0.3")
-                            .WithNugetDependency("Npgsql.NetTopologySuite", "10.0.3"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.0")
+                            .WithNugetDependency("Npgsql.EntityFrameworkCore.PostgreSQL", "11.0.0")
+                            .WithNugetDependency("Npgsql.NetTopologySuite", "11.0.0"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.4")
+                            .WithNugetDependency("Npgsql.EntityFrameworkCore.PostgreSQL", "10.0.4")
+                            .WithNugetDependency("Npgsql.NetTopologySuite", "10.0.4"),
                         ( >= 9, >= 0) => new PackageVersion("9.0.4", locked: true)
                             .WithNugetDependency("Humanizer.Core", "2.14.1")
                             .WithNugetDependency("Microsoft.Build.Framework", "17.8.3")

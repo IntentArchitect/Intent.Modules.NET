@@ -1,3 +1,18 @@
+### Version 5.3.3
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Cosmos` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Design` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.InMemory` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Proxies` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Sqlite` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.SqlServer` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Microsoft.EntityFrameworkCore.Tools` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
+  - `Npgsql.EntityFrameworkCore.PostgreSQL` 11.0.0-rc.3 → 11.0.0 (net11.0); 10.0.3 → 10.0.4 (net10.0)
+  - `Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite` 11.0.0-rc.3 → 11.0.0 (net11.0); 10.0.3 → 10.0.4 (net10.0)
+
 ### Version 5.3.2
 
 - Fixed: With `Intent.Application.Mediator` 1.1.2 or later, the external-transaction guard in `UnitOfWorkBehaviour` emitted a `next()` call that did not compile, because the behaviour's parameter is now named `message`. The guard now takes the parameter name from the behaviour's `Handle` method.

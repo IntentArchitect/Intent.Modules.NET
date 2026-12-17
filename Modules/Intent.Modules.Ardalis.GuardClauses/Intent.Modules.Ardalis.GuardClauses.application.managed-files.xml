@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="203823b3-aea0-442c-ae76-cb4f46b5eea7">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/GuardClausesFactoryExtension.cs" deviationsHash="F9453EE44BAD0FFED05AA3DAA68D9F8AA07CC8B1550E56A7F57C4DA0F6A50762" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/GuardClausesFactoryExtension.cs" deviationsHash="F9453EE44BAD0FFED05AA3DAA68D9F8AA07CC8B1550E56A7F57C4DA0F6A50762" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="4c40f16b-0b72-4521-b579-3d2e9c284a1d" />
   <file path="Intent.Ardalis.GuardClauses.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Ardalis.GuardClauses.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Ardalis.GuardClauses.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="539bca88-6fa4-4db0-93b1-b037d20e253f" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

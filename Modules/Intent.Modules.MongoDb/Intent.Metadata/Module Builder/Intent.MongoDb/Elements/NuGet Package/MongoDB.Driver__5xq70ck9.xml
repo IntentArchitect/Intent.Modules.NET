@@ -106,8 +106,8 @@
       </childElements>
     </childElement>
     <childElement id="a202da88-be5a-41cb-adbb-4c845657769b" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.13.0</name>
-      <display>3.13.0 ( &gt;= .NETStandard,Version=v2.1 )</display>
+      <name>3.14.1</name>
+      <display>3.14.1 ( &gt;= .NETStandard,Version=v2.1 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -128,7 +128,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="fbaeb614-2070-406d-b828-379556591fc4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a5bba562-08f4-4df4-a037-b8ad4b802181" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>DnsClient</name>
           <display>DnsClient (1.6.1)</display>
           <isAbstract>false</isAbstract>
@@ -142,7 +142,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="db6ace6e-2483-403f-913f-def563b4528d" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="0cea0d22-e27d-40e0-a39c-acca98328013" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -156,11 +156,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a36aa3d1-b70a-429f-b097-b5e3e03ce438" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="59c4d110-699b-4ce7-976d-cb46b51acdbf" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>MongoDB.Bson</name>
-          <display>MongoDB.Bson (3.13.0)</display>
+          <display>MongoDB.Bson (3.14.1)</display>
           <isAbstract>false</isAbstract>
-          <value>3.13.0</value>
+          <value>3.14.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>a202da88-be5a-41cb-adbb-4c845657769b</parentFolderId>
@@ -170,7 +170,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="2480ff2b-0b06-4582-90b8-7fa2c3352f51" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a42ea5cc-91a2-4aa1-a278-8a52f73fef99" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SharpCompress</name>
           <display>SharpCompress (0.48.1)</display>
           <isAbstract>false</isAbstract>
@@ -184,7 +184,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="332bb152-4d4d-4c02-aca9-dae36b0b6330" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="50db0449-0f00-4e0b-a301-34d5789f9487" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Snappier</name>
           <display>Snappier (1.3.1)</display>
           <isAbstract>false</isAbstract>
@@ -198,7 +198,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="31f154db-8e7a-4262-a416-9a97f4523cd6" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="dd97b8bc-1491-4bb3-8bf9-eeb0ebcdc7f5" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Buffers</name>
           <display>System.Buffers (4.6.1)</display>
           <isAbstract>false</isAbstract>
@@ -212,7 +212,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="ea434d3a-0ea4-47c6-ab5f-de80fff42081" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="3b6594c3-5a74-4aa3-84af-a5ca62cb4d47" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Diagnostics.DiagnosticSource</name>
           <display>System.Diagnostics.DiagnosticSource (6.0.1)</display>
           <isAbstract>false</isAbstract>
@@ -226,7 +226,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="f60bc603-e447-41a1-a507-990ad18fb941" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f310798e-d688-42d9-8123-ca22ed775a53" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ZstdSharp.Port</name>
           <display>ZstdSharp.Port (0.7.3)</display>
           <isAbstract>false</isAbstract>
@@ -243,8 +243,8 @@
       </childElements>
     </childElement>
     <childElement id="6d1f19c7-b9f8-4460-a733-6bac2e920560" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>3.13.0</name>
-      <display>3.13.0 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
+      <name>3.14.1</name>
+      <display>3.14.1 ( &gt;= .NETCoreApp,Version=v6.0 )</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-by-name</sort-children>
       <genericTypes />
@@ -265,7 +265,7 @@
       </stereotypes>
       <metadata />
       <childElements>
-        <childElement id="0e407198-8524-4736-8e3b-1b9738cf8390" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="a8742cd8-a204-4b26-b35b-37ac5cd1bb7a" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>DnsClient</name>
           <display>DnsClient (1.6.1)</display>
           <isAbstract>false</isAbstract>
@@ -279,7 +279,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="a34cd149-8576-450d-a9df-ab7da86f2600" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="66f1b12a-6d87-44e6-a047-0329f8e2ffa0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Microsoft.Extensions.Logging.Abstractions</name>
           <display>Microsoft.Extensions.Logging.Abstractions (2.0.0)</display>
           <isAbstract>false</isAbstract>
@@ -293,11 +293,11 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="9eaf25c6-92f2-4014-a45a-9ac8d37b2f19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="6a0227ac-798c-4fb6-a942-fd7e6e29544b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>MongoDB.Bson</name>
-          <display>MongoDB.Bson (3.13.0)</display>
+          <display>MongoDB.Bson (3.14.1)</display>
           <isAbstract>false</isAbstract>
-          <value>3.13.0</value>
+          <value>3.14.1</value>
           <genericTypes />
           <isMapped>false</isMapped>
           <parentFolderId>6d1f19c7-b9f8-4460-a733-6bac2e920560</parentFolderId>
@@ -307,7 +307,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="3ede0061-3780-4639-b3af-a34c48b7afe0" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="f16f934a-e87c-4f2e-827d-20b7d69ac4f4" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>SharpCompress</name>
           <display>SharpCompress (0.48.1)</display>
           <isAbstract>false</isAbstract>
@@ -321,7 +321,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="cda116d6-39c1-4e18-b7a4-f9309ccb1a93" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="788f9fe0-aaf1-4245-93a0-cadfc1498b19" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>Snappier</name>
           <display>Snappier (1.3.1)</display>
           <isAbstract>false</isAbstract>
@@ -335,7 +335,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="bdb9e7cb-6241-4761-8c23-f6f3c602826b" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="2b21d0f6-c431-4b20-a696-15e25183f21f" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>System.Buffers</name>
           <display>System.Buffers (4.6.1)</display>
           <isAbstract>false</isAbstract>
@@ -349,7 +349,7 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="0ff15044-f77f-4729-92be-455b789752d2" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
+        <childElement id="1ec4d3c4-0070-46f5-8832-a0dac0c17dc3" type="NuGet Dependency" typeId="3097322a-a058-4058-beed-4fcd6272f61d">
           <name>ZstdSharp.Port</name>
           <display>ZstdSharp.Port (0.7.3)</display>
           <isAbstract>false</isAbstract>

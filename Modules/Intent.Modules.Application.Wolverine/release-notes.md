@@ -1,3 +1,9 @@
+### Version 1.3.1
+
+- Improvement: Updated NuGet package versions:
+  - `WolverineFx` 5.41.0 → 5.41.1
+- Improvement: `WolverineFx` is held on the 5.x line, at the same version in every Wolverine module, until Wolverine 6 and 7 are reviewed against the templates.
+
 ### Version 1.3.0
 
 - New Feature: Generic Commands and Queries and their closed uses. A generic request generates an open request (keeping the `ICommand` / `IQuery` marker, with no constraints) and an abstract base handler whose `protected` `Handle` Wolverine doesn't discover, which `WolverineConfiguration` leaves out of its `IncludeType<>()` list; a Command or Query inheriting it with type arguments generates a subclass and a handler whose own `Handle` starts as `return await base.Handle(...)` and, like any handler body, is yours to change. Several closed uses can share the same type arguments. Commands and Queries marked abstract generate abstract classes. Inheritance it can't generate yet (a base with no generic types, a partial close, a chain) and invoking a generic request itself show a designer warning, and the handler skills say to invoke a closed use.

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="33056df6-f430-4dba-a90e-48ea9757bc2e" type="NuGet Package" typeId="f747cc37-29ee-488a-8dbe-755e856a842d">
-  <comment>Amazon SNS transport. Required alongside WolverineFx.AmazonSqs because the SQS package has no fan-out publish expression - an Integration Event routes to an SNS topic (R3.1), while an Integration Command stays point-to-point on an SQS queue.</comment>
+  <comment>Held on WolverineFx 5.x in every Wolverine module (Intent.Application.Wolverine, Intent.Eventing.Wolverine, Intent.Wolverine.Common): WolverineFx 6.x (net9.0) and 7.x (net10.0+) are not yet reviewed against the templates, and the three modules must resolve the same version so an application using them together does not mix Wolverine majors. 2026-12-15.</comment>
   <name>WolverineFx.AmazonSns</name>
-  <display>WolverineFx.AmazonSns</display>
+  <display>WolverineFx.AmazonSns [locked]</display>
   <isAbstract>false</isAbstract>
   <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
@@ -17,7 +17,7 @@
       <definitionPackageId>f2bfb0f7-d304-466f-b923-021d4016b48d</definitionPackageId>
       <properties>
         <property name="4de9cc21-d4fb-4d52-8dfd-2eb6cf267a9a" display="Friendly Name" isActive="true" />
-        <property name="67c7c4d8-40ed-48f9-a83c-985eedb32141" display="Locked" value="false" isActive="true" />
+        <property name="67c7c4d8-40ed-48f9-a83c-985eedb32141" display="Locked" value="true" isActive="true" />
         <property name="c166c7cf-45e3-484b-9ec5-f7300951f897" display="Private Assets" isActive="true" />
         <property name="6bd6430c-8011-435e-bb73-6013477a875d" display="Include Assets" isActive="true" />
       </properties>
@@ -26,8 +26,8 @@
   <metadata />
   <childElements>
     <childElement id="61c6ae45-feb1-4c95-b5cc-20ad4c719ba7" type="Package Version" typeId="231f8cf8-517b-4801-9682-991d22f4e662">
-      <name>5.39.5</name>
-      <display>5.39.5 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
+      <name>5.41.1</name>
+      <display>5.41.1 ( &gt;= .NETCoreApp,Version=v8.0 )</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>

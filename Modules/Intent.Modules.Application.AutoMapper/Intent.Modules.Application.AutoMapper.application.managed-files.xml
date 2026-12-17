@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="cece4e6c-f47b-4af0-8f8f-9581465e9792">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="4C59526DE62FA31595F3EA2ECAF8A3553891923CB01FB971C59BE0FEE95D72D9" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/AutoMapperDependencyInjectionExtension.cs" deviationsHash="DC3F9B9B158B454D3A4AF9822315B10264065E26221CC9BD4B43507AE80D9951" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
-  <file path="FactoryExtensions/EFRepositoryExtension.cs" deviationsHash="F020212565D8F210FDC877257064059DCF49786EC9798F299A8B67E32F4C167F" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/AISkillsExtension.cs" deviationsHash="4C59526DE62FA31595F3EA2ECAF8A3553891923CB01FB971C59BE0FEE95D72D9" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="55ea8ba5-8857-4680-bb24-42c8c58d2623" />
+  <file path="FactoryExtensions/AutoMapperDependencyInjectionExtension.cs" deviationsHash="DC3F9B9B158B454D3A4AF9822315B10264065E26221CC9BD4B43507AE80D9951" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="22ea6420-d7ec-4f09-aff7-e84d0dbdc105" />
+  <file path="FactoryExtensions/EFRepositoryExtension.cs" deviationsHash="F020212565D8F210FDC877257064059DCF49786EC9798F299A8B67E32F4C167F" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="c728fd6f-1d65-4d54-96b7-b1d7c45ea647" />
   <file path="Intent.Application.AutoMapper.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Application.AutoMapper.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="CDC35F7A4480039FFB8FA6C5C59E8F8C8BE75536927951D0D1F48136BDE6417D" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
+  <file path="Intent.Modules.Application.AutoMapper.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="07e0ac96-6376-4f9b-bffc-6fe478595bd6" />
+  <file path="Migrations/OnInstallMigration.cs" deviationsHash="CDC35F7A4480039FFB8FA6C5C59E8F8C8BE75536927951D0D1F48136BDE6417D" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="22ee42e7-e3e8-4d81-b1f9-1a63c224a7d6" />
   <file path="NugetPackages.cs" deviationsHash="B920DD9728E6A6DAFA5ED43EEDC0811507A58197CE8EADA3C98479B2F3BDB046" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
-  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
-  <file path="Templates/MapFromInterface/MapFromInterfaceTemplatePartial.cs" deviationsHash="4AEDE0BC968C6EDB9AD92D90DEAB298D84E0EC6643CFFCAC8108ED8F7F56D012" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MapFromInterface/MapFromInterfaceTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
-  <file path="Templates/MappingProfile/MappingProfileTemplatePartial.cs" deviationsHash="898B6AC909785BDB1D753C5629EA22242CA88221310F3F9F63AFE694347E2559" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" />
-  <file path="Templates/MappingProfile/MappingProfileTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="bbd2c56f-b591-4434-ac25-2b08337570c3" />
+  <file path="Templates/MapFromInterface/MapFromInterfaceTemplatePartial.cs" deviationsHash="4AEDE0BC968C6EDB9AD92D90DEAB298D84E0EC6643CFFCAC8108ED8F7F56D012" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="b377226a-7824-4941-a648-cf7f14dbe267" />
+  <file path="Templates/MapFromInterface/MapFromInterfaceTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="b377226a-7824-4941-a648-cf7f14dbe267" />
+  <file path="Templates/MappingProfile/MappingProfileTemplatePartial.cs" deviationsHash="898B6AC909785BDB1D753C5629EA22242CA88221310F3F9F63AFE694347E2559" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="a4bcb24d-d6b7-4955-9997-efb5a0d99aee" />
+  <file path="Templates/MappingProfile/MappingProfileTemplateRegistration.cs" deviationsHash="95F024BBB9B93CC06F17BC55CA2B849AF9EDD9596525892D00915BACFA8C917B" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="a4bcb24d-d6b7-4955-9997-efb5a0d99aee" />
   <file path="Templates/TemplateExtensions.cs" deviationsHash="B7203BFB9686F060DB0ACAA7C53E52041597E3DB8BC78F5BAE12E1FBA6835020" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
 </managedFiles>

@@ -1,3 +1,8 @@
+### Version 3.0.1
+
+- Improvement: Updated NuGet package versions:
+  - `Microsoft.AspNetCore.Http.Abstractions` 2.3.14 → 2.3.15
+
 ### Version 3.0.0
 
 #### Breaking change

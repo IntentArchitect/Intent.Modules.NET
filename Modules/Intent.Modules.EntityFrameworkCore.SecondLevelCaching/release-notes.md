@@ -1,3 +1,8 @@
+### Version 1.1.1
+
+- Improvement: Updated NuGet package versions:
+  - `EFCoreSecondLevelCacheInterceptor` 5.6.1 → 5.6.2
+
 ### Version 1.1.0
 
 - Improvement: Updated NuGet package versions:

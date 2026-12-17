@@ -19,21 +19,29 @@ namespace Intent.Modules.Integration.HttpClients.Stubs
             NugetRegistry.Register(MicrosoftExtensionsConfigurationBinderPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.0")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.15")
-                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.15"),
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.1"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "10.0.16")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "10.0.16"),
+                        ( >= 2, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration", "11.0.1")
+                            .WithNugetDependency("Microsoft.Extensions.Configuration.Abstractions", "11.0.1"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsConfigurationBinderPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MicrosoftExtensionsDependencyInjectionAbstractionsPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
-                        ( >= 10, >= 0) => new PackageVersion("11.0.0"),
-                        ( >= 2, >= 0) => new PackageVersion("10.0.15")
-                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "10.0.15")
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 8, >= 0) => new PackageVersion("10.0.16"),
+                        ( >= 2, >= 1) => new PackageVersion("11.0.1"),
+                        ( >= 2, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Bcl.AsyncInterfaces", "11.0.1")
                             .WithNugetDependency("System.Threading.Tasks.Extensions", "4.6.3"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftExtensionsDependencyInjectionAbstractionsPackageName}'"),
                     }
