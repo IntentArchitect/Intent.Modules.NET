@@ -413,7 +413,7 @@ public sealed partial class DriftEngine
             .GroupBy(x => $"optin/{x.Rule.Id}")
             .ToDictionary(x => x.Key, x => (x.Last().Extension, x.Last().Rule, What: x.Select(r => r.Rule.What).LastOrDefault(w => w is not null)));
         var findings = RuleFindings();
-        var lists = KnownLists(findings);
+        var lists = SuppressionLists(findings);
         var context = new RuleContext(this, _graph, _codeScope, _claims);
         // Each entry of an exception that excepted something: one that excepts nothing is stale on its own.
         var matched = new HashSet<(RuleException, string)>();
@@ -487,7 +487,7 @@ public sealed partial class DriftEngine
                 }
 
                 candidates.Add(new Candidate(id, code, deciding, places.Contains((code.At.File, code.At.Line)),
-                    new KnownViolation(id, code.At.File, MemberAt(code.At), code.Key ?? code.Name)));
+                    new Held(id, code.At.File, MemberAt(code.At), code.Key ?? code.Name)));
             }
         }
 
@@ -500,23 +500,35 @@ public sealed partial class DriftEngine
         candidates.RemoveAll(x => x.Rule == "optin/unmodelled.file" && typed.Contains(x.Code.At.File));
 
         // A violation another finding reports at its place is still the rule's, so its list keeps it.
-        var known = MatchKnown(candidates, lists, failed, findings);
-        known.UnionWith(MatchDecisions(candidates, DecisionLists(findings), findings));
+        var heldEntries = new List<(SuppressionList List, int Index, Candidate? Found, bool? Matches)>();
+        var known = MatchKnown(candidates, lists, failed, findings, heldEntries);
+        known.UnionWith(MatchApprovals(candidates, lists, findings));
+        var findingOf = new Dictionary<Candidate, Finding>(ReferenceEqualityComparer.Instance);
         foreach (var candidate in candidates.Where(x => !x.Placed))
         {
             var code = candidate.Code;
-            // What a person may accept is accepted as a decision, with who and when; anything else, only as a known violation.
-            var accept = candidate.Decides
-                ? $"Only when the user accepts it, add {Code(DecisionList.Entry(DecisionOf(candidate)))} to `{_input.DecisionsFolder}/{KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id)}`."
-                : $"Only when asked to accept it as a known violation, add {Code(KnownViolationList.Entry(candidate.Violation))} to `{_input.KnownViolationsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : KnownViolationList.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}`.";
+            // What a person may accept is accepted as an approval; anything else, only as a known violation. Both go in the rule's one file.
+            var file = $"{_input.SuppressionsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : SuppressionFiles.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}";
+            var accept = candidate.Approves
+                ? $"Only when the user accepts it, add {Code(SuppressionFiles.Entry(ApprovalOf(candidate)))} to `{file}`."
+                : $"Only when asked to accept it as a known violation, add {Code(SuppressionFiles.Entry(KnownViolationOf(candidate)))} to `{file}`.";
             // A design rule's violation of the model is about an element, not a place in the code. Code is held against the model
             // element it belongs to, and only code with none against its rule: the message already names the rule.
             var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
                 $"{code.Message} {Because(candidate.Deciding)} {accept}",
-                code.At.File.Length == 0 && code.Owner is not null ? new Anchor(Element: code.Owner) : new Anchor(File: code.At.File, Line: code.At.Line),
-                Against: [code.Owner is not null && code.At.File.Length > 0 ? new Anchor(Element: code.Owner) : new Anchor(Element: candidate.Deciding.Id)]);
+                SubjectOf(candidate),
+                Against: [code.Owner is not null && code.At.File.Length > 0 ? new Anchor(Element: code.Owner) : new Anchor(Element: candidate.Deciding.Id)])
+            {
+                RuleId = candidate.Deciding.Id,
+                CodeLine = code.At.File.Length == 0 ? null : Lines.Of(code.At.File, code.At.Line),
+                FromLayer = candidate.FromLayer,
+                ToLayer = candidate.ToLayer
+            };
+            findingOf[candidate] = finding;
             (known.Contains(candidate) ? _knownFindings : findings).Add(finding);
         }
+
+        KnownEntries(heldEntries, findingOf);
 
         foreach (var holder in _rules.Rules.Where(x => ran.Contains(x.Id)))
         {
@@ -591,7 +603,8 @@ public sealed partial class DriftEngine
                     if (violation.Element is { } broken)
                     {
                         var model = new UnmodelledCode(violation.Designer, violation.At, violation.Name ?? violation.Key, violation.Message, Owner: broken, Type: violation.Name) { Key = violation.Key };
-                        found.Add(new Candidate(id, model, element, false, new KnownViolation(id, "", "", violation.Key), rule.AcceptedByDecision, violation.Description ?? violation.Message));
+                        found.Add(new Candidate(id, model, element, false, new Held(id, "", "", violation.Key), rule.AcceptedByApproval, violation.Description ?? violation.Message,
+                            violation.FromLayer, violation.ToLayer));
                         continue;
                     }
 
@@ -606,7 +619,8 @@ public sealed partial class DriftEngine
                     var member = MemberAt(violation.At);
                     var code = new UnmodelledCode(null, violation.At, member.Length > 0 ? member : file, violation.Message,
                         Type: member.Length > 0 ? member.Split('.')[0] : null) { Key = violation.Key };
-                    found.Add(new Candidate(id, code, element, false, new KnownViolation(id, file, member, violation.Key), rule.AcceptedByDecision, violation.Description ?? violation.Message));
+                    found.Add(new Candidate(id, code, element, false, new Held(id, file, member, violation.Key), rule.AcceptedByApproval, violation.Description ?? violation.Message,
+                        violation.FromLayer, violation.ToLayer));
                 }
             }
 

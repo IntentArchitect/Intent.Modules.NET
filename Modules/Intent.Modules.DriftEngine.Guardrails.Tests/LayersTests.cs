@@ -63,6 +63,36 @@ public class LayersTests
             "`using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one. Rule: `Domain` on `src/Ordering.Domain`.");
     }
 
+    [Fact(DisplayName = "A crossing names the Layer element that found it, its line of code, and the Layers it runs from and to")]
+    public void A_crossing_names_its_Layer_its_line_of_code_and_the_Layers_it_runs_from_and_to()
+    {
+        var result = Run(Layers, InfrastructureOnDomain,
+            ("src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs", "using eShop.Ordering.Infrastructure;\n\n" + Order),
+            ("src/Ordering.Infrastructure/OrderingContext.cs", OrderingContext));
+        var finding = result.Of(Rule).ShouldHaveSingleItem();
+        finding.RuleId.ShouldBe("domain-layer");
+        finding.CodeLine.ShouldBe("using eShop.Ordering.Infrastructure;");
+        (finding.FromLayer, finding.ToLayer).ShouldBe(("domain-layer", "infrastructure-layer"));
+    }
+
+    [Fact(DisplayName = "Each Layer is an area of the code inside the Layer whose folder holds its own, and may use the Layers it May Depend On")]
+    public void Each_Layer_is_an_area_inside_the_Layer_holding_its_folder_and_may_use_what_it_May_Depend_On()
+    {
+        var layers = $"{Layer("src", "app-layer", "Application")}, {Layers}";
+        var result = Run(layers, InfrastructureOnDomain,
+            ("src/Shared/Clock.cs", "namespace eShop.Shared;\n\npublic class Clock { }\n"),
+            ("src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs", Order),
+            ("src/Ordering.Infrastructure/OrderingContext.cs", OrderingContext));
+        result.Layers.Select(x => (x.Id, x.Name, x.Folder, x.ParentId, x.Role)).ShouldBe(
+        [
+            ("app-layer", "Application", "src", null, "Layer"),
+            ("domain-layer", "Domain", "src/Ordering.Domain", "app-layer", "Layer"),
+            ("infrastructure-layer", "Infrastructure", "src/Ordering.Infrastructure", "app-layer", "Layer")
+        ], ignoreOrder: true);
+        result.Layers.Single(x => x.Id == "infrastructure-layer").MayUse.ShouldBe(["domain-layer"]);
+        result.Layers.Single(x => x.Id == "domain-layer").MayUse.ShouldBeEmpty();
+    }
+
     [Fact]
     public void Every_import_form_reaching_another_Layer_is_named_and_one_within_the_Layer_never_is()
     {

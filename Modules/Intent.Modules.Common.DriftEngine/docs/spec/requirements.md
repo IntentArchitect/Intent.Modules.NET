@@ -128,7 +128,7 @@ Each requirement names the principle (P1 to P6 in [the plan](../plan.md)) or the
 
 | Id  | Requirement | From | Cases |
 | --- | ----------- | ---- | ----- |
-| R61 | A rule element's committed known violations list holds violations its rule doesn't report. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never its line; one the code moved, by its rule and key in the same file, then in any file. A violation fixed leaves the list and one moved is written where it is, and the Software Factory stages the list; it never adds to it. Each finding gives the line that would hold it. | Guardrails plan, decision 6; user, 2026-12-05 | `optin/knownViolations.cases.md` |
+| R61 | A rule element's committed Suppression File, read and written by the Software Factory, holds known violations its rule doesn't report and approvals a run never removes. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never its line; one the code moved, by its rule and key in the same file, then in any file. A violation fixed leaves the file and one moved is rewritten in place, and the engine gives the file's entries back for the Software Factory to stage; it never adds to it. Each finding gives the entry that would hold it, with its kind and no person or date. | Guardrails plan, decisions 6 and 37; user, 2026-12-05 and 2026-12-14 | `optin/knownViolations.cases.md` |
 
 ## Not required
 

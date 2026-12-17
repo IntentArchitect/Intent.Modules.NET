@@ -121,8 +121,8 @@ public class ChangeBaseTests
             {
                 ["Changed__changedf.json"] = """
                     {
-                      "violations": [
-                        { "rule": "house/changed", "file": "Order.cs", "member": "", "key": "modified Order.cs" }
+                      "suppressions": [
+                        { "kind": "knownViolation", "rule": "house/changed", "file": "Order.cs", "key": "modified Order.cs" }
                       ]
                     }
                     """
@@ -133,7 +133,7 @@ public class ChangeBaseTests
             skipped.Severity.ShouldBe("info");
             skipped.Message.ShouldBe("Change rules not run: no git repository. The `Changed` rule compares the code with the default branch, so it said nothing.");
             // The rule said nothing, so its list isn't shrunk.
-            result.KnownViolations.ShouldBeEmpty();
+            result.Suppressions.ShouldBeEmpty();
         }
         finally
         {
@@ -185,7 +185,7 @@ public class ChangeBaseTests
             """)!;
         var packs = new[] { "intent.core" }.Select(Pack.Stock).OfType<Pack>().ToList();
         var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new ChangedExtension()).ToList();
-        return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { KnownViolations = known });
+        return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { Suppressions = SuppressionText.Files(known) });
     }
 
     private sealed class ChangedExtension : IDriftExtension

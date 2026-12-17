@@ -11,7 +11,7 @@ internal sealed record CaseBlock(string Role, string Language, string? Argument,
     public const string Pack = "pack";
     public const string Expect = "expect";
 
-    /// <summary>A rule element's known violations list, named by its file name: <c>json known Domain__mustbemo.json</c>.</summary>
+    /// <summary>A rule element's Suppression File, named by its file name: <c>json known Domain__mustbemo.json</c>.</summary>
     public const string Known = "known";
 
     public static readonly IReadOnlySet<string> Roles = new HashSet<string>(StringComparer.Ordinal) { Case, Model, File, Pack, Expect, Known };
@@ -63,8 +63,8 @@ internal sealed class AcceptanceCase
         .GroupBy(x => x.Argument!, StringComparer.Ordinal)
         .ToDictionary(x => x.Key, x => x.Last(), StringComparer.Ordinal);
 
-    /// <summary>The case's known violations lists, by file name, with their text.</summary>
-    public IReadOnlyDictionary<string, string> KnownViolations => Blocks
+    /// <summary>The case's Suppression Files, by file name, with their text.</summary>
+    public IReadOnlyDictionary<string, string> Suppressions => Blocks
         .Where(x => x.Role == CaseBlock.Known)
         .GroupBy(x => x.Argument!, StringComparer.Ordinal)
         .ToDictionary(x => x.Key, x => x.Last().Content + "\n", StringComparer.Ordinal);

@@ -13,6 +13,7 @@ using Intent.Modules.Common.DriftEngine.Stacks;
 using Intent.Modules.Common.DriftEngine.Stacks.TypeScript;
 using Intent.Modules.Common.DriftReporting.Api;
 using Intent.Utils;
+using Sdk = Intent.Engine.Drift;
 
 namespace Intent.Modules.Common.DriftEngine.Reporting
 {
@@ -65,27 +66,14 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
         }
 
         /// <summary>
-        /// The folder beside the application's <c>.application.config</c> that holds its rule elements' known violations lists,
-        /// one per rule (guardrails plan, decision 6). It is committed: the Intent folder's <c>.intent</c>, where the drift
-        /// report goes, is git-ignored.
+        /// The folder beside the application's <c>.application.config</c> holding its Suppression Files, one per rule, which the
+        /// Software Factory reads and writes (<see cref="IDriftContext.GetSuppressionFiles"/>). Findings name it for whoever adds an entry.
         /// </summary>
-        private const string KnownViolationsFolder = "KnownViolations";
-
-        /// <summary>
-        /// The folder beside the application's <c>.application.config</c> that holds its rule elements' decision lists: what a
-        /// person accepted that a rule reports, with who and when. It is committed, and a run only reads it.
-        /// </summary>
-        private const string DecisionsFolder = "Decisions";
-
-        /// <summary>Each list's text, by its file name; none when the folder doesn't exist.</summary>
-        private static IReadOnlyDictionary<string, string> Lists(string folder) =>
-            Directory.Exists(folder)
-                ? Directory.EnumerateFiles(folder, "*.json").ToDictionary(x => Path.GetFileName(x), x => File.ReadAllText(x), StringComparer.OrdinalIgnoreCase)
-                : new Dictionary<string, string>();
+        private const string SuppressionsFolder = "Suppressions";
 
         /// <summary>
         /// The folder as findings name it, from the folder holding the solution's <c>.isln</c>, as the drift report's path is
-        /// given (<c>intent/Ordering/KnownViolations</c>): the same on every machine.
+        /// given (<c>intent/Ordering/Suppressions</c>): the same on every machine.
         /// </summary>
         internal static string Shown(string solutionRoot, string folder)
         {
@@ -95,11 +83,47 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
             return shown == "." ? "" : shown;
         }
 
-        /// <summary>The application's known violations lists' folder, absolute.</summary>
-        internal static string KnownViolationsFolderOf(IApplicationConfig config) => Path.Combine(config.DirectoryPath, KnownViolationsFolder);
+        /// <summary>The application's Suppression Files' folder, absolute.</summary>
+        internal static string SuppressionsFolderOf(IApplicationConfig config) => Path.Combine(config.DirectoryPath, SuppressionsFolder);
 
-        /// <summary>The application's decision lists' folder, absolute.</summary>
-        internal static string DecisionsFolderOf(IApplicationConfig config) => Path.Combine(config.DirectoryPath, DecisionsFolder);
+        /// <summary>The host's Suppression Files as the engine reads them: the same entries, in the same order, with their lines.</summary>
+        internal static IReadOnlyList<SuppressionFile> SuppressionFiles(IEnumerable<Sdk.DriftSuppressionFile> files) =>
+            files.Select(file => new SuppressionFile(file.Name, file.Entries.Select(x => new SuppressionEntry(Kind(x.Kind), x.Rule, x.File, x.Key)
+            {
+                Member = x.Member,
+                Description = x.Description,
+                Reason = x.Reason,
+                ReviewBy = x.ReviewBy,
+                Line = x.Line
+            }).ToList(), file.Error)).ToList();
+
+        /// <summary>A rewrite as the host saves it: each entry as it was read, less its line.</summary>
+        internal static IReadOnlyList<Sdk.DriftSuppressionEntry> SdkEntries(IEnumerable<SuppressionEntry> entries) =>
+            entries.Select(x => new Sdk.DriftSuppressionEntry(Kind(x.Kind), x.Rule, x.File, x.Key)
+            {
+                Member = string.IsNullOrEmpty(x.Member) ? null : x.Member,
+                Description = x.Description,
+                Reason = x.Reason,
+                ReviewBy = x.ReviewBy
+            }).ToList();
+
+        private static SuppressionKind Kind(Sdk.DriftSuppressionKind kind) => kind switch
+        {
+            Sdk.DriftSuppressionKind.KnownViolation => SuppressionKind.KnownViolation,
+            Sdk.DriftSuppressionKind.RuleException => SuppressionKind.RuleException,
+            Sdk.DriftSuppressionKind.Approval => SuppressionKind.Approval,
+            Sdk.DriftSuppressionKind.WarnOnly => SuppressionKind.WarnOnly,
+            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
+        };
+
+        private static Sdk.DriftSuppressionKind Kind(SuppressionKind kind) => kind switch
+        {
+            SuppressionKind.KnownViolation => Sdk.DriftSuppressionKind.KnownViolation,
+            SuppressionKind.RuleException => Sdk.DriftSuppressionKind.RuleException,
+            SuppressionKind.Approval => Sdk.DriftSuppressionKind.Approval,
+            SuppressionKind.WarnOnly => Sdk.DriftSuppressionKind.WarnOnly,
+            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
+        };
 
         /// <summary>The application's output folder, absolute.</summary>
         internal static string OutputFolder(IApplicationConfig config) => Path.GetFullPath(Path.Combine(config.DirectoryPath, config.OutputLocation));
@@ -173,8 +197,7 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                 .ToList();
 
             var model = Stopwatch.GetElapsedTime(started);
-            var knownFolder = KnownViolationsFolderOf(config);
-            var decisionsFolder = DecisionsFolderOf(config);
+            var suppressionsFolder = SuppressionsFolderOf(config);
             RunResult result;
             try
             {
@@ -188,10 +211,8 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     CancellationToken = CancellationToken.None,
                     // Each step as it starts, so a long run shows in the log what it is on.
                     Progress = step => Logging.Log.Info($"Drift engine: {step}"),
-                    KnownViolations = Lists(knownFolder),
-                    KnownViolationsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, knownFolder),
-                    Decisions = Lists(decisionsFolder),
-                    DecisionsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, decisionsFolder),
+                    Suppressions = SuppressionFiles(context.GetSuppressionFiles()),
+                    SuppressionsFolder = Shown(application.GetSolutionConfig().SolutionRootLocation, suppressionsFolder),
                     MetadataFolder = Path.Combine(config.DirectoryPath, "Intent.Metadata"),
                     Solution = solution,
                     StereotypesDefined = stereotypesDefined
@@ -232,10 +253,10 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     application.ReportCodeLink(link.Element, path);
                 }
             }
-            // A list whose violations were fixed or moved is staged as the run leaves it, for review with the code that fixed them.
-            foreach (var (fileName, text) in result.KnownViolations)
+            // A file whose known violations were fixed or moved goes back to the host, which stages it for review with the code.
+            foreach (var (fileName, entries) in result.Suppressions)
             {
-                application.ChangeManager.AddChange(Path.Combine(knownFolder, fileName), text);
+                context.SaveSuppressionFile(fileName, SdkEntries(entries));
             }
 
             var timings = $"Drift engine timings: model {model.TotalMilliseconds:0} ms (stereotypes {stereotypesTime.TotalMilliseconds:0} ms), " +
@@ -243,15 +264,30 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     .Select(x => $"{x.What} {x.Milliseconds:0} ms{(x.Count is { } count ? $" ({count})" : "")}"));
             Logging.Log.Info(timings);
 
-            // The report holds only drift: an Area is created by its first finding and declares no categories, so nothing
-            // shows as "Clean".
-            var areas = new Dictionary<string, IDriftArea>();
-            var elements = designers.Values
+            var elements = Elements(designers);
+            Log(context, result, elements, output);
+            Declare(context, result, elements, output, suppressionsFolder);
+        }
+
+        /// <summary>Every element of the designers the run read, and each association end, by id.</summary>
+        internal static IReadOnlyDictionary<string, IElement> Elements(IReadOnlyDictionary<string, IReadOnlyList<IPackage>> designers) =>
+            designers.Values
                 .SelectMany(x => x)
                 .SelectMany(x => Descendants(x.ChildElements))
                 .SelectMany(x => new[] { x }.Concat(DriftEngine.Ends(x)))
                 .GroupBy(x => x.Id)
                 .ToDictionary(x => x.Key, x => x.First());
+
+        /// <summary>
+        /// Adds each finding to its Area of the report, with the rule it breaks, the line of code it is at, and the Layers it
+        /// crosses; an info finding goes to the log.
+        /// </summary>
+        internal static void Log(IDriftContext context, RunResult result, IReadOnlyDictionary<string, IElement> elements, string output)
+        {
+            // The report holds only drift: an Area is created by its first finding and declares no categories, so nothing
+            // shows as "Clean".
+            var areas = new Dictionary<string, IDriftArea>();
+            var lines = new CodeLines(output);
             // Each claim by its element and its finding's rule, the first of each: a scan of every claim for every finding took
             // seconds of a run with thousands of findings.
             var claimsByRule = new Dictionary<(string Element, string Rule), Claim>();
@@ -291,8 +327,98 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     Anchor(finding.Subject, elements, output) ?? DriftAnchor.Text(finding.Area),
                     against)
                 {
-                    Rule = finding.Rule
+                    Rule = finding.Rule,
+                    RuleId = finding.RuleId,
+                    CodeLine = finding.CodeLine ?? (at == null ? null : lines.Of(at.File, at.Line)),
+                    FromArea = finding.FromLayer,
+                    ToArea = finding.ToLayer
                 });
+            }
+        }
+
+        /// <summary>
+        /// Declares what the run checked, whether or not anything broke it: each rule, with its Theme and Reason, defined by its
+        /// element; each Layer as an area of the code; each known violation, Rule Exception and approval as a suppression; each
+        /// Drift Scope Out row's code as left out; and the stack and architecture style. A Suppression File's entry is recorded at
+        /// its line of the file, with no who or when: the host gives those from its Decision Log.
+        /// </summary>
+        /// <param name="suppressionsFolder">The Suppression Files' folder, absolute.</param>
+        internal static void Declare(IDriftContext context, RunResult result, IReadOnlyDictionary<string, IElement> elements, string output, string suppressionsFolder)
+        {
+            var layers = result.Layers.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+            foreach (var rule in result.Rules)
+            {
+                context.DeclareRule(new DriftRule(rule.Id, rule.Name, rule.RuleType)
+                {
+                    Theme = rule.Theme,
+                    Reason = rule.Reason,
+                    AreaId = layers.Contains(rule.Id) ? rule.Id : null,
+                    DefinedBy = rule.Element == null ? null : DriftAnchor.Element(rule.Element)
+                });
+            }
+
+            foreach (var layer in result.Layers)
+            {
+                var area = new DriftCodeArea(layer.Id, layer.Name) { Role = layer.Role, ParentId = layer.ParentId, Path = Full(output, layer.Folder) };
+                foreach (var id in layer.MayUse)
+                {
+                    area.MayUse.Add(id);
+                }
+
+                context.DeclareCodeArea(area);
+            }
+
+            // A known violation covers what the finding it accepts is about, so the Drift tab matches the two.
+            foreach (var entry in result.KnownViolationEntries)
+            {
+                context.Suppress(new DriftSuppression(DriftSuppressionKind.KnownViolation, entry.RuleId,
+                    Anchor(entry.Covers, elements, output) ?? DriftAnchor.Text(entry.Violation.Key),
+                    DriftAnchor.File(Full(suppressionsFolder, entry.ListFile), entry.Line))
+                {
+                    Code = entry.Code == null ? null : DriftAnchor.File(Full(output, entry.Code.File), entry.Code.Line),
+                    CodeLine = entry.CodeLine,
+                    Message = entry.Message,
+                    Reason = entry.Violation.Reason,
+                    ReviewBy = entry.Violation.ReviewBy,
+                    MatchesViolation = entry.MatchesViolation
+                });
+            }
+
+            foreach (var exception in result.RuleExceptions)
+            {
+                context.Suppress(new DriftSuppression(DriftSuppressionKind.RuleException, exception.RuleId, DriftAnchor.Text(string.Join(", ", exception.Entries)),
+                    elements.TryGetValue(exception.ElementId, out var element) ? DriftAnchor.Element(element) : DriftAnchor.Text(exception.ElementId))
+                {
+                    Reason = exception.Reason
+                });
+            }
+
+            foreach (var approval in result.Approvals)
+            {
+                context.Suppress(new DriftSuppression(DriftSuppressionKind.Approval, approval.RuleId,
+                    approval.Approval.File.Length > 0 ? DriftAnchor.File(Full(output, approval.Approval.File)) : DriftAnchor.Text(approval.Approval.Key),
+                    DriftAnchor.File(Full(suppressionsFolder, approval.ListFile), approval.Line))
+                {
+                    Message = approval.Approval.Description,
+                    Reason = approval.Approval.Reason,
+                    ReviewBy = approval.Approval.ReviewBy
+                });
+            }
+
+            foreach (var left in result.LeftOut)
+            {
+                context.LeaveOut(Full(output, left.Path), left.Reason);
+            }
+
+            if (result.ThemeOrder.Count > 0)
+            {
+                context.ThemeOrder(result.ThemeOrder.ToArray());
+            }
+
+            var stack = string.Join(", ", result.Languages.Select(x => x.Title));
+            if (stack.Length > 0 || result.ArchitectureStyle != null)
+            {
+                context.Describe(stack.Length > 0 ? stack : null, result.ArchitectureStyle);
             }
         }
 

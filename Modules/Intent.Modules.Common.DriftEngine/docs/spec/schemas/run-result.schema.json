@@ -33,10 +33,10 @@
       }
     },
     "graph": { "$ref": "code-graph.schema.json", "description": "The code graph, for reader cases" },
-    "knownViolations": {
+    "suppressions": {
       "type": "object",
-      "additionalProperties": { "type": "string" },
-      "description": "Each known violations list the run changed, by its file name, with its new text for the host to stage (rules.md, Known violations)"
+      "additionalProperties": { "type": "array", "items": { "type": "object" } },
+      "description": "Each Suppression File the run changed, by its file name, with the entries for the host to save, in order, as the file holds them (rules.md, Known violations)"
     }
   },
   "$defs": {

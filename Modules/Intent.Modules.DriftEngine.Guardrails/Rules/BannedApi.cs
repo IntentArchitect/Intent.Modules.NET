@@ -32,6 +32,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.CodeHygiene;
+
         public IEnumerable<RuleViolation> Check(RuleContext context, PolicyRuleElement rule)
         {
             var apis = Apis(rule);

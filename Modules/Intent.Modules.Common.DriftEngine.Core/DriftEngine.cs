@@ -241,12 +241,93 @@ public sealed partial class DriftEngine
         _timings.Add(new Timing("total", Stopwatch.GetElapsedTime(run).TotalMilliseconds));
         _timings.AddRange(_kindTimes.OrderByDescending(x => x.Value.Ticks)
             .Select(x => new Timing($"kind {x.Key}", TimeSpan.FromTicks(x.Value.Ticks * TimeSpan.TicksPerSecond / Stopwatch.Frequency).TotalMilliseconds, x.Value.Count)));
-        return new RunResult(_claims, reported, Coverage(), _packs.Select(x => new PackRef(x.Id, x.Version)).ToList(), FilesRead())
+        return new RunResult(_claims, WithCodeLines(reported), Coverage(), _packs.Select(x => new PackRef(x.Id, x.Version)).ToList(), FilesRead())
         {
             Timings = _timings,
             Links = links,
-            KnownViolations = _knownRewrites
+            Suppressions = _suppressionRewrites,
+            Rules = CheckedRules(),
+            Layers = CodeLayers(),
+            KnownViolationEntries = _knownEntries,
+            RuleExceptions = _rules.Rules.SelectMany(r => r.Exceptions.Select(x => new RuleExceptionEntry(r.Id, x.Id, x.Entries.ToList(), x.Reason))).ToList(),
+            Approvals = _approvalEntries,
+            LeftOut = LeftOut(),
+            Languages = _read.Select(x => new LanguageRead(x, _languages.Select(l => l.Language).FirstOrDefault(l => l.Name == x)?.Title ?? x, _readCounts.GetValueOrDefault(x))).ToList(),
+            ThemeOrder = _extensions.SelectMany(x => x.ThemeOrder).Distinct(StringComparer.Ordinal).ToList(),
+            ArchitectureStyle = ArchitectureStyle()
         };
+    }
+
+    /// <summary>The Theme of the engine's own rule type, Must Be Modelled.</summary>
+    public const string MustBeModelledTheme = "Model fidelity";
+
+    /// <summary>The module rules with a Theme that ran (<see cref="Rules()"/>).</summary>
+    private readonly List<CheckedRule> _themedRules = [];
+
+    /// <summary>Each finding at a line of code, with that line's text (<see cref="Finding.CodeLine"/>).</summary>
+    private List<Finding> WithCodeLines(List<Finding> findings) =>
+        findings.Select(x => x.CodeLine is null && x.Subject is { File: { Length: > 0 } file, Line: > 0 } && Lines.Of(file, x.Subject.Line) is { } line
+            ? x with { CodeLine = line }
+            : x).ToList();
+
+    /// <summary>Every rule element, with the Theme its type gives, then the module rules with a Theme (<see cref="RunResult.Rules"/>).</summary>
+    private List<CheckedRule> CheckedRules()
+    {
+        // Of two extensions' rules of a type, the later one's Theme is used, as its rule is. The engine's own Must Be Modelled
+        // asks that the code match the model.
+        var themes = new Dictionary<string, string?>(StringComparer.Ordinal) { [RuleModel.MustBeModelled] = MustBeModelledTheme };
+        foreach (var extension in _extensions)
+        {
+            foreach (var rule in extension.OptInRules.Where(x => x.RuleType is not null))
+            {
+                themes[rule.RuleType!] = rule.Theme;
+            }
+
+            foreach (var rule in extension.PolicyRules)
+            {
+                themes[rule.RuleType] = rule.Theme;
+            }
+        }
+
+        return _rules.Rules.Select(x => new CheckedRule(x.Id, x.Name, x.Type, themes.GetValueOrDefault(x.Type), x.Reason, x.BasePath) { Element = x.Element })
+            .Concat(_themedRules)
+            .ToList();
+    }
+
+    /// <summary>
+    /// The Layers (<see cref="RunResult.Layers"/>): each rule element of a type that is a Layer, its parent the Layer of the
+    /// nearest folder holding its own, its role its element's type.
+    /// </summary>
+    private List<CodeLayer> CodeLayers()
+    {
+        var types = _extensions.SelectMany(x => x.PolicyRules).GroupBy(x => x.RuleType, StringComparer.Ordinal).Select(x => x.Last()).Where(x => x.IsLayer)
+            .ToDictionary(x => x.RuleType, StringComparer.Ordinal);
+        var layers = _rules.Rules.Where(x => types.ContainsKey(x.Type)).ToList();
+        return layers.Select(layer => new CodeLayer(layer.Id, layer.Name, layer.BasePath,
+                layers.Where(x => x != layer && Holds(x.BasePath, layer.BasePath)).OrderByDescending(x => x.BasePath.Length).ThenByDescending(x => x.Order).FirstOrDefault()?.Id,
+                layer.Element is null ? [] : types[layer.Type].MayUse(new PolicyRuleElement(layer, _codeScope)).ToList(),
+                layer.Type))
+            .ToList();
+
+        static bool Holds(string outer, string inner) =>
+            outer.Length < inner.Length && (outer.Length == 0 || inner.StartsWith(outer + "/", StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>What the Drift Scope's Out rows take out of checking: each row's folder joined with each of its globs.</summary>
+    private List<LeftOutCode> LeftOut() =>
+        _scope.Rows.Where(x => x is { In: false, Context: false })
+            .SelectMany(row => (row.Globs.Where(x => !x.Excludes).Select(x => x.Pattern).DefaultIfEmpty(null))
+                .Select(glob => new LeftOutCode(
+                    glob is null ? row.BasePath : row.BasePath.Length == 0 ? glob : $"{row.BasePath}/{glob}",
+                    row.Reason,
+                    row.Types.Count > 0 ? row.Types : null)))
+            .ToList();
+
+    /// <summary>The style the first extension that tells gives (<see cref="IDriftExtension.ArchitectureStyle"/>).</summary>
+    private string? ArchitectureStyle()
+    {
+        var types = _rules.Rules.Select(x => x.Type).ToHashSet(StringComparer.Ordinal);
+        return _extensions.Select(x => x.ArchitectureStyle(types)).FirstOrDefault(x => x is not null);
     }
 
     /// <summary>How long each part of the run took, for the log.</summary>
@@ -279,11 +360,18 @@ public sealed partial class DriftEngine
         foreach (var (extension, rule) in rules.Select(x => x.Last()))
         {
             _input.CancellationToken.ThrowIfCancellationRequested();
+            // A rule with a Theme is reported as a rule of its own, so each of its findings names it.
+            if (rule.Theme is not null)
+            {
+                _themedRules.Add(new CheckedRule(rule.Id, rule.Id, rule.Id, rule.Theme, null, null));
+            }
+
             try
             {
                 // Code a Context row decides is read for the rules, never reported on itself.
                 findings.AddRange(rule.Check(context)
                     .Where(x => x.Subject.File is not { } file || !_codeScope.Includes(file) || _codeScope.Checks(file))
+                    .Select(x => rule.Theme is null || x.RuleId is not null ? x : x with { RuleId = rule.Id })
                     .ToList());
             }
             catch (Exception e)

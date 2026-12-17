@@ -34,6 +34,14 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.Boundaries;
+
+        /// <summary>Each Layer element's code is an area of the code, inside the Layer whose folder holds its own.</summary>
+        public bool IsLayer => true;
+
+        /// <summary>The Layers it May Depend On, by id.</summary>
+        public IEnumerable<string> MayUse(PolicyRuleElement rule) => MayDependOnTargets(rule.Element).Distinct(StringComparer.Ordinal);
+
         public string? Guidance(PolicyRuleElement rule)
         {
             var allowed = (rule.Element.AssociatedElements ?? [])
@@ -73,7 +81,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             var files = rule.Files.Where(Mine).ToHashSet(StringComparer.Ordinal);
             var packageFiles = code.Dependencies.Keys.Where(x => rule.Covers(x) && Mine(x)).ToList();
             var violations = CodeUses.Of(code, files, packageFiles, Breaks)
-                .Select(x => new RuleViolation(x.At, $"{x.Other.Name} {x.Target}", Message(x.Written, rule, x.Other)))
+                .Select(x => new RuleViolation(x.At, $"{x.Other.Name} {x.Target}", Message(x.Written, rule, x.Other)) { FromLayer = rule.Id, ToLayer = x.Other.Id })
                 .ToList();
 
             if (files.Count == 0 && packageFiles.Count == 0)
@@ -86,12 +94,14 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         }
 
         /// <summary>The Layers a Layer May Depend On, by id: the targets of the associations it is the source of.</summary>
-        private static HashSet<string> Allowed(IElement layer) =>
+        private static HashSet<string> Allowed(IElement layer) => MayDependOnTargets(layer).ToHashSet(StringComparer.Ordinal);
+
+        /// <summary>The targets of the May Depend On associations a Layer is the source of, by id, in model order.</summary>
+        private static IEnumerable<string> MayDependOnTargets(IElement layer) =>
             (layer.AssociatedElements ?? [])
                 .Where(x => x.Association is { SpecializationType: MayDependOn } association && IsTarget(association, x))
                 .Select(x => x.TypeReference?.Element?.Id)
-                .OfType<string>()
-                .ToHashSet(StringComparer.Ordinal);
+                .OfType<string>();
 
         private static bool IsTarget(IAssociation association, IAssociationEnd end) =>
             ReferenceEquals(association.TargetEnd, end) || association.TargetEnd?.Id == end.Id && association.SourceEnd?.Id != end.Id;

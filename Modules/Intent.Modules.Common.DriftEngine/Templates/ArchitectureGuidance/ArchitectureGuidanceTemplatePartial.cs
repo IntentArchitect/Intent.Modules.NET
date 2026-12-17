@@ -56,8 +56,7 @@ namespace Intent.Modules.Common.DriftEngine.Templates.ArchitectureGuidance
                 DriftEngineReport.FolderPaths(ExecutionContext.OutputTargets, output),
                 DriftEngineReporter.ExtensionsOf(ExecutionContext.EventDispatcher),
                 DriftEngineReport.Shown(solutionRoot, output),
-                DriftEngineReport.Shown(solutionRoot, DriftEngineReport.KnownViolationsFolderOf(config)),
-                DriftEngineReport.Shown(solutionRoot, DriftEngineReport.DecisionsFolderOf(config)));
+                DriftEngineReport.Shown(solutionRoot, DriftEngineReport.SuppressionsFolderOf(config)));
         }
 
         /// <summary>A name as a file name's part: <c>CleanArchitecture.Api</c> is <c>clean-architecture-api</c>.</summary>

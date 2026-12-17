@@ -42,7 +42,7 @@ public class CaseRunTests
                 @case.Meta.Texts("packs").Where(x => AcceptanceData.StockPacks.Contains(x) || HouseExtensions.Find(x) is not null).ToList(),
                 @case.Packs.ToList())
             {
-                KnownViolations = @case.KnownViolations
+                Suppressions = @case.Suppressions
             };
             var result = engine.Run(input);
 
@@ -95,7 +95,7 @@ public class CaseRunTests
                 @case.Meta.Texts("packs").Where(x => AcceptanceData.StockPacks.Contains(x) || HouseExtensions.Find(x) is not null).ToList(),
                 @case.Packs.ToList())
             {
-                KnownViolations = @case.KnownViolations,
+                Suppressions = @case.Suppressions,
                 KeepCode = true
             };
 

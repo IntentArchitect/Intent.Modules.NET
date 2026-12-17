@@ -7,7 +7,7 @@ namespace Intent.Modules.Common.DriftEngine.Extensions;
 /// <summary>
 /// The architecture guidance file (guardrails plan, decision 29): an always-applied AI instruction that lists every rule
 /// element of the Codebase Structure designer under the folder it covers, each with what it asks of the code, and how to
-/// handle its known violations and decisions. It is loaded with every request, so it holds nothing else: no Reason, Filter or
+/// handle its known violations and approvals. It is loaded with every request, so it holds nothing else: no Reason, Filter or
 /// exceptions, which the run applies and names in a finding anyway. It is written from the model alone on every Software
 /// Factory run, so it can't go stale. Each rule type words its own sentence (<see cref="IPolicyRule.Guidance"/>,
 /// <see cref="IOptInRule.Guidance"/>); Must Be Modelled is the engine's.
@@ -22,11 +22,10 @@ public static class ArchitectureGuidance
     /// The application's output folder as a reader finds it, from the folder holding the solution's <c>intent</c> folder:
     /// <c>CleanArchitecture</c>. Empty or null when the rules' paths are already from there.
     /// </param>
-    /// <param name="knownViolationsFolder">The known violations lists' folder, as findings name it (<see cref="DriftInput.KnownViolationsFolder"/>).</param>
-    /// <param name="decisionsFolder">The decision lists' folder, as findings name it (<see cref="DriftInput.DecisionsFolder"/>).</param>
+    /// <param name="suppressionsFolder">The Suppression Files' folder, as findings name it (<see cref="DriftInput.SuppressionsFolder"/>).</param>
     /// <returns>The file's Markdown, or null when the application has no rule elements.</returns>
     public static string? Write(string application, IReadOnlyList<IPackage>? codebaseStructure, IReadOnlyDictionary<string, string> folderPaths,
-        IEnumerable<IDriftExtension> extensions, string? outputFolder = null, string knownViolationsFolder = "KnownViolations", string decisionsFolder = "Decisions")
+        IEnumerable<IDriftExtension> extensions, string? outputFolder = null, string suppressionsFolder = "Suppressions")
     {
         var all = extensions.ToList();
         var policyRules = new Dictionary<string, IPolicyRule>(StringComparer.Ordinal);
@@ -60,8 +59,8 @@ public static class ArchitectureGuidance
             Every Software Factory run checks these rules and fails on a break, naming the rule. Follow them as you write code. Each heading is a folder{(string.IsNullOrEmpty(outputFolder) ? "" : $" under `{outputFolder.TrimEnd('/')}/`")}, and its rules apply to the code in it.
 
             """);
-        text.Append("\nIf a rule stops a change you need, ask the user; never add a rule exception, a known violation or a decision, or change a rule, yourself. " +
-            $"Each rule's known violations and decisions are JSON lists in `{knownViolationsFolder}/` (`{{ \"violations\": [ … ] }}`) and `{decisionsFolder}/` (`{{ \"decisions\": [ … ] }}`), one file per rule. " +
+        text.Append("\nIf a rule stops a change you need, ask the user; never add a rule exception, a known violation or an approval, or change a rule, yourself. " +
+            $"Each rule's known violations and approvals are entries of one JSON file per rule in `{suppressionsFolder}/` (`{{ \"suppressions\": [ … ] }}`). " +
             "When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the entry to add and its file. " +
             "Add just that entry, creating the file if it's missing; any JSON layout is fine.\n");
 

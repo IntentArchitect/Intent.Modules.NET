@@ -27,6 +27,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.ContractsAndSecurity;
+
         public string Guidance(PolicyRuleElement rule) =>
             "Mark every endpoint served from here Secured or Unsecured in the Services model, on itself or a folder or service above it. Ask the user before marking one Unsecured.";
 

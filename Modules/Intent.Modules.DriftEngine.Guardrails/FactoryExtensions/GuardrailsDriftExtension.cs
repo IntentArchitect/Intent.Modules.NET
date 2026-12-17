@@ -44,5 +44,19 @@ namespace Intent.Modules.DriftEngine.Guardrails.FactoryExtensions
             new Slices(),
             new SuppressionsNeedAReason()
         ];
+
+        /// <summary>The order the Drift tab shows the rule types' Themes in (<see cref="Themes.Order"/>).</summary>
+        [IntentManaged(Mode.Ignore)]
+        public override IEnumerable<string> ThemeOrder => Themes.Order;
+
+        /// <summary>
+        /// <c>Layered</c> where the Codebase Structure has Layer elements, else <c>Vertical Slice</c> where it has Slices
+        /// elements; null for neither.
+        /// </summary>
+        [IntentManaged(Mode.Ignore)]
+        public override string ArchitectureStyle(IReadOnlySet<string> ruleTypes) =>
+            ruleTypes.Contains(Layers.RuleTypeName) ? "Layered"
+            : ruleTypes.Contains(Slices.RuleTypeName) ? "Vertical Slice"
+            : null;
     }
 }

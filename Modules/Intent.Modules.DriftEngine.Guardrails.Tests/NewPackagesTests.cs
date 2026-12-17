@@ -39,13 +39,12 @@ public class NewPackagesTests
         finding.Subject.Line.ShouldBe(4);
         finding.Message.ShouldStartWith(
             "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it. Rule: `Packages` on `src/Domain` (A person checks every package).");
-        // Accepting it is the user's decision, recorded with who and when; never a known violation.
-        // The decision says what the person did, as a decision log reads, with no branch: the base only says how the run found it.
+        // Accepting it is the user's approval, never a known violation; the host's Decision Log records who and when.
+        // The approval says what the person did, as a decision log reads, with no branch: the base only says how the run found it.
         // Its description quotes code, so the line is one code span fenced by two backticks, which the description's own don't end.
         finding.Message.ShouldContain(
-            "Only when the user accepts it, add `` { \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
-            "\"description\": \"Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.\", \"by\": \"");
-        finding.Message.ShouldContain($"\"at\": \"{DateTime.Now:yyyy-MM-dd}\" }} `` to `Decisions/Packages__packages.json`.");
+            "Only when the user accepts it, add `` { \"kind\": \"approval\", \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
+            "\"description\": \"Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.\" } `` to `Suppressions/Packages__packages.json`.");
         finding.Message.ShouldNotContain("known violation");
     }
 
@@ -65,27 +64,28 @@ public class NewPackagesTests
     }
 
     [Fact]
-    public void A_package_the_user_accepted_is_a_decision_the_run_only_reads()
+    public void A_package_the_user_accepted_is_an_approval_the_run_never_removes()
     {
         using var repository = new GitRepository(("Directory.Packages.props", Versions), ("src/Domain/Shop.Domain.csproj", Project));
         repository.Write("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Serilog\" />\n    <PackageReference Include=\"Polly\" />"));
-        var decisions = new Dictionary<string, string>
+        var approvals = new Dictionary<string, string>
         {
             ["Packages__packages.json"] = """
-                { "decisions": [ { "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.", "by": "Jane Smith", "at": "2026-12-07" } ] }
+                { "suppressions": [ { "kind": "approval", "rule": "guardrails/newPackages", "file": "src/Domain/Shop.Domain.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`." } ] }
                 """
         };
-        var result = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>()) with { Decisions = decisions });
+        var result = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), approvals));
         result.Of(Rule).Select(x => x.Message).ShouldHaveSingleItem().ShouldStartWith("`src/Domain/Shop.Domain.csproj` adds the package `Polly` 8.4.0");
+        result.Approvals.ShouldHaveSingleItem().Accepts.ShouldBeTrue();
 
-        // The list is the record of what was decided: once the package is on the default branch nothing finds it, and the
-        // run still changes nothing.
+        // The approval stays: once the package is on the default branch nothing finds it, and the run still changes nothing.
         repository.Git("add", ".");
         repository.Git("commit", "-q", "-m", "packages");
         repository.Git("update-ref", "refs/remotes/origin/main", "HEAD");
-        var merged = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), new Dictionary<string, string>()) with { Decisions = decisions });
+        var merged = Common.DriftEngine.DriftEngine.Run(Input(repository.Root, OnDomain(new()), approvals));
         merged.Of(Rule).ShouldBeEmpty();
-        merged.KnownViolations.ShouldBeEmpty();
+        merged.Approvals.ShouldHaveSingleItem().Accepts.ShouldBeFalse();
+        merged.Suppressions.ShouldBeEmpty();
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class NewPackagesTests
             ("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Polly\" Version=\"8.4.0\" />")));
         var line = result.Of(Rule).ShouldHaveSingleItem().Message;
         line.ShouldContain("use an allowed package, or ask the user whether to add this one to the list or accept it here.");
-        line.ShouldContain("Only when the user accepts it, add `` { \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
+        line.ShouldContain("Only when the user accepts it, add `` { \"kind\": \"approval\", \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
     }
 
     [Fact]
@@ -181,6 +181,9 @@ public class NewPackagesTests
         model["designers"]!["Codebase Structure"]!["packages"]![0]!["elements"] = System.Text.Json.Nodes.JsonNode.Parse($"[ {elements} ]");
         var packs = new[] { "intent.core" }.Select(Common.DriftEngine.Packs.Pack.Stock).OfType<Common.DriftEngine.Packs.Pack>().ToList();
         var extensions = Common.DriftEngine.Stacks.StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new FactoryExtensions.GuardrailsDriftExtension()).ToList();
-        return new Common.DriftEngine.DriftInput(Common.DriftEngine.Tests.Harness.FixtureModel.Build(model), root, packs, extensions) { KnownViolations = known };
+        return new Common.DriftEngine.DriftInput(Common.DriftEngine.Tests.Harness.FixtureModel.Build(model), root, packs, extensions)
+        {
+            Suppressions = Common.DriftEngine.Tests.Harness.SuppressionText.Files(known)
+        };
     }
 }

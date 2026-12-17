@@ -214,7 +214,7 @@ internal static class CaseFileParser
 
         if (role == CaseBlock.Known && (argument is null || argument.Contains('/') || argument.Contains('\\')))
         {
-            errors.Add($"{path}:{fenceLine}: a known block names its list's file name, as 'json known <Rule>__<short id>.json'");
+            errors.Add($"{path}:{fenceLine}: a known block names its Suppression File's name, as 'json known <Rule>__<short id>.json'");
             return null;
         }
 

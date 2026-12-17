@@ -49,31 +49,31 @@ Each finding is an error. An exception without a reason is a configuration error
 
 ### Known violations
 
-To turn a rule on over code that already breaks it, put what it finds on its **known violations list** instead of fixing it all at once. Each rule has one committed file beside the application's `.application.config`, named for the rule and the start of its id: `intent/Ordering/KnownViolations/Ordering.Domain__1a2b3c4d.json`. Each finding ends with the line that would hold it, for when you ask the AI to accept the findings; the list never grows by itself.
+To turn a rule on over code that already breaks it, accept what it finds as **known violations** instead of fixing it all at once. Each rule has one committed **Suppression File** beside the application's `.application.config`, named for the rule and the start of its id: `intent/Ordering/Suppressions/Ordering.Domain__1a2b3c4d.json`. Each finding ends with the entry that would hold it, for when you ask the AI to accept the findings; the file never grows by itself.
 
 ```json
 {
-  "violations": [
-    { "rule": "optin/unmodelled.type", "file": "src/Ordering.Domain/Exceptions/OrderingDomainException.cs", "member": "OrderingDomainException", "key": "OrderingDomainException" }
+  "suppressions": [
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Ordering.Domain/Exceptions/OrderingDomainException.cs", "member": "OrderingDomainException", "key": "OrderingDomainException" }
   ]
 }
 ```
 
-A violation on the list isn't reported; a new one is. A violation is known by its rule, file, enclosing type or member, and what it is, never its line, so code moved into another method or file is still known. When one is fixed, the Software Factory stages the list without it, and when one moves, the list with where it is now. A list whose rule was removed is a configuration error until it is deleted.
+A known violation isn't reported; a new one is. A violation is known by its rule, file, enclosing type or member, and what it is, never its line, so code moved into another method or file is still known. When one is fixed, the Software Factory stages the file without it, and when one moves, the file with where it is now. A file whose rule was removed is a configuration error until it is deleted.
 
-### Decisions
+### Approvals
 
-Some rules report what a person may simply accept: a package that isn't on the allowlist, a new package, a change that breaks an API contract, a change to a protected file. Accepting one is an architectural decision, not a violation, so it goes on the rule's **decision list**, with who accepted it and when. Each rule has one committed file in `Decisions/` beside the application's `.application.config`, named as its known violations list is: `intent/Ordering/Decisions/Approve new packages__1a2b3c4d.json`. These rules' findings end with the line that would hold the decision, for when you tell the AI you accept it: what was done, as an entry in a decision log reads, with your git user name and today's date, so the lists can be read as a record of who decided what, and when.
+Some rules report what a person may simply accept: a package that isn't on the allowlist, a new package, a change that breaks an API contract, a change to a protected file. Accepting one is an **approval**, not a violation, and goes in the same Suppression File. These rules' findings end with the entry that would hold the approval, for when you tell the AI you accept it: what was done, as an entry in a decision log reads. An approval is never removed by a run. Entries record no person and no date: the Software Factory's Decision Log (`intent/Ordering/Decisions/`) records who added each and when.
 
 ```json
 {
-  "decisions": [
-    { "rule": "guardrails/newPackages", "file": "src/Ordering.Api/Ordering.Api.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Ordering.Api/Ordering.Api.csproj`.", "by": "Jane Smith", "at": "2026-12-07" }
+  "suppressions": [
+    { "kind": "approval", "rule": "guardrails/newPackages", "file": "src/Ordering.Api/Ordering.Api.csproj", "key": "Serilog", "description": "Added the NuGet package `Serilog` 4.0.0 to `src/Ordering.Api/Ordering.Api.csproj`." }
   ]
 }
 ```
 
-A decision accepts what its rule found in its file by what it is, never its line. The Software Factory only reads the list: a decision stays as the record of what was decided, by whom and when, after the change it accepted is merged.
+An approval accepts what its rule found in its file by what it is, never its line. A run never removes one: it stays after the change it accepted is merged.
 
 ## Updating from 1.x
 
@@ -151,7 +151,7 @@ Each run also links every element to its code for Intent Architect's **View Code
 
 ### Architecture guidance for agents
 
-While the application has rule elements, every run writes an always-applied AI instruction, `.agents/instructions/architecture-guidance-<application>.md`, listing every rule under the folder it covers with what it asks of the code and what to do instead. It is loaded with every request, so it leaves out each rule's Reason, Filter and exceptions: the run applies them, and a finding names the rule. An agent follows the rules as it writes code, and the report catches anything that slips through. The file is written from the rule elements on each run, so it states exactly what the run enforces. A module's rule type words its own line (`IPolicyRule.Guidance`). The file also tells the agent to ask you before going against a rule, where the application's known violations and decision lists are, and, once you accept a finding, to add the entry the finding ends with.
+While the application has rule elements, every run writes an always-applied AI instruction, `.agents/instructions/architecture-guidance-<application>.md`, listing every rule under the folder it covers with what it asks of the code and what to do instead. It is loaded with every request, so it leaves out each rule's Reason, Filter and exceptions: the run applies them, and a finding names the rule. An agent follows the rules as it writes code, and the report catches anything that slips through. The file is written from the rule elements on each run, so it states exactly what the run enforces. A module's rule type words its own line (`IPolicyRule.Guidance`). The file also tells the agent to ask you before going against a rule, where the application's Suppression Files are, and, once you accept a finding, to add the entry the finding ends with.
 
 The Software Factory log says what each run checked: how many claims, against how many files, how many were verified, contradicted or couldn't be verified, and how many elements were linked to their code, so a clean run can be told from one that checked nothing. It also lists the files left out of scope and why, and the nullability claims the code can't state (C# outside a nullable context, an unannotated Java reference, TypeScript without `strict`), with how to make them checkable, the Domain Constraints not checked because their entity's own code doesn't state them, what Intent Architect couldn't load from the model (an Operation returning a generic type it declares itself), with its error, which leaves only that unchecked, and how long the run took: reading the model, each language and code reader, building and reading the claims (with the slowest kinds), the rules and each opt-in rule. While a run is going, the log names each step as it starts (reading the code, reading the claims, the rules, each opt-in rule by name, linking), so a long run shows what it is on. None of these are drift, so they never appear in the report.
 

@@ -28,6 +28,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.Boundaries;
+
         public string Guidance(PolicyRuleElement rule) =>
             "Aggregates refer to each other by id: an entity here holds no other aggregate's entity, and only an aggregate's root has a repository.";
 

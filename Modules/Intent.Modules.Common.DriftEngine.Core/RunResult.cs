@@ -139,7 +139,103 @@ public sealed record Finding(
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public IReadOnlyList<ModelCorrection> Corrections { get; init; } = [];
+
+    /// <summary>
+    /// The rule it breaks, as <see cref="RunResult.Rules"/> names it: the rule element that found it, by id, or a module rule's
+    /// id (<see cref="Extensions.IDriftRule.Theme"/>). Null for a finding no declared rule makes, as a claim's. Not part of the
+    /// result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? RuleId { get; init; }
+
+    /// <summary>The text of the line of code it is at, trimmed; null where it is at no line. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? CodeLine { get; init; }
+
+    /// <summary>
+    /// The Layer whose code it is in, by its rule element's id (<see cref="Extensions.RuleViolation.FromLayer"/>); null for a
+    /// rule with no Layers. Not part of the result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? FromLayer { get; init; }
+
+    /// <summary>The Layer the code uses and may not, by its rule element's id. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? ToLayer { get; init; }
 }
+
+/// <summary>
+/// A rule the run checked, as the Drift tab shows it: a rule element of the Codebase Structure designer, or a module's rule
+/// that gives a Theme (<see cref="Extensions.IDriftRule.Theme"/>).
+/// </summary>
+/// <param name="Id">The rule element's id, or the module rule's.</param>
+/// <param name="Name">The element's name (<c>No DateTime.Now</c>), or the module rule's id.</param>
+/// <param name="RuleType">Its element type (<c>Banned API</c>), shared by every rule of the kind; the module rule's id.</param>
+/// <param name="Theme">The Theme its type gives; null for none.</param>
+/// <param name="Reason">Its Reason; null when it gives none.</param>
+/// <param name="Folder">The folder it is placed on, relative to the output folder with <c>/</c>; empty for the Root Folder, null for a module rule.</param>
+public sealed record CheckedRule(string Id, string Name, string RuleType, string? Theme, string? Reason, string? Folder)
+{
+    /// <summary>The rule element, which defines it; null for a module rule.</summary>
+    public IElement? Element { get; init; }
+}
+
+/// <summary>
+/// A Layer (<see cref="Extensions.IPolicyRule.IsLayer"/>): a rule element whose folder's code is an area of the code.
+/// </summary>
+/// <param name="Id">Its rule element's id.</param>
+/// <param name="Name">Its element's name.</param>
+/// <param name="Folder">Its folder, relative to the output folder with <c>/</c>; empty for the Root Folder.</param>
+/// <param name="ParentId">The Layer whose folder holds its own, the nearest; null for none.</param>
+/// <param name="MayUse">The Layers its code may use, by id.</param>
+/// <param name="Role">Its role: its element's type, e.g. <c>Layer</c>; null where not known.</param>
+public sealed record CodeLayer(string Id, string Name, string Folder, string? ParentId, IReadOnlyList<string> MayUse, string? Role = null);
+
+/// <summary>
+/// A known violation a rule element's Suppression File holds (<see cref="SuppressionFile"/>), as this run found it, whether or
+/// not the file keeps it.
+/// </summary>
+/// <param name="RuleId">Its rule element's id.</param>
+/// <param name="ListFile">The Suppression File's name, in <see cref="DriftInput.SuppressionsFolder"/>.</param>
+/// <param name="Line">The line of the file it is recorded at, counting from 1, as the host read it; 0 when it didn't say.</param>
+/// <param name="Violation">The entry, as the file holds it.</param>
+/// <param name="MatchesViolation">
+/// It still matches what the rule found in the code; false when nothing did, so the run drops it from its file; null when
+/// the run can't say, as its rule failed or its file couldn't be read cleanly, so the file keeps it.
+/// </param>
+/// <param name="Covers">
+/// What it covers, as the finding it accepts is about (<see cref="Finding.Subject"/>): the code's file and line, or the model
+/// element; the file alone, or its key, where nothing matched it.
+/// </param>
+/// <param name="Code">The code it covers, by file and line, when something matched it; null otherwise.</param>
+/// <param name="CodeLine">The text of that line, trimmed.</param>
+/// <param name="Message">The message of the finding it accepts, when something matched it.</param>
+public sealed record KnownViolationEntry(string RuleId, string ListFile, int Line, SuppressionEntry Violation, bool? MatchesViolation, Anchor Covers,
+    Span? Code = null, string? CodeLine = null, string? Message = null);
+
+/// <summary>A Rule Exception of a rule element: code its rule deliberately doesn't cover, and why.</summary>
+/// <param name="RuleId">Its rule element's id.</param>
+/// <param name="ElementId">The Rule Exception element, which records it.</param>
+/// <param name="Entries">Its Match, one entry per line.</param>
+/// <param name="Reason">Its Reason; null when it gives none.</param>
+public sealed record RuleExceptionEntry(string RuleId, string ElementId, IReadOnlyList<string> Entries, string? Reason);
+
+/// <summary>An approval a rule element's Suppression File holds (<see cref="SuppressionFile"/>).</summary>
+/// <param name="RuleId">Its rule element's id.</param>
+/// <param name="ListFile">The Suppression File's name, in <see cref="DriftInput.SuppressionsFolder"/>.</param>
+/// <param name="Line">The line of the file it is recorded at, counting from 1, as the host read it; 0 when it didn't say.</param>
+/// <param name="Approval">The entry, as the file holds it.</param>
+/// <param name="Accepts">It accepted what the rule found this run.</param>
+public sealed record ApprovalEntry(string RuleId, string ListFile, int Line, SuppressionEntry Approval, bool Accepts);
+
+/// <summary>Code a Drift Scope Out row takes out of checking: the row's folder and glob, and its reason.</summary>
+/// <param name="Path">Relative to the output folder with <c>/</c>: the row's folder joined with a glob of it (<c>src/Legacy/**</c>).</param>
+/// <param name="Reason">Its Reason; null when it gives none.</param>
+/// <param name="Types">The types it takes out by name, when it names them.</param>
+public sealed record LeftOutCode(string Path, string? Reason, IReadOnlyList<string>? Types = null);
+
+/// <summary>A language that read in-scope files: its name, the name findings give it, and how many files it read.</summary>
+public sealed record LanguageRead(string Name, string Title, int Files);
 
 /// <summary>
 /// One change to the model that makes it state what the code does, given with a finding the code settles, for a tool that
@@ -244,11 +340,60 @@ public sealed record RunResult(IReadOnlyList<Claim> Claims, IReadOnlyList<Findin
     public IReadOnlyList<CodeLink> Links { get; init; } = [];
 
     /// <summary>
-    /// Each known violations list (<see cref="DriftInput.KnownViolations"/>) this run changed, by its file name, with its new
-    /// text for the host to stage: a violation fixed is removed, one that moved is where it is now. A list never gains an
-    /// entry here.
+    /// Each Suppression File (<see cref="DriftInput.Suppressions"/>) this run changed, by its name, with every entry it keeps in
+    /// the order to write them, for the host to save: a known violation fixed is gone, one that moved is where it is now, and
+    /// every other entry is as it was. A file never gains an entry here. The acceptance harness writes it as <c>suppressions</c>.
     /// </summary>
-    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyDictionary<string, IReadOnlyList<SuppressionEntry>> Suppressions { get; init; } = new Dictionary<string, IReadOnlyList<SuppressionEntry>>();
+
+    /// <summary>
+    /// The rules the run checked, whether or not anything broke them: every rule element of the Codebase Structure designer in
+    /// model order, then each module rule that gives a Theme. Not part of the result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<CheckedRule> Rules { get; init; } = [];
+
+    /// <summary>The Layers the rule elements make (<see cref="Extensions.IPolicyRule.IsLayer"/>), in model order. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<CodeLayer> Layers { get; init; } = [];
+
+    /// <summary>
+    /// Every known violation the Suppression Files held as this run read them, each with whether it still matches what its rule
+    /// found, so one the run drops from its file is among them. Not part of the result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<KnownViolationEntry> KnownViolationEntries { get; init; } = [];
+
+    /// <summary>Every Rule Exception of the rule elements. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<RuleExceptionEntry> RuleExceptions { get; init; } = [];
+
+    /// <summary>Every approval of the rule elements' Suppression Files. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<ApprovalEntry> Approvals { get; init; } = [];
+
+    /// <summary>The code the Drift Scope's Out rows take out of checking, with their reasons. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<LeftOutCode> LeftOut { get; init; } = [];
+
+    /// <summary>The languages that read in-scope files, most files first. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<LanguageRead> Languages { get; init; } = [];
+
+    /// <summary>
+    /// The order the extensions give their rules' Themes (<see cref="Extensions.IDriftExtension.ThemeOrder"/>), each Theme
+    /// where it first appears. Not part of the result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<string> ThemeOrder { get; init; } = [];
+
+    /// <summary>
+    /// The architecture style the rule elements show (<see cref="Extensions.IDriftExtension.ArchitectureStyle"/>); null when
+    /// no extension tells. Not part of the result's schema.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? ArchitectureStyle { get; init; }
 }
 
 /// <summary>
@@ -312,35 +457,13 @@ public sealed record DriftInput(
     public bool KeepCode { get; init; }
 
     /// <summary>
-    /// The rule elements' known violations lists, by file name, with their text (<see cref="KnownViolationList"/>): a rule's
-    /// violations the code had when it was turned on, which it doesn't report. A list is its rule element's by the
-    /// <c>__</c> and first eight characters of the element's id that end its name: <c>Ordering.Domain__1a2b3c4d.json</c>.
+    /// The application's Suppression Files as the host read them, each with its entries or why it can't be read: a rule's known
+    /// violations and approvals. A file is its rule element's by the short id ending its name (<see cref="SuppressionFiles.FileName"/>).
     /// </summary>
-    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+    public IReadOnlyList<SuppressionFile> Suppressions { get; init; } = [];
 
-    /// <summary>
-    /// The folder holding the known violations lists, as findings name it for whoever adds to one: <c>intent/Ordering/KnownViolations</c>.
-    /// </summary>
-    public string KnownViolationsFolder { get; init; } = "KnownViolations";
-
-    /// <summary>
-    /// The rule elements' decision lists, by file name, with their text (<see cref="DecisionList"/>): what a rule found that a
-    /// person accepted, which it doesn't report. A list is its rule element's as a known violations list is, by the <c>__</c>
-    /// and first eight characters of the element's id that end its name. A run only reads them.
-    /// </summary>
-    public IReadOnlyDictionary<string, string> Decisions { get; init; } = new Dictionary<string, string>();
-
-    /// <summary>The folder holding the decision lists, as findings name it for whoever adds to one: <c>intent/Ordering/Decisions</c>.</summary>
-    public string DecisionsFolder { get; init; } = "Decisions";
-
-    /// <summary>
-    /// Who a finding's decision line says accepted it, for whoever adds it once the user does. Null for the git user the
-    /// output folder's repository names, else the operating system's.
-    /// </summary>
-    public string? DecidedBy { get; init; }
-
-    /// <summary>The date a finding's decision line gives. Null for today's.</summary>
-    public DateOnly? Today { get; init; }
+    /// <summary>The folder holding the Suppression Files, as findings name it for whoever adds to one: <c>intent/Ordering/Suppressions</c>.</summary>
+    public string SuppressionsFolder { get; init; } = "Suppressions";
 
     /// <summary>
     /// The application's Intent metadata folder (its <c>Intent.Metadata</c>, beside its <c>.application.config</c>), absolute:

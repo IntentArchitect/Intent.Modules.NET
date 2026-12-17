@@ -23,6 +23,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.CodeHygiene;
+
         public string Guidance(PolicyRuleElement rule) =>
             "Give every suppression a reason: a comment after it or on the line above, or its own justification.";
 
@@ -59,6 +61,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public string Id => "guardrails/noPlaceholders";
 
         public string RuleType => RuleTypeName;
+
+        public string? Theme => Themes.CodeHygiene;
 
         public string Guidance(PolicyRuleElement rule) =>
             "Leave no TODO or FIXME comments and no not-implemented throws: finish the work before you stop.";
@@ -117,6 +121,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         public string Id => "guardrails/noSwallowedExceptions";
 
         public string RuleType => RuleTypeName;
+
+        public string? Theme => Themes.CodeHygiene;
 
         public string Guidance(PolicyRuleElement rule) =>
             "No empty catch blocks: handle, rethrow or log the exception, or say in the block why dropping it is right.";

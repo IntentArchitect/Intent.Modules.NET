@@ -20,6 +20,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.ModelFidelity;
+
         public string? Guidance(PolicyRuleElement rule)
         {
             var pick = TypePick.Of(rule);

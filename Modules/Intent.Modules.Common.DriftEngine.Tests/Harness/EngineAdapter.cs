@@ -14,8 +14,8 @@ namespace Intent.Modules.Common.DriftEngine.Tests.Harness;
 /// <param name="InlinePacks">The case's own single-file packs.</param>
 internal sealed record EngineInput(JsonNode Model, string OutputFolder, IReadOnlyList<string> StockPacks, IReadOnlyList<JsonNode> InlinePacks)
 {
-    /// <summary>The case's known violations lists, by file name (<see cref="DriftInput.KnownViolations"/>).</summary>
-    public IReadOnlyDictionary<string, string> KnownViolations { get; init; } = new Dictionary<string, string>();
+    /// <summary>The case's Suppression Files' text, by file name, read as the host reads them (<see cref="DriftInput.Suppressions"/>).</summary>
+    public IReadOnlyDictionary<string, string> Suppressions { get; init; } = new Dictionary<string, string>();
 
     /// <summary>Keeps the read for the next run over the folder, as the Software Factory does (<see cref="DriftInput.KeepCode"/>).</summary>
     public bool KeepCode { get; init; }
@@ -103,9 +103,17 @@ internal sealed class DriftEngineAdapter : IDriftEngineAdapter
         var result = DriftEngine.Run(new DriftInput(designers, input.OutputFolder, packs, extensions)
         {
             References = injected ? references : new Dictionary<string, IReadOnlyList<Intent.Metadata.Models.IPackage>>(),
-            KnownViolations = input.KnownViolations, StereotypesDefined = defined, KeepCode = input.KeepCode, FolderPaths = folderPaths
+            Suppressions = SuppressionText.Files(input.Suppressions), StereotypesDefined = defined, KeepCode = input.KeepCode, FolderPaths = folderPaths
         });
-        return JsonSerializer.SerializeToNode(result, Options)!;
+        var node = JsonSerializer.SerializeToNode(result, Options)!;
+        // The Suppression Files the run would save, each entry as the file holds it.
+        if (result.Suppressions.Count > 0)
+        {
+            node["suppressions"] = new JsonObject(result.Suppressions.Select(x => KeyValuePair.Create(x.Key,
+                (JsonNode?)new JsonArray(x.Value.Select(e => JsonNode.Parse(SuppressionFiles.Entry(e))).ToArray()))));
+        }
+
+        return node;
     }
 
     public JsonNode RunCodebase(Codebase codebase)

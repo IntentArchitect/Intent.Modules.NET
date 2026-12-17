@@ -20,6 +20,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.ContractsAndSecurity;
+
         public string Guidance(PolicyRuleElement rule) =>
             "Queries only read: a query's handler never creates, changes or deletes an entity; do that in a command.";
 

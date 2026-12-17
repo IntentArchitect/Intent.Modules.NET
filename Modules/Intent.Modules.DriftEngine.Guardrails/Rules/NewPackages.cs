@@ -14,8 +14,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
     /// npm's, Maven's and Gradle's, PyPI's (<see cref="IPackageFiles"/>), so on the Root Folder it covers every project.
     /// Needs approval, a change rule, reports each package a package file declares now and didn't at the base (a renamed file's
     /// by its old path), and with Major Upgrades each whose major version rose. Allowlist, a policy that needs no base,
-    /// reports each package not on its list. A person accepting either is a decision, recorded in the rule's decision list
-    /// with who and when, which stays (user, 2026-12-07). Only what someone writes counts: a lock file's packages, tools and
+    /// reports each package not on its list. A person accepting either is an approval in the rule's Suppression File,
+    /// which stays (user, 2026-12-07). Only what someone writes counts: a lock file's packages, tools and
     /// build plugins aren't read (user, 2026-12-05).
     /// </summary>
     public sealed class NewPackages : IPolicyRule
@@ -26,11 +26,13 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.DependenciesAndBuild;
+
         public bool IsFileRule => true;
 
         public bool NeedsBase(PolicyRuleElement rule) => !IsAllowlist(rule);
 
-        public bool AcceptedByDecision => true;
+        public bool AcceptedByApproval => true;
 
         public string? Guidance(PolicyRuleElement rule)
         {
@@ -112,7 +114,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         }
 
         /// <summary>
-        /// A violation: its message for whoever fixes it, and, for the decision list once the user accepts it, what the person did,
+        /// A violation: its message for whoever fixes it, and, for the approval once the user accepts it, what the person did,
         /// as a log of decisions reads ("Added the NuGet package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`."), with no
         /// branch or base, which only say how the run found it.
         /// </summary>

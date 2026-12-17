@@ -32,6 +32,7 @@
     <!-- The engine's fixture models: a designer model written as JSON, read through the SDK's interfaces. Linked, never copied. -->
     <Compile Include="..\Intent.Modules.Common.DriftEngine.Tests\Harness\FixtureModel.cs" Link="Harness\FixtureModel.cs" />
     <Compile Include="..\Intent.Modules.Common.DriftEngine.Tests\Harness\JsonText.cs" Link="Harness\JsonText.cs" />
+    <Compile Include="..\Intent.Modules.Common.DriftEngine.Tests\Harness\SuppressionText.cs" Link="Harness\SuppressionText.cs" />
   </ItemGroup>
 
   <ItemGroup>

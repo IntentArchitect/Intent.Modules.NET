@@ -1,12 +1,12 @@
 # optin/knownViolations
 
-A rule element's known violations list (rules.md, "Known violations"; guardrails plan, decision 6): the violations the code had when the rule was turned on, committed beside the application's `.application.config` in `KnownViolations/`, one file per rule named for it (`Domain__domainru.json` for the rule `Domain` whose id starts `domain-ru`). The rule doesn't report what its list holds. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never by its line; one the code moved is recognised by its rule and key in the same file, then in any file. A violation fixed leaves the list, and the run gives the list's new text for the host to stage; a list grows only by hand, from the entry each finding gives (R61).
+A rule element's known violations (rules.md, "Known violations"; guardrails plan, decisions 6 and 37): the violations the code had when the rule was turned on, `knownViolation` entries of the rule's Suppression File, which the host reads from `Suppressions/` beside the application's `.application.config`, one file per rule named for it (`Domain__domainru.json` for the rule `Domain` whose id starts `domain-ru`). The rule doesn't report what its file holds. A violation is recognised by its rule, file, enclosing member and the key its rule gives, never by its line; one the code moved is recognised by its rule and key in the same file, then in any file. A violation fixed leaves the file, and the run gives the file's entries as it leaves them for the host to save; a file grows only by hand, from the entry each finding gives (R61).
 
-Each case's Must Be Modelled rule `Domain` chooses Types and Interactions on the Root Folder. `Buyer` isn't modelled, and `Order.Start` raises `OrderStartedDomainEvent` with no Domain Event Origin: two violations, both on the list.
+Each case's Must Be Modelled rule `Domain` chooses Types and Interactions on the Root Folder. `Buyer` isn't modelled, and `Order.Start` raises `OrderStartedDomainEvent` with no Domain Event Origin: two violations, both in the file.
 
 ## held
 
-Both violations are on the list, so the rule reports neither, and the list stays as it is. The log says what the lists held.
+Both violations are in the file, so the rule reports neither, and the file stays as it is. The log says what the files held.
 
 ```json case
 { "phase": 2, "cases": ["optin/unmodelled.type", "optin/unmodelled.interaction"], "requirements": ["R49", "R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -86,9 +86,9 @@ public class Buyer : Entity, IAggregateRoot
 
 ```json known Domain__domainru.json
 {
-  "violations": [
-    { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
-    { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+  "suppressions": [
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
+    { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
   ]
 }
 ```
@@ -98,16 +98,16 @@ public class Buyer : Entity, IAggregateRoot
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0, "note": "Buyer is a known violation" },
     { "rule": "optin/unmodelled.interaction", "count": 0, "note": "The raise is a known violation" },
-    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 2 held in 1 list, 0 fixed and 0 moved." },
-    { "rule": "config/knownViolations", "count": 0 }
+    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 2 held in 1 Suppression File, 0 fixed and 0 moved." },
+    { "rule": "config/suppressions", "count": 0 }
   ],
-  "knownViolations": { "Domain__domainru.json": null }
+  "suppressions": { "Domain__domainru.json": null }
 }
 ```
 
 ## new-violation
 
-`PaymentMethod` is added and isn't modelled. The list doesn't hold it, so it is reported, an error, and its finding gives the line that would hold it, for when the team asks to accept it. The list itself is left alone: it grows only by hand.
+`PaymentMethod` is added and isn't modelled. The file doesn't hold it, so it is reported, an error, and its finding gives the entry that would hold it, for when the team asks to accept it. The file itself is left alone: it grows only by hand.
 
 ```json case
 { "phase": 2, "base": "held", "cases": ["optin/unmodelled.type"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -126,17 +126,17 @@ public class PaymentMethod : Entity
 {
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/BuyerAggregate/PaymentMethod.cs:3",
-      "messageContains": "Only when asked to accept it as a known violation, add `{ \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Domain/BuyerAggregate/PaymentMethod.cs\", \"member\": \"PaymentMethod\", \"key\": \"PaymentMethod\" }` to `KnownViolations/Domain__domainru.json`." },
+      "messageContains": "Only when asked to accept it as a known violation, add `{ \"kind\": \"knownViolation\", \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Domain/BuyerAggregate/PaymentMethod.cs\", \"member\": \"PaymentMethod\", \"key\": \"PaymentMethod\" }` to `Suppressions/Domain__domainru.json`." },
     { "rule": "optin/unmodelled.type", "subject": "src/Domain/BuyerAggregate/Buyer.cs:3", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 }
   ],
-  "knownViolations": { "Domain__domainru.json": null }
+  "suppressions": { "Domain__domainru.json": null }
 }
 ```
 
 ## fixed
 
-`Buyer` is gone, so its violation is fixed: the list loses it, and the run gives the list as it now is, for the host to stage beside the change that fixed it.
+`Buyer` is gone, so its violation is fixed: the file loses it, and the run gives the file's entries as they now are, for the host to stage beside the change that fixed it.
 
 ```json case
 { "phase": 2, "base": "held", "without": ["src/Domain/BuyerAggregate/Buyer.cs"], "cases": ["optin/unmodelled.type"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -147,11 +147,11 @@ public class PaymentMethod : Entity
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 },
-    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 1 held in 1 list, 1 fixed and 0 moved, so `KnownViolations/Domain__domainru.json` changes." }
+    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 1 held in 1 Suppression File, 1 fixed and 0 moved, so `Suppressions/Domain__domainru.json` changes." }
   ],
-  "knownViolations": {
+  "suppressions": {
     "Domain__domainru.json": [
-      { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+      { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
     ]
   }
 }
@@ -159,7 +159,7 @@ public class PaymentMethod : Entity
 
 ## extracted-method
 
-The raise moves into a method of its own, `RaiseStarted`. Its member changed and its key didn't, so it is the same violation, moved, not a new one: nothing is reported, and the list says where it is now.
+The raise moves into a method of its own, `RaiseStarted`. Its member changed and its key didn't, so it is the same violation, moved, not a new one: nothing is reported, and the file says where it is now.
 
 ```json case
 { "phase": 2, "base": "held", "cases": ["optin/unmodelled.interaction"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -187,12 +187,12 @@ public class Order : Entity, IAggregateRoot
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0, "note": "The raise moved, so it is still known" },
-    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 2 held in 1 list, 0 fixed and 1 moved" }
+    { "rule": "optin/knownViolations", "severity": "info", "messageContains": "Known violations: 2 held in 1 Suppression File, 0 fixed and 1 moved" }
   ],
-  "knownViolations": {
+  "suppressions": {
     "Domain__domainru.json": [
-      { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
-      { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.RaiseStarted", "key": "AddDomainEvent OrderStartedDomainEvent" }
+      { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
+      { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.RaiseStarted", "key": "AddDomainEvent OrderStartedDomainEvent" }
     ]
   }
 }
@@ -200,7 +200,7 @@ public class Order : Entity, IAggregateRoot
 
 ## moved-file
 
-`Buyer` moves to another folder. Its file changed and its key didn't, so it is still known, and the list says where it is now.
+`Buyer` moves to another folder. Its file changed and its key didn't, so it is still known, and the Suppression File says where it is now.
 
 ```json case
 { "phase": 2, "base": "held", "without": ["src/Domain/BuyerAggregate/Buyer.cs"], "cases": ["optin/unmodelled.type"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -221,10 +221,10 @@ public class Buyer : Entity, IAggregateRoot
     { "rule": "optin/unmodelled.type", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 }
   ],
-  "knownViolations": {
+  "suppressions": {
     "Domain__domainru.json": [
-      { "rule": "optin/unmodelled.type", "file": "src/Domain/Buyers/Buyer.cs", "member": "Buyer", "key": "Buyer" },
-      { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+      { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/Buyers/Buyer.cs", "member": "Buyer", "key": "Buyer" },
+      { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
     ]
   }
 }
@@ -240,9 +240,9 @@ A line written by hand without its member is still recognised, by its rule and k
 
 ```json known Domain__domainru.json
 {
-  "violations": [
-    { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "key": "Buyer" },
-    { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+  "suppressions": [
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "key": "Buyer" },
+    { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
   ]
 }
 ```
@@ -252,10 +252,43 @@ A line written by hand without its member is still recognised, by its rule and k
   "findings": [
     { "rule": "optin/unmodelled.type", "count": 0 }
   ],
-  "knownViolations": {
+  "suppressions": {
     "Domain__domainru.json": [
-      { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
-      { "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+      { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
+      { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent" }
+    ]
+  }
+}
+```
+
+## approvals-stay
+
+The file also holds an approval and a known violation's reason. A run keeps the approval where it is, never removing it, and the reason with its violation, while the fixed violation leaves the file.
+
+```json case
+{ "phase": 2, "base": "held", "without": ["src/Domain/BuyerAggregate/Buyer.cs"], "cases": ["optin/unmodelled.type"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
+```
+
+```json known Domain__domainru.json
+{
+  "suppressions": [
+    { "kind": "approval", "rule": "guardrails/newPackages", "file": "src/Domain/Domain.csproj", "key": "MediatR", "description": "Added the NuGet package `MediatR` 12.4.0 to `src/Domain/Domain.csproj`." },
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" },
+    { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent", "reason": "Raised before Domain Event Origins existed", "reviewBy": "2027-03-01" }
+  ]
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.interaction", "count": 0 },
+    { "rule": "optin/approvals", "severity": "info", "messageContains": "Approvals: 0 findings accepted by 1 approval in 1 Suppression File." }
+  ],
+  "suppressions": {
+    "Domain__domainru.json": [
+      { "kind": "approval", "rule": "guardrails/newPackages", "file": "src/Domain/Domain.csproj", "key": "MediatR", "description": "Added the NuGet package `MediatR` 12.4.0 to `src/Domain/Domain.csproj`." },
+      { "kind": "knownViolation", "rule": "optin/unmodelled.interaction", "file": "src/Domain/OrderAggregate/Order.cs", "member": "Order.Start", "key": "AddDomainEvent OrderStartedDomainEvent", "reason": "Raised before Domain Event Origins existed", "reviewBy": "2027-03-01" }
     ]
   }
 }
@@ -263,7 +296,7 @@ A line written by hand without its member is still recognised, by its rule and k
 
 ## no-rule
 
-A second list ends with a short id no rule element's id starts with: its rule was removed. It is a configuration error naming the list, which is deleted by hand, as a run can't delete a file. The rule's own list still holds its violations.
+A second file ends with a short id no rule element's id starts with: its rule was removed. It is a configuration error naming the file, which is deleted by hand, as a run can't delete a file. The rule's own file still holds its violations.
 
 ```json case
 { "phase": 2, "base": "held", "cases": ["optin/unmodelled.type"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -271,8 +304,8 @@ A second list ends with a short id no rule element's id starts with: its rule wa
 
 ```json known Removed__0a1b2c3d.json
 {
-  "violations": [
-    { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" }
+  "suppressions": [
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" }
   ]
 }
 ```
@@ -280,16 +313,16 @@ A second list ends with a short id no rule element's id starts with: its rule wa
 ```json expect
 {
   "findings": [
-    { "rule": "config/knownViolations", "severity": "error", "messageContains": "The known violations list `KnownViolations/Removed__0a1b2c3d.json` is no rule element's" },
+    { "rule": "config/suppressions", "severity": "error", "messageContains": "The Suppression File `Suppressions/Removed__0a1b2c3d.json` is no rule element's" },
     { "rule": "optin/unmodelled.type", "count": 0 }
   ],
-  "knownViolations": { "Domain__domainru.json": null, "Removed__0a1b2c3d.json": null }
+  "suppressions": { "Domain__domainru.json": null, "Removed__0a1b2c3d.json": null }
 }
 ```
 
 ## unreadable
 
-The rule's list has no `violations` array: its key is misspelt. It is a configuration error on the rule, and until it is corrected the rule reports every violation it finds; the list is left as it is.
+The rule's file has no `suppressions` array: its key is misspelt, so the host gives the reason in place of its entries. It is a configuration error on the rule, and until it is corrected the rule reports every violation it finds; the file is left as it is.
 
 ```json case
 { "phase": 2, "base": "held", "cases": ["optin/unmodelled.type", "optin/unmodelled.interaction"], "requirements": ["R61"], "packs": ["intent.core", "intent.domain", "house.ordering"], "language": "csharp" }
@@ -297,8 +330,8 @@ The rule's list has no `violations` array: its key is misspelt. It is a configur
 
 ```json known Domain__domainru.json
 {
-  "violation": [
-    { "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" }
+  "suppression": [
+    { "kind": "knownViolation", "rule": "optin/unmodelled.type", "file": "src/Domain/BuyerAggregate/Buyer.cs", "member": "Buyer", "key": "Buyer" }
   ]
 }
 ```
@@ -306,10 +339,10 @@ The rule's list has no `violations` array: its key is misspelt. It is a configur
 ```json expect
 {
   "findings": [
-    { "rule": "config/knownViolations", "severity": "error", "subject": "domain-rule", "messageContains": "can't be read: it has no `violations` array" },
+    { "rule": "config/suppressions", "severity": "error", "subject": "domain-rule", "messageContains": "can't be read: it has no `suppressions` array" },
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/BuyerAggregate/Buyer.cs:3" },
     { "rule": "optin/unmodelled.interaction", "severity": "error", "subject": "src/Domain/OrderAggregate/Order.cs:7" }
   ],
-  "knownViolations": { "Domain__domainru.json": null }
+  "suppressions": { "Domain__domainru.json": null }
 }
 ```

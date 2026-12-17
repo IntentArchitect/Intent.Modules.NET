@@ -89,6 +89,18 @@ public interface IDriftExtension
 
     /// <summary>The model features it declares non-checkable, each with its reason (R32), as a pack's <c>nonClaims</c> are.</summary>
     IEnumerable<ModelFeature> NonClaims => [];
+
+    /// <summary>
+    /// The order the Drift tab shows the Themes of its rules in (<see cref="IPolicyRule.Theme"/>), first to last. The run's
+    /// order is each extension's in turn, a Theme where it first appears (<see cref="RunResult.ThemeOrder"/>).
+    /// </summary>
+    IEnumerable<string> ThemeOrder => [];
+
+    /// <summary>
+    /// The application's architecture style its rule elements show, as the Drift tab names it (<c>Layered</c>), given the
+    /// rule types the Codebase Structure has elements of; null for none it can tell. The first extension's that tells wins.
+    /// </summary>
+    string? ArchitectureStyle(IReadOnlySet<string> ruleTypes) => null;
 }
 
 /// <summary>
@@ -116,6 +128,13 @@ public interface IDriftRule
     /// code is read for context, not checked.
     /// </returns>
     IEnumerable<Finding> Check(RuleContext context);
+
+    /// <summary>
+    /// The Theme the Drift tab groups the rule under, as a module words it: <c>Model fidelity</c>. A rule with a Theme is
+    /// reported as a rule of its own (<see cref="RunResult.Rules"/>), named by its id, with its findings; one with none, null,
+    /// is shown by its findings alone, under Other.
+    /// </summary>
+    string? Theme => null;
 }
 
 /// <summary>
@@ -153,6 +172,13 @@ public interface IOptInRule
     /// be modelled, in a sentence. Null states it by its element's name alone. The stock rules are stated by Must Be Modelled.
     /// </summary>
     string? Guidance => null;
+
+    /// <summary>
+    /// For a module's own rule type (<see cref="RuleType"/>): the Theme the Drift tab groups its elements under, as the module
+    /// words it. Null shows them under Other. The stock rules' elements are Must Be Modelled's, whose Theme is the engine's
+    /// (<see cref="DriftEngine.MustBeModelledTheme"/>).
+    /// </summary>
+    string? Theme => null;
 
     /// <summary>
     /// What it finds, in checked code (<see cref="CodeScope.Checks"/>). <see cref="RuleContext.IsLocated(TypeNode)"/> and its

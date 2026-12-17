@@ -43,10 +43,12 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.ContractsAndSecurity;
+
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
-        /// <summary>A break the user accepts is a decision, recorded with who and when (user, 2026-12-07).</summary>
-        public bool AcceptedByDecision => true;
+        /// <summary>A break the user accepts is an approval, which stays (user, 2026-12-07).</summary>
+        public bool AcceptedByApproval => true;
 
         public string Guidance(PolicyRuleElement rule) =>
             "The endpoints and messages defined here change only additively: a request may gain optional fields, a response or message any field. " +
@@ -224,8 +226,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
         }
 
         /// <summary>
-        /// A break of a contract, as a violation of its model element: its message for whoever fixes it, and, for the decision
-        /// list once the user accepts it, what the person did, as a log of decisions reads ("Removed `Total` from `GET
+        /// A break of a contract, as a violation of its model element: its message for whoever fixes it, and, for the approval
+        /// once the user accepts it, what the person did, as a log of decisions reads ("Removed `Total` from `GET
         /// api/orders/{id}` (GetOrder)'s response."), with no branch or base, which only say how the run found it.
         /// </summary>
         private static RuleViolation Break(string anchor, string name, string key, string message, string did) =>

@@ -10,7 +10,7 @@ Every active rule is also listed, with where it applies, why and what to do inst
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
 - **Reason**: why the rule exists, shown with each finding.
 - **Exceptions**: its Rule Exception children are code it mustn't report, by file glob, type name or `Type.Member`, each with a reason.
-- **Known violations**: to turn a rule on over code that already breaks it, accept its findings onto its known violations list (`intent/<Application>/KnownViolations/`), as the drift engine documents.
+- **Known violations**: to turn a rule on over code that already breaks it, accept its findings as known violations in its Suppression File (`intent/<Application>/Suppressions/`), as the drift engine documents.
 
 Each finding is an error.
 
@@ -57,7 +57,7 @@ A file belongs to the deepest Layer covering it, so a Layer inside another owns 
 
 New Packages, Protected Files and Contract Compatibility compare the workspace, uncommitted and untracked changes included, with where the branch left the default branch: the merge-base of HEAD and the branch `origin/HEAD` names, with no setting. Without git, without `origin/HEAD` (`git remote set-head origin --auto` sets it), or without that history (a shallow clone in CI), they don't run at all: no finding, and one line in the Software Factory log says why. A change the Software Factory has staged isn't on disk yet, so it never counts.
 
-When the user accepts what one of these rules reports (a package, a contract change, a change to a protected file), it goes on the rule's decision list, with who accepted it and when, and isn't reported again. The list is only ever added to, so it stays as the record of what was decided. A package not on an allowlist is accepted the same way. See the drift engine's Decisions.
+When the user accepts what one of these rules reports (a package, a contract change, a change to a protected file), it goes in the rule's Suppression File as an approval and isn't reported again. A run never removes an approval, and the Software Factory's Decision Log records who added it and when. A package not on an allowlist is accepted the same way. See the drift engine's Approvals.
 
 ## New Packages
 

@@ -50,11 +50,10 @@ public interface IPolicyRule
     bool IsFileRule => false;
 
     /// <summary>
-    /// What the rule reports is something a person may accept, as a package not on the allowlist, a new package or a change
-    /// that breaks a contract is: a finding is accepted in the rule element's decision list (<see cref="DecisionList"/>), with
-    /// who accepted it and when, and stays accepted. Its findings give the decision line in place of the known violation one.
+    /// What the rule reports is something a person may accept, as a package not on the allowlist or a contract break is: an
+    /// approval in the rule's Suppression File accepts it for good. Its findings give the approval line, not the known violation one.
     /// </summary>
-    bool AcceptedByDecision => false;
+    bool AcceptedByApproval => false;
 
     /// <summary>
     /// The rule as the architecture guidance file states it to an agent (guardrails plan, decision 29): one or two short
@@ -63,6 +62,22 @@ public interface IPolicyRule
     /// them out. Null states it by its name alone. Settings it can't use give null rather than throwing: the run reports them.
     /// </summary>
     string? Guidance(PolicyRuleElement rule) => null;
+
+    /// <summary>
+    /// The Theme the Drift tab groups the rule type's elements under, as a module words it: <c>Boundaries</c>. Null shows them
+    /// under Other.
+    /// </summary>
+    string? Theme => null;
+
+    /// <summary>
+    /// Each element of the type is a Layer: an area of the code, its folder's, which the drift report shows with the Layers
+    /// it may use (<see cref="MayUse"/>), inside the Layer of this type whose folder holds its own. A violation says the Layers
+    /// it runs from and to (<see cref="RuleViolation.FromLayer"/>).
+    /// </summary>
+    bool IsLayer => false;
+
+    /// <summary>For a rule type that <see cref="IsLayer"/>: the Layers an element's code may use, by their elements' ids.</summary>
+    IEnumerable<string> MayUse(PolicyRuleElement rule) => [];
 }
 
 /// <summary>Code, or a model element, that breaks a policy rule.</summary>
@@ -91,12 +106,21 @@ public sealed record RuleViolation(Span At, string Key, string Message)
     public string? Name { get; init; }
 
     /// <summary>
-    /// What the person did, as the rule element's decision list records it once the user accepts it, read as a log of who did
-    /// what when: "Added the NuGet package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`." Never what to do, and never the
-    /// branch or base the run compared with, which only say how the run found it. Null records <see cref="Message"/>. Only a rule
-    /// that is <see cref="IPolicyRule.AcceptedByDecision"/> needs one.
+    /// What the person did, as the approval accepting it records it, read as a log of who did what when: "Added the NuGet
+    /// package `Serilog` 4.0.0 to `src/Shop.Api/Shop.Api.csproj`." Never what to do, and never the branch or base the run
+    /// compared with, which only say how the run found it. Null records <see cref="Message"/>. Only a rule that is
+    /// <see cref="IPolicyRule.AcceptedByApproval"/> needs one.
     /// </summary>
     public string? Description { get; init; }
+
+    /// <summary>
+    /// For a rule about Layers (<see cref="IPolicyRule.IsLayer"/>): the Layer whose code it is in, by its rule element's id.
+    /// Null for a rule with no Layers.
+    /// </summary>
+    public string? FromLayer { get; init; }
+
+    /// <summary>For a rule about Layers: the Layer the code uses and may not, by its rule element's id.</summary>
+    public string? ToLayer { get; init; }
 
     /// <summary>
     /// A violation of the model: the designer and element it is about (by id; the nearest that is still there, for one that

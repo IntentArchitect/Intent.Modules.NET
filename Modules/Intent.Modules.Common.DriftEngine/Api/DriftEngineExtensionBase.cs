@@ -66,6 +66,12 @@ namespace Intent.Modules.Common.DriftEngine.Api
 
         public virtual IEnumerable<ModelFeature> NonClaims => Enumerable.Empty<ModelFeature>();
 
+        /// <inheritdoc cref="IDriftExtension.ThemeOrder"/>
+        public virtual IEnumerable<string> ThemeOrder => Enumerable.Empty<string>();
+
+        /// <inheritdoc cref="IDriftExtension.ArchitectureStyle"/>
+        public virtual string ArchitectureStyle(IReadOnlySet<string> ruleTypes) => null;
+
         /// <summary>
         /// The application being run, for a claim source or reader that reads the model the module's own way, as its own
         /// generated designer API or model reader does. Set before the engine runs.

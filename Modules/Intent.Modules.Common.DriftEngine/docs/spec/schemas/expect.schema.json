@@ -20,9 +20,9 @@
     },
     "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
     "config": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
-    "knownViolations": {
+    "suppressions": {
       "type": "object",
-      "description": "Each of the case's known violations lists (a `known` block), by file name: the violations the run leaves in it, in the order it writes them, or null when the run leaves the list unchanged",
+      "description": "Each of the case's Suppression Files (a `known` block), by file name: the entries the run saves it with, in its order, or null when the run leaves the file unchanged",
       "additionalProperties": {
         "oneOf": [
           { "type": "null" },
@@ -30,13 +30,17 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["rule", "file", "member", "key"],
+              "required": ["kind", "rule", "file", "key"],
               "additionalProperties": false,
               "properties": {
+                "kind": { "enum": ["knownViolation", "approval", "warnOnly"] },
                 "rule": { "type": "string" },
                 "file": { "type": "string" },
                 "member": { "type": "string" },
-                "key": { "type": "string" }
+                "key": { "type": "string" },
+                "description": { "type": "string" },
+                "reason": { "type": "string" },
+                "reviewBy": { "type": "string" }
               }
             }
           }

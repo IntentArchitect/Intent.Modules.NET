@@ -32,6 +32,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.Boundaries;
+
         public string? Guidance(PolicyRuleElement rule)
         {
             var (namespaces, packages, projects) = Restricted(rule);

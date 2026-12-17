@@ -33,7 +33,7 @@ A case file is Markdown, readable on its own. Each `## <case-id>` heading starts
 | `file`   | One code file; the argument is its path relative to the output folder | none: any text                                                   |
 | `pack`   | A single-file pack the case uses, such as a house pack                | [`pack.schema.json`](schemas/pack.schema.json)                   |
 | `expect` | What the run must produce                                             | [`expect.schema.json`](schemas/expect.schema.json)               |
-| `known`  | A rule element's known violations list; the argument is its file name | none: the engine reads it, and reports a list it can't read      |
+| `known`  | A rule element's Suppression File; the argument is its file name      | none: the harness reads it as the host does, and the engine reports a file it can't read |
 
 Every case has one `case`, one `model` and one `expect` block, and any number of `file`, `pack` and `known` blocks. Case ids are kebab case and unique within their file; a case's full id is `<area>/<name>#<case-id>`.
 

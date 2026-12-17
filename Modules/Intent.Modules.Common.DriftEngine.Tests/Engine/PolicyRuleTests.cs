@@ -71,7 +71,7 @@ public class PolicyRuleTests
         var now = findings.Single(x => x.Subject.File == "src/Domain/Order.cs" && x.Subject.Line == 11);
         now.Message.ShouldStartWith("`DateTime.Now` is `System.DateTime.Now`, which is banned. Rule: `No Now` (Use TimeProvider). Only when asked to accept it as a known violation, add ");
         now.Message.ShouldEndWith(
-            "add `{ \"rule\": \"house/bannedName\", \"file\": \"src/Domain/Order.cs\", \"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\" }` to `KnownViolations/No Now__bannedno.json`.");
+            "add `{ \"kind\": \"knownViolation\", \"rule\": \"house/bannedName\", \"file\": \"src/Domain/Order.cs\", \"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\" }` to `Suppressions/No Now__bannedno.json`.");
         now.Against!.ShouldContain(x => x.Element == "banned-now");
         findings.Single(x => x.Subject.Line == 12).Against!.ShouldContain(x => x.Element == "console");
     }
@@ -126,15 +126,15 @@ public class PolicyRuleTests
         {
             ["No Now__bannedno.json"] = """
                 {
-                  "violations": [
-                    { "rule": "house/bannedName", "file": "src/Domain/Order.cs", "member": "Order.Place", "key": "System.DateTime.Now" },
-                    { "rule": "house/bannedName", "file": "src/Domain/Gone.cs", "member": "Gone.Read", "key": "System.DateTime.UtcNow" }
+                  "suppressions": [
+                    { "kind": "knownViolation", "rule": "house/bannedName", "file": "src/Domain/Order.cs", "member": "Order.Place", "key": "System.DateTime.Now" },
+                    { "kind": "knownViolation", "rule": "house/bannedName", "file": "src/Domain/Gone.cs", "member": "Gone.Read", "key": "System.DateTime.UtcNow" }
                   ]
                 }
                 """
         });
         result.Findings.Where(x => x.Rule == "house/bannedName").Select(x => x.Subject.File).ShouldBe(["src/Domain/Legacy/LegacyClock.cs"]);
-        result.KnownViolations["No Now__bannedno.json"].ShouldNotContain("Gone.cs");
+        result.Suppressions["No Now__bannedno.json"].Select(x => x.File).ShouldBe(["src/Domain/Order.cs"]);
     }
 
     /// <summary>A Banned Names rule on the Root Folder, or wherever it is put, with its exceptions as children.</summary>
@@ -145,7 +145,7 @@ public class PolicyRuleTests
         """;
 
     /// <param name="rules">The Root Folder's child elements, as JSON array items: rule elements and folders holding them.</param>
-    /// <param name="known">The known violations lists, by file name.</param>
+    /// <param name="known">The Suppression Files' text, by file name.</param>
     private static RunResult Run(string? rules, IReadOnlyDictionary<string, string>? known = null)
     {
         var model = JsonNode.Parse("""
@@ -176,7 +176,7 @@ public class PolicyRuleTests
             Write(root, "src/Api/ApiClock.cs", ApiClock);
             var packs = new[] { "intent.core" }.Select(Pack.Stock).OfType<Pack>().ToList();
             var extensions = StockExtensions.All.Where(x => !x.ClaimReaders.Any()).Append(new HouseExtension()).ToList();
-            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { KnownViolations = known ?? new Dictionary<string, string>() });
+            return DriftEngine.Run(new DriftInput(FixtureModel.Build(model), root, packs, extensions) { Suppressions = SuppressionText.Files(known) });
         }
         finally
         {

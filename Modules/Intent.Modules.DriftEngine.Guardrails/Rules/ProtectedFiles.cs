@@ -11,8 +11,8 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
     /// whatever the Drift Scope says (plan decision 3), may change only as its Protection allows since the base: Unchanged, not
     /// at all; Existing files frozen, only by new files (an applied migration is never edited); No delete, by anything but
     /// deleting or moving a file away. A change rule: without a base it doesn't run. A pending Software Factory change isn't
-    /// on disk, so it never counts. A person accepting a change is a decision, recorded in the rule's decision list with who
-    /// and when, which stays (user, 2026-12-07).
+    /// on disk, so it never counts. A person accepting a change is an approval in the rule's Suppression File, which stays
+    /// (user, 2026-12-07).
     /// </summary>
     public sealed class ProtectedFiles : IPolicyRule
     {
@@ -28,11 +28,13 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
 
         public string RuleType => RuleTypeName;
 
+        public string? Theme => Themes.DependenciesAndBuild;
+
         public bool IsFileRule => true;
 
         public bool NeedsBase(PolicyRuleElement rule) => true;
 
-        public bool AcceptedByDecision => true;
+        public bool AcceptedByApproval => true;
 
         public string? Guidance(PolicyRuleElement rule) => (rule.Setting("Protection") ?? Unchanged) switch
         {
@@ -57,8 +59,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Rules
             {
                 var covered = rule.Covers(change.Path);
                 var fromCovered = change.From is not null && rule.Covers(change.From);
-                // The message, for whoever fixes it; and what the person did, which a decision accepting it records as a log of
-                // decisions reads, with no branch or base, which only say how the run found it.
+                // The message, for whoever fixes it; and what the person did, as an approval records it, with no branch or base.
                 (string Message, string Did)? broken = (protection, change.Kind) switch
                 {
                     (Unchanged, "renamed") when covered || fromCovered => ($"`{change.From}` is protected and must stay as it is at {at}, but it was renamed to `{change.Path}`: rename it back.", $"Renamed the protected file `{change.From}` to `{change.Path}`."),

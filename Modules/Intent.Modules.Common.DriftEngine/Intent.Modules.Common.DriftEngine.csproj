@@ -23,7 +23,7 @@
     <PackageReference Include="Intent.Architect.Persistence" Version="3.7.4" />
     <PackageReference Include="Intent.Modules.Common" Version="3.11.1" />
     <PackageReference Include="Intent.Modules.Common.CSharp" Version="3.8.1" />
-    <PackageReference Include="Intent.Modules.Common.DriftReporting" Version="1.0.1-pre.2" />
+    <PackageReference Include="Intent.Modules.Common.DriftReporting" Version="1.1.0-pre.0" />
     <PackageReference Include="Intent.Modules.Modelers.CodebaseStructure" Version="1.1.2" />
     <PackageReference Include="Intent.Packager" Version="3.6.2-pre.0">
       <PrivateAssets>all</PrivateAssets>
@@ -31,7 +31,7 @@
     </PackageReference>
     <PackageReference Include="Intent.Persistence.SDK" Version="1.0.3" />
     <PackageReference Include="Intent.RoslynWeaver.Attributes" Version="3.0.0" />
-    <PackageReference Include="Intent.SoftwareFactory.SDK" Version="3.17.0" />
+    <PackageReference Include="Intent.SoftwareFactory.SDK" Version="3.18.0-pre.2" />
   </ItemGroup>
 
 </Project>
