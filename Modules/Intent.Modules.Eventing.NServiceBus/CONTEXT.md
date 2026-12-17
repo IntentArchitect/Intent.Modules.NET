@@ -491,14 +491,16 @@ Each transport scenario has a dedicated test application with its own README des
 infrastructure requirements, how to run it, and expected output. The test apps are the
 authoritative source of the acceptance matrix — this section summarises their status.
 
+The test apps and READMEs below are not in this repository (checked 2026-12-17); the paths record where the original verification ran.
+
 | Transport | Test App | README | Runtime Verified |
 |---|---|---|---|
-| Learning Transport | `Tests/NServiceBus.LearnerTransport` | [README](../../../../Tests/NServiceBus.LearnerTransport/README.md) | ✓ 2026-06-11 |
-| RabbitMQ | `Tests/NServiceBus.RabbitMQ` | [README](../../../../Tests/NServiceBus.RabbitMQ/README.md) | ✓ 2026-06-11 |
-| Azure Service Bus | `Tests/NServiceBus.AzureServiceBus` | [README](../../../../Tests/NServiceBus.AzureServiceBus/README.md) | ✓ 2026-06-11 |
-| Amazon SQS | `Tests/NServiceBus.SQS` | [README](../../../../Tests/NServiceBus.SQS/README.md) | Requires live AWS credentials |
+| Learning Transport | `Tests/NServiceBus.LearnerTransport` | — | ✓ 2026-06-11 |
+| RabbitMQ | `Tests/NServiceBus.RabbitMQ` | — | ✓ 2026-06-11 |
+| Azure Service Bus | `Tests/NServiceBus.AzureServiceBus` | — | ✓ 2026-06-11 |
+| Amazon SQS | `Tests/NServiceBus.SQS` | — | Requires live AWS credentials |
 | SQL Server | *(none)* | — | **Gap.** SQL Server transport shipped in v1.0.0 and is fully wired in `AddTransportStatements`/`PublishAppSettings`, but has no dedicated test-app/verification row — add one before relying on this transport being exercised end-to-end |
-| RabbitMQ + SQL Outbox | `Tests/NServiceBus.OutboxPattern.Publish` + `.Subscribe` | [Publish README](../../../../Tests/NServiceBus.OutboxPattern.Publish/README.md) · [Subscribe README](../../../../Tests/NServiceBus.OutboxPattern.Subscribe/README.md) | ✓ 2026-06-11 |
+| RabbitMQ + SQL Outbox | `Tests/NServiceBus.OutboxPattern.Publish` + `.Subscribe` | — | ✓ 2026-06-11 |
 
 ### Outbox Coverage
 
