@@ -63,7 +63,7 @@ Change the setting in Intent Architect's application settings and rerun the Soft
 
 **Persistence** selects the storage behind sagas, subscriptions and (when the outbox is on) exactly-once dispatch: `None`, `SQL Persistence` (shares the EF Core `DbConnection`/`DbTransaction`, requires `Intent.EntityFrameworkCore`), or `NHibernate` (manages its own session, no EF Core dependency).
 
-**Enable Outbox** turns on NServiceBus's transactional outbox, so a published message only leaves the endpoint once the database transaction that produced it has committed. It requires `Persistence` to be `SQL Persistence` or `NHibernate` — the Software Factory fails with a descriptive error if that dependency isn't satisfied. NServiceBus only accepts the outbox when the transport runs in `ReceiveOnly` transaction mode, so with the outbox on the generated SQL Server, Azure Service Bus and Learning transports set `TransportTransactionMode = TransportTransactionMode.ReceiveOnly`. RabbitMQ and Amazon SQS already run in that mode and are left as they are.
+**Enable Outbox** turns on NServiceBus's transactional outbox, so a published message only leaves the endpoint once the database transaction that produced it has committed. It requires `Persistence` to be `SQL Persistence` or `NHibernate`; with any other persistence no outbox is configured. NServiceBus only accepts the outbox when the transport runs in `ReceiveOnly` transaction mode, so with the outbox on the generated SQL Server, Azure Service Bus and Learning transports set `TransportTransactionMode = TransportTransactionMode.ReceiveOnly`. RabbitMQ and Amazon SQS already run in that mode and are left as they are.
 
 ### Recoverability Policy
 

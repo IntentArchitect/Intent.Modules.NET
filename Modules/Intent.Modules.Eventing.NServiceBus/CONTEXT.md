@@ -399,13 +399,17 @@ NServiceBus.Transport.SqlServer 9.1.1) by instantiating each transport:
 | Amazon SQS | `ReceiveOnly` | unchanged |
 | Azure Service Bus | `SendsAtomicWithReceive` | sets `ReceiveOnly` with the outbox |
 | SQL Server | `TransactionScope` | sets `ReceiveOnly` with the outbox |
-| Learning | `SendsAtomicWithReceive` | sets `ReceiveOnly` with the outbox |
+| Learning | `SendsAtomicWithReceive` | sets `ReceiveOnly` when Enable Outbox is on (since 1.0.4) |
 
-"With the outbox" means one rule, `NServiceBusSettings.IsTransactionalOutboxEnabled()` (`Settings/NServiceBusSettingsOutboxExtensions.cs`):
-Enable Outbox is on AND Persistence is SQL Persistence or NHibernate, because those are the only persistences that
-get `EnableOutbox()`. The message bus template and the interop extension use the same rule. The Learning fix in 1.0.4
-keyed off the checkbox alone, so Enable Outbox on with Persistence `None` forced `ReceiveOnly` for no outbox; that is
-corrected.
+For Azure Service Bus and SQL Server, "with the outbox" means one rule, `NServiceBusSettings.IsTransactionalOutboxEnabled()`
+(`Settings/NServiceBusSettingsOutboxExtensions.cs`): Enable Outbox is on AND Persistence is SQL Persistence or
+NHibernate, because those are the only persistences that get `EnableOutbox()`. The message bus template and the interop
+extension use the same rule. That is exactly the set of applications that crashed at start-up, so **no application that
+starts today gets different output** (user, 2026-12-17: the fix must have no knock-on effects for existing users).
+
+The Learning transport deliberately keeps its 1.0.4 condition, the checkbox alone. With Persistence `None` that sets
+`ReceiveOnly` although no outbox is configured, which is harmless; moving it to the shared rule would change the output
+of existing Learning applications for no functional gain (considered and reverted, 2026-12-17).
 
 Rejected: setting `ReceiveOnly` on every transport unconditionally. RabbitMQ and SQS already run in it, but ASB, SQL
 Server and Learning lose their atomic send-with-receive batching, which the no-outbox path relies on (see the
