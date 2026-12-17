@@ -393,8 +393,9 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
             // NServiceBus rejects the outbox at start-up unless the transport runs in ReceiveOnly mode. RabbitMQ
             // (supports only ReceiveOnly) and Amazon SQS (defaults to it) already do; Azure Service Bus
             // (SendsAtomicWithReceive), SQL Server (TransactionScope) and Learning (SendsAtomicWithReceive) do not.
-            var useReceiveOnly = ExecutionContext.Settings.GetNServiceBusSettings().IsTransactionalOutboxEnabled();
-            var receiveOnly = useReceiveOnly
+            // Azure Service Bus and SQL Server set it only when the outbox is really configured, which is exactly
+            // the case that used to crash, so no application that starts today gets different output.
+            var receiveOnly = ExecutionContext.Settings.GetNServiceBusSettings().IsTransactionalOutboxEnabled()
                 ? " { TransportTransactionMode = TransportTransactionMode.ReceiveOnly }"
                 : string.Empty;
 
@@ -429,7 +430,9 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                         "rawStoragePath is not null",
                         "Environment.ExpandEnvironmentVariables(rawStoragePath)",
                         @"Path.Combine(Path.GetTempPath(), ""nservicebus-learning"")")).WithSemicolon().SeparatedFromPrevious());
-                var learningTransportMode = useReceiveOnly
+                // Keyed off the checkbox alone, as before: with Persistence None no outbox is configured and
+                // ReceiveOnly is harmless, and keeping the condition leaves existing Learning output unchanged.
+                var learningTransportMode = ExecutionContext.Settings.GetNServiceBusSettings().EnableOutbox()
                     ? ", TransportTransactionMode = TransportTransactionMode.ReceiveOnly"
                     : string.Empty;
                 method.AddStatement($"{varPrefix}endpointConfiguration.UseTransport(new LearningTransport {{ StorageDirectory = storageDirectory{learningTransportMode} }});");

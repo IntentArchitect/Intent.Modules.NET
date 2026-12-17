@@ -8,9 +8,9 @@ namespace Intent.Modules.Eventing.NServiceBus.Settings
         /// <summary>
         /// The one rule for "this application gets NServiceBus's transactional outbox": the
         /// <c>Enable Outbox</c> setting is on AND the persistence is SQL Persistence or NHibernate (the only
-        /// persistences the module can configure the outbox on). Everything outbox-related (the
-        /// <c>EnableOutbox()</c> call, the message bus flush behaviour, the transport's
-        /// <c>TransportTransactionMode</c>) keys off this, never off the checkbox alone.
+        /// persistences the module can configure the outbox on). The message bus flush behaviour, the
+        /// interop extension and the Azure Service Bus and SQL Server <c>TransportTransactionMode</c> key off
+        /// this. The Learning transport keeps keying off the checkbox alone, so its existing output is unchanged.
         /// </summary>
         public static bool IsTransactionalOutboxEnabled(this NServiceBusSettings settings)
         {
