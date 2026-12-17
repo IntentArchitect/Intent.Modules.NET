@@ -60,7 +60,7 @@ public class LayersTests
         finding.Subject.File.ShouldBe("src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs");
         finding.Subject.Line.ShouldBe(1);
         finding.Message.ShouldStartWith(
-            "`using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one. Rule: `Domain` on `src/Ordering.Domain`.");
+            "`using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one.");
     }
 
     [Fact(DisplayName = "A crossing names the Layer element that found it, its line of code, and the Layers it runs from and to")]

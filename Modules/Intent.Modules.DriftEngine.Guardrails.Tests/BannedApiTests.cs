@@ -52,9 +52,8 @@ public class BannedApiTests
         finding.Subject.File.ShouldBe("src/Domain/Order.cs");
         finding.Subject.Line.ShouldBe(13);
         finding.Severity.ShouldBe("error");
-        finding.Message.ShouldStartWith(
-            "`DateTime.Now` uses `System.DateTime.Now`, which is banned here: use `TimeProvider` instead. Rule: `No DateTime.Now` on `src` (The clock is injected).");
-        finding.Message.ShouldContain("\"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\"");
+        finding.Message.ShouldBe("`DateTime.Now` uses `System.DateTime.Now`, which is banned here: use `TimeProvider` instead.");
+        (finding.AcceptWith!.Member, finding.AcceptWith.Key).ShouldBe(("Order.Place", "System.DateTime.Now"));
     }
 
     [Fact]

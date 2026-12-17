@@ -69,9 +69,11 @@ public class PolicyRuleTests
             [("src/Domain/Legacy/LegacyClock.cs", 7), ("src/Domain/Order.cs", 11), ("src/Domain/Order.cs", 12)], ignoreOrder: true);
         findings.ShouldAllBe(x => x.Severity == "error" && x.Area == "Drift Scope");
         var now = findings.Single(x => x.Subject.File == "src/Domain/Order.cs" && x.Subject.Line == 11);
-        now.Message.ShouldStartWith("`DateTime.Now` is `System.DateTime.Now`, which is banned. Rule: `No Now` (Use TimeProvider). Only when asked to accept it as a known violation, add ");
-        now.Message.ShouldEndWith(
-            "add `{ \"kind\": \"knownViolation\", \"rule\": \"house/bannedName\", \"file\": \"src/Domain/Order.cs\", \"member\": \"Order.Place\", \"key\": \"System.DateTime.Now\" }` to `Suppressions/No Now__bannedno.json`.");
+        // The message is for a person; the rule and the entry that would accept it are data.
+        now.Message.ShouldBe("`DateTime.Now` is `System.DateTime.Now`, which is banned.");
+        now.RuleId.ShouldBe("banned-now");
+        now.AcceptWith.ShouldBe(new SuppressionEntry(SuppressionKind.KnownViolation, "house/bannedName", "src/Domain/Order.cs", "System.DateTime.Now") { Member = "Order.Place" });
+        now.SuppressionFile.ShouldBe("No Now__bannedno.json");
         now.Against!.ShouldContain(x => x.Element == "banned-now");
         findings.Single(x => x.Subject.Line == 12).Against!.ShouldContain(x => x.Element == "console");
     }
@@ -86,9 +88,9 @@ public class PolicyRuleTests
             """);
         var findings = result.Findings.Where(x => x.Rule == "house/bannedName").ToList();
         findings.Count.ShouldBe(3);
-        findings.Where(x => x.Message.Contains("`System.DateTime.Now`")).ShouldAllBe(x => x.Message.Contains("Rule: `Domain Now` on `src/Domain` (The domain is given the time)."));
+        findings.Where(x => x.Message.Contains("`System.DateTime.Now`")).ShouldAllBe(x => x.RuleId == "domain-now");
         // The deeper rule bans nothing else, so the Root Folder's rule still reports Console there.
-        findings.Single(x => x.Subject.Line == 12).Message.ShouldContain("Rule: `No Now` (Use TimeProvider).");
+        findings.Single(x => x.Subject.Line == 12).RuleId.ShouldBe("banned-now");
     }
 
     [Fact]

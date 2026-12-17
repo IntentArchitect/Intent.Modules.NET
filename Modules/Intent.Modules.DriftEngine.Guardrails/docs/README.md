@@ -8,11 +8,11 @@ Every active rule is also listed, with where it applies, why and what to do inst
 
 - **Where it sits is its scope.** A rule covers its folder or project and everything below it. A rule about code looks at the code the Drift Scope puts In; New Packages and Protected Files are about files, so they look at every file under their folder whatever the Drift Scope says, since project files, migrations and CI files are often left out of it. Every rule of a type applies where it is placed; where two report the same violation, the deeper one names it.
 - **Filter**: optional globs relative to the rule's folder that narrow it, a `!` line leaving code out.
-- **Reason**: why the rule exists, shown with each finding.
+- **Reason**: why the rule exists, shown with the rule on the Drift tab and with each finding in the drift report.
 - **Exceptions**: its Rule Exception children are code it mustn't report, by file glob, type name or `Type.Member`, each with a reason.
 - **Known violations**: to turn a rule on over code that already breaks it, accept its findings as known violations in its Suppression File (`intent/<Application>/Suppressions/`), as the drift engine documents.
 
-Each finding is an error.
+Each finding is an error. Its message says what is wrong and how to resolve it; the drift report an agent reads adds the rule, its reason and the Suppression File entry that would accept it.
 
 ## Banned API
 
@@ -25,7 +25,7 @@ The types and members code under the rule may not use, and what to use instead.
 
 The code uses an API where it names it, in C#, Java, Python, TypeScript or JavaScript: a type in a declaration, creation, cast, annotation or type argument, a member reached through a name (`DateTime.Now`, `System.out.println`, `os.system`, `console.log`), a function called by its bare name (`eval(code)`), or a call whose receiver's type is known (`task.Wait()`). What a name stands for comes from the file's imports and what its language or build imports without writing (C#'s implicit usings and `<Using>` items, Java's `java.lang`, Python's builtins), and the code's own type of a name hides a library's. A finding reads:
 
-> `DateTime.Now` uses `System.DateTime.Now`, which is banned here: use `TimeProvider` instead. Rule: `No DateTime.Now` on `src/Ordering.Domain` (The clock is injected).
+> `DateTime.Now` uses `System.DateTime.Now`, which is banned here: use `TimeProvider` instead.
 
 ## Dependency Restriction
 
@@ -51,7 +51,7 @@ A Layer's code may use its own Layer's code, the Layers it May Depend On, and co
 
 A file belongs to the deepest Layer covering it, so a Layer inside another owns its own files. A Layer whose folder holds no code the Drift Scope reads is a configuration error, as it checks nothing. A finding reads:
 
-> `using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one. Rule: `Domain` on `src/Ordering.Domain`.
+> `using eShop.Ordering.Infrastructure;` uses the `Infrastructure` Layer's code, and the `Domain` Layer may not depend on `Infrastructure`: move the code that needs it into a Layer that may, or depend on an abstraction in a Layer this one may use. A May Depend On from `Domain` to `Infrastructure` changes the architecture, so ask before adding one.
 
 ## Changes since the default branch
 
@@ -114,7 +114,7 @@ It covers the Services designer's endpoints (an operation, command or query with
 
 A field is compared by its name on the wire: its Serialization Settings' custom name, its query string or header name, or its name in its naming convention, without case. A message's subscribers are the solution's applications whose Services designer subscribes to it, and a subscriber reads the fields its own copy of the message has; one whose copy isn't found reads them all. A subscriber outside the solution isn't known. A finding names the endpoint or message, in the Services designer:
 
-> `POST api/orders` (CreateOrderCommand) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back. Rule: `Ordering API contract` on `src/Ordering.API` (Mobile clients call it).
+> `POST api/orders` (CreateOrderCommand) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back.
 
 To make a deliberate breaking change, accept its finding as a known violation; once merged, it leaves the list.
 

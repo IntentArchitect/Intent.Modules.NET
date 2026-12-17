@@ -126,7 +126,7 @@ public class PaymentMethod : Entity
 {
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/BuyerAggregate/PaymentMethod.cs:3",
-      "messageContains": "Only when asked to accept it as a known violation, add `{ \"kind\": \"knownViolation\", \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Domain/BuyerAggregate/PaymentMethod.cs\", \"member\": \"PaymentMethod\", \"key\": \"PaymentMethod\" }` to `Suppressions/Domain__domainru.json`." },
+      "messageContains": "`PaymentMethod` isn't in the model.", "note": "The entry that would accept it is data, not message: OptInRuleTests" },
     { "rule": "optin/unmodelled.type", "subject": "src/Domain/BuyerAggregate/Buyer.cs:3", "count": 0 },
     { "rule": "optin/unmodelled.interaction", "count": 0 }
   ],

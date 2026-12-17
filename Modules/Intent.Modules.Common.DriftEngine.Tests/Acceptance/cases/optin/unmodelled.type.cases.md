@@ -2083,7 +2083,7 @@ The same code, with the Must Be Modelled rule in the Guardrails element of the `
 {
   "findings": [
     { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Domain/Events/OrderStartedDomainEvent.cs:3",
-      "messageContains": "Rule: `Must Be Modelled` on `src/Domain`." },
+      "messageContains": "`OrderStartedDomainEvent` isn't in the model. Model it in the Domain designer" },
     { "rule": "optin/unmodelled.type", "subject": "src/Application/OrderService.cs:3", "count": 0, "note": "Outside the folder holding the group" },
     { "rule": "engine/noVocabulary", "subject": "guardrails", "count": 0, "note": "The Guardrails element states nothing itself; its rules are the engine's" }
   ]

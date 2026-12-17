@@ -162,6 +162,14 @@ public sealed record Finding(
     /// <summary>The Layer the code uses and may not, by its rule element's id. Not part of the result's schema.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public string? ToLayer { get; init; }
+
+    /// <summary>The Suppression File entry that would accept it; null when it can't be accepted. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SuppressionEntry? AcceptWith { get; init; }
+
+    /// <summary>The name of the Suppression File <see cref="AcceptWith"/> goes in. Not part of the result's schema.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? SuppressionFile { get; init; }
 }
 
 /// <summary>

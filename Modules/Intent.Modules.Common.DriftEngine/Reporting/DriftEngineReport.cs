@@ -331,7 +331,9 @@ namespace Intent.Modules.Common.DriftEngine.Reporting
                     RuleId = finding.RuleId,
                     CodeLine = finding.CodeLine ?? (at == null ? null : lines.Of(at.File, at.Line)),
                     FromArea = finding.FromLayer,
-                    ToArea = finding.ToLayer
+                    ToArea = finding.ToLayer,
+                    AcceptWith = finding.AcceptWith == null ? null : SdkEntries([finding.AcceptWith])[0],
+                    SuppressionFile = finding.SuppressionFile
                 });
             }
         }

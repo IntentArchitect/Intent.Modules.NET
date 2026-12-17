@@ -86,7 +86,7 @@ public class ContractCompatibilityTests
         Element(now, "order-dto-id")["typeRef"] = JsonNode.Parse("""{ "type": "guid", "nullable": true }""");
 
         var findings = Run(now).Of(Rule);
-        findings.Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ShouldBe(
+        findings.Select(x => x.Message).ShouldBe(
         [
             "`POST api/orders` (CreateOrderCommand) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back.",
             "`POST api/orders` (CreateOrderCommand)'s `CustomerId` (body) is `string` now, and was `guid` at `origin/main`, so a client using it as before breaks. Keep its type, and add a new field for the new one.",
@@ -99,7 +99,7 @@ public class ContractCompatibilityTests
         // Each names the endpoint's element, in the Services designer, and the rule.
         findings.ShouldAllBe(x => x.Area == "Services");
         findings.First(x => x.Message.Contains("CardNumber")).Subject.Element.ShouldBe("create-order");
-        findings[0].Message.ShouldContain("Rule: `Ordering API contract` on `src/Ordering.API` (Mobile clients call it).");
+        findings.ShouldAllBe(x => !x.Message.Contains("Rule:") && x.RuleId != null);
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public class ContractCompatibilityTests
         var finding = Run(now, deleted: "src/Ordering.API/Application/Commands/CreateOrderCommand.cs").Of(Rule).ShouldHaveSingleItem();
         finding.Message.ShouldStartWith("`POST api/orders` (CreateOrderCommand) was there at `origin/main` and is gone, so a client calling it breaks.");
         // Accepting the break is an approval, which says what the person did, as a decision log reads, with no branch, person or date.
-        finding.Message.ShouldContain("{ \"kind\": \"approval\", \"rule\": \"guardrails/contractCompatibility\", \"file\": \"\", \"key\": \"removed POST api/orders\", \"description\": \"Removed the endpoint `POST api/orders` (CreateOrderCommand).\" }");
+        finding.AcceptWith.ShouldBe(new SuppressionEntry(SuppressionKind.Approval, "guardrails/contractCompatibility", "", "removed POST api/orders") { Description = "Removed the endpoint `POST api/orders` (CreateOrderCommand)." });
         // The endpoint is gone, so the finding names the package it was in.
         finding.Subject.Element.ShouldBe("api");
 
@@ -293,7 +293,7 @@ public class ContractCompatibilityTests
         var dto = Element(now, "order-dto")["children"]!.AsArray();
         dto.Remove(dto.Single(x => x!["id"]!.GetValue<string>() == "order-dto-total"));
 
-        Run(now, JavaBase(), rule: OnJavaApi, code: JavaCode).Of(Rule).Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ShouldBe(
+        Run(now, JavaBase(), rule: OnJavaApi, code: JavaCode).Of(Rule).Select(x => x.Message).ShouldBe(
         [
             "`POST api/orders` (PlaceOrder) no longer takes `CardNumber` (body), which it took at `origin/main`, so a client sending it breaks. Put it back.",
             "`POST api/orders` (PlaceOrder)'s response has no `Total` now, which it had at `origin/main`, so a client reading it breaks. Put it back."

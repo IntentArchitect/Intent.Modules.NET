@@ -139,7 +139,7 @@ public class CodeHygieneTests
             "src/jobs/exporter.py:10", "src/jobs/exporter.py:10",
             "src/web/load.ts:1"
         ]);
-        result.Of("guardrails/noPlaceholders").Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ShouldContain(
+        result.Of("guardrails/noPlaceholders").Select(x => x.Message).ShouldContain(
             "`Stop` throws `NotImplementedException`, so it isn't written yet: implement it.");
     }
 

@@ -528,21 +528,22 @@ public sealed partial class DriftEngine
         {
             var code = candidate.Code;
             // What a person may accept is accepted as an approval; anything else, only as a known violation. Both go in the rule's one file.
-            var file = $"{_input.SuppressionsFolder}/{(lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : SuppressionFiles.FileName(candidate.Deciding.Name, candidate.Deciding.Id))}";
-            var accept = candidate.Approves
-                ? $"Only when the user accepts it, add {Code(SuppressionFiles.Entry(ApprovalOf(candidate)))} to `{file}`."
-                : $"Only when asked to accept it as a known violation, add {Code(SuppressionFiles.Entry(KnownViolationOf(candidate)))} to `{file}`.";
+            var fileName = lists.TryGetValue(candidate.Deciding.Id, out var held) ? held.FileName : SuppressionFiles.FileName(candidate.Deciding.Name, candidate.Deciding.Id);
+            var acceptWith = candidate.Approves ? ApprovalOf(candidate) : KnownViolationOf(candidate);
             // A design rule's violation of the model is about an element, not a place in the code. Code is held against the model
             // element it belongs to, and only code with none against its rule: the message already names the rule.
             var finding = new Finding(candidate.Rule, code.Designer ?? ScopeArea, "ModelCode", "error",
-                $"{code.Message} {Because(candidate.Deciding)} {accept}",
+                // Said for a person: the drift report adds the rule's reason and how to accept it, from RuleId and AcceptWith.
+                code.Message,
                 SubjectOf(candidate),
                 Against: [code.Owner is not null && code.At.File.Length > 0 ? new Anchor(Element: code.Owner) : new Anchor(Element: candidate.Deciding.Id)])
             {
                 RuleId = candidate.Deciding.Id,
                 CodeLine = code.At.File.Length == 0 ? null : Lines.Of(code.At.File, code.At.Line),
                 FromLayer = candidate.FromLayer,
-                ToLayer = candidate.ToLayer
+                ToLayer = candidate.ToLayer,
+                AcceptWith = acceptWith,
+                SuppressionFile = fileName
             };
             findingOf[candidate] = finding;
             (known.Contains(candidate) ? _knownFindings : findings).Add(finding);
@@ -693,9 +694,6 @@ public sealed partial class DriftEngine
         return longest == 0 ? $"{fence}{text}{fence}" : $"{fence} {text} {fence}";
     }
 
-    /// <summary>The rule a finding answers to, and why it exists when its Reason says.</summary>
-    private static string Because(RuleElement rule) =>
-        rule.Reason is { } reason ? $"Rule: {rule.Label} ({reason.TrimEnd('.')})." : $"Rule: {rule.Label}.";
 
     private Anchor Root => new(Text: CodebaseStructure);
 

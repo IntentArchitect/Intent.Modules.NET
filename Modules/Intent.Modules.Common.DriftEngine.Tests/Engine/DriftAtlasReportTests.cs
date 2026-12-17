@@ -219,7 +219,7 @@ public class DriftAtlasReportTests
         report.Rules.Single(x => x.Id == "banned-now").AreaId.ShouldBeNull();
     }
 
-    [Fact(DisplayName = "A break names the rule element that found it, its line of code, and the Layers it runs from and to")]
+    [Fact(DisplayName = "A break names the rule element that found it, its line of code, the Layers it runs from and to, and the entry that would accept it")]
     public void A_break_names_its_rule_its_line_of_code_and_its_layers()
     {
         var report = Report(Run());
@@ -229,6 +229,10 @@ public class DriftAtlasReportTests
         now.CodeLine.ShouldBe("Placed = DateTime.Now;");
         now.FromArea.ShouldBeNull();
         now.ToArea.ShouldBeNull();
+        // The entry that would accept it reaches the Drift tab as an SDK entry, with the file it goes in.
+        (now.AcceptWith.Kind, now.AcceptWith.Rule, now.AcceptWith.File, now.AcceptWith.Member, now.AcceptWith.Key)
+            .ShouldBe((Intent.Engine.Drift.DriftSuppressionKind.KnownViolation, "house/bannedName", "src/Domain/Order.cs", "Order.Place", "System.DateTime.Now"));
+        now.SuppressionFile.ShouldBe("No Now__bannedno.json");
 
         var crossing = report.Findings.Single(x => x.Rule == "house/layer");
         crossing.RuleId.ShouldBe("domain-layer");

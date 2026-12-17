@@ -28,7 +28,7 @@ public class ProtectedFilesTests
         var findings = repository.Run(Migrations(ProtectedFiles("Existing files frozen", "**\\n!*ModelSnapshot.cs"))).Of(Rule);
         findings.Select(x => x.Subject.File).ShouldBe(["src/Infrastructure/Migrations/20240101_Initial.cs", "src/Infrastructure/Migrations/20240201_Orders.cs"]);
         findings[0].Message.ShouldStartWith(
-            "`src/Infrastructure/Migrations/20240101_Initial.cs` existed at `origin/main` and is frozen, but it was modified: revert it, and make the change in a new file instead. Rule: `Applied migrations` on `src/Infrastructure/Migrations` (An applied migration is never edited).");
+            "`src/Infrastructure/Migrations/20240101_Initial.cs` existed at `origin/main` and is frozen, but it was modified: revert it, and make the change in a new file instead.");
         findings[1].Message.ShouldStartWith("`src/Infrastructure/Migrations/20240201_Orders.cs` existed at `origin/main` and is frozen, but it was deleted: restore it.");
     }
 
@@ -39,14 +39,14 @@ public class ProtectedFilesTests
         repository.Write("tools/ci.yml", "steps: [build]");
         repository.Write("tools/release.yml", "steps: []");
         var findings = repository.Run(GuardrailsRun.Rule("ci", "Protected Files", "CI", new Dictionary<string, string> { ["Protection"] = "Unchanged", ["Filter"] = "tools/**" })).Of(Rule);
-        findings.Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ShouldBe(
+        findings.Select(x => x.Message).ShouldBe(
         [
             "`tools/ci.yml` is protected and must stay as it is at `origin/main`, but it was modified: revert the change.",
             "`tools/release.yml` was added since `origin/main`, and the files here are protected and must stay as they are: remove it."
         ]);
         // Accepting a change is a decision, which reads as a decision log's entry of what the person did, with no branch.
-        findings[0].Message.ShouldContain("\"description\": \"Changed the protected file `tools/ci.yml`.\"");
-        findings[1].Message.ShouldContain("\"description\": \"Added `tools/release.yml` where files are protected.\"");
+        findings[0].AcceptWith!.Description.ShouldBe("Changed the protected file `tools/ci.yml`.");
+        findings[1].AcceptWith!.Description.ShouldBe("Added `tools/release.yml` where files are protected.");
     }
 
     [Fact]

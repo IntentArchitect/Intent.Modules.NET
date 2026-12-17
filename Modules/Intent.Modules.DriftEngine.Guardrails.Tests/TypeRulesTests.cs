@@ -13,7 +13,7 @@ public class TypeRulesTests
     private static string Shape(IReadOnlyDictionary<string, string> settings) => Rule("shape", "Required Shape", "Shape", settings);
 
     private static IReadOnlyList<string> Messages(Common.DriftEngine.RunResult result, string rule) =>
-        result.Of(rule).Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ToList();
+        result.Of(rule).Select(x => x.Message).ToList();
 
     [Fact]
     public void Types_deriving_from_a_base_must_be_named_like_its_pattern()

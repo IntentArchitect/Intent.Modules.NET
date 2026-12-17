@@ -63,8 +63,8 @@ public class DependencyRestrictionTests
         var findings = result.Of(Rule);
         // The using, and the name written qualified; DbSet<Order> comes through the using, which already answers for it.
         findings.Select(x => (x.Subject.File, x.Subject.Line)).ShouldBe([("src/Domain/Order.cs", 1), ("src/Domain/Order.cs", 10)]);
-        findings[0].Message.ShouldStartWith(
-            "`using Microsoft.EntityFrameworkCore;` uses the namespace `Microsoft.EntityFrameworkCore`, which code here may not use: move what needs it out of this folder, or depend on an abstraction defined here instead. Rule: `Persistence-free` on `src/Domain` (The domain knows no persistence).");
+        findings[0].Message.ShouldBe(
+            "`using Microsoft.EntityFrameworkCore;` uses the namespace `Microsoft.EntityFrameworkCore`, which code here may not use: move what needs it out of this folder, or depend on an abstraction defined here instead.");
         findings[1].Message.ShouldStartWith("`Microsoft.EntityFrameworkCore.Metadata.IEntityType` uses the namespace `Microsoft.EntityFrameworkCore`");
         // The Infrastructure code outside the rule's folder uses it freely.
         findings.ShouldNotContain(x => x.Subject.File!.StartsWith("src/Infrastructure/"));
@@ -79,7 +79,7 @@ public class DependencyRestrictionTests
         finding.Subject.Line.ShouldBe(3);
         finding.Message.ShouldStartWith(
             "`src/Domain/Shop.Domain.csproj` references the package `Microsoft.EntityFrameworkCore.SqlServer`, which code here may not use: remove the reference, and depend on an abstraction defined here instead.");
-        finding.Message.ShouldContain("\"key\": \"Microsoft.EntityFrameworkCore.SqlServer\"");
+        finding.AcceptWith!.Key.ShouldBe("Microsoft.EntityFrameworkCore.SqlServer");
     }
 
     [Fact]

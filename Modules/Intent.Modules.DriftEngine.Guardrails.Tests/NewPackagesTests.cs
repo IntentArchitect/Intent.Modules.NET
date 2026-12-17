@@ -1,3 +1,4 @@
+using Intent.Modules.Common.DriftEngine;
 using Intent.Modules.DriftEngine.Guardrails.Tests.Harness;
 using static Intent.Modules.DriftEngine.Guardrails.Tests.Harness.GuardrailsRun;
 
@@ -37,15 +38,13 @@ public class NewPackagesTests
         var finding = repository.Run(OnDomain(new() { ["Reason"] = "A person checks every package" })).Of(Rule).ShouldHaveSingleItem();
         finding.Subject.File.ShouldBe("src/Domain/Shop.Domain.csproj");
         finding.Subject.Line.ShouldBe(4);
-        finding.Message.ShouldStartWith(
-            "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it. Rule: `Packages` on `src/Domain` (A person checks every package).");
+        finding.Message.ShouldBe(
+            "`src/Domain/Shop.Domain.csproj` adds the package `Serilog` 4.0.0 since `origin/main`, and a new package needs a person to accept it: ask the user, or remove it.");
         // Accepting it is the user's approval, never a known violation; the host's Decision Log records who and when.
         // The approval says what the person did, as a decision log reads, with no branch: the base only says how the run found it.
-        // Its description quotes code, so the line is one code span fenced by two backticks, which the description's own don't end.
-        finding.Message.ShouldContain(
-            "Only when the user accepts it, add `` { \"kind\": \"approval\", \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Serilog\", " +
-            "\"description\": \"Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`.\" } `` to `Suppressions/Packages__packages.json`.");
-        finding.Message.ShouldNotContain("known violation");
+        finding.AcceptWith.ShouldBe(new SuppressionEntry(SuppressionKind.Approval, "guardrails/newPackages", "src/Domain/Shop.Domain.csproj", "Serilog")
+            { Description = "Added the NuGet package `Serilog` 4.0.0 to `src/Domain/Shop.Domain.csproj`." });
+        finding.SuppressionFile.ShouldBe("Packages__packages.json");
     }
 
     [Fact]
@@ -93,9 +92,9 @@ public class NewPackagesTests
     {
         var result = Run(OnDomain(new() { ["Mode"] = "Allowlist", ["Allowed"] = "MediatR" }),
             ("src/Domain/Shop.Domain.csproj", Project.Replace("<PackageReference Include=\"MediatR\" />", "<PackageReference Include=\"MediatR\" />\n    <PackageReference Include=\"Polly\" Version=\"8.4.0\" />")));
-        var line = result.Of(Rule).ShouldHaveSingleItem().Message;
-        line.ShouldContain("use an allowed package, or ask the user whether to add this one to the list or accept it here.");
-        line.ShouldContain("Only when the user accepts it, add `` { \"kind\": \"approval\", \"rule\": \"guardrails/newPackages\", \"file\": \"src/Domain/Shop.Domain.csproj\", \"key\": \"Polly\"");
+        var finding = result.Of(Rule).ShouldHaveSingleItem();
+        finding.Message.ShouldContain("use an allowed package, or ask the user whether to add this one to the list or accept it here.");
+        (finding.AcceptWith!.Kind, finding.AcceptWith.Key).ShouldBe((SuppressionKind.Approval, "Polly"));
     }
 
     [Fact]

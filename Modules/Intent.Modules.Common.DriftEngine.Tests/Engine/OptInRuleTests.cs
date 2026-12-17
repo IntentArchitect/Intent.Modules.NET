@@ -75,11 +75,10 @@ public class OptInRuleTests
         var findings = result.Findings.Where(x => x.Rule == "optin/house.handler").ToList();
         findings.Select(x => x.Subject.File).ShouldBe(["src/Domain/LegacyHandler.cs", "src/Domain/PlaceOrderHandler.cs"]);
         findings.ShouldAllBe(x => x.Severity == "error" && x.Area == "Domain" && x.Subject.Line == 3);
-        // Each finding names the rule that turned it on, with its reason, and links to it, then gives the line its rule's known
-        // violations list would hold it on.
-        findings.ShouldAllBe(x => x.Message.Contains("Rule: `Handlers` (Every handler is designed). Only when asked to accept it as a known violation, add "));
-        findings[0].Message.ShouldEndWith(
-            "add `{ \"kind\": \"knownViolation\", \"rule\": \"optin/house.handler\", \"file\": \"src/Domain/LegacyHandler.cs\", \"member\": \"LegacyHandler\", \"key\": \"LegacyHandler\" }` to `Suppressions/Handlers__handlers.json`.");
+        // Each finding is for a person; its rule and the entry that would accept it travel as data, for the drift report to tell an agent.
+        findings.ShouldAllBe(x => x.RuleId == "handlers" && !x.Message.Contains("Rule:") && !x.Message.Contains("Only when"));
+        findings[0].AcceptWith.ShouldBe(new SuppressionEntry(SuppressionKind.KnownViolation, "optin/house.handler", "src/Domain/LegacyHandler.cs", "LegacyHandler") { Member = "LegacyHandler" });
+        findings[0].SuppressionFile.ShouldBe("Handlers__handlers.json");
         findings.ShouldAllBe(x => x.Against!.Any(a => a.Element == "handlers"));
     }
 

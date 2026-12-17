@@ -9,7 +9,7 @@ namespace Intent.Modules.DriftEngine.Guardrails.Tests;
 public class ModelRulesTests
 {
     private static IReadOnlyList<string> Messages(Common.DriftEngine.RunResult result, string rule) =>
-        result.Of(rule).Select(x => x.Message[..x.Message.IndexOf(" Rule:", StringComparison.Ordinal)]).ToList();
+        result.Of(rule).Select(x => x.Message).ToList();
 
     [Fact]
     public void An_endpoint_served_from_the_folder_that_states_no_security_is_a_finding()
