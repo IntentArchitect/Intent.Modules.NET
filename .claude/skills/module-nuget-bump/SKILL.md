@@ -69,7 +69,7 @@ Read the inventory block of `.nuget-bump/report.md` first, then `candidates.json
 | `modules[].lockConflicts[]`             | Rows whose version, after the proposed changes, needs a package the module's locks hold lower on the same consumer framework: `kind` `direct` (a locked package, so NU1605 at restore) or `tree` (a lockstep dependency of a locked package needed at a higher major), with `lockedBy`, `requiredVersion` and the `via` chain. `proposed: false` means the row is already in the model |
 | `packages[].latest[]`                   | Per framework: `tfm`, `frameworkName` (the exact `Minimum Target Framework` value), `version`, and `dependencies[]` (`id`, `version`) to recreate as `NuGet Dependency` children                                                                        |
 | `packages[].usages[].rows[]`            | Per module and framework row, the proposed `action` (below), `current`, `latest`, `delta` and `locked`                                                                                                                                                  |
-| `packages[].usages[].consumerChanges[]` | What a consumer on each of net6.0 to net10.0 resolves before and after the proposed rows: the basis for the delta class and the release-note rows                                                                                                       |
+| `packages[].usages[].consumerChanges[]` | What a consumer on each of net6.0 to net11.0 resolves before and after the proposed rows: the basis for the delta class and the release-note rows                                                                                                       |
 | `packages[]`                            | `repositoryUrl`, `projectUrl`, `nugetUrl`, a `releaseNotes` excerpt, and `deprecation`                                                                                                                                                                  |
 | `drift[]`, `errors[]`                   | The same package at different versions across modules; packages nuget.org could not resolve, with the deprecation that usually explains why                                                                                                             |
 
@@ -77,12 +77,14 @@ Read the inventory block of `.nuget-bump/report.md` first, then `candidates.json
 | --------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `update`        | Unlocked row behind nuget.org                                                                 | §5 renames it and rebuilds its dependencies |
 | `add`           | nuget.org resolves a framework the package has no row for                                     | §5 adds the row                             |
-| `remove`        | Unlocked row for a framework nuget.org no longer resolves                                     | §5 deletes it                               |
+| `remove`        | Unlocked row for a framework nuget.org no longer resolves, whose consumers lose nothing by it | §5 deletes it                               |
 | `locked-behind` | Locked row behind nuget.org                                                                   | §3                                          |
 | `locked-add`    | A new row that consumers would take instead of a locked row: adding it would bypass that lock | §3. Never added without the user agreeing   |
 | `locked-orphan` | Locked row for a framework nuget.org no longer resolves                                       | §3                                          |
 | `ahead`         | Row newer than nuget.org                                                                      | Left alone, listed in the report            |
 | `current`       | Up to date                                                                                    | Nothing                                     |
+
+A .NET row (net6.0 and up) is never dropped just because a lower framework's row gets a newer version: it moves to the newest version that still targets its own framework. And a row whose removal would leave consumers on a lower version, or on none, is updated instead (`keptFromRemoval: true`) to the version nuget.org resolves for its framework, or left as it is.
 
 Rows in a usage with `manual: true` sit in hand-written `IntentIgnore` code. Never touch them; list them under `## Deferred` with their line number.
 

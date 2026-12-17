@@ -14,10 +14,18 @@
 
       - the latest stable version only; prerelease versions are considered only when no stable version exists;
         unlisted versions are ignored;
-      - for each of netstandard2.0, netstandard2.1 and net6.0 to net10.0, the highest version with a dependency
+      - for each of netstandard2.0, netstandard2.1 and net6.0 to net11.0, the highest version with a dependency
         group targeting exactly that framework; when none matches, an `Any` dependency group, and failing that
         the latest version with no dependencies;
       - a later framework that would resolve to a lower version than an earlier one is pruned.
+
+    Two rules go beyond NuGetApi.cs, so a bump never takes a consumer backwards or onto an untested build:
+
+      - a .NET row (net6.0 and up) the module already has is never pruned: it moves to the newest version that
+        still targets its framework (Microsoft.Extensions.* stays on 10.0.x for net8.0 once 11.x drops net8.0);
+      - a row is never removed when that would leave a consumer framework on a lower version, or on none (an
+        unlocked net8.0 row above a locked net6.0 row). It is updated to the version nuget.org resolves for its
+        framework instead, or kept as it is.
 
     Locks are checked against each other through nuget.org dependency trees. A locked row is offered the newest
     version in its major line whose dependencies, resolved transitively for each consumer framework the row
@@ -82,6 +90,7 @@ function Get-SupportedFrameworks {
         [pscustomobject]@{ Tfm = 'net8.0'; Name = '.NETCoreApp,Version=v8.0'; Major = 8; Minor = 0; Order = [version]'8.0' }
         [pscustomobject]@{ Tfm = 'net9.0'; Name = '.NETCoreApp,Version=v9.0'; Major = 9; Minor = 0; Order = [version]'9.0' }
         [pscustomobject]@{ Tfm = 'net10.0'; Name = '.NETCoreApp,Version=v10.0'; Major = 10; Minor = 0; Order = [version]'10.0' }
+        [pscustomobject]@{ Tfm = 'net11.0'; Name = '.NETCoreApp,Version=v11.0'; Major = 11; Minor = 0; Order = [version]'11.0' }
     )
 }
 
@@ -171,7 +180,7 @@ function Invoke-NuGetRequest([string]$Uri, [switch]$Raw) {
     }
 }
 
-function Select-LatestPerFramework($Entries, $Frameworks, [switch]$ForceOne) {
+function Select-LatestPerFramework($Entries, $Frameworks, [switch]$ForceOne, [switch]$NoPrune) {
     $result = [System.Collections.Generic.List[object]]::new()
     foreach ($framework in $Frameworks) {
         $best = $null
@@ -205,7 +214,7 @@ function Select-LatestPerFramework($Entries, $Frameworks, [switch]$ForceOne) {
     $sorted = [System.Collections.Generic.List[object]]::new()
     foreach ($item in ($result | Sort-Object order)) { $sorted.Add($item) }
     $i = 0
-    while ($i -lt $sorted.Count - 1) {
+    while (-not $NoPrune -and $i -lt $sorted.Count - 1) {
         if ($sorted[$i].order -lt $sorted[$i + 1].order -and (Compare-NuGetVersion $sorted[$i].version $sorted[$i + 1].version) -gt 0) {
             $sorted.RemoveAt($i + 1)
         }
@@ -280,6 +289,9 @@ function Get-NuGetPackageLatest([string]$PackageId) {
     if ($perFramework.Count -eq 0) {
         $perFramework = @(Select-LatestPerFramework $candidates @(Get-AnyFramework) -ForceOne)
     }
+    # The same per framework without the pruning, so a .NET row the pruning drops can stay on the newest
+    # version that still targets its framework (Microsoft.Extensions.* 10.0.x on net8.0 once 11.x drops it).
+    $perFrameworkExact = @(Select-LatestPerFramework $candidates (Get-SupportedFrameworks) -NoPrune)
 
     $latestOverall = $null
     foreach ($item in $perFramework) {
@@ -330,6 +342,7 @@ function Get-NuGetPackageLatest([string]$PackageId) {
         deprecation    = $latestEntry.Deprecation
         latestByMajor  = [pscustomobject]$latestByMajor
         latest         = $perFramework
+        latestExact    = $perFrameworkExact
     }
 }
 '@
@@ -499,7 +512,9 @@ $lookups = $packageIds | ForEach-Object -ThrottleLimit $ThrottleLimit -Parallel 
     $cacheFile = Join-Path $using:cacheDirectory "$($packageId.ToLowerInvariant()).json"
     if ($using:CacheMaxAgeHours -gt 0 -and (Test-Path $cacheFile) -and
         ((Get-Date) - (Get-Item $cacheFile).LastWriteTime).TotalHours -lt $using:CacheMaxAgeHours) {
-        return Get-Content -Raw -Path $cacheFile | ConvertFrom-Json
+        $cached = Get-Content -Raw -Path $cacheFile | ConvertFrom-Json
+        # A lookup cached by an earlier version of this script lacks the unpruned per-framework list.
+        if ($cached.PSObject.Properties['latestExact']) { return $cached }
     }
     try {
         $result = Get-NuGetPackageLatest -PackageId $packageId
@@ -806,6 +821,21 @@ function Resolve-Arm($Arms, [int]$Major, [int]$Minor) {
     $null
 }
 
+# A registration's arms after the proposed row actions, in the order the generated switch tests them.
+function Get-ProposedArms($Registration, $Rows) {
+    $after = [System.Collections.Generic.List[object]]::new()
+    foreach ($row in $Rows) {
+        if ($row.action -in 'remove', 'locked-add') { continue }
+        $framework = if ($row.frameworkName) { @(Get-SupportedFrameworks) + @(Get-AnyFramework) | Where-Object Tfm -eq $row.tfm | Select-Object -First 1 } else { $null }
+        $arm = $Registration.Arms | Where-Object Tfm -eq $row.tfm | Select-Object -First 1
+        $major = if ($arm) { $arm.Major } else { $framework.Major }
+        $minor = if ($arm) { $arm.Minor } else { $framework.Minor }
+        $version = if ($row.action -in 'update', 'add') { $row.latest } else { $row.current }
+        $after.Add([pscustomobject]@{ Major = $major; Minor = $minor; Tfm = $row.tfm; Version = $version })
+    }
+    @($after | Sort-Object @{ Expression = 'Major'; Descending = $true }, @{ Expression = 'Minor'; Descending = $true })
+}
+
 function Format-Changes($Changes, [switch]$WithPackage) {
     $groups = @($Changes | Group-Object { "$($_.before)|$($_.after)" })
     $parts = foreach ($group in $groups) {
@@ -832,10 +862,18 @@ foreach ($module in $modules) {
 
         $latestByTfm = @{}
         foreach ($latest in @($lookup.latest)) { $latestByTfm[$latest.tfm] = $latest }
+        $exactByTfm = @{}
+        foreach ($latest in @($lookup.latestExact)) { $exactByTfm[$latest.tfm] = $latest }
 
         $rows = [System.Collections.Generic.List[object]]::new()
         foreach ($arm in $registration.Arms) {
             $latest = $latestByTfm[$arm.Tfm]
+            # A .NET row the pruning dropped, because a lower framework's row gets a newer version, stays on the
+            # newest version that still targets its own framework: net8.0 consumers keep Microsoft.Extensions.*
+            # 10.0.x rather than taking 11.x through its netstandard2.0 build, which 11.x does not test on net8.0.
+            if (-not $latest -and $arm.Tfm -like 'net[0-9]*' -and $exactByTfm.ContainsKey($arm.Tfm)) {
+                $latest = $exactByTfm[$arm.Tfm]
+            }
             if (-not $latest) {
                 $action = if ($arm.Locked) { 'locked-orphan' } else { 'remove' }
                 $rows.Add([pscustomobject]@{ tfm = $arm.Tfm; frameworkName = $arm.FrameworkName; current = $arm.Version; latest = $null; locked = $arm.Locked; action = $action; delta = $null; dependencies = $null })
@@ -867,20 +905,47 @@ foreach ($module in $modules) {
             $rows.Add([pscustomobject]@{ tfm = $latest.tfm; frameworkName = $latest.frameworkName; current = $null; latest = $latest.version; locked = $false; action = 'add'; delta = 'new'; dependencies = @($latest.dependencies) })
         }
 
+        # A removal must not leave a consumer on a lower version, or on none: dropping AutoMapper's net8.0 row would
+        # hand net8.0 consumers the locked net6.0 row's 13.0.1 instead of 16.3.0. Such a row is updated instead, to
+        # the version nuget.org resolves for its framework, or kept as it is when that is no newer.
+        if (-not $registration.Manual) {
+            foreach ($row in @($rows | Where-Object action -eq 'remove')) {
+                $arm = $registration.Arms | Where-Object Tfm -eq $row.tfm | Select-Object -First 1
+                $proposedArms = Get-ProposedArms $registration $rows
+                $exposed = $false
+                foreach ($framework in $consumerFrameworks) {
+                    $before = Resolve-Arm $registration.Arms $framework.Major $framework.Minor
+                    if (-not $before -or $before.Tfm -ne $row.tfm) { continue }
+                    $afterArm = Resolve-Arm $proposedArms $framework.Major $framework.Minor
+                    if (-not $afterArm -or (Compare-NuGetVersion $afterArm.Version $row.current) -lt 0) { $exposed = $true }
+                }
+                if (-not $exposed) { continue }
+
+                $fallback = $null
+                foreach ($latest in @($lookup.latest)) {
+                    $latestFramework = @(Get-SupportedFrameworks) + @(Get-AnyFramework) | Where-Object Tfm -eq $latest.tfm | Select-Object -First 1
+                    if (-not $latestFramework -or $latestFramework.Order -gt [version]"$($arm.Major).$($arm.Minor)") { continue }
+                    if (-not $fallback -or (Compare-NuGetVersion $latest.version $fallback.version) -gt 0) { $fallback = $latest }
+                }
+                $row | Add-Member -NotePropertyName keptFromRemoval -NotePropertyValue $true
+                if ($fallback -and (Compare-NuGetVersion $row.current $fallback.version) -lt 0) {
+                    $row.action = 'update'
+                    $row.latest = $fallback.version
+                    $row.delta = Get-DeltaClass $row.current $fallback.version
+                    $row.dependencies = @($fallback.dependencies)
+                }
+                else {
+                    $row.action = 'current'
+                    $row.latest = $row.current
+                    $row.delta = 'none'
+                }
+            }
+        }
+
         # What a consumer on each framework gets before and after the proposed row changes.
         $consumerChanges = [System.Collections.Generic.List[object]]::new()
         if (-not $registration.Manual) {
-            $after = [System.Collections.Generic.List[object]]::new()
-            foreach ($row in $rows) {
-                if ($row.action -in 'remove', 'locked-add') { continue }
-                $framework = if ($row.frameworkName) { @(Get-SupportedFrameworks) + @(Get-AnyFramework) | Where-Object Tfm -eq $row.tfm | Select-Object -First 1 } else { $null }
-                $arm = $registration.Arms | Where-Object Tfm -eq $row.tfm | Select-Object -First 1
-                $major = if ($arm) { $arm.Major } else { $framework.Major }
-                $minor = if ($arm) { $arm.Minor } else { $framework.Minor }
-                $version = if ($row.action -in 'update', 'add') { $row.latest } else { $row.current }
-                $after.Add([pscustomobject]@{ Major = $major; Minor = $minor; Version = $version })
-            }
-            $afterArms = @($after | Sort-Object @{ Expression = 'Major'; Descending = $true }, @{ Expression = 'Minor'; Descending = $true })
+            $afterArms = Get-ProposedArms $registration $rows
             foreach ($framework in $consumerFrameworks) {
                 $before = Resolve-Arm $registration.Arms $framework.Major $framework.Minor
                 $afterArm = Resolve-Arm $afterArms $framework.Major $framework.Minor
