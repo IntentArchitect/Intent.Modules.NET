@@ -87,7 +87,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                         "Install Intent.EntityFrameworkCore, or change the Persistence module setting to None.");
 
                 AddNugetDependency(NugetPackages.NServiceBusPersistenceSql(OutputTarget));
-                AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+                AddMicrosoftDataSqlClient();
             }
 
             if (persistence.IsNhibernate())
@@ -96,7 +96,7 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
                 // NHibernate uses MicrosoftDataSqlClientDriver (see AddPersistenceStatements); the
                 // driver is loaded reflectively and is not brought in transitively by
                 // NServiceBus.NHibernate, so Microsoft.Data.SqlClient must be declared explicitly.
-                AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+                AddMicrosoftDataSqlClient();
                 if (nsbSettings.EnableOutbox())
                     AddNugetDependency(NugetPackages.NServiceBusNHibernateTransactionalSession(OutputTarget));
             }
@@ -383,6 +383,16 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusConfiguration
             }
 
             PublishAppSettings();
+        }
+
+        private void AddMicrosoftDataSqlClient()
+        {
+            AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+            // Security pin: Microsoft.Data.SqlClient 8.x (.NET 10+) resolves Microsoft.Bcl.Cryptography 10.0.15 (GHSA-jhxf-6qff-p2jg).
+            if (!_isLegacyFramework)
+            {
+                AddNugetDependency(NugetPackages.MicrosoftBclCryptography(OutputTarget));
+            }
         }
 
         private void AddTransportStatements(CSharpClassMethod method, bool captureVar)

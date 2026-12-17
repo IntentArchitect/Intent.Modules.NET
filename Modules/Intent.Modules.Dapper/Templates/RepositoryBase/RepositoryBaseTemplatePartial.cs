@@ -9,6 +9,7 @@ using Intent.Modules.Common.CSharp.DependencyInjection;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.VisualStudio;
 using Intent.Modules.Common.Templates;
+using Intent.Modules.Common.VisualStudio;
 using Intent.Modules.Constants;
 using Intent.Modules.Dapper.Templates.RepositoryInterface;
 using Intent.Modules.Metadata.RDBMS.Settings;
@@ -30,6 +31,11 @@ namespace Intent.Modules.Dapper.Templates.RepositoryBase
         {
             AddNugetDependency(NugetPackages.Dapper(OutputTarget));
             AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+            // Security pin: Microsoft.Data.SqlClient 8.x (.NET 10+) resolves Microsoft.Bcl.Cryptography 10.0.15 (GHSA-jhxf-6qff-p2jg).
+            if (OutputTarget.GetMaxNetAppVersion().Major >= 10)
+            {
+                AddNugetDependency(NugetPackages.MicrosoftBclCryptography(OutputTarget));
+            }
             CSharpFile = new CSharpFile(this.GetNamespace(), this.GetFolderPath())
                 .AddUsing("System")
                 .AddUsing("System.Data")

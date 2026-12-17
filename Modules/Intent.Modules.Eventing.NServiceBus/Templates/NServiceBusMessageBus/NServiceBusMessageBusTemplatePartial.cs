@@ -40,6 +40,11 @@ namespace Intent.Modules.Eventing.NServiceBus.Templates.NServiceBusMessageBus
                     AddNugetDependency(NugetPackages.NServiceBusPersistenceSql(OutputTarget));
                     AddNugetDependency(NugetPackages.NServiceBusPersistenceSqlTransactionalSession(OutputTarget));
                     AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+                    // Security pin: Microsoft.Data.SqlClient 8.x (.NET 10+) resolves Microsoft.Bcl.Cryptography 10.0.15 (GHSA-jhxf-6qff-p2jg).
+                    if (OutputTarget.GetMaxNetAppVersion().Major >= 10)
+                    {
+                        AddNugetDependency(NugetPackages.MicrosoftBclCryptography(OutputTarget));
+                    }
                 }
                 else if (persistence.IsNhibernate())
                 {

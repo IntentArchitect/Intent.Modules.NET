@@ -292,6 +292,12 @@ The outbox supports two persistence backends:
 
 Both outbox paths are important supported scenarios.
 
+### `Microsoft.Data.SqlClient` Always Comes With A `Microsoft.Bcl.Cryptography` Pin On .NET 10+
+- Both persistence backends register `Microsoft.Data.SqlClient`, NHibernate because its `MicrosoftDataSqlClientDriver` is loaded reflectively. On .NET 10+ that is SqlClient 8.x (from 1.2.0), which depends on `Microsoft.Bcl.Cryptography >= 10.0.15`. NuGet resolves that lowest version, which GHSA-jhxf-6qff-p2jg covers.
+- The modelled `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) overrides it. SqlClient 7.1.x on .NET 8/9 resolves an unaffected 8.0.0/9.0.x, so the pin is .NET 10+ only.
+- `NServiceBusConfigurationTemplate.AddMicrosoftDataSqlClient()` registers both packages. `NServiceBusMessageBusTemplate` repeats the pair for the SQL-persistence outbox. Any new SqlClient registration must add the pin too. Remove it once SqlClient depends on a patched version.
+- Rejected: keeping .NET 10 on SqlClient 7.1.x, which would drop the SqlClient 8 move. The same pin is in `Intent.Dapper` and `Intent.Hangfire`.
+
 ### Three Distinct Outbox-Related Code Paths — Not One
 
 It's easy to read the above as "the outbox is one splice point into `DbContext.SaveChanges`." In

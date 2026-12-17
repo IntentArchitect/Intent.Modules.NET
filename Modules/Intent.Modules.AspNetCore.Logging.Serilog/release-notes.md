@@ -1,7 +1,7 @@
 ### Version 5.3.11
 
 - Improvement: Updated NuGet package versions:
-  - `Serilog.AspNetCore` 10.0.0 → 11.0.1
+  - `Serilog.AspNetCore` added 11.0.1 (net11.0); 10.0.0 → 11.0.1 (netstandard2.1, netstandard2.0)
 
 ### Version 5.3.10
 

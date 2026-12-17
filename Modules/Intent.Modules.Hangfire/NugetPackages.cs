@@ -15,6 +15,7 @@ namespace Intent.Modules.Hangfire
         public const string HangfireCorePackageName = "Hangfire.Core";
         public const string HangfireInMemoryPackageName = "Hangfire.InMemory";
         public const string HangfireSqlServerPackageName = "Hangfire.SqlServer";
+        public const string MicrosoftBclCryptographyPackageName = "Microsoft.Bcl.Cryptography";
         public const string MicrosoftDataSqlClientPackageName = "Microsoft.Data.SqlClient";
 
         public void RegisterPackages()
@@ -51,6 +52,14 @@ namespace Intent.Modules.Hangfire
                         ( >= 2, >= 0) => new PackageVersion("1.8.25")
                             .WithNugetDependency("Hangfire.Core", "1.8.25"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{HangfireSqlServerPackageName}'"),
+                    }
+                );
+            NugetRegistry.Register(MicrosoftBclCryptographyPackageName,
+                (framework) => (framework.Major, framework.Minor) switch
+                    {
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16"),
+                        _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftBclCryptographyPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MicrosoftDataSqlClientPackageName,
@@ -117,6 +126,8 @@ namespace Intent.Modules.Hangfire
         public static NugetPackageInfo HangfireInMemory(IOutputTarget outputTarget) => NugetRegistry.GetVersion(HangfireInMemoryPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo HangfireSqlServer(IOutputTarget outputTarget) => NugetRegistry.GetVersion(HangfireSqlServerPackageName, outputTarget.GetMaxNetAppVersion());
+
+        public static NugetPackageInfo MicrosoftBclCryptography(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftBclCryptographyPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftDataSqlClient(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftDataSqlClientPackageName, outputTarget.GetMaxNetAppVersion());
     }

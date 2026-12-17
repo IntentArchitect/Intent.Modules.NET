@@ -12,6 +12,7 @@ namespace Intent.Modules.Dapper
     public class NugetPackages : INugetPackages
     {
         public const string DapperPackageName = "Dapper";
+        public const string MicrosoftBclCryptographyPackageName = "Microsoft.Bcl.Cryptography";
         public const string MicrosoftDataSqlClientPackageName = "Microsoft.Data.SqlClient";
 
         public void RegisterPackages()
@@ -26,6 +27,14 @@ namespace Intent.Modules.Dapper
                             .WithNugetDependency("System.Reflection.Emit.Lightweight", "4.7.0")
                             .WithNugetDependency("System.Threading.Tasks.Extensions", "4.6.3"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{DapperPackageName}'"),
+                    }
+                );
+            NugetRegistry.Register(MicrosoftBclCryptographyPackageName,
+                (framework) => (framework.Major, framework.Minor) switch
+                    {
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16"),
+                        _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftBclCryptographyPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MicrosoftDataSqlClientPackageName,
@@ -86,6 +95,8 @@ namespace Intent.Modules.Dapper
         }
 
         public static NugetPackageInfo Dapper(IOutputTarget outputTarget) => NugetRegistry.GetVersion(DapperPackageName, outputTarget.GetMaxNetAppVersion());
+
+        public static NugetPackageInfo MicrosoftBclCryptography(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftBclCryptographyPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftDataSqlClient(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftDataSqlClientPackageName, outputTarget.GetMaxNetAppVersion());
     }

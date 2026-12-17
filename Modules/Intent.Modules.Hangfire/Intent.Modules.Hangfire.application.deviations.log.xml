@@ -5,10 +5,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#45ecdc92-439b-4a8a-8824-9b1d587bc984</correlationId>
       <path>Templates/HangfireConfiguration/HangfireConfigurationTemplatePartial.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-09-02T13:57:23.9686793Z</updatedAt>
-      <deviationsHash>D2DC7FBF723BEC16F8F99A0471162A9AA3BE348725D340629D72C7A3FFDCB9C4</deviationsHash>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-17T10:59:56.3085617Z</updatedAt>
+      <deviationsHash>2DD821C2D2838F652198F383C3EAF5078E34F146B6493CB4A4D6C7652C186515</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#8afb7368-e6b3-47b7-a807-949d55c9ac20</correlationId>

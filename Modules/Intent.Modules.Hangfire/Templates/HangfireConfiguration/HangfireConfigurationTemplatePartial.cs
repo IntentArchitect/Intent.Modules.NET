@@ -9,6 +9,7 @@ using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.DependencyInjection;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.Templates;
+using Intent.Modules.Common.VisualStudio;
 using Intent.Modules.Hangfire.Settings;
 using Intent.Modules.Hangfire.Templates.HangfireDashboardAuthFilter;
 using Intent.Modules.Hangfire.Templates.HangfireJobs;
@@ -144,6 +145,11 @@ namespace Intent.Modules.Hangfire.Templates.HangfireConfiguration
         {
             AddNugetDependency(NugetPackages.HangfireSqlServer(OutputTarget));
             AddNugetDependency(NugetPackages.MicrosoftDataSqlClient(OutputTarget));
+            // Security pin: Microsoft.Data.SqlClient 8.x (.NET 10+) resolves Microsoft.Bcl.Cryptography 10.0.15 (GHSA-jhxf-6qff-p2jg).
+            if (OutputTarget.GetMaxNetAppVersion().Major >= 10)
+            {
+                AddNugetDependency(NugetPackages.MicrosoftBclCryptography(OutputTarget));
+            }
             AddUsing("System");
 
             var x = new CSharpObjectInitializerBlock($"new {UseType("Hangfire.SqlServer.SqlServerStorageOptions")}")

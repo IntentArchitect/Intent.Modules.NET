@@ -22,3 +22,10 @@ operations backed by stored procedures.
 
 - **Every expression that refers to a repository operation's parameter must use the declared (modelled) name.** The
   declaration and the stored-procedure call are built in different helpers, so re-casing in one breaks the other.
+- **On .NET 10 and later, `Microsoft.Bcl.Cryptography` is registered next to `Microsoft.Data.SqlClient`.** SqlClient 8.x
+  (the .NET 10+ row from 1.2.0) depends on `Microsoft.Bcl.Cryptography >= 10.0.15`, and NuGet resolves that lowest
+  version, which GHSA-jhxf-6qff-p2jg covers. The modelled 10.0.16 (11.0.1 on .NET 11) overrides it. SqlClient 7.1.x on
+  .NET 8/9 resolves an unaffected 8.0.0/9.0.x, so the pin is .NET 10+ only. Keep the two registrations together in
+  `RepositoryBaseTemplate`, and remove the pin once SqlClient depends on a patched version. The same pin is in
+  `Intent.Eventing.NServiceBus` and `Intent.Hangfire`. Rejected: keeping .NET 10 on SqlClient 7.1.x, which would drop the
+  SqlClient 8 move.

@@ -11,6 +11,7 @@ namespace Intent.Modules.Eventing.NServiceBus
 {
     public class NugetPackages : INugetPackages
     {
+        public const string MicrosoftBclCryptographyPackageName = "Microsoft.Bcl.Cryptography";
         public const string NServiceBusPackageName = "NServiceBus";
         public const string NServiceBusAmazonSQSPackageName = "NServiceBus.AmazonSQS";
         public const string NServiceBusExtensionsHostingPackageName = "NServiceBus.Extensions.Hosting";
@@ -25,6 +26,14 @@ namespace Intent.Modules.Eventing.NServiceBus
 
         public void RegisterPackages()
         {
+            NugetRegistry.Register(MicrosoftBclCryptographyPackageName,
+                (framework) => (framework.Major, framework.Minor) switch
+                    {
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16"),
+                        _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftBclCryptographyPackageName}'"),
+                    }
+                );
             NugetRegistry.Register(MicrosoftDataSqlClientPackageName,
                 (framework) => (framework.Major, framework.Minor) switch
                     {
@@ -290,6 +299,8 @@ namespace Intent.Modules.Eventing.NServiceBus
                     }
                 );
         }
+
+        public static NugetPackageInfo MicrosoftBclCryptography(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftBclCryptographyPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo NServiceBus(IOutputTarget outputTarget) => NugetRegistry.GetVersion(NServiceBusPackageName, outputTarget.GetMaxNetAppVersion());
 

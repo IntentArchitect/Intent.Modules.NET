@@ -7,7 +7,7 @@
 
 > ⚠️ **BREAKING CHANGES**
 >
-> This module update may cause compilation breaks if you have written custom code which uses FastEndpoints features changed in v9 (overriding `Group.Configure()`, assigning `ProblemDetails.Errors`, `Void` in a `class` constraint). For details see the [FastEndpoints v9 release notes](https://github.com/FastEndpoints/FastEndpoints/releases/tag/v9.0).
+> This module update may cause compilation breaks if you have written custom code which uses FastEndpoints features changed in v9 (overriding `Group.Configure()`, assigning `ProblemDetails.Errors`, `Void` in a `class` constraint). Any generated code will be compliant. For details see the [FastEndpoints v9 release notes](https://github.com/FastEndpoints/FastEndpoints/releases/tag/v9.0).
 
 ### Version 1.3.2
 

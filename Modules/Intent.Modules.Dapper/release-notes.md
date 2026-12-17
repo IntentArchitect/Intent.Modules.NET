@@ -3,6 +3,7 @@
 - Improvement: Updated NuGet package versions:
   - `Dapper` 2.1.89 → 2.1.100
   - `Microsoft.Data.SqlClient` 7.1.1 → 8.0.0 (net11.0, net10.0); 7.1.1 → 7.1.2 (net9.0, net8.0, net7.0, net6.0)
+- Improvement: .NET 10 and later projects also reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so `Microsoft.Data.SqlClient` 8 does not resolve the 10.0.15 covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
 
 > ⚠️ **BREAKING CHANGES**
 >
