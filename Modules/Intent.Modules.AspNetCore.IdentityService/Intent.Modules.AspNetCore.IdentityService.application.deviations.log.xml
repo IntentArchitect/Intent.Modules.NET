@@ -2,6 +2,15 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#2fd52862-66dd-4908-9438-bb9c74f009ca</correlationId>
+      <path>FactoryExtensions/ApplicationSecurityConfigurationExtension.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T10:12:53.5235383Z</updatedAt>
+      <deviationsHash>27D3F14D1552B7D92168716E6CCCD0CB8B9B78A587A7BE457D897AE9964B43CE</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#68154840-a071-4b96-bedc-f1813aa40b5a</correlationId>
       <path>FactoryExtensions/IdentityServiceExtension.cs</path>
       <count>1</count>

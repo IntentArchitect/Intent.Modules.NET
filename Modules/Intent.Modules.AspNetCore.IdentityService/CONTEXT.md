@@ -52,6 +52,18 @@ handling) and an SMTP email sender bound to an `EmailSender` appsettings section
 
 ## Invariants & Constraints
 
+- **Two direct references exist only as security pins: `Microsoft.Bcl.Cryptography` and `Microsoft.AspNetCore.WebUtilities`** (added to the
+  Infrastructure DI project in `ApplicationSecurityConfigurationExtension`). Neither is used by generated code. They override
+  vulnerable transitive versions that the referenced packages still request, even at their newest versions (checked 2026-12-18):
+  `System.IdentityModel.Tokens.Jwt` 8.25.0 → `Microsoft.IdentityModel.Tokens` → `Microsoft.Bcl.Cryptography` >= 10.0.2
+  (GHSA-jhxf-6qff-p2jg), and `Microsoft.AspNetCore.Identity` 2.3.15 → `Authentication.Cookies` → `Authentication` →
+  `Http` >= 2.3.13 → `WebUtilities` >= 2.3.13 (GHSA-6527-9fp8-r4x6). Without them a consumer that treats NuGetAudit warnings
+  as errors fails to restore. Remove a pin only once the upstream chain requests a patched version on its own. The
+  `WebUtilities` rows deliberately match `Intent.Integration.HttpClients`, `Intent.Blazor.HttpClients` and
+  `Intent.Dapr.AspNetCore.ServiceInvocation`, so the version is the same when these modules share a solution; keep them aligned.
+  Rejected: a single 2.3.15 row for every framework, which matches the Identity 2.3.x line but would differ from those modules
+  on .NET 8+.
+
 - **Generated output must compile warning-free in a nullable-enabled project** (consumers build with warnings as
   errors). `IdentityServiceManager` and `TokenService` already emit `?` annotations unconditionally, so the module
   assumes C# 8+. That is why `IdentityServiceManager` uses `!` unconditionally, on `HttpContext` (always present

@@ -5,7 +5,7 @@
   - `Microsoft.AspNetCore.Identity` 2.3.14 → 2.3.15
   - `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
   - `System.IdentityModel.Tokens.Jwt` 8.23.0 → 8.25.0
-- Fixed: Projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so the 10.0.2 that `System.IdentityModel.Tokens.Jwt` pulls in through `Microsoft.IdentityModel.Tokens`, covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), no longer resolves.
+- Fixed: Projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) and `Microsoft.AspNetCore.WebUtilities` (10.0.16 on .NET 10, 2.3.15 on .NET Standard) directly, so neither the `Microsoft.Bcl.Cryptography` 10.0.2 that `System.IdentityModel.Tokens.Jwt` pulls in ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)) nor the `Microsoft.AspNetCore.WebUtilities` 2.3.x that `Microsoft.AspNetCore.Identity` pulls in ([GHSA-6527-9fp8-r4x6](https://github.com/advisories/GHSA-6527-9fp8-r4x6)) resolves any more.
 - Fixed: Generated code now compiles without nullable warnings in projects with nullable reference types enabled, so it builds when warnings are treated as errors:
   - `EmailSenderOptions` no longer produces `CS8618`: its string properties are initialized to `string.Empty`.
   - `IdentityServiceManager` no longer produces `CS8602`, `CS8604` or `CS8519`.

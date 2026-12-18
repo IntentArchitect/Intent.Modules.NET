@@ -3,14 +3,13 @@
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Api/OperationModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e030c97a-e066-40a7-8188-808c275df3cb" />
   <file path="Api/ServiceModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="b16578a5-27b1-4047-a8df-f0b783d706bd" />
-  <file path="FactoryExtensions/ApplicationSecurityConfigurationExtension.cs" deviationsHash="63E96B4072C4C95444E29A4607BCC603A42FC3F09CC6807B63C0DC44391ED222" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="2fd52862-66dd-4908-9438-bb9c74f009ca" />
+  <file path="FactoryExtensions/ApplicationSecurityConfigurationExtension.cs" deviationsHash="27D3F14D1552B7D92168716E6CCCD0CB8B9B78A587A7BE457D897AE9964B43CE" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="2fd52862-66dd-4908-9438-bb9c74f009ca" />
   <file path="FactoryExtensions/IdentityServiceExtension.cs" deviationsHash="6F357FE664E3FD0E5F05EACF8C69C76ED31A40DFA1CFC67C0ED2B17A5874CF7E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="68154840-a071-4b96-bedc-f1813aa40b5a" />
   <file path="Intent.AspNetCore.IdentityService.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.AspNetCore.IdentityService.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="14629e11-96b5-4050-a853-12d4fc016914" />
   <file path="Migrations/Migration_01_00_02_Pre_00.cs" deviationsHash="8A06001DAA3D587ABA8310A94FBFAEDBFD1EFF3134B5F7ACE80A6D4C34AE3C55" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="07c3ad67-38c4-450a-895a-34f20f8385d5" />
   <file path="Migrations/Migration_02_00_00_Pre_00.cs" deviationsHash="E745BBBBF0843E9993F28388C2C9843E38D88F409F37C125A8C8F7CC27820D45" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="d88b2cc3-2b4a-4ed0-928f-eb8ca08f9ec5" />
   <file path="Migrations/OnInstallMigration.cs" deviationsHash="FDF6AF65FD7D8C5DC069F7555763289F5756138C685C86C3BDBD5ACB262DB704" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="2b56575b-acdd-4a34-854c-3f684d09c8cc" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="2283397D8D6E96631AF21EBC41E4A0435345C9A21309D40BC4E835EFD879A152" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" elementId="2b56575b-acdd-4a34-854c-3f684d09c8cc" />
   <file path="NugetPackages.cs" templateId="Intent.ModuleBuilder.CSharp.Templates.NugetPackages" />
   <file path="Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" elementId="a1a75470-3437-43b1-be57-f2187693929b" />
   <file path="Templates/EmailSenderOptions/EmailSenderOptionsTemplatePartial.cs" deviationsHash="F4195EA29732F853BC781C0395C298D8F628D26D8518925FC058C9D4F273F6B0" templateId="Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial" elementId="759a7fac-0851-4aff-8532-fce20e7b48c5" />

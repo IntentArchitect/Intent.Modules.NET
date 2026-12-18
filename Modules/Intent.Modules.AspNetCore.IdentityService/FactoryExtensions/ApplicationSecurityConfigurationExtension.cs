@@ -59,6 +59,10 @@ namespace Intent.Modules.AspNetCore.IdentityService.FactoryExtensions
                 // Microsoft.Bcl.Cryptography >= 10.0.2 dependency resolves to a version GHSA-jhxf-6qff-p2jg covers, on every
                 // framework. A direct reference overrides it.
                 infrastructureDependencyInjection.AddNugetDependency(NugetPackages.MicrosoftBclCryptography(infrastructureDependencyInjection.OutputTarget));
+                // Security pin: Microsoft.AspNetCore.Identity 2.3.x pulls Microsoft.AspNetCore.Http 2.3.x, whose
+                // Microsoft.AspNetCore.WebUtilities >= 2.3.13 dependency resolves to a version GHSA-6527-9fp8-r4x6 covers
+                // (>= 2.3.0, <= 2.3.13), on every framework. A direct reference overrides it.
+                infrastructureDependencyInjection.AddNugetDependency(NugetPackages.MicrosoftAspNetCoreWebUtilities(infrastructureDependencyInjection.OutputTarget));
             }
 
             if (dbContext == null)

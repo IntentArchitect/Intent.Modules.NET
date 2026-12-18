@@ -13,6 +13,7 @@ namespace Intent.Modules.AspNetCore.IdentityService
     {
         public const string MicrosoftAspNetCoreIdentityPackageName = "Microsoft.AspNetCore.Identity";
         public const string MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName = "Microsoft.AspNetCore.Identity.EntityFrameworkCore";
+        public const string MicrosoftAspNetCoreWebUtilitiesPackageName = "Microsoft.AspNetCore.WebUtilities";
         public const string MicrosoftBclCryptographyPackageName = "Microsoft.Bcl.Cryptography";
         public const string MicrosoftExtensionsIdentityStoresPackageName = "Microsoft.Extensions.Identity.Stores";
         public const string SystemIdentityModelTokensJwtPackageName = "System.IdentityModel.Tokens.Jwt";
@@ -61,6 +62,24 @@ namespace Intent.Modules.AspNetCore.IdentityService
                             .WithNugetDependency("Microsoft.Extensions.Identity.Stores", "2.3.14")
                             .WithNugetDependency("System.Security.Cryptography.Xml", "8.0.5"),
                         _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName}'"),
+                    }
+                );
+            NugetRegistry.Register(MicrosoftAspNetCoreWebUtilitiesPackageName,
+                (framework) => (framework.Major, framework.Minor) switch
+                    {
+                        ( >= 11, >= 0) => new PackageVersion("11.0.1")
+                            .WithNugetDependency("Microsoft.Net.Http.Headers", "11.0.1"),
+                        ( >= 10, >= 0) => new PackageVersion("10.0.16")
+                            .WithNugetDependency("Microsoft.Net.Http.Headers", "10.0.16"),
+                        ( >= 9, >= 0) => new PackageVersion("9.0.23")
+                            .WithNugetDependency("Microsoft.Net.Http.Headers", "9.0.23"),
+                        ( >= 8, >= 0) => new PackageVersion("8.0.34")
+                            .WithNugetDependency("Microsoft.Net.Http.Headers", "8.0.34")
+                            .WithNugetDependency("System.IO.Pipelines", "8.0.0"),
+                        ( >= 2, >= 0) => new PackageVersion("2.3.15")
+                            .WithNugetDependency("Microsoft.Net.Http.Headers", "2.3.14")
+                            .WithNugetDependency("System.Text.Encodings.Web", "8.0.0"),
+                        _ => throw new Exception($"Unsupported Framework `{framework.Major}` for NuGet package '{MicrosoftAspNetCoreWebUtilitiesPackageName}'"),
                     }
                 );
             NugetRegistry.Register(MicrosoftBclCryptographyPackageName,
@@ -118,6 +137,8 @@ namespace Intent.Modules.AspNetCore.IdentityService
         public static NugetPackageInfo MicrosoftAspNetCoreIdentity(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftAspNetCoreIdentityPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftAspNetCoreIdentityEntityFrameworkCore(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftAspNetCoreIdentityEntityFrameworkCorePackageName, outputTarget.GetMaxNetAppVersion());
+
+        public static NugetPackageInfo MicrosoftAspNetCoreWebUtilities(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftAspNetCoreWebUtilitiesPackageName, outputTarget.GetMaxNetAppVersion());
 
         public static NugetPackageInfo MicrosoftBclCryptography(IOutputTarget outputTarget) => NugetRegistry.GetVersion(MicrosoftBclCryptographyPackageName, outputTarget.GetMaxNetAppVersion());
 
