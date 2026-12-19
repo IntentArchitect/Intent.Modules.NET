@@ -1416,16 +1416,19 @@ public sealed partial class DriftEngine
     /// changes one field (what the type states, its name) and keeps the stock pack's others (its type kinds, locations)
     /// without copying them. Before, the last pack's convention replaced the stock one whole.
     /// </summary>
-    private JsonObject? Convention(string designer, IElement element)
+    private JsonObject? Convention(string designer, IElement element) => Convention(designer, element.SpecializationType);
+
+    /// <inheritdoc cref="Convention(string, IElement)"/>
+    internal JsonObject? Convention(string designer, string elementType)
     {
-        var key = (designer, element.SpecializationType);
+        var key = (designer, elementType);
         if (_conventions.TryGetValue(key, out var known))
         {
             return known;
         }
 
         JsonObject? merged = null;
-        foreach (var convention in _packs.Select(x => x.TypeConvention(designer, element.SpecializationType)).OfType<JsonObject>())
+        foreach (var convention in _packs.Select(x => x.TypeConvention(designer, elementType)).OfType<JsonObject>())
         {
             merged ??= new JsonObject();
             foreach (var (name, value) in convention)

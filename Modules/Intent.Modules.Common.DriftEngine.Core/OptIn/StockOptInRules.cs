@@ -100,6 +100,15 @@ internal sealed class UnmodelledType : IOptInRule
                     designer = null;
                 }
 
+                // A generic type is asked for only where the element type that would describe it can declare type parameters, as a
+                // generic method is only where its member type allows them (genericMembers): a class of operations beside
+                // Services is a Service, which can't. Its designer's element types decide, not another designer's that could be
+                // generic (a Domain Class), as the kind already named the designer.
+                if (type.TypeParameters.Count > 0 && !MayBeGeneric(context.Engine, designer, kinds, type))
+                {
+                    continue;
+                }
+
                 yield return new UnmodelledCode(designer, type.At, type.Name,
                     $"`{type.Name}` isn't in the model. Model it{(designer is null ? "" : $" in the {designer} designer")}, or add an exception with a reason to its rule.",
                     Type: type.Name);
@@ -118,6 +127,42 @@ internal sealed class UnmodelledType : IOptInRule
     /// <summary>An element type the convention is for can be code of one of the kinds (its <c>typeKinds</c>).</summary>
     private static bool Describes(JsonNode convention, IReadOnlyList<string> kinds) =>
         (convention["typeKinds"] as JsonArray)?.Any(k => kinds.Contains(k!.GetValue<string>())) == true;
+
+    /// <summary>
+    /// Whether an element type that would describe the generic type can declare its type parameters (its convention's
+    /// <c>typeParameters</c>, as the designer's Allow Generic Types says). Of the designer's element types that take the type's
+    /// kind (every designer's when none is named), the ones that would describe it are those stating the most of its public
+    /// members, as their <c>states</c> and <c>statics</c> say: a class of operations is a Service, which declares none, and a
+    /// class of properties with a helper method a DTO, which may. True when no element type takes the kind, so nothing is
+    /// dropped that the rule asked for before.
+    /// </summary>
+    private static bool MayBeGeneric(DriftEngine engine, string? designer, IReadOnlyList<string> kinds, TypeNode type)
+    {
+        var describing = engine.TypeConventions()
+            .Where(x => designer is null || x.Designer == designer)
+            .Select(x => (x.Designer, x.ElementType))
+            .Distinct()
+            .Select(x => engine.Convention(x.Designer, x.ElementType))
+            .OfType<JsonObject>()
+            .Where(x => Describes(x, kinds))
+            .Select(x => (Convention: x, Stated: Stated(x, type)))
+            .ToList();
+        if (describing.Count == 0)
+        {
+            return true;
+        }
+
+        var most = describing.Max(x => x.Stated);
+        return describing.Where(x => x.Stated == most).Any(x => x.Convention["typeParameters"]?.GetValue<bool>() != false);
+    }
+
+    /// <summary>How many of the type's public members the element type can state: of a kind it states, and static only where it can be.</summary>
+    private static int Stated(JsonNode convention, TypeNode type)
+    {
+        var states = (convention["states"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal) ?? [];
+        var statics = (convention["statics"] as JsonArray)?.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
+        return type.Members.Count(x => x.Access == "public" && states.Contains(x.Kind) && (!x.IsStatic || statics is null || statics.Contains(x.Kind)));
+    }
 
     private static bool Encloses(Span outer, Span inner) =>
         outer.File == inner.File && (outer.Line < inner.Line || outer.Line == inner.Line && (outer.Column ?? 0) < (inner.Column ?? 0)) && inner.Line <= (outer.EndLine ?? outer.Line);

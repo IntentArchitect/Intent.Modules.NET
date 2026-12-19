@@ -2665,3 +2665,110 @@ export default TerminalPanel;
   ]
 }
 ```
+
+## generic-types-no-construct-of-their-designer-can-describe
+
+A generic type is asked for only where the element type that would describe it can declare type parameters, as a generic method is only where its member type allows them. Beside the Services designer's `JsonFileStore`, a static class modelled as a Service, `JsonFileStore<T>` is a class of operations: a Service, whose element type declares no type parameters, and a second Service of the name can't be added beside the first. It isn't asked for, by the Services designer or by the Domain designer, whose Class could be generic but doesn't describe a Services folder's code. `Comparison<TChanged, TOriginal>` holds properties and one helper method: a DTO, which can be generic, so it is asked for, as the non-generic `Packer` is.
+
+```json case
+{ "phase": 2, "cases": ["optin/unmodelled.type"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Files.Domain",
+        "elements": [
+          { "id": "document", "type": "Class", "name": "Document" }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Files.Services",
+        "elements": [
+          { "id": "json-file-store", "type": "Service", "name": "JsonFileStore",
+            "children": [
+              { "id": "json-file-store-lock-path-for", "type": "Operation", "name": "LockPathFor", "typeRef": { "type": "string" },
+                "children": [ { "id": "json-file-store-lock-path-for-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Files", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Document.cs
+namespace Files.Domain;
+
+public class Document
+{
+}
+```
+
+```csharp file src/Files/JsonFileStore.cs
+namespace Files.Services;
+
+public static class JsonFileStore
+{
+    public static string LockPathFor(string path) => path + ".lock";
+}
+
+public sealed class JsonFileStore<T> where T : class
+{
+    public JsonFileStore(string path) => Path = path;
+
+    public string Path { get; }
+
+    public T? Load() => null;
+
+    public bool Mutate(Func<T, bool> change) => false;
+}
+```
+
+```csharp file src/Files/Comparison.cs
+namespace Files.Services;
+
+public class Comparison<TChanged, TOriginal>(IEnumerable<TChanged> toAdd, IEnumerable<TOriginal> toRemove)
+{
+    public IEnumerable<TChanged> ToAdd { get; } = toAdd;
+
+    public IEnumerable<TOriginal> ToRemove { get; } = toRemove;
+
+    public bool HasChanges() => ToAdd.Any() || ToRemove.Any();
+}
+```
+
+```csharp file src/Files/Packer.cs
+namespace Files.Services;
+
+public class Packer
+{
+    public void Pack(string path)
+    {
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.type", "messageContains": "`JsonFileStore` isn't in the model", "count": 0 },
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Files/Comparison.cs:3", "messageContains": "`Comparison` isn't in the model. Model it in the Services designer" },
+    { "rule": "optin/unmodelled.type", "severity": "error", "subject": "src/Files/Packer.cs:3", "messageContains": "`Packer` isn't in the model. Model it in the Services designer" },
+    { "rule": "optin/unmodelled.type", "count": 2 }
+  ]
+}
+```

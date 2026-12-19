@@ -157,11 +157,12 @@ internal static class TypeComparer
     }
 
     /// <summary>
-    /// A type definition the profile doesn't map, named as the code writes the type (<c>Func&lt;Task&gt;</c>, <c>int?</c>), is
-    /// that type, nullability included.
+    /// A type definition the profile doesn't map, named as the code writes the type (<c>Func&lt;Task&gt;</c>, <c>int?</c>, a
+    /// tuple's <c>(string Enabled, string Latest)</c>), is that type, nullability included. A plain name is compared as a name,
+    /// with the type arguments the model states.
     /// </summary>
     private static bool IsWrittenAs(ITypeReference model, TypeRefNode code, JsonNode profile) =>
-        model.Element is { SpecializationType: "Type-Definition" } element && element.Name.IndexOfAny(['<', '[', '?']) >= 0 && Written(model, profile) is null
+        model.Element is { SpecializationType: "Type-Definition" } element && element.Name.IndexOfAny(['<', '[', '?', '(']) >= 0 && Written(model, profile) is null
         && element.Name.Replace(" ", "") == code.Text.Replace(" ", "");
 
     /// <summary>

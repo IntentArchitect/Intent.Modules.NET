@@ -3840,3 +3840,120 @@ export class TerminalPanel {
   ]
 }
 ```
+
+## class-modelled-as-a-service-and-a-handler
+
+`ReminderScheduler` and `AutomationScheduler` are each modelled twice: as a Service, whose Operation `Start` is their method, and as an Integration Event Handler subscribing to `ReminderDue`, `ReminderScheduler` through `Handle` and `AutomationScheduler` in its constructor, handing an event aggregator a private method by name. `Stop` is a public method neither states. It is asked of the Service, which states it as an Operation, whichever of the two elements the model lists first: a handler's methods are its subscriptions' code.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.member"], "requirements": ["R49"], "packs": ["intent.core", "intent.services", "intent.nservicebus"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [
+        {
+          "id": "services", "name": "Agent.Scheduling",
+          "elements": [
+            { "id": "reminder-handler", "type": "Integration Event Handler", "name": "ReminderScheduler" },
+            { "id": "reminder-service", "type": "Service", "name": "ReminderScheduler",
+              "children": [ { "id": "reminder-service-start", "type": "Operation", "name": "Start" } ] },
+            { "id": "automation-service", "type": "Service", "name": "AutomationScheduler",
+              "children": [ { "id": "automation-service-start", "type": "Operation", "name": "Start" } ] },
+            { "id": "automation-handler", "type": "Integration Event Handler", "name": "AutomationScheduler" }
+          ]
+        },
+        {
+          "id": "eventing", "name": "Agent.Scheduling.Eventing", "type": "Eventing Package",
+          "elements": [
+            { "id": "reminder-due", "type": "Message", "name": "ReminderDue" }
+          ]
+        }
+      ],
+      "associations": [
+        { "id": "reminder-handler-subscribes", "type": "Subscribe Integration Event",
+          "source": { "element": "reminder-handler" }, "target": { "element": "reminder-due" } },
+        { "id": "automation-handler-subscribes", "type": "Subscribe Integration Event",
+          "source": { "element": "automation-handler" }, "target": { "element": "reminder-due" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Agent", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Members"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Agent.Scheduling/ReminderDue.cs
+using NServiceBus;
+
+namespace Agent.Scheduling;
+
+public class ReminderDue : IEvent
+{
+}
+```
+
+```csharp file src/Agent.Scheduling/ReminderScheduler.cs
+using NServiceBus;
+
+namespace Agent.Scheduling;
+
+public class ReminderScheduler : IHandleMessages<ReminderDue>
+{
+    public void Start()
+    {
+    }
+
+    public Task Handle(ReminderDue message, IMessageHandlerContext context) => Task.CompletedTask;
+
+    public void Stop()
+    {
+    }
+}
+```
+
+```csharp file src/Agent.Scheduling/AutomationScheduler.cs
+namespace Agent.Scheduling;
+
+public sealed class AutomationScheduler
+{
+    public AutomationScheduler(IEventAggregator events)
+    {
+        events.Subscribe<ReminderDue>(OnReminderDue);
+    }
+
+    public void Start()
+    {
+    }
+
+    public void Stop()
+    {
+    }
+
+    private Task OnReminderDue(ReminderDue message) => Task.CompletedTask;
+}
+
+public interface IEventAggregator
+{
+    Task Subscribe<T>(Func<T, Task> handler);
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/Agent.Scheduling/ReminderScheduler.cs:13", "messageContains": "which the Services Service `ReminderScheduler` describes" },
+    { "rule": "optin/unmodelled.member", "severity": "error", "subject": "src/Agent.Scheduling/AutomationScheduler.cs:14", "messageContains": "which the Services Service `AutomationScheduler` describes" },
+    { "rule": "optin/unmodelled.member", "count": 2 }
+  ]
+}
+```

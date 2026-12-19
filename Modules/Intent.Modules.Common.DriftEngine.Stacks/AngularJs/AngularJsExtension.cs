@@ -202,8 +202,10 @@ public sealed class AngularJsSite
             else if (call is { Name: "service" or "factory" or "provider" or "filter", Arguments.Count: >= 2 } && AngularJsCode.OnModule(code, call)
                      && AngularJsCode.Named(code, call.Arguments[0]) is { } serviceName)
             {
-                // A class it names is the service; a function, inline or named (or an injection array ending in one), declares it.
-                if (AngularJsCode.ClassOf(code, call.Arguments[1]) is { } service)
+                // A class it names is the service, as is one its inline function gives an instance of, since AngularJS injects
+                // what a factory returns; any other function, inline or named (or an injection array ending in one), declares it.
+                if ((AngularJsCode.ClassOf(code, call.Arguments[1])
+                     ?? (call.Name is "service" or "factory" ? AngularJsCode.InstanceOf(code, call.Arguments[1]) : null)) is { } service)
                 {
                     site.Services.TryAdd(serviceName, service);
                 }
@@ -709,6 +711,39 @@ public static class AngularJsCode
         }
 
         return InlineFunction(value)?.Parameters.Where(x => !x.Unnamed).Select(x => (x.Name, x.At)) ?? [];
+    }
+
+    /// <summary>
+    /// The class of the code's own an inline function gives an instance of, as AngularJS injects what a factory returns: each
+    /// return creates it (<c>() =&gt; new ToastService()</c>) or reads a static member of it of its type, or created as one
+    /// (<c>() =&gt; ToastService.default</c>, <c>return StoreService.shared;</c>). Null when the returns give no one class.
+    /// </summary>
+    public static TypeNode? InstanceOf(CodeGraph code, ValueNode value)
+    {
+        var classes = (InlineFunction(value)?.Returns ?? []).Select(x => Instance(code, x)).Distinct().ToList();
+        return classes is [{ } only] ? only : null;
+
+        static TypeNode? Instance(CodeGraph code, ValueNode returned)
+        {
+            if (returned.Creations is [var creation])
+            {
+                return ClassNamed(code, creation.Type.Name);
+            }
+
+            var text = returned.Text.Trim();
+            var dot = text.LastIndexOf('.');
+            if (dot <= 0 || returned.Call is not null)
+            {
+                return null;
+            }
+
+            var name = text[(dot + 1)..];
+            return ClassNamed(code, text[..dot], name) is { } owner
+                   && owner.Members.FirstOrDefault(x => x.Name == name && x.IsStatic && x.Kind is "property" or "field") is { } member
+                   && (member.Type?.Name == owner.Name || member.Type is null && member.Value?.Creations.Any(x => x.Type.Name == owner.Name) == true)
+                ? owner
+                : null;
+        }
     }
 
     /// <summary>The class a value names: <c>OrderController</c>, <c>App.Orders.OrderController</c>, or the last item of an injection array.</summary>

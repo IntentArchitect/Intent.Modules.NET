@@ -4112,3 +4112,80 @@ public class MessageClient
   ]
 }
 ```
+
+## tuple-type-definition-named-as-written
+
+A reverse-engineered model types a tuple with a Type-Definition named as the code writes it, as it does `int?` or `Func<Task>`. `ResolveItem` returns `(TeamProject Board, IWorkItemBoardSource Source)` and `Reconcile` `(string Enabled, string Latest)`, as modelled; `Windows` returns a `List<(DateTimeOffset Start, DateTimeOffset End)>`, a collection of the Type-Definition `(DateTimeOffset Start, DateTimeOffset End)`. `Locate` is modelled as `ResolveItem` is, but returns `(TeamProject Board, string Key)`: contradicted. An adoption's tuples named this way never matched, with the model's and the code's types quoted the same.
+
+```json case
+{ "phase": 1, "kinds": ["operation.returns"], "requirements": ["R2", "R41"], "packs": ["intent.core", "intent.services"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Boards.Application",
+        "elements": [
+          { "id": "team-boards", "type": "Service", "name": "TeamBoards",
+            "children": [
+              { "id": "team-boards-resolve-item", "type": "Operation", "name": "ResolveItem", "typeRef": { "type": "(TeamProject Board, IWorkItemBoardSource Source)" },
+                "children": [
+                  { "id": "team-boards-resolve-item-key", "type": "Parameter", "name": "key", "typeRef": { "type": "string" } }
+                ] },
+              { "id": "team-boards-locate", "type": "Operation", "name": "Locate", "typeRef": { "type": "(TeamProject Board, IWorkItemBoardSource Source)" },
+                "children": [
+                  { "id": "team-boards-locate-key", "type": "Parameter", "name": "key", "typeRef": { "type": "string" } }
+                ] },
+              { "id": "team-boards-reconcile", "type": "Operation", "name": "Reconcile", "typeRef": { "type": "(string Enabled, string Latest)" } },
+              { "id": "team-boards-windows", "type": "Operation", "name": "Windows", "typeRef": { "type": "(DateTimeOffset Start, DateTimeOffset End)", "collection": true } }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Boards", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } } }]
+    }
+  }
+}
+```
+
+```csharp file src/Boards.Application/TeamBoards.cs
+namespace Boards.Application;
+
+public class TeamBoards
+{
+    public (TeamProject Board, IWorkItemBoardSource Source) ResolveItem(string key) => (new TeamProject(), null!);
+
+    public (TeamProject Board, string Key) Locate(string key) => (new TeamProject(), key);
+
+    public (string Enabled, string Latest) Reconcile() => ("", "");
+
+    public List<(DateTimeOffset Start, DateTimeOffset End)> Windows() => [];
+}
+
+public class TeamProject
+{
+}
+
+public interface IWorkItemBoardSource
+{
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "operation.returns", "element": "team-boards-resolve-item", "outcome": "verified", "at": "src/Boards.Application/TeamBoards.cs:5" },
+    { "kind": "operation.returns", "element": "team-boards-locate", "outcome": "contradicted", "actual": "(TeamProject Board, string Key)", "at": "src/Boards.Application/TeamBoards.cs:7" },
+    { "kind": "operation.returns", "element": "team-boards-reconcile", "outcome": "verified", "at": "src/Boards.Application/TeamBoards.cs:9" },
+    { "kind": "operation.returns", "element": "team-boards-windows", "outcome": "verified", "at": "src/Boards.Application/TeamBoards.cs:11" }
+  ],
+  "findings": [
+    { "rule": "claim/operation.returns", "severity": "error", "subject": "team-boards-locate" },
+    { "rule": "claim/operation.returns", "count": 1 }
+  ]
+}
+```

@@ -2408,3 +2408,455 @@ public class BoardHub : Hub { }
   ]
 }
 ```
+
+## method-passed-as-a-delegate-isnt-a-call
+
+A method passed by name as a delegate runs when what it is handed to calls it, not as part of the operation that hands it on. `ForPass` gives a new resolver `new PackagePass(packages).ScanAt` and calls nothing: `ScanAt` reads a `Package`, but that read isn't asked of `ForPass`. `Resolve` calls `ScanAt`, so it only reads, querying `Package`: reported. An adoption's `ForPass` was asked for a Query Entity Action of what the delegate it passed on reads.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Metadata.Domain",
+        "elements": [
+          { "id": "package", "type": "Class", "name": "Package" },
+          { "id": "package-repository", "type": "Repository", "name": "IPackageRepository", "typeRef": { "element": "package" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Metadata.Application",
+        "elements": [
+          { "id": "resolver", "type": "Service", "name": "ModelElementResolver",
+            "children": [
+              { "id": "for-pass", "type": "Operation", "name": "ForPass", "typeRef": { "type": "IResolver" } },
+              { "id": "resolve", "type": "Operation", "name": "Resolve", "typeRef": { "type": "string" },
+                "children": [ { "id": "resolve-path", "type": "Parameter", "name": "path", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Metadata", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Package.cs
+namespace Metadata.Domain;
+
+public class Package
+{
+    public string Name { get; set; } = "";
+}
+
+public interface IPackageRepository
+{
+    Package? Get(string path);
+}
+```
+
+```csharp file src/Application/ModelElementResolver.cs
+using Metadata.Domain;
+
+namespace Metadata.Application;
+
+public class ModelElementResolver(IPackageRepository packages)
+{
+    public IResolver ForPass() => new Resolver(new PackagePass(packages).ScanAt);
+
+    public string? Resolve(string path) => new PackagePass(packages).ScanAt(path)?.Name;
+}
+
+public interface IResolver
+{
+}
+
+public sealed class Resolver(Func<string, Package?> scanAt) : IResolver
+{
+    public Func<string, Package?> ScanAt { get; } = scanAt;
+}
+
+public sealed class PackagePass(IPackageRepository packages)
+{
+    public Package? ScanAt(string path) => packages.Get(path);
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`Resolve` only reads, querying `Package`" },
+    { "rule": "optin/unmodelled.entityAction", "messageContains": "`ForPass`", "count": 0 },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```
+
+## writes-reached-through-a-delegate-arent-only-reading
+
+What a method passed by name does may run as part of the operation that passes it on, so a write it makes still counts: the operation isn't one that only reads. Only a read reached that way doesn't make it one that does, as `ForPass`'s doesn't.
+
+- `UndoClear` reads a `Conversation`, then holds a slot with a lambda calling `UndoClearAsync`, which hands `Restore` by name to `Locked`, which calls it: `Restore` updates the conversation. It is reported for that update, not as only reading.
+- `RemoveWorktree` hands `DropWorktree` by name to `RunLocked`, which calls it and deletes a `Worktree`, then reads one through a `WorktreeRemover` it gives a `WorktreeUsers` of itself. It is reported for the delete, not as only reading.
+
+An adoption's two operations shaped like these were reported as only reading once references stopped being read.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Chat.Domain",
+        "elements": [
+          { "id": "conversation", "type": "Class", "name": "Conversation" },
+          { "id": "worktree", "type": "Class", "name": "Worktree" },
+          { "id": "conversation-repository", "type": "Repository", "name": "IConversationRepository", "typeRef": { "element": "conversation" } },
+          { "id": "worktree-repository", "type": "Repository", "name": "IWorktreeRepository", "typeRef": { "element": "worktree" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Chat.Application",
+        "elements": [
+          { "id": "orchestrator", "type": "Service", "name": "ChatOrchestrator",
+            "children": [
+              { "id": "undo-clear", "type": "Operation", "name": "UndoClear", "typeRef": { "type": "bool" },
+                "children": [ { "id": "undo-clear-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] },
+              { "id": "remove-worktree", "type": "Operation", "name": "RemoveWorktree", "typeRef": { "type": "string" },
+                "children": [ { "id": "remove-worktree-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Chat", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Conversation.cs
+namespace Chat.Domain;
+
+public class Conversation
+{
+    public string Id { get; set; } = "";
+}
+
+public class Worktree
+{
+    public string Id { get; set; } = "";
+}
+
+public interface IConversationRepository
+{
+    Conversation? Get(string id);
+
+    void Update(Conversation conversation);
+}
+
+public interface IWorktreeRepository
+{
+    Worktree? Find(string path);
+
+    void Delete(string id);
+}
+```
+
+```csharp file src/Application/ChatOrchestrator.cs
+using Chat.Domain;
+
+namespace Chat.Application;
+
+public class ChatOrchestrator(IConversationRepository conversations, IWorktreeRepository worktrees)
+{
+    public async Task<bool> UndoClear(string id)
+    {
+        var conversation = conversations.Get(id);
+        return await HoldTurnSlotAsync(() => UndoClearAsync(conversation!));
+    }
+
+    public async Task<string?> RemoveWorktree(string id)
+    {
+        await RunLocked(id, DropWorktree);
+        return await new WorktreeRemover(new WorktreeUsers(this)).RemoveAsync(id);
+    }
+
+    internal string? FindOtherUser(string path) => worktrees.Find(path)?.Id;
+
+    private async Task<T> HoldTurnSlotAsync<T>(Func<Task<T>> work) => await work();
+
+    private Task<bool> UndoClearAsync(Conversation conversation) => Locked(conversation, Restore);
+
+    private Task<bool> Locked(Conversation conversation, Func<Conversation, bool> step) => Task.FromResult(step(conversation));
+
+    private bool Restore(Conversation conversation)
+    {
+        conversations.Update(conversation);
+        return true;
+    }
+
+    private Task RunLocked(string id, Func<string, Task> step) => step(id);
+
+    private Task DropWorktree(string id)
+    {
+        worktrees.Delete(id);
+        return Task.CompletedTask;
+    }
+
+    private sealed class WorktreeUsers(ChatOrchestrator owner) : IWorktreeUsers
+    {
+        public string? FindOtherUser(string path) => owner.FindOtherUser(path);
+    }
+}
+
+public interface IWorktreeUsers
+{
+    string? FindOtherUser(string path);
+}
+
+public sealed class WorktreeRemover(IWorktreeUsers users)
+{
+    public Task<string?> RemoveAsync(string path) => Task.FromResult(users.FindOtherUser(path));
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`UndoClear` updates `Conversation`" },
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`RemoveWorktree` deletes `Worktree`" },
+    { "rule": "optin/unmodelled.entityAction", "messageContains": "only reads", "count": 0 },
+    { "rule": "optin/unmodelled.entityAction", "count": 2 }
+  ]
+}
+```
+
+## reads-feeding-a-modelled-operations-write-arent-only-reading
+
+An operation whose reads feed a change another modelled operation makes doesn't only read: reading isn't its whole job. The change is asked of the operation that makes it, as a facade isn't asked for its handler's writes, and the reads that feed it aren't a query.
+
+- `UndoClear` reads a `Conversation`, then, in a lambda it hands its own turn-slot helper, has `ConversationManager.SaveConversationAsync` update it, an operation whose Update Entity Action states it.
+- `RemoveWorktree` reads the `ConversationIndex`es through a `WorktreeUsers` of itself it gives a `WorktreeRemover`, then has `WorktreeStore.RemoveAsync`, which states its Delete Entity Action, delete the `Worktree`.
+- `Title` reads a `Conversation` and calls `ConversationManager.Describe`, which only reads too: it is still one that only reads.
+
+An adoption's two operations shaped like the first two were reported as only reading, once a read reached through a method passed by name no longer stood for them at a site their exception covered.
+
+```json case
+{ "phase": 4, "cases": ["optin/unmodelled.entityAction"], "requirements": ["R49"], "packs": ["intent.core", "intent.domain", "intent.services", "intent.interactions"], "language": "csharp" }
+```
+
+```json model
+{
+  "designers": {
+    "Domain": {
+      "packages": [{
+        "id": "domain", "name": "Chat.Domain",
+        "elements": [
+          { "id": "conversation", "type": "Class", "name": "Conversation" },
+          { "id": "conversation-index", "type": "Class", "name": "ConversationIndex" },
+          { "id": "worktree", "type": "Class", "name": "Worktree" },
+          { "id": "conversation-repository", "type": "Repository", "name": "IConversationRepository", "typeRef": { "element": "conversation" } },
+          { "id": "index-repository", "type": "Repository", "name": "IConversationIndexRepository", "typeRef": { "element": "conversation-index" } },
+          { "id": "worktree-repository", "type": "Repository", "name": "IWorktreeRepository", "typeRef": { "element": "worktree" } }
+        ]
+      }]
+    },
+    "Services": {
+      "packages": [{
+        "id": "services", "name": "Chat.Application",
+        "elements": [
+          { "id": "orchestrator", "type": "Service", "name": "ChatOrchestrator",
+            "children": [
+              { "id": "undo-clear", "type": "Operation", "name": "UndoClear", "typeRef": { "type": "bool" },
+                "children": [ { "id": "undo-clear-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] },
+              { "id": "remove-worktree", "type": "Operation", "name": "RemoveWorktree", "typeRef": { "type": "string" },
+                "children": [ { "id": "remove-worktree-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] },
+              { "id": "title", "type": "Operation", "name": "Title", "typeRef": { "type": "string" },
+                "children": [ { "id": "title-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] },
+          { "id": "manager", "type": "Service", "name": "ConversationManager",
+            "children": [
+              { "id": "save", "type": "Operation", "name": "SaveConversationAsync",
+                "children": [ { "id": "save-conversation", "type": "Parameter", "name": "conversation", "typeRef": { "element": "conversation" } } ] },
+              { "id": "describe", "type": "Operation", "name": "Describe", "typeRef": { "type": "string" },
+                "children": [ { "id": "describe-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] },
+          { "id": "worktree-store", "type": "Service", "name": "WorktreeStore",
+            "children": [
+              { "id": "remove", "type": "Operation", "name": "RemoveAsync",
+                "children": [ { "id": "remove-id", "type": "Parameter", "name": "id", "typeRef": { "type": "string" } } ] }
+            ] }
+        ]
+      }],
+      "associations": [
+        { "id": "save-updates-conversation", "type": "Update Entity Action", "source": { "element": "save" }, "target": { "element": "conversation" } },
+        { "id": "describe-queries-conversation", "type": "Query Entity Action", "source": { "element": "describe" }, "target": { "element": "conversation" } },
+        { "id": "remove-deletes-worktree", "type": "Delete Entity Action", "source": { "element": "remove" }, "target": { "element": "worktree" } }
+      ]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "Chat", "type": "Root Folder",
+        "stereotypes": {
+          "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] }
+        },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Interactions"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```csharp file src/Domain/Conversation.cs
+namespace Chat.Domain;
+
+public class Conversation
+{
+    public string Id { get; set; } = "";
+
+    public string Title { get; set; } = "";
+}
+
+public class ConversationIndex
+{
+    public string Id { get; set; } = "";
+}
+
+public class Worktree
+{
+    public string Id { get; set; } = "";
+}
+
+public interface IConversationRepository
+{
+    Conversation? Get(string id);
+
+    void Update(Conversation conversation);
+}
+
+public interface IConversationIndexRepository
+{
+    List<ConversationIndex> LoadAll();
+}
+
+public interface IWorktreeRepository
+{
+    void Delete(string id);
+}
+```
+
+```csharp file src/Application/ChatOrchestrator.cs
+using Chat.Domain;
+
+namespace Chat.Application;
+
+public class ChatOrchestrator(ConversationManager manager, WorktreeStore worktreeStore, IConversationRepository conversations, IConversationIndexRepository indexes)
+{
+    public async Task<bool> UndoClear(string id)
+    {
+        var conversation = conversations.Get(id);
+        return await HoldTurnSlotAsync(() => UndoClearAsync(conversation!));
+    }
+
+    public async Task<string?> RemoveWorktree(string id)
+    {
+        if (await new WorktreeRemover(new WorktreeUsers(this)).FindOtherUserAsync(id) is { } other)
+        {
+            return other;
+        }
+
+        await worktreeStore.RemoveAsync(id);
+        return null;
+    }
+
+    public string Title(string id) => conversations.Get(id)?.Title ?? manager.Describe(id);
+
+    internal string? FindOtherUser(string id) => indexes.LoadAll().FirstOrDefault(x => x.Id != id)?.Id;
+
+    private async Task<T> HoldTurnSlotAsync<T>(Func<Task<T>> work) => await work();
+
+    private async Task<bool> UndoClearAsync(Conversation conversation)
+    {
+        await manager.SaveConversationAsync(conversation);
+        return true;
+    }
+
+    private sealed class WorktreeUsers(ChatOrchestrator owner) : IWorktreeUsers
+    {
+        public string? FindOtherUser(string id) => owner.FindOtherUser(id);
+    }
+}
+
+public interface IWorktreeUsers
+{
+    string? FindOtherUser(string id);
+}
+
+public sealed class WorktreeRemover(IWorktreeUsers users)
+{
+    public Task<string?> FindOtherUserAsync(string id) => Task.FromResult(users.FindOtherUser(id));
+}
+```
+
+```csharp file src/Application/ConversationManager.cs
+using Chat.Domain;
+
+namespace Chat.Application;
+
+public class ConversationManager(IConversationRepository conversations)
+{
+    public Task SaveConversationAsync(Conversation conversation)
+    {
+        conversations.Update(conversation);
+        return Task.CompletedTask;
+    }
+
+    public string Describe(string id) => conversations.Get(id)?.Id ?? "";
+}
+
+public class WorktreeStore(IWorktreeRepository worktrees)
+{
+    public Task RemoveAsync(string id)
+    {
+        worktrees.Delete(id);
+        return Task.CompletedTask;
+    }
+}
+```
+
+```json expect
+{
+  "findings": [
+    { "rule": "optin/unmodelled.entityAction", "severity": "error", "messageContains": "`Title` only reads, querying `Conversation`" },
+    { "rule": "optin/unmodelled.entityAction", "messageContains": "`UndoClear`", "count": 0 },
+    { "rule": "optin/unmodelled.entityAction", "messageContains": "`RemoveWorktree`", "count": 0 },
+    { "rule": "optin/unmodelled.entityAction", "count": 1 }
+  ]
+}
+```

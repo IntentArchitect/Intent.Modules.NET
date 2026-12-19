@@ -25,8 +25,9 @@ public sealed class InteractionsExtension : IDriftExtension
 /// <c>unmodelled.entityAction</c>, turned on by Must Be Modelled's Interactions: what a Services Command, Query or Operation's
 /// code does to a Domain class that no Entity Action of it states, read as the links are (<see cref="EntityActionReader"/>), in
 /// any language (user decision, 2026-12-06). A create, update or delete is always asked for. A query only when reading is the
-/// whole job: the code changes no class and the model states no other interaction of the element, so a lookup made on the way
-/// to a change isn't drawn and the diagram stays readable; it is then one finding naming what is read. What the Domain's own
+/// whole job: the code changes no class, nor does another element's code it runs, and the model states no other interaction of
+/// the element, so a lookup made on the way to a change isn't drawn and the diagram stays readable; it is then one finding
+/// naming what is read. What the Domain's own
 /// classes and services do in their methods is the domain's behaviour, not the element's interaction, so code reached inside
 /// them isn't read: a command calling <c>order.AddLine(...)</c> updates the order, and the line the order creates is its own.
 /// Nor is the code of a type that implements or derives from one of them, such as a repository's implementation: the call
@@ -34,7 +35,9 @@ public sealed class InteractionsExtension : IDriftExtension
 /// element's code is that element's in the same way: the methods another Command, Query or Operation's code starts from are
 /// neither read nor walked through, as what they do is stated, or asked for, on it. A facade's operation that calls a
 /// handler's operation isn't asked for what the handler writes, whether or not its Perform Invocation is drawn. Code that
-/// creates a class and saves it creates it: its save isn't asked for as an update.
+/// creates a class and saves it creates it: its save isn't asked for as an update. A method passed by name as a delegate
+/// (<c>new Resolver(pass.ScanAt)</c>) may run only when what it is handed to calls it: what it writes still counts, but what it
+/// reads alone doesn't make the element one that only reads.
 /// </summary>
 internal sealed class UnmodelledEntityActions : IOptInRule
 {
@@ -96,9 +99,12 @@ internal sealed class UnmodelledEntityActions : IOptInRule
                 continue;
             }
 
-            var application = Reach.Walk(context.Code, units[i], (type, member) => IsDomain(type) || startOf.TryGetValue(member, out var others) && !others.Contains(source))
-                .Where(x => !IsDomain(x.Type))
-                .ToList();
+            bool Stop(TypeNode type, MemberNode member) => IsDomain(type) || startOf.TryGetValue(member, out var others) && !others.Contains(source);
+            var application = Reach.Walk(context.Code, units[i], Stop).Where(x => !IsDomain(x.Type)).ToList();
+            // A method the code passes by name as a delegate may run when what it is handed to calls it, not as part of this code
+            // (ForPass hands a resolver ScanAt), or within it (a lock helper calling it): its writes still count, so the element
+            // isn't one that only reads, but its reads alone don't make it one.
+            var direct = Reach.Walk(context.Code, units[i], Stop, references: false).Where(x => !IsDomain(x.Type)).ToList();
             var writes = new List<(IElement Entity, string Action, Span At)>();
             var reads = new List<(IElement Entity, Span At)>();
             // Every entity at once: each reached method is looked up once, not once per entity.
@@ -108,13 +114,28 @@ internal sealed class UnmodelledEntityActions : IOptInRule
                 writes.AddRange(new[] { ("creates", acts.Created), ("updates", acts.Created is null ? acts.Updated : null), ("deletes", acts.Deleted) }
                     .Where(x => x.Item2 is not null)
                     .Select(x => (entity, x.Item1, x.Item2!)));
-                if (acts.Queried is { } queried)
+            }
+
+            // Reads are asked for only when nothing is written and the model states no link, so they are read only then.
+            var links = LinksOf(source);
+            if (writes.Count == 0 && links.Count == 0)
+            {
+                foreach (var (entity, acts) in entities.Zip(EntityActionReader.Act(reach, entities, null, direct, strict: true)))
                 {
-                    reads.Add((entity, queried));
+                    if (acts.Queried is { } queried)
+                    {
+                        reads.Add((entity, queried));
+                    }
+                }
+
+                // Reading is the whole job only when nothing the code runs changes anything, another element's code included: a
+                // save it hands to a modelled operation is asked of that operation, but the reads that feed it are no query.
+                if (reads.Count > 0 && Writes(reach, entities, Reach.Walk(context.Code, units[i], (type, _) => IsDomain(type)).Where(x => !IsDomain(x.Type)).ToList()))
+                {
+                    reads.Clear();
                 }
             }
 
-            var links = LinksOf(source);
             foreach (var (entity, action, at) in writes.Where(x => !links.Any(l => l.Link == Links[x.Action] && Targets(l.Target, x.Entity))))
             {
                 var (name, type) = Where(application, at, source);
@@ -139,6 +160,10 @@ internal sealed class UnmodelledEntityActions : IOptInRule
             }
         }
     }
+
+    /// <summary>Whether the reached code creates, updates or deletes any of the entities.</summary>
+    private static bool Writes(ReachContext reach, IReadOnlyList<IElement> entities, IReadOnlyList<(TypeNode Type, MemberNode Member)> reached) =>
+        EntityActionReader.Act(reach, entities, null, reached, strict: true).Any(x => x.Created is not null || x.Updated is not null || x.Deleted is not null);
 
     /// <summary>The element's links in the model: each association it is the source of, with its type and target.</summary>
     private static List<(string Link, IElement Target)> LinksOf(IElement source) =>
@@ -263,7 +288,12 @@ internal static class Reach
     /// The units, then the code's own methods they call or a library they hand an object to calls back, transitively, nearest
     /// first; a method <paramref name="stop"/> says is someone else's code is neither read nor walked through.
     /// </summary>
-    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> Walk(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode Member)> units, Func<TypeNode, MemberNode, bool>? stop)
+    /// <param name="references">
+    /// Whether a method passed by name as a delegate (<c>new Resolver(pass.ScanAt)</c>) is walked into, as one that runs. Only
+    /// <see cref="UnmodelledEntityActions"/>' reads leave it out, as it may run only when what it is handed to calls it.
+    /// </param>
+    public static IReadOnlyList<(TypeNode Type, MemberNode Member)> Walk(CodeGraph code, IReadOnlyList<(TypeNode Type, MemberNode Member)> units, Func<TypeNode, MemberNode, bool>? stop,
+        bool references = true)
     {
         var all = new List<(TypeNode Type, MemberNode Member)>();
         var seen = new HashSet<MemberNode>();
@@ -271,7 +301,7 @@ internal static class Reach
         while (queue.TryDequeue(out var current))
         {
             all.Add(current);
-            foreach (var call in current.Member.Calls)
+            foreach (var call in current.Member.Calls.Where(x => references || !x.IsReference))
             {
                 foreach (var body in MessageCode.Runs(code, current.Type, call).Where(x => seen.Add(x.Member)))
                 {

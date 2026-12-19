@@ -3031,3 +3031,116 @@ app.directive("openExternal", DirectiveHelper.factory(OpenExternalDirective));
   ]
 }
 ```
+
+## angularjs-factory-returning-an-instance-of-a-class
+
+An AngularJS factory or service whose function gives an instance of a class of the code's own registers that class under its name, as `.service("Name", Class)` does: AngularJS injects what the function returns. `ToastService`'s factory returns its static getter `ToastService.default`, `ClockService`'s, through an injection array, `new ClockService($interval)`, and `StoreService`'s function body returns its static field `StoreService.shared`. Each UI Service is its class, and no registration declares a second type of its name. `Settings`' factory returns an object literal, which still declares the element its name is. An adoption's `.factory("ToastService", () => ToastService.default)`, in a file not named for the class, was read as a second `ToastService`, so the modelled UI Service was found in neither, and both were reported as unmodelled.
+
+```json case
+{ "phase": "later", "kinds": ["type.exists"], "cases": ["optin/unmodelled.type"], "requirements": ["R2", "R38", "R49"], "packs": ["intent.core", "intent.ui"], "language": "typescript" }
+```
+
+```json model
+{
+  "designers": {
+    "User Interface": {
+      "packages": [{
+        "id": "client", "name": "Client", "type": "User Interface Package",
+        "elements": [
+          { "id": "toast-service", "type": "UI Service", "name": "ToastService" },
+          { "id": "shown-toast", "type": "Contract", "name": "IShownToast" },
+          { "id": "clock-service", "type": "UI Service", "name": "ClockService" },
+          { "id": "store-service", "type": "UI Service", "name": "StoreService" },
+          { "id": "settings", "type": "UI Service", "name": "Settings" }
+        ]
+      }]
+    },
+    "Codebase Structure": {
+      "packages": [{ "id": "root", "name": "client", "type": "Root Folder",
+        "stereotypes": { "Drift Scope": { "Entries": [ { "Glob": "src/**", "Scope": "In" } ] } },
+        "elements": [
+          { "id": "must-be-modelled", "type": "Must Be Modelled", "name": "Must Be Modelled", "stereotypes": { "Must Be Modelled": { "What": ["Types"] } } }
+        ] }]
+    }
+  }
+}
+```
+
+```typescript file src/app/app.ts
+namespace Client {
+    angular.module("client", []);
+}
+```
+
+```typescript file src/app/ToastHost/ToastHost.ts
+namespace Client {
+    export interface IShownToast {
+        dismiss(): void;
+    }
+
+    export class ToastService {
+        private static instance: ToastService;
+
+        static get default(): ToastService {
+            return ToastService.instance ??= new ToastService();
+        }
+
+        success(message: string): IShownToast {
+            return { dismiss: () => {} };
+        }
+    }
+
+    angular.module("client").factory("ToastService", () => ToastService.default);
+}
+```
+
+```typescript file src/app/services/clock-service.ts
+namespace Client {
+    export class ClockService {
+        constructor(private readonly $interval: ng.IIntervalService) {}
+
+        now(): number {
+            return Date.now();
+        }
+    }
+
+    angular.module("client").factory("ClockService", ["$interval", ($interval: ng.IIntervalService) => new ClockService($interval)]);
+}
+```
+
+```typescript file src/app/services/store-service.ts
+namespace Client {
+    export class StoreService {
+        static readonly shared = new StoreService();
+
+        get(key: string): string | null {
+            return localStorage.getItem(key);
+        }
+    }
+
+    angular.module("client").factory("StoreService", function () {
+        return StoreService.shared;
+    });
+}
+```
+
+```typescript file src/app/services/settings.ts
+namespace Client {
+    angular.module("client").factory("Settings", () => ({ theme: "dark" }));
+}
+```
+
+```json expect
+{
+  "claims": [
+    { "kind": "type.exists", "element": "toast-service", "outcome": "verified", "at": "src/app/ToastHost/ToastHost.ts:6" },
+    { "kind": "type.exists", "element": "clock-service", "outcome": "verified", "at": "src/app/services/clock-service.ts:2" },
+    { "kind": "type.exists", "element": "store-service", "outcome": "verified", "at": "src/app/services/store-service.ts:2" },
+    { "kind": "type.exists", "element": "settings", "outcome": "verified", "at": "src/app/services/settings.ts:2" }
+  ],
+  "findings": [
+    { "rule": "claim/type.exists", "count": 0 },
+    { "rule": "optin/unmodelled.type", "count": 0 }
+  ]
+}
+```
