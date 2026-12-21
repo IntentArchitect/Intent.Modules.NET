@@ -2,12 +2,12 @@ using System.Diagnostics;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using System.Text.Encodings.Web;
-using CleanArchitecture.IdentityService.Application.Common.Exceptions;
 using CleanArchitecture.IdentityService.Application.Identity;
 using CleanArchitecture.IdentityService.Application.Interfaces;
 using CleanArchitecture.IdentityService.Domain.Common.Exceptions;
 using CleanArchitecture.IdentityService.Domain.Entities;
+using FluentValidation;
+using FluentValidation.Results;
 using Intent.RoslynWeaver.Attributes;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.BearerToken;
@@ -23,6 +23,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
     public class IdentityServiceManager : IIdentityServiceManager
     {
         private const string confirmEmailEndpointName = "ConfirmEmail";
+        private const string RoleClaimType = "role";
         private readonly UserManager<ApplicationIdentityUser> _userManager;
         private readonly SignInManager<ApplicationIdentityUser> _signInManager;
         private readonly IUserStore<ApplicationIdentityUser> _userStore;
@@ -32,6 +33,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
         private readonly LinkGenerator _linkGenerator;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ITokenService _tokenService;
+        private readonly IConfiguration _configuration;
 
         public IdentityServiceManager(UserManager<ApplicationIdentityUser> userManager,
             SignInManager<ApplicationIdentityUser> signInManager,
@@ -41,7 +43,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             IIdentityEmailSender emailSender,
             LinkGenerator linkGenerator,
             IHttpContextAccessor httpContextAccessor,
-            ITokenService tokenService)
+            ITokenService tokenService, IConfiguration configuration)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -52,13 +54,14 @@ namespace CleanArchitecture.IdentityService.Api.Services
             _linkGenerator = linkGenerator;
             _httpContextAccessor = httpContextAccessor;
             _tokenService = tokenService;
+            _configuration = configuration;
         }
 
         public async Task<string> ConfirmEmail(string userId, string code, string? changedEmail)
         {
             if (await _userManager.FindByIdAsync(userId) is not { } user)
             {
-                throw new ForbiddenAccessException();
+                throw new UnauthorizedAccessException();
             }
 
             try
@@ -67,7 +70,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             }
             catch
             {
-                throw new ForbiddenAccessException();
+                throw new UnauthorizedAccessException();
             }
             IdentityResult result;
 
@@ -87,7 +90,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
             if (!result.Succeeded)
             {
-                throw new ForbiddenAccessException();
+                throw new UnauthorizedAccessException();
             }
             return "Thank you for confirming your email.";
         }
@@ -100,13 +103,13 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 var code = await _userManager.GeneratePasswordResetTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-                await _emailSender.SendPasswordResetCodeAsync(user, resetRequest.Email, HtmlEncoder.Default.Encode(code));
+                await _emailSender.SendPasswordResetCodeAsync(user, resetRequest.Email, code);
             }
         }
 
         public async Task<InfoResponseDto> GetInfo()
         {
-            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
+            if (await GetCurrentUserAsync() is not { } user)
             {
                 throw new NotFoundException();
             }
@@ -115,44 +118,45 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<AccessTokenResponseDto> Login(LoginRequestDto login, bool? useCookies, bool? useSessionCookies)
         {
-            var useCookieScheme = (useCookies == true) || (useSessionCookies == true);
-            var isPersistent = (useCookies == true) && (useSessionCookies != true);
-            _signInManager.AuthenticationScheme = useCookieScheme ? IdentityConstants.ApplicationScheme : IdentityConstants.BearerScheme;
             var user = await _userManager.FindByEmailAsync(login.Email);
 
             if (user is null)
             {
-                throw new ForbiddenAccessException();
+                throw new SignInFailedException(SignInResult.Failed.ToString());
             }
             var result = await _signInManager.CheckPasswordSignInAsync(user, login.Password, lockoutOnFailure: true);
 
-            if (result.RequiresTwoFactor)
+            if (!result.Succeeded)
+            {
+                throw new SignInFailedException(result.ToString());
+            }
+
+            if (await _userManager.GetTwoFactorEnabledAsync(user))
             {
                 if (!string.IsNullOrEmpty(login.TwoFactorCode))
                 {
-                    result = await _signInManager.TwoFactorAuthenticatorSignInAsync(login.TwoFactorCode, isPersistent, rememberClient: isPersistent);
+                    if (!await _userManager.VerifyTwoFactorTokenAsync(user, _userManager.Options.Tokens.AuthenticatorTokenProvider, login.TwoFactorCode))
+                    {
+                        await _userManager.AccessFailedAsync(user);
+                        throw new SignInFailedException((await _userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed).ToString());
+                    }
                 }
                 else if (!string.IsNullOrEmpty(login.TwoFactorRecoveryCode))
                 {
-                    result = await _signInManager.TwoFactorRecoveryCodeSignInAsync(login.TwoFactorRecoveryCode);
+                    if (!(await _userManager.RedeemTwoFactorRecoveryCodeAsync(user, login.TwoFactorRecoveryCode)).Succeeded)
+                    {
+                        await _userManager.AccessFailedAsync(user);
+                        throw new SignInFailedException((await _userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed).ToString());
+                    }
                 }
+                else
+                {
+                    throw CreateValidationException("RequiresTwoFactor", "Two-factor authentication is enabled for this account. Provide a two-factor code or a recovery code.");
+                }
+                await _userManager.ResetAccessFailedCountAsync(user);
             }
-
-            if (!result.Succeeded)
-            {
-                throw new ForbiddenAccessException(result.ToString());
-            }
-            var claims = await _userManager.GetClaimsAsync(user);
-
-            if (!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub))
-            {
-                claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));
-            }
-            var token = _tokenService.GenerateAccessToken(user.UserName!, claims);
-            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);
-            user.RefreshToken = refreshToken.Token;
-            user.RefreshTokenExpired = refreshToken.Expiry;
-            await _userManager.UpdateAsync(user);
+            var token = _tokenService.GenerateAccessToken(user.UserName!, await GetAccessTokenClaimsAsync(user));
+            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!, await _userManager.GetSecurityStampAsync(user));
 
             var response = new AccessTokenResponseDto
             {
@@ -167,35 +171,24 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<AccessTokenResponseDto> Refresh(RefreshRequestDto refreshRequest)
         {
-            var username = _tokenService.GetUsernameFromRefreshToken(refreshRequest.RefreshToken);
-
-            if (username is null)
+            if (_tokenService.ReadRefreshToken(refreshRequest.RefreshToken) is not { } refreshToken)
             {
-                throw new ForbiddenAccessException();
+                throw new UnauthorizedAccessException();
             }
-            var user = await _userManager.FindByEmailAsync(username);
+            var user = await _userManager.FindByNameAsync(refreshToken.Username);
 
-            if (user == null || user.RefreshToken != refreshRequest.RefreshToken)
+            if (user is null || await _userManager.GetSecurityStampAsync(user) != refreshToken.SecurityStamp || !await _signInManager.CanSignInAsync(user))
             {
-                throw new ForbiddenAccessException();
+                throw new UnauthorizedAccessException();
             }
-            var claims = await _userManager.GetClaimsAsync(user);
-
-            if (!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub))
-            {
-                claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));
-            }
-            var token = _tokenService.GenerateAccessToken(user.UserName!, claims);
-            var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);
-            user.RefreshToken = refreshToken.Token;
-            user.RefreshTokenExpired = refreshToken.Expiry;
-            await _userManager.UpdateAsync(user);
+            var token = _tokenService.GenerateAccessToken(user.UserName!, await GetAccessTokenClaimsAsync(user));
+            var newRefreshToken = _tokenService.GenerateRefreshToken(user.UserName!, refreshToken.SecurityStamp);
 
             var response = new AccessTokenResponseDto
             {
                 AccessToken = token.Token,
                 ExpiresIn = (long)(token.Expiry - DateTime.UtcNow).TotalSeconds,
-                RefreshToken = refreshToken.Token,
+                RefreshToken = newRefreshToken.Token,
                 TokenType = "Bearer"
             };
 
@@ -217,7 +210,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
             if (!result.Succeeded)
             {
-                throw new Exception();
+                throw CreateValidationException(result);
             }
         }
 
@@ -237,7 +230,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
             if (user is null || !(await _userManager.IsEmailConfirmedAsync(user)))
             {
-                throw new Exception("Invalid Token");
+                throw CreateValidationException(IdentityResult.Failed(_userManager.ErrorDescriber.InvalidToken()));
             }
             IdentityResult result;
 
@@ -246,26 +239,35 @@ namespace CleanArchitecture.IdentityService.Api.Services
                 var code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(resetRequest.ResetCode));
                 result = await _userManager.ResetPasswordAsync(user, code, resetRequest.NewPassword);
             }
-            catch
+            catch (FormatException)
             {
-                throw new Exception("Invalid Token");
+                result = IdentityResult.Failed(_userManager.ErrorDescriber.InvalidToken());
+            }
+
+            if (!result.Succeeded)
+            {
+                throw CreateValidationException(result);
             }
         }
 
         public async Task<InfoResponseDto> UpdateInfo(InfoRequestDto infoRequest)
         {
-            if (await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user)
+            if (await GetCurrentUserAsync() is not { } user)
             {
                 throw new NotFoundException();
             }
 
             if (!string.IsNullOrEmpty(infoRequest.NewPassword))
             {
+                if (string.IsNullOrEmpty(infoRequest.OldPassword))
+                {
+                    throw CreateValidationException("OldPasswordRequired", "The old password is required to set a new password. If the old password is forgotten, use ResetPassword.");
+                }
                 var changePasswordResult = await _userManager.ChangePasswordAsync(user, infoRequest.OldPassword, infoRequest.NewPassword);
 
                 if (!changePasswordResult.Succeeded)
                 {
-                    throw new Exception(CreateValidationProblem(changePasswordResult));
+                    throw CreateValidationException(changePasswordResult);
                 }
             }
 
@@ -283,7 +285,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
         public async Task<TwoFactorResponseDto> UpdateTwoFactor(TwoFactorRequestDto tfaRequest)
         {
-            if (await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User) is not { } user)
+            if (await GetCurrentUserAsync() is not { } user)
             {
                 throw new NotFoundException();
             }
@@ -292,15 +294,15 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 if (tfaRequest.ResetSharedKey)
                 {
-                    throw new Exception(CreateValidationProblem("RequiresTwoFactor", "No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa."));
+                    throw CreateValidationException("CannotResetSharedKeyAndEnable", "Resetting the 2fa shared key must disable 2fa until a 2fa token based on the new shared key is validated.");
                 }
                 else if (string.IsNullOrEmpty(tfaRequest.TwoFactorCode))
                 {
-                    throw new Exception(CreateValidationProblem("RequiresTwoFactor", "No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa."));
+                    throw CreateValidationException("RequiresTwoFactor", "No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa.");
                 }
                 else if (!await _userManager.VerifyTwoFactorTokenAsync(user, _userManager.Options.Tokens.AuthenticatorTokenProvider, tfaRequest.TwoFactorCode))
                 {
-                    throw new Exception(CreateValidationProblem("InvalidTwoFactorCode", "The 2fa token provided by the request was invalid. A valid 2fa token is required to enable 2fa."));
+                    throw CreateValidationException("InvalidTwoFactorCode", "The 2fa token provided by the request was invalid. A valid 2fa token is required to enable 2fa.");
                 }
                 await _userManager.SetTwoFactorEnabledAsync(user, true);
             }
@@ -319,11 +321,6 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 var recoveryCodesEnumerable = await _userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10);
                 recoveryCodes = recoveryCodesEnumerable?.ToArray();
-            }
-
-            if (tfaRequest.ForgetMachine)
-            {
-                await _signInManager.ForgetTwoFactorClientAsync();
             }
             var key = await _userManager.GetAuthenticatorKeyAsync(user);
 
@@ -344,10 +341,38 @@ namespace CleanArchitecture.IdentityService.Api.Services
                 RecoveryCodes = recoveryCodes?.ToList(),
                 RecoveryCodesLeft = recoveryCodes?.Length ?? await _userManager.CountRecoveryCodesAsync(user),
                 IsTwoFactorEnabled = await _userManager.GetTwoFactorEnabledAsync(user),
-                IsMachineRemembered = await _signInManager.IsTwoFactorClientRememberedAsync(user)
+                IsMachineRemembered = false
             };
 
             return response;
+        }
+
+        private async Task<ApplicationIdentityUser?> GetCurrentUserAsync()
+        {
+            var userId = _httpContextAccessor.HttpContext?.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+            return userId is null ? null : await _userManager.FindByIdAsync(userId);
+        }
+
+        private async Task<IList<Claim>> GetAccessTokenClaimsAsync(ApplicationIdentityUser user)
+        {
+            var claims = await _userManager.GetClaimsAsync(user);
+
+            if (!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub))
+            {
+                claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));
+            }
+
+            if (_userManager.SupportsUserRole)
+            {
+                foreach (var role in await _userManager.GetRolesAsync(user))
+                {
+                    if (!claims.Any(c => c.Type == RoleClaimType && c.Value == role))
+                    {
+                        claims.Add(new Claim(RoleClaimType, role));
+                    }
+                }
+            }
+            return claims;
         }
 
         private static async Task<InfoResponseDto> CreateInfoResponse<TUser>(TUser user, UserManager<TUser> userManager)
@@ -356,33 +381,15 @@ namespace CleanArchitecture.IdentityService.Api.Services
             return new() { Email = await userManager.GetEmailAsync(user) ?? throw new NotSupportedException("Users must have an email."), IsEmailConfirmed = await userManager.IsEmailConfirmedAsync(user) };
         }
 
-        private static string CreateValidationProblem(IdentityResult result)
+        private static Exception CreateValidationException(IdentityResult result)
         {
             Debug.Assert(!result.Succeeded);
-            var errorDictionary = new Dictionary<string, string[]>(1);
-
-            foreach (var error in result.Errors)
-            {
-                string[] newDescriptions;
-
-                if (errorDictionary.TryGetValue(error.Code, out var descriptions))
-                {
-                    newDescriptions = new string[descriptions.Length + 1];
-                    Array.Copy(descriptions, newDescriptions, descriptions.Length);
-                    newDescriptions[descriptions.Length] = error.Description;
-                }
-                else
-                {
-                    newDescriptions = [error.Description];
-                }
-                errorDictionary[error.Code] = newDescriptions;
-            }
-            return string.Join("; ", errorDictionary.Select(kvp => $"{kvp.Key}={string.Join(",", kvp.Value)}"));
+            return new ValidationException(result.Errors.Select(error => new ValidationFailure(error.Code, error.Description)));
         }
 
-        private static string CreateValidationProblem(string errorCode, string errorDescription)
+        private static Exception CreateValidationException(string errorCode, string errorDescription)
         {
-            return $"{errorCode}={errorDescription}";
+            return new ValidationException(new[] { new ValidationFailure(errorCode, errorDescription) });
         }
 
         private async Task SendConfirmationEmailAsync(
@@ -396,7 +403,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
             var userId = await userManager.GetUserIdAsync(user);
 
-            var routeValues = new RouteValueDictionary()
+            var query = new Dictionary<string, string?>
             {
                 ["userId"] = userId,
                 ["code"] = code
@@ -404,10 +411,20 @@ namespace CleanArchitecture.IdentityService.Api.Services
 
             if (isChange)
             {
-                routeValues.Add("changedEmail", email);
+                query.Add("changedEmail", email);
             }
-            var confirmEmailUrl = _linkGenerator.GetUriByName(context, confirmEmailEndpointName, routeValues) ?? throw new NotSupportedException($"Could not find endpoint named '{confirmEmailEndpointName}'.");
-            await _emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(confirmEmailUrl));
+            var clientConfirmEmailUrl = _configuration["IdentityService:ConfirmEmailUrl"];
+            string confirmEmailUrl;
+
+            if (!string.IsNullOrWhiteSpace(clientConfirmEmailUrl))
+            {
+                confirmEmailUrl = QueryHelpers.AddQueryString(clientConfirmEmailUrl, query);
+            }
+            else
+            {
+                confirmEmailUrl = _linkGenerator.GetUriByName(context, confirmEmailEndpointName, new RouteValueDictionary(query)) ?? throw new NotSupportedException($"Could not find endpoint named '{confirmEmailEndpointName}'.");
+            }
+            await _emailSender.SendConfirmationLinkAsync(user, email, confirmEmailUrl);
         }
     }
 }

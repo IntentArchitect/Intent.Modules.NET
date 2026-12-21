@@ -12,6 +12,7 @@ using Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceManager
 using Intent.Modules.AspNetCore.IdentityService.Templates.TokenServiceInterface;
 using Intent.Modules.Common;
 using Intent.Modules.Common.CSharp.Builder;
+using Intent.Modules.Common.CSharp.Configuration;
 using Intent.Modules.Common.CSharp.DependencyInjection;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.Templates;
@@ -29,6 +30,9 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
     {
         public const string TemplateId = "Intent.AspNetCore.IdentityService.IdentityServiceManager";
 
+        /// <summary>The appsetting holding the client's email confirmation page URL; empty links to the ConfirmEmail endpoint.</summary>
+        public const string ConfirmEmailUrlSetting = "IdentityService:ConfirmEmailUrl";
+
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
         public IdentityServiceManagerTemplate(IOutputTarget outputTarget, object model = null) : base(TemplateId, outputTarget, model)
         {
@@ -38,7 +42,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                 .AddUsing("Microsoft.AspNetCore.WebUtilities")
                 .AddUsing("Microsoft.Extensions.Options")
                 .AddUsing("Microsoft.AspNetCore.Authentication.BearerToken")
-                .AddUsing("System.Text.Encodings.Web")
+                .AddUsing("Microsoft.Extensions.Configuration")
                 .AddUsing("System.Text")
                 .AddUsing("System.Diagnostics")
                 .AddUsing("System.IdentityModel.Tokens.Jwt")
@@ -49,6 +53,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                 {
                     GetTypeName(TokenServiceInterfaceTemplate.TemplateId);
                     var interfaceTypeName = GetTypeName("Intent.AspNetCore.IdentityService.IdentityServiceManagerInterface");
+                    var signInFailedException = this.GetSignInFailedExceptionName();
                     var dtoModels = this.ExecutionContext.MetadataManager.GetDesigner(this.ExecutionContext.GetApplicationConfig().Id, Designers.Services).GetDTOModels();
                     var loginRequestDto = dtoModels.FirstOrDefault(x => x.Name == "LoginRequestDto");
 
@@ -64,6 +69,23 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
 
                     var typeName = GetFullyQualifiedTypeName("Intent.Application.Dtos.DtoModel", loginRequestDto);
                     UseType(typeName);
+
+                    // Identity errors become a 400 through the exception filter's FluentValidation case, which exists only
+                    // when FluentValidation is installed; without it they stay unhandled exceptions, as before.
+                    var useFluentValidation = ExecutionContext
+                        .FindTemplateInstances<IClassProvider>(TemplateDependency.OnTemplate("Application.Validation"))
+                        .Concat(ExecutionContext.FindTemplateInstances<IClassProvider>(TemplateDependency.OnTemplate("Application.Validation.Dto")))
+                        .Any();
+                    if (useFluentValidation)
+                    {
+                        CSharpFile.AddUsing("FluentValidation");
+                        CSharpFile.AddUsing("FluentValidation.Results");
+                    }
+
+                    var accessTokenResponseDto = dtoModels.FirstOrDefault(x => x.Name == "AccessTokenResponseDto");
+                    var returnsRefreshToken = accessTokenResponseDto?.Fields.Any(f => f.Name == "RefreshToken") ?? true;
+
+                    EmitOrPublish(new AppSettingRegistrationRequest(ConfirmEmailUrlSetting, string.Empty));
 
                     @class.ImplementsInterface(interfaceTypeName);
 
@@ -107,9 +129,12 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         {
                             param.IntroduceReadonlyField();
                         });
+                        ctor.AddParameter("IConfiguration", "configuration", param =>
+                        {
+                            param.IntroduceReadonlyField();
+                        });
                     });
 
-                    GetTypeName("Intent.Application.Identity.ForbiddenAccessException");
                     GetTypeName("Intent.Entities.NotFoundException");
 
                     @class.AddMethod("string", "ConfirmEmail", m =>
@@ -120,12 +145,13 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddParameter("string", "code");
                         m.AddParameter("string?", "changedEmail");
 
-                        m.AddIfStatement("await _userManager.FindByIdAsync(userId) is not { } user", c => c.AddStatement("throw new ForbiddenAccessException();"));
+                        // A failed confirmation is a 401, as with ASP.NET Core Identity's MapIdentityApi.
+                        m.AddIfStatement("await _userManager.FindByIdAsync(userId) is not { } user", c => c.AddStatement("throw new UnauthorizedAccessException();"));
 
                         m.AddTryBlock(t =>
                         {
                             t.AddStatement("code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));");
-                        }).AddCatchBlock(c => c.AddStatement("throw new ForbiddenAccessException();"));
+                        }).AddCatchBlock(c => c.AddStatement("throw new UnauthorizedAccessException();"));
 
                         m.AddStatement("IdentityResult result;");
 
@@ -139,7 +165,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             e.AddIfStatement("result.Succeeded", eIf => eIf.AddStatement("result = await _userManager.SetUserNameAsync(user, changedEmail);"));
                         });
 
-                        m.AddIfStatement("!result.Succeeded", c => c.AddStatement("throw new ForbiddenAccessException();"));
+                        m.AddIfStatement("!result.Succeeded", c => c.AddStatement("throw new UnauthorizedAccessException();"));
 
                         m.AddReturn("\"Thank you for confirming your email.\"");
                     });
@@ -155,7 +181,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         {
                             i.AddStatement("var code = await _userManager.GeneratePasswordResetTokenAsync(user);");
                             i.AddStatement("code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));");
-                            i.AddStatement("await _emailSender.SendPasswordResetCodeAsync(user, resetRequest.Email, HtmlEncoder.Default.Encode(code));");
+                            i.AddStatement("await _emailSender.SendPasswordResetCodeAsync(user, resetRequest.Email, code);");
                         });
                     });
 
@@ -163,7 +189,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                     {
                         m.Async();
 
-                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await GetCurrentUserAsync() is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddReturn("await CreateInfoResponse(user, _userManager);");
                     });
@@ -175,58 +201,66 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddParameter("bool?", "useCookies");
                         m.AddParameter("bool?", "useSessionCookies");
 
-                        m.AddStatement("var useCookieScheme = (useCookies == true) || (useSessionCookies == true);");
-                        m.AddStatement("var isPersistent = (useCookies == true) && (useSessionCookies != true);");
-                        m.AddStatement("_signInManager.AuthenticationScheme = useCookieScheme ? IdentityConstants.ApplicationScheme : IdentityConstants.BearerScheme;");
-
+                        // A failed sign-in throws SignInFailedException, a 401 whose detail is the SignInResult ("Failed",
+                        // "LockedOut" or "NotAllowed"), as with ASP.NET Core Identity's MapIdentityApi. An unknown email gives the
+                        // same "Failed" as a wrong password.
                         m.AddStatement("var user = await _userManager.FindByEmailAsync(login.Email);");
 
                         m.AddIfStatement("user is null", i =>
                         {
-                            i.AddStatement("throw new ForbiddenAccessException();");
+                            i.AddStatement($"throw new {signInFailedException}(SignInResult.Failed.ToString());");
                         });
 
                         m.AddStatement("var result = await _signInManager.CheckPasswordSignInAsync(user, login.Password, lockoutOnFailure: true);");
 
-                        m.AddIfStatement("result.RequiresTwoFactor", i =>
+                        m.AddIfStatement("!result.Succeeded", i =>
+                        {
+                            i.AddStatement($"throw new {signInFailedException}(result.ToString());");
+                        });
+
+                        // Two-factor is checked here rather than with SignInManager's two-factor sign-in, which keeps the
+                        // half-signed-in user in an Identity cookie: this service issues bearer tokens and registers no
+                        // cookie schemes. CheckPasswordSignInAsync never reports RequiresTwoFactor, so the check is explicit.
+                        m.AddIfStatement("await _userManager.GetTwoFactorEnabledAsync(user)", i =>
                         {
                             i.AddIfStatement("!string.IsNullOrEmpty(login.TwoFactorCode)", iIf =>
                             {
-                                iIf.AddStatement("result = await _signInManager.TwoFactorAuthenticatorSignInAsync(login.TwoFactorCode, isPersistent, rememberClient: isPersistent);");
+                                iIf.AddIfStatement("!await _userManager.VerifyTwoFactorTokenAsync(user, _userManager.Options.Tokens.AuthenticatorTokenProvider, login.TwoFactorCode)", fail =>
+                                {
+                                    fail.AddStatement("await _userManager.AccessFailedAsync(user);");
+                                    fail.AddStatement($"throw new {signInFailedException}((await _userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed).ToString());");
+                                });
                             }).AddElseIfStatement("!string.IsNullOrEmpty(login.TwoFactorRecoveryCode)", e =>
                             {
-                                e.AddStatement("result = await _signInManager.TwoFactorRecoveryCodeSignInAsync(login.TwoFactorRecoveryCode);");
+                                e.AddIfStatement("!(await _userManager.RedeemTwoFactorRecoveryCodeAsync(user, login.TwoFactorRecoveryCode)).Succeeded", fail =>
+                                {
+                                    fail.AddStatement("await _userManager.AccessFailedAsync(user);");
+                                    fail.AddStatement($"throw new {signInFailedException}((await _userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed).ToString());");
+                                });
+                            }).AddElseStatement(e =>
+                            {
+                                e.AddStatement("throw CreateValidationException(\"RequiresTwoFactor\", \"Two-factor authentication is enabled for this account. Provide a two-factor code or a recovery code.\");");
                             });
+
+                            // CheckPasswordSignInAsync leaves the failed-attempt count alone for a user with 2FA on, so it is reset
+                            // here once the second factor passes, as SignInManager's own two-factor sign-in does. Otherwise
+                            // failures pile up across successful sign-ins and the user is eventually locked out.
+                            i.AddStatement("await _userManager.ResetAccessFailedCountAsync(user);");
                         });
 
-                        m.AddIfStatement("!result.Succeeded", i =>
+                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, await GetAccessTokenClaimsAsync(user));");
+
+                        // Nothing is written to the user on sign-in: the refresh token carries what Refresh checks.
+                        if (returnsRefreshToken)
                         {
-                            i.AddStatement("throw new ForbiddenAccessException(result.ToString());");
-                        });
-
-                        m.AddStatement("var claims = await _userManager.GetClaimsAsync(user);");
-
-                        m.AddIfStatement("!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub)", i =>
-                        {
-                            i.AddStatement("claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));");
-                        });
-
-                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, claims);");
-
-                        var hasRefreshToken = ExecutionContext.MetadataManager.IdentityClassHasRefreshToken(ExecutionContext.GetApplicationConfig().Id);
-                        if (hasRefreshToken)
-                        {
-                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);");
-                            m.AddStatement("user.RefreshToken = refreshToken.Token;");
-                            m.AddStatement("user.RefreshTokenExpired = refreshToken.Expiry;");
-                            m.AddStatement("await _userManager.UpdateAsync(user);");
+                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!, await _userManager.GetSecurityStampAsync(user));");
                         }
 
                         m.AddObjectInitializerBlock("var response = new AccessTokenResponseDto", c =>
                         {
                             c.AddInitStatement("AccessToken", "token.Token");
                             c.AddInitStatement("ExpiresIn", "(long)(token.Expiry - DateTime.UtcNow).TotalSeconds");
-                            if (hasRefreshToken)
+                            if (returnsRefreshToken)
                             {
                                 c.AddInitStatement("RefreshToken", "refreshToken.Token");
                             }
@@ -242,46 +276,35 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.Async();
                         m.AddParameter("RefreshRequestDto", "refreshRequest");
 
-                        m.AddStatement("var username = _tokenService.GetUsernameFromRefreshToken(refreshRequest.RefreshToken);");
-
-                        m.AddIfStatement("username is null", i =>
+                        // A refused refresh is a 401, as with ASP.NET Core Identity's MapIdentityApi.
+                        m.AddIfStatement("_tokenService.ReadRefreshToken(refreshRequest.RefreshToken) is not { } refreshToken", i =>
                         {
-                            i.AddStatement("throw new ForbiddenAccessException();");
+                            i.AddStatement("throw new UnauthorizedAccessException();");
                         });
 
-                        m.AddStatement("var user = await _userManager.FindByEmailAsync(username);");
+                        m.AddStatement("var user = await _userManager.FindByNameAsync(refreshToken.Username);");
 
-                        var hasRefreshToken = ExecutionContext.MetadataManager.IdentityClassHasRefreshToken(ExecutionContext.GetApplicationConfig().Id);
-
-                        m.AddIfStatement($"user == null {(hasRefreshToken ? "|| user.RefreshToken != refreshRequest.RefreshToken" : "")}", i =>
+                        // A changed security stamp (a password change, for example) revokes the refresh token, and a user who
+                        // may no longer sign in (locked out, or unconfirmed when confirmation is required) can't refresh either.
+                        m.AddIfStatement("user is null || await _userManager.GetSecurityStampAsync(user) != refreshToken.SecurityStamp || !await _signInManager.CanSignInAsync(user)", i =>
                         {
-                            i.AddStatement("throw new ForbiddenAccessException();");
+                            i.AddStatement("throw new UnauthorizedAccessException();");
                         });
 
-                        m.AddStatement("var claims = await _userManager.GetClaimsAsync(user);");
+                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, await GetAccessTokenClaimsAsync(user));");
 
-                        m.AddIfStatement("!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub)", i =>
+                        if (returnsRefreshToken)
                         {
-                            i.AddStatement("claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));");
-                        });
-
-                        m.AddStatement("var token = _tokenService.GenerateAccessToken(user.UserName!, claims);");
-                        
-                        if (hasRefreshToken)
-                        {
-                            m.AddStatement("var refreshToken = _tokenService.GenerateRefreshToken(user.UserName!);");
-                            m.AddStatement("user.RefreshToken = refreshToken.Token;");
-                            m.AddStatement("user.RefreshTokenExpired = refreshToken.Expiry;");
-                            m.AddStatement("await _userManager.UpdateAsync(user);");
+                            m.AddStatement("var newRefreshToken = _tokenService.GenerateRefreshToken(user.UserName!, refreshToken.SecurityStamp);");
                         }
 
                         m.AddObjectInitializerBlock("var response = new AccessTokenResponseDto", c =>
                         {
                             c.AddInitStatement("AccessToken", "token.Token");
                             c.AddInitStatement("ExpiresIn", "(long)(token.Expiry - DateTime.UtcNow).TotalSeconds");
-                            if (hasRefreshToken)
+                            if (returnsRefreshToken)
                             {
-                                c.AddInitStatement("RefreshToken", "refreshToken.Token");
+                                c.AddInitStatement("RefreshToken", "newRefreshToken.Token");
                             }
                             c.AddInitStatement("TokenType", "\"Bearer\"");
                             c.WithSemicolon();
@@ -305,7 +328,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.AddStatement("await emailStore.SetEmailAsync(user, email, CancellationToken.None);");
                         m.AddStatement("var result = await _userManager.CreateAsync(user, registration.Password);");
 
-                        m.AddIfStatement("!result.Succeeded", i => i.AddStatement("throw new Exception();"));
+                        m.AddIfStatement("!result.Succeeded", i => i.AddStatement("throw CreateValidationException(result);"));
 
                         if (ExecutionContext.Settings.GetIdentityServiceSettings().RequiresConfirmedAccount())
                         {
@@ -331,7 +354,9 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
 
                         m.AddStatement("var user = await _userManager.FindByEmailAsync(resetRequest.Email);");
 
-                        m.AddIfStatement("user is null || !(await _userManager.IsEmailConfirmedAsync(user))", i => i.AddStatement("throw new Exception(\"Invalid Token\");"));
+                        // As ASP.NET Core Identity's own /resetPassword: an unknown or unconfirmed user gets the same invalid-token
+                        // error as a bad code, so the response doesn't reveal which accounts exist.
+                        m.AddIfStatement("user is null || !(await _userManager.IsEmailConfirmedAsync(user))", i => i.AddStatement("throw CreateValidationException(IdentityResult.Failed(_userManager.ErrorDescriber.InvalidToken()));"));
 
                         m.AddStatement("IdentityResult result;");
 
@@ -341,8 +366,11 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             t.AddStatement("result = await _userManager.ResetPasswordAsync(user, code, resetRequest.NewPassword);");
                         }).AddCatchBlock(c =>
                         {
-                            c.AddStatement("throw new Exception(\"Invalid Token\");");
+                            c.WithExceptionType("FormatException");
+                            c.AddStatement("result = IdentityResult.Failed(_userManager.ErrorDescriber.InvalidToken());");
                         });
+
+                        m.AddIfStatement("!result.Succeeded", i => i.AddStatement("throw CreateValidationException(result);"));
                     });
 
                     @class.AddMethod("InfoResponseDto", "UpdateInfo", m =>
@@ -350,12 +378,13 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.Async();
                         m.AddParameter("InfoRequestDto", "infoRequest");
 
-                        m.AddIfStatement("await _userManager.FindByIdAsync(_httpContextAccessor.HttpContext!.User.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await GetCurrentUserAsync() is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddIfStatement("!string.IsNullOrEmpty(infoRequest.NewPassword)", i =>
                         {
+                            i.AddIfStatement("string.IsNullOrEmpty(infoRequest.OldPassword)", iIf => iIf.AddStatement("throw CreateValidationException(\"OldPasswordRequired\", \"The old password is required to set a new password. If the old password is forgotten, use ResetPassword.\");"));
                             i.AddStatement("var changePasswordResult = await _userManager.ChangePasswordAsync(user, infoRequest.OldPassword, infoRequest.NewPassword);");
-                            i.AddIfStatement("!changePasswordResult.Succeeded", iIf => iIf.AddStatement("throw new Exception(CreateValidationProblem(changePasswordResult));"));
+                            i.AddIfStatement("!changePasswordResult.Succeeded", iIf => iIf.AddStatement("throw CreateValidationException(changePasswordResult);"));
                         });
 
                         m.AddIfStatement("!string.IsNullOrEmpty(infoRequest.NewEmail)", i =>
@@ -373,13 +402,13 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         m.Async();
                         m.AddParameter("TwoFactorRequestDto", "tfaRequest");
 
-                        m.AddIfStatement("await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User) is not { } user", c => c.AddStatement("throw new NotFoundException();"));
+                        m.AddIfStatement("await GetCurrentUserAsync() is not { } user", c => c.AddStatement("throw new NotFoundException();"));
 
                         m.AddIfStatement("tfaRequest.Enable == true", i =>
                         {
-                            i.AddIfStatement("tfaRequest.ResetSharedKey", iIf => iIf.AddStatement("throw new Exception(CreateValidationProblem(\"RequiresTwoFactor\", \"No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa.\"));"))
-                            .AddElseIfStatement("string.IsNullOrEmpty(tfaRequest.TwoFactorCode)", ieIf => ieIf.AddStatement("throw new Exception(CreateValidationProblem(\"RequiresTwoFactor\",\"No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa.\"));"))
-                            .AddElseIfStatement("!await _userManager.VerifyTwoFactorTokenAsync(user, _userManager.Options.Tokens.AuthenticatorTokenProvider, tfaRequest.TwoFactorCode)", ieIf => ieIf.AddStatement("throw new Exception(CreateValidationProblem(\"InvalidTwoFactorCode\",\"The 2fa token provided by the request was invalid. A valid 2fa token is required to enable 2fa.\"));"));
+                            i.AddIfStatement("tfaRequest.ResetSharedKey", iIf => iIf.AddStatement("throw CreateValidationException(\"CannotResetSharedKeyAndEnable\", \"Resetting the 2fa shared key must disable 2fa until a 2fa token based on the new shared key is validated.\");"))
+                            .AddElseIfStatement("string.IsNullOrEmpty(tfaRequest.TwoFactorCode)", ieIf => ieIf.AddStatement("throw CreateValidationException(\"RequiresTwoFactor\", \"No 2fa token was provided by the request. A valid 2fa token is required to enable 2fa.\");"))
+                            .AddElseIfStatement("!await _userManager.VerifyTwoFactorTokenAsync(user, _userManager.Options.Tokens.AuthenticatorTokenProvider, tfaRequest.TwoFactorCode)", ieIf => ieIf.AddStatement("throw CreateValidationException(\"InvalidTwoFactorCode\", \"The 2fa token provided by the request was invalid. A valid 2fa token is required to enable 2fa.\");"));
                             i.AddStatement("await _userManager.SetTwoFactorEnabledAsync(user, true);");
                         })
                         .AddElseIfStatement("tfaRequest.Enable == false || tfaRequest.ResetSharedKey", e =>
@@ -397,8 +426,8 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             i.AddStatement("recoveryCodes = recoveryCodesEnumerable?.ToArray();");
                         });
 
-                        m.AddIfStatement("tfaRequest.ForgetMachine", i => i.AddStatement("await _signInManager.ForgetTwoFactorClientAsync();"));
-
+                        // ForgetMachine and IsMachineRemembered are ASP.NET Core Identity's "remember this browser" cookie;
+                        // bearer tokens have no remembered machine, so ForgetMachine has nothing to forget.
                         m.AddStatement("var key = await _userManager.GetAuthenticatorKeyAsync(user);");
 
                         m.AddIfStatement("string.IsNullOrEmpty(key)", i =>
@@ -415,11 +444,50 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             c.AddInitStatement("RecoveryCodes", "recoveryCodes?.ToList()");
                             c.AddInitStatement("RecoveryCodesLeft", "recoveryCodes?.Length ?? await _userManager.CountRecoveryCodesAsync(user)");
                             c.AddInitStatement("IsTwoFactorEnabled ", "await _userManager.GetTwoFactorEnabledAsync(user)");
-                            c.AddInitStatement("IsMachineRemembered ", "await _signInManager.IsTwoFactorClientRememberedAsync(user)");
+                            c.AddInitStatement("IsMachineRemembered ", "false");
                             c.WithSemicolon();
                         });
 
                         m.AddReturn("response");
+                    });
+
+                    // The signed-in user, by the JWT's sub claim (the user's id). UserManager.GetUserAsync reads the
+                    // NameIdentifier claim type, which these tokens don't carry, so it would never find the user.
+                    @class.AddMethod($"{this.GetIdentityUserClass()}?", "GetCurrentUserAsync", c =>
+                    {
+                        c.Private()
+                        .Async();
+
+                        c.AddStatement("var userId = _httpContextAccessor.HttpContext?.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;");
+                        c.AddReturn("userId is null ? null : await _userManager.FindByIdAsync(userId)");
+                    });
+
+                    // The access token carries the user's claims, its id as sub, and one "role" claim per Identity role, the
+                    // claim type Intent.Security.JWT validates roles from (RoleClaimType = "role").
+                    @class.AddField("string", "RoleClaimType", f => f.PrivateConstant("\"role\""));
+                    @class.AddMethod("IList<Claim>", "GetAccessTokenClaimsAsync", c =>
+                    {
+                        c.Private()
+                        .Async();
+
+                        c.AddParameter(this.GetIdentityUserClass(), "user");
+
+                        c.AddStatement("var claims = await _userManager.GetClaimsAsync(user);");
+                        c.AddIfStatement("!claims.Any(c => c.Type == JwtRegisteredClaimNames.Sub)", i =>
+                        {
+                            i.AddStatement("claims.Add(new Claim(JwtRegisteredClaimNames.Sub, user.Id));");
+                        });
+                        c.AddIfStatement("_userManager.SupportsUserRole", i =>
+                        {
+                            i.AddForEachStatement("role", "await _userManager.GetRolesAsync(user)", f =>
+                            {
+                                f.AddIfStatement("!claims.Any(c => c.Type == RoleClaimType && c.Value == role)", fi =>
+                                {
+                                    fi.AddStatement("claims.Add(new Claim(RoleClaimType, role));");
+                                });
+                            });
+                        });
+                        c.AddReturn("claims");
                     });
 
                     @class.AddMethod("InfoResponseDto", "CreateInfoResponse", c =>
@@ -441,7 +509,9 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                             "}");
                     });
 
-                    @class.AddMethod("string", "CreateValidationProblem", c =>
+                    // Each Identity error becomes a validation failure keyed by its code, the shape of ASP.NET Core Identity's
+                    // own ValidationProblem responses.
+                    @class.AddMethod("Exception", "CreateValidationException", c =>
                     {
                         c.Private()
                         .Static();
@@ -449,29 +519,17 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         c.AddParameter("IdentityResult", "result");
 
                         c.AddStatement("Debug.Assert(!result.Succeeded);");
-                        c.AddStatement("var errorDictionary = new Dictionary<string, string[]>(1);");
-
-                        c.AddForEachStatement("error", "result.Errors", f =>
+                        if (useFluentValidation)
                         {
-                            f.AddStatement("string[] newDescriptions;");
-
-                            f.AddIfStatement("errorDictionary.TryGetValue(error.Code, out var descriptions)", i =>
-                            {
-                                i.AddStatement("newDescriptions = new string[descriptions.Length + 1];");
-                                i.AddStatement("Array.Copy(descriptions, newDescriptions, descriptions.Length);");
-                                i.AddStatement("newDescriptions[descriptions.Length] = error.Description;");
-                            }).AddElseStatement(e =>
-                            {
-                                e.AddStatement("newDescriptions = [error.Description];");
-                            });
-
-                            f.AddStatement("errorDictionary[error.Code] = newDescriptions;");
-                        });
-
-                        c.AddReturn("string.Join(\"; \", errorDictionary.Select(kvp => $\"{kvp.Key}={string.Join(\",\", kvp.Value)}\"))");
+                            c.AddReturn("new ValidationException(result.Errors.Select(error => new ValidationFailure(error.Code, error.Description)))");
+                        }
+                        else
+                        {
+                            c.AddReturn("new Exception(string.Join(\"; \", result.Errors.GroupBy(error => error.Code).Select(group => $\"{group.Key}={string.Join(\",\", group.Select(error => error.Description))}\")))");
+                        }
                     });
 
-                    @class.AddMethod("string", "CreateValidationProblem", c =>
+                    @class.AddMethod("Exception", "CreateValidationException", c =>
                     {
                         c.Private()
                         .Static();
@@ -479,7 +537,9 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
                         c.AddParameter("string", "errorCode");
                         c.AddParameter("string", "errorDescription");
 
-                        c.AddReturn("$\"{errorCode}={errorDescription}\"");
+                        c.AddReturn(useFluentValidation
+                            ? "new ValidationException(new[] { new ValidationFailure(errorCode, errorDescription) })"
+                            : "new Exception($\"{errorCode}={errorDescription}\")");
                     });
 
                     @class.AddMethod("Task", "SendConfirmationEmailAsync", c =>
@@ -498,17 +558,28 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceMan
 
                         c.AddStatement("var userId = await userManager.GetUserIdAsync(user);");
 
-                        c.AddObjectInitializerBlock("var routeValues = new RouteValueDictionary()", block =>
+                        c.AddObjectInitializerBlock("var query = new Dictionary<string, string?>", block =>
                         {
                             block.AddInitStatement("[\"userId\"]", "userId");
                             block.AddInitStatement("[\"code\"]", "code");
                             block.WithSemicolon();
                         });
 
-                        c.AddIfStatement("isChange", i => i.AddStatement("routeValues.Add(\"changedEmail\", email);"));
+                        c.AddIfStatement("isChange", i => i.AddStatement("query.Add(\"changedEmail\", email);"));
 
-                        c.AddStatement("var confirmEmailUrl = _linkGenerator.GetUriByName(context, confirmEmailEndpointName, routeValues) ?? throw new NotSupportedException($\"Could not find endpoint named '{confirmEmailEndpointName}'.\");");
-                        c.AddStatement("await _emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(confirmEmailUrl));");
+                        // The link opens the client's confirmation page when IdentityService:ConfirmEmailUrl is set (that page
+                        // calls ConfirmEmail with the userId, code and changedEmail query values), else the ConfirmEmail endpoint.
+                        // The email is plain text, so the link is not HTML-encoded.
+                        c.AddStatement($"var clientConfirmEmailUrl = _configuration[\"{ConfirmEmailUrlSetting}\"];");
+                        c.AddStatement("string confirmEmailUrl;");
+                        c.AddIfStatement("!string.IsNullOrWhiteSpace(clientConfirmEmailUrl)", i =>
+                        {
+                            i.AddStatement("confirmEmailUrl = QueryHelpers.AddQueryString(clientConfirmEmailUrl, query);");
+                        }).AddElseStatement(e =>
+                        {
+                            e.AddStatement("confirmEmailUrl = _linkGenerator.GetUriByName(context, confirmEmailEndpointName, new RouteValueDictionary(query)) ?? throw new NotSupportedException($\"Could not find endpoint named '{confirmEmailEndpointName}'.\");");
+                        });
+                        c.AddStatement("await _emailSender.SendConfirmationLinkAsync(user, email, confirmEmailUrl);");
                     });
                 });
         }

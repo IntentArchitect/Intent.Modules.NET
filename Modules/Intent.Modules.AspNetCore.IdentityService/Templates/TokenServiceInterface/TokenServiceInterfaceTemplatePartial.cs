@@ -35,6 +35,11 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.TokenServiceInterf
                     inter.AddMethod("(string Token, DateTime Expiry)", "GenerateRefreshToken", method =>
                     {
                         method.AddParameter("string", "username");
+                        method.AddParameter("string", "securityStamp");
+                    });
+                    inter.AddMethod("(string Username, string SecurityStamp)?", "ReadRefreshToken", method =>
+                    {
+                        method.AddParameter("string?", "token");
                     });
                     inter.AddMethod("string?", "GetUsernameFromRefreshToken", method =>
                     {

@@ -7,8 +7,11 @@
       <count>1</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-18T10:12:53.5235383Z</updatedAt>
-      <deviationsHash>27D3F14D1552B7D92168716E6CCCD0CB8B9B78A587A7BE457D897AE9964B43CE</deviationsHash>
+      <updatedAt>2026-12-20T19:27:14.1695059Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8452741Z</approvedAt>
+      <deviationsHash>6F6E80E595BD3C0C0B8CEFF73C5AB8DC1F203982ADB94D624C3F733D5BF72379</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#68154840-a071-4b96-bedc-f1813aa40b5a</correlationId>
@@ -17,6 +20,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-02T13:56:38.5634831Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8553842Z</approvedAt>
       <deviationsHash>6F357FE664E3FD0E5F05EACF8C69C76ED31A40DFA1CFC67C0ED2B17A5874CF7E</deviationsHash>
     </file>
     <file>
@@ -26,6 +32,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-02T13:56:38.5635326Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8856028Z</approvedAt>
       <deviationsHash>8A06001DAA3D587ABA8310A94FBFAEDBFD1EFF3134B5F7ACE80A6D4C34AE3C55</deviationsHash>
     </file>
     <file>
@@ -35,7 +44,22 @@
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
       <updatedAt>2026-12-15T09:06:10.9732983Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8952466Z</approvedAt>
       <deviationsHash>E745BBBBF0843E9993F28388C2C9843E38D88F409F37C125A8C8F7CC27820D45</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#4cb002d0-8003-4afc-8dd7-7a90f66b3ef3</correlationId>
+      <path>Migrations/Migration_02_00_00_Pre_02.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-20T19:12:02.2391032Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9058745Z</approvedAt>
+      <deviationsHash>AC213E1F98C9891E2A1629D4AFA4EF95201EE145274179764CE3F7B0D34AA494</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration#2b56575b-acdd-4a34-854c-3f684d09c8cc</correlationId>
@@ -43,8 +67,11 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-15T08:24:04.9794071Z</updatedAt>
-      <deviationsHash>FDF6AF65FD7D8C5DC069F7555763289F5756138C685C86C3BDBD5ACB262DB704</deviationsHash>
+      <updatedAt>2026-12-20T06:50:48.0916461Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.918387Z</approvedAt>
+      <deviationsHash>01ED8835AAADD464CA25A07A32F658A186653ABAB9E6254D24D5512BBF585E30</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#759a7fac-0851-4aff-8532-fce20e7b48c5</correlationId>
@@ -53,6 +80,9 @@
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
       <updatedAt>2026-12-15T05:29:14.276699Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9260273Z</approvedAt>
       <deviationsHash>F4195EA29732F853BC781C0395C298D8F628D26D8518925FC058C9D4F273F6B0</deviationsHash>
     </file>
     <file>
@@ -62,6 +92,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-02T13:56:38.5635997Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9364751Z</approvedAt>
       <deviationsHash>E4E8E06DDC839DBF174AD1A672C0DC09A3E49F123E443C65B4442AE24EB90FED</deviationsHash>
     </file>
     <file>
@@ -71,6 +104,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-02T13:56:38.5636432Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9471175Z</approvedAt>
       <deviationsHash>E10C744BF48347BC02ECE11F3587001B6B9CD2CB77778BC9278C9BE9C3139751</deviationsHash>
     </file>
     <file>
@@ -79,8 +115,11 @@
       <count>1</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-15T08:24:04.9796009Z</updatedAt>
-      <deviationsHash>34BB387DC3EA0DA04119FF8FE5FBA9C6709C31FB63DB0E379092E01A8209DCFA</deviationsHash>
+      <updatedAt>2026-12-20T19:27:14.1699342Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9553513Z</approvedAt>
+      <deviationsHash>12FBC74CC79FC6E3227B7A683487B99F37DA3E7565AF783E1ABC580668FA0360</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#d096fe6e-2b79-4f80-b1b4-5512ad845826</correlationId>
@@ -89,6 +128,9 @@
       <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
       <updatedAt>2026-09-02T13:56:38.5637039Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9676652Z</approvedAt>
       <deviationsHash>FC3C9B3BAB60FB0720BFC79CA5598BBD2ABF6013206B333157FD8675A2DFC2A3</deviationsHash>
     </file>
   </files>
@@ -98,6 +140,48 @@
       <approvedByAccountName>dandre.jvv@intentarchitect.com</approvedByAccountName>
       <approvedByDisplayName>Dandre Jansen van Vuuren</approvedByDisplayName>
       <approvedAt>2026-09-02T14:02:07.8736419Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/.gitignore</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9764488Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/CONTEXT.md</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9853316Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/docs/images/identity-service-handler.png</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8141782Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/docs/README.md</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8363742Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/Intent.Metadata/Codebase Structure/Codebase Structure.designer.config</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8657876Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/Intent.Metadata/Module Builder/Module Builder.designer.config</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.8757867Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.AspNetCore.IdentityService/tasks.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:29:09.9939165Z</approvedAt>
     </customFile>
   </customFiles>
 </deviationsLog>

@@ -9,16 +9,13 @@ namespace CleanArchitecture.IdentityService.Application.Identity
     {
         public InfoRequestDto()
         {
-            NewEmail = null!;
-            NewPassword = null!;
-            OldPassword = null!;
         }
 
-        public string NewEmail { get; set; }
-        public string NewPassword { get; set; }
-        public string OldPassword { get; set; }
+        public string? NewEmail { get; set; }
+        public string? NewPassword { get; set; }
+        public string? OldPassword { get; set; }
 
-        public static InfoRequestDto Create(string newEmail, string newPassword, string oldPassword)
+        public static InfoRequestDto Create(string? newEmail, string? newPassword, string? oldPassword)
         {
             return new InfoRequestDto
             {

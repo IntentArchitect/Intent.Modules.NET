@@ -5,6 +5,7 @@ using Intent.Modules.AspNetCore.IdentityService.Templates.IdentityEmailSenderInt
 using Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceEmailSenderCollectionExtensions;
 using Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceManager;
 using Intent.Modules.AspNetCore.IdentityService.Templates.IdentityServiceManagerInterface;
+using Intent.Modules.AspNetCore.IdentityService.Templates.SignInFailedException;
 using Intent.Modules.AspNetCore.IdentityService.Templates.TokenService;
 using Intent.Modules.AspNetCore.IdentityService.Templates.TokenServiceInterface;
 using Intent.Modules.Common.Templates;
@@ -46,6 +47,11 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates
         public static string GetIdentityServiceManagerInterfaceName(this IIntentTemplate template)
         {
             return template.GetTypeName(IdentityServiceManagerInterfaceTemplate.TemplateId);
+        }
+
+        public static string GetSignInFailedExceptionName(this IIntentTemplate template)
+        {
+            return template.GetTypeName(SignInFailedExceptionTemplate.TemplateId);
         }
 
         public static string GetTokenServiceName(this IIntentTemplate template)

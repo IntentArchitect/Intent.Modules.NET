@@ -19,14 +19,7 @@ namespace CleanArchitecture.IdentityService.Application.Identity
         private void ConfigureValidationRules()
         {
             RuleFor(v => v.NewEmail)
-                .NotNull()
                 .EmailAddress();
-
-            RuleFor(v => v.NewPassword)
-                .NotNull();
-
-            RuleFor(v => v.OldPassword)
-                .NotNull();
         }
     }
 }

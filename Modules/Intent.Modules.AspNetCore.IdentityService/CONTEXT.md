@@ -37,6 +37,103 @@ handling) and an SMTP email sender bound to an `EmailSender` appsettings section
   own choice is left alone. Rejected: keeping `DateTime` (breaks the standard and the Angular client); a separate
   `ExpiresAt` field (add it only if a client needs the absolute time, which the JWT's `exp` claim already gives).
 
+- **Refresh tokens are stateless and carry the security stamp, from 2.0.0 (2.0.0-pre.2).** Until then Login and
+  Refresh wrote the token to the user's `RefreshToken`/`RefreshTokenExpired` columns and Refresh compared it. One
+  column means one session per user: a second sign-in (another device or tab) replaced the first session's token,
+  which was then refused at its next refresh. Two writes at once also collided on Identity's `ConcurrencyStamp`:
+  `UserManager.UpdateAsync` returned `ConcurrencyFailure` (ignored), the entity stayed modified, and the
+  controller's unit-of-work `SaveChangesAsync` threw `DbUpdateConcurrencyException`, a 500. Found by the
+  Intent.Angular.Authentication end-to-end tests (`Intent.Modules.Web/Tests/IdentityStore.*`). The token is now
+  the data-protected `{ Username, Expiry, SecurityStamp }`; Refresh looks the user up by name and refuses it when
+  the stamp differs or `SignInManager.CanSignInAsync` fails. That is how ASP.NET Core Identity's own `MapIdentityApi`
+  bearer tokens work (`ValidateSecurityStampAsync` on refresh), so a password change revokes every token and
+  `UpdateSecurityStampAsync` signs a user out everywhere. Rejected: keeping the column and retrying on concurrency
+  failure (still one session per user); a refresh-token table (per-session revocation, but a new entity, migration
+  and cleanup job for a need nobody has raised). The columns are left in consumers' Domain models: removing modelled
+  properties is the consumer's call, and the `Migration_01_00_02_Pre_00` / `OnInstallMigration` that add them are
+  unchanged so existing models stay valid. Tokens issued before 2.0.0-pre.2 lack the stamp and are refused, so users
+  sign in once more.
+
+- **Identity errors are a FluentValidation `ValidationException`, only when FluentValidation is installed.** The
+  failures were `throw new Exception(...)`, a 500 with a stack trace. `Intent.AspNetCore.Controllers`' exception
+  filter maps FluentValidation's `ValidationException` to a 400 `ValidationProblemDetails`, but only adds that case
+  when an `Application.Validation` / `Application.Validation.Dto` template exists; the same check decides here, so
+  the generated code never references a package the app lacks. One failure per `IdentityError`, keyed by its `Code`,
+  matches `MapIdentityApi`'s `ValidationProblem`. Without FluentValidation the exception stays a plain `Exception`
+  (a 500) with the codes in its message. Rejected: a module-owned exception type and filter case for these (the
+  filter's 400 path already exists; contrast `SignInFailedException` below, which has no existing path to reuse). `ResetPassword` gives `InvalidToken` for an unknown or
+  unconfirmed email as `MapIdentityApi` does, and now checks `ResetPasswordAsync`'s result, which it ignored.
+
+- **Requires Confirmed Account also sets `IdentityOptions.SignIn.RequireConfirmedAccount`.** The setting only sent
+  the confirmation email, so an unconfirmed user could still sign in. `ApplicationSecurityConfigurationExtension`
+  appends a separate `services.Configure<IdentityOptions>(...)` to `Intent.AspNetCore.Identity`'s
+  `ConfigureIdentity`: options configurations compose, and that template's own lambda belongs to another module.
+
+- **The confirmation link is plain text and can open the client app (`IdentityService:ConfirmEmailUrl`).**
+  `IdentityEmailSender` sends `IsBodyHtml = false`, so the old `HtmlEncoder.Encode` of the link (copied from
+  `MapIdentityApi`, whose sample sender sends HTML) put `&amp;` in the URL. The reset code dropped the encoding for
+  the same reason. When `IdentityService:ConfirmEmailUrl` is set, the link is that URL plus `userId`, `code` and
+  `changedEmail`, the query Intent.Angular.Authentication's Confirm Email page reads; empty (the registered default)
+  keeps the `ConfirmEmail` endpoint link. An appsetting rather than a module setting because the client URL differs
+  per environment.
+
+- **Two-factor authentication is checked by UserManager, not SignInManager, from 2.0.0 (2.0.0-pre.2).** The service
+  registers Identity without its cookie schemes (`AddIdentityWithoutCookieAuth`) and issues bearer tokens, but the
+  2FA code was copied from `MapIdentityApi`, which relies on them. So nothing worked: `CheckPasswordSignInAsync` never
+  reports `RequiresTwoFactor` (only `PasswordSignInAsync` does), so a password alone signed in with 2FA on;
+  `TwoFactorAuthenticatorSignInAsync` / `TwoFactorRecoveryCodeSignInAsync` need the `TwoFactorUserIdScheme` cookie;
+  `IsTwoFactorClientRememberedAsync` / `ForgetTwoFactorClientAsync` need `TwoFactorRememberMeScheme` and would throw on
+  every `UpdateTwoFactor`; and `UpdateTwoFactor` found the user with `UserManager.GetUserAsync`, which reads the
+  NameIdentifier claim the JWT doesn't carry (always 404). Now `Login` checks `GetTwoFactorEnabledAsync` after the
+  password and verifies the code with `VerifyTwoFactorTokenAsync` (authenticator provider) or
+  `RedeemTwoFactorRecoveryCodeAsync`, calling `AccessFailedAsync` on a wrong one so lockout applies and
+  `ResetAccessFailedCountAsync` on a right one (`CheckPasswordSignInAsync` skips the reset for 2FA users, so without it
+  failures piled up across successful sign-ins until a spurious lockout); a missing code is
+  a `400` `RequiresTwoFactor` validation problem (`MapIdentityApi` uses a 401 with that detail; the 400 is kept because
+  the Angular client already reads it, and a client must tell "needs a code" from a failed sign-in). Every
+  signed-in operation finds the user through `GetCurrentUserAsync` (the `sub` claim). "Remember this machine" is
+  dropped: `ForgetMachine` is ignored and `IsMachineRemembered` is `false`. Rejected: registering Identity's cookie
+  schemes just for 2FA (cookies in a bearer-token API, and the 2FA step would then need a second request carrying a
+  cookie, which the Angular client doesn't send).
+
+- **`InfoRequestDto` fields are nullable and `TwoFactorRequestDto`'s flags have no Not Empty, from 2.0.0
+  (2.0.0-pre.2).** `OnInstallMigration` displayed the `InfoRequestDto` fields as `string?` but created them
+  non-nullable, so the generated validator required all three; and it set Not Empty on the three `bool` flags, which
+  FluentValidation fails for `false`, so 2FA could never be enabled. `OnInstallMigration` is fixed and
+  `Migration_02_00_00_Pre_02` corrects existing consumers, changing a field only while it still has the shape the
+  module created. With `OldPassword` nullable, `UpdateInfo` returns `OldPasswordRequired` for a new password without it,
+  as `MapIdentityApi` does.
+
+- **Access tokens carry Identity roles, as `role` claims, from 2.0.0 (2.0.0-pre.2).** `GetAccessTokenClaimsAsync`
+  (shared by `Login` and `Refresh`) adds one `role` claim per `GetRolesAsync` role when the store supports roles,
+  skipping one the user already has as a claim. `role` is the `RoleClaimType` Intent.Security.JWT configures, and the
+  claim the Angular client reads. Before, only `GetClaimsAsync` was used, so roles assigned with `AddToRoleAsync` never
+  reached the token and every role check failed (test apps worked around it by adding `role` as a user claim).
+  `MapIdentityApi` includes roles through `IUserClaimsPrincipalFactory`; that factory's role claim type is
+  `ClaimTypes.Role`, which `JwtSecurityTokenHandler` would write as the long URI, so the claims are built here instead.
+
+- **Failures are aligned with `MapIdentityApi`, from 2.0.0 (2.0.0-pre.2).** A failed `Refresh` or `ConfirmEmail` throws
+  `UnauthorizedAccessException` (an empty 401) instead of `ForbiddenAccessException` (403). A failed `Login` throws the
+  module's own `SignInFailedException` (template `SignInFailedException`, beside `IdentityServiceManager`) whose message is
+  the `SignInResult` string (`Failed`, `LockedOut`, `NotAllowed`); an unknown email or wrong 2FA code gives `Failed` too,
+  so no answer reveals that an account exists or that its password was right. `ApplicationSecurityConfigurationExtension`
+  adds a case for it to Intent.AspNetCore.Controllers' `ExceptionFilter` (found by its `exception-switch` metadata, as
+  Intent.ModularMonolith.Host does) returning a 401 problem with the message as `detail`. The exception derives from
+  `UnauthorizedAccessException`, so a host without that filter still answers 401; that is also why the case is moved
+  above the filter's `UnauthorizedAccessException` case (CS8120 otherwise) after being appended at order 1000. Rejected:
+  putting the message in the filter's `UnauthorizedAccessException` case itself (tried in 2.0.0-pre.2's development; it
+  would send every such message to clients in every Controllers app, and .NET's own, from file and registry access, carry
+  server paths). `ResendConfirmationEmail` already matches: its `bool` is internal, because the modelled operation returns
+  nothing, so the endpoint answers an empty 200 for any email.
+
+- **`Login`'s `useCookies` / `useSessionCookies` are modelled but ignored, and documented as such.** They mirror
+  `MapIdentityApi`'s `/login`, where they pick the cookie or bearer scheme for `PasswordSignInAsync`. They never had
+  an effect here: the old code set `SignInManager.AuthenticationScheme` but only called `CheckPasswordSignInAsync`,
+  which signs no one in, and built its own JWT. They can't be honoured either, since no cookie scheme is registered
+  (`AddIdentityWithoutCookieAuth`). 2.0.0-pre.2 dropped the dead scheme lines and the README says the parameters
+  are ignored. Rejected: removing them from the modelled operation (a version migration and a contract break for no
+  behaviour gain); rejecting `true` with a 400 (a runtime check on a parameter better removed, if anything).
+
 ## Module Interactions
 
 - **Intent.Application.ServiceImplementations** — hard dependency, declared by hand in the `.imodspec` (floor
@@ -68,4 +165,6 @@ handling) and an SMTP email sender bound to an `EmailSender` appsettings section
   errors). `IdentityServiceManager` and `TokenService` already emit `?` annotations unconditionally, so the module
   assumes C# 8+. That is why `IdentityServiceManager` uses `!` unconditionally, on `HttpContext` (always present
   in a request) and `user.UserName` (set to the email on register). `Tests/CleanArchitecture.IdentityService` is
-  the only test app using this module: rebuild it with `-p:WarningsAsErrors=nullable` after changing a template.
+  the only test app in this repo using this module: rebuild it with `-p:WarningsAsErrors=nullable` after changing a
+  template. `Intent.Modules.Web/Tests/IdentityStore.Api` also uses it (Requires Confirmed Account on), with browser
+  end-to-end tests in its `tools/e2e`.

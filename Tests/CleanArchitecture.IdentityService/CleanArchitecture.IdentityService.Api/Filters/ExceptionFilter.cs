@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using CleanArchitecture.IdentityService.Api.Services;
 using CleanArchitecture.IdentityService.Application.Common.Exceptions;
 using CleanArchitecture.IdentityService.Domain.Common.Exceptions;
 using FluentValidation;
@@ -30,6 +31,16 @@ namespace CleanArchitecture.IdentityService.Api.Filters
                     break;
                 case ForbiddenAccessException:
                     context.Result = new ForbidResult();
+                    context.ExceptionHandled = true;
+                    break;
+                case SignInFailedException exception:
+                    context.Result = new UnauthorizedObjectResult(new ProblemDetails
+                    {
+                        Status = StatusCodes.Status401Unauthorized,
+                        Title = "Unauthorized",
+                        Detail = exception.Message
+                    })
+                    .AddContextInformation(context);
                     context.ExceptionHandled = true;
                     break;
                 case UnauthorizedAccessException:

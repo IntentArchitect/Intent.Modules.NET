@@ -3,6 +3,7 @@
 - Improvement: Updated NuGet package versions:
   - `Microsoft.AspNetCore.Authentication.JwtBearer` 11.0.0 → 11.0.1 (net11.0); 10.0.15 → 10.0.16 (net10.0)
 - Fixed: .NET 10 and later projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so the 10.0.2 that `JwtBearer` pulls in through `Microsoft.IdentityModel`, covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), no longer resolves.
+- Fixed: `CurrentUserService.GetAsync()` now returns `null` for an anonymous request. It returned a user with a `null` `Id`, because an anonymous request still has an (unauthenticated) `HttpContext.User`, so the `[Authorize]` check on commands, queries and messages (MediatR, Mediator and Wolverine) let anonymous callers through when no roles or policies were listed.
 
 ### Version 4.4.1
 

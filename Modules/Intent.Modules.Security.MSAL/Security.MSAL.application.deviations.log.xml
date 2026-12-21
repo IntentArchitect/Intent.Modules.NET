@@ -2,6 +2,18 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#e4ebe5e3-cefd-439a-9b30-3388686d3c7b</correlationId>
+      <path>FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-20T18:13:35.2246927Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.3282937Z</approvedAt>
+      <deviationsHash>2A97FB4B434B801A3BE3D2D091C9165C6F01E880BC0E598E6F7770F75EAB8A1E</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#1d143727-3490-4c5b-a355-df5b70789bb6</correlationId>
       <path>FactoryExtensions/CurrentUserServiceFactoryExtension.cs</path>
       <count>1</count>
@@ -14,4 +26,42 @@
       <deviationsHash>6DCA21C3C1D4479D65F14DABD4C603C8FF1161A6E111BFB218B3B7CDB053530D</deviationsHash>
     </file>
   </files>
+  <customFiles>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/.gitattributes</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.371669Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/.gitignore</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.388474Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/docs/README.md</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.2805479Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/Intent.Metadata/Codebase Structure/Codebase Structure.designer.config</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.3436595Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/Intent.Metadata/Module Builder/Module Builder.designer.config</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.3555118Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Modules/Intent.Modules.Security.MSAL/tasks.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T04:31:32.4084382Z</approvedAt>
+    </customFile>
+  </customFiles>
 </deviationsLog>

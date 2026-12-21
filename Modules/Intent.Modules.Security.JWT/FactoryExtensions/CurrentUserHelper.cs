@@ -81,7 +81,9 @@ namespace Intent.Modules.Security.JWT.FactoryExtensions
                         getMethod.Statements.Clear();
 
                         getMethod.AddStatement("var claimsPrincipal = GetClaimsPrincipal();");
-                        getMethod.AddIfStatement("claimsPrincipal is null", ifs => ifs.AddStatement("return Task.FromResult((ICurrentUser?)null);"));
+                        // An anonymous request still has a (non-null, unauthenticated) HttpContext.User, so a null check
+                        // alone reports a user for every request and lets anonymous callers through [Authorize].
+                        getMethod.AddIfStatement("claimsPrincipal?.Identity?.IsAuthenticated != true", ifs => ifs.AddStatement("return Task.FromResult((ICurrentUser?)null);"));
                         getMethod.AddStatement(@"ICurrentUser currentUser = new CurrentUser(
                     GetUserId(claimsPrincipal),
                     GetUserName(claimsPrincipal),

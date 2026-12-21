@@ -22,7 +22,7 @@ namespace N_ServiceBus.Persistence.Sql.Subscribe.Api.Services
         {
             var claimsPrincipal = GetClaimsPrincipal();
 
-            if (claimsPrincipal is null)
+            if (claimsPrincipal?.Identity?.IsAuthenticated != true)
             {
                 return Task.FromResult((ICurrentUser?)null);
             }

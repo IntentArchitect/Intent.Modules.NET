@@ -95,18 +95,22 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.TokenService
                         method.AddStatement($@"return (new JwtSecurityTokenHandler().WriteToken(token), expires);");
                     });
 
+                    // The refresh token is self-contained, as ASP.NET Core Identity's own bearer tokens are: a data-protected
+                    // username, expiry and security stamp. Nothing is stored, so a user can hold several sessions, and
+                    // updating the security stamp (a password change, for example) revokes every refresh token issued before.
                     @class.AddMethod("(string Token, DateTime Expiry)", "GenerateRefreshToken", method =>
                     {
                         method.AddParameter("string", "username");
+                        method.AddParameter("string", "securityStamp");
                         method.AddStatements(@"
                             var expiry = DateTime.UtcNow.Add(_configuration.GetSection(""JwtToken:RefreshTokenExpiryTimeSpan"").Get<TimeSpan?>() ?? TimeSpan.FromDays(3));
-                            var unprotected = JsonSerializer.Serialize(new RefreshToken { Username = username, Expiry = expiry });
+                            var unprotected = JsonSerializer.Serialize(new RefreshToken { Username = username, Expiry = expiry, SecurityStamp = securityStamp });
                             var token = _protector.Protect(unprotected);
 
                             return (token, expiry);".ConvertToStatements());
                     });
 
-                    @class.AddMethod("string?", "GetUsernameFromRefreshToken", method =>
+                    @class.AddMethod("(string Username, string SecurityStamp)?", "ReadRefreshToken", method =>
                     {
                         method.AddParameter("string?", "token");
                         method.AddStatements(@"
@@ -119,7 +123,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.TokenService
                             {
                                 var unprotected = _protector.Unprotect(token);
                                 var decoded = JsonSerializer.Deserialize<RefreshToken>(unprotected);
-                                if (decoded == null)
+                                if (decoded?.Username == null || decoded.SecurityStamp == null)
                                 {
                                     return null;
                                 }
@@ -129,12 +133,22 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.TokenService
                                     return null;
                                 }
 
-                                return decoded.Username;
+                                return (decoded.Username, decoded.SecurityStamp);
                             }
                             catch (CryptographicException)
                             {
                                 return null;
+                            }
+                            catch (JsonException)
+                            {
+                                return null;
                             }".ConvertToStatements());
+                    });
+
+                    @class.AddMethod("string?", "GetUsernameFromRefreshToken", method =>
+                    {
+                        method.AddParameter("string?", "token");
+                        method.AddStatement("return ReadRefreshToken(token)?.Username;");
                     });
 
                     @class.AddNestedClass("RefreshToken", nestedClass =>
@@ -142,6 +156,7 @@ namespace Intent.Modules.AspNetCore.IdentityService.Templates.TokenService
                         nestedClass.Private();
                         nestedClass.AddProperty("string?", "Username");
                         nestedClass.AddProperty("DateTime", "Expiry");
+                        nestedClass.AddProperty("string?", "SecurityStamp");
                     });
                 });
         }

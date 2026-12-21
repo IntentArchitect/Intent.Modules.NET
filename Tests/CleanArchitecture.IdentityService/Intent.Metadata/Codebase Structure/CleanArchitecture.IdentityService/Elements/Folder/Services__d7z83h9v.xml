@@ -97,5 +97,21 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="f005fcbb-8f81-4eec-af26-13195e04aea6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.AspNetCore.IdentityService.SignInFailedException</name>
+      <display>Intent.AspNetCore.IdentityService.SignInFailedException</display>
+      <externalReference>Intent.AspNetCore.IdentityService</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b6435ab1-cf72-408d-b685-19cd48bdb497</parentFolderId>
+      <packageId>193306bb-2aee-429d-bca0-c521cc52406c</packageId>
+      <packageName>CleanArchitecture.IdentityService</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
   </childElements>
 </class>

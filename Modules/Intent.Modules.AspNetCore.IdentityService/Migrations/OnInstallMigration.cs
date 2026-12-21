@@ -669,19 +669,19 @@ namespace Intent.Modules.AspNetCore.IdentityService.Migrations
                                             "InfoRequestDto", "InfoRequestDto", identityFolderId, 
                                             [
                                                 CreateDtoField("NewEmail", "NewEmail: string?", "d57d393c-507b-4c50-8eaf-6a5005787c08", package.Id,
-                                                    package.Name, StringTypeReference(),
+                                                    package.Name, StringTypeReference(isNullable: true),
                                                     [
                                                         CreateValidationsStereotype(false, true)
                                                     ]),
 
                                                 CreateDtoField("NewPassword", "NewPassword: string?", "d57d393c-507b-4c50-8eaf-6a5005787c08", package.Id,
-                                                    package.Name, StringTypeReference(),
+                                                    package.Name, StringTypeReference(isNullable: true),
                                                     [
                                                         CreateValidationsStereotype(false, false)
                                                     ]),
 
-                                                CreateDtoField("OldPassword", "OldPassword: string", "d57d393c-507b-4c50-8eaf-6a5005787c08", package.Id,
-                                                    package.Name, StringTypeReference(),
+                                                CreateDtoField("OldPassword", "OldPassword: string?", "d57d393c-507b-4c50-8eaf-6a5005787c08", package.Id,
+                                                    package.Name, StringTypeReference(isNullable: true),
                                                     [
                                                         CreateValidationsStereotype(false, false)
                                                     ])
@@ -778,19 +778,19 @@ namespace Intent.Modules.AspNetCore.IdentityService.Migrations
                                                 CreateDtoField("ResetSharedKey", "ResetSharedKey: bool", "4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94", package.Id,
                                                     package.Name, BoolTypeReference(), new List<StereotypePersistable>
                                                     {
-                                                        CreateValidationsStereotype(true, false)
+                                                        CreateValidationsStereotype(false, false)
                                                     }),
 
                                                 CreateDtoField("ResetRecoveryCodes", "ResetRecoveryCodes: bool", "4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94",
                                                     package.Id, package.Name, BoolTypeReference(), new List<StereotypePersistable>
                                                     {
-                                                        CreateValidationsStereotype(true, false)
+                                                        CreateValidationsStereotype(false, false)
                                                     }),
 
                                                 CreateDtoField("ForgetMachine", "ForgetMachine: bool", "4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94", package.Id,
                                                     package.Name, BoolTypeReference(), new List<StereotypePersistable>
                                                     {
-                                                        CreateValidationsStereotype(true, false)
+                                                        CreateValidationsStereotype(false, false)
                                                     })
                                             ])))
                                 ], true)

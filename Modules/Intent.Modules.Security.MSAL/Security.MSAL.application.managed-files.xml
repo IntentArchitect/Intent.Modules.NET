@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="84a6ab17-88dd-407b-9c9b-a45464b66a12">
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs" deviationsHash="9D71288FBA6DBAA3C1F62180927C23D4F82B27FC0FECB50B36DAE4B4E8215759" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="e4ebe5e3-cefd-439a-9b30-3388686d3c7b" />
+  <file path="FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs" deviationsHash="2A97FB4B434B801A3BE3D2D091C9165C6F01E880BC0E598E6F7770F75EAB8A1E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="e4ebe5e3-cefd-439a-9b30-3388686d3c7b" />
   <file path="FactoryExtensions/CurrentUserServiceFactoryExtension.cs" deviationsHash="6DCA21C3C1D4479D65F14DABD4C603C8FF1161A6E111BFB218B3B7CDB053530D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="1d143727-3490-4c5b-a355-df5b70789bb6" />
   <file path="Intent.Modules.Security.MSAL.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="42b7116a-b465-4223-975b-97a52111f859" />
   <file path="Intent.Security.MSAL.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />

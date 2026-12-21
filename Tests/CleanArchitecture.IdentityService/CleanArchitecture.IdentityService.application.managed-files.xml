@@ -28,6 +28,7 @@
   <file path="CleanArchitecture.IdentityService.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
   <file path="CleanArchitecture.IdentityService.Api/Services/ITokenService.cs" templateId="Intent.AspNetCore.IdentityService.TokenServiceInterface" />
   <file path="CleanArchitecture.IdentityService.Api/Services/IdentityServiceManager.cs" templateId="Intent.AspNetCore.IdentityService.IdentityServiceManager" />
+  <file path="CleanArchitecture.IdentityService.Api/Services/SignInFailedException.cs" templateId="Intent.AspNetCore.IdentityService.SignInFailedException" />
   <file path="CleanArchitecture.IdentityService.Api/Services/TokenService.cs" templateId="Intent.AspNetCore.IdentityService.TokenService" />
   <file path="CleanArchitecture.IdentityService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="CleanArchitecture.IdentityService.Application/CleanArchitecture.IdentityService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="8ef58349-6821-41e5-91ca-543238751afe" />
@@ -71,7 +72,6 @@
   <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="379bada3-e556-4918-983e-b0d67a68260f" />
   <file path="CleanArchitecture.IdentityService.Application/Identity/ResetPasswordRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="379bada3-e556-4918-983e-b0d67a68260f" />
   <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94" />
-  <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorRequestDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94" />
   <file path="CleanArchitecture.IdentityService.Application/Identity/TwoFactorResponseDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="d26e5694-d249-43c8-95c9-2621a85b6ca4" />
   <file path="CleanArchitecture.IdentityService.Application/Implementation/IdentityService.cs" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="876dd170-6f6c-48f6-865e-45f15be4d9f2" />
   <file path="CleanArchitecture.IdentityService.Application/Interfaces/IIdentityEmailSender.cs" templateId="Intent.AspNetCore.IdentityService.IdentityEmailSenderInterface" />

@@ -54,16 +54,16 @@ namespace CleanArchitecture.IdentityService.Api.Services
             return (new JwtSecurityTokenHandler().WriteToken(token), expires);
         }
 
-        public (string Token, DateTime Expiry) GenerateRefreshToken(string username)
+        public (string Token, DateTime Expiry) GenerateRefreshToken(string username, string securityStamp)
         {
             var expiry = DateTime.UtcNow.Add(_configuration.GetSection("JwtToken:RefreshTokenExpiryTimeSpan").Get<TimeSpan?>() ?? TimeSpan.FromDays(3));
-            var unprotected = JsonSerializer.Serialize(new RefreshToken { Username = username, Expiry = expiry });
+            var unprotected = JsonSerializer.Serialize(new RefreshToken { Username = username, Expiry = expiry, SecurityStamp = securityStamp });
             var token = _protector.Protect(unprotected);
 
             return (token, expiry);
         }
 
-        public string? GetUsernameFromRefreshToken(string? token)
+        public (string Username, string SecurityStamp)? ReadRefreshToken(string? token)
         {
             if (token == null)
             {
@@ -74,7 +74,7 @@ namespace CleanArchitecture.IdentityService.Api.Services
             {
                 var unprotected = _protector.Unprotect(token);
                 var decoded = JsonSerializer.Deserialize<RefreshToken>(unprotected);
-                if (decoded == null)
+                if (decoded?.Username == null || decoded.SecurityStamp == null)
                 {
                     return null;
                 }
@@ -84,18 +84,28 @@ namespace CleanArchitecture.IdentityService.Api.Services
                     return null;
                 }
 
-                return decoded.Username;
+                return (decoded.Username, decoded.SecurityStamp);
             }
             catch (CryptographicException)
             {
                 return null;
             }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
+
+        public string? GetUsernameFromRefreshToken(string? token)
+        {
+            return ReadRefreshToken(token)?.Username;
         }
 
         private class RefreshToken
         {
             public string? Username { get; set; }
             public DateTime Expiry { get; set; }
+            public string? SecurityStamp { get; set; }
         }
     }
 }

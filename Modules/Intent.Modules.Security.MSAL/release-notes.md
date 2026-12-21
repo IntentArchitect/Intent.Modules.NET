@@ -7,6 +7,7 @@
   - `Microsoft.Identity.Web.MicrosoftGraph` 4.18.0 → 4.19.0
   - `Microsoft.Identity.Web.UI` 4.18.0 → 4.19.0
 - Fixed: Projects now reference `Microsoft.Bcl.Cryptography` 10.0.16 (11.0.1 on .NET 11) directly, so the 10.0.2 that `Microsoft.Identity.Web` and `JwtBearer` pull in through `Microsoft.IdentityModel`, covered by [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), no longer resolves.
+- Fixed: `CurrentUserService.GetAsync()` now returns `null` for an anonymous request. It returned a user with a `null` `Id`, because an anonymous request still has an (unauthenticated) `HttpContext.User`, so the `[Authorize]` check on commands, queries and messages (MediatR, Mediator and Wolverine) let anonymous callers through when no roles or policies were listed.
 
 ### Version 4.4.1
 

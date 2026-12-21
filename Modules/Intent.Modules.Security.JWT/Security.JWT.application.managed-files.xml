@@ -3,7 +3,7 @@
   <file path="../Intent.Modules.NET.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
   <file path="Decorators/ConfigurationSettingsJWTDecorator.cs" deviationsHash="450F703ED4C96F40D3EB2C18B5965C528B540EAE257ACEF11BDCFA5921A0E2B1" templateId="Intent.ModuleBuilder.Templates.TemplateDecorator" elementId="e695d66c-d375-42a5-9b24-636b6ef61e6b" />
   <file path="Decorators/ConfigurationSettingsJWTDecoratorRegistration.cs" templateId="Intent.ModuleBuilder.Templates.TemplateDecoratorRegistration" elementId="e695d66c-d375-42a5-9b24-636b6ef61e6b" />
-  <file path="FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs" deviationsHash="E484D266B270738893CFEEBB5259D4C3946FFEBBFD449E47D80FF52DD78B845A" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="b42df490-198c-4c3f-aeca-83bbf9f87ab8" />
+  <file path="FactoryExtensions/ApplicationSecurityConfigurationFactoryExtension.cs" deviationsHash="7497CDB0B0DA2B597DDC3E6A7DBA26BBC950D858AC7725F05C262D76DC516CF6" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="b42df490-198c-4c3f-aeca-83bbf9f87ab8" />
   <file path="FactoryExtensions/CurrentUserServiceFactoryExtension.cs" deviationsHash="D44FAFF736AC60DC2567DCD193832B1D66A2F2C5134603D9B5BCCCBCE9BDE649" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="5631733b-f3fd-46ec-b22e-0abaf76c29c8" />
   <file path="Intent.Modules.Security.JWT.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="791eee69-05d8-4815-b31d-3e180f1db897" />
   <file path="Intent.Security.JWT.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
