@@ -48,7 +48,7 @@ namespace Intent.IntegrationTest.IdentityService
                     services.AddSingleton<ITokenService, TokenService>();
                     services.AddControllers().AddApplicationPart(typeof(IdentityController).Assembly);
                     services.AddScoped<IIdentityServiceManager, IdentityServiceManager>();
-                    services.AddIdentity<ApplicationIdentityUser, IdentityRole>()
+                    services.AddIdentity<ApplicationIdentityUser, IdentityRole<string>>()
                         .AddDefaultTokenProviders()
                         .AddTokenProvider<DataProtectorTokenProvider<ApplicationIdentityUser>>(IdentityConstants.BearerScheme)
                         .AddEntityFrameworkStores<ApplicationDbContext>();
