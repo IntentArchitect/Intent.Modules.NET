@@ -5,10 +5,10 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#fdeb5fbe-21ee-4545-a874-df29642b61aa</correlationId>
       <path>FactoryExtensions/NServiceBusMessageBusInteropExtension.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandrejvv@gmail.com</updatedByAccountName>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-10-15T14:24:11.014606Z</updatedAt>
-      <deviationsHash>FC43454CAA00CFF92B5704625729665B3378CE60860FCCE223E54E38D8E0D208</deviationsHash>
+      <updatedAt>2026-12-21T12:44:43.2961224Z</updatedAt>
+      <deviationsHash>6EFA8D7122761AFD25155B93C3F7A7CE8B554313993321AECFA0A87E10D30B6B</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#99e6d024-7e01-4b4c-a56a-9dbb2aa8b836</correlationId>
@@ -23,10 +23,10 @@
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#541e259d-2cd9-4c57-8a8f-d36f7eb21daf</correlationId>
       <path>Templates/NServiceBusConfiguration/NServiceBusConfigurationTemplatePartial.cs</path>
       <count>1</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-17T10:59:13.8755386Z</updatedAt>
-      <deviationsHash>48D0AE84EC58D025D46EFBC2862E609946630EE370B6242A923DD0A1E47D5CF5</deviationsHash>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-21T12:44:43.2962136Z</updatedAt>
+      <deviationsHash>17F1A0ECD9B96301F9289D28D8C9F33FE6E6C4ADD6D8E71B9ACD19116CD71084</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.CSharp.Templates.CSharpTemplatePartial#17b4280e-2f8f-41c0-a70d-166cd3e351a8</correlationId>
