@@ -60,9 +60,12 @@ public static class ArchitectureGuidance
 
             """);
         text.Append("\nIf a rule stops a change you need, ask the user; never add a rule exception, a known violation or an approval, or change a rule, yourself. " +
-            $"Each rule's known violations and approvals are entries of one JSON file per rule in `{suppressionsFolder}/` (`{{ \"suppressions\": [ … ] }}`). " +
-            "When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the entry to add and its file. " +
-            "Add just that entry, creating the file if it's missing; any JSON layout is fine.\n");
+            $"Each rule's known violations and approvals are entries of one Suppression File per rule in `{suppressionsFolder}/`. " +
+            "When the user accepts a finding, run the Software Factory and read it in the drift report: it ends with the `intent.drift.accept` call that accepts it. " +
+            "Run that call with Intent Architect's `run_intent_script` tool, giving the user's reason and their request in their own words as `userAsked`, " +
+            "so the decision is logged as theirs, made by you; never write a Suppression File entry by hand. " +
+            "If the call says several violations match, accept the one in the finding's file by its `violation` key instead of its rule and key. " +
+            "Without Intent Architect's tools, ask the user to connect Intent Architect's MCP server, or else to accept the finding in Intent Architect's Drift tab.\n");
 
         // Everywhere first, then each folder after the one it is in, whatever order the tree gives them.
         foreach (var folder in rules.GroupBy(x => x.BasePath, StringComparer.OrdinalIgnoreCase).OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
